@@ -1,0 +1,655 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parskip}{1.5pt}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\width}{\operatorname{width}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{Counting sets with bounded strip occupancy}
+\author{}
+\date{Research notes \enspace$\cdot$\enspace 18 December 2026}
+\hypersetup{pdftitle={Counting sets with bounded strip occupancy}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed $K$ we give an argument that at most $\exp(C_K N)$ subsets
+of the $N\times N$ grid in the unit square meet every strip of width
+$1/N$ in at most $K$ points. A small sample locates a larger collection
+of the remaining points by comparing two averages over strips. We
+show that divergence in Bourgain's problem is equivalent to
+subexponential growth of this count for every fixed $K$. Whether
+the count is subexponential remains open here. A random example
+shows that many isolated narrow tuples can coexist with strips
+of arbitrarily high occupancy.
+\end{abstract}
+
+\section{Bourgain's question and a counting problem}
+
+For $P\subset[0,1]^2$ finite write
+\[
+ K_w(P)=\sup_{\theta\in S^1,\ b\in\R}
+       \#\{p\in P:\abs{\theta\cdot p-b}\le w/2\},
+ \qquad B(n)=\min_{\#P=n}K_{1/n}(P).
+\]
+Widths are full widths. Bourgain asked whether $\sup_n B(n)<\infty$.
+The stronger negative conclusion $B(n)\to\infty$ is equivalent to
+finding, for each fixed $k\ge3$, a strip of width $o(1/n)$ containing
+$k$ points, uniformly over all $n$-point sets. See
+\cite[\S6.2]{BG} and
+\href{run:bourgain-strips.tex}{\emph{Bourgain's strip problem beyond
+three points}}, Proposition~1.1. We keep the distinction between
+unboundedness and divergence throughout.
+
+Put $G_N=N^{-1}\{0,\ldots,N-1\}^2$ and, for a fixed integer $K\ge1$, let
+\[
+ \mathcal C_K(N)=\{D\subset G_N:K_{1/N}(D)\le K\},
+ \qquad Z_m=\#\{D\in\mathcal C_K(N):\#D=m\}.
+\]
+We call members of this family admissible.
+
+\begin{theorem}\label{thm:count}
+For $1\le m\le N$,
+\[
+ \log Z_m\le C_K m\log(eN/m)
+ \quad\text{whenever }Z_m>0.
+\]
+In particular, $\#\mathcal C_K(N)\le\exp(C'_K N)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:target}
+\[
+ B(n)\longrightarrow\infty
+ \quad\Longleftrightarrow\quad
+ \log\#\mathcal C_K(N)=o(N)\quad\text{for every fixed }K.
+\]
+\end{corollary}
+\begin{proof}
+Write $M_K(N)$ for the largest size of an admissible set. If
+$M_K(N)\ge\eta N$ along a sequence, an admissible set of size
+$m=M_K(N)$ gives $B(m)\le K\lceil N/m\rceil$ by parallel subdivision.
+Conversely, if $B(n)\le K$ along a sequence, round the points of a
+witness to $G_{10n}$, moving each point by at most $\sqrt2/(10n)$.
+The preimages of any strip of width $1/(10n)$ fit in a strip of
+width $(1+2\sqrt2)/(10n)<1/n$. Thus each grid site has at most $K$
+preimages and the distinct images give $M_K(10n)\ge n/K$.
+
+Every subset of an admissible set is admissible, so
+$\log\#\mathcal C_K(N)\ge M_K(N)\log 2$. If $M=M_K(N)=o(N)$,
+Theorem~\ref{thm:count} gives
+\[
+ \log\#\mathcal C_K(N)\le\log(M+1)+C_K M\log(eN/M)=o(N).
+\]
+\end{proof}
+
+The proof of Theorem~\ref{thm:count} occupies
+Sections~\ref{sec:averages}--\ref{sec:recursion}. It uses neither
+minimality of $K$ nor the proposed three-point argument in the
+\href{run:motzkin-schmidt.tex}{Motzkin--Schmidt note}.
+
+\section{Minimality and angular exclusions}\label{sec:angles}
+
+Suppose $B(n)$ stays bounded along a subsequence. Choose the least
+integer $K$ for which, for some fixed $c>0$, arbitrarily large $n$
+admit $n$-point sets $P_n$ with $K_{c/n}(P_n)\le K$. Here the
+minimization allows the constant $c$ to vary. Fix such a sequence,
+write $w=c/n$ and assume $n>K$. Necessarily $K\ge2$.
+
+For a finite set $S$ write $\width(S)$ for the width of its narrowest
+strip and $d_S=\diam S$. Call a $K$-subset saturated if
+$\width(S)\le w/8$. For $p\in S$, centre a strip at $p$ parallel
+to a narrowest strip for $S$. After rotation by at most $w/(8d_S)$
+each point of $S$ still lies within $w/4$ of its middle line. The
+strip of width $w$ therefore contains exactly $S$. Here $d_S>w/2$,
+since otherwise a line through $p$ and any outside point would give
+a forbidden strip.
+
+For each $p$ the resulting intervals of unoriented directions are
+disjoint for different $S$ containing $p$, regardless of their
+diameters. Consequently
+\begin{equation}\label{eq:budget}
+ \sum_{\substack{S\ni p,\ \#S=K\\ \width(S)\le w/8}}
+ \frac1{d_S}\le\frac{4\pi}{w}.
+\end{equation}
+For related estimates on clusters of more than half the allowed
+occupancy see \cite[Theorem~7.7 and Proposition~7.9]{Ercan}.
+
+\begin{proposition}\label{prop:minimal}
+Fix $r>0$ and $0<\eps\le c/8$. Form a hypergraph on $P_n$ with edges
+the $K$-subsets of diameter at most $r$ and width at most $\eps/n$.
+Its independence number is $o(n)$. A maximal disjoint collection of
+edges covers all but $o(n)$ points. For each fixed $D$, only $o(n)$
+points belong to at most $D$ edges.
+\end{proposition}
+\begin{proof}
+Partition the square into finitely many cells of diameter at most $r$.
+If an independent set has positive relative size along a subsequence,
+some cell contains $m\ge\eta n$ of its points with $\eta>0$ fixed.
+These $m$ points meet every strip of width $\eps\eta/m\le\eps/n$
+in at most $K-1$ points, contradicting minimality. The uncovered
+vertices of a maximal matching are independent. Among vertices of
+degree at most $D$, greedily choosing a vertex and discarding it and
+all its neighbours gives an independent set of relative size at least
+$1/(1+(K-1)D)$ in that class.
+\end{proof}
+
+The proposition gives no growth rate for the number of intervals
+through a typical point. Section~\ref{sec:random} shows that even
+quadratically many isolated tuples in every positive-density subset
+are compatible with overcrowding elsewhere. We next use the
+restriction on \emph{all} strips.
+
+\section{Two averages over strips}\label{sec:averages}
+
+Let $\sigma$ be normalized angular measure on $S^1$ and
+$\dd\mu=\dd\sigma(\theta)\dd b$ on $S^1\times\R$. Define
+\[
+ T_hF(x)=\int_{S^1}\frac1h
+    \int_{\abs{b-\theta\cdot x}\le h/2} F(\theta,b)\dd b\dd\sigma(\theta).
+\]
+
+\begin{lemma}\label{lem:fourier}
+For $0<\delta\le h$,
+\begin{equation}\label{eq:fourier}
+ \norm{(T_h-T_\delta)F}_{L^2(\R^2)}^2
+ \lesssim h\norm{F}_{L^2(\mu)}^2.
+\end{equation}
+If $\delta=1/N$, $\abs F\le M$ and $F$ vanishes for $\abs b>3$,
+then for $0<t\le M$,
+\begin{equation}\label{eq:sites}
+ \#\{x\in G_N:\abs{(T_h-T_\delta)F(x)}\ge t\}
+ \lesssim N^2h(M/t)^4.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take the Fourier transform in $b$ with phase $e^{-ib\xi}$, initially
+for smooth compactly supported $F$. The multiplier for the difference
+of interval averages is
+\[
+ m(\xi)=\operatorname{sinc}(h\xi/2)-
+        \operatorname{sinc}(\delta\xi/2),
+ \qquad \operatorname{sinc}(u)=\sin(u)/u.
+\]
+In Fourier inversion change variables from $(\theta,\xi)$ to
+$\xi\theta\in\R^2$. There are two branches off the origin and the
+Jacobian is $\abs\xi$ in angular coordinates. Plancherel and the
+two-term Cauchy--Schwarz inequality bound the left side of
+\eqref{eq:fourier} by a constant times
+\[
+ \int_{S^1}\int_\R \abs{\widehat F(\theta,\xi)}^2
+                \frac{\abs{m(\xi)}^2}{\abs\xi}\dd\xi\dd\sigma(\theta).
+\]
+Since $\abs{m(\xi)}\lesssim\min(1,h\abs\xi)$, the quotient is
+$O(h)$. Density gives \eqref{eq:fourier}, as each interval average
+also depends continuously on $F$ in $L^2(\mu)$ at each fixed $x$.
+
+The symmetric difference of two intervals gives
+$\operatorname{Lip}(T_sF)\le 2M/s$. Around the sites in
+\eqref{eq:sites} take disjoint disks of radius $t\delta/(8M)$.
+The difference has absolute value at least $t/2$ throughout the disks.
+Integrating there and using \eqref{eq:fourier} proves the claim.
+\end{proof}
+
+From now until the end of Section~\ref{sec:recursion}, fix
+$\delta=1/N$ and $D\in\mathcal C_K(N)$ with $\#D=m=\rho N$,
+$0<\rho\le1$. For $A\subset D$ put
+\[
+ n_A(\theta,b)=\#\{p\in A:\abs{\theta\cdot p-b}\le\delta/2\},
+ \qquad F_j^A=\binom{n_A}{j},\qquad u_j=\int F_j^D\dd\mu .
+\]
+Thus $u_1=\rho$, $u_{K+1}=0$ and $0\le F_j^A\le 2^K$.
+
+\begin{lemma}\label{lem:jump}
+There is an index $1\le j\le K$ depending only on $D$ such that
+for every $4\delta\le h\le1$,
+\begin{equation}\label{eq:jump}
+ \frac1N\sum_{p\in D}
+ \left(T_hF_j^D(p)-T_\delta F_j^{D\setminus\{p\}}(p)\right)
+ \ge c_K\rho^d,\qquad d=2^K.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The narrow average satisfies
+\begin{equation}\label{eq:narrow}
+ \frac1N\sum_{p\in D}T_\delta F_j^{D\setminus\{p\}}(p)
+       =(j+1)u_{j+1}.
+\end{equation}
+Indeed, in a strip containing $n$ points one can distinguish one
+of them and choose $j$ others in $n\binom{n-1}{j}$ ways, with zero
+choices if $n=0$. At $j=K$ the exclusion of every outside point makes
+the left side vanish.
+
+For the wide average we claim
+\begin{equation}\label{eq:wide}
+ \frac1N\sum_{p\in D}T_h F_j^D(p)\ge a_K u_j^2
+\end{equation}
+with a single $a_K>0$ for $1\le j\le K$. Fix $\theta$ and divide
+$[-3,3]$ into $O(1/h)$ intervals $I$ of length at most $h/4$.
+At least $\delta^{-1}\int_I n_D\dd b$ distinct points contribute
+to $n_D$ somewhere in $I$. Each has projected distance at most
+$h/4+\delta/2\le h/2$ from every $b\in I$. Hence the left side of
+\eqref{eq:wide} is at least
+\[
+ \frac1h\int_{S^1}\sum_I
+       \left(\int_I n_D\dd b\right)
+       \left(\int_I F_j^D\dd b\right)\dd\sigma(\theta).
+\]
+Use $F_j^D\le 2^K n_D$ and Cauchy--Schwarz over $I$ and $\theta$.
+
+Choose the first $j$ with $(j+1)u_{j+1}\le a_Ku_j^2/2$.
+Such an index exists since $u_{K+1}=0$. At all earlier indices we
+have $u_{i+1}>a_Ku_i^2/(2(i+1))$, so
+$u_j\gtrsim_K\rho^{2^{j-1}}$. Subtracting \eqref{eq:narrow} from
+\eqref{eq:wide} proves \eqref{eq:jump}.
+\end{proof}
+
+\section{Locating points from a sample}\label{sec:sample}
+
+The difference in \eqref{eq:jump} uses a different set in the narrow
+average for each $p$. Sampling gives a single function to which
+Lemma~\ref{lem:fourier} applies. We can make the sample arbitrarily
+small compared with the number of points located, at the expense of
+increasing the size of the list of candidate sites.
+
+\begin{proposition}\label{prop:sample}
+There is a constant $0<\gamma<1/4$ depending only on $K$ with the
+following property. Put $r=\lfloor\gamma\rho^d N\rfloor$ and fix an
+integer $M\ge2$. There is a constant $C=C(K,M)$ such that either
+\begin{equation}\label{eq:sparse}
+ N\le C\rho^{-C},
+\end{equation}
+or $r\ge1$ and there are an index $1\le j\le K$ and a set $A\subset D$
+of at most $r/M$ points such that a set of sites $Y(A,j)$ satisfies
+\[
+ \#Y(A,j)\le C N\rho^{-C},\qquad
+ \#\big((D\setminus A)\cap Y(A,j)\big)\ge r .
+\]
+The rule for $Y(A,j)$ uses only $A,j$ and the parameters $N,m,K,M$.
+\end{proposition}
+
+\begin{proof}
+Choose $j$ by Lemma~\ref{lem:jump}. Retain each point of $D$
+independently with probability $0<\alpha\le1/2$, forming $A$, and set
+$F=\alpha^{-j} F_j^A$. Given $p\notin A$, each $j$-subset of
+$D\setminus\{p\}$ survives with probability $\alpha^j$. Thus
+\begin{equation}\label{eq:cond}
+ \E[F\mid p\notin A]=F_j^{D\setminus\{p\}}.
+\end{equation}
+Write $h=L\delta$ with $4\le L\le N$. We have
+\begin{align}
+ 0\le T_h(F_j^D-F_j^{D\setminus\{p\}})(p)&\lesssim_K L^{-1},
+ \label{eq:omit}\\
+ \Var(T_hF(p)\mid p\notin A)&\lesssim_K\alpha^{-2K}L^{-1}.
+ \label{eq:variance}
+\end{align}
+For \eqref{eq:omit} the difference is bounded by $2^K n_{\{p\}}$.
+For \eqref{eq:variance}, changing the retention of $q\ne p$ changes
+the random variable by at most $2^K\alpha^{-K}T_h n_{\{q\}}(p)$.
+The last averages are at most $1/L$ individually and their sum is
+at most $K$. Revealing the independent choices successively, the
+martingale differences are bounded by the respective changes.
+Summing their squared bounds gives \eqref{eq:variance}.
+
+Put $U=2^K$. For $p\notin A$ write
+\[
+ X_p=\min(U,T_hF(p))-T_\delta F(p).
+\]
+The conditional mean of $T_hF(p)$ is at most $U$. Truncation from
+above therefore costs at most its conditional standard deviation in
+expectation. By \eqref{eq:jump}--\eqref{eq:variance},
+\[
+ \frac1N\E\sum_{p\in D\setminus A}X_p
+ \ge(1-\alpha)\big(c_K\rho^d-C_K(L^{-1}+\alpha^{-K}L^{-1/2})\big).
+\]
+Choose $L=C'_K\alpha^{-2K}\rho^{-2d}$ with $C'_K$ large.
+We treat $L>N$ below. For $L\le N$ the right side is at least
+$c_K\rho^d/4$. For any $t>0$ we have
+$X_p\le t+U\ind_{\{X_p\ge t\}}$. Choose
+$0<\gamma<\min(1/4,c_K/(4+16U))$. Then for $t=\gamma\rho^d$,
+\begin{equation}\label{eq:many}
+ \E\#\{p\in D\setminus A:X_p\ge t\}\ge 4\gamma\rho^d N .
+\end{equation}
+Only the wide average needed truncation. Without it the bound for
+$X_p$ would deteriorate as $\alpha$ decreases.
+
+Now fix $\alpha=a\rho^{2d-1}$ with $0<a\le1/2$ chosen in terms of
+$K,M$. If $r=0$ or $L>N$ then \eqref{eq:sparse} holds after increasing
+$C$. Otherwise $r\ge\gamma\rho^dN/2$ and
+\[
+ \Prob(\#A>r/M)\le \frac{M\alpha\rho N}{r}
+       \le\frac{2Ma}{\gamma}\rho^d\le\gamma\rho^d
+\]
+on choosing $a$ small enough. The contribution of these samples to
+\eqref{eq:many} is at most $\gamma\rho^dN$. Thus some sample of the
+required size has at least $r$ points with $X_p\ge t$. Take
+\[
+ Y(A,j)=\{x\in G_N:(T_h-T_\delta)F(x)\ge t\}.
+\]
+It contains all these points. Applying \eqref{eq:sites} with
+$\norm{F}_\infty\le U\alpha^{-K}$ bounds its cardinality by
+$O_K(NL(\alpha^{-K}/t)^4)\le C N\rho^{-C}$.
+\end{proof}
+
+\section{Counting the configurations}\label{sec:recursion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Put $Z_0=1$ and
+\[
+ H(x)=x\log(e^2N/x)\quad(0<x\le N),\qquad H(0)=0.
+\]
+We prove $Z_m\le\exp(C_*H(m))$ by induction on $m$, for a constant
+$C_*$ depending only on $K$. Fix $M$ as specified below.
+In case \eqref{eq:sparse} the unrestricted bound
+$\binom{N^2}{m}\le(eN^2/m)^m$ suffices, since then
+$\log N\lesssim_{K,M}\log(e/\rho)$.
+
+Otherwise use Proposition~\ref{prop:sample}. For each admissible $D$,
+specify $j$ and the admissible sample $A$ of size $s\le r/M$.
+Choose $r$ of the remaining points from $Y(A,j)$ and specify the
+remaining admissible set of size $m-r-s$. Since
+$r\ge\gamma\rho^dN/2$, the binomial bound for the choice of $r$
+points gives
+\begin{equation}\label{eq:rec}
+ Z_m\le \exp(C_{K,M}r\log(e/\rho))
+       \sum_{0\le s\le r/M}Z_s Z_{m-r-s}.
+\end{equation}
+There is no ordering cost, since the union recovers $D$.
+
+Concavity of $H$ gives
+\[
+ H(m)-H(m-r-s)-H(s)
+ \ge r\log(e/\rho)-s\big(1+\log(m/s)\big),
+\]
+where the last term vanishes at $s=0$. The subtracted term increases
+with $s$ on $[0,m]$ and is bounded by
+\[
+ \frac rM\big(1+\log(2M/\gamma)+(d-1)\log(1/\rho)\big).
+\]
+Since $\gamma,d$ were fixed before $M$, choose $M=M(K)$ so that
+this is at most $\tfrac12r\log(e/\rho)$. Both indices in each summand
+of \eqref{eq:rec} are smaller than $m$. The inductive bounds save
+$C_*r\log(e/\rho)/2$ in the exponent, which absorbs the prefactor
+and the at most $r+1$ summands for $C_*$ large enough. This proves
+the bound for $m\le N$.
+
+Vertical lines give $\#D\le KN$ for every admissible set. Splitting
+it into at most $K$ sets of size at most $N$ gives
+$\#\mathcal C_K(N)\le(\sum_{m=0}^N Z_m)^K\le\exp(C'_K N)$.
+\end{proof}
+
+The gap in Corollary~\ref{cor:target} is now explicit. One admissible
+set of size $\eta N$ already supplies $2^{\eta N}$ subsets. Even when
+the sample is very small, choosing a positive proportion of $N$ sites
+from a list of $O(N)$ sites can still cost order $N$ in the logarithm.
+
+For a related prediction result in a different setting, see
+\cite[Theorem~8.2]{Ercan}. There the retained part of a stationary
+shear-invariant process determines a countable set containing the
+deleted velocities. Proposition~\ref{prop:sample} concerns a finite
+grid and gives a bound on the size of a list containing some of the
+omitted points.
+
+\section{Many isolated tuples can coexist with overcrowding}\label{sec:random}
+
+Fix $c>0$. Call a $k$-tuple $S$ in an $n$-point set $P$ isolated
+if there is a direction such that, for every $p\in S$ and every
+rotation of this direction by at most $c/(8nd_S)$, the strip of width
+$c/n$ with middle line through $p$ in the rotated direction meets $P$
+in exactly $S$.
+
+\begin{proposition}\label{prop:random}
+Let $P$ consist of $n$ independent uniform points of the unit square.
+Fix $k\ge2$, $0<\eta\le1$, $r>0$ and $0<\eps\le c/8$.
+There are constants $s,\beta>0$ such that, with probability tending
+to one, \emph{every} subset of $P$ of size at least $\eta n$ contains
+at least $\beta n^2$ distinct isolated $k$-subsets $S$ with
+\[
+ s\le d_S\le r,\qquad \width(S)\le\eps/n .
+\]
+Isolation is measured against the full set $P$. Also $K_{c/n}(P)$
+tends to infinity in probability.
+\end{proposition}
+
+The issue is uniformity over subsets chosen after seeing the points.
+We first compare all colourings with the model obtained by resampling
+each point in its own small square.
+
+\subsection*{A comparison uniform over colourings}
+
+Write the points as $X_1,\ldots,X_n$ and partition the unit square
+into squares of side $\ell=1/\lceil n^{1/3}\rceil$, assigning boundary
+points consistently. Write $Q_i$ for the square containing $X_i$.
+Fix $0<a<b$ and use strips with common normal $\theta$ and offset $u$,
+of widths $a/n$ and $b/n$. Let $W=S^1\times[-3,3]$ with measure
+$\dd\mu=\dd\sigma(\theta)\dd u$. For a colouring
+$\lambda\in\{0,1,2\}^n$ and $\abs{z_1}=\abs{z_2}=1$, put $z_0=0$ and
+\[
+ f_l(x)=1-\ind_{\{\abs{\theta\cdot x-u}\le b/(2n)\}}
+            +z_l\ind_{\{\abs{\theta\cdot x-u}\le a/(2n)\}},
+ \qquad \bar f_{Q,l}=\frac1{|Q|}\int_Q f_l(x)\dd x.
+\]
+Dependence on $(\theta,u)$ is suppressed. The coefficient of
+$z_1z_2^{k-1}$ in $\prod_i f_{\lambda_i}(X_i)$ indicates that the
+inner strip contains one point of colour $1$ and $k-1$ of colour $2$,
+and the outer strip contains no other point.
+
+\begin{lemma}\label{lem:colour}
+In probability as $n\to\infty$,
+\begin{equation}\label{eq:uniform}
+ \sup_{\lambda,\ |z_1|=|z_2|=1}
+ \left|\int_W\left(\prod_{i=1}^n f_{\lambda_i}(X_i)
+                  -\prod_{i=1}^n \bar f_{Q_i,\lambda_i}\right)\dd\mu
+ \right|\longrightarrow0.
+\end{equation}
+The same conclusion holds for the difference of any fixed coefficient
+of the two integrated polynomials.
+\end{lemma}
+\begin{proof}
+Let $P_\ell$ denote spatial averaging on the partition squares.
+For $\abs H\le1$ supported in $W$ and $v=a$ or $b$ we have
+\begin{equation}\label{eq:compact}
+ \sup_H\norm{(1-P_\ell)T_{v/n}H}_{L^2([0,1]^2)}=o(1).
+\end{equation}
+Indeed, replace $T_{v/n}$ by $T_{\sqrt\ell}$ at a cost
+$O(\ell^{1/4})$ by Lemma~\ref{lem:fourier}. The latter function has
+Lipschitz constant at most $2/\sqrt\ell$, so its difference from its
+cell averages is $O(\sqrt\ell)$.
+Consequently, for a fresh uniform point $X$ with cell $Q(X)$,
+\begin{equation}\label{eq:fresh}
+ \E\, n\left|\int_W H\big(f_l(X)-\bar f_{Q(X),l}\big)\dd\mu\right|
+       =o(1)
+\end{equation}
+uniformly in $H,l,z$. Indeed, $n$ times the integral equals
+\[
+ (1-P_\ell)\big(-bT_{b/n}H+a z_lT_{a/n}H\big)(X).
+\]
+The random variable in \eqref{eq:fresh} is bounded by $2(a+b)$.
+
+Fix the colouring and $z$. Telescope the products in \eqref{eq:uniform}
+by replacing the factors successively. The multiplier of
+$f_{\lambda_i}(X_i)-\bar f_{Q_i,\lambda_i}$ is
+\[
+ \prod_{j<i} f_{\lambda_j}(X_j)\prod_{j>i}\bar f_{Q_j,\lambda_j}.
+\]
+We need a multiplier determined before revealing $X_i$. For a fixed
+array of proposed totals $m_{Q,l}\in\{0,\ldots,n\}$, let
+$m_{Q,l}^{<i}$ be the counts of the first $i-1$ points by cell and
+colour. Use instead
+\[
+ H_i=\ind_W\prod_{j<i} f_{\lambda_j}(X_j)
+        \prod_{Q,l}\bar f_{Q,l}^{(m_{Q,l}-m_{Q,l}^{<i})_+},
+ \qquad x_+=\max(x,0).
+\]
+Use the value one for a zeroth power. For the true array of totals
+this inserts one extra factor $\bar f_{Q_i,\lambda_i}$. Its distance
+from one is $O_{a,b}(1/(n\ell))$ by the chord length bound in a cell.
+Since the $L^1(\mu)$ norm on $W$ of each factor difference is at most
+$2(a+b)/n$, the resulting error after summation is $O_{a,b}(1/(n\ell))$.
+
+For any fixed proposed array, $\abs{H_i}\le1$ and $H_i$ depends only
+on the first $i-1$ points. Define
+\[
+ V_i=n\left|\int_W H_i
+          \big(f_{\lambda_i}(X_i)-\bar f_{Q_i,\lambda_i}\big)\dd\mu\right|.
+\]
+By \eqref{eq:fresh}, $\E[V_i\mid X_1,\ldots,X_{i-1}]=o(1)$ uniformly.
+For every fixed $t>0$, boundedness gives
+$\E[\exp(tV_i)\mid X_1,\ldots,X_{i-1}]\le1+o_t(1)$.
+Iteration and Markov's inequality give, for fixed $\zeta>0$,
+\[
+ \Prob\left\{\sum_i V_i>\zeta n\right\}
+       \le \exp(-t\zeta n+o_t(n)).
+\]
+There are $3^n$ colourings and at most
+$(n+1)^{3\ell^{-2}}=\exp(o(n))$ arrays. Take $t\zeta>\log 3$ and
+use the union bound. This permits use of the true array without
+conditioning on any future locations.
+
+Each integrated polynomial is Lipschitz on the two-torus with constant
+bounded by $2a$ in the maximum norm, by telescoping in $z$ and
+integrating the inner-strip indicators. A fixed sufficiently fine
+net proves \eqref{eq:uniform} for each prescribed tolerance. Integrating
+against the corresponding character gives the coefficient assertion.
+\end{proof}
+
+\subsection*{Finding the isolated tuples}
+
+\begin{proof}[Proof of Proposition~\ref{prop:random}]
+With probability tending to one every cell contains at most
+$2n\ell^2$ points. Indeed each count is binomial of mean $n\ell^2$,
+and the exponential upper tail bound followed by a union bound over
+the cells suffices. Work on this event. In the model of independent
+uniform resampling within each $Q_i$, the sum of the point densities
+is at most $2n$ everywhere.
+
+Every subset of size at least $\eta n$ has two groups of at least
+$\kappa n$ points each whose cells have mutual distance at least
+$s>0$ and whose combined cells have diameter at most $r$, for constants
+$\kappa,s$ depending only on $\eta,r$. To see this, partition first
+into a fixed number $J$ of squares of diameter at most $r/2$. Some
+square contains at least $\eta n/J$ chosen points. Subdivide it into
+small squares of a fixed side $v$. A subsquare and its eight neighbours
+contain at most $2n(3v+2\ell)^2$ points, by counting the cells they
+meet. Choose $v$ so small that this is below $\eta n/(2J)$ for large
+$n$. Take a most populated subsquare and then a most populated one
+outside these nine. Both counts are bounded below by a fixed multiple
+of $n$. Enlarging to include their cells preserves separation by
+$s=v/2$ and the diameter bound for large $n$.
+
+Give the two groups colours $1$ and $2$ and all other points colour
+$0$. Take $a=\eps$ and fix $b>a$ so large that
+\begin{equation}\label{eq:guard}
+ \frac{b-a}{2}-\frac{\sqrt2 c}{8s}>\frac c2.
+\end{equation}
+For a given strip parameter in $W$, let $p_i,q_i$ be the respective
+probabilities that the resampled point from $Q_i$ hits the inner and
+outer strips. Set $\lambda_l^*=\sum_{i:\lambda_i=l}p_i$ for $l=1,2$.
+Uniformly on $W$,
+\[
+ \max_i q_i=O_b(1/(n\ell)),\qquad
+ \sum_i q_i\le 2\sqrt2 b.
+\]
+The first bound uses the chord length of a cell, the second the sum
+of the densities and the chord length of the unit square.
+
+In the resampled model the probability of the required pattern is
+bounded below by
+\begin{equation}\label{eq:pattern}
+ c_{b,k}\lambda_1^*(\lambda_2^*)^{k-1}-o(1)
+\end{equation}
+uniformly in the colouring and strip parameter. Indeed, sum over
+sets of distinct indices of the prescribed colours. Each summand
+is the product of their $p_i$ times the probability that all other
+points miss the outer strip. The latter is at least
+$\prod_i(1-q_i)\ge\exp(-2\sum_iq_i)$ for large $n$. In the expansion
+of $(\lambda_2^*)^{k-1}$ the total weight of repeated indices is
+$O_{b,k}(\max_i q_i)$, and each unordered choice of distinct indices
+occurs $(k-1)!$ times.
+
+For any two locations $x,y$ in the square, the $\mu$-measure of
+inner strips containing both is $\gtrsim_a n^{-2}$. Directions with
+$\abs{\theta\cdot(x-y)}\le a/(2n)$ have measure $\gtrsim_a 1/n$,
+and then the available offsets have length at least $a/(2n)$.
+Integrating over the two cells and summing over the two groups gives
+\[
+ \int_W\lambda_1^*\lambda_2^*\dd\mu\gtrsim_a\kappa^2.
+\]
+Since $\int_W\lambda_1^*\dd\mu\le a$, Jensen's inequality for the
+measure with density $\lambda_1^*$ gives a positive uniform lower
+bound on the integral of $\lambda_1^*(\lambda_2^*)^{k-1}$.
+
+The integrated probability in \eqref{eq:pattern} is the coefficient
+of $z_1z_2^{k-1}$ in the integrated product of the cell averages.
+Lemma~\ref{lem:colour} therefore gives, with probability tending to
+one, a positive lower bound for the measure of successful strips in
+the original sample, simultaneously for all the subsets under
+consideration. Each tuple uses two points at distance at least $s$,
+so its set of inner-strip parameters has measure $O_{a,s}(n^{-2})$
+by the angular and offset bounds. This proves the required count.
+
+To check isolation, take $p$ in such a tuple and translate the middle
+line to $p$. All members are now at distance at most $a/n$ from
+this line, and every outside point is at distance at least
+$(b-a)/(2n)$. Rotating as in the definition of isolation adds at most
+$c/(8n)$ to the former distances and subtracts at most
+$\sqrt2 c/(8ns)$ from the latter. Apply \eqref{eq:guard}.
+Finally, applying the count to the whole sample for each arbitrarily
+large fixed $k$ gives divergence in probability.
+\end{proof}
+
+\begin{remark}
+The example also permits separation on the scale $n^{-1/2}$. Partition
+the square into $\lceil\sqrt n\rceil^2$ equal squares. In each take
+the concentric square of half the side length and keep one point
+from it whenever it is occupied. With probability
+tending to one, a positive proportion of these smaller squares are
+occupied. Their occupation indicators have expectations bounded below
+and pairwise nonpositive covariances, as follows by computing the
+probabilities of empty squares. Chebyshev's inequality suffices.
+Every positive-density subset of the retained points still has
+positive density in the original sample, and isolation passes to
+subsets. The two cardinalities are comparable, so the width constants
+can be adjusted by fixed factors.
+\end{remark}
+
+The example satisfies the disjointness of angular intervals for
+the isolated tuples through each point. The unrestricted collection
+of narrow tuples also contains tuples with outside intrusions.
+This is the distinction between finding many witnesses to
+Proposition~\ref{prop:minimal} and imposing the exclusion for every
+narrow tuple, as the occupancy hypothesis requires.
+
+\begin{thebibliography}{9}
+\bibitem{BG}
+K.~Bhowmick and K.~K.~Gottwald,
+\emph{On the Motzkin--Schmidt strip problem},
+\arx{2612.09811v1} (2026), \S6.2.
+\bibitem{Ercan}
+E.~Ercan, \emph{The Motzkin--Schmidt strip problem: sharp inequalities,
+extremal geometry and higher occupancy},
+\href{https://hexagonmath.org/2612.02202v1}{Hexagon 2612.02202v1}
+(2026), \S\S7--8.
+\end{thebibliography}
+\end{document}

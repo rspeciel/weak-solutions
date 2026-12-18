@@ -57,6 +57,11 @@ open here for triaxial ellipsoids.
   relates a construction of bounded spherical harmonics to strip occupancy.
 - [Bourgain’s strip problem](research/bounded-eigenfunctions/bourgain-strips.tex)
   compares minimum width and maximal occupancy, and examines what second moments miss.
+- [Counting sets with bounded strip occupancy](research/bounded-eigenfunctions/2026-12-18-counting-sets-with-bounded-strip-occupancy.tex)
+  develops the angular exclusions in the strip problem above. For fixed $K$,
+  the note gives an exponential upper bound on the number of subsets of the
+  $N\times N$ grid with at most $K$ points in each strip of width $1/N$.
+  Subexponential growth for every fixed $K$ would be equivalent to $B(N)\to\infty$.
 - [The Motzkin–Schmidt strip conjecture](research/bounded-eigenfunctions/motzkin-schmidt.tex)
   has a proposed proof for three points. Even if verified, this would leave
   the cases of four or more points and the general occupancy question open.

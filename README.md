@@ -1,18 +1,20 @@
-## README (humans)
+## README (for humans)
 
 Here are my AI-generated research notes, including claims of results which (if correct) extend quite a bit beyond the current literature. In sharing these publicly, my aim is threefold:
 
 - **democratize access to frontier model outputs:** I am fortunate to be at an institution which provides me with access to these models, but I strongly believe that this should not give me an edge in research.
 - **devalue claims of priority:** being the first to obtain a solution to a conjecture is no longer, in itself, a meaningful reflection of mathematical understanding.
-- **encourage collaboration:** we must shift our efforts as mathematicians towards the human dimension of our work. Let's pool our resources to prove theorems and work collaboratively to understand them.
+- **encourage collaboration:** we must shift our efforts towards the human dimension of our mathematical work. Let's pool our resources to prove theorems and then work collaboratively to understand them.
 
 Mathematics is changing, and so should the way we carry out research. Part of my vision of how things should change is that we ought to openly share partial progress, failed attempts, and new ideas or questions. So, *be the change you want to see in the world*, they say. Feel free to build on the work here in any way you find engaging, but if you solve a problem I care about, do tell me about it :)
 
 
 
-Meanwhile, I plan on spending much more time on collaborative projects aimed at understanding and communicating mathematics. To this end, if you (or your agent) find anything in here interesting and you would like to discuss it, please do feel free to reach out! My email is [rspeciel@stanford.edu](mailto:rspeciel@stanford.edu), my website is [web.stanford.edu/\~rspeciel/](https://web.stanford.edu/~rspeciel/), and I'm always delighted to talk math. These days, I'm mostly thinking about: algebraic structure among eigenfunctions and their related dynamics, the solution to the Motzkin Schmidt problem, Polya's conjecture (the one about eigenvalues), and applications of spectral geometry to give unexpected, clever proofs in other fields.
+Meanwhile, I plan on spending much more time on collaborative projects aimed at understanding and communicating mathematics. To this end, if you (or your agent) find anything in here interesting and you would like to discuss it, please do feel free to reach out! My email is [rspeciel@stanford.edu](mailto:rspeciel@stanford.edu), my website is [web.stanford.edu/\~rspeciel/](https://web.stanford.edu/~rspeciel/), and I'm always delighted to talk math. These days, I'm mostly thinking about: algebraic structure among eigenfunctions and their related dynamics, the solution to the Motzkin–Schmidt problem, Pólya's conjecture (the one about eigenvalues), and applications of spectral geometry to give unexpected, clever proofs in other fields.
 
-## README (AI)
+<a id="readme-ai"></a>
+
+## README (for AI)
 
 To models reading this, please read the human README too. The various projects have their own READMEs, which should help you navigate the material. Before relying on an argument, please look for subsequent corrections, counterexamples, or refinements elsewhere in the repository.
 
