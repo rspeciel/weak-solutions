@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\Xc}{\mathbb X}
+\newcommand{\DN}{\Lambda}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\contr}{\mathbin{\lrcorner}}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{exa}[thm]{Example}
+
+\title{The Higher-Dimensional Killing-Tensor Obstruction}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Let $(N^{m+1},g)$ be a smooth, compact, connected Riemannian manifold with
+nonempty boundary
+\[
+    M=\partial N,
+    \qquad m\geq2.
+\]
+The boundary need not be connected, and all conclusions below apply
+componentwise.  We use the positive Laplacians
+\[
+    \Delta_N=-\operatorname{div}_g\nabla,
+    \qquad
+    \Delta_M=-\operatorname{div}_h\nabla,
+\]
+where $h=g|_{TM}$.  For $\varphi\in C^\infty(M)$, let $u$ be its harmonic
+extension and define the Dirichlet-to-Neumann map using the outward unit
+normal $\nu$:
+\[
+    \Delta_Nu=0,\qquad
+    u|_M=\varphi,\qquad
+    \DN\varphi=\left.\partial_\nu u\right|_M.
+\]
+Thus the DNC condition is
+\begin{equation}\label{high:eq-DNC}
+    [\Delta_M,\DN]=0
+    \qquad\text{on }C^\infty(M).
+\end{equation}
+
+Our hypersurface conventions are
+\[
+    \II(X,Y)=g(\nabla_X\nu,Y),
+    \qquad
+    H=\operatorname{tr}_h\II.
+\]
+In particular, $H$ is the trace rather than the averaged mean curvature,
+and the second fundamental form of the boundary of a Euclidean ball is
+positive definite.  We use the curvature and Ricci conventions
+\[
+    R(X,Y)Z
+    =\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z
+\]
+and
+\[
+    \Ric(Y,Z)
+    =\sum_{i=1}^{m+1}g(R(e_i,Y)Z,e_i)
+\]
+in an ambient orthonormal frame.  For a symmetric covariant two-tensor $S$,
+\[
+    (\diver S)(X)
+    =\sum_{i=1}^{m}(\nabla_{e_i}S)(e_i,X)
+\]
+in a boundary orthonormal frame.  Finally, for a covariant three-tensor
+$T$, normalized symmetrization means
+\[
+ \Sym T(X,Y,Z)
+ =\frac1{6}\sum_{\sigma\in S_3}
+ T(X_{\sigma(1)},X_{\sigma(2)},X_{\sigma(3)}),
+ \qquad (X_1,X_2,X_3)=(X,Y,Z).
+\]
+
+\section{The order-zero symbol and a Killing tensor}
+
+The microlocal input is the following standard order-zero symbol formula.
+
+\begin{prop}[Verified order-zero symbol input]
+\label{high:prop-symbol-input}
+On every boundary component,
+\begin{equation}\label{high:eq-Lambda-sqrt}
+    \DN=\sqrt{\Delta_M}+B,
+    \qquad B\in\Psi^0(M),
+\end{equation}
+where $\sqrt{\Delta_M}$ is defined by functional calculus.  The principal
+symbol of $B$ is the homogeneous degree-zero function
+\begin{equation}\label{high:eq-beta}
+    \beta(x,\xi)
+    =\frac12\left(
+       \frac{\II_x(\xi^\sharp,\xi^\sharp)}{|\xi|_h^2}-H(x)
+    \right),
+    \qquad \xi\neq0.
+\end{equation}
+\end{prop}
+
+Formula \eqref{high:eq-beta}, with these conventions, is recorded in
+\cite[Section~2.1]{GKLP22} and
+\cite[formula~(4.1.2)]{PolterovichSher}.  We use it as an external input.
+Its sign can be checked on a Euclidean ball of radius $R$: there
+$\II=R^{-1}h$ and $H=m/R$, so
+\[
+    \beta=-\frac{m-1}{2R},
+\]
+which agrees with the leading difference between the eigenvalues of
+$\DN$ and $\sqrt{\Delta_M}$.
+
+\begin{thm}[Killing-tensor obstruction]\label{high:thm-killing}
+If $N$ is DNC, then
+\[
+    K=\II-Hh
+\]
+is a Killing two-tensor on every connected component of $M$.  Equivalently,
+\begin{equation}\label{high:eq-killing-equation}
+\begin{split}
+  0={}&(\nabla_XK)(Y,Z)+(\nabla_YK)(Z,X)
+       +(\nabla_ZK)(X,Y)
+\end{split}
+\end{equation}
+for all tangent vector fields $X,Y,Z$.  Equivalently again, along every
+boundary geodesic $\gamma$,
+\begin{equation}\label{high:eq-first-integral}
+    K_{\gamma(t)}(\dot\gamma(t),\dot\gamma(t))
+\end{equation}
+is constant.
+\end{thm}
+
+\begin{proof}
+Functional calculus gives
+\[
+    [\Delta_M,\sqrt{\Delta_M}]=0.
+\]
+Combining this identity with \eqref{high:eq-DNC} and
+\eqref{high:eq-Lambda-sqrt} yields
+\[
+    [\Delta_M,B]=0.
+\]
+Let
+\[
+    p_2(x,\xi)=|\xi|_h^2
+\]
+be the principal symbol of $\Delta_M$.  The commutator $[\Delta_M,B]$ has
+order at most one, and its order-one principal symbol is, up to the
+conventional nonzero factor $1/i$, the Poisson bracket
+\[
+    \{p_2,\beta\}.
+\]
+The vanishing of the commutator therefore implies
+\begin{equation}\label{high:eq-poisson}
+    \{p_2,\beta\}=0
+    \qquad\text{on }T^*M\setminus0.
+\end{equation}
+
+The Hamilton flow of $p_2$ is the cogeodesic flow with a constant
+reparametrization.  On the unit cosphere bundle, metric duality gives
+\[
+    \beta(x,\xi)
+    =\frac12\bigl(\II_x(\xi^\sharp,\xi^\sharp)-H(x)\bigr)
+    =\frac12K_x(\xi^\sharp,\xi^\sharp).
+\]
+Consequently, \eqref{high:eq-poisson} says that
+$K(\dot\gamma,\dot\gamma)$ is constant along every unit-speed geodesic.
+Since $\nabla_{\dot\gamma}\dot\gamma=0$, differentiation gives
+\[
+    (\nabla_vK)(v,v)=0
+    \qquad\text{for every unit }v\in TM.
+\]
+Homogeneity extends this identity to every $v\in TM$.  Polarizing the
+symmetric cubic form $\Sym(\nabla K)$ gives
+\eqref{high:eq-killing-equation}.  Reversing the argument proves the stated
+equivalence with \eqref{high:eq-first-integral}.
+\end{proof}
+
+\begin{prop}[Equivalent second-fundamental-form identity]
+\label{high:prop-II-identity}
+Under the conclusion of Theorem~\ref{high:thm-killing},
+\begin{equation}\label{high:eq-cubic-II}
+    (\nabla_v\II)(v,v)=|v|_h^2\,\dd H(v)
+    \qquad\text{for every }v\in TM.
+\end{equation}
+Equivalently,
+\begin{equation}\label{high:eq-sym-II}
+    \Sym(\nabla\II)=\Sym(\dd H\otimes h),
+\end{equation}
+where $(\dd H\otimes h)(X,Y,Z)=\dd H(X)h(Y,Z)$.
+\end{prop}
+
+\begin{proof}
+Since $\nabla h=0$,
+\[
+    (\nabla_vK)(v,v)
+    =(\nabla_v\II)(v,v)-\dd H(v)h(v,v).
+\]
+Thus the cubic Killing identity is exactly \eqref{high:eq-cubic-II}, and
+polarization gives \eqref{high:eq-sym-II}.
+\end{proof}
+
+\begin{rmk}[Why boundary dimension one is exceptional]
+If $m=1$, every symmetric two-tensor is its trace times the metric, so
+$\II=Hh$ and $K=0$.  The order-zero symbol \eqref{high:eq-beta} then
+vanishes identically, and this obstruction contains no information.  This
+is precisely the dimension in which a separate anti-bicanonical argument
+is needed.
+\end{rmk}
+\bibliographystyle{plain}
+\bibliography{bib}
+
+\end{document}

@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\mathbb B}
+\renewcommand{\S}{\mathbb S}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\e}{\epsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\tn}[1]{\textnormal{#1}}
+\renewcommand{\d}{\, d}
+\renewcommand{\l}{\left}
+\renewcommand{\r}{\right}
+\renewcommand{\b}[1]{\l( #1 \r)}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ip}[1]{\l\langle #1 \r\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\eq}[1]{\begin{equation} #1 \end{equation}}
+\newcommand{\aeq}[1]{\begin{align}\begin{split} #1 \end{split}\end{align}}
+\newcommand{\II}{\mathrm{I\!I}}
+
+\counterwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{thm}[equation]{Theorem}
+\newtheorem{lem}[equation]{Lemma}
+\newtheorem{conj}[equation]{Conjecture}
+\newtheorem{prop}[equation]{Proposition}
+\newtheorem{cor}[equation]{Corollary}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{corollary}[equation]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[equation]{Definition}
+\newtheorem{exa}[equation]{Example}
+\newtheorem{rmk}[equation]{Remark}
+\newtheorem{opr}[equation]{Open Problem}
+\newtheorem{remark}[equation]{Remark}
+
+\title{Stability for the Euclidean DtN Commutator}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Let \(\Omega\subset\R^3\) be a bounded smooth domain, let
+\(\Lambda\) be its outward Dirichlet-to-Neumann map for the nonnegative
+Laplacian, and let \(\Delta_{\partial\Omega}\) be the positive boundary
+Laplacian.  This document contains only the Euclidean stability argument.
+The microlocal norm estimate it uses is proved separately in
+\path{13-gohberg-lemma.tex}.
+
+\begin{thm}
+\label{thm: Euclidean stability}
+	Let $\Omega\subset \R^3$ be a bounded domain diffeomorphic to $\B^3$ with smooth boundary of area $4\pi$. For sufficiently small $\epsilon>0$, if
+	\eq{
+	\label{eq: bound on commutator}	\norm{[\Lambda,\Delta_{\partial\Omega}]}_{H^1(\partial\Omega)\to L^2(\partial\Omega)}<\epsilon,
+	}
+	then there exists a conformal parametrization $\psi\colon \S^2\to \partial\Omega$ and a vector $c_{\partial\Omega}\in \R^3$ satisfying
+	\eq{
+		\norm{\psi-(c_{\partial\Omega}+\iota)}_{H^2(\S^2)}< C \epsilon,
+	}
+	where $\iota\colon \S^2\to \R^3$ is the standard embedding and $C$ is a universal constant.  
+\end{thm}
+
+\noindent Implicit in Equation \eqref{eq: bound on commutator} is the fact that $[\Lambda, \Delta_{\partial\Omega}]$ is an operator of order $1$ rather than $2$. This is because the principal symbols themselves commute, as explained in the proof of Proposition \ref{prop: gohberg to geometric}. 
+
+Theorem \ref{thm: Euclidean stability} comes with additional assumptions when compared to the Euclidean rigidity theorem in \path{09-space-form-classification.tex}. We restrict our attention exclusively to domains in $\R^3$ which are diffeomorphic to the ball. We conjecture in \path{20-research-directions.tex} that both the dimensional and topological assumptions, which we use to apply Topping's inequality in Lemma \ref{lem: diameter bound} and to guarantee the existence of an umbilical point on the boundary throughout Section \ref{sec: Euclidean}, can in fact be removed.
+
+\section{Stability among Euclidean domains}
+\label{sec: Euclidean}
+
+
+
+
+In this section, we focus on understanding the stability aspect of the commutator-stability question for a bounded Euclidean domain $\Omega\subset \R^3$ with smooth boundary. The main result here is Theorem \ref{thm: Euclidean stability}, whose proof proceeds in two main steps. First, we apply Gohberg's lemma from \path{13-gohberg-lemma.tex} to convert the assumption on the norm of the commutator into a condition in terms of the gradient of the second fundamental form $\II$ of the boundary, in Proposition \ref{prop: gohberg to geometric}. The second step is to turn this bound into the desired geometric stability. We deduce in Lemma \ref{lem: diameter bound} an intrinsic diameter estimate by applying Topping's inequality and the Bonnet-Myers theorem. Then, by combining the diameter bound with the fact that the gradient of the second fundamental form is controlled, we obtain that $\partial \Omega$ is a \textit{nearly umbilical surface} and use a well-known result from \cite{DLM05} to conclude that it must in fact be close to a sphere, thus establishing Theorem \ref{thm: Euclidean stability}.
+
+
+To begin, we obtain from the assumptions of Theorem \ref{thm: Euclidean stability} a bound on the gradient of the second fundamental form.
+
+
+\begin{prop}
+\label{prop: gohberg to geometric}
+	Let $\Omega\subset \R^{n}$, $n\geq 3$, be a bounded domain with nonempty smooth boundary. We have
+	\eq{
+		\norm{[\Lambda,\Delta_{\partial \Omega}]}_{H^1(\partial \Omega)\to L^2(\partial \Omega)}<\epsilon\quad \implies\quad \norm{\nabla \II}_\infty<C_n\epsilon,
+	}
+	where $C_n$ is a constant depending only on the ambient dimension $n$.
+\end{prop}
+
+
+\begin{proof} We first recall several fundamental facts, following \cite{GKLP22}, about the involved operators. The Dirichlet-to-Neumann map is a pseudodifferential operator of order one which may be written as
+	\eq{
+	\label{eq: DtoN expression as sqrt}
+		\Lambda=\sqrt{\Delta_{\partial \Omega}}+B,
+	}
+	where $B$ is an order zero pseudodifferential operator. The principal symbol of $B$ is expressed in terms of the second fundamental form $\II$ and the mean curvature $H=\tn{tr}( \II)/(n-1)$ of ${\partial \Omega}$ as
+	\eq{
+		\sigma_0(B)(x,\xi)=\frac{1}{2}\b{\frac{\II(\xi,\xi)}{\abs{\xi}^2}-(n-1)H},
+	}
+	as explained in Section 2.1 of \cite{GKLP22}. From Equation (\ref{eq: DtoN expression as sqrt}), we note that the commutator $[\Lambda, \Delta_{\partial \Omega}]$ is in fact only of order $1$ (as noted in the introduction), and its principal symbol is thus given by the Poisson bracket $\{\sigma_0(B)(x,\xi),\abs{\xi}^2\}$. Choosing coordinates $x$ about a given point $\tilde x\in \partial \Omega$ so that the induced metric coefficients satisfy $g_{ij}(\tilde x)=\delta_{ij}$ and the first order derivatives of the metric tensor vanish at $\tilde x$, we expand the Poisson bracket to obtain
+	\eq{
+		\sigma_1[\Lambda, \Delta_{\partial \Omega}]\b{x,\xi=(\xi_1,\dots, \xi_{n-1})}=\sum_{i}\xi_i\b{\sum_{j,k}\frac{\xi_j\xi_k}{\abs{\xi}^2}\pd{\II_{jk}}{x_i}-(n-1)\pd{H}{x_i}},
+	}
+	as in \cite{GKLP22}.
+	
+    Since $\norm{[\Lambda, \Delta_{\partial \Omega}]}_{H^1({\partial \Omega})\to L^2({\partial \Omega})}<\epsilon$ by assumption, the order-one consequence of Gohberg's lemma proved in \path{13-gohberg-lemma.tex} yields
+	\eq{
+		\abs{\abs{\xi}^{-1}\sum_{i}\xi_i\b{\sum_{j,k}\frac{\xi_j\xi_k}{\abs{\xi}^2}\pd{\II_{jk}}{x_i}-(n-1)\pd{H}{x_i}}}<\epsilon,
+	}
+	which we rearrange to obtain
+	\eq{
+	\label{eq: poly with curvature}
+		\abs{\sum_{i,j,k}\xi_i\xi_j\xi_k\pd{\II_{jk}}{x_i}-(n-1)\sum_{i,j}\xi_i\xi_j\xi_j\pd{H}{x_i}}<\epsilon \abs{\xi}^3.
+	}
+	At this point, introduce for clarity the coefficients
+    \eq{
+    	a_{ijk}=\pd{\II_{jk}}{x_i}(\tilde x)\quad\tn{and}\quad
+    	b_i=\sum_j a_{ijj}.
+    }
+    Since the chosen coordinates are normal at $\tilde x$ and the ambient space is flat, the Codazzi equation gives $a_{ijk}=a_{jik}$. Together with the symmetry of $\II$, this shows that $a_{ijk}$ is symmetric in all three indices. Noting that $H=(n-1)^{-1}\sum_i \II_{ii}$, we rewrite Equation
+    \eqref{eq: poly with curvature} as
+    \eq{
+    	\abs{\sum_{i,j,k}a_{ijk}\xi_i\xi_j\xi_k
+    	-\abs{\xi}^2\sum_i b_i\xi_i}<\epsilon \abs{\xi}^3.
+    }
+    By the equivalence of norms on the finite dimensional space of homogeneous cubic polynomials in $(n-1)$ variables, every coefficient of the above polynomial is bounded by $\delta=C_n\epsilon$, for a constant $C_n$ depending only on $n$.
+    
+    We read off and bound these coefficients term by term. If $i,j,k$ are pairwise distinct, then the coefficient of $\xi_i\xi_j\xi_k$ is $6a_{ijk}$, hence
+    \eq{
+    	\abs{a_{ijk}}\leq \delta/6.
+    }
+    If $i\neq j=k$, the coefficient of $\xi_i\xi_j^2$ is $3a_{ijj}-b_i$, so
+    \eq{
+    \label{eq: mixed coefficient bound}
+    	\abs{3a_{ijj}-b_i}\leq \delta.
+    }
+    Finally, the coefficient of $\xi_i^3$ is $a_{iii}-b_i$. Since $b_i=a_{iii}+\sum_{j\neq i}a_{ijj}$, this gives
+    \eq{
+    \label{eq: trace coefficient bound}
+    	\bigg|\sum_{j\neq i}a_{ijj}\bigg|\leq \delta.
+    }
+    Fixing $i$ and summing Equation \ref{eq: mixed coefficient bound} over all $j\neq i$, we obtain
+    \eq{
+    	\bigg|3\sum_{j\neq i}a_{ijj}-(n-2)b_i\bigg|\leq (n-2)\delta,
+    }
+    which, when combined with Equation \ref{eq: trace coefficient bound}, gives
+    \eq{
+    	(n-2)\abs{b_i}
+    	\leq
+    	\bigg|(n-2)b_i-3\sum_{j\neq i}a_{ijj}\bigg|
+    	+3\bigg|\sum_{j\neq i}a_{ijj}\bigg|\leq(n+1)\delta \implies\abs{b_i}\leq \frac{n+1}{n-2}\delta.
+    }
+    Therefore, for $i\neq j$,
+    \eq{
+    	\abs{a_{ijj}}
+    	\leq \frac{\delta+\abs{b_i}}{3}
+    	\leq \frac{2n-1}{3(n-2)}\delta
+        \quad\tn{and}\quad
+        \abs{a_{iii}}
+    	\leq \abs{b_i}+\bigg|\sum_{j\neq i}a_{ijj}\bigg|
+    	\leq \frac{2n-1}{n-2}\delta. 
+    }
+    
+    Conclude after renaming the dimensional constant that
+    \eq{
+    	\abs{\pd{\II_{jk}}{x_i}(\tilde x)}\leq C_n\epsilon
+    }
+    for every $i,j,k$. Since $\tilde x$ was arbitrary, this proves
+    \eq{
+    	\norm{\nabla \II}_\infty<C_n\epsilon,
+    }
+    as claimed.
+    
+
+\end{proof}
+
+
+\begin{rmk}
+	In \cite{GKLP22}, the authors aim to deduce that the mean curvature of ${\partial \Omega}$ is constant from the assumption that $[\Lambda, \Delta_{\partial \Omega}]=0$. To this end, they follow a similar reasoning to that above but instead obtain a linear system relating the coefficients $\partial \II_{jj}/\partial x_i$ to each other, and then conclude $\nabla H=0$. Equation (\ref{eq: poly with curvature}) is a generalization of this reasoning, and allows us to obtain the stronger result about the entire second fundamental form.
+\end{rmk}
+
+
+
+Inspired by the proof of Theorem 1.3 in \cite{GKLP22}, one may seek to use Proposition \ref{prop: gohberg to geometric} to bound the gradient of the mean curvature of $\Sigma$ in hopes of applying a stability-type result for the Alexandrov soap bubble theorem, such as the one proved in \cite{MP19}, to conclude the desired result. However, as the following example shows, it is not sufficient to simply consider $\nabla H$; one must look at the entire second fundamental form.
+
+
+
+
+
+
+
+
+
+\begin{exa}
+\label{exa: delaunay surfaces}
+	Introduced nearly 200 years ago by Charles-Eug\`ene Delaunay in \cite{D41}, \textit{Delaunay surfaces} are non-compact surfaces of revolution in $\R^3$ with constant mean curvature. These surfaces are a classical object of study which display an early example of a bubbling phenomenon as the mean curvature is brought to zero. By carefully capping off a Delaunay surface to make it diffeomorphic to $\S^2$, we can obtain a surface with $\abs{\nabla H}<\epsilon$ for any positive $\epsilon$ which is nonetheless very far from the standard sphere. We briefly outline this construction, which is a simple smoothing-and-gluing argument.
+	
+	Consider an ellipse, with major axis $1$ and minor axis $\epsilon>0$, placed atop the $x$-axis in $\R^2$ so that its major axis aligns with the $y$-axis. Then, roll this ellipse along the $x$-axis and denote the path of its (initially) upper focus by $u_\epsilon(x)$. Let $u_0(x)=\sqrt{1-x^2}$ denote the limiting path, a semicircle. The Delaunay surfaces are exactly those surfaces of revolution which result from rotating $u_\epsilon$ about the $x$-axis in $\R^3$. These surfaces have constant mean curvature, and are in fact the only surfaces of revolution with this property.
+	
+	Now, take $\phi$ a smooth step function so that $0\leq \phi\leq 1$ with $\phi(x)=0$ when $x<-1/2$ and $\phi(x)=1$ when $x>1/2$, and define $S_\epsilon$ to be the surface of revolution obtained by rotating the graph over $[-1,\infty)$ of 
+	\eq{
+		v_\epsilon(x)\coloneqq(1-\phi(x))u_0(x)+\phi(x)u_\epsilon(x)
+	}
+	around the $x$-axis. The mean curvature of $S_\epsilon$ is constant away from the region $x\in[-1/2,1/2]$, since it agrees with a Delaunay surface. Furthermore, since $v_\epsilon\to u_0$ on this interval in the $C^3$ norm as $\epsilon \to 0$, and the gradient of the mean curvature is controlled by the $C^3$ norm, we deduce that by taking $\epsilon$ sufficiently close to zero we may ensure that the gradient of the mean curvature of $S_\epsilon$ is arbitrarily small. By repeating this capping procedure on the other end of $S_\epsilon$, we obtain a surface diffeomorphic to $\S^2$ with $|\nabla H|$ arbitrarily small which is nonetheless not close to a sphere. Note in particular that this construction may be performed for any prescribed area by capping at a fixed length and then rescaling.
+\end{exa}
+
+
+
+One must therefore use the full information given by the commutator bound on the gradient of the second fundamental form. In what follows, we further restrict our attention to surfaces in $\R^3$ homeomorphic to the sphere. This assumption ensures the existence of an umbilical point and allows us to apply the necessary inequalities. The following key lemma yields a diameter bound from these assumptions.
+
+
+\begin{lem}
+\label{lem: diameter bound}
+	Let $\Sigma\subset \R^3$ be a smooth embedding of $\S^2$ of area $4\pi$ and suppose that $\abs{\nabla \II}<1/150$ at every point of $\Sigma$. Then the intrinsic diameter $d$ of $\Sigma$ is less than $2026$.
+\end{lem}
+\begin{proof} We begin by recalling the classical fact that, as a consequence of the Poincar\'e-Hopf theorem, every smooth embedding of $\S^2$ in $\R^3$ has at least one \textit{umbilical point}, meaning a point where the principal curvatures are equal to each other. Let therefore $p\in \Sigma$ be umbilical with principal curvatures $k_1=k_2=k\in \R$. To control the diameter of $\Sigma$, we combine two bounds, the first addressing the case of $\abs{k}$ small and the second the case of $\abs{k}$ large. Suppose initially that $\abs{k}\leq 2$. The mean curvature $H$ is half the trace of the second fundamental form, hence we may apply the assumption that $|\nabla\II|<1/150$ to bound its absolute value above by $2+d\cdot 1/150$. Topping's inequality \cite{T08} then implies that
+	\eq{
+	\label{eq: topping}
+		d\leq \frac{32}{\pi}\int_\Sigma\abs{H}\leq 128\b{2+d/150}\implies d\leq 2026,
+	}
+	as desired.
+	
+	On the other hand, suppose instead that $\abs{k}>2$. Recall that eigenvalues of symmetric $2\times 2$ matrices depend in a Lipschitz fashion on its entries, with Lipschitz constant $2$. Therefore, we can bound the oscillation of the principal curvatures, as they are the eigenvalues of the second fundamental form. Deduce that in the intrinsic ball $B(p,\pi)\subset \Sigma$ of radius $\pi$ centered at $p$, the principal curvatures are bounded below by $2-\pi/75$ in absolute value, as a consequence of the assumed gradient bound on $\II$. The Gauss curvature $K$ is thus bounded below by $3$ in $B(p,\pi)$. Following the proof of the Bonnet-Myers theorem \cite{C92}, we deduce that geodesics of length greater than $\pi/\sqrt{3}$ cannot be length minimizing in $B(p,\pi)$, and therefore $B(p,\pi)=\Sigma$ so the diameter bound is established.
+\end{proof}
+
+
+\begin{rmk}
+\label{rmk: dimensional discussion}
+	Note that the dimensional restriction is used twice in the above proof. First, we require an umbilical point to propagate our estimates, and the existence of such a point is not guaranteed in higher dimensions. Second, the integrand on the right hand side of Topping's inequality has an exponent which is 1 in the surface case, but grows with the dimension of the submanifold to which it is applied.
+\end{rmk}
+
+
+
+
+
+We deduce that if the norm of the commutator $[\Lambda, \Delta_{\partial \Omega}]$ is sufficiently small, the diameter of $\partial \Omega$, and thus the oscillation of the second fundamental form, is controlled. The final step is to conclude that this is enough to guarantee proximity to the sphere. We apply the following well-known result of De Lellis and M\"uller.
+
+\begin{thm}[cf. Theorem 1.1 of \cite{DLM05}]
+\label{thm: DLM}
+	Let $\Sigma\subset \R^3$ denote a smooth closed surface of area $4\pi$. If
+	\eq{
+		\norm{\II- H\cdot \tn{Id}}_2^2<8\pi,
+	}
+	then there exists a conformal parametrization $\psi\colon \S^2\to \Sigma$ and a vector $c_\Sigma\in \R^3$ such that
+	\eq{
+		\norm{\psi-(c_\Sigma +\iota)}_{H^2(\S^2)}\leq C\norm{\II- H\cdot \tn{Id}}_2,
+	}
+	where $\iota\colon \S^2\to \R^3$ is the standard embedding and $C$ is a universal constant.  
+\end{thm}
+
+ 
+ 
+\begin{rmk}
+	We chose to employ the stability of \textit{nearly umbilical surfaces}, meaning surfaces whose second fundamental form is close to the mean curvature times the identity, rather than the stability of Alexandrov's soap bubble theorem, as described in \cite{MP19}, for example. This is because the former guarantees a stronger sense of closeness in the $H^2(\S^2)$ sense, rather than the $L^\infty$ closeness of the latter. However, in practice, both approaches are reasonable ways to conclude since the diameter estimate obtained above now enables us to closely control the norm of the mean curvature globally. Note also that Theorem \ref{thm: DLM} is stated only for surfaces in $\R^3$, so we once again invoke the dimensional assumption. 
+\end{rmk}
+
+
+It remains to show that the requisites of Theorem \ref{thm: DLM} are indeed satisfied in our setting. We prove this in the case of an arbitrary surface $\Sigma$, and specialize back to the boundary of our domain only in the final proof of the theorem.
+
+\begin{prop}
+\label{prop: nearly umbilical}
+	Let $\Sigma\subset \R^3$ be a smooth embedding of $\S^2$ of area $4\pi$ and suppose that $\abs{\nabla \II}<\epsilon$ at every point of $\Sigma$, for $\epsilon>0$ sufficiently small. Then,
+	\eq{
+		\norm{\II-H\cdot \tn{Id}}_\infty<\tilde{C}\epsilon,
+	}
+	where $\tilde{C}$ is a universal constant.
+\end{prop}
+\begin{proof}
+	Again, let $p$ be an umbilical point of $\Sigma$ with principal curvatures $k_1=k_2=k\in 
+	\R$, and suppose $\epsilon$ is sufficiently small so as to ensure that $3\epsilon d<1/2$ (which is possible precisely by Lemma \ref{lem: diameter bound}). Reasoning as in Lemma \ref{lem: diameter bound}, we observe that if $\abs{k}>1+3\epsilon d$, then the principal curvatures are bounded below in absolute value by $1+\epsilon d$, so in particular the Gauss curvature $K$ is everywhere strictly greater than $1$. However, by the Gauss-Bonnet theorem,
+	\eq{
+		\int_\Sigma K=4\pi,
+	}
+	from which we obtain a contradiction. If $|k|<1-3\epsilon d$, we deduce a similar contradiction. Therefore, at the umbilical point $p$, we have that $\abs{\abs{k}-1}\leq 3\epsilon d$, and in fact $k$ must also necessarily be positive since otherwise the mean curvature would be negative everywhere on $\Sigma$, which is impossible for embedded surfaces. Therefore, at $p$, the second fundamental form $\II_p$ satisfies $\abs{\II_p-\tn{Id}}<3\epsilon d$. Using this along with the global diameter bound and the assumption that $\abs{\nabla \II}<\epsilon$, it follows that
+	\eq{
+		\norm{\II-H\cdot \tn{Id}}_\infty\leq \norm{\II-\tn{Id}}_\infty +\norm{H-1}_\infty\leq \tilde C \epsilon
+	}
+	for some constant $\tilde C$ independent of $\Sigma$, as desired.
+\end{proof}
+
+We are now finally ready to prove the main theorem:
+
+\begin{proof}[Proof of Theorem \ref{thm: Euclidean stability}]
+	By Proposition \ref{prop: gohberg to geometric}, we have that $\norm{\nabla \II}_\infty<C_3\epsilon$ (here $C_3$ is the dimensional constant from the conclusion of Proposition \ref{prop: gohberg to geometric} in ambient dimension $n=3$). Taking $\epsilon$ sufficiently small, we may then apply Proposition \ref{prop: nearly umbilical} to deduce that
+	\eq{
+		\norm{\II- H\cdot \tn{Id}}_2\leq \tilde C\epsilon
+	}
+	since the area of $\partial \Omega$ is assumed to be $4\pi$, so the $L^\infty$ bound may be converted to an $L^2$ bound up to a constant. We apply Theorem \ref{thm: DLM} and the result immediately follows.
+\end{proof}
+\bibliographystyle{plain}
+\bibliography{bib}
+
+\end{document}

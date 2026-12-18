@@ -1,0 +1,807 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage[left=1in,right=1in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Open problem}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{obstruction}[theorem]{Obstruction}
+\newcommand{\R}{\mathbb R}
+\newcommand{\La}{\Lambda}
+\newcommand{\pa}{\partial}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\title{10. Conformal Calder\'on on an Arbitrary Smooth Background:\\
+Positive Defects, Finite Harmonic Frames, and a Proof Attempt}
+\author{}
+\date{September 4, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We attempt to prove uniqueness of a smooth conformal factor from the
+full zero-frequency Dirichlet-to-Neumann map on an arbitrary smooth
+compact connected Riemannian manifold of dimension at least three.
+No transversally anisotropic structure, analyticity, convexity, or
+perturbative assumption is imposed on the background.
+The attempt develops two positive-defect mechanisms.  A finite family
+of background harmonic functions gives an exact conductivity defect
+and a quantitative estimate: its boundary response, together with
+one specified interior weighted moment, controls the entire scalar
+conductivity.  An explicit smooth radial family shows that the
+finite boundary responses alone do not determine that moment.
+In the Schr\"odinger formulation, a nonzero invisible potential forces a compact,
+strictly positive, infinite-rank harmonic compression, and a DN fiber
+in the coercive potential class has no three collinear points.
+These assertions are proved.  Recovering the missing interior
+information from the single full DN map is unresolved; in particular,
+this document does not prove unrestricted conformal uniqueness.
+\end{abstract}
+\tableofcontents
+
+\section{The target and the scope of the attempt}
+
+Let $(M,g)$ be a smooth compact connected Riemannian manifold with
+nonempty smooth boundary, $n=\dim M\geq3$.  Smoothness includes the
+boundary.  The known metric is $g$, the boundary identification is
+pointwise, and the unknown is $w\in C^\infty(M)$, $w>0$.  We seek
+\begin{equation}\label{eq:target}
+ \La_{w^{4/(n-2)}g}=\La_g\quad\Longrightarrow\quad w=1.
+\end{equation}
+Here the maps are geometric normal-derivative maps, with all boundary
+values and all measurements available, at frequency zero.  We use
+$\Delta_g=\diver_g\nabla_g$, so $-\Delta_g$ is positive on
+$H^1_0(M)$.  Functions and bilinear forms are real unless stated
+otherwise.  Integrals without a displayed measure use $dV_g$.
+No orientability assumption is needed: volume and boundary measures
+are densities.
+
+The unrestricted problem is open in the references below.  In particular, \cite[Questions 1.1--1.2]{LSStone}
+formulates the corresponding arbitrary-manifold two-solution and
+two-harmonic-function completeness problems as open.  Its
+Theorems 1.3 and 1.6 require, respectively, a holomorphically separable
+K\"ahler background or CTA geometry with at least four solution
+factors.  Neither supplies the implication \eqref{eq:target}.
+The arbitrary-metric result \cite[Theorem 1.1]{Yi} uses the DN maps
+for an open family of small magnetic perturbations.  Those interior
+perturbations are additional data, unavailable here.
+
+Note~04 gives the conformal reduction, monotonicity and virtual
+harmonic measurements.  Note~05 studies compatibility of invisible
+branches.  Here we ask how much the positive remainders determine.
+
+\section{Reduction and the first scalar obstruction}
+
+Set $\widehat g=w^{4/(n-2)}g$ and $\gamma=w^2$.  The conformal energy
+identity is
+\begin{equation}\label{eq:conformal-energy}
+ \int_M |du|_{\widehat g}^2\,dV_{\widehat g}
+ =\int_M\gamma |du|_g^2\,dV_g.
+\end{equation}
+Consequently, $\widehat g$-harmonic functions solve
+$\diver_g(\gamma\nabla_g u)=0$.  Define the conductivity flux map
+\[
+ \La_\gamma f=\gamma\pa_{\nu_g}v_f\big|_{\pa M},
+ \qquad \diver_g(\gamma\nabla_g v_f)=0,
+ \qquad v_f|_{\pa M}=f.
+\]
+Thus $\La_1=\La_g$.  Before normalizing the boundary,
+$\La_\gamma=w^{2+2/(n-2)}\La_{\widehat g}$ on $\pa M$.
+
+Write $\La_q^{\mathrm S}$ for the Schr\"odinger DN map of
+\begin{equation}\label{eq:q}
+ q=w^{-1}\Delta_gw,\qquad P_q=-\Delta_g+q.
+\end{equation}
+By the boundary-symbol calculation and conformal change in Note~04,
+equality of the geometric DN maps in \eqref{eq:target} implies
+\begin{equation}\label{eq:normalization}
+ w=1,\quad \pa_{\nu_g}w=0\quad\hbox{on }\pa M,
+ \qquad \La_\gamma=\La_1,
+ \qquad \La_q^{\mathrm S}=\La_0^{\mathrm S}.
+\end{equation}
+These boundary-symbol facts are the usual local elliptic
+factorization facts; see \cite[Lemma 8.6 and (8.5)--(8.7)]{DKSU}.
+No assertion of equality in an open boundary collar is being made.
+
+The Dirichlet realization of $P_q$ is coercive.  Indeed, for
+$z\in H^1_0(M)$,
+\begin{equation}\label{eq:ground}
+ a_q(z,z):=\int_M(|dz|^2+qz^2)
+ =\int_M w^2\left|d\left(\frac zw\right)\right|^2.
+\end{equation}
+This follows by expansion and integration by parts; the boundary
+term vanishes because $z=0$.  Multiplication by $w$ and $w^{-1}$
+is bounded on $H^1_0$, and $w$ is bounded above and below by positive
+constants.  Poincar\'e's inequality therefore gives coercivity, rather
+than merely absence of a zero eigenvalue.
+
+Finally, integration of
+$q=\Delta_g\log w+|d\log w|^2$ gives the existing useful identity
+\begin{equation}\label{eq:mean-q}
+ \int_Mq=\int_M|d\log w|^2.
+\end{equation}
+The zero normal derivative in \eqref{eq:normalization} is essential.
+Proving that the DN data force the left side to be nonpositive would
+solve the problem.  The following sections try to expose the missing
+information through different, exact positive remainders.
+
+\section{A finite harmonic frame on every background}
+
+\begin{lemma}[Finite harmonic frame]\label{lem:frame}
+There exist real functions $u_1,\ldots,u_N\in C^\infty(M)$,
+$\Delta_g u_i=0$, such that $\{du_i(x)\}_{i=1}^N$ spans $T_x^*M$
+for every $x\in M$.  In particular,
+\begin{equation}\label{eq:frame}
+ \sum_{i=1}^N\ip{\xi}{du_i(x)}_g^2\geq\kappa|\xi|_g^2,
+ \qquad S:=\sum_{i=1}^N|du_i|_g^2>0
+\end{equation}
+for some $\kappa>0$, uniformly on $M$.
+\end{lemma}
+
+\begin{proof}
+At any interior point, differentials of global harmonic functions
+span the cotangent space.  This is the harmonic covector separation
+result of \cite[Proposition 2.2(b)]{LLS}; its input is elliptic unique
+continuation and Runge approximation, not CTA geometry.
+At a boundary point choose $n-1$ smooth boundary values with
+independent tangential differentials.  Their harmonic extensions
+retain those tangential differentials.  Choose also nonnegative
+smooth boundary data which vanish near that point but are not
+identically zero.  The harmonic extension is positive in the interior,
+and the Hopf lemma gives a nonzero normal derivative at the point,
+while its tangential derivatives there vanish.  These $n$ covectors
+therefore span.  Spanning persists in a neighborhood.  A finite
+subcover of compact $M$ gives a finite family.  The least eigenvalue
+of its smooth positive frame operator has a positive minimum.
+\end{proof}
+
+Fix this family throughout, and write $f_i=u_i|_{\pa M}$ and
+$A=\int_M S>0$.  It depends only on the known background.  It is
+not necessary for $U=(u_1,\ldots,u_N)$ to be injective, and neither
+$N=n$ nor global harmonic coordinates are assumed.
+
+\subsection{The exact defect}
+
+For an arbitrary positive smooth $\gamma$, let $v_i$ be its
+conductivity solution with boundary value $f_i$, and set
+\[
+ h=\gamma-1,\qquad \eta_i=v_i-u_i\in H^1_0(M).
+\]
+Define the three scalars
+\begin{align}
+ m&=\int_M hS,\label{eq:m}\\
+ D&=\sum_{i=1}^N\ip{(\La_\gamma-\La_1)f_i}{f_i}_{\pa M},
+ \label{eq:D}\\
+ K&=\sum_{i=1}^N\int_M\gamma|d\eta_i|^2.\label{eq:K}
+\end{align}
+Boundary pairings use the fixed measure $dS_g$, or its Sobolev
+duality extension.
+
+\begin{proposition}[Conductivity defect identity]\label{prop:defect}
+For every smooth positive $\gamma$,
+\begin{equation}\label{eq:identity}
+ \boxed{\quad D=m-K,\qquad K\geq0.\quad}
+\end{equation}
+More generally, the corresponding bilinear identity holds for every
+pair of background harmonic functions.
+\end{proposition}
+
+\begin{proof}
+The weak equation for $v_i$ gives
+$\int\gamma\ip{dv_i}{d\eta_i}=0$.  Since $u_i=v_i-\eta_i$,
+\[
+ \int_M\gamma|du_i|^2
+ =\int_M\gamma|dv_i|^2+\int_M\gamma|d\eta_i|^2.
+\]
+Subtract $\int|du_i|^2=\ip{\La_1f_i}{f_i}$ and use
+$\int\gamma|dv_i|^2=\ip{\La_\gamma f_i}{f_i}$.
+Summation gives \eqref{eq:identity}; polarization gives the
+bilinear version.
+\end{proof}
+
+\subsection{The defect controls the whole conductivity}
+
+Use $H^{-1}(M)=(H^1_0(M))^*$ and its vector-valued analogue.
+We use the standard Ne\v{c}as inequality on a connected smooth compact
+manifold with boundary:
+\begin{equation}\label{eq:necas}
+ \norm{b-\overline b}_{L^2}
+ \leq C_g\norm{db}_{H^{-1}},\qquad
+ \overline b=\frac1{\operatorname{Vol}_g(M)}\int_M b.
+\end{equation}
+One formulation of its usual proof is the bounded right inverse of
+divergence: for each mean-zero $b\in L^2$, choose
+$X\in H^1_0(TM)$ with $\diver_gX=b$ and
+$\norm X_{H^1}\leq C\norm b_{L^2}$.  Integration by parts then
+proves \eqref{eq:necas}.  The divergence construction on smooth
+manifolds follows from its local construction on coordinate balls
+and boundary half-balls, a finite partition of unity, and transfer
+of the finitely many local means through overlapping charts.
+For the Euclidean right inverse on a domain star-shaped with respect
+to a ball, including balls and half-balls, see
+\cite[Theorem 3.2 and (1.1)--(1.3)]{Duran}.  To spell out the
+manifold adaptation, take a finite connected chart cover and first
+decompose $b$ by a subordinate partition of unity.  Choose a spanning
+tree of the overlap graph and a fixed smooth bump of integral $1$
+in each selected overlap.  Transfer each leaf's mean to its parent
+by subtracting the corresponding multiple of this bump on the leaf
+and adding it on the parent.  Iteration gives
+$b=\sum_j b_j$, where each $b_j$ is supported in its chart and has
+zero Riemannian mean; all resulting $L^2$ bounds involve only this
+fixed finite cover.
+
+In a chart with $dV_g=\rho_j\,dx$, solve
+$\diver Y_j=\rho_j b_j$ by the Euclidean construction and put
+$X_j=\rho_j^{-1}Y_j$ in coordinate components.  Then
+$\diver_gX_j=b_j$, with zero trace on the chart domain and the
+required $H^1$ bound.  Extend by zero and sum.  Smooth positive
+coordinate densities preserve the estimates.  This proves the
+stated manifold right inverse, including for nonorientable $M$.
+Thus \eqref{eq:necas} is a Sobolev estimate, not an inverse-problem
+assumption.
+
+\begin{theorem}[Quantitative finite-frame estimate]\label{thm:estimate}
+Fix $g$ and the frame above.  For every smooth conductivity with
+$0<\gamma\leq\Gamma$, one has
+\begin{equation}\label{eq:estimate}
+ \norm{\gamma-1}_{L^2}
+ \leq C_{g,U}\bigl(\sqrt{\Gamma K}+|m|\bigr),
+ \qquad K=m-D.
+\end{equation}
+In particular, if $D=0$, then $m\geq0$ and
+\begin{equation}\label{eq:invisible-estimate}
+ \norm{\gamma-1}_{L^2}^2\leq C_{g,U,\Gamma}\,m.
+\end{equation}
+The constants do not require bounds on derivatives of $\gamma$.
+\end{theorem}
+
+\begin{proof}
+For $\phi\in H^1_0(M)$, subtract the weak equations and use
+$\Delta_gu_i=0$ to obtain
+\begin{equation}\label{eq:source}
+ \int_M\gamma\ip{d\eta_i}{d\phi}
+ =-\int_M h\ip{du_i}{d\phi}
+ =\ip{\ip{dh}{du_i}}{\phi}.
+\end{equation}
+The last pairing is distributional.  Weighted Cauchy--Schwarz gives
+\[
+ \norm{\ip{dh}{du_i}}_{H^{-1}}
+ \leq C_g\sqrt{\Gamma}
+       \left(\int_M\gamma|d\eta_i|^2\right)^{1/2}.
+\]
+The frame operator
+$F_x\xi=\sum_i\ip{\xi}{du_i(x)}du_i(x)$ is smoothly invertible
+on compact $M$.  Thus the identity
+\[
+ dh=F^{-1}\sum_i\ip{dh}{du_i}\,du_i
+\]
+also holds for distributions.  Multiplication by these fixed smooth
+coefficients is bounded on $H^{-1}$, giving
+\[
+ \norm{dh}_{H^{-1}}\leq C_{g,U}\sqrt{\Gamma K}.
+\]
+Equation \eqref{eq:necas} controls $h-\overline h$.
+To control the constant mode, use the \emph{moment}, not a boundary
+trace estimate:
+\[
+ A\overline h=m-\int_M(h-\overline h)S.
+\]
+It follows that
+$|\overline h|\leq A^{-1}(|m|+\norm S_2\norm{h-\overline h}_2)$,
+which proves \eqref{eq:estimate}.
+If $D=0$, then $K=m\geq0$.  Also
+$m\leq\max\{\Gamma-1,0\}A$; hence the square of the right side
+of \eqref{eq:estimate} is bounded by $C_{g,U,\Gamma}m$.
+\end{proof}
+
+\begin{remark}[Why the mean cannot be discarded]
+The gradient estimate alone controls $h$ only modulo constants.
+Even $h|_{\pa M}=0$ would not justify replacing
+$\norm{h-\overline h}_2$ by $\norm h_2$ in \eqref{eq:necas}:
+functions vanishing in successively thinner boundary collars can
+converge to $1$ in $L^2$, while their gradients tend to zero in
+$H^{-1}$.  The displayed identity for $A\overline h$ is therefore
+a necessary part of the argument.
+\end{remark}
+
+\begin{corollary}[Uniqueness with one additional interior moment]
+\label{cor:moment}
+On every background in Section 1, assume that a smooth positive
+$\gamma$ satisfies
+\begin{equation}\label{eq:extra-moment}
+ D=0,\qquad \int_M\gamma S\leq\int_M S.
+\end{equation}
+Then $\gamma=1$.  Thus the sum of the $N$ displayed boundary energy
+measurements, together with this one interior moment bound, suffices.
+In particular, the conclusion holds under full DN equality and this
+additional bound.  In the conformal problem it gives $w=1$.
+\end{corollary}
+
+\begin{proof}
+The moment bound is $m\leq0$, while $D=0$ implies $m=K\geq0$.
+Thus $m=K=0$ and Theorem \ref{thm:estimate} gives $\gamma=1$.
+Equivalently, all $\eta_i$ vanish; \eqref{eq:source} and the spanning
+property give $d\gamma=0$, and $m=0$ fixes that constant as $1$.
+\end{proof}
+
+This is an unconditional theorem with an extra interior hypothesis;
+it is not a theorem that the boundary data provide that hypothesis.
+It proves that the reference conductivity is the unique minimizer
+of the linear functional $\gamma\mapsto\int\gamma S$ among all
+conductivities with $D=0$.  A nontrivial member of the full DN fiber,
+if one exists, must have a \emph{strictly larger} value of this
+functional.  Strict minimization does not say that the fiber is a
+singleton.
+
+\begin{corollary}[A geometric weighted-volume criterion]
+\label{cor:weighted-volume}
+Let $S$ be the known harmonic-frame weight.  If
+$\widehat g=w^{4/(n-2)}g$ has the same geometric DN map as $g$ and
+\begin{equation}\label{eq:weighted-volume}
+ \int_M S\,dV_{\widehat g}\leq\int_M S\,dV_g,
+\end{equation}
+then $w=1$.  The weight is the fixed function constructed from $g$;
+it is not recomputed in the unknown metric.
+\end{corollary}
+
+\begin{proof}
+Set $p=n/(n-2)>1$ and $\gamma=w^2$.  By Jensen's inequality for
+the probability measure $A^{-1}S\,dV_g$,
+\[
+ \int_M S\,dV_{\widehat g}
+ =\int_M S\gamma^p\,dV_g
+ \geq A\left(\frac{\int_M S\gamma\,dV_g}{A}\right)^p.
+\]
+The assumed upper bound makes $\int S\gamma\leq A$.
+Apply Corollary \ref{cor:moment}, using the boundary normalization
+in Section 2.
+\end{proof}
+
+This supplies a geometric form of the additional scalar hypothesis.
+It makes no claim that ordinary, unweighted volume or this weighted
+volume is determined by the given DN map.
+
+\section{An exact test of the missing-moment step}
+
+The first attempted closure was to recover $m$ from the boundary
+responses of the spanning family.  The following construction
+disproves that step, even when the full Neumann function is known
+for each selected Dirichlet value.
+
+\begin{proposition}[A smooth radial family preserving all coordinate probes]
+\label{prop:radial}
+On the Euclidean unit ball $B^n$, $n\geq3$, there are nonconstant
+smooth positive radial conductivities $\gamma$, equal to $1$ near
+the boundary, such that
+\begin{equation}\label{eq:coordinate-data}
+ \La_\gamma(x_i|_{\pa B})=\La_1(x_i|_{\pa B})
+ \quad (i=1,\ldots,n),
+\end{equation}
+but $\int_B\gamma\,dx>\operatorname{Vol}(B)$.
+\end{proposition}
+
+\begin{proof}
+Choose $0<r_0<r_1<1$ and a nonzero
+$\eta\in C^\infty_c((r_0,r_1))$.  For sufficiently small real
+$\varepsilon\neq0$, set
+\[
+ a(r)=1+\varepsilon\eta(r),\qquad a(r)+ra'(r)>0,
+\]
+and define
+\begin{equation}\label{eq:radial-gamma}
+ \gamma(r)=\exp\left(
+  \int_r^1\frac{s a''(s)+(n+1)a'(s)}{a(s)+sa'(s)}\,ds
+ \right).
+\end{equation}
+It is positive, is $1$ near $r=1$, and is constant near $r=0$;
+it therefore defines a smooth function on the closed ball.
+Let $v_i(x)=a(|x|)x_i$.  For $r>0$,
+\begin{align*}
+ \Delta v_i&=x_i\left(a''+\frac{n+1}{r}a'\right),\\
+ \nabla\gamma\cdot\nabla v_i
+ &=\gamma' x_i\left(a'+\frac ar\right).
+\end{align*}
+Differentiating \eqref{eq:radial-gamma} proves
+$\diver(\gamma\nabla v_i)=0$.  The same holds at the origin by
+smoothness.  Since $v_i=x_i$ and $\gamma=1$ near the boundary,
+\eqref{eq:coordinate-data} follows from uniqueness of the direct
+problem.  If $\gamma$ were constant, its boundary value would force
+$\gamma=1$; the displayed ODE would then give
+$(r^{n+1}a')'=0$, and $a=1$ near the boundary would force
+$a\equiv1$, a contradiction.
+
+Here the harmonic frame is $u_i=x_i$ and $S=n$.  By the exact defect,
+\begin{equation}\label{eq:radial-moment}
+ n\int_B(\gamma-1)\,dx
+ =\sum_{i=1}^n\int_B\gamma
+       |\nabla((a-1)x_i)|^2\,dx>0.
+\end{equation}
+Strictness follows because at least one of the smooth functions
+$(a-1)x_i$, all zero near the boundary, is nonzero.
+\end{proof}
+
+\begin{obstruction}[Finite spanning is not full identification]
+The differentials $dx_i$ span everywhere, but their boundary Cauchy
+data do not determine $\int_B\gamma$.  The frame reconstructs
+$d\gamma$ from the \emph{interior} correction fields $d\eta_i$;
+those fields are precisely what are missing from the boundary data.
+The proposition is not a full-data counterexample.  It asserts
+equality only on $\operatorname{span}\{1,x_1,\ldots,x_n\}$, not on
+all boundary functions.  Passing to the conformal metric
+$\gamma^{2/(n-2)}e$ gives the same finite-probe example in the
+conformal language.
+\end{obstruction}
+
+\section{A second attempt: strict resolvent positivity}
+
+We now use $q$ from \eqref{eq:q}, or more generally a real smooth
+potential whose Dirichlet form is coercive.  Let
+\[
+ R_q=P_{q,D}^{-1}:H^{-1}(M)\longrightarrow H^1_0(M),
+ \qquad Hf=u_f,\quad\Delta_gu_f=0,\quad u_f|_{\pa M}=f.
+\]
+For $f\in H^{1/2}(\pa M)$, let $V_f$ be the $q$-harmonic solution
+with boundary value $f$.  The exact solution formula is
+\begin{equation}\label{eq:solution-resolvent}
+ V_f=Hf-R_q(qHf).
+\end{equation}
+Indeed, both sides have the same trace and applying $P_q$ annihilates
+the right side.
+
+\begin{proposition}[Exact harmonic compression]\label{prop:compression}
+For real boundary values $f,k$,
+\begin{equation}\label{eq:compression}
+ \ip{(\La_q^{\mathrm S}-\La_0^{\mathrm S})f}{k}
+ =\int_Mq(Hf)(Hk)-\ip{qHk}{R_q(qHf)}.
+\end{equation}
+If $q\neq0$ and the two DN maps agree, then
+\begin{equation}\label{eq:strict}
+ \int_Mq(Hf)^2=\ip{qHf}{R_q(qHf)}>0
+ \quad\hbox{for every }f\neq0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Green's identity gives the Alessandrini formula
+$\ip{(\La_q^{\mathrm S}-\La_0^{\mathrm S})f}{k}
+=\int qV_fHk$.  Substitute \eqref{eq:solution-resolvent}.
+For $b\neq0$ in $H^{-1}$, coercivity gives
+$\ip b{R_qb}=a_q(R_qb,R_qb)>0$.
+If $qHf=0$ and $q\neq0$, the harmonic function $Hf$ vanishes on a
+nonempty open set where $q\neq0$.  Unique continuation and
+connectedness give $Hf=0$, hence $f=0$.  This proves strictness.
+\end{proof}
+
+\begin{corollary}[A test for excluding an invisible candidate]
+\label{cor:exclude}
+Suppose $q\neq0$ and $P_{q,D}$ is coercive.  If some nonzero
+harmonic $u$ satisfies $\int_Mqu^2\leq0$, then
+$\La_q^{\mathrm S}\neq\La_0^{\mathrm S}$.
+More generally the same conclusion follows from
+$\int q\sum_{j=1}^r a_j u_j^2\leq0$, where $a_j\geq0$ and at
+least one $a_ju_j$ is nonzero.
+\end{corollary}
+\begin{proof}
+Each nonzero term would be strictly positive under invisibility by
+\eqref{eq:strict}.  Positivity of the coefficients is necessary.
+\end{proof}
+
+There is also a quantitative residual.  If
+$a_q(z,z)\leq C_q\norm z_{H^1_0}^2$, the variational dual formula
+\[
+ \ip b{R_qb}
+ =\sup_{z\in H^1_0}\{2\ip bz-a_q(z,z)\}
+ \geq C_q^{-1}\norm b_{H^{-1}}^2
+\]
+shows that
+\begin{equation}\label{eq:residual}
+ \ip{(\La_q^{\mathrm S}-\La_0^{\mathrm S})f}{f}
+ \leq\int_Mq(Hf)^2-C_q^{-1}\norm{qHf}_{H^{-1}}^2.
+\end{equation}
+Thus a candidate can be excluded by a rigorous bound on a single
+moment and a dual norm, without proving completeness of all products.
+This is a verification criterion for a specified coefficient;
+it does not assert that such a witness exists for every candidate.
+
+\subsection{Strict positivity has no uniform lower bound}
+
+Assume $q\neq0$ and DN invisibility.  Equip $H^{1/2}(\pa M)$ with
+any fixed Hilbert norm.  The form
+\[
+ T_q(f,k)=\int_Mq(Hf)(Hk)
+\]
+is the Gram form $B_q^*R_qB_q$, where $B_qf=qHf$.
+The Poisson map is bounded into $H^1(M)$, whose inclusion into
+$L^2(M)$ is compact.  Multiplication by $q$ and the inclusion into
+$H^{-1}$ are continuous.  Thus $B_q$ is compact.  By unique
+continuation it is injective if $q\neq0$.
+After Riesz identification of the boundary Hilbert space with its
+dual, $T_q$ is therefore compact, positive, and injective, and has
+infinite rank.  Its positive eigenvalues tend to zero.  In particular,
+there is no $c>0$ such that
+\[
+ T_q(f,f)\geq c\norm f_{H^{1/2}}^2\quad\hbox{for all }f.
+\]
+A finite matrix of this form is strictly positive on every linearly
+independent finite family, but its smallest eigenvalue need not remain
+bounded below as the family grows.  This compactness issue prevents
+strict positivity alone from being a uniform inverse estimate.
+
+\subsection{The exact connection with the conductivity defect}
+
+For the conformal $q$, put $J_wu=\ip{dw}{du}$.  Since
+$P_q(wu)=-2J_wu$ for harmonic $u$, the conductivity correction satisfies
+\[
+ w\eta_f=2R_q(J_wHf).
+\]
+Using \eqref{eq:ground} and polarizing
+Proposition \ref{prop:defect}, one obtains
+\begin{equation}\label{eq:J}
+ \ip{(\La_{w^2}-\La_1)f}{k}
+ =\int_M(w^2-1)\ip{dHf}{dHk}
+  -4\ip{J_wHk}{R_q(J_wHf)}.
+\end{equation}
+Thus both attempts expose an interior Gram defect.  In the
+conductivity form, vanishing of the Gram defect for a given datum
+is equivalent to $J_wHf=0$, that is, $dw$ is orthogonal to that
+harmonic gradient.  DN equality equates this defect with an interior
+moment; it does not make either vanish.  The finite spanning family
+eliminates this degeneracy only \emph{after} the summed defect has
+been shown to vanish.
+
+\begin{remark}[The constant response is automatic]
+For any positive $w$ satisfying the two boundary conditions in
+\eqref{eq:normalization}, whether or not its metric is invisible,
+one has $R_qq=1-w$.  Moreover,
+\[
+ \int_Mqw\,Hk=\int_M(\Delta_gw)Hk=0.
+\]
+The last identity follows from both boundary conditions and
+$\int_{\pa M}\pa_\nu Hk=0$.  Therefore the entire constant row
+of \eqref{eq:compression} is zero without full DN equality.
+In particular, $\int q=\ip q{R_qq}$ merely reproduces a
+ground-state identity.  Treating the constant response as new
+information would be circular.
+\end{remark}
+
+\section{Two tests of the positivity route}
+
+\subsection{Harmonic-square positivity can hold for visible factors}
+
+\begin{proposition}\label{prop:positive-visible}
+Let $0\leq\rho\in C^\infty_c(M^\circ)$ be nonzero and $a>0$.
+Set $w=e^{a\rho}$ and $q=\Delta_gw/w$.  Then
+\begin{equation}\label{eq:positive-visible}
+ \int_MqH^2
+ =2a\int_M\rho|dH|^2
+  +a^2\int_M|d\rho|^2H^2>0
+\end{equation}
+for every nonzero real harmonic $H$, but
+$\La_{w^{4/(n-2)}g}\neq\La_g$.
+\end{proposition}
+
+\begin{proof}
+Since $q=a\Delta_g\rho+a^2|d\rho|^2$, two integrations by parts
+and $\Delta_g(H^2)=2|dH|^2$ prove the equality.  The nonconstant
+$\rho$ has $|d\rho|>0$ on a nonempty open set, and a nonzero
+harmonic $H$ cannot vanish there; this proves strict positivity.
+
+For visibility, $\gamma=e^{2a\rho}\geq1$ with strict inequality
+on a nonempty open set.  For nonconstant smooth boundary data $f$,
+write $v$ for its $\gamma$-solution and $u$ for its harmonic
+extension.  The Dirichlet principles give
+\[
+ \ip{(\La_\gamma-\La_1)f}{f}
+ \geq\int_M(\gamma-1)|dv|^2>0.
+\]
+If the last integral vanished, $v$ would be constant on an open
+subset where $\gamma>1$.  Unique continuation for the smooth
+uniformly elliptic conductivity equation would make $v$ constant
+on $M$, contrary to its boundary value.  Since $w=1$ near the
+boundary, the flux and geometric data agree there.
+\end{proof}
+
+Thus even strict positivity of \emph{every} harmonic-square moment
+does not imply invisibility or a contradiction.  The full exact
+identity \eqref{eq:compression}, including its resolvent term,
+contains more information than that necessary sign condition.
+
+\subsection{A rigidity property of an entire DN fiber}
+
+\begin{theorem}[No three collinear coercive potentials in one fiber]
+\label{thm:collinear}
+Let $q_0\neq q_1$ be smooth real potentials with coercive Dirichlet
+forms, and suppose $\La_{q_0}^{\mathrm S}=\La_{q_1}^{\mathrm S}$.
+For $0<t<1$, put $q_t=(1-t)q_0+tq_1$.  Then
+\begin{equation}\label{eq:strict-arch}
+ \ip{(\La_{q_t}^{\mathrm S}-\La_{q_0}^{\mathrm S})f}{f}>0
+ \quad\hbox{for every nonzero real }f.
+\end{equation}
+In particular no three distinct collinear potentials in the
+coercive class have the same DN map.
+\end{theorem}
+
+\begin{proof}
+All intermediate forms are coercive by convexity.  Put
+$p=q_1-q_0$, and let $V_t$ solve $P_{q_t}V_t=0$ with trace $f$.
+Differentiability of the inverse of this uniformly coercive family
+gives
+\[
+ \dot V_t=-R_{q_t}(pV_t).
+\]
+For $F_f(t)=\ip{\La_{q_t}^{\mathrm S}f}{f}$, differentiation of
+the energy at its critical point yields
+\begin{equation}\label{eq:strict-concavity}
+ F_f'(t)=\int_MpV_t^2,\qquad
+ F_f''(t)=-2\ip{pV_t}{R_{q_t}(pV_t)}<0.
+\end{equation}
+Strictness follows because $p$ is nonzero on an open set and
+unique continuation prevents a solution with nonzero trace from
+vanishing there.  Strict concavity with equal endpoint values gives
+\eqref{eq:strict-arch}.  Among three distinct collinear points one
+lies strictly between the other two, which proves the final claim.
+\end{proof}
+
+This excludes affine intervals of invisible potentials and a third
+invisible point on an existing chord.  It does not exclude two
+distinct endpoints, a curved invisible family, or isolated pairs.
+The map $w\mapsto\Delta_gw/w$ is nonlinear, so a conformal path
+does not generally become an affine path of potentials.
+The higher-order compatibility problem in Module 05 therefore
+remains present.
+
+\begin{corollary}[No three collinear positive conductivities]
+\label{cor:conductivity-collinear}
+If three distinct positive smooth scalar conductivities are
+collinear as functions, their full flux DN maps cannot all agree.
+\end{corollary}
+
+\begin{proof}
+Write the middle conductivity as
+$\gamma_t=(1-t)\gamma_0+t\gamma_1$, $0<t<1$.
+For common boundary data $f$, let $v_j$ and $v_t$ be the respective
+solutions and let $E_j=\ip{\La_{\gamma_j}f}{f}$.  Orthogonality
+to zero-trace variations gives
+\[
+ E_t-(1-t)E_0-tE_1
+ =(1-t)\int_M\gamma_0|d(v_t-v_0)|^2
+  +t\int_M\gamma_1|d(v_t-v_1)|^2.
+\]
+Equality of the three maps forces $v_0=v_1$ for every $f$.
+With $\alpha=\gamma_1/\gamma_0$, the two equations for this common
+solution imply $\ip{d\alpha}{dv_0}=0$.
+Apply Lemma \ref{lem:frame} to the smooth metric
+$\gamma_0^{2/(n-2)}g$: its harmonic functions are exactly the
+$\gamma_0$-conductivity solutions.  Their differentials span
+everywhere, so $d\alpha=0$.  Thus $\gamma_1=c\gamma_0$ for a
+positive constant $c$, and $\La_{\gamma_1}=c\La_{\gamma_0}$.
+The flux map is nonzero, as its energy is positive on any nonconstant
+smooth boundary value.  Equality therefore gives $c=1$.
+\end{proof}
+
+For conductivities, constants are always in the DN kernel.
+Accordingly the last corollary does not assert strict domination
+on every nonzero boundary value, unlike the potential statement.
+
+\section{The exact point where the proof attempt stops}
+
+The main proposed route was as follows.  Construct a finite harmonic
+frame on the known background; turn DN equality into a positive
+defect; control the unknown scalar coefficient by that defect; and
+then use the full boundary information to make the defect vanish.
+The first three steps are proved in
+Lemma \ref{lem:frame}, Proposition \ref{prop:defect}, and
+Theorem \ref{thm:estimate}.  The fourth step is missing.
+
+\begin{problem}[Recovery of a specified conductivity moment]
+\label{prob:moment-recovery}
+Fix the background frame and its known weight $S$.  Does the full
+zero-frequency map force
+\[
+ \La_\gamma=\La_1\quad\Longrightarrow\quad
+ \int_M\gamma S\leq\int_M S
+\]
+for every positive smooth $\gamma$ with $\gamma|_{\pa M}=1$?
+\end{problem}
+
+By Corollary \ref{cor:moment}, an affirmative answer proves the
+desired conformal uniqueness.  Conversely, that uniqueness would
+give equality in this moment statement.  Thus on the normalized
+full-data fiber this is an \emph{equivalent reformulation} of the
+target, not an independently established easier theorem.  Its
+usefulness is the explicit positive remainder and estimate
+\eqref{eq:invisible-estimate}, which identify what an additional
+argument must control.  Proposition \ref{prop:radial} rigorously
+rules out obtaining the needed sign from the selected finite probes
+alone.
+
+Several tempting continuations fail at a precise point:
+\begin{enumerate}
+ \item \emph{Pointwise spanning does not give localized bilinear
+ tests.}  Recovering $dh$ from the frame uses the interior
+ distributions in \eqref{eq:source}.  Boundary equality supplies
+ their boundary pairings, not those interior distributions.
+ \item \emph{Ordinary Runge approximation does not control the
+ integrated defect.}  It approximates solutions on permitted
+ interior compact sets.  It does not bound their products or
+ correction energies on the complementary region.  The earlier
+ crossed-needle obstruction in Module 04 persists.
+ \item \emph{Positivity does not reverse its own inequality.}
+ Both \eqref{eq:identity} and \eqref{eq:compression} force positive
+ interior moments under invisibility.  Proposition
+ \ref{prop:positive-visible} shows that the harmonic sign condition
+ alone is compatible with nontrivial visible factors.
+ \item \emph{A known boundary response is not an interior
+ coefficient variation.}  Differentiating a DN map in an arbitrary
+ interior conductivity or magnetic direction would require data
+ not included in \eqref{eq:target}.  Results such as \cite{Yi}
+ therefore cannot be imported by declaring those variations
+ ``virtual.''
+\end{enumerate}
+
+For a further attempt, two concrete tasks remain.  The conductivity
+route needs a procedure using \emph{all} boundary data that controls
+the single moment $m$, with an error small enough to absorb the
+defect $K$.  The potential route needs an argument that the exact
+Gram identity \eqref{eq:compression} cannot hold for a nonzero
+ground-state potential; replacing that identity by positivity loses
+essential information.  Neither task is completed here.
+
+The localized logarithmic-moment estimate of Note~11 assumes small
+factors supported near one interior point and a sign condition on a
+different interior moment.  It does not recover $m$ for arbitrary
+invisible factors.
+
+\begin{thebibliography}{99}
+\bibitem{Duran}
+R.~G. Dur\'an,
+\emph{An elementary proof of the continuity from
+$L^2_0(\Omega)$ to $H^1_0(\Omega)^n$ of Bogovskii's right inverse
+of the divergence},
+Rev. Un. Mat. Argentina \textbf{53} (2012), no.~2, 59--78.
+\href{https://inmabb.criba.edu.ar/revuma/pdf/v53n2/v53n2a06.pdf}{Published article}.
+
+\bibitem{DKSU}
+D.~Dos Santos Ferreira, C.~E. Kenig, M.~Salo, and G.~Uhlmann,
+\emph{Limiting Carleman weights and anisotropic inverse problems},
+Invent. Math. \textbf{178} (2009), 119--171.
+\href{https://doi.org/10.1007/s00222-009-0196-4}{doi:10.1007/s00222-009-0196-4}.
+
+\bibitem{LLS}
+M.~Lassas, T.~Liimatainen, and M.~Salo,
+\emph{The Poisson embedding approach to the Calder\'on problem},
+Math. Ann. \textbf{377} (2020), 19--67.
+\href{https://doi.org/10.1007/s00208-019-01818-3}{doi:10.1007/s00208-019-01818-3}.
+
+\bibitem{LSStone}
+T.~Liimatainen and M.~Salo,
+\emph{Applications of the Stone--Weierstrass theorem in the
+Calder\'on problem},
+Ann. Fenn. Math. \textbf{49} (2024), 583--600.
+\href{https://doi.org/10.54330/afm.148911}{doi:10.54330/afm.148911}.
+
+\bibitem{Yi}
+Y.~Yi,
+\emph{Riemannian and Lorentzian Calder\'on Problem Under Magnetic
+Perturbation},
+Int. Math. Res. Not. \textbf{2025} (2025), no.~24, rnaf366.
+\href{https://doi.org/10.1093/imrn/rnaf366}{doi:10.1093/imrn/rnaf366}.
+\end{thebibliography}
+\end{document}

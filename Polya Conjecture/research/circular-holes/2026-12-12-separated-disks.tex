@@ -1,0 +1,951 @@
+% Created: 2026-12-12
+% Edited: 2026-12-15, 2026-12-16
+% Origin: Planar-Polya-TeX-and-Python/11-separated-disks.tex (December series). Filed with local references and a handoff.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.12in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{16,71,89}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+% Research note 11
+\author{}\date{}
+\title[Separated circular holes]{A directional phase bound and the planar P\'olya\\ inequality for separated circular holes}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Arg}{\mathcal A}
+\newcommand{\LH}{\mathcal L}
+\newcommand{\pv}{\operatorname{pv}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\begin{abstract}
+We give a computer-assisted argument for the planar Dirichlet
+P\'olya inequality at every energy on rectangles with circular holes
+whose concentric enlargements by a universal factor are disjoint in
+the periodically repeated array. There is no bound on the number
+of holes or their radius ratios. We split the characteristic circle
+into directions, compute a mean index by unitary evolution and
+bound the cost of the split by principal angles. A radial averaging
+argument controls interactions at short distances. The only finite
+computation is a one-disk estimate on a compact range of radii.
+This is a research draft.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Use inclusive eigenvalue counts with multiplicities. Let $\Lambda$ be
+a planar lattice of cell area $A$. Remove the translates of finitely many
+closed disks of radii $r_i>0$ with centers $z_i$, one per orbit.
+Write $\mathcal N(E)$ for the Dirichlet count through $E$ per cell,
+averaged over all Bloch twists with normalized Haar measure.
+
+\begin{theorem}\label{main}
+There are absolute constants $C>1$ and $c>0$ with the following property. If
+\begin{equation}\label{sep}
+ |z_i-z_j+v|\ge C(r_i+r_j)
+ \qquad(v\in\Lambda,\ (j,v)\ne(i,0)),
+\end{equation}
+then, simultaneously for all $E>0$,
+\[
+ \mathcal N(E)\le \frac E{4\pi}\left(A-\pi\sum_i r_i^2\right)
+   -c\sum_i\min\{Er_i^2,\sqrt E\,r_i\}.
+\]
+\end{theorem}
+
+In particular, let $\Omega$ be a rectangle with any finite collection of
+interior closed disks removed. Use the rectangular periods to test
+\eqref{sep}. Then
+\[
+ \lambda_k(\Omega)|\Omega|\ge 4\pi k\qquad(k\ge1).
+\]
+Indeed the Dirichlet trial space works at every twist. The same holds
+for a parallelogram with its translation lattice. See also
+Corollary~\ref{tile} for a general tiling domain. It suffices, for example,
+that the enlarged disks of radii $C r_i$ fit disjointly inside the cell.
+The condition on the periodic array need only be checked once.
+We do not estimate the sizes of $C$ and $c$.
+
+The periodic counting problem is studied in \cite{speciel}.
+Our comparison uses the free resolvent at the tested energy.
+Separate the interaction at its characteristic circle from a remainder.
+The singular part can propagate through arbitrarily many obstacles.
+The proof controls it by averaging first-order indices. Uniformity
+in scale requires two further steps. Tiny disks can be enlarged in
+the off-diagonal part of the comparison. For large disks the interior
+count pays for all but one unit per discarded angular mode.
+
+We first use rectangular periods and set $E=1$ by dilation.
+Write $\mathcal N=\mathcal N(1)$. The zero-hole case follows by
+unfolding the free count. Section~9 treats the lattice and scale
+reductions in full.
+
+\section{A first-order identity with point interactions}
+Write $D_x=-i\partial_x$. Consider a finite channel space $\C^k$ on a
+circle of length $l$ with twist $\theta_x$. Let
+$L=D_x-F$ with $F$ a constant Hermitian matrix. At distinct positions
+$x_i$ use maps $Z_i:\C^{n_i}\to\C^k$. For twists off the free poles put
+\[
+ K_{ij}=Z_i^*L^{-1}(x_i,x_j)Z_j,
+\]
+using the midpoint of the two traces on the diagonal. Equivalently the
+Fourier sum in $D_x$ is symmetric at infinity. For Hermitian $D$ and
+$B\ge0$ with $D+iB$ invertible define
+$\Arg(D,B)$ as the sum of the arguments of the eigenvalues of
+$D+iB$, counted in $[0,\pi]$. It equals the continuous lift of the
+determinant argument starting at $\pi n_-(D)$ along $D+isB$ when
+$D$ is invertible. For $B>0$ it also equals the sum of
+$\arg(\lambda+i)$ for $\lambda$ in the spectrum of $B^{-1/2}DB^{-1/2}$,
+by congruence and continuity.
+
+\begin{lemma}\label{flow}
+For invertible Hermitian blocks $D_i$ and $D=\bigoplus D_i$,
+\[
+ \mathbb E_{\theta_x} n_-(D+K)
+   =\frac1\pi\sum_i\Arg(D_i,Z_i^* Z_i/2).
+\]
+The formula also holds with $-K$ and with $-D_x$ in place of $D_x$.
+\end{lemma}
+\begin{proof}
+At a zero of $D+sK$, $0<s\le1$, write
+$u=-sL^{-1}\sum_i\delta_{x_i}Z_i c_i$ for a kernel vector $c$.
+Then $D_i c_i= Z_i^*\bar u_i$, where $\bar u_i$ denotes the midpoint
+trace. Between sites the evolution is $\e^{ixF}$. At the sites it is
+\[
+ u_i^+=(I+is W_i/2)^{-1}(I-is W_i/2)u_i^-,
+ \qquad W_i=Z_iD_i^{-1}Z_i^* .
+\]
+Conversely, a solution with the required end twist recovers the kernel
+vector. The correspondence is bijective away from free poles.
+
+Let $\e^{i\alpha(s)}$ be an eigenvalue of the monodromy. Differentiating
+the product of the unitary jumps and free propagators for a unit initial
+vector gives
+\[
+ \alpha'(s)=-\sum_i \bar u_i^* W_i\bar u_i
+           =-c^*Dc=s c^*Kc.
+\]
+At coincidences the same computation gives the crossing forms by
+polarization. Locally the finite analytic unitary path has analytic
+eigenphase branches, by taking a local logarithm and diagonalizing a
+Hermitian analytic family. Constant phases, critical values and endpoint
+phases can be discarded as a null set of twists. The change of negative
+index through a regular crossing is minus the sign of the phase
+derivative, summed over the crossing space. The one-dimensional change
+of variables formula with multiplicity gives the mean change as minus
+the net change of the lifted determinant argument
+divided by $2\pi$. It equals $\sum_i\tr\arctan(W_i/2)/\pi$.
+Add $n_-(D)$ and use Sylvester's determinant identity along $D_i+isZ_i^*Z_i/2$.
+For $-K$ apply the result to $-D+K$ and take complementary
+index, using the null endpoint exceptional set.
+Reflection treats the other direction of travel.
+\end{proof}
+
+\section{Optimization between opposite directions}
+For $D=D^*$ and $B_\pm>0$ write
+\[
+ R_0=(D+i(B_++B_-))^{-1},
+\]
+\[
+ \mathcal L(D,B_+,B_-)=\frac1\pi\left[
+ \Arg(D,B_++B_-)-\sum_j\arcsin s_j(2B_+^{1/2}R_0 B_-^{1/2})\right],
+\]
+where $s_j$ denote singular values.
+\begin{lemma}\label{opt}
+The supremum over Hermitian $T$ of
+$\big[\Arg(D+T,B_+)-\Arg(T,B_-)\big]/\pi$ equals $\mathcal L$.
+One may require $T$ and $D+T$ invertible.
+\end{lemma}
+\begin{proof}
+Put $C=I-2i B_-^{1/2}R_0B_-^{1/2}$ and
+$U=I-2i B_-^{1/2}(T+iB_-)^{-1}B_-^{1/2}$. The latter ranges densely
+over the unitaries, and
+$I-C^*C=4 B_-^{1/2}R_0^*B_+R_0B_-^{1/2}>0$.
+Factoring the determinant quotient, for matrices of size $n$ we get
+\[
+ \Arg(D+T,B_+)-\Arg(T,B_-)
+ =\Arg(D,B_++B_-)-n\pi/2+\im\tr\log(I-CU).
+\]
+The branch follows by continuity from $D=0$, $B_+=B_-$, with the
+logarithm given by its convergent series. For $C=V\diag(c_j)W^*$,
+take $U=W\diag(\e^{i\phi_j})V^*$ with
+$\cos\phi_j=c_j$ and $\sin\phi_j=-\sqrt{1-c_j^2}$. The last term is
+then $\sum_j\arcsin c_j$. This suffices for the lower bound. It is
+maximal since $\arg(1-z)\le\arcsin |z|$ and the log moduli of the
+eigenvalues are majorized by the log singular values (apply exterior
+powers), with $t\mapsto\arcsin(\e^t)$ convex. Singular cases follow
+by approximation. The formula follows by complementary angles and
+the identity for $I-C^*C$. The invertibility requirements exclude
+only a nowhere dense set.
+\end{proof}
+
+
+We will also use two consequences with constants independent of
+dimension. First, compressing $D,B_\pm$ to any common subspace of
+codimension $k$ decreases $\LH$ by at most $k$. Indeed compress $T$
+as well. Each argument divided by $\pi$ in the difference of
+Lemma~\ref{opt} drops by a number in $[0,k]$ by interlacing, applied
+to the Hermitian matrix in the metric of its positive second argument.
+Now take the supremum.
+
+Second, suppose $B_++B_-=I$ and that $\widetilde B_\pm>0$,
+$\widetilde D=\widetilde D^*$ differ from the original matrices in
+operator norm by at most $\rho<1/4$. In dimension $n$,
+\begin{equation}\label{stab}
+ |\LH(\widetilde D,\widetilde B_+,\widetilde B_-)
+   -\LH(D,B_+,B_-)|\le n\,\nu(\rho),\qquad
+ \lim_{\rho\downarrow0}\nu(\rho)=0
+\end{equation}
+uniformly in $D$. Along the linear interpolation the inverse has norm
+at most two. Logarithmic differentiation of the determinant gives
+a change of at most $6n\rho$ in the total argument. The inverse itself
+changes by at most $6\rho$. Square roots are uniformly norm-continuous
+on positive contractions and on the interval $[0,2]$, by polynomial
+approximation. Hence the matrices inside the singular values change
+by $o(1)$ in norm. Singular values are norm-Lipschitz and $\arcsin$
+is uniformly continuous on $[0,1]$. This proves \eqref{stab}.
+
+\section{A uniform comparison for arrays}
+At each site take a row $g_j$ of charges centered there.
+They may be smooth functions in the hole or smooth densities on
+a circle strictly inside it. Such layers belong to $H^{-1}$ by the
+trace theorem. We may also use the interior disk $U_j$ bounded by
+the layer, or take $U_j$ empty. All charges annihilate the
+zero-extended exterior and interior Dirichlet spaces.
+Write $\widehat g(p)=\int\e^{-ip\cdot z}g(z)\dd z$ and put
+\[
+ D_j=\frac1{(2\pi)^2}\pv\int_{\R^2}
+ \frac{\widehat g_j(p)^*\widehat g_j(p)}{|p|^2-1}\dd p,\qquad
+ B_j(w)=\frac1{8\pi}\int_{S^1}
+ w(\omega)\widehat g_j(\omega)^*\widehat g_j(\omega)\dd\omega,
+\]
+with ordinary arclength. We impose the following uniform bounds.
+\begin{itemize}
+\item For $r_j\le1/5$ use the scalar charge $2r_j(1+D_x)\phi_{r_j}$
+of Section~5, with $\widehat\phi_{r_j}=1$ on the unit circle.
+\item For $r_j>1/5$ use circle densities satisfying
+$\|g_j c\|_{\rm TV}\le M r_j\|c\|$, where TV denotes total variation
+of the measure and $M$ is fixed.
+\end{itemize}
+The same bounds hold after isometric compression of the coefficient
+spaces. At each site only finitely many coefficients are used.
+
+Split the unit circle by four smooth nonnegative weights summing to
+one, two on the right and left and two near the upper and lower
+vertical directions. Use smooth squares normalized by their sum,
+using the vertical pieces only for $|\omega_x|\le2\eta$ and the
+horizontal ones only for $|\omega_x|\ge\eta$, with $0<\eta<1/8$.
+Fix one such family for each $\eta$.
+Denote the four masses by $B_{j,+}^\eta,B_{j,-}^\eta,B_{j,u}^\eta,
+B_{j,d}^\eta$. The ideal masses $B_{j,\pm}$ use full open semicircles.
+
+\begin{proposition}\label{array}
+Fix $M,\eta,\epsilon>0$ as above. For \eqref{sep} with $C$ sufficiently
+large depending only on these parameters,
+\begin{align*}
+ \frac A{4\pi}-\mathcal N\ge\sum_j\Bigg[
+ &N_{U_j}^{\le}(1)+
+ \frac{\Arg(D_j+3\epsilon I+T_j,B_{j,+}^\eta)
+      -\Arg(T_j,B_{j,-}^\eta)}{\pi}\\
+ &-\frac{\tr(B_{j,u}^\eta+B_{j,d}^\eta)}{\pi\epsilon}\Bigg]
+\end{align*}
+for every choice of Hermitian $T_j$ with $T_j$ and
+$D_j+3\epsilon I+T_j$ invertible.
+\end{proposition}
+
+\begin{proof}
+Let $G_\theta$ be the free twisted resolvent at one evaluated on
+these charges, with their positions restored by translation and
+quasiperiodic extension. Almost every twist is off its poles.
+The resolvent images of a negative subspace of $G_\theta$ are
+negative for the shifted form and orthogonal for that form to
+the exterior and interior trial functions. The latter two spaces are
+themselves form orthogonal. Thus, by unfolding the free count,
+\[
+ A/(4\pi)-\mathcal N\ge
+ \sum_j N_{U_j}^{\le}(1)+\mathbb E n_-(G_\theta).
+\]
+This allows threshold eigenfunctions.
+
+\subsection*{Directional residues}
+For each patch use the oriented longitudinal frequency $p$ and
+transverse frequency $q$ in its own coordinates. Put
+$f(q)=\sqrt{1-q^2}$ and
+\[
+ a_j(q)=\sqrt{w(f(q),q)/(2f(q))}\ \widehat g_j(f(q),q),
+\]
+extended by zero. Replace the free pole on this patch by
+$a_i(q)^*a_j(q)/(p-f(q))$, with the translation phases restored.
+Use distinct longitudinal anchors $x_j+\tau_j$ modulo the period
+by taking $|\tau_j|<1$ and multiplying $a_j(q)$ by
+$\e^{if(q)\tau_j}$. This preserves the residue. The resulting
+twisted kernel $K_\alpha$ is exactly that of Lemma~\ref{flow}
+with channel frequencies $f(q)$ and maps
+\[
+ (Z_jc)_q=l_y^{-1/2}\e^{-iq y_j+if(q)\tau_j}a_j(q)c,
+\]
+where $l_y$ is the transverse period and $q$ ranges over the twisted
+transverse frequencies on the patch. There are finitely many channels.
+Changing representatives of the anchors by full periods conjugates
+this branch by scalar phases on the site blocks, which commute
+with all block diagonal comparisons.
+
+We claim, uniformly in the cell, the charges subject to the bounds
+above and the anchor choices, that off the poles
+\begin{equation}\label{rem}
+ G_\theta=\bigoplus_j D_j+\sum_\alpha K_\alpha+E_\theta,\qquad
+ \sup_\theta\|E_\theta\|\le C_{M,\eta} C^{-2}
+\end{equation}
+for $C$ sufficiently large. We prove the claim by Fourier coefficients
+in the twists, using principal values for all the poles. Unfolding a
+coefficient gives the plane kernel for the corresponding lattice image.
+For the free resolvent this kernel is
+$G(z)=-Y_0(|z|)/4$, the real part of $iH_0^{(1)}(|z|)/4$.
+For one directional term the kernel between source points of displacement
+$z$ is
+\begin{equation}\label{sign}
+ \frac{i}{8\pi}\operatorname{sgn}(X)
+     \int_{S^1}w(\omega)\e^{i\omega\cdot z}\dd\omega ,
+\end{equation}
+where $X$ is the longitudinal displacement of the shifted \emph{anchors}
+including the image translation. This follows from the one-dimensional
+inverse transform of $\pv(p-f)^{-1}$ with midpoint value zero.
+The shift factors cancel except in the sign.
+
+For justification, one can pair the sums with smooth functions of
+twist and take symmetric longitudinal cutoffs in the branch terms.
+For each fixed cell the free high-frequency tail converges absolutely
+since the circle densities have transforms $O((1+|p|)^{-1/2})$.
+The branch tail is a one-dimensional symmetric sum with leading term
+$1/p$ and compact transverse support. On the diagonal the midpoint
+prescription applies. The smooth defining functions of the poles give
+the usual principal values, since at a simple root the residue acquires
+the reciprocal normal derivative. This proves the coefficient formulas
+as distributions, which coincide with the original matrices away from
+poles. The same-site zero-image coefficient is $D_j$ for the free
+kernel and zero for each branch.
+
+\subsection*{Distant pairs}
+For different sites in the full plane array let $\rho$ be the distance
+of their centers. We first consider $\rho\ge1$.
+A small radial bump may be replaced in the free off-site pairing by
+a point at its center, leaving its factor $2r_j(1+D_x)$.
+Indeed for any solution of $(-\Delta-1)u=0$ the average at radius $t$
+is $J_0(t)$ times the value at the center, by the radial equation.
+The supports are disjoint, derivatives commute with the equation,
+and the bump is normalized at frequency one. The same substitution
+is exact in \eqref{sign}.
+
+Here is a kernel estimate for the resulting factors. For $b(\xi)$
+equal to $(1+\xi_x)^a$, $a=0,1,2$, the inverse transform of
+$b(\xi)\pv(|\xi|^2-1)^{-1}$ equals the sum of \eqref{sign} with
+$b(\omega)$ inserted and the actual longitudinal sign on each patch,
+up to $O_{\eta,L}(|z|^{-L})$ for $|z|\ge1/2$ and every $L$.
+To see this, subtract the four plane pole symbols
+\[
+ \frac{b(f(q),q)w(f(q),q)}{2 f(q)(p-f(q))}
+\]
+in oriented coordinates. The difference extends smoothly across the
+circle by cancellation of the residues. In each pole symbol split off
+the tail $p/(1+p^2)$ in place of $1/(p-f(q))$. Its inverse transform is
+a constant times $\operatorname{sgn}(x)\e^{-|x|}$ times a Schwartz
+function of the transverse variable. After these tails are removed,
+derivatives of every order greater than two of the remaining smooth
+difference are integrable. Indeed the original high-frequency multiplier
+has order at most zero, and the remaining branch tails are $O(p^{-2})$
+with the same bound on derivatives. Integration by parts proves the
+estimate, including midpoint values at the jumps.
+
+Changing the signs to anchor signs preserves the error estimate.
+If they differ then the longitudinal component of $z$ has size at
+most $r_i+r_j+2$, whereas $|z|\ge(1-C^{-1})\rho$.
+For $C$ and $\rho$ sufficiently large depending on $\eta$, both stationary
+directions $\pm z/|z|$ are therefore separated from this patch. The
+integral is rapidly decreasing by integration by parts. Bounded $\rho$
+only changes the constant. After pairing the remaining layers, the
+off-site block error is bounded by
+\begin{equation}\label{pair}
+ C_{M,\eta,L} r_i r_j(1+\rho)^{-L}.
+\end{equation}
+
+\subsection*{Close pairs}
+If $\rho\le1$, both radii are at most $1/C$. The branch entries are
+$O(r_i r_j)$, but the free derivative kernel has a singularity of
+order two. For every site with $r_j\le1/C$ replace the radial bump by
+$\psi_j=\phi_{C r_j/8}$. These enlarged supports are disjoint, including
+all translates. The free off-site entries between such sites are
+exactly unchanged by the mean-value property.
+
+Let $\chi$ be smooth and radial, one on the disk of radius $5/4$ and
+zero outside the disk of radius $2$. Subtract the matrix of convolution
+by
+\[
+                  (1+D_x)^2(\chi G)
+\]
+on the functions $2r_j\psi_j$ at the selected sites, with the same
+twist. This costs $O(C^{-2})$ in operator norm. Indeed the multiplier
+is bounded since $(-\Delta-1)(\chi G)$ is a point mass plus a smooth
+compactly supported function. Periodization samples the same multiplier,
+and the map to the disjoint translated bumps has norm at most
+$\sup_j 2r_j\|\psi_j\|_2=O(C^{-1})$. Remove its same-site zero-image
+blocks separately at the same cost by the plane bound. For $\rho\le1$
+the subtraction cancels the free entry exactly. For $\rho>1$ its extra
+entries are $O(r_i r_j)$ supported in $\rho\le 9/4$. Thus all remaining
+off-site coefficients satisfy \eqref{pair}.
+
+For each fixed center the other centers within distance $t$ satisfy
+$\sum r_j^2\le4t^2/C^2$, counting images, by packing the enlarged
+disks of radii $C r_j$ in the disk of radius $2t$.
+Dyadic summation and the block Schur test with weights $r_j$ give
+\eqref{rem}. This step uses the absolutely summable remainder, without
+a separate absolute summability assertion for the directional kernels.
+
+\subsection*{Mean index}
+Write $D=\bigoplus D_j$, $T=\bigoplus T_j$. Choose $C$ so that
+$\|E_\theta\|\le\epsilon$. Intersecting the first negative space below
+with the nonnegative spaces of the other three forms gives
+\begin{align*}
+ n_-(G_\theta)\ge\ &
+ n_-(D+3\epsilon I+T+K_+)-n_-(T-K_-)\\
+ &-\sum_{\alpha=u,d}n_-(\epsilon I-K_\alpha).
+\end{align*}
+For each kernel use Lemma~\ref{flow} in its longitudinal twist.
+To pass from $Z_j^*Z_j/2$ to $B_j(w)$, repeat the given cell $h$ times
+in each direction, repeating the blocks $T_j$ as well. The mean count
+multiplies by $h^2$ by decomposing under the original translations
+(the original twists are the $h$-th roots of the new twists).
+The estimates above are unchanged. For this fixed original cell the
+transverse sums converge uniformly in twist as $h\to\infty$ to
+$(4\pi)^{-1}\int a_j^*a_j\dd q=B_j(w)$ since $\dd q=f\,\dd\omega$
+in absolute value. Divide by $h^2$ and take the limit. The arguments
+are continuous since the real blocks are invertible. Finally
+$\Arg(\epsilon I,B)\le\tr B/\epsilon$. This proves the proposition.
+\end{proof}
+
+\section{Very small disks}
+For tiny holes the error per site must be controlled relative to its area. For $0<r\le1/5$ take a smooth radial probability
+bump supported strictly in the unit disk with supremum at most
+$1.03/\pi$. Dilate to radius $r$, then normalize the Fourier transform
+at $|p|=1$ to one. Call the result $\phi_r$. Since $J_0(t)\ge1-t^2/4$
+on this range, $\int\phi_r\le1.012$ and
+$\|\phi_r\|_\infty\le1.05/(\pi r^2)$.
+Use a single charge $2r(1+D_x)\phi_r$ and no interior trial functions.
+Its two masses are $r^2 p_\pm$, $p_\pm=3/4\pm2/\pi$.
+By radial averaging the self block is
+\[
+ D=r^2\left(2\|\phi_r\|_2^2+
+     6\langle\phi_r,\pv(-\Delta-1)^{-1}\phi_r\rangle\right),
+ \qquad 2/\pi\le D<0.80.
+\]
+Indeed the principal value kernel is $-Y_0(|x|)/4$.
+For $0<t\le0.4$ the series in \cite[\S10.8]{dlmf} gives
+$0<-Y_0(t)\le(2/\pi)\log(2/t)$.
+Integrating the radially decreasing log kernel on the centered disk
+bounds the second contribution by
+$3(1.012)(1.05)r^2(\log(2/r)+1/2)/\pi$.
+
+Take $T=0.4D$. The two-branch difference divided by $\pi$ is
+\[
+ \frac1\pi\left(\arctan\frac{r^2p_+}{1.4D}
+                    -\arctan\frac{r^2p_-}{0.4D}\right)>0.27r^2.
+\]
+This follows from $x-x^3/3\le\arctan x\le x$ and the displayed
+bounds on $D$. This leaves a uniform margin over $r^2/4$.
+
+In Proposition~\ref{array} take the same $T$.
+The loss in this lower bound from $3\epsilon I$ and the two short
+vertical arcs is $O((\epsilon+\eta+\eta/\epsilon)r^2)$.
+Indeed $D,T$ are bounded below, the horizontal masses are $O(r^2)$,
+and the omitted masses are $O(\eta r^2)$. This estimate is uniform
+down to zero radius. It is also important here that
+$\|\phi_t\|_2=O(1/t)$ for the enlarged bumps used in Section~4.
+
+\section{One disk and the angle penalty}
+Let $s$ be a test radius strictly inside a hole, and let $N$ be a
+nonnegative integer. Suppose $J_m(s)\ne0$ for $|m|\le N$. Use the
+$2N+1$ Fourier densities on the circle of radius $s$ with measure
+$\dd\theta/(2\pi)$, scaled by $2i^m/J_m(s)$ so that their Fourier
+transforms on the unit circle are $2\e^{im\theta}$. Use also the
+Dirichlet trial space in the interior disk. The trace of each zero-extended interior Dirichlet function vanishes on the layer.
+
+Write $P$ for multiplication by the indicator of the right semicircle
+in $L^2(S^1,\dd\theta/(2\pi))$, $P'=I-P$, and $E_N$ for projection to
+$|m|\le N$. By the addition theorem for the order-zero outgoing
+Green kernel $iH_0^{(1)}/4$ \cite[\S10.23]{dlmf}, the matrices are
+\[
+ D_{mm}=-Y_m(s)/J_m(s),\quad D_{mn}=0\ (m\ne n),\qquad
+ B_+=E_N P E_N,\quad B_-=E_N P' E_N
+\]
+on the finite space. Both compressions are positive definite.
+For $m\ge0$ define $\delta_m$ to be the continuous phase of $-Y_m+iJ_m$ lifted
+from zero at $s=0$, with $\delta_{-m}=\delta_m$.
+With the convention of \cite[\S3.1]{phase}, the contribution to
+the scattering phase is $-\delta_m/\pi$. The Wronskian gives
+$\delta'_m=2/(\pi s(J_m^2+Y_m^2))>0$.
+Each zero of $J_m$ adds one turn of size $\pi$ to the lift.
+The interior eigenvalues supply precisely these turns, possibly with
+additional nonnegative contributions from omitted modes.
+
+Put $S_N=\diag(\e^{-2i\delta_m})$ on $|m|\le N$, extended by
+the identity on the other modes. The nonzero singular values of
+$P S_N P'$ agree with those of
+$2B_+^{1/2}(D+iI)^{-1}B_-^{1/2}$, by polar decomposition of the two
+restriction maps. Thus the ideal local term $N_{B_s}^\le(1)+\LH(D,B_+,B_-)$ is at least
+\begin{equation}\label{disk}
+ L_N(s)=\sum_{|m|\le N}\frac{\delta_m(s)}{\pi}
+      -\frac1\pi\sum_j\arcsin s_j(P S_N P').
+\end{equation}
+All terms here are continuous through the zeros. At a zero use a
+nearby smaller nonresonant radius whenever there is a strict margin.
+
+We use two elementary upper estimates for the last sum. Write
+$h=\diag(\delta_m/\pi)$ on the retained space and zero elsewhere.
+First,
+\begin{equation}\label{grass}
+ \frac1\pi\sum_j\arcsin s_j(P S_N P')\le 2\norm{P h P'}_1 ,
+\end{equation}
+with trace norm on the right. Indeed take
+$P_t=\e^{-2\pi i t h}P\e^{2\pi i t h}$.
+The product of the reflections $2P_1-I$, $2P-I$ has phases
+$\pm2\alpha_j$, with $\alpha_j$ the principal angles of their ranges,
+as seen on the two-dimensional principal planes. Their sines are
+the singular values in \eqref{grass}. Only the finite span of the
+retained modes and their $P$-images is needed. The sum of absolute
+principal arguments is bounded by the trace-norm length of the product
+path, by differentiating its phase branches and using the trace norm
+bound on the absolute diagonal sum. That length is
+$2\int_0^1\norm{\dot P_t}_1\dd t
+=8\pi\norm{P h P'}_1$, where $\dot P_t=\dd P_t/\dd t$.
+This proves \eqref{grass}. The lower bound
+$\tr h-2\norm{P hP'}_1$ is increasing in the positive semidefinite
+order since $2\norm{P kP'}_1\le\tr k$ for $k\ge0$ by factoring $k^{1/2}$.
+
+Second, for $l=2N+1$,
+\begin{equation}\label{hs}
+ \frac1\pi\sum_j\arcsin s_j(P S_N P')
+ \le .062l+.438\norm{P S_N P'}_{\HS}^2.
+\end{equation}
+Indeed the rank is at most $l$ and $y/\pi-.438\sin^2 y\le.062$ on
+$[0,\pi/2]$. The interior local maximum is at
+$y=\tfrac12\arcsin(1/(.438\pi))\in(.4067,.4069)$, where the inequality
+follows from $\sin y\ge y-y^3/6$. The endpoint $\pi/2$ gives equality.
+
+\section{Large test radii}
+We give explicit bounds to keep the finite check short. Assume $s\ge256$
+and $N=\lfloor s\rfloor$. For $0\le m\le s$ define
+\[
+ u_m=\sqrt{s^2-m^2},\quad F_m=u_m-m\arccos(m/s),\quad
+ e_m=\min\left\{\pi/4,\frac1{4u_m}+\frac{5m^2}{12u_m^3}\right\}
+\]
+with the limiting convention. Then
+\begin{equation}\label{wkb}
+ F_m+\pi/4-e_m\le\delta_m(s)\le F_m+\pi/4.
+\end{equation}
+To verify the lower bound $\delta_m\ge F_m$, Nicholson's integral
+\cite[\S10.9.30]{dlmf} gives for $s>m$
+\[
+ J_m^2+Y_m^2\le\frac8{\pi^2}
+ \int_0^\infty K_0(2st)\cosh(2mt)\dd t=\frac{2}{\pi u_m}.
+\]
+For the evaluation insert $K_0(z)=\int_0^\infty\e^{-z\cosh v}\dd v$
+and substitute $\sinh v$. Thus $\delta_m'\ge F_m'$.
+
+For the other estimate fix $s$ and use the real solution
+$J_m(x)\cos\delta_m(s)+Y_m(x)\sin\delta_m(s)$, which vanishes at $s$.
+For $x\ge s>m$ multiply by $(x^2-m^2)^{1/4}$ and change variable to
+$t=F_m(x)$. The resulting function $z$ solves
+\[
+ z''+(1+U)z=0,\qquad U=\frac{x^2(x^2+4m^2)}{4(x^2-m^2)^3}.
+\]
+The angle of $(z',z)$ has derivative $1+U\sin^2\theta$. From the
+large-argument Bessel asymptotics \cite[\S10.17]{dlmf} it follows
+modulo $\pi$ that
+\[
+ 0\le F_m(s)+\pi/4-\delta_m(s)\le
+ \int_{F_m(s)}^\infty U\dd t=\frac1{4u_m}+\frac{5m^2}{12u_m^3}.
+\]
+More precisely, the difference of the middle expression and
+$\int U\sin^2\theta\,\dd t$ is a constant multiple of $\pi$ by continuity.
+For $m=0$ evaluation at $s=1$, using $0<\delta_0(1)<\pi$ and the
+upper bound $1/4$ for the integral, gives zero for this multiple.
+The Wronskian identity between successive orders gives
+$0<\delta_m-\delta_{m+1}<\pi$ for all $s>0$ by continuity from zero.
+Since $F_m-F_{m+1}\to\pi/2$ at infinity, the multiple stays zero
+as $m$ increases. This proves \eqref{wkb}.
+
+Set $E_*=.786+1.55s^{1/3}$. Then
+$\sum_{m=0}^N e_m\le E_*$ by comparison with the integral over
+$y>0$ of $\min(\pi/4,5\sqrt{s}/(12 y^{3/2}))$, plus $\pi/4$.
+The convex function $m\mapsto F_m$, extended by zero past $s$, has
+integral $\pi s^2/8$ on the positive half-line. The trapezoidal
+inequality yields
+\[
+ \sum_{|m|\le N}\delta_m/\pi\ \ge\
+ s^2/4+s/2-1/4-2E_*/\pi.
+\]
+
+Writing $S_m$ for the entries of $S_N$, the commutator with $P$ gives
+\[
+ \norm{P S_N P'}_{\HS}^2
+  =\sum_{\substack{k\ge1\\k\ \mathrm{odd}}}
+    \frac{1}{\pi^2 k^2}\sum_{m\in\Z}|S_{m+k}-S_m|^2 .
+\]
+The two off-diagonal blocks of a unitary here have equal squared
+Hilbert--Schmidt norms, as is also clear by the finite reduction.
+For $k=1$ the contribution is bounded above by
+$8(2+2s/3+E_*)/\pi^2$. Indeed for $0\le m<N$ the phase difference
+lies between zero and $\arccos(m/s)+e_{m+1}$. Bound its sine squared
+by $1-(m/s)^2+e_{m+1}$ and use the trivial bound for the end pair.
+For larger odd $k$ there are at most $l+\min(k,l)$ nonzero terms
+of size at most four. Their total contribution is at most
+\[
+ 4\left[(2s+1)(1/8-1/\pi^2)+(2+\log(2s+1))/\pi^2\right].
+\]
+Inserting both estimates into \eqref{hs} proves $L_N(s)>s^2/4$.
+For clarity, the lower bound for the difference is
+\begin{multline*}
+ s/2-1/4-2E_*/\pi-.062(2s+1)\\
+ -.438\left[\frac8{\pi^2}(2+2s/3+E_*)+
+ 4\left((2s+1)(1/8-1/\pi^2)+\frac{2+\log(2s+1)}{\pi^2}\right)\right].
+\end{multline*}
+It exceeds $1$ at $256$ and has positive derivative thereafter.
+
+\section{Intermediate radii and reproducible finite check}
+The companion \texttt{verify\_disk\_loss.py} uses integer arithmetic
+and rational comparisons. Run it with Python 3.10 or later without
+disabling assertions. No external packages are needed. Floating point
+is used only to print minima.
+For each row take $s$ from the indicated left endpoint in steps of
+$\Delta$, excluding the last endpoint. The calculation lower bounds
+$L_N(s)-(s+\Delta)^2/4$. Here are downward-rounded lower bounds
+on the minima.
+\[
+\begin{array}{c|c|c|c|c}
+\text{range}&\Delta& N &\text{estimate}&\text{minimum exceeds}\\ \hline
+{[.2,1)}&.01&\lfloor s\rfloor+2&\eqref{grass}&.00446\\
+{[1,5)}&.04&\lfloor s\rfloor+2&\eqref{grass}&.04929\\
+{[5,12)}&.04&\lfloor s\rfloor+1&\eqref{hs}&.05763\\
+{[12,256)}&.10&\lceil s\rceil+1&\eqref{hs}&.10960
+\end{array}
+\]
+This is an interval cover by inclusion of smaller disks. It requires
+no interpolation of a sampled spectral remainder.
+
+\subsection*{Phase evaluation}
+The program uses the series of \cite[\S10.8]{dlmf}, then the
+three-term recurrence. With $t_k=(-s^2/4)^k/(k!)^2$, harmonic numbers
+$H_k$ and $V_m=\pi Y_m/2-(\log(s/2)+\gamma)J_m$, the starting values are
+\[
+ J_0=\sum t_k,\quad sJ_1=-2\sum k t_k,\quad
+ V_0=-\sum H_k t_k,\quad sV_1=-J_0+2\sum kH_k t_k .
+\]
+Compute $J,V$ at 450 decimal places, rounding divisions down.
+The series stops at the first term of computed modulus at most
+$10^{-450}$ after index 260. The loop bound is checked. To see the
+roundoff margin, $\sum|t_k|\le\e^{256}<10^{112}$, and any product of
+successive term ratios starting at a positive index is bounded by
+the same number, by the factorial formula. Thus each term error
+is below $1300\cdot10^{-338}$. At termination the remaining ratios
+are below $1/4$. Even allowing the factors $k,H_k$, the error in each
+starting value is below $10^{-320}$. The recurrences multiply
+the maximum pair error by at most $4$ per step, apart from the first
+two steps where $21$ suffices. The resulting errors are below
+$10^{-150}$.
+
+The stored $\pi,\gamma$ at 25 decimals have errors below $2\cdot10^{-25}$
+(for example use Machin's formula and Euler--Maclaurin for $H_{100}$
+through $B_{16}$). The log uses dyadic reduction and 38 terms of the
+$\operatorname{arctanh}$ series at modulus at most $1/3$.
+With the 25-place arithmetic the resulting log error is below
+$10^{-20}$. The arctangent uses inversion and subtraction from
+$\pi/4$ to reduce to $[0,1/2]$, then 39 terms, with error below
+$10^{-20}$. The program checks $|J_m|>10^{-11}$ at computed precision,
+$|J_m|<10$ and $|Y_m|<10^6$. The only appreciable errors in $Y_m$
+have the form $O(10^{-20})J_m+O(10^{-24})Y_m$ with constants below
+ten. Thus the angular errors before final rounding are below $10^{-15}$.
+For $N>s$ one starts the lift with no earlier zero of $J_N$ (the angular
+term in the disk Rayleigh quotient is at least $N^2/s^2$). The sign
+changes of $J_m$ in descending order give the changes of integer part
+by the successive-phase inequality in Section 7. Rounding $\delta_m/\pi$
+down to nine decimals and subtracting two last-place units gives
+positive lower bounds $\hat h_m$.
+
+\subsection*{Trace norm calculation}
+Let $C=E_N P E_N$ on the retained space. Its diagonal is $1/2$ and
+its other entries are $\sin(\pi(i-j)/2)/(\pi(i-j))$.
+For \eqref{grass} use $\hat h$ throughout, by monotonicity.
+The norm is $\norm{C^{1/2}\hat h(I-C)^{1/2}}_1$. Increase $C$ and
+$I-C$ separately to rational majorants $A_0,B_0$ by rounding off
+the off-diagonal moduli to nine decimals and adding $30\cdot10^{-9}I$
+to each diagonal. These are upper bounds by the row-sum test
+($l\le13$). Increasing either factor increases the singular values
+by the min--max principle applied to their squares.
+Those squared upper bounds are the eigenvalues of
+$A_0\hat h B_0\hat h$. The code clears denominators, uses Newton
+identities to form the characteristic polynomial, then bisects all
+square roots. The number strictly above an endpoint is the number
+of sign changes after shifting by the squared endpoint, since all
+roots are real. The upper bisection endpoints are used, with initial
+bound 5 (also clear from $\delta_0\le s+\pi/4$ and the norms of the
+majorants). This checks \eqref{grass} without floating-point eigensolvers.
+
+\subsection*{Squared Hilbert--Schmidt norm}
+For \eqref{hs} use the actual phases in the norm. Write
+$f_m=J_m/(-Y_m+iJ_m)$ and extend by zero off the retained set.
+Direct expansion gives
+\[
+ \norm{P S_N P'}_{\HS}^2=
+ \sum_m |f_m|^2-\frac{8}{\pi^2}
+ \sum_{\substack{k>0\\ k\ {\rm odd}}}\frac1{k^2}
+        \sum_m\operatorname{Re}(f_{m+k}\overline f_m).
+\]
+The real and imaginary components are rounded at seven decimals.
+The error of each complex entry is below $2\cdot10^{-7}$.
+The total error in the display is less than $2\cdot10^{-6}l$
+including division and rounding at the final scale. This allowance
+is added in the checker. The correlations use balanced digits in
+base $2^{64}$, since $2l(10^7+1)^2<2^{60}$ for all these checks.
+The lifted trace still uses the lower endpoints $\hat h_m$.
+
+\section{Uniform choices and proof of the theorem}
+We first establish a uniform margin for large holes with a uniform
+bound on the size of the layer densities. For the finitely many
+retained modes at any nonresonant $s$, write $D,B_\pm$ for the ideal
+blocks of Section~6. Thus $B_++B_-=I$. The contribution before cutting
+off the two vertical arcs is
+\[
+               N^{\le}_{B_s}(1)+\LH(D,B_+,B_-)\ge L_N(s),
+\]
+where $B_s$ in the counting function denotes the open disk.
+Only the second term is subject to the compression loss of Section~3.
+
+\subsection*{Choosing the test circle}
+For all sufficiently large $s$, Section~7 gives
+$L_{\lfloor s\rfloor}(s)\ge s^2/4+.05s$. Indeed the limiting
+coefficient of $s$ in the displayed lower bound there is
+\[
+ \tfrac12-.124-.438\left(\frac{16}{3\pi^2}
+                     +8(1/8-1/\pi^2)\right)>.056 .
+\]
+Given a large actual radius $r$, take $s$ in
+$I_r=(r-.02,r-.01)$. Then the last estimate exceeds $r^2/4+.038r$
+for large $r$. We may choose $s$ so that fewer than $.01r$ modes
+among $|m|\le\lfloor s\rfloor$ have
+\begin{equation}\label{smallj}
+                   \sqrt{s}|J_m(s)|<b
+\end{equation}
+for an absolute $b>0$.
+
+Here is a proof of that choice. First discard $|m|>(1-\tau)r$
+among the listed modes, at cost at most $2\tau r+2$ for fixed
+small $\tau>0$. For the other modes throughout $I_r$, Nicholson's
+upper bound in Section~7 and its lower bound obtained by integrating
+over $0<t<1/s$ give
+\[
+ c\le s(J_m^2+Y_m^2)\le C_\tau,\qquad
+ c_\tau\le\delta_m'\le C_0 .
+\]
+For the lower bound use $\cosh(2mt)\ge1$ and
+$2s\sinh t\le 4$ on this interval for $s\ge1$. In particular
+\eqref{smallj} requires $|\sin\delta_m|<b/\sqrt c$.
+The set of such $s$ has length $O_\tau(b)$ for each $m$, by the
+two derivative bounds. Average over $I_r$, taking first $\tau$ small
+and then $b$ small. This gives the stated deletion budget, including
+the discarded end modes, on a set of positive measure. Avoid all Bessel
+zeros as well.
+
+Delete those modes, retaining the full interior disk trial space.
+The loss in $\LH$ is at most the number of deletions. Each remaining
+density combination has total variation at most
+$2\sqrt s\,\|c\|/b$ by Cauchy--Schwarz in the normalized circle measure.
+In particular this is at most $M r\|c\|$ with an absolute $M$.
+This use of the interior trial space avoids paying for the full lifted
+phase of a discarded mode.
+
+\subsection*{Combining the radius ranges}
+On the compact interval between $1/5$ and the preceding large-radius
+threshold, Sections~7 and 8 give, for each actual radius $r$, some
+$s\le r$ and a finite $N$ with $L_N(s)>r^2/4$. By continuity one
+can decrease $s$ slightly with $N$ unchanged, avoiding Bessel zeros
+and keeping a strict margin. The same layer and interior disk then
+work in an open interval about $r$. A finite subcover suffices.
+Increasing $M$ if necessary and combining the two ranges gives
+absolute constants $a>0$ and $K<\infty$ such that
+\begin{equation}\label{uniform}
+ N_{B_s}^{\le}(1)+\LH(D,B_+,B_-)\ge r^2/4+a r,\qquad
+ n\le Kr,\qquad \|g c\|_{\rm TV}\le M r\|c\|
+\end{equation}
+at every site with $r>1/5$. Here $n$ is the number of retained modes.
+The constants do not depend on the array or the energy.
+
+\subsection*{The angular cutoff}
+In the normalized angular basis the omitted matrix
+\[
+ V=I-B_+^\eta-B_-^\eta=B_u^\eta+B_d^\eta
+\]
+is positive with $\tr V=O(\eta n)$, by the constant modulus of each
+restricted Fourier mode. Compress the charges to the spectral
+subspace $V\le\sqrt\eta$, losing at most $O(\sqrt\eta\,n)$ in the
+ideal score by Section~3. On that subspace both horizontal masses
+differ from the compressed ideal ones by at most $\sqrt\eta$ in
+norm. They are positive definite since a trigonometric polynomial
+vanishing on a nonempty open arc vanishes identically.
+Consequently the supremum of the expression per site in
+Proposition~\ref{array} is bounded below by
+\[
+ r^2/4+a r-
+ n\left[O(\sqrt\eta)+\nu(3\epsilon+\sqrt\eta)+O(\eta/\epsilon)\right]
+\]
+by \eqref{stab} and Lemma~\ref{opt}. Compression can only reduce
+the trace charged for the two vertical pieces. The bound on total
+variation persists.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose $\epsilon$ sufficiently small and then $\eta$ sufficiently
+small, so the last errors are below half the margin in \eqref{uniform},
+and the errors for tiny disks in Section~5 are below $.01r^2$.
+Now choose $C$ in Proposition~\ref{array}. Its bound is uniform over
+the choices of $T_j$, so we can take suprema. The resulting count
+loss is at least
+\[
+ \sum_j\left(r_j^2/4+c\min\{r_j^2,r_j\}\right),\qquad
+ c=\min\{.01,a/2\}.
+\]
+This proves the assertion for rectangular periods at energy one. Dilation by $\sqrt E$ changes
+neither the separation ratio nor the constant.
+
+For general lattices approximate a basis matrix by invertible matrices with rational entries,
+using linear maps $F\to I$ from the original lattice to the respective
+approximating lattices. Each rational lattice contains a rectangular
+sublattice of finite index, so the rectangular result applies by the
+same decomposition under translations as in Section~4. Use centers
+$F z_j$ and disks of radii $\sigma_{\min}(F)r_j$ inside the transformed
+holes. Since $|Fv|\ge\sigma_{\min}(F)|v|$, the
+approximating arrays satisfy the required separation.
+Transport the original trial spaces linearly, with twists identified
+in lattice basis coordinates, extending by zero where needed.
+The Rayleigh quotients increase by a factor at most
+$\sigma_{\min}(F)^{-2}$. Integrating the resulting comparison gives
+\[
+ \mathcal N(E)\le
+ \frac{E}{4\pi\,\sigma_{\min}(F)^2}
+ \left(|\det F| A-\pi\,\sigma_{\min}(F)^2\sum_jr_j^2\right)
+ -c\sum_j\min\{Er_j^2,\sqrt E\,r_j\}.
+\]
+Let $F\to I$. This argument preserves inclusive endpoints.
+\end{proof}
+
+
+\begin{corollary}\label{tile}
+Let $Q$ be a bounded open tile of the plane by congruent copies
+with disjoint interiors, covering up to a null set. Suppose the
+open disks of radii $C r_j$ are disjoint and contained in $Q$.
+Remove the concentric closed disks of radii $r_j$ to obtain $\Omega$.
+For a finite collection one has
+\[
+ N_\Omega^\le(E)\le\frac{E|\Omega|}{4\pi}
+                  -c\sum_j\min\{Er_j^2,\sqrt E\,r_j\}.
+\]
+The same holds for a countable collection if $\Omega$ is open and
+the area removed is $\pi\sum_j r_j^2$.
+\end{corollary}
+
+\begin{proof}
+First take finitely many holes. In a square of side $L$ keep all
+whole tiles, say $m_L$ of them. Then $m_L|Q|/L^2\to1$, since only
+a boundary strip of width at most $\operatorname{diam} Q$ is lost.
+Repeat the perforated square periodically, leaving the strip outside
+the whole tiles free of holes. The enlarged disks are disjoint across
+all tiles and all translates. The $m_L$ copies of the Dirichlet trial
+space extend by zero into every twisted space. Apply
+Theorem~\ref{main}, divide by $m_L$, and let $L\to\infty$.
+For countably many holes use domain monotonicity with finite
+subcollections and pass to the limit.
+\end{proof}
+
+This also gives a fixed-energy criterion for other removed sets.
+If $K$ is relatively closed in $Q$ and contains the original closed
+disks of the corollary, it suffices that
+\[
+ \left|K\setminus\bigcup_j\overline B(z_j,r_j)\right|
+ \le 4\pi c\sum_j\min\{r_j^2,r_j/\sqrt E\}
+\]
+to obtain $N^\le_{Q\setminus K}(E)\le E|Q\setminus K|/(4\pi)$, by
+the same monotonicity. Here one may use any finite such collection.
+
+The remaining restriction is geometric. The estimate for the regular
+part of the resolvent requires the enlarged disks to be disjoint.
+For nearby holes of comparable size our bound on the off-diagonal
+part of that operator need not be small.
+The proof gives no sharp bound for general planar domains.
+
+\section*{Status and open questions}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\raggedright
+\begin{description}
+\item[Question.] For a finite disk array per lattice cell of area $A$, bound the inclusive
+twist mean by
+\[
+ \frac{E}{4\pi}(A-\pi\sum_i r_i^2)
+ -c\sum_i\min\{Er_i^2,\sqrt E\,r_i\}
+\]
+for all $E>0$ under \eqref{sep}.
+\item[Status.] Supplied research draft. The analytic argument awaits independent audit.
+\item[Hypotheses.] Absolute $C>1$ and $c>0$ are unspecified. Separation includes images of
+the same disk. Corollary~\ref{tile} states the separate tile hypotheses.
+\item[Inputs.] December series Note~11. See the Bessel and phase references below.
+The periodic packing run gives context. The index argument is included here.
+\item[Conclusion.] The proof splits the pole by direction and charges the angular split
+against the lifted one-disk phase. Audit the uniform remainder in
+\eqref{rem} and the passage from the discrete sums to angular masses.
+\item[Obstructions.] The packing estimate for the regular part loses smallness at close
+spacing. The mean over twists does not bound each twisted count separately.
+\item[Code and data.] \nolinkurl{research/circular-holes/2026-12-12-separated-disks.tex} and \nolinkurl{research/circular-holes/2026-12-12-separated-disks/verify_disk_loss.py}.
+\item[Numerical evidence.] The four ranges in Section~8 cover $[.2,256)$.
+The checker uses fixed-point arithmetic with error allowances justified
+in the text. The small and large radius arguments are analytic.
+\item[Checks and limitations.] On 15 December 2026 the supplied script ran successfully with Python
+3.14.2 and assertions enabled. This checks the programmed inequalities
+only. The analytic reduction and external inputs remain unaudited.
+\item[Next step.] Check the close-pair subtraction and its uniform operator norm
+before using the claimed margin for arrays with many scales.
+\end{description}
+
+\begin{thebibliography}{3}
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/10.5}{\S10.5},
+\href{https://dlmf.nist.gov/10.8}{\S10.8},
+\href{https://dlmf.nist.gov/10.9}{\S10.9},
+\href{https://dlmf.nist.gov/10.17}{\S10.17},
+\href{https://dlmf.nist.gov/10.23}{\S10.23}.
+\bibitem{phase} J. Galkowski, P. Marchand, J. Wang and M. Zworski,
+\emph{The scattering phase: seen at last}, \S3.1,
+\href{https://arxiv.org/abs/2210.09908}{arXiv:2210.09908}.
+Our lifted disk phase has the positive obstacle sign.
+\bibitem{speciel} R. Speciel, \emph{A periodic counting bound from
+bandwidth and disk packing}, 19 November 2026,
+\href{2026-12-15-periodic-disk-tests.tex}{Part~1, periodic packing run}.
+\end{thebibliography}
+\end{document}
+
+

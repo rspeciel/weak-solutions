@@ -1,0 +1,757 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{protocol}[theorem]{Protocol}
+\theoremstyle{remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\title{The polygonal Steklov program:\\
+finite triangle fibers, explicit collisions, and certified separation}
+\author{}
+\date{Literature checked through 31 July 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Corner asymptotics give a finite trigonometric characteristic polynomial that
+is an exact invariant of the ordinary Steklov spectrum and a complete
+invariant of the spectrum only modulo \(o(1)\).  It is not known to determine
+the exact spectrum.  We record the precise 2025 and April 2026 results for
+convex polygons and triangles, reduce every exceptional triangular fiber to a
+finite candidate problem, and exhibit exact characteristic-polynomial
+collisions.  We then specify a boundary-integral discovery calculation and a
+separate interval-certified protocol capable of proving that a fixed pair is
+not exactly isospectral.  Within every two-odd triangular fiber, area strictly
+orders the candidates, so the characteristic polynomial itself cannot hear
+area.  An exact Green-kernel formula for the lower-order invariant
+\(\zeta_\Omega(2)\), including Schwarz--Christoffel corner weights, supplies
+a concrete separator that can be evaluated with certified quadrature.
+Floating-point separation, mesh convergence, or agreement of many
+eigenvalues is explicitly not treated as proof.  Universal triangle rigidity
+and universal convex-polygon rigidity remain open.
+\end{abstract}
+
+\section{Scope, comparison classes, and truth labels}
+
+A polygon is a bounded connected Euclidean planar domain with polygonal
+boundary.  Most cited inverse results below concern convex polygons.  A
+triangle is always convex.  The Steklov eigenvalues are defined by the weak
+problem
+\begin{equation}\label{eq:weak-steklov}
+  \int_\Omega \nabla u\cdot\nabla v\,dx
+  =\sigma\int_{\partial\Omega}uv\,ds,
+  \qquad v\in H^1(\Omega),
+\end{equation}
+and are listed with multiplicity as
+\(0=\sigma_0<\sigma_1\leq\sigma_2\leq\cdots\).  Equality of spectra means
+equality of this entire sequence, including multiplicities.  Exact equality
+fixes scale; for computations we normalize perimeter to one.
+
+We use the labels \textsc{Proved here}, \textsc{Proved/reference},
+\textsc{Reference---v1 preprint}, \textsc{Computational proposal},
+\textsc{Heuristic}, and \textsc{Open}.  The April 2026 paper
+\cite{DrydenEtAl2026} is currently arXiv version 1; its results are therefore
+reported with that status even when the quoted implication is exact.
+
+\begin{conjecture}[Triangle rigidity within the triangle class]
+\label{conj:triangle}
+If two Euclidean triangles have the same ordinary Steklov spectrum, then they
+are congruent.
+\end{conjecture}
+
+\begin{conjecture}[Convex-polygon rigidity]
+\label{conj:polygon}
+If two convex Euclidean polygons have the same ordinary Steklov spectrum, then
+they are congruent.
+\end{conjecture}
+
+Both conjectures are \textsc{Open}.  Determination of a triangle among
+\emph{all} planar domains is strictly stronger than
+Conjecture~\ref{conj:triangle}.
+
+\section{Characteristic polynomial versus exact spectrum}
+\label{sec:characteristic}
+
+Let a curvilinear \(n\)-gon have cyclically ordered edge lengths
+\(\boldsymbol\ell=(\ell_1,\ldots,\ell_n)\) and interior angles
+\(\boldsymbol\alpha=(\alpha_1,\ldots,\alpha_n)\in(0,\pi)^n\), with
+\(\alpha_j\) between \(\ell_j\) and \(\ell_{j+1}\).  Put
+\begin{equation}\label{eq:c-s}
+  c(\alpha)=\cos\!\left(\frac{\pi^2}{2\alpha}\right),
+  \qquad
+  s(\alpha)=\sin\!\left(\frac{\pi^2}{2\alpha}\right).
+\end{equation}
+For \(\boldsymbol\xi\in\{\pm1\}^n\), set
+\begin{equation}\label{eq:a-xi}
+  a_{\boldsymbol\xi}
+  =\prod_{\{j:\xi_j\ne\xi_{j+1}\}}c(\alpha_j),
+  \qquad \xi_{n+1}=\xi_1,
+\end{equation}
+and identify \(\boldsymbol\xi\sim-\boldsymbol\xi\).  The characteristic
+polynomial is
+\begin{equation}\label{eq:characteristic}
+  P_\Omega(t)
+  =\sum_{[\boldsymbol\xi]\in\{\pm1\}^n/\{\pm1\}}
+     a_{[\boldsymbol\xi]}
+     \cos\bigl(|\boldsymbol\xi\cdot\boldsymbol\ell|t\bigr)
+   -\prod_{j=1}^n s(\alpha_j).
+\end{equation}
+
+\begin{theorem}[Krymski--Levitin--Parnovski--Polterovich--Sher]
+\label{thm:klpps}
+For curvilinear polygons with all angles in \((0,\pi)\), the ordinary Steklov
+spectrum determines \(P_\Omega\) algorithmically.  Moreover,
+\begin{equation}\label{eq:quasi}
+  P_\Omega=P_{\widetilde\Omega}
+  \quad\Longleftrightarrow\quad
+  \sigma_j(\Omega)-\sigma_j(\widetilde\Omega)=o(1)
+  \quad(j\to\infty).
+\end{equation}
+\end{theorem}
+
+\noindent
+\textsc{Proved/reference}; see \cite{KLPPS2021}, based on the corner
+asymptotics of \cite{LPPS2022}.  In particular,
+\begin{equation}\label{eq:one-way}
+  \operatorname{Spec}(\Omega)=\operatorname{Spec}(\widetilde\Omega)
+  \quad\Longrightarrow\quad
+  P_\Omega=P_{\widetilde\Omega}.
+\end{equation}
+
+\begin{warning}[The converse needed for exact isospectrality is absent]
+Equation \eqref{eq:quasi} says that equality of characteristic polynomials is
+equivalent to \(o(1)\)-closeness of the ordered eigenvalues.  It does not say
+that the eigenvalues are equal.  Thus a collision of characteristic
+polynomials is a finite-candidate obstruction to the current invariant, not a
+Steklov-isospectral counterexample.
+\end{warning}
+
+For convex \(n\)-gons, the admissibility conditions used in
+\cite{KLPPS2021,DrydenEtAl2025} include
+\begin{equation}\label{eq:edge-admissibility}
+  \boldsymbol\eta\cdot\boldsymbol\ell\ne0
+  \quad\text{for all }0\ne\boldsymbol\eta\in\{-1,0,1\}^n
+\end{equation}
+and the absence of angles \(\pi/(2m+1)\).  Dryden--Gordon--Moreno--Rowlett--
+Villegas-Blas prove finiteness of characteristic-polynomial competitors for
+admissible convex \(n\)-gons, with explicit bounds; if all angles are obtuse,
+they prove uniqueness among convex \(n\)-gons \cite{DrydenEtAl2025}.
+These hypotheses cannot be dropped by calling them merely generic.
+
+\section{The precise triangular state}
+\label{sec:triangles}
+
+Normalize \(\ell_1+\ell_2+\ell_3=1\).  Formula
+\eqref{eq:characteristic} becomes
+\begin{align}\label{eq:triangle-P}
+ P_T(t)={}&\cos t
+ +c(\alpha_1)c(\alpha_3)\cos(|1-2\ell_1|t)\notag\\
+ &+c(\alpha_1)c(\alpha_2)\cos(|1-2\ell_2|t)
+ +c(\alpha_2)c(\alpha_3)\cos(|1-2\ell_3|t)\notag\\
+ &-s(\alpha_1)s(\alpha_2)s(\alpha_3).
+\end{align}
+
+\begin{definition}[Odd angle]
+An interior angle is \emph{odd} if
+\begin{equation}\label{eq:odd}
+  \alpha=\frac{\pi}{2m+1},\qquad m\in\mathbb{N},\ m\geq1.
+\end{equation}
+Equivalently, \(c(\alpha)=0\).  This is called ``special'' in
+\cite{KLPPS2021}.  It must not be confused with the even-denominator
+``exceptional'' angles of that paper.
+\end{definition}
+
+\begin{theorem}[Triangle fibers; Dryden et al., April 2026 v1]
+\label{thm:triangle-fibers}
+Within the class of all Euclidean triangles:
+\begin{enumerate}
+  \item \(P_T\) determines the number of odd angles;
+  \item if \(T\) has no odd angle, then \(P_T\) determines \(T\);
+  \item if \(T\) has exactly one odd angle, at most four triangles have the
+  same \(P_T\), and \(P_T\) together with any one angle determines \(T\);
+  \item if \(T\) has exactly two odd angles, \(P_T\) determines the third
+  angle and leaves only finitely many triangles;
+  \item three odd angles force the equilateral triangle, which is uniquely
+  determined.
+\end{enumerate}
+Consequently every exactly Steklov-isospectral family of triangles is finite,
+and almost every triangle is determined by its spectrum within the triangle
+class.
+\end{theorem}
+
+\noindent
+\textsc{Reference---v1 preprint}; this is Theorem 3.2 of
+\cite{DrydenEtAl2026}.  The same preprint proves, using only
+\(P_T\), the following more specialized comparison statements:
+\begin{itemize}
+  \item non-obtuse triangles are mutually distinguished within the
+  non-obtuse class;
+  \item isosceles triangles are mutually distinguished within the isosceles
+  class;
+  \item every right triangle is determined among all triangles;
+  \item an acute triangle with no angle in
+  \(\{\pi/3,\pi/5,\pi/7\}\) is determined among all triangles.
+\end{itemize}
+None of these statements says that every triangle is determined among all
+planar domains.
+
+\section{Explicit finite fibers that the characteristic polynomial does not separate}
+\label{sec:explicit-fibers}
+
+If a triangle has two odd angles
+\[
+  \alpha_1=\frac{\pi}{p},\qquad
+  \alpha_2=\frac{\pi}{q},
+  \qquad p,q\geq3\text{ odd},
+\]
+then every nonconstant term on the second line of
+\eqref{eq:triangle-P} vanishes.  Thus
+\begin{equation}\label{eq:two-odd-P}
+  P_T(t)=\cos t-\epsilon_{p,q}
+  \sin\!\left(\frac{\pi^2}{2\alpha_3}\right),
+  \qquad
+  \epsilon_{p,q}=(-1)^{(p-1)/2+(q-1)/2},
+\end{equation}
+where
+\begin{equation}\label{eq:angle-sum}
+  \frac{1}{p}+\frac{1}{q}=1-\frac{\alpha_3}{\pi}.
+\end{equation}
+This converts the two-odd fiber into a finite elementary unit-fraction
+problem once \(\alpha_3\) is fixed.
+
+\begin{proposition}[The source collision is an exact two-element
+characteristic fiber]
+\label{prop:source-pair}
+Let \(T_{3,15}\) and \(T_{5,5}\) be the perimeter-one triangles with angle
+multisets
+\begin{equation}\label{eq:source-pair}
+  \left\{\frac{\pi}{3},\frac{\pi}{15},\frac{3\pi}{5}\right\},
+  \qquad
+  \left\{\frac{\pi}{5},\frac{\pi}{5},\frac{3\pi}{5}\right\}.
+\end{equation}
+Then
+\begin{equation}\label{eq:source-common-P}
+  P_{T_{3,15}}(t)=P_{T_{5,5}}(t)=\cos t-\frac12.
+\end{equation}
+Among triangles with two odd angles and this characteristic polynomial, these
+are the only two congruence classes.
+\end{proposition}
+
+\begin{proof}
+For \(p,q=(3,15)\) and \((5,5)\), the parity factor in
+\eqref{eq:two-odd-P} equals one, while
+\[
+  \sin\!\left(\frac{\pi^2}{2(3\pi/5)}\right)=\sin\frac{5\pi}{6}=\frac12.
+\]
+This proves \eqref{eq:source-common-P}.  Conversely, Theorem
+\ref{thm:triangle-fibers} fixes \(\alpha_3=3\pi/5\) in the two-odd class, so
+\eqref{eq:angle-sum} becomes
+\[
+  \frac1p+\frac1q=\frac25.
+\]
+Assume \(p\leq q\).  Then \(2/p\geq2/5\), hence \(p\leq5\).  Since \(p\) is
+odd and at least three, \(p=3\) or \(p=5\), yielding respectively
+\(q=15\) or \(q=5\).
+\end{proof}
+
+The pair \eqref{eq:source-pair} is Remark 3.4 of
+\cite{DrydenEtAl2026}.  The last two-element classification above is included
+to make the first computational target exact rather than informal.
+
+\begin{proposition}[A second explicit collision]
+\label{prop:second-pair}
+The perimeter-one triangles with angle multisets
+\begin{equation}\label{eq:second-pair}
+  \left\{\frac{\pi}{5},\frac{\pi}{45},\frac{7\pi}{9}\right\},
+  \qquad
+  \left\{\frac{\pi}{9},\frac{\pi}{9},\frac{7\pi}{9}\right\}
+\end{equation}
+have the common characteristic polynomial
+\begin{equation}\label{eq:second-common-P}
+  P(t)=\cos t-\sin\frac{9\pi}{14}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Both pairs of odd denominators have parity factor one and satisfy
+\[
+  \frac15+\frac1{45}=\frac19+\frac19=\frac29.
+\]
+Thus the third angle is \(7\pi/9\), and
+\eqref{eq:two-odd-P} gives \eqref{eq:second-common-P}.
+\end{proof}
+
+\noindent
+\textsc{Proved here}.  Proposition~\ref{prop:second-pair} is simply a direct
+consequence of the published characteristic formula; it is not evidence that
+the two exact spectra agree.
+
+For reproducible geometry, a perimeter-one triangle with angles
+\((A,B,C)\) has opposite side lengths
+\begin{equation}\label{eq:sine-law-normalization}
+  (a,b,c)=
+  \frac{(\sin A,\sin B,\sin C)}{\sin A+\sin B+\sin C}.
+\end{equation}
+One exact coordinate realization is
+\begin{equation}\label{eq:coordinates}
+  (0,0),\qquad(c,0),\qquad(b\cos A,b\sin A).
+\end{equation}
+Equations \eqref{eq:sine-law-normalization}--\eqref{eq:coordinates}, not a
+rounded plot, define every computational candidate.
+
+\begin{warning}[Current status of the pairs]
+Neither pair in
+Propositions~\ref{prop:source-pair}--\ref{prop:second-pair} has identical full
+Steklov spectra.  The companion note
+\texttt{planar-rigidity-attempt.tex} proves strict
+separation already at \(\sigma_1\), using a Rellich--Wirtinger lower bound on
+the isosceles member and certified Rayleigh upper bounds on the other member.
+This resolves only these two pairs; arbitrary exceptional triangle fibers
+remain open.
+\end{warning}
+
+\section{Area ordering inside two-odd fibers}
+\label{sec:triangle-area}
+
+The exceptional fibers above have a simple geometric ordering that is not
+encoded by their common characteristic polynomial.
+
+\begin{proposition}[Triangle area in angular variables]
+\label{prop:triangle-area}
+Let a triangle have perimeter \(L\) and angles \(A,B,C\).  Then
+\begin{equation}\label{eq:triangle-area-general}
+  \operatorname{Area}
+  =\frac{L^2}{2}
+  \frac{\sin A\sin B\sin C}
+       {(\sin A+\sin B+\sin C)^2}.
+\end{equation}
+If \(C\) is fixed and
+\begin{equation}\label{eq:triangle-delta}
+  \delta=\frac{A-B}{2},
+  \qquad x=\cos\delta,
+  \qquad u=\sin\frac C2,
+\end{equation}
+then
+\begin{equation}\label{eq:triangle-area-fixed-C}
+  \operatorname{Area}
+  =\frac{L^2}{4}\tan\frac C2\,
+   \frac{x-u}{x+u}.
+\end{equation}
+For fixed \(L\) and \(C\), area strictly decreases as
+\(\lvert A-B\rvert\) increases.
+\end{proposition}
+
+\begin{proof}
+By the sine law, the side lengths are
+\[
+  2R\sin A,\qquad 2R\sin B,\qquad 2R\sin C,
+\]
+so \(L=2R(\sin A+\sin B+\sin C)\), while
+\(\operatorname{Area}=2R^2\sin A\sin B\sin C\).  This proves
+\eqref{eq:triangle-area-general}.  Since \(A+B=\pi-C\),
+\begin{align*}
+  \sin A+\sin B&=2\cos(C/2)x,\\
+  \sin A\sin B&=x^2-u^2,\\
+  \sin C&=2u\cos(C/2).
+\end{align*}
+Substitution gives \eqref{eq:triangle-area-fixed-C}.  The admissible range
+has \(x>u\), and
+\[
+  \frac{d}{dx}\frac{x-u}{x+u}=\frac{2u}{(x+u)^2}>0.
+\]
+Because \(x=\cos\delta\) decreases with \(\lvert\delta\rvert\), the stated
+strict ordering follows.
+\end{proof}
+
+\begin{theorem}[Distinct areas in every two-odd fiber]
+\label{thm:two-odd-area}
+Fix a perimeter and a triangular characteristic polynomial whose fiber has
+two odd angles.  Distinct congruence classes in that fiber have pairwise
+different areas.
+\end{theorem}
+
+\begin{proof}
+The characteristic polynomial fixes the third angle \(C\), and the perimeter
+is spectral.  Two unordered pairs \(\{A,B\}\) having the same sum are
+distinct precisely when they have different values of
+\(\lvert A-B\rvert\).  Proposition~\ref{prop:triangle-area} then gives
+different areas.
+\end{proof}
+
+\begin{corollary}\label{cor:displayed-area-collisions}
+The members of each pair in Propositions~\ref{prop:source-pair} and
+\ref{prop:second-pair} have different areas.  In each pair, the isosceles
+member has the larger area.
+\end{corollary}
+
+The common characteristic polynomial still does not hear the area ordering.
+The companion planar-rigidity note proves that both displayed pairs are
+spectrally separated, so neither supplies a counterexample to planar Steklov
+area audibility.  The general area-audibility question remains open.
+
+\section{The finite exceptional-candidate program}
+\label{sec:candidate-program}
+
+For a trigonometric polynomial \(P\), define the perimeter-one triangular
+fiber
+\begin{equation}\label{eq:fiber}
+  \mathcal F_\triangle(P)
+  =\{T:\ T\text{ is a Euclidean triangle of perimeter }1, P_T=P\}/\cong.
+\end{equation}
+Theorem~\ref{thm:triangle-fibers} proves that this fiber is finite.  It does
+not supply an invariant that separates its elements in general.  The two
+displayed pairs above are now separated by the exact \(\sigma_1\) bounds in
+the companion planar-rigidity note.
+
+\begin{protocol}[Exact symbolic candidate generation]
+\label{prot:symbolic}
+For a fixed target triangle:
+\begin{enumerate}
+  \item derive \(P\) from the exact geometric data using
+  \eqref{eq:triangle-P}, and independently check that the ordinary spectrum
+  would determine the same \(P\) by Theorem~\ref{thm:klpps};
+  \item determine the number of odd angles from the number of surviving
+  cosine frequencies and the constant term;
+  \item in the no-odd and three-odd cases, apply the uniqueness parts of
+  Theorem~\ref{thm:triangle-fibers};
+  \item in the two-odd case, recover \(\alpha_3\), solve
+  \eqref{eq:angle-sum} in odd integers with a proved denominator bound, and
+  retain the parity constraint in \eqref{eq:two-odd-P};
+  \item in the one-odd case, implement all inverse branches of
+  \(|c(\alpha)|\), retain the at-most-four possibilities from the ellipse
+  construction in \cite{DrydenEtAl2026}, and use certified root isolation
+  rather than floating-point branch selection;
+  \item reconstruct side lengths by \eqref{eq:sine-law-normalization}, reject
+  invalid or congruent outputs, and verify \(P_T=P\) symbolically or with
+  interval identities that contain zero uniquely.
+\end{enumerate}
+\end{protocol}
+
+Completing Protocol~\ref{prot:symbolic} for one \(P\) gives an exhaustive
+finite list for that \(P\).  It does not by itself establish a single global
+finite list: there are continuously many target polynomials and infinitely
+many exceptional denominator patterns.
+
+\section{An exact inverse-square spectral separator}
+\label{sec:zeta-two}
+
+The full ordinary spectrum supplies the convergent scalar
+\begin{equation}\label{eq:zeta-two}
+  \zeta_\Omega(2)=\sum_{j\geq1}\sigma_j^{-2}.
+\end{equation}
+For a simply connected polygon, let \(f:\mathbb{D}\to\Omega\) be a conformal map,
+put \(\rho=|f'|\) on \(\mathbb{S}^1\), and write
+\begin{equation}\label{eq:weighted-circle}
+  T_\rho=\rho^{-1}|D|
+  \quad\text{in }L^2(\mathbb{S}^1,\rho\,d\theta),
+  \qquad D=-i\frac{d}{d\theta}.
+\end{equation}
+This weighted operator has the Steklov spectrum of \(\Omega\).
+
+Define
+\begin{equation}\label{eq:circle-green}
+  G(\theta)=-\frac1\pi
+  \log\left(2\left|\sin\frac\theta2\right|\right)
+  =\frac1{2\pi}\sum_{n\neq0}\frac{e^{in\theta}}{|n|}.
+\end{equation}
+For a positive density \(\rho\), put
+\begin{align}
+  L&=\int_0^{2\pi}\rho(\theta)\,d\theta,
+  \label{eq:rho-length}\\
+  g_\rho(\theta)&=\int_0^{2\pi}
+      G(\theta-\eta)\rho(\eta)\,d\eta,
+  \label{eq:g-rho}\\
+  C_\rho&=\int_0^{2\pi}g_\rho(\theta)\rho(\theta)\,d\theta,
+  \label{eq:C-rho}\\
+  G_\rho(\theta,\phi)&=G(\theta-\phi)
+  -\frac{g_\rho(\theta)+g_\rho(\phi)}L
+  +\frac{C_\rho}{L^2}.
+  \label{eq:centered-green}
+\end{align}
+
+\begin{theorem}[Green-kernel formula for \(\zeta_\Omega(2)\)]
+\label{thm:zeta-two-kernel}
+Assume \(\rho>0\) almost everywhere and
+\(\rho\in L^{1+\delta}(\mathbb{S}^1)\) for some \(\delta>0\).  Then the
+pseudoinverse of \(T_\rho\) on the \(\rho\)-mean-zero subspace has kernel
+\(G_\rho\) relative to the measure \(\rho(\phi)d\phi\), and
+\begin{equation}\label{eq:zeta-two-kernel}
+  \boxed{
+  \zeta_\Omega(2)=
+  \int_0^{2\pi}\!\int_0^{2\pi}
+  G_\rho(\theta,\phi)^2\rho(\theta)\rho(\phi)
+  \,d\theta\,d\phi.}
+\end{equation}
+Equivalently, with
+\begin{align*}
+  I_0&=\iint G(\theta-\phi)^2
+       \rho(\theta)\rho(\phi)\,d\theta\,d\phi,\\
+  I_1&=\int g_\rho(\theta)^2\rho(\theta)\,d\theta,
+\end{align*}
+one has
+\begin{equation}\label{eq:zeta-two-expanded}
+  \zeta_\Omega(2)=I_0-\frac{2I_1}{L}+\frac{C_\rho^2}{L^2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The kernel \(G\) is the inverse of \(\lvert D\rvert\) on functions of
+Lebesgue mean zero.  If \(h\in L^2(\rho d\theta)\) and
+\(\int h\rho=0\), set
+\[
+  (Kh)(\theta)=\int_0^{2\pi}
+  G_\rho(\theta,\phi)h(\phi)\rho(\phi)\,d\phi.
+\]
+Then \(Kh\) has \(\rho\)-mean zero and solves, in distributions,
+\(\lvert D\rvert Kh=\rho h\).  For bounded \(h\), the integrability
+hypothesis puts the right side in \(H^{-1/2}\), hence \(Kh\in H^{1/2}\)
+and \(K\) is the form inverse of \(T_\rho\).  The logarithmic singularity of
+\(G\) and H\"older's inequality give
+\(G_\rho\in L^2(\rho d\theta\otimes\rho d\phi)\), so \(K\) is
+Hilbert--Schmidt and the identity extends by density to every mean-zero
+\(h\).  Its squared Hilbert--Schmidt norm is both the right side of
+\eqref{eq:zeta-two-kernel} and
+\(\sum_{j\geq1}\sigma_j^{-2}\).  Expanding the centered square yields
+\eqref{eq:zeta-two-expanded}.
+\end{proof}
+
+\begin{corollary}[Schwarz--Christoffel weights are covered]
+\label{cor:schwarz-christoffel}
+Let a polygon have interior angles \(\pi\beta_j\),
+\(0<\beta_j<1\), and Schwarz--Christoffel prevertices
+\(\zeta_j\in\mathbb{S}^1\).  Up to scale and disk gauge, its boundary density is
+\begin{equation}\label{eq:schwarz-christoffel}
+  \rho(\theta)=C\prod_j
+  |e^{i\theta}-\zeta_j|^{\beta_j-1}.
+\end{equation}
+Then \(\rho\in L^{1+\delta}(\mathbb{S}^1)\) for some \(\delta>0\), so
+Theorem~\ref{thm:zeta-two-kernel} applies.
+\end{corollary}
+
+\begin{proof}
+Near a prevertex \(\zeta_j\), the density is comparable to
+\(\lvert\theta-\theta_j\rvert^{\beta_j-1}\).  Since every
+\(\beta_j>0\), one may choose
+\(1+\delta<1/(1-\beta_j)\) simultaneously for all vertices.
+\end{proof}
+
+For certified evaluation, the square of \(G\) has Fourier coefficients
+\begin{equation}\label{eq:G-square-fourier}
+  \widehat{G^2}_0=\frac1{12},
+  \qquad
+  \widehat{G^2}_n=
+  \frac{H_{n-1}}{\pi^2n}+\frac1{2\pi^2n^2},
+  \quad n\geq1,
+\end{equation}
+where \(H_j=1+\cdots+1/j\).  This follows by convolving the Fourier
+coefficients in \eqref{eq:circle-green}.
+
+\begin{protocol}[Certified \(\zeta(2)\) evaluation on a finite fiber]
+\label{prot:zeta-two-evaluation}
+For every candidate in an exceptional triangular fiber:
+\begin{enumerate}
+  \item fix three prevertices by disk automorphism and insert the exact angle
+  exponents in \eqref{eq:schwarz-christoffel};
+  \item normalize \(C\) by the spectral perimeter;
+  \item split the circle into corner intervals and use Gauss--Jacobi
+  quadrature adapted to each algebraic endpoint singularity;
+  \item subtract the logarithmic diagonal in
+  \eqref{eq:zeta-two-expanded} analytically; and
+  \item bound the remaining Fourier tail using
+  \eqref{eq:G-square-fourier}, with directed interval arithmetic throughout.
+\end{enumerate}
+A pair of disjoint final intervals proves that \(\zeta_\Omega(2)\), and
+hence the full Steklov spectra, differ.  No universal separation theorem is
+asserted here.
+\end{protocol}
+
+\section{Boundary-integral discovery calculation}
+\label{sec:bem}
+
+Let \(\Gamma=\partial\Omega\), and use the fundamental solution
+\begin{equation}\label{eq:fundamental}
+  G(x,y)=-\frac1{2\pi}\log|x-y|.
+\end{equation}
+For a density \(\rho\), define the single-layer boundary operator and the
+adjoint double-layer operator by
+\begin{align}\label{eq:V-K}
+  (V\rho)(x)&=\int_\Gamma G(x,y)\rho(y)\,ds_y,\\
+  (K'\rho)(x)&=\operatorname{p.v.}\int_\Gamma
+       \partial_{\nu_x}G(x,y)\rho(y)\,ds_y.
+\end{align}
+With outward normal and the convention \eqref{eq:fundamental}, the interior
+normal trace of the single-layer potential is
+\begin{equation}\label{eq:jump}
+  \partial_\nu^-\mathcal S\rho
+  =\left(\frac12I+K'\right)\rho.
+\end{equation}
+Thus, whenever the two-dimensional single-layer representation has been
+placed in an invertible, correctly stabilized form, positive Steklov
+eigenvalues appear in the operator pencil
+\begin{equation}\label{eq:pencil}
+  \left(\frac12I+K'\right)\rho=\sigma V\rho.
+\end{equation}
+The mapping and jump properties on Lipschitz boundaries are classical; see
+\cite{Costabel1988}.
+
+\begin{warning}[Two-dimensional stabilization is not optional]
+The logarithmic single-layer operator has a one-dimensional capacity
+exception at a distinguished scale.  A code may use a rank-one stabilization,
+a combined representation, or a mean-zero formulation, but it must prove that
+the resulting finite pencil has exactly the positive Steklov spectrum.  It is
+not acceptable simply to delete the smallest matrix eigenvalue.  The sign in
+\eqref{eq:jump} should be unit-tested on the disk, where the calculation must
+return \(0,1,1,2,2,\ldots\).
+\end{warning}
+
+For discovery, use an \(hp\)-Galerkin or Nystr\"om discretization with
+geometrically graded panels at every vertex.  Treat the logarithmic kernel
+analytically on self-panels and resolve the corner singular exponents rather
+than applying a smooth periodic trapezoidal rule across vertices.  The output
+of this stage is \textsc{Computational evidence} only.  Required diagnostic
+checks are:
+\begin{enumerate}
+  \item reproduce the disk spectrum and at least one separable rectangle or
+  annular benchmark in the same sign and normalization conventions;
+  \item verify the scale law \(\sigma_j(c\Omega)=c^{-1}\sigma_j(\Omega)\);
+  \item refine polynomial degree and corner grading independently;
+  \item track clusters and multiplicities rather than matching eigenvalues by
+  nearest decimal value;
+  \item compare the two members of a candidate pair using identical accuracy
+  targets, not necessarily identical meshes.
+\end{enumerate}
+
+\section{From computation to a rigorous certificate}
+\label{sec:certificate}
+
+The most stable self-adjoint object for certification is the
+Neumann-to-Dirichlet operator on the mean-zero space
+\[
+  L^2_0(\Gamma)=\left\{g\in L^2(\Gamma):\int_\Gamma g\,ds=0\right\}.
+\]
+Given \(g\in L^2_0(\Gamma)\), let \(u\) solve
+\[
+  \Delta u=0,\qquad \partial_\nu u=g,\qquad
+  \int_\Gamma u\,ds=0,
+\]
+and put \(Ng=u|_\Gamma\).  Then \(N\) is positive, compact, and self-adjoint
+on \(L^2_0(\Gamma)\), and its nonzero eigenvalues satisfy
+\begin{equation}\label{eq:reciprocal}
+  \mu_j(N)=\sigma_j(\Omega)^{-1},\qquad j\geq1.
+\end{equation}
+
+\begin{protocol}[Certified pair separation]
+\label{prot:certified}
+For each explicitly defined candidate polygon:
+\begin{enumerate}
+  \item \textbf{Exact geometry.}  Encode the vertices by algebraic numbers
+  when possible, or by outward-rounded intervals proved to contain the exact
+  trigonometric coordinates in \eqref{eq:coordinates}.  Prove convexity and
+  the perimeter normalization with the same data.
+
+  \item \textbf{Finite-rank self-adjoint operator.}  Construct a
+  symmetry-preserving Galerkin approximation \(N_h\) of \(N\), using the
+  stabilized boundary-integral formulation.  Assemble every singular and
+  regular integral with directed interval rounding.
+
+  \item \textbf{Analytic discretization bound.}  Prove a numerical value
+  \begin{equation}\label{eq:operator-error}
+    \|N-N_h\|_{L^2_0\to L^2_0}\leq\varepsilon_h.
+  \end{equation}
+  The proof must include corner-regularity constants, projection error,
+  quadrature remainder, stabilization error, and roundoff.  Mesh convergence
+  observed in a table is not a substitute for \eqref{eq:operator-error}.
+
+  \item \textbf{Interval matrix spectrum.}  Enclose the eigenvalues of the
+  finite symmetric generalized matrix problem, including multiplicities, by
+  verified linear algebra.  Combine these intervals with
+  \eqref{eq:operator-error} and the compact self-adjoint min--max principle to
+  enclose selected \(\mu_j(N)\), then invert intervals not meeting zero using
+  \eqref{eq:reciprocal}.
+
+  \item \textbf{Independent cross-check.}  Whenever feasible, obtain
+  conforming upper bounds and complementarity or flux-reconstruction lower
+  bounds directly from \eqref{eq:weak-steklov}.  Agreement with the BEM
+  enclosure is a check; neither unverified method certifies the other.
+
+  \item \textbf{Counting certificate.}  Produce a rational threshold
+  \(\tau>0\) for which rigorous bounds prove
+  \begin{equation}\label{eq:count-separation}
+    \#\{j\geq1:\sigma_j(T)<\tau\}
+    \ne
+    \#\{j\geq1:\sigma_j(T')<\tau\}.
+  \end{equation}
+  This avoids ambiguous matching at clusters.  Equivalently, give disjoint
+  certified intervals for corresponding ordered clusters and prove their
+  indices and multiplicities.
+\end{enumerate}
+\end{protocol}
+
+\begin{proposition}[What a counting certificate proves]
+If \eqref{eq:count-separation} is proved for two domains, then their ordinary
+Steklov spectra are different.
+\end{proposition}
+
+\begin{proof}
+Identical spectra with multiplicity have identical spectral counting
+functions at every threshold outside the common spectrum.  Equation
+\eqref{eq:count-separation} contradicts this necessary condition.
+\end{proof}
+
+No boundary-integral certificate has been produced in this note.  Protocol
+\ref{prot:certified} specifies what must be added before numerical output can
+be promoted from evidence to a theorem.  For the two displayed pairs, the
+companion planar-rigidity note bypasses this protocol with simpler exact
+variational bounds.
+
+\section{Exact success criteria}
+\label{sec:success}
+
+The following milestones must not be conflated.
+
+\begin{enumerate}
+  \item \textbf{Two explicit pairs.}  Proposition~\ref{prop:source-pair}
+  gives the entire two-candidate fiber for \(P(t)=\cos t-1/2\), and
+  Proposition~\ref{prop:second-pair} gives a second collision.  The companion
+  planar-rigidity note proves by exact \(\sigma_1\) bounds that neither pair
+  is isospectral.  This does not settle other fibers.
+
+  \item \textbf{Every exceptional triangle.}  To prove
+  Conjecture~\ref{conj:triangle}, one needs an exact spectral separator for
+  every noncongruent pair in every one-odd and two-odd fiber.  This can be a
+  symbolic invariant or a parameter-uniform certified inequality.  An
+  unbounded collection of successful pointwise floating computations does not
+  constitute such a theorem.
+
+  \item \textbf{A counterexample.}  To refute
+  Conjecture~\ref{conj:triangle}, one must prove equality of the entire
+  spectra, for example by a unitary intertwiner of the DtN operators.  No
+  finite numerical cutoff proves equality.
+
+  \item \textbf{Triangle among all planar domains.}  Even complete triangle
+  rigidity within triangles does not rule out an isospectral quadrilateral,
+  higher polygon, or smooth multiply connected domain.  The April 2026
+  preprint proves that the characteristic polynomial distinguishes triangles
+  and quadrilaterals from simply connected smooth domains, but higher-sided
+  polygonal comparison and different topology still require separate
+  arguments.
+
+  \item \textbf{All convex polygons.}  One must first extend finite-fiber
+  control beyond the stated admissible and weakly admissible classes, then
+  separate every remaining characteristic-polynomial collision using exact
+  spectral data beyond \(o(1)\) asymptotics.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{../steklov-references}
+
+\end{document}

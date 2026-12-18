@@ -1,0 +1,414 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\title{Finite Fourier models for local Steklov rigidity}
+\author{}
+\date{2 August 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This standalone note owns the algebraic finite-Fourier part of the local
+Steklov rigidity program.  An ordered finite path-sum makes every zeta
+invariant \(Z_m\) an exactly computable polynomial on a finite Fourier space.
+On a rotation-normalized four-parameter slice with frequencies two and four,
+the second invariant detects relative phase, and an independently reproduced
+integer computation gives a nonzero Jacobian for
+\((Z_1,Z_2,Z_3,Z_4)\).  The finite-dimensional inverse function theorem then
+gives local spectral rigidity within that slice.  A large-constant
+Fej\'er--Riesz argument supplies noncircular geometric examples, and a final
+protocol states what an analogous exact calculation would require at a
+general Fourier cutoff.  These results neither exclude competitors outside
+the chosen finite family nor establish infinite-dimensional rigidity.  The
+one-mode formulas and their global area consequences belong to the companion
+planar-area note and are deliberately not repeated here.
+\end{abstract}
+
+\section{Scope, notation, and status}
+
+Let
+\[
+  D=-i\frac{d}{d\theta},\qquad
+  \Lambda=|D|,
+  \qquad
+  A_a=a^{1/2}\Lambda a^{1/2}
+\]
+for a positive real \(a\in C^\infty(\mathbb{S}^1)\).  Use the Fourier convention
+\begin{equation}\label{eq:fourier}
+  \widehat a_j=\frac1{2\pi}\int_0^{2\pi}
+       a(\theta)e^{-ij\theta}\,d\theta,
+  \qquad
+  a(\theta)=\sum_{j\in\mathbb Z}\widehat a_je^{ij\theta}.
+\end{equation}
+For \(m\ge1\), the Steklov zeta invariant is
+\begin{equation}\label{eq:Zm-def}
+  Z_m(a)=\operatorname{Tr}\bigl((a\Lambda)^{2m}-(aD)^{2m}\bigr).
+\end{equation}
+For positive \(a\), \(Z_m(a)\) is determined by the ordinary eigenvalue
+spectrum of \(a\Lambda\), equivalently of \(A_a\); the trace-class
+interpretation, spectrality, and conformal invariance are cited from
+\cite{MalkovichSharafutdinov2015,JollivetSharafutdinov2018}.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth}
+                >{\raggedright\arraybackslash}p{0.70\textwidth}}
+\toprule
+\textsc{Cited input} & Spectrality of \(Z_m\) and the general
+operator-theoretic definition of the zeta invariants.\\
+\textsc{Proved here} & The ordered finite path-sum, the two-mode
+\(Z_1,Z_2\) formulas, local injectivity within the displayed slice, and the
+existence of geometric full-rank points.\\
+\textsc{Exact computation} & The \(Z_1,\ldots,Z_4\) Jacobian certificate on
+the \(\{2,4\}\)-slice: exhaustive integer arithmetic, independently
+reproduced, but not formalized in a proof assistant.\\
+\textsc{Open} & Separation outside the stated finite classes, a general
+full-rank theorem for every cutoff, and passage to the full smooth space.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{An exact finite path-sum}
+
+For a tuple
+\(
+ \boldsymbol j=(j_1,\ldots,j_{2m})\in\mathbb Z^{2m}
+\)
+with \(j_1+\cdots+j_{2m}=0\), define the prefixes
+\begin{equation}\label{eq:prefix}
+  s_0=0,
+  \qquad
+  s_r=j_1+\cdots+j_r\quad(1\le r\le2m-1)
+\end{equation}
+and the integer
+\begin{equation}\label{eq:Nm}
+  N_m(\boldsymbol j)
+  =\sum_{n\in\mathbb Z}
+    \left\{
+      \prod_{r=0}^{2m-1}|n+s_r|
+      -\prod_{r=0}^{2m-1}(n+s_r)
+    \right\}.
+\end{equation}
+This is a finite sum.  Indeed, if
+\(
+ n> -\min_rs_r
+\)
+all factors are nonnegative, and if
+\(
+ n< -\max_rs_r
+\)
+all \(2m\) factors are nonpositive; in either case the two products agree.
+
+\begin{proposition}[Ordered path formula]
+\label{prop:path-formula}
+If \(a\) is a real trigonometric polynomial, then
+\begin{equation}\label{eq:path-formula}
+  Z_m(a)
+  =\sum_{\substack{j_1,\ldots,j_{2m}\in\mathbb Z\\
+                    j_1+\cdots+j_{2m}=0}}
+       N_m(j_1,\ldots,j_{2m})
+       \widehat a_{j_1}\cdots\widehat a_{j_{2m}}.
+\end{equation}
+Only finitely many tuples contribute.  Thus \(Z_m\) restricts to an exactly
+computable homogeneous polynomial of degree \(2m\) on every finite Fourier
+space.
+\end{proposition}
+
+\begin{proof}
+In the Fourier basis \(e_n=e^{in\theta}\),
+\[
+  (a\Lambda)e_n
+  =|n|\sum_j\widehat a_je_{n+j},
+  \qquad
+  (aD)e_n
+  =n\sum_j\widehat a_je_{n+j}.
+\]
+Expand the diagonal matrix element of the \(2m\)-th power.  A closed path
+has increments \(j_1,\ldots,j_{2m}\) summing to zero, and the successive
+Fourier indices are \(n+s_0,\ldots,n+s_{2m-1}\).  Subtracting the two
+diagonal products and summing over \(n\) gives \eqref{eq:Nm}.  The preceding
+support observation makes the \(n\)-sum finite for each path, and finite
+Fourier support makes the outer sum finite.
+\end{proof}
+
+For smooth \(a\), formula \eqref{eq:path-formula} extends by the convergence
+estimates in \cite{MalkovichSharafutdinov2015}.  Every computation below has
+finite Fourier support, so its proof uses no interchange of infinite sums.
+
+\section{A phase-sensitive two-harmonic slice}
+
+Consider
+\begin{equation}\label{eq:24-slice}
+\begin{split}
+  a_{c,x,u,v}(\theta)
+  ={}&c+x(e^{2i\theta}+e^{-2i\theta})\\
+    &+(u+iv)e^{4i\theta}+(u-iv)e^{-4i\theta},
+\end{split}
+\end{equation}
+where \(c,x,u,v\in\mathbb{R}\) and \(x>0\).  A rotation can make a nonzero second
+Fourier coefficient positive real, which explains the condition \(x>0\).
+The remaining rotation by \(\pi\) fixes every weight in this even-frequency
+family.  Reflection \(\theta\mapsto-\theta\) acts by \(v\mapsto-v\); it is a
+residual discrete ambiguity, not an infinitesimal direction.  This family is
+only rotation-normalized: it is not claimed to be a global slice for the full
+three-dimensional disk-automorphism group.
+
+A sufficient positivity condition is
+\begin{equation}\label{eq:positive-24}
+  c>2|x|+2\sqrt{u^2+v^2}.
+\end{equation}
+
+\begin{proposition}[Exact \(Z_1\) and \(Z_2\) on the slice]
+\label{prop:24-Z12}
+Put \(R^2=u^2+v^2\).  On \eqref{eq:24-slice},
+\begin{align}
+  Z_1={}&4x^2+40R^2,
+  \label{eq:24-Z1}\\
+  Z_2={}&16c^2x^2+736c^2R^2+384cx^2u+48x^4
+          +2080x^2R^2+2016R^4.
+  \label{eq:24-Z2}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{prop:path-formula} to the five nonzero Fourier
+coefficients.  The case \(m=1\) gives \eqref{eq:24-Z1}.  The case \(m=2\),
+after grouping conjugate monomials, gives \eqref{eq:24-Z2}.  Every displayed
+coefficient is therefore a finite integer sum of the form \eqref{eq:Nm}.
+\end{proof}
+
+The term
+\(
+ 384cx^2u=384c\operatorname{Re}(\widehat a_2^2
+ \overline{\widehat a_4})
+\)
+is the first phase-sensitive contribution: it sees the cosine of the relative
+phase between modes two and four.  It cannot distinguish reflection, as no
+ordinary spectrum can.  Also, \(Z_1\) and \(Z_2\) alone cannot recover four
+continuous parameters; higher invariants are genuinely needed.
+
+\section{An exact full-rank certificate}
+
+Define the polynomial map
+\begin{equation}\label{eq:F}
+  \mathcal F(c,x,u,v)=(Z_1,Z_2,Z_3,Z_4)
+\end{equation}
+on the slice \eqref{eq:24-slice}, and let
+\begin{equation}\label{eq:p}
+  p=(c,x,u,v)=(10,1,1,1).
+\end{equation}
+The corresponding weight is
+\[
+  a_p(\theta)=10+2\cos2\theta+2\cos4\theta-2\sin4\theta,
+\]
+and it is strictly positive because
+\(
+ a_p\ge10-2-2\sqrt2>0
+\).
+
+\begin{proposition}[Independently reproduced exact computation]
+\label{prop:jacobian}
+At \(p\),
+\begin{equation}\label{eq:Z-values}
+  \mathcal F(p)
+  =(84,164912,354889920,1616384583424),
+\end{equation}
+and the Jacobian, with columns ordered as \((c,x,u,v)\), is
+\begin{equation}\label{eq:J}
+\begin{pmatrix}
+0&8&80&80\\
+30144&19392&171328&167488\\
+104767296&123258240&488530032&469878288\\
+602656050688&1043543148544&3023307592320&2837665419648
+\end{pmatrix}.
+\end{equation}
+Its exact determinant is
+\begin{equation}\label{eq:detJ}
+  -8567570111408607080742912\ne0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Exact-computation record]
+All entries were obtained from Proposition~\ref{prop:path-formula} using only
+integer and Gaussian-integer arithmetic.  The exhaustive algorithm is:
+\begin{verbatim}
+for m = 1,...,4:
+  for j in {0,2,-2,4,-4}^{2m} with sum(j)=0:
+    s = (0,j1,j1+j2,...,j1+...+j_(2m-1))
+    N = sum from n=-max(s) to -min(s) of
+          product_r |n+s_r| - product_r (n+s_r)
+    add N * gradient(product_r a_hat[j_r]) evaluated at p
+\end{verbatim}
+Here
+\(
+ \widehat a_0=c,
+ \widehat a_{\pm2}=x,
+ \widehat a_4=u+iv,
+ \widehat a_{-4}=u-iv
+\).
+One implementation expanded the resulting multivariate polynomials; a second
+used Gaussian-integer automatic differentiation path by path.  They agreed
+on \eqref{eq:Z-values} and every entry of \eqref{eq:J}.  The determinant was
+then checked both by fraction-free Bareiss elimination and by the direct
+24-term Leibniz formula.  Thus the certificate is exact and independently
+reproduced, not floating-point evidence.  It has not been formalized in a
+proof assistant; every entry remains auditable from the displayed finite
+algorithm and \eqref{eq:Nm}.
+\end{proof}
+
+\begin{theorem}[Local spectral rigidity within the finite slice]
+\label{thm:local-slice}
+There is a neighborhood \(V\subset\mathbb{R}^4\) of \(p\), contained in the positive
+locus \eqref{eq:positive-24} and chosen with \(v>0\), such that
+\(
+ \mathcal F|_V
+\)
+is one-to-one.  Hence if two weights in \(V\) have the same ordinary weighted
+Steklov spectrum, their parameters and their weights are equal.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:jacobian} and the finite-dimensional inverse function
+theorem make \(\mathcal F\) a local diffeomorphism at \(p\).  Positivity is
+open.  Restricting to \(v>0\) keeps the reflected point, which has parameter
+\(-v\), outside the neighborhood.  Equality of full spectra implies equality
+of \(Z_1,\ldots,Z_4\), hence equality of parameters by local injectivity.
+\end{proof}
+
+\begin{warning}[Exact strength of Theorem~\ref{thm:local-slice}]
+The theorem proves full-spectrum local rigidity only when both competitors
+belong to the four-parameter family \eqref{eq:24-slice}.  It does not show
+that the derivative of the full spectral map is injective, that arbitrary
+nearby smooth weights are separated, or that a domain represented by \(p\)
+is rigid against arbitrary planar competitors.  The logical implication is
+\[
+  \text{equal spectra}
+  \Longrightarrow
+  \text{equal }(Z_1,Z_2,Z_3,Z_4)
+  \Longrightarrow
+  \text{equal parameters within }V.
+\]
+\end{warning}
+
+\section{Existence of geometric full-rank points}
+
+The explicit point \(p\) is in the positive weight locus.  We did not
+separately certify that the normalized outer primitive for \(p\) itself is
+univalent.  A large-constant deformation supplies geometric points without
+making that unsupported assertion.
+
+Fix \(x=u=v=1\) and write
+\begin{equation}\label{eq:ac}
+  a_c(\theta)=c+2\cos2\theta+2\cos4\theta-2\sin4\theta.
+\end{equation}
+Let
+\(
+ \Delta(c)=\det d\mathcal F_{(c,1,1,1)}
+\).
+Since every \(Z_m\) is polynomial on the slice, \(\Delta(c)\) is a real
+polynomial.  Equation \eqref{eq:detJ} says \(\Delta(10)\ne0\), so it is not
+identically zero and has only finitely many real zeros.
+
+For all sufficiently large \(c\), the positive trigonometric polynomial
+\(a_c\) has a normalized outer Fej\'er--Riesz factor
+\begin{equation}\label{eq:FR}
+  a_c(e^{i\theta})=|P_c(e^{i\theta})|^2,
+\end{equation}
+where \(P_c\) has degree at most four, \(P_c(0)>0\), and no zero in
+\(\overline{\mathbb{D}}\).  Continuity of fixed-degree spectral factorization at the
+constant polynomial gives
+\begin{equation}\label{eq:Pc-limit}
+  \frac{P_c}{\sqrt c}\longrightarrow1
+  \quad\text{uniformly on }\overline{\mathbb{D}}.
+\end{equation}
+Consequently
+\(
+ G_c=P_c^{-2}
+\)
+has boundary modulus \(a_c^{-1}\) and
+\(
+ cG_c\to1
+\)
+uniformly.  Thus \(\operatorname{Re}G_c>0\) for all sufficiently large \(c\),
+and its primitive
+\begin{equation}\label{eq:fc}
+  f_c(z)=\int_0^zG_c(\zeta)\,d\zeta
+\end{equation}
+is univalent on \(\mathbb{D}\).  Indeed, the difference quotient along a line segment
+is an average of \(G_c\) and has positive real part.  The same strict
+inequality persists for nearby parameters.
+
+\begin{corollary}[Existential geometric local rigidity]
+\label{cor:geometric-full-rank}
+For all sufficiently large \(c\) outside the finite zero set of
+\(\Delta\), the weight \(a_c\) is geometric and
+\((Z_1,Z_2,Z_3,Z_4)\) is locally injective on the rotation-normalized
+four-parameter family \eqref{eq:24-slice}.  The corresponding noncircular
+real-analytic planar domain is therefore locally determined by its ordinary
+Steklov spectrum among domains whose normalized conformal weights remain in
+that same finite family.  Competitors outside the family are not excluded.
+\end{corollary}
+
+The domain is noncircular because a disk weight, after an arbitrary disk
+automorphism, has Fourier support only in modes zero and one, whereas
+\eqref{eq:ac} has nonzero modes two and four.
+
+\section{A reproducible finite-cutoff program}
+
+For a cutoff \(N\), start with
+\begin{equation}\label{eq:VN}
+  a(\theta)=c+
+    \sum_{j=2}^N\left(x_j\cos j\theta+y_j\sin j\theta\right)>0.
+\end{equation}
+Suppressing the first harmonics removes the nontrivial disk gauge tangent at
+a constant weight, but it is not a global nonlinear gauge condition: a
+general disk automorphism does not preserve finite Fourier support.  Rotation
+still acts on all phase pairs; on a chart where a selected coefficient is
+nonzero, fix its phase and retain reflection as a discrete quotient.  Either
+include scale as a parameter and use homogeneous zeta invariants of different
+degrees, or impose the spectral perimeter normalization
+\(
+ \int a^{-1}=L_0
+\).
+
+On any resulting \(d\)-dimensional chart, the exact test is:
+\begin{enumerate}
+  \item Use \eqref{eq:path-formula} to construct \(d\) spectral polynomials
+  chosen from \(Z_1,Z_2,\ldots\), or supplement them with other analytic
+  symmetric spectral quantities if the zeta Jacobian is rank deficient.
+  \item Search for a positive rational parameter point and evaluate the
+  Jacobian by exact arithmetic.  A floating-point singular value is only a
+  diagnostic; a nonzero exact minor is the certificate.
+  \item Verify that the point is geometric.  Positivity of \(a\) alone is
+  insufficient: factor its outer derivative and prove that the primitive is
+  univalent, for example by a positive-real-part estimate.
+  \item Apply the finite-dimensional inverse function theorem.  State the
+  comparison class exactly: local injectivity of the invariant map on the
+  chart implies spectral rigidity only within that chart.
+  \item Record residual rotations/reflections and test whether a claimed
+  phase recovery is merely a gauge choice.
+\end{enumerate}
+
+Theorem~\ref{thm:local-slice} completes this program for one nontrivial
+four-dimensional chart.  It does not prove that such a full-rank point exists
+for every cutoff \(N\), nor does a sequence of finite-dimensional results
+automatically yield a theorem in \(C^\infty(\mathbb{S}^1)\).  Uniform estimates,
+compatibility of the gauges, and control of the limiting inverse are separate
+missing inputs.
+
+\sloppy
+\raggedright
+\bibliographystyle{plain}
+\bibliography{../steklov-references}
+
+\end{document}

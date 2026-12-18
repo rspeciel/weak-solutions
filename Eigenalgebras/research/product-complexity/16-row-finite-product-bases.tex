@@ -1,0 +1,1095 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{16}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{warning}[theorem]{Warning}
+\newcommand{\B}{\calB}
+\newcommand{\A}{\calA}
+\newcommand{\E}{\calE}
+\newcommand{\F}{\calF}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Ric}{Ric}
+\newcommand{\id}{\mathrm{id}}
+
+\title[Row-finite eigenfunction product bases]
+{16. Row-finite eigenfunction product bases:\\
+counterexamples, geometric content, and a corrected model theorem}
+\author{}
+\date{31 July 2026}
+
+\begin{document}
+\begin{abstract}
+Let $(M,g)$ be closed and let $\B$ be an orthonormal Laplace eigenbasis.
+We study the condition that, for each fixed $\varphi\in\B$, there is a
+finite number $N_\varphi$ such that $\varphi\psi$ is a combination of at
+most $N_\varphi$ elements of $\B$ for every $\psi\in\B$.  This condition is
+strictly intermediate between a uniform $N$-product basis and a finite
+product basis.  The proposed classification by locally symmetric spaces of
+nonnegative curvature is false.  Every Berger metric on $S^3\simeq
+\mathrm{SU}(2)$ has an explicit row-finite Wigner eigenbasis; nonround Berger
+metrics are not locally symmetric, and sufficiently stretched ones have
+negative sectional curvature.  In fact, among all left-invariant metrics on
+$\mathrm{SU}(2)$, row-finiteness is equivalent to axisymmetry, hence to
+natural reductivity.  We also prove a general sufficient criterion using a
+multiplicity-free Gelfand--Tsetlin tower, which applies to all odd-dimensional
+Berger spheres.
+
+The strongest general geometric consequence proved here is dynamical rather
+than curvature-theoretic: every finite spectral observable has finite
+exponential spectrum along every geodesic, and every geodesic-flow orbit
+closure is a smoothly embedded torus of dimension at most $\dim M$, carrying
+a linear flow.  This points toward geodesic-orbit or naturally reductive
+geometry, but a global equivalence is not proved.  We identify the first
+missing implications and state them explicitly as open.
+\end{abstract}
+\maketitle
+\markboth{ROW-FINITE EIGENFUNCTION PRODUCT BASES}
+{ROW-FINITE EIGENFUNCTION PRODUCT BASES}
+
+\section{Results and open implications}
+
+Throughout, $M^n$ is a smooth closed connected Riemannian manifold,
+$\Delta=-\operatorname{div}\nabla\geq0$, and bases may be complex unless
+``real'' is specified.  All $L^2$ spaces use normalised Riemannian volume.
+
+\begin{center}
+\begin{tabular}{@{}p{0.55\textwidth}p{0.15\textwidth}p{0.20\textwidth}@{}}
+\toprule
+Statement & Status & Location \\
+\midrule
+Row-finite basis $\Longleftrightarrow$ locally symmetric with $K\geq0$
+& Refuted & Theorem~\ref{thm:berger} \\
+Row-finiteness implies $K\geq0$
+& Refuted & Theorem~\ref{thm:berger} \\
+Row-finiteness implies finite exponential restrictions and toral geodesic
+orbit closures & Proved & Theorems~\ref{thm:restriction} and
+\ref{thm:toral} \\
+Left-invariant $\mathrm{SU}(2)$ is row-finite exactly on the naturally
+reductive locus & Proved & Theorem~\ref{thm:su2-classification} \\
+Multiplicity-free tower $\Longrightarrow$ row-finite eigenbasis
+& Proved & Theorem~\ref{thm:tower} \\
+Row-finite $\Longrightarrow$ geodesics locally generated by Killing fields
+& Open & Section~\ref{sec:correction} \\
+Every compact locally symmetric space with $K\geq0$ is row-finite
+& Not proved here & Remark~\ref{rem:higher-rank} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus the original guess cannot be repaired by changing ``nonnegative'' to
+``positive'', or by allowing homogeneous nonsymmetric spaces but retaining a
+curvature sign.  The correct proved structure is a locally finite
+\emph{fusion rule}, with pointwise toral geodesic dynamics as its geometric
+shadow.
+
+\section{The intermediate condition}
+
+Let $\B=\{\varphi_j\}_{j\geq0}$ be an orthonormal Laplace eigenbasis.  Call it
+a \emph{finite product basis} if every product of two basis elements has a
+finite expansion, and a \emph{uniform $N$-product basis} if every such
+expansion has at most $N$ terms.  For a product which has a finite expansion
+in $\B$, put
+\[
+ s_\B(i,j)=\#\{k:\ip{\varphi_i\varphi_j}{\varphi_k}_{L^2}\neq0\},
+\]
+and set $s_\B(i,j)=\infty$ otherwise.
+
+\begin{definition}[Row-finite product basis]
+The basis $\B$ is \emph{row-finite} if
+\[
+ \kappa_i:=\sup_{j\geq0}s_\B(i,j)<\infty
+ \qquad\text{for every fixed }i.
+\]
+The numbers $\kappa_i$ need not be bounded as $i\to\infty$.
+\end{definition}
+
+The terminology refers to the support pattern of the multiplication matrices.
+For a real basis the triple products are symmetric in all three indices, so
+multiplication by $\varphi_i$ is a bounded-degree weighted adjacency operator
+on the basis index set.  For a complex basis one should not infer this
+symmetry unless the basis is conjugation-stable.
+
+\begin{proposition}[Logical position]
+For existence of a distinguished eigenbasis,
+\[
+ \text{uniform $N$-product}
+ \ \Longrightarrow\ 
+ \text{row-finite}
+ \ \Longrightarrow\ 
+ \text{finite product}.
+\]
+Both implications are strict.
+\end{proposition}
+
+\begin{proof}
+The implications are immediate from the quantifiers.  Strictness of the first
+is already visible on the round $2$-sphere: in the standard spherical
+harmonic basis, the product of a fixed $Y_{\ell m}$ and an arbitrary
+$Y_{LM}$ contains at most $2\ell+1$ terms, by the Clebsch--Gordan rule, but
+there is no uniform bound as $\ell\to\infty$.  More intrinsically, every
+nonzero degree-$\ell$ harmonic has all $\ell+1$ allowable frequencies on a
+generic great circle: each missing-frequency condition is a proper analytic
+condition on the rotation group, because the orbit of the corresponding
+weight vector spans the irreducible degree-$\ell$ representation.  The finite
+intersection of the open dense complements is therefore nonempty.  This
+rules out every uniform $N$ by
+Theorem~\ref{thm:restriction} below.
+Strictness of the second follows from a triaxial left-invariant metric on
+$\mathrm{SU}(2)$: it has a finite product basis but no row-finite product
+basis, by Theorem~\ref{thm:su2-classification}.
+\end{proof}
+
+\begin{remark}[The distinguished basis matters]
+\label{rem:basis}
+Existence of a row-finite basis is a spectral-geometric property, but a
+particular eigenbasis need not be row-finite.  For example, on the flat
+$2$-torus with normalised Haar measure, keep the normalised character
+$\varphi=e^{ix_1}$.  Let
+$n_q=\prod_{r=1}^q p_r$, where the distinct primes $p_r$ are $1$ modulo $4$,
+and set
+\[
+ S_q=\{k\in\Z^2:\abs{k}^2=n_q\},\qquad
+ \psi_q=\abs{S_q}^{-1/2}\sum_{k\in S_q}e^{ik\cdot x}.
+\]
+Choose $\psi_q$ as one vector in the eigenbasis of $\E_{n_q}$ and complete
+orthonormally.  The product $\varphi\psi_q$ has a nonzero projection to the
+eigenvalue $n_q+1+2k_1$ for every distinct first coordinate $k_1$ occurring
+in $S_q$.  Since $\abs{S_q}=4\cdot2^q$ and a fixed $k_1$ occurs at most twice,
+the number of spectral projections is unbounded.  Hence this eigenbasis has
+$\kappa(\varphi)=\infty$, although the Fourier basis has one-term products.
+There is an analogous real construction using $\cos x_1$ and the real orbit
+sum over $S_q$.
+\end{remark}
+
+\section{What row-finiteness forces on geodesics}
+
+This section isolates the general geometric content.  Its first theorem is a
+row-by-row version of the semiclassical restriction argument in
+\href{run:../foundations/02-geodesic-finite-rank.tex}{Note~2}.  The proof is included because the order of quantifiers is
+the central issue.
+
+For a bounded uniformly continuous function $h:\R\to\C$, define its
+translation rank by
+\[
+ \trank(h)=\dim\Span\{h(\,\cdot+t):t\in\R\}.
+\]
+
+\begin{theorem}[Finite geodesic spectrum, row by row]
+\label{thm:restriction}
+If $\B$ is row-finite, then for every $\varphi_i\in\B$ and every unit-speed
+geodesic $\gamma$ there are $q\leq\kappa_i$, real frequencies
+$\tau_1,\ldots,\tau_q$, and complex coefficients $c_1,\ldots,c_q$ such that
+\[
+ \varphi_i(\gamma(t))=\sum_{a=1}^q c_a e^{i\tau_a t}
+ \qquad(t\in\R).
+\]
+Consequently every Laplace eigenfunction, and every finite spectral sum, has
+a finite exponential restriction to every geodesic.
+\end{theorem}
+
+\begin{proof}
+Fix $\varphi=\varphi_i$ and write $\kappa=\kappa_i$; no bound for any other
+row will be used.  Put $P=\sqrt\Delta$.  Let
+$u_r=\varphi_{j_r}$ be a high-frequency subsequence,
+$Pu_r=R_ru_r$, converging semiclassically to a basis quantum limit $\mu$.
+By the row bound,
+\[
+ M_\varphi u_r=\sum_{a=1}^{\kappa}b_{a,r}v_{a,r},
+ \qquad Pv_{a,r}=\rho_{a,r}v_{a,r},
+\]
+after padding by zeros, with the nonzero $v_{a,r}$ orthonormal.  Since
+$[P,M_\varphi]$ is an order-zero pseudodifferential operator
+\cite{Shubin,Zworski},
+\[
+ \sum_a\abs{b_{a,r}}^2(\rho_{a,r}-R_r)^2
+ =\norm{(P-R_r)M_\varphi u_r}_{L^2}^2=O(1).
+\]
+After taking a subsequence, terms for which $\abs{b_{a,r}}^2\to0$ disappear
+uniformly in $t$, while every gap carrying a positive limiting weight is
+bounded and may be taken to have a finite limit.  Expanding
+\[
+ \ip{M_\varphi^*e^{-itP}M_\varphi e^{itP}u_r}{u_r}
+\]
+in the $v_{a,r}$ therefore gives, in the limit, a sum of at most $\kappa$
+pure exponentials.  Egorov's theorem \cite{Zworski} identifies the same limit
+with the autocorrelation of $\varphi\circ\pi$ under the geodesic flow on
+$L^2(S^*M,\mu)$.  Hence the scalar Koopman spectral measure of
+$\varphi\circ\pi$ has at most $\kappa$ atoms.  By the spectral theorem,
+\(
+ \varphi\circ\pi=\sum_{a=1}^{q}F_a
+\)
+in $L^2(\mu)$, where $q\leq\kappa$ and
+$F_a\circ G^t=e^{i\tau_at}F_a$.  The adjoint on $M_\varphi$ is the only
+change needed for a complex basis.
+
+This is initially a $\mu$-almost-everywhere statement.  For a function $h$,
+the condition $\trank(h)\leq\kappa$ is equivalent to the exact identities
+\[
+ \det\bigl(h(s_a+t_b)\bigr)_{a,b=0}^{\kappa}=0
+ \quad\text{for every }s_0,\ldots,s_\kappa,t_0,\ldots,t_\kappa.
+\]
+Apply these determinants to
+$h_z(t)=\varphi(\pi G^tz)$.  The preceding spectral decomposition shows,
+first at rational choices of the $s_a,t_b$ and then by continuity, that each
+determinant vanishes $\mu$-almost everywhere.  As a continuous function of
+$z$, it therefore vanishes on $\supp\mu$.  The union of the supports of basis
+quantum limits is dense: for any nonempty open subset of $S^*M$, choose an
+order-zero operator whose principal symbol is supported there and not zero;
+the local Weyl law makes the basis average of its squared norms positive, so
+some subsequence has a quantum limit charging that open set.  Thus the
+determinants vanish everywhere, and
+$\trank(h_z)\leq\kappa$ for every $z\in S^*M$.
+
+Finally, translations act isometrically on the finite-dimensional space
+spanned by the translates of $h_z$.  Its infinitesimal generator is therefore
+diagonalisable with purely imaginary eigenvalues; evaluating its exponential
+at time $t$ gives the asserted finite exponential sum.  An arbitrary element
+of a fixed Laplace eigenspace is a finite combination of the members of $\B$
+in that eigenspace, proving the final assertion.
+\end{proof}
+
+\begin{proposition}[Analyticity]
+If $M$ admits a row-finite product basis, then $g$ is real analytic in a
+real-analytic atlas, and all Laplace eigenfunctions and the geodesic flow are
+real analytic in the induced structures.
+\end{proposition}
+
+\begin{proof}
+Row-finiteness implies the finite product property.  This latter property is
+unchanged by taking finite linear combinations inside Laplace eigenspaces.
+Choose real Laplace eigenfunctions $x^1,\ldots,x^n$ as local coordinates on
+a neighbourhood (for instance, from a finite real spectral embedding).  The
+identity
+\[
+ 2\ip{\nabla x^a}{\nabla x^b}
+ =x^a\Delta x^b+x^b\Delta x^a-\Delta(x^ax^b)
+\]
+expresses each inverse metric coefficient as a finite spectral sum.  More
+explicitly, write all the finitely many products $x^ax^b$ in the distinguished
+basis and replace complex summands by their real and imaginary parts.  If
+$U=(U_A)$ consists of the resulting finite list of real eigenfunctions,
+including the $x^a$, then
+\[
+ g^{ab}=G^{ab}(U)
+\]
+for linear, hence analytic, functions $G^{ab}$.  In the coordinates $x$, the
+equations $\Delta U_A=\lambda_AU_A$ become
+\[
+ \begin{aligned}
+ -\abs{g}^{-1/2}\partial_a
+ \bigl(\abs{g}^{1/2}G^{ab}(U)\partial_bU_A\bigr)
+ &=\lambda_AU_A,\\
+ (g_{ab})&=(G(U))^{-1},\qquad \abs{g}=\det(g_{ab}).
+ \end{aligned}
+\]
+After expansion this is a closed analytic quasilinear system with principal
+symbol $G^{ab}(U)\xi_a\xi_b\,\delta_{AB}$, which is uniformly elliptic on a
+smaller coordinate neighbourhood.  Morrey's analytic regularity theorem
+\cite{Morrey} makes $U$, and therefore $g$, analytic.  Every other eigenfunction
+then satisfies a linear elliptic equation with analytic coefficients, so it
+is analytic.  Transition maps between spectral coordinate charts consist of
+such eigenfunctions and are analytic; the geodesic vector field and its local
+flow are consequently analytic as well.
+\end{proof}
+
+\begin{theorem}[Toral geodesic-flow orbit closures]
+\label{thm:toral}
+Assume $M$ admits a row-finite product basis.  For every $z\in S^*M$, the
+orbit closure
+\[
+ K_z=\overline{\{G^tz:t\in\R\}}
+\]
+is a smoothly embedded torus of dimension at most $n$, and the restricted
+geodesic flow is smoothly conjugate to a dense linear translation on that
+torus.  In particular, the geodesic flow has zero topological entropy, has no
+hyperbolic closed geodesic when $n\geq2$, and is not Liouville-ergodic when
+$n\geq2$.
+\end{theorem}
+
+\begin{proof}
+Choose finitely many real Laplace eigenfunctions
+$\psi_1,\ldots,\psi_m$, each a finite linear combination of members of the
+distinguished basis inside one eigenspace, such that
+$F=(\psi_1,\ldots,\psi_m)$ embeds $M$; such a finite real spectral embedding
+is obtained by truncating the standard spectral embedding.  By
+Theorem~\ref{thm:restriction}, for each $s$ there is a finite number $q_s$
+such that every restriction $\psi_s\circ\gamma$ has translation rank at most
+$q_s$.  Then
+\[
+ \Psi(x,v)=\bigl(\psi_s(x),d\psi_s(x)v\bigr)_{s=1}^m
+\]
+embeds $S^*M$.  For $f_s=\psi_s\circ\pi$, the restriction map
+$C(K_z)\to C_b(\R)$ along the dense orbit of $z$ is injective and intertwines
+the Koopman action with translation.  Theorem~\ref{thm:restriction} therefore
+shows that
+\[
+ V_{s,z}=\Span\{f_s\circ G^t|_{K_z}:t\in\R\}
+\]
+has dimension at most $q_s$.  It also contains $Xf_s|_{K_z}$: the uniform
+difference quotients of $f_s\circ G^t$ converge to $Xf_s$ on compact $K_z$,
+and $V_{s,z}$ is finite-dimensional and therefore closed.
+Thus $W_z=\sum_sV_{s,z}$ is a finite-dimensional Koopman-invariant space
+containing all coordinates of the embedding $\Psi|_{K_z}$.
+
+The Koopman action on $W_z$ is an isometric finite-dimensional
+representation of $\R$, hence diagonalises.  A basis of eigenfunctions gives
+an embedding
+\[
+ H:K_z\longrightarrow\C^L,
+ \qquad H(G^ty)=\bigl(e^{i\tau_1t}h_1(y),\ldots,
+ e^{i\tau_Lt}h_L(y)\bigr).
+\]
+Each $h_a$ is a finite linear combination of restrictions of the global
+smooth functions $f_s\circ G^t$.  The closure $T_z$ of the displayed
+one-parameter subgroup in $(S^1)^L$ is a torus, and
+$H(K_z)=T_z\cdot H(z)$.  Put
+\[
+ Q=T_z/\operatorname{Stab}_{T_z}(H(z)),
+ \qquad \eta([a])=aH(z).
+\]
+The orbit map $\eta:Q\to\C^L$ is a smooth embedding.  Since every coordinate
+of $\Psi|_{K_z}$ is a linear combination of the $h_a$, there is a linear map
+$L:\C^L\to\C^{2m}$ with $\Psi|_{K_z}=L H$.  In particular,
+$L\eta(Q)=\Psi(K_z)\subset\Psi(S^*M)$, and
+\[
+ \iota=\Psi^{-1}\circ L\circ\eta:Q\longrightarrow S^*M
+\]
+is a smooth injective map (injectivity follows from that of $H$ and $\Psi$)
+conjugating the dense linear translation on $Q$ to
+$G^t|_{K_z}$.  To check immersion, choose a point where $\rank d\iota$ is
+minimal.  Rank is preserved along its dense translation orbit by the
+equivariance relation
+$\iota(q+t\omega)=G^t\iota(q)$.  The closed locus where the rank is at most
+this minimum therefore equals all of $Q$, so the rank is constant.  A rank
+smaller than $\dim Q$ would give positive-dimensional local fibres by the
+constant-rank theorem, contradicting injectivity.  Thus $\iota$ is an
+injective immersion; compactness of $Q$ makes it a smooth embedding with
+image $K_z$.
+
+Let $\alpha$ be the canonical contact form on $S^*M$.  The geodesic flow is
+its Reeb flow.  The pullback of $\alpha$ to $K_z$ is invariant under a dense
+linear flow, hence under every torus translation, so it has constant
+coefficients and is closed.  Therefore $d\alpha$ vanishes on $TK_z$.  Since
+$d\alpha$ is symplectic on the $(2n-2)$-dimensional contact distribution and
+$TK_z$ contains the Reeb direction, $\dim K_z-1\leq n-1$.
+
+For every ergodic invariant probability, a generic point has orbit closure
+equal to the support; the preceding conjugacy and unique ergodicity of a
+dense torus translation identify the measure with Haar measure.  Its entropy
+is zero, so the variational principle gives zero topological entropy.  When
+$n\geq2$, a hyperbolic closed orbit has a nontrivial stable manifold.  It
+cannot be the omega-limit of a different point on that stable manifold,
+because the omega-limit of dense linear motion is its entire toral closure,
+which also contains the starting point.  Finally,
+if Liouville measure were ergodic, a generic orbit would be dense in
+$S^*M$; this is impossible for $n\geq2$ because
+$\dim K_z\leq n<2n-1=\dim S^*M$.
+\end{proof}
+
+Theorem~\ref{thm:toral}, rather than a curvature condition, is the cleanest
+proved geometric interpretation of the intermediate hypothesis.
+
+\section{The decisive counterexample: Berger spheres}
+
+Identify $S^3$ with $G=\mathrm{SU}(2)$.  Choose a Lie algebra basis with
+\[
+ [X_1,X_2]=2X_3
+\]
+and cyclic permutations, orthonormal for the round metric of curvature $1$.
+For $t>0$, let $g_t$ be the left-invariant Berger metric for which
+$X_1,X_2,t^{-1}X_3$ are orthonormal.  Thus the Hopf fibres have been scaled by
+$t$.
+
+For spin $j\in\frac12\Z_{\geq0}$, let $\pi_j$ be the irreducible unitary
+representation of dimension $2j+1$, choose weight vectors $v_m$ with
+$-j\leq m\leq j$, and put
+\[
+ D^j_{mn}(g)=\ip{v_m}{\pi_j(g)v_n}.
+\]
+Our weight convention is $d\pi_j(X_3)v_n=2in v_n$; thus the Casimir acts by
+$4j(j+1)$.  With normalised volume, $\sqrt{2j+1}\,D^j_{mn}$ is orthonormal.
+
+\begin{theorem}[Berger counterexample]
+\label{thm:berger}
+For every $t>0$, suitably normalised $D^j_{mn}$ form a complex row-finite
+Laplace eigenbasis of $(S^3,g_t)$, with
+\[
+ \kappa(D^j_{mn})\leq2j+1.
+\]
+There is also a real row-finite eigenbasis.  The metric $g_t$ is locally
+symmetric if and only if $t=1$.  Its sectional curvatures include
+\[
+ K(X_1,X_2)=4-3t^2,
+ \qquad
+ K(X_1,t^{-1}X_3)=K(X_2,t^{-1}X_3)=t^2.
+\]
+Consequently $0<t^2<4/3$, $t\neq1$, gives positively curved nonsymmetric
+counterexamples, while $t^2>4/3$ shows that row-finiteness does not even imply
+nonnegative sectional curvature.
+\end{theorem}
+
+\begin{proof}
+Since $G$ is unimodular,
+\[
+ \Delta_t=-(X_1^2+X_2^2+t^{-2}X_3^2)
+ =C+(t^{-2}-1)(-X_3^2),
+\]
+where $C=-\sum_aX_a^2$ is the Casimir.  With the present normalisation,
+\[
+ \Delta_tD^j_{mn}
+ =4\bigl(j(j+1)+(t^{-2}-1)n^2\bigr)D^j_{mn}.
+\]
+Peter--Weyl gives completeness and orthogonality.  The Clebsch--Gordan formula
+is
+\begin{align*}
+ D^j_{mn}D^k_{pq}
+ &=\sum_{J=\abs{j-k}}^{j+k}
+ \ip{jm,kp}{J,m+p}_{\mathrm{CG}}
+ \ip{jn,kq}{J,n+q}_{\mathrm{CG}}
+ D^J_{m+p,n+q},
+\end{align*}
+where $J$ increases in steps of one and inadmissible weights give zero
+coefficients.  There are at most $2\min(j,k)+1\leq2j+1$ terms when the first
+factor is fixed.
+
+Conjugation satisfies
+\[
+ \overline{D^j_{mn}}=(-1)^{m-n}D^j_{-m,-n},
+\]
+and the two partners have the same eigenvalue.  Taking normalised real and
+imaginary parts on every two-element conjugacy orbit, together with the fixed
+vectors $D^j_{00}$ when they occur, gives a real eigenbasis.  Each real vector
+uses at most two Wigner vectors, so the coarse but sufficient bound
+$8(2j+1)$ follows for the real row.
+
+The spectral and curvature normalisations agree with
+\cite{EgidiEtAl,LauretBerger}.  The curvature identities are obtained directly
+from the Koszul formula (or from the canonical variation of the Hopf
+submersion and O'Neill's equations \cite{ONeill}).  The Ricci eigenvalues
+are $4-2t^2$ on the horizontal plane and $2t^2$ on the vertical line.  If
+$t\neq1$ and $\nabla R=0$, the distinct Ricci eigendistributions would be
+parallel.  A local unit section $V$ of the vertical line would then be
+parallel, forcing $R(X,V)V=0$, contrary to $K(X,V)=t^2>0$.  Hence $g_t$ is not
+locally symmetric unless $t=1$; $g_1$ is round and symmetric.
+\end{proof}
+
+This counterexample is not an accident: the property detects an integrable
+Clebsch--Gordan structure, not the parallel-curvature equation $\nabla R=0$.
+
+\section{An exact model classification on \texorpdfstring{$\mathrm{SU}(2)$}{SU(2)}}
+
+Every left-invariant metric on $\mathrm{SU}(2)$ can, after an automorphism, be
+written
+\[
+ \ip{X_a}{X_b}_g=I_a\delta_{ab},\qquad I_a>0,
+\]
+in a Milnor basis with $[X_1,X_2]=2X_3$ cyclically.
+
+\begin{theorem}[Left-invariant $\mathrm{SU}(2)$ classification]
+\label{thm:su2-classification}
+For a left-invariant metric $g$ on $\mathrm{SU}(2)$, the following are
+equivalent:
+\begin{enumerate}
+\item $g$ admits a complex row-finite product eigenbasis;
+\item $g$ admits a real row-finite product eigenbasis;
+\item at least two of $I_1,I_2,I_3$ coincide;
+\item $g$ is naturally reductive with respect to a transitive compact group.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If two coefficients coincide, a permutation and rescaling reduce to the
+Berger calculation in Theorem~\ref{thm:berger}; this proves both real and
+complex existence.  The equivalence with natural reductivity is the
+$\mathrm{SU}(2)$ case of the D'Atri--Ziller classification
+\cite{DAZiller,LauretNR}: the non-bi-invariant
+naturally reductive metrics arise from the subgroup $\mathrm{U}(1)$ and are
+exactly the axisymmetric metrics.
+
+It remains to exclude pairwise distinct $I_a$.  Suppose a row-finite basis
+exists.  By Theorem~\ref{thm:restriction}, every finite spectral function has
+finite exponential restriction along every geodesic.  The four matrix
+coefficients of the fundamental representation span a finite-dimensional
+$\Delta_g$-invariant space.  Since $\Delta_g$ is self-adjoint, its restriction
+to this reducing space is diagonalisable, so each coefficient is a finite
+spectral function.  Hence, for
+every geodesic $g(s)$, all entries of $g(s)$ are finite exponential sums.
+The same is true of their derivatives and of the entries of
+$g(s)^{-1}\dot g(s)$, because $g^{-1}=g^*$ and finite exponential sums are
+closed under differentiation, conjugation, and multiplication.
+
+Write the body velocity as
+\[
+ g^{-1}\dot g=xX_1+yX_2+zX_3.
+\]
+Its real components would all be finite real-frequency exponential sums
+(Bohr trigonometric polynomials).  The Euler equations, in the normalisation
+of the Milnor basis above \cite{Milnor}, are
+\[
+ I_1\dot x=2(I_2-I_3)yz,
+ \quad I_2\dot y=2(I_3-I_1)zx,
+ \quad I_3\dot z=2(I_1-I_2)xy.
+\]
+Choose unit-speed initial data with $y(0)z(0)\neq0$, so $x$ is nonconstant.
+Conservation
+of energy and squared angular momentum eliminates $y^2,z^2$ and gives
+\[
+ \ddot x=Ax+Bx^3,
+ \qquad
+ B=-\frac{8(I_1-I_2)(I_1-I_3)}{I_2I_3}\neq0,
+\]
+where $A$ depends only on the two conserved quantities and the $I_a$.
+
+No nonconstant real finite-frequency trigonometric polynomial solves this
+equation.  If
+$x=\sum_{\nu\in F}c_\nu e^{i\nu s}$ and
+$\nu_0=\max\{\nu:c_\nu\neq0\}>0$, then $\ddot x-Ax$ has frequency support in
+$F$, whereas $Bx^3$ has the nonzero coefficient $Bc_{\nu_0}^3$ at the new
+frequency $3\nu_0>\nu_0$.  This contradiction excludes both real and complex
+row-finite bases.
+\end{proof}
+
+\begin{corollary}[The second inclusion is strict]
+A triaxial left-invariant metric on $\mathrm{SU}(2)$ admits a finite product
+basis but no row-finite one.
+\end{corollary}
+
+\begin{proof}
+The nonexistence is the theorem.  For existence of a finite product basis,
+Peter--Weyl decomposes $L^2(G)$ into finite-dimensional matrix-coefficient
+spaces.  Every left-invariant Laplacian preserves these spaces, and their
+algebraic sum is the representative-function algebra, which is closed under
+products by tensor-product decomposition.  Spectral projection within this
+dense invariant algebra shows that it equals the algebraic sum of the Laplace
+eigenspaces.
+\end{proof}
+
+Theorem~\ref{thm:su2-classification} is the cleanest exact geometric
+classification currently established here: the intermediate condition
+corresponds to \emph{natural reductivity}, not local symmetry, inside this
+fundamental test family.
+
+\section{A broad sufficient mechanism: multiplicity-free towers}
+
+The Berger calculation is the rank-one instance of a general selection-rule
+argument.  We record it because it imports a genuinely new class of examples
+beyond those in the contextual notes.
+
+For a finite-dimensional representation $V$, let its \emph{length} be the
+sum of the multiplicities of its irreducible constituents.
+
+\begin{lemma}[Tensor length]
+\label{lem:length}
+Let $H$ be a connected compact Lie group and let $V_\alpha,V_\beta$ be
+irreducible.  If
+\[
+ V_\alpha\otimes V_\beta
+ =\bigoplus_\gamma m_{\alpha\beta}^{\gamma}V_\gamma,
+\]
+then
+\[
+ \sum_\gamma m_{\alpha\beta}^{\gamma}\leq\dim V_\alpha.
+\]
+\end{lemma}
+
+\begin{proof}
+The Brauer--Klimyk form of the Weyl character formula \cite{Klimyk} starts from
+\[
+ \chi_\alpha A_{\beta+\rho}
+ =\sum_{\eta}m_\alpha(\eta)A_{\beta+\rho+\eta},
+\]
+where $\eta$ ranges over the weights of $V_\alpha$ with multiplicity.  A
+regular summand on the right reflects to plus or minus one irreducible
+character, and a singular summand is zero.  Before like terms are collected,
+the total absolute coefficient is
+$\sum_\eta m_\alpha(\eta)=\dim V_\alpha$.  After collection and cancellation,
+the tensor multiplicities are nonnegative, so their sum cannot be larger.
+Central torus factors cause no change.
+\end{proof}
+
+\begin{theorem}[Multiplicity-free tower criterion]
+\label{thm:tower}
+Let
+\[
+ G=G_r\supset G_{r-1}\supset\cdots\supset G_0=\{e\}
+\]
+be connected compact groups such that every restriction
+$\Irr(G_j)\downarrow G_{j-1}$ is multiplicity-free.  Let $K\subset G$ be a
+closed subgroup satisfying
+\[
+ \dim V^K\leq1\qquad(V\in\Irr(G)).
+\]
+Then every $G$-invariant metric on $G/K$ admits a complex row-finite Laplace
+eigenbasis of Gelfand--Tsetlin matrix coefficients.
+
+More precisely, if a fixed basis vector has path
+$P=(\lambda_r,\ldots,\lambda_0)$ down the tower, one may take
+\[
+ N(P)\leq
+ \dim V_{\lambda_r}\prod_{j=1}^{r-1}\dim V_{\lambda_j}.
+\]
+\end{theorem}
+
+\begin{proof}
+The assumption on $K$ makes $(G,K)$ a compact Gelfand pair, so
+$L^2(G/K)$ is a multiplicity-free sum of irreducible $G$-modules.  A
+$G$-invariant Laplacian is scalar on each such module.  For each spherical
+$\lambda$, choose a unit vector $v_\lambda\in V_\lambda^K$.  If $e_P$ is a
+Gelfand--Tsetlin path vector for the
+multiplicity-free chain \cite{GelfandTsetlin,Molev}, the matrix
+coefficients
+\[
+ \Phi_{\lambda,P}(gK)=\sqrt{\dim V_\lambda}\,
+ \ip{\pi_\lambda(g)v_\lambda}{e_P}
+\]
+therefore form an orthonormal Laplace eigenbasis.
+
+Decompose
+\[
+ V_\lambda\otimes V_\mu
+ =\bigoplus_{\nu,a}I_{\nu,a}V_\nu.
+\]
+By Lemma~\ref{lem:length}, at most $\dim V_\lambda$ pairs $(\nu,a)$ occur,
+counting multiplicity.  If a Gelfand--Tsetlin vector with path
+$R=(\nu_r,\ldots,\nu_0)$ has a nonzero coefficient in
+$I_{\nu,a}^*(e_P\otimes e_Q)$, then, at every level $j$,
+\[
+ V_{\nu_j}\subset V_{\lambda_j}\otimes V_{\mu_j}.
+\]
+Indeed, if $W_j^P\subset V_\lambda$ and $W_j^Q\subset V_\mu$ are the
+irreducible $G_j$-submodules selected by the truncated paths $P,Q$, then
+$e_P\otimes e_Q\in W_j^P\otimes W_j^Q$.  The image under $I_{\nu,a}$ of the
+$R$-path $G_j$-submodule has type $V_{\nu_j}$; inequivalent
+$G_j$-isotypic components are orthogonal.  Applying
+Lemma~\ref{lem:length} at each lower level bounds the number of possible
+paths by $\prod_{j<r}\dim V_{\lambda_j}$.
+
+Finally, $v_\lambda\otimes v_\mu$ is $K$-fixed.  Its projection to any copy
+of $V_\nu$ is therefore zero or a scalar multiple of the unique vector in
+$V_\nu^K$.  Compression to $G/K$ can only delete, merge, or cancel the path
+terms just counted; it cannot create new ones.  Multiplying the top-level and
+lower-level bounds proves the assertion.
+\end{proof}
+
+\begin{corollary}[All odd-dimensional Berger spheres]
+For $n\geq2$, every $\mathrm U(n)$-invariant metric on
+\[
+S^{2n-1}=\mathrm U(n)/\mathrm U(n-1)
+\]
+admits a row-finite eigenbasis.  Up to scale these are precisely the Berger
+metrics $g_t=g_{\mathcal H}+t^2\eta^2$.
+\end{corollary}
+
+\begin{proof}
+At the base point the real isotropy representation is the sum of the
+inequivalent irreducibles $\C^{n-1}\oplus\R$, so every invariant inner product
+has two scale parameters and, after an overall rescaling, is $g_t$.  The
+restrictions $\mathrm U(j)\downarrow\mathrm U(j-1)$ are
+multiplicity-free, with the classical interlacing rule, and
+$(\mathrm U(n),\mathrm U(n-1))$ is a Gelfand pair.  Apply
+Theorem~\ref{thm:tower} to the standard tower.  The spherical representations
+have highest weights $(p,0,\ldots,0,-q)$; equivalently they are harmonic
+bihomogeneous polynomials of bidegree $(p,q)$.  If $T$ is the unit round Hopf
+generator, then
+$\Delta_t=\Delta_1+(t^{-2}-1)(-T^2)$ and $T$ acts on bidegree $(p,q)$ by
+$i(p-q)$.  Their Laplace eigenvalues are therefore
+\[
+ (p+q)(p+q+2n-2)+(t^{-2}-1)(p-q)^2.
+\]
+\end{proof}
+
+Theorem~\ref{thm:tower} is a sufficient theorem, not a necessity statement.
+It says that the clean replacement for a curvature condition is
+\emph{multiplicity-free harmonic analysis plus bounded branching}.
+
+\section{Quotients: global homogeneity is also too narrow}
+
+The correction cannot simply be ``compact naturally reductive homogeneous
+spaces'', because compatible monodromy quotients also occur.
+
+Let $R_\alpha$ rotate the round $S^2$ around an axis, with
+$\alpha/\pi\notin\mathbb Q$, and put
+\[
+ M_\alpha=(S^2\times\R)/\langle\delta\rangle,
+ \qquad \delta(x,s)=(R_\alpha x,s+1).
+\]
+This is locally symmetric with nonnegative curvature but no finite Riemannian
+cover is homogeneous.  Nevertheless, if
+$Y_{\ell m}(R_\theta x)=e^{im\theta}Y_{\ell m}(x)$, then
+\[
+ \psi_{\ell mn}(x,s)=Y_{\ell m}(x)e^{i(2\pi n-m\alpha)s}
+\]
+descends and gives an orthogonal eigenbasis.  Clebsch--Gordan gives
+\[
+ \psi_{\ell mn}\psi_{LMN}
+ =\sum_{J=\abs{L-\ell}}^{L+\ell}
+ c_J\psi_{J,m+M,n+N},
+\]
+so the row of a fixed $\ell$ has at most $2\ell+1$ terms.  Conjugation again
+permutes the basis and gives a real row-finite basis.
+
+For completeness, the obstruction to homogeneous finite covers is elementary.
+Every finite cover replaces $\delta$ by $\delta^k$.  The de Rham splitting of
+$S^2\times\R$ is intrinsic, so a lifted isometry has the form
+$(x,s)\mapsto(Bx,\varepsilon s+c)$.  Normalising
+$\langle\delta^k\rangle$ forces $B$ to preserve the axis of the irrational
+rotation $R_{k\alpha}$.  Hence the nonconstant function $\abs{z(x)}$ is
+preserved by every isometry, ruling out transitivity.
+
+Thus a future classification must be local or be formulated on the universal
+cover together with a separate spectral condition on the deck action.
+
+\section{The corrected statement and the remaining gap}
+\label{sec:correction}
+
+There are three distinct levels which should not be conflated.
+
+\subsection*{The exact algebraic statement}
+
+For a conjugation-stable eigenbasis and $f\in L^\infty(M)$ define
+\[
+ d_\B(f)=\sup_{\psi\in\B}
+ \#\supp_\B(f\psi),
+ \qquad
+ \A_\B=\{f\in L^\infty(M):d_\B(f)<\infty\},
+\]
+where an infinite basis expansion has infinite support.
+Then
+\[
+ d_\B(f+g)\leq d_\B(f)+d_\B(g),
+ \qquad
+ d_\B(fg)\leq d_\B(f)d_\B(g),
+\]
+so $\A_\B$ is a unital algebra of bounded-row multipliers, and its basis
+multiplication table has locally finite fusion rules.  (This does not assert
+local finiteness in the ring-theoretic sense.)  The proposed condition is
+exactly $\B\subset\A_\B$.  Theorem~\ref{thm:tower} supplies a large geometric
+source of such algebras.  This is an exact characterization, but it is
+algebraic rather than a classification of Riemannian metrics.
+
+\subsection*{The proved geometric statement}
+
+Theorems~\ref{thm:restriction} and \ref{thm:toral} give the defensible global
+replacement:
+\[
+ \boxed{
+ \begin{gathered}
+ \text{row-finite eigenbasis}
+ \\
+ \Longrightarrow\quad
+ \text{analytic metric and pointwise toral geodesic dynamics.}
+ \end{gathered}}
+\]
+Here ``pointwise toral'' has the precise content that every geodesic-flow
+orbit closure is a smooth torus of dimension at most $n$ and the flow is
+linear on it.
+
+\subsection*{Why geodesic-orbit geometry is the plausible next target}
+
+A compact geodesic-orbit (GO) manifold is one for which every geodesic has the
+form $\exp(tX)\cdot x$ for a one-parameter subgroup of the isometry group; see
+\cite{Nikonorov} for this convention and the surrounding structure theory.
+Every eigenfunction on a compact GO manifold has finite exponential
+restriction to every geodesic: an eigenspace is a finite-dimensional unitary
+representation of $\Isom(M,g)$, and a matrix coefficient of $\exp(tX)$ is a
+finite sum of exponentials.  Thus GO geometry has exactly the dynamical
+feature forced by row-finiteness.  Naturally reductive spaces are GO, and the
+exact $\mathrm{SU}(2)$ theorem supports this connection.
+
+The corresponding local target would require every sufficiently short
+geodesic segment to be an orbit segment of a local Killing field.  However,
+neither direction of a global equivalence has been proved:
+\begin{enumerate}
+\item Row-finiteness gives torus actions separately on geodesic orbit
+closures, but does not make their infinitesimal directions descend to local
+Killing fields.  This descent/local-transitivity step is the first missing
+implication in
+\[
+ \text{row-finite}\stackrel{?}{\Longrightarrow}
+ \text{locally Killing-generated geodesics}.
+\]
+\item GO geometry makes restrictions finite, but finite tensor-product
+decomposition alone bounds only the number of irreducible representation
+types.  The projection of a simple tensor can have an unbounded number of
+coordinates in a preselected orthonormal eigenbasis.  A bounded-branching
+basis, such as that in Theorem~\ref{thm:tower}, is an additional input.
+\item Semiclassical limits cannot reverse
+Theorem~\ref{thm:restriction}: coefficients may tend to zero, and distinct
+spectral gaps may coalesce.  Finite classical frequency rank therefore does
+not recover exact quantum support.
+\end{enumerate}
+
+\begin{conjecture}[A deliberately tentative geometric necessity]
+If a closed simply connected de Rham irreducible manifold admits a row-finite
+product eigenbasis, then it is a compact geodesic-orbit manifold.
+\end{conjecture}
+
+This conjecture is consistent with every example checked here, but it is not a
+theorem.  The nonhomogeneous OT--FKM focal submanifolds from the finite-product
+sources are a decisive test family: they have finite product bases, but it is
+unknown here whether any of them has row-finite valencies.  A positive example
+would refute the conjecture.
+
+\begin{remark}[Higher-rank symmetric spaces]
+\label{rem:higher-rank}
+The round spheres and all GT-spherical examples above are row-finite.  We have
+not proved that every compact locally symmetric space of nonnegative
+curvature admits a full row-finite eigenbasis.  Peter--Weyl finiteness by
+itself does not prove it for higher-rank symmetric spaces, for exactly the
+coordinate-sparsity reason in item~2.  Any assertion of the full converse
+without a compatible Clebsch--Gordan basis would have an explicit gap.
+\end{remark}
+
+The \href{run:../spectral-characterizations/17-local-go-triple-products.tex}
+{local geodesic-orbit criterion in Note~17} uses all labelled
+triple-product coefficients. It leaves open the implication from
+row-finiteness alone. In the reverse direction, a compact hyperbolic
+manifold of dimension at least two is locally geodesic-orbit, but
+its geodesic flow rules out row-finiteness by
+Theorem~\ref{thm:toral}.
+
+\begin{thebibliography}{99}
+
+\bibitem{DAZiller}
+J.~E.~D'Atri and W.~Ziller,
+\emph{Naturally reductive metrics and Einstein metrics on compact Lie groups},
+Mem. Amer. Math. Soc. \textbf{18} (1979), no.~215.
+\url{https://doi.org/10.1090/memo/0215}
+
+\bibitem{EgidiEtAl}
+M.~Egidi, K.~Gittins, G.~Habib, and N.~Peyerimhoff,
+\emph{Eigenvalue estimates for the magnetic Hodge Laplacian on differential
+forms}, J. Spectr. Theory \textbf{13} (2023), 1297--1343; Appendix~A contains
+the Berger calculations.
+\url{https://doi.org/10.4171/JST/480}
+
+\bibitem{GelfandTsetlin}
+I.~M.~Gel'fand and M.~L.~Tsetlin,
+\emph{Finite-dimensional representations of the group of unimodular
+matrices}, Dokl. Akad. Nauk SSSR \textbf{71} (1950), 825--828.
+
+\bibitem{Klimyk}
+A.~U.~Klimyk,
+\emph{On the tensor product of representations of semisimple Lie groups},
+Math. Notes \textbf{16} (1974), 1033--1037.
+\url{https://doi.org/10.1007/BF01149793}
+
+\bibitem{LauretBerger}
+E.~A.~Lauret,
+\emph{The smallest Laplace eigenvalue of homogeneous $3$-spheres},
+Bull. Lond. Math. Soc. \textbf{51} (2019), 49--69.  We use the corrected
+arXiv v3 (17 March 2025), whose record notes errors in the earlier versions.
+\url{https://arxiv.org/abs/1801.04259}
+
+\bibitem{LauretNR}
+E.~A.~Lauret,
+\emph{On the smallest Laplace eigenvalue for naturally reductive metrics on
+compact simple Lie groups}, Proc. Amer. Math. Soc. \textbf{148} (2020),
+3375--3380.
+\url{https://doi.org/10.1090/proc/14969}
+
+\bibitem{Milnor}
+J.~Milnor,
+\emph{Curvatures of left invariant metrics on Lie groups},
+Adv. Math. \textbf{21} (1976), 293--329.
+\url{https://doi.org/10.1016/S0001-8708(76)80002-3}
+
+\bibitem{Molev}
+A.~I.~Molev,
+\emph{Gelfand--Tsetlin bases for classical Lie algebras},
+in \emph{Handbook of Algebra}, vol.~4, Elsevier, 2006, 109--170.
+\url{https://arxiv.org/abs/math/0211289}
+
+\bibitem{Morrey}
+C.~B.~Morrey,
+\emph{On the analyticity of the solutions of analytic non-linear elliptic
+systems of partial differential equations. Part I. Analyticity in the
+interior}, Amer. J. Math. \textbf{80} (1958), 198--218.
+\url{https://doi.org/10.2307/2372830}
+
+\bibitem{Nikonorov}
+Yu.~G.~Nikonorov,
+\emph{On the structure of geodesic orbit Riemannian spaces},
+Ann. Global Anal. Geom. \textbf{52} (2017), 289--311.
+\url{https://doi.org/10.1007/s10455-017-9558-0}
+
+\bibitem{ONeill}
+B.~O'Neill,
+\emph{The fundamental equations of a submersion},
+Michigan Math. J. \textbf{13} (1966), 459--469.
+\url{https://doi.org/10.1307/mmj/1028999604}
+
+\bibitem{Shubin}
+M.~A.~Shubin,
+\emph{Pseudodifferential Operators and Spectral Theory}, 2nd ed., Springer,
+2001.
+
+\bibitem{Zworski}
+M.~Zworski,
+\emph{Semiclassical Analysis}, Graduate Studies in Mathematics 138, AMS,
+2012.
+
+\end{thebibliography}
+
+\end{document}

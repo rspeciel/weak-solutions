@@ -1,0 +1,423 @@
+% Created: 2026-12-16
+% Edited: 2026-12-16
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathcal N}
+\title[Passages and rounding]{Dirichlet counting in rooms joined by rectangular passages\\
+and stability under rounding corners}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+A cut across each end of a long rectangular passage costs only
+finitely many trace coefficients at a given energy. The remaining
+coefficients supply a positive Robin term to the adjacent rooms.
+This proves strict Dirichlet P\'olya at every rank for a class of
+rectangular assemblies with arbitrary numbers of cycles. A separate
+uniform two-term estimate transfers strict P\'olya from any fixed
+orthogonal polygon to all sufficiently small roundings of a prescribed
+shape. Neither argument gives a restriction on topology alone.
+\end{abstract}
+\maketitle
+
+Write $\NN_U(k)=\#\{j:\lambda_j^D(U)\le k^2\}$, counting
+multiplicity. Strict P\'olya means $4\pi\NN_U(k)<|U|k^2$
+for every $k>0$, equivalently $\lambda_j^D(U)|U|>4\pi j$
+for every $j$.
+
+\section{A local geometric criterion}
+Consider finitely many open rectangular rooms and rectangular passages
+in the plane, with disjoint interiors. Each passage has width $a$
+and length $h$. Its long sides are Dirichlet boundary. It can communicate
+with the rooms through its two ends, each along a subinterval or the
+whole end. Each room can have any finite number of such openings.
+There are no other interfaces. All unglued boundary is Dirichlet.
+We assume that the resulting open set is a bounded Lipschitz polygon
+with at least one room. In particular, adjacent passages with no
+wall between them must be treated as a single passage. Rotations and
+the sizes of the rooms play no role beyond geometric compatibility.
+
+\begin{theorem}\label{rooms}
+Strict P\'olya holds under either of the following conditions.
+\begin{enumerate}
+\item In each room all openings lie on a pair of opposite sides
+and every passage satisfies $h\ge9a$.
+\item Openings may occur on all four sides of each room
+and every passage satisfies $h\ge21a$.
+\end{enumerate}
+\end{theorem}
+The two sides in the first condition may be chosen independently in
+each room. For instance two rooms joined across the same gap by
+$m+1$ disjoint passages with positive spaces between successive
+passages give $m$ holes. There is no common thickness assumption
+and no bound on the ratios of room sizes to passage widths.
+
+\begin{lemma}\label{sum}
+For $s>0$ put
+\[
+ G(s)=\frac{s}{4}-\sum_{n\pi\le s,\ n\ge1}\sqrt{1-(n\pi/s)^2}.
+\]
+Then $G(s)=s/4$ for $s\le\pi$ and $G(s)>3/8$ for $s\ge\pi$.
+\end{lemma}
+\begin{proof}
+Write $R=s/\pi=N+x$, $N\ge1$ integral, $0\le x\le1$.
+For $f(t)=\sqrt{1-t^2/R^2}$ and $q=f(N)$ the concave
+trapezoids on $[0,N]$ and $f(N+u)\ge q\sqrt{1-u/x}$
+on $[0,x]$ for $x>0$ give
+\[
+ G(s)\ge (1-q)/2+2xq/3\ge 1/2-\frac{\sqrt2}{6\sqrt N}.
+\]
+Indeed $q\le\sqrt{2x/N}$ and the positive maximum of
+$(1/2-2x/3)\sqrt x$ is $1/6$. This suffices for $N\ge4$.
+For $N=1,2,3$, $g(x)=G(\pi(N+x))$ is convex on the closed interval,
+since each $\sqrt{1-n^2/R^2}$ is concave there. Use a tangent at $y$.
+The following are strict lower bounds for the two ends of the tangent.
+\[
+\begin{array}{c|c|cc}
+ N&y&g(y)-yg'(y)&g(y)+(1-y)g'(y)\\\hline
+ 1&.27&.382&.376\\
+ 2&.28&.415&.403\\
+ 3&.29&.427&.425
+\end{array}
+\]
+For reproducibility, with $R=N+y$ use
+$g'=\pi/4-\sum_{n=1}^N n^2/(R^2\sqrt{R^2-n^2})$.
+Use $\pi>3.14159$ in the combined endpoint expression and bound
+$\sqrt{R^2-n^2}$ between $b/10^6$ and $(b+1)/10^6$ with
+$b=\lfloor\sqrt{10^{12}(R^2-n^2)}\rfloor$. All entries follow by
+squaring and rational arithmetic.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rooms}]
+Dilate to $k=1$. The following table specifies a Robin coefficient $b$,
+a transverse frequency cutoff $T$, and the required ratio $C$.
+\[
+\begin{array}{c|ccc}
+ & b&T&C\\ \hline
+ \text{two opposite sides}&4/3&27/16&9\\
+ \text{four sides}&8/3&20/7&21
+\end{array}
+\]
+Work with the nonpositive index of the form
+$\int(|\nabla u|^2-|u|^2)$. In each passage expand in normalized
+Dirichlet sines across its width. Require the traces of the first
+$M=\lfloor Ta/\pi\rfloor$ coefficients to vanish at both ends. This
+costs codimension at most $2M$ per passage, even for partial openings.
+For those coefficients the longitudinal problem is Dirichlet, hence
+its total count multiplied by $\pi$ is at most
+\[
+ h\sum_{n\pi\le a}\sqrt{1-(n\pi/a)^2}=ah/4-hG(a).
+\]
+For a remaining coefficient $v$ put
+$\kappa=\sqrt{(n\pi/a)^2-1}>\sqrt{T^2-1}$. Minimizing for fixed
+endpoints gives
+\[
+ \int_0^h(|v'|^2+\kappa^2|v|^2)
+ \ge\kappa\tanh(h\kappa/2)(|v(0)|^2+|v(h)|^2).
+\]
+The two eigenvalues of the endpoint form are $\kappa\tanh(h\kappa/2)$
+and $\kappa\coth(h\kappa/2)$, by solving $v''=\kappa^2 v$ about
+the midpoint. As $a<n\pi/T$ and $h\ge Ca$,
+$h\kappa\ge C\pi\sqrt{1-T^{-2}}>20$ in both cases.
+Thus the coefficient is greater than $b$ by the table.
+
+Summing and using Parseval gives at least $b$ times the squared
+$L^2$ norm of the room traces on the openings. On the rest of
+the corresponding sides the original traces vanish. Relax the room
+forms to Robin coefficient $b$ on the entire selected sides,
+retaining Dirichlet on the others. Restriction to the rooms and the
+low longitudinal coefficients is injective on any nonpositive
+subspace satisfying the trace conditions, since the omitted
+high modes alone have strictly positive energy minus mass.
+The resulting direct sum therefore bounds the restricted count
+from above.
+
+The cost of the constraints is covered separately in each passage:
+\[
+ 2\pi M\le 2Ta\le hG(a)\qquad(M\ge1).
+\]
+Indeed for $a\ge\pi$ use $3C/8\ge 2T$, and for $a<\pi$
+use $a\ge\pi/T$ and $C\pi\ge8T^2$. When $M=0$ there
+is no cost. This proves the desired estimate for the passage terms.
+
+On a length $s$ with two Robin ends the positive wave numbers
+satisfy $st+2\arctan(t/b)=n\pi$, $n\ge1$, from the two end
+conditions. Thus $t\ge n\pi/(s+2/b)$. Each room count is bounded
+by the Dirichlet count of a rectangle with the affected dimensions
+increased by $2/b$. For a Dirichlet rectangle $X$ by $Y$ the count
+multiplied by $\pi$ is at most $X(Y/4-G(Y))$, by summing floors.
+If the comparison rectangle has no modes the room estimate is
+strict. Otherwise $Y\ge\pi$. In the first case take $Y$ to be
+the enlarged dimension, so $2/b=3/2$ and $G(Y)>3/8$ suffices.
+In the second take $X\ge Y$ after enlargement, $d=2/b=3/4$.
+The area increase is $d(X+Y)-d^2<3X/2$. Again the room estimate
+is strict. Summing proves the theorem, including thresholds.
+\end{proof}
+
+\section{Uniformity as corners are rounded}
+Let $P$ be any fixed bounded Lipschitz polygon with finitely many
+boundary components. At each vertex choose a fixed piecewise smooth
+Lipschitz replacement for the local sector, agreeing with the sector
+outside the unit ball. Use its scaled copy of radius $\epsilon_v$
+at the vertex, preserving the opening angle outside that ball. Assume
+ordinary noncuspidal corners wherever smooth faces meet, so the fixed
+pieces satisfy the hypotheses below. The scales may be independent.
+Write $P_{\boldsymbol\epsilon}$ for the result. One can in particular
+choose smooth arcs tangent to infinite order to the incident sides.
+For example in coordinates in which the incident boundary is a graph
+of a multiple of $|x|$, convolve that graph with an even smooth compactly
+supported probability density of sufficiently small support.
+
+\begin{theorem}\label{round}
+As $k\to\infty$ and $\max_v\epsilon_v\to0$, with no relation imposed
+between these limits,
+\[
+ \NN_{P_{\boldsymbol\epsilon}}(k)
+ =\frac{|P_{\boldsymbol\epsilon}|k^2}{4\pi}
+  -\frac{|\partial P|k}{4\pi}+o(k).
+\]
+If $P$ satisfies strict P\'olya then all sufficiently small such
+replacements satisfy strict P\'olya simultaneously at every rank.
+In particular this gives smoothly bounded examples from
+Theorem~\ref{rooms}.
+\end{theorem}
+
+\begin{proof}
+Here is the precise external input. Vasil'ev \cite[Theorem~1,
+(5) and (6), and Theorem~2]{vas} treats piecewise smooth boundaries,
+permitting different boundary operators on the separate faces and
+both unions and intersections in a corner chart. The scalar
+Laplacian has one simple principal root and the mixed Laplacian
+has the required coercive form after adding the squared norm.
+For a fixed such piece the remainder is $O(1+k)$, and on a fixed
+polygon the second term for Dirichlet and Neumann faces is
+$(L_N-L_D)k/(4\pi)+o(k)$. Indeed flat faces satisfy the tangent-plane
+hypothesis of Theorem~2. Equivalently, unfolding a finite reflection
+word gives a null set of periodic directions, and a straight ray
+in an unfolded wedge cannot make infinitely many reflections in
+finite time. The two signs in the boundary coefficient follow from
+the odd and even half-plane image terms. In the spectral projector
+at frequency $k$ the image is
+$\pm(2\pi)^{-2}\int_{|\xi|\le k}\cos(2x_n\xi_n)\,d\xi$;
+integration over $x_n>0$ gives $\pm k/(4\pi)$ by Abel regularization.
+The input counts strict inequalities. Sandwiching the inclusive
+count between the strict counts at energies $k^2$ and $k^2+1$
+retains the two estimates.
+
+Fix $\delta>0$ small. In each wedge divide the angular interval
+into a fixed finite number of sectors of angles $2\beta<\pi$.
+In each half-sector use coordinates along its bordering sector ray
+so $0<y<x\tan\beta$. The union cut off by $x<r$ is denoted by
+$Q_r$ there, with the rays between pieces understood as internal.
+These cuts agree on shared rays. Take the neighborhoods $Q_\delta$
+disjoint, with the original polygon exactly a wedge at the indicated
+scales. Cut them off by Dirichlet or Neumann bracketing.
+For sufficiently small $\epsilon_v$ the bulk is a fixed polygon,
+with actual boundary Dirichlet and the artificial cuts all of the
+chosen type. Its second coefficient differs from
+$-|\partial P|/(4\pi)$ by $O_P(\delta)$.
+
+In each corner take $r=2\epsilon_v<\delta$. The changed part inside
+$Q_r$ (including any part outside the old wedge) is one fixed shape
+scaled by $r$, with count error $O(1+kr)$ by (5).
+More formally one replaces the entire portion inside the cut, keeping
+the cut segment fixed and using the new boundary on its vertex side.
+For an outward rounding the added part lies inside the ball of
+radius $\epsilon_v$, which the cut avoids. In each half-sector
+the remaining ring is
+\[
+ r<x<\delta,\qquad 0<y<x\tan\beta.
+\]
+It splits into one rectangle and a right triangle of fixed shape.
+Impose all Dirichlet for a lower bound and all Neumann for an upper
+bound. The triangle error is $O(1+k\delta)$ by scaling (5), and the
+rectangle error is $O(1+k\delta)$ uniformly in its aspect ratio.
+For the latter, summing longitudinal floors costs at most the number
+of transverse terms, and the monotone transverse sum differs from its
+integral by at most its first height. These estimates include the
+Neumann zero mode. The same bounds hold for an unchanged vertex by
+using the original sector. Thus the total normalized error, after
+subtracting the actual area term and the asserted second term, has
+limsup in absolute value bounded by $C\delta$ with $C$ independent
+of $\delta$. First the bulk is held fixed in taking the limsup,
+then $\delta$ tends to zero.
+
+At fixed rank the eigenvalues converge. Compactly supported smooth
+trial functions inside $P$ give the upper limit. For the lower limit
+extend the first finitely many eigenfunctions by zero to a common box,
+apply weak $H^1$ and strong $L^2$ compactness, and observe that the
+limits vanish a.e.\ outside $P$. They belong to $H^1_0(P)$ by
+Lipschitz regularity. Min--max gives the lower limit, with
+multiplicities. Areas converge as well. A sequence of failures
+at bounded ranks would contradict strictness on $P$. At unbounded
+ranks the frequencies tend to infinity by comparison with the box,
+contradicting the just proved second term.
+\end{proof}
+
+\section{An additional family of holes}
+The uniformity in Theorem~\ref{round} allows further perforations.
+We include a variant in which the shapes of the new holes need
+not stay in a compact family of shapes.
+
+\begin{lemma}\label{tri}
+For every open triangle $T$ of diameter $d$ and every $k>0$,
+\[
+ |T|k^2/(4\pi)-\NN_T(k)\le Ckd
+\]
+with an absolute constant, independently of the angles.
+\end{lemma}
+\begin{proof}
+At $x\in T$ write $a(x)\le r(x)$ for the two smallest distances to
+the three supporting lines. Where $kr\ge1$, the diagonal counting
+kernel differs from the Dirichlet kernel of the closest half-plane
+by $O(k/r)$.
+
+For completeness test the two spectral measures of the square
+root of the Laplacian on a smooth nonnegative mass-one function
+supported in $B(x,\eta)$, $\eta<\min(a,r/4)$. Split each frequency
+mass equally at its two signs. The cosine transforms agree for
+$|t|<r/2$ by finite propagation: the odd reflected Euclidean solution
+on the closest half-plane cannot meet either other side by that time.
+The half-plane measure has density at most $C|s|$ by the Fourier
+formula. Take a nonnegative even Schwartz probability density $\rho$
+positive near zero, with Fourier support in $(-1/2,1/2)$, for instance
+a normalized square of a real band-limited Schwartz function.
+The two measures have the same convolution with $r\rho(r\,\cdot)$,
+bounded by $C(|s|+1/r)$. By positivity and covering, either measure
+in an interval of radius $1/r$ centered at $s$ is
+$O(|s|/r+1/r^2)$. Replacing the indicator of $[-k,k]$ by its
+convolution changes either integral by $O(k/r+1/r^2)$, on summing
+these bounds in successive intervals of length $1/r$ from the two
+endpoints against $C(1+r\lvert |s|-k\rvert)^{-4}$. Letting $\eta$
+decrease to zero proves the diagonal estimate by interior regularity
+and the explicit half-plane formula.
+
+The half-plane image term is bounded by
+$Ck^2(1+ka)^{-3/2}$ by the disk Fourier transform
+(or the standard order-one Bessel bound).
+Its integral is $O(kd)$ by slicing parallel to each side.
+On $kr<1$ discard the nonnegative diagonal, losing at most
+$Ck^2\le Ck/r$ per unit area. Finally
+$\int_T r^{-1}\le Cd$. Indeed each distance is its barycentric
+coordinate times the corresponding altitude, all altitudes being
+at least $2|T|/d$. The reciprocal of the second-smallest barycentric
+coordinate has bounded mean, since two coordinates being at most
+$u$ has probability $O(u^2)$ under uniform area. This proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{holes}
+Assume $P$ satisfies strict P\'olya. There exist $\epsilon_0,\eta>0$
+such that from any $U=P_{\boldsymbol\epsilon}$ with radii below
+$\epsilon_0$, one may remove arbitrarily many disjoint holes with
+total diameter below $\eta$, each a triangle or a similarity copy
+of one of a fixed finite list of piecewise smooth Lipschitz shapes
+as in Theorem~\ref{round}. The remaining nonempty open set satisfies
+strict P\'olya at every rank. For countably many holes assume the
+removed area equals the sum of the hole areas.
+\end{corollary}
+\begin{proof}
+For some $c>0$ uniformly in these $U$,
+\[
+ |U|k^2/(4\pi)-\NN_U(k)\ge ck\qquad(k\ge\sqrt{\lambda_1^D(U)}).
+\]
+Otherwise take a sequence with radii tending to zero and normalized
+deficit tending to zero or negative. At unbounded frequencies use
+Theorem~\ref{round}. On a bounded interval the minimum is at one
+of finitely many spectral thresholds, uniformly bounded in index
+by the common box, so fixed-rank convergence gives a contradiction.
+For a library hole $H$ of diameter $d$, the upper bound $Ckd$
+on its deficit follows from (5) by scaling for $kd\ge1$, and
+from area alone otherwise. Use Lemma~\ref{tri} for triangles.
+For the remaining set $V$, zero extension of orthogonal trial spaces
+gives $\NN_V(k)+\sum_H\NN_H(k)\le\NN_U(k)$, first for finite
+subcollections. Hence take $\eta<c/C$. Below the first frequency
+of $U$ use monotonicity.
+\end{proof}
+
+\section{Scope, comparison and limitation}
+One may choose disk holes inside smoothly rounded assemblies.
+The number, scales and separations of these additional holes
+are unrestricted subject to the sum in Corollary~\ref{holes}.
+For finite disjoint closed disks in the interior the result is
+smoothly bounded. By triangulation, holes with at most a fixed number
+of polygonal edges also work, with the diameter budget divided by
+a bound for the triangles per hole.
+
+The comparison by subtracting counts has predecessors in
+Jiang--Lin \cite[Theorem~1.15]{jl} for squares in strip tiles and
+in the project's small-total-radius and small-perforation arguments
+\cite{circ,cont}. Liu--Zhang
+\cite{lz} study sufficiently thin neighborhoods of embedded polygonal
+graphs. Theorem~\ref{rooms} gives explicit conditions on individual
+passages and permits rectangular rooms of unrelated sizes.
+These sources were checked for context on 16 December 2026.
+No priority claim is made.
+
+The trace restriction cannot be imposed independently at an
+arbitrary number of artificial cuts at no expense. For example
+with $b=8/3$, $a=6/5$ and $h=1/2$, a passage already costs two
+constraints and its entire area allowance in units of $\pi$ times
+the count is only $ah/4=3/20$. Moreover, even the exact Robin
+splitting with negative coefficient $-b$ on the passage ends
+fails as an independent estimate on this passage: the trial
+function constant longitudinally and a first transverse sine
+has negative energy quotient $(\pi/a)^2-2b/h$.
+This does not test a violation on the joined
+domain. Matching data on adjacent pieces can reduce the sum of
+the separate indices.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{vas} D.~G.~Vasil'ev, \emph{Two-term asymptotic behavior
+of the spectrum of a boundary value problem in the case of a
+piecewise smooth boundary}, Dokl.\ Akad.\ Nauk SSSR \textbf{286}
+(1986), 1043--1046, Theorems 1 and 2,
+\url{https://www.mathnet.ru/eng/dan8733}.
+\bibitem{jl} R.~Jiang and F.~Lin, \emph{P\'olya's conjecture up
+to $\epsilon$-loss and quantitative estimates for the remainder of
+Weyl's law}, \url{https://arxiv.org/abs/2507.04307}.
+\bibitem{lz} K.~Liu and L.~Zhang, \emph{P\'olya inequalities on
+thin planar networks}, \url{https://arxiv.org/abs/2611.19186}.
+\bibitem{circ} Project, \emph{Small total inner radius},
+\nolinkurl{research/circular-holes/2026-10-14-circular-polya.tex}.
+\bibitem{cont} Project, \emph{Strict P\'olya for small perforations},
+\nolinkurl{research/circular-holes/2026-10-14-hole-continuations.tex}.
+\end{thebibliography}
+
+\section*{Status and open questions}
+\begin{description}\raggedright
+\item[Question.] Theorems~\ref{rooms}
+and~\ref{round}, Lemma~\ref{tri} and Corollary~\ref{holes}.
+\item[Status.] Analytic results for the indicated families.
+General planar Dirichlet P\'olya remains open here.
+\item[Hypotheses.]
+Inclusive counts at frequency $k$, fixed polygon and rounding
+templates, with the geometric restrictions stated separately.
+\item[Inputs.] Project strategy,
+model handoff, failed interface approaches, \cite{vas,jl,lz,circ}.
+\item[Conclusion.]
+The room estimates allow unbounded cycle count. No reduction
+from general domains to these assemblies has been shown.
+\item[Obstructions.]
+A short passage cannot in general cover the negative Robin
+index on its own. The proposed parameters $b=8/3,T=3,C=16$
+also fail to pay the two trace constraints at $a=1.12,h=16a$.
+\item[Numerical evidence.]
+No numerical evidence required. The tangent bounds are rational
+estimates with explicit square-root enclosures.
+\item[Checks and limitations.]
+Independent checks of the passage estimates and rounding argument,
+including the corrected aspect ratio and mixed boundary hypotheses.
+The triangle estimate is proved directly here. No formalization.
+\item[Next step.]
+For short wide passages, estimate the joint index of the two
+end traces against the actual adjacent room forms, keeping their
+correlations.
+\end{description}
+\end{document}

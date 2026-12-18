@@ -1,0 +1,1171 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[left=1in,right=1in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\pa}{\partial}
+\newcommand{\La}{\Lambda}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\out}{\operatorname{out}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\pair}[2]{\left\langle #1,#2\right\rangle}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conditional}[theorem]{Conditional theorem}
+\newtheorem{conjecture}[theorem]{Proposed lemma}
+
+\theoremstyle{definition}
+\newtheorem{status}[theorem]{Status}
+\newtheorem{obstruction}[theorem]{Obstruction}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{test}[theorem]{Stress test}
+
+\title{04. The Smooth Conformal Calder\'on Subproblem}
+\author{}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \((M,g)\) be an arbitrary smooth compact connected Riemannian
+manifold with boundary, of dimension \(n\geq3\), and consider
+\(\widehat g=w^{4/(n-2)}g\) with \(w>0\).  The goal is to prove that
+\(\Lambda_{\widehat g}=\Lambda_g\) forces \(w=1\), without assuming that
+\(g\) is conformally transversally anisotropic, simple, analytic, or
+close to a special metric.  This is open in the stated generality.
+
+The note gives a rigorous proof attempt rather than a purported
+solution.  First, it reduces the problem exactly to an invisible
+Schr\"odinger potential \(q=w^{-1}\Delta_gw\) with a positive
+ground state.  The conformal structure shows that it would suffice to
+recover the single moment \(\int_Mq\,dV_g\), not the whole potential.
+Second, monotonicity and localized potentials give unconditional
+uniqueness for ordered factors and for factors having an
+unshielded outermost sign region; this works on arbitrary smooth
+backgrounds.  Third, approximation of the constant function by finite
+sums of solution products is isolated as an economical sufficient
+replacement for full completeness of products.  Two more ambitious
+mechanisms are developed: crossed Runge needles, which would turn
+Alessandrini's identity into a resolvent identity, and an exact family
+of virtual harmonic conformal measurements derived from the given
+linear DN map.  Every conditional step and every failed shortcut is
+labeled explicitly.  The general interior-DN Riccati flow is owned by
+Module~03 and is not repeated here.
+\end{abstract}
+
+\tableofcontents
+
+\section{Problem, conventions, and current status}
+
+\subsection{The target}
+
+Let \(M\) be a smooth, compact, connected \(n\)-manifold with nonempty
+smooth boundary, where \(n\geq3\), and let \(g\) be a known smooth
+Riemannian metric.  All coefficients, boundary values, and solutions
+are real unless explicitly stated otherwise.  We use
+\[
+  \Delta_g u
+  =
+  |g|^{-1/2}\pa_i
+  \bigl(|g|^{1/2}g^{ij}\pa_j u\bigr),
+\]
+so that \(-\Delta_g\) is nonnegative with Dirichlet boundary
+conditions.  If \(u_f\) is the \(g\)-harmonic function with boundary
+value \(f\), then
+\[
+  \La_g f=\pa_{\nu_g}u_f|_{\pa M}.
+\]
+The boundary is identified pointwise; no boundary diffeomorphism is
+allowed in the equality of the data.
+
+The desired statement is
+\begin{equation}\label{eq:target}
+  \La_{w^{4/(n-2)}g}=\La_g,\qquad w\in C^\infty(M),\quad w>0
+  \quad\Longrightarrow\quad
+  w=1.
+\end{equation}
+No product structure, limiting Carleman weight, convex foliation,
+analyticity, or genericity assumption is to be imposed on \(g\).
+
+\begin{status}[What is and is not proved]\label{status:open}
+As of the date of this note, \eqref{eq:target} is not known on an
+arbitrary smooth manifold.  It is a special case of the smooth
+anisotropic Calder\'on problem and is explicitly treated as an open
+inverse problem in \cite{CFO}.  The result in \cite{DKLS} assumes a
+transversally anisotropic geometry and injectivity of the relevant
+transversal geodesic ray transform.  The conformal result in
+\cite{CFO} assumes a transversally anisotropic geometry with
+nontrapping transversal factor and, as stated there, \(n>3\).  In the
+real-analytic category, recovery up to the natural boundary-fixing
+gauge is known under the connected analytic-manifold and analytic
+measurement-boundary hypotheses of \cite{LU}.  The general density of
+products of solutions that would solve the corresponding linearized
+problem is also open \cite{LSStone}.
+
+The recent smooth and Gevrey counterexamples in \cite{DEHKN} concern
+a prescribed nonconstant potential or a fixed nonzero frequency.
+They do not give a counterexample to the zero-frequency conformal
+problem \eqref{eq:target}.  Thus neither a proof nor a smooth
+full-data counterexample is currently available in this generality.
+\end{status}
+
+The labels in this note have literal force.  A \emph{theorem},
+\emph{proposition}, \emph{lemma}, or \emph{corollary} is proved here
+or is invoked with a precise reference.  A \emph{conditional theorem}
+states a valid implication from an unproved hypothesis.  A
+\emph{proposed lemma} is the missing hypothesis, not a claimed result.
+An \emph{obstruction} records an exact failure of an attempted
+argument.
+
+\subsection{Why dimension two is excluded}
+
+\begin{test}[Conformal invariance in dimension two]\label{test:2d}
+If \(n=2\) and \(\widehat g=e^{2\varphi}g\), then
+\(\Delta_{\widehat g}=e^{-2\varphi}\Delta_g\).  If
+\(\varphi|_{\pa M}=0\), the outward unit normals agree on the boundary
+and therefore
+\[
+  \La_{\widehat g}=\La_g
+\]
+for every such interior conformal factor.  Hence recovery of the
+factor is false in dimension two.  The exponent \(4/(n-2)\) and the
+assumption \(n\geq3\) are essential.
+\end{test}
+
+\section{Exact conformal reductions}
+
+\subsection{Boundary normalization and conductivity form}
+
+Put
+\[
+  \widehat g=w^{4/(n-2)}g,\qquad \gamma=w^2.
+\]
+The conformal scaling laws give
+\[
+  dV_{\widehat g}=w^{2n/(n-2)}dV_g,\qquad
+  |du|_{\widehat g}^2=w^{-4/(n-2)}|du|_g^2,
+\]
+and hence
+\begin{equation}\label{eq:energy-conformal}
+  \int_M|du|_{\widehat g}^2\,dV_{\widehat g}
+  =
+  \int_M w^2|du|_g^2\,dV_g.
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:conductivity-equivalence}
+  \Delta_{\widehat g}u=0
+  \quad\Longleftrightarrow\quad
+  \diver_g(\gamma\nabla_g u)=0.
+\end{equation}
+
+There is a direct boundary normalization in the fixed conformal
+gauge.  Equality of the principal symbols gives
+\[
+  w^{-2/(n-2)}|\xi|_{g|_{\pa M}}
+  =
+  |\xi|_{g|_{\pa M}},
+\]
+and hence \(w|_{\pa M}=1\).  After the Schr\"odinger reduction below,
+equation \eqref{eq:dn-transform} gives
+\[
+  \La_q-\La_0=(\pa_{\nu_g}w)\Id.
+\]
+The left side is pseudodifferential of order \(-1\), whereas a
+nonzero multiplier on the right has order \(0\).  Comparison of
+order-zero symbols therefore gives \(\pa_{\nu_g}w=0\).  Thus
+\begin{equation}\label{eq:boundary-normalization}
+  w|_{\pa M}=1,\qquad \pa_{\nu_g}w|_{\pa M}=0.
+\end{equation}
+The standard full-symbol recursion determines the full boundary jet
+in boundary normal coordinates; in this fixed conformal gauge it
+determines the full jet of \(w\), as in
+\cite[Proposition 8.1]{DKSU}.  Only
+\eqref{eq:boundary-normalization} is used until the conditional
+Riccati argument.  Once \(w=1\) on \(\pa M\), the natural conductivity
+flux \(\gamma\pa_{\nu_g}u\), the geometric normal derivative for
+\(\widehat g\), and the boundary energy pairings are identified
+without an unknown boundary weight.
+
+\subsection{Schr\"odinger form and Alessandrini's identity}
+
+Define
+\begin{equation}\label{eq:q-def}
+  q=\frac{\Delta_gw}{w}.
+\end{equation}
+A direct calculation gives the exact conformal identity
+\begin{equation}\label{eq:conformal-schrodinger}
+  -\Delta_{\widehat g}u
+  =
+  w^{-(n+2)/(n-2)}
+  (-\Delta_g+q)(wu).
+\end{equation}
+Let \(\La_q\) denote the DN map for
+\[
+  L_q=-\Delta_g+q
+\]
+using the outward \(g\)-normal.  If \(w=1\) on \(\pa M\), then
+\begin{equation}\label{eq:dn-transform}
+  \La_{\widehat g}f
+  =
+  \La_qf-(\pa_{\nu_g}w)f.
+\end{equation}
+Consequently \eqref{eq:boundary-normalization} and equality of the
+geometric DN maps imply
+\begin{equation}\label{eq:invisible-q}
+  \La_q=\La_0.
+\end{equation}
+The special potential \(q\) has the positive solution
+\begin{equation}\label{eq:ground-state}
+  L_qw=0,\qquad
+  w|_{\pa M}=1,\qquad
+  \pa_{\nu_g}w|_{\pa M}=0.
+\end{equation}
+
+Conversely, suppose that a real \(q\) satisfies \(\La_q=\La_0\), that
+zero is not a Dirichlet eigenvalue, and that the solution \(w\) of
+\[
+  L_qw=0,\qquad w|_{\pa M}=1
+\]
+is positive.  Since \(\La_q1=\La_01=0\), one has
+\(\pa_{\nu_g}w=0\).  Equation \eqref{eq:dn-transform} then produces an
+invisible conformal factor.  Positivity holds, for example, when
+\(q\) is sufficiently small in \(C^{0,\alpha}(M)\), by the
+Dirichlet Schauder estimate and \(C^0\)-closeness of \(w\) to \(1\).
+Thus the ground-state structure is useful, but it does not by itself
+remove the arbitrary-background potential obstruction.
+
+If \(u\) is \(g\)-harmonic and \(v\) is \(q\)-harmonic, Green's
+formula and \eqref{eq:invisible-q} give
+\begin{equation}\label{eq:alessandrini}
+  \int_M q\,u v\,dV_g=0.
+\end{equation}
+The usual route would prove density of these products.  That density
+is not known on a general smooth manifold.
+
+\subsection{The conformal sign identity}
+
+The special form \eqref{eq:q-def} yields more than an arbitrary
+potential.
+
+\begin{proposition}[One scalar moment suffices]\label{prop:one-moment}
+Assume \eqref{eq:ground-state}.  Then
+\begin{align}
+  \int_Mq\,dV_g
+  &=
+  \int_M|\nabla\log w|_g^2\,dV_g\geq0,
+  \label{eq:q-mean}\\
+  \int_Mqw\,dV_g&=0,
+  \label{eq:qw-zero}\\
+  \int_Mqw^2\,dV_g
+  &=-\int_M|\nabla w|_g^2\,dV_g\leq0.
+  \label{eq:qw2-negative}
+\end{align}
+In particular, any proof that the data imply
+\(\int_Mq\,dV_g\leq0\), or merely
+\(\int_Mq\,dV_g=0\), proves \(w=1\).
+\end{proposition}
+
+\begin{proof}
+The identity
+\[
+  \frac{\Delta_gw}{w}
+  =
+  \diver_g\left(\frac{\nabla w}{w}\right)
+  +|\nabla\log w|_g^2
+\]
+and \(\pa_\nu w=0\) give \eqref{eq:q-mean}.  Also
+\[
+  \int_Mqw\,dV_g=\int_M\Delta_gw\,dV_g=0,
+\]
+which is \eqref{eq:qw-zero}.  Finally, integration by parts gives
+\[
+  \int_Mqw^2\,dV_g
+  =
+  \int_Mw\Delta_gw\,dV_g
+  =
+  -\int_M|\nabla w|_g^2\,dV_g.
+\]
+If the left side of \eqref{eq:q-mean} is nonpositive, then
+\(\nabla\log w=0\); connectedness and \(w|_{\pa M}=1\) give \(w=1\).
+\end{proof}
+
+\begin{corollary}[Necessary shape of a counterexample]\label{cor:sign-change}
+If \(w\neq1\) gives equal DN maps, then \(q\) changes sign, has
+strictly positive unweighted mean, and has zero \(w\)-weighted mean.
+\end{corollary}
+
+\begin{proof}
+If \(q\) had one sign, \eqref{eq:qw-zero} and \(w>0\) would give
+\(q=0\).  Then \(w\) is harmonic with boundary value \(1\), so
+\(w=1\).  The remaining assertions follow from
+\eqref{eq:q-mean}--\eqref{eq:qw-zero}.
+\end{proof}
+
+\section{An economical target and failed variational shortcuts}
+
+\subsection{Approximation of the constant by product sums}
+
+Proposition \ref{prop:one-moment} shows that full recovery of \(q\) is
+unnecessarily strong.  It is enough to approximate one function.
+
+\begin{conjecture}[Constant in the product-span closure]
+\label{conj:constant-product}
+Let \(q\in C^\infty(M;\R)\) be such that \(L_q\) has no zero Dirichlet
+eigenvalue.  If \(\La_q=\La_0\), there are finite families of
+\(g\)-harmonic functions \(u_{k,\ell}\) and \(q\)-harmonic functions
+\(v_{k,\ell}\), \(1\leq\ell\leq N_k\), such that
+\begin{equation}\label{eq:constant-product}
+  \sum_{\ell=1}^{N_k}u_{k,\ell}v_{k,\ell}\longrightarrow1
+  \quad\text{in }L^1(M,|q|\,dV_g).
+\end{equation}
+\end{conjecture}
+
+\begin{conditional}[The product-span lemma solves the conformal
+problem]\label{cond:constant-product}
+If Proposed Lemma \ref{conj:constant-product} holds for the potential
+\eqref{eq:q-def}, then \eqref{eq:target} holds.
+\end{conditional}
+
+\begin{proof}
+Alessandrini's identity gives
+\[
+  \int_Mq\sum_{\ell=1}^{N_k}u_{k,\ell}v_{k,\ell}\,dV_g=0.
+\]
+The convergence
+\eqref{eq:constant-product} permits passage to the limit, so
+\(\int_Mq\,dV_g=0\).  Proposition \ref{prop:one-moment} gives \(w=1\).
+\end{proof}
+
+This asks only that \(1\), rather than every function, belong to the
+\(L^1(|q|\,dV_g)\)-closure of the span of products.  It is therefore
+an economical one-moment fragment of completeness of products.
+Nevertheless, ordinary Runge
+approximation does not prove it: Runge approximates a \emph{local
+solution} of one equation by global solutions of the same equation,
+whereas the target \(1\) is generally not \(q\)-harmonic.
+
+\subsection{The concavity arch is compatible with invisibility}
+
+For real \(t\in[0,1]\), let
+\[
+  \cQ_t(z)=\int_M\bigl(|\nabla z|_g^2+tqz^2\bigr)\,dV_g.
+\]
+All the Dirichlet operators \(L_{tq}\) are positive in the present
+conformal setting.  Indeed, setting
+\[
+  q_t=\frac{\Delta_g(w^t)}{w^t},
+\]
+one computes
+\begin{equation}\label{eq:qt}
+  tq=q_t+t(1-t)|\nabla\log w|_g^2
+\end{equation}
+and, using \(\pa_\nu w=0\),
+\begin{equation}\label{eq:ground-transform-t}
+  \cQ_t(w^tz)
+  =
+  \int_Mw^{2t}
+  \left(
+    |\nabla z|_g^2
+    +
+    t(1-t)|\nabla\log w|_g^2z^2
+  \right)dV_g.
+\end{equation}
+
+For fixed boundary value \(f\), let
+\[
+  F_f(t)=\pair{\La_{tq}f}{f}.
+\]
+The variational characterization
+\[
+  F_f(t)=
+  \min_{z|_{\pa M}=f}\cQ_t(z)
+\]
+shows that \(F_f\) is concave, since it is an infimum of affine
+functions of \(t\).  If \(u_t^f\) solves \(L_{tq}u_t^f=0\), then
+\begin{equation}\label{eq:F-derivative}
+  F_f'(t)=\int_Mq(u_t^f)^2\,dV_g.
+\end{equation}
+Invisibility gives \(F_f(0)=F_f(1)\), and concavity only yields
+\[
+  F_f(t)\geq F_f(0),\qquad 0<t<1.
+\]
+For \(f=1\), one has \(u_0^1=1\) and \(u_1^1=w\), so
+\begin{equation}\label{eq:arch-slopes}
+  F_1'(0)
+  =
+  \int_Mq\,dV_g>0,\qquad
+  F_1'(1)
+  =
+  \int_Mqw^2\,dV_g<0
+\end{equation}
+when \(w\neq1\).  A strictly concave arch with equal endpoints has
+exactly these slope signs.
+
+\begin{obstruction}[Concavity does not supply the missing sign]
+The homotopy \(tq\) confirms positivity of
+\(\int q\), not nonpositivity.  Its endpoint slopes
+\eqref{eq:arch-slopes} are fully compatible with
+\(\La_q=\La_0\).  Therefore operator concavity alone cannot close
+Proposition \ref{prop:one-moment}.
+\end{obstruction}
+
+There is an equivalent endpoint calculation.  Let \(u\) be harmonic
+and \(v\) be \(q\)-harmonic with the same boundary value.  The two
+Dirichlet principles and equality of the DN maps give
+\begin{align}
+  \int_Mqu^2\,dV_g
+  &=
+  \cQ_1(u)-\cQ_1(v)
+  =
+  \cQ_1(u-v)\geq0,
+  \label{eq:harmonic-positive}\\
+  \int_Mqv^2\,dV_g
+  &=
+  \cQ_0(u)-\cQ_0(v)
+  =
+  -\int_M|\nabla(u-v)|_g^2\,dV_g\leq0.
+  \label{eq:qharmonic-negative}
+\end{align}
+Taking \(u=1\) in \eqref{eq:harmonic-positive} and \(v=w\) in
+\eqref{eq:qharmonic-negative} recovers only the already known signs
+\eqref{eq:q-mean} and \eqref{eq:qw2-negative}.
+
+\section{What monotonicity proves on every smooth background}
+
+\subsection{Exact two-sided inequalities}
+
+For a positive scalar conductivity \(\gamma\), write
+\[
+  L_\gamma u=\diver_g(\gamma\nabla_gu),
+  \qquad
+  \La_\gamma f=\gamma\pa_{\nu_g}u_f|_{\pa M}.
+\]
+The map is understood through its energy form with respect to
+\(dS_g\):
+\[
+  \pair{\La_\gamma f}{h}
+  =
+  \int_M\gamma
+  \langle\nabla u_f,\nabla u_h\rangle_g\,dV_g.
+\]
+
+\begin{lemma}[Exact monotonicity identities]\label{lem:monotonicity}
+Let \(\gamma_1,\gamma_2\in C^\infty(M)\) be positive and let \(u_j\)
+solve \(L_{\gamma_j}u_j=0\) with common boundary value \(f\).  Put
+\(\delta=\gamma_2-\gamma_1\) and
+\[
+  D_f=\pair{(\La_{\gamma_2}-\La_{\gamma_1})f}{f}.
+\]
+Then
+\begin{align}
+  D_f
+  &=
+  \int_M\delta|\nabla u_2|_g^2\,dV_g
+  +
+  \int_M\gamma_1|\nabla(u_2-u_1)|_g^2\,dV_g,
+  \label{eq:mono-lower-exact}\\
+  D_f
+  &=
+  \int_M\delta|\nabla u_1|_g^2\,dV_g
+  -
+  \int_M\gamma_2|\nabla(u_2-u_1)|_g^2\,dV_g.
+  \label{eq:mono-upper-exact}
+\end{align}
+Consequently
+\begin{equation}\label{eq:mono-bounds}
+  \int_M\delta|\nabla u_2|_g^2\,dV_g
+  \leq D_f
+  \leq
+  \int_M\delta|\nabla u_1|_g^2\,dV_g.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since \(u_j\) is the critical point of
+\(\int\gamma_j|\nabla u|^2\) among functions with trace \(f\),
+the cross term with \(u_2-u_1\in H_0^1(M)\) vanishes.  Thus
+\[
+  \int_M\gamma_1|\nabla u_2|^2
+  =
+  \int_M\gamma_1|\nabla u_1|^2
+  +
+  \int_M\gamma_1|\nabla(u_2-u_1)|^2,
+\]
+which gives \eqref{eq:mono-lower-exact}.  Interchanging the roles of
+\(1\) and \(2\) gives \eqref{eq:mono-upper-exact}.
+\end{proof}
+
+\begin{theorem}[Ordered conformal factors]\label{thm:ordered}
+Let \(w_1,w_2>0\) be smooth, agree on \(\pa M\), and set
+\(\gamma_j=w_j^2\).  If either \(\gamma_1\leq\gamma_2\) everywhere or
+\(\gamma_2\leq\gamma_1\) everywhere, then
+\[
+  \La_{\gamma_1}=\La_{\gamma_2}
+  \quad\Longrightarrow\quad
+  \gamma_1=\gamma_2.
+\]
+Thus ordered conformal factors are uniquely determined on an
+arbitrary smooth background.
+\end{theorem}
+
+\begin{proof}
+Suppose \(\delta=\gamma_2-\gamma_1\geq0\).  If \(\delta\neq0\), there
+is an open ball \(B\Subset M^\circ\) and \(\kappa>0\) such that
+\(\delta\geq\kappa\) on \(B\).  Choose any nonconstant smooth boundary
+value \(f\).  The corresponding \(u_2\) cannot be constant on \(B\):
+otherwise unique continuation for \(L_{\gamma_2}\) would make it
+constant on \(M\), contrary to its boundary value.  Therefore
+\[
+  \int_M\delta|\nabla u_2|^2\,dV_g
+  \geq
+  \kappa\int_B|\nabla u_2|^2\,dV_g>0.
+\]
+The lower inequality in \eqref{eq:mono-bounds} contradicts equality
+of the DN maps.  The reverse ordering follows from the upper
+inequality.
+\end{proof}
+
+\subsection{Localized potentials and exposed sign regions}
+
+The following standard consequence of Runge approximation and unique
+continuation is the geometry-free localization input.  In Euclidean
+domains this is the localized-potentials theorem of \cite{Gebauer};
+the proof is functional analytic and extends to a smooth compact
+manifold by using Green's formula, unique continuation, and local
+singular solutions in coordinate balls.
+
+\begin{lemma}[Localized potentials]\label{lem:localized}
+Let \(\gamma>0\) be smooth.  Let \(V\) be relatively open in \(M\)
+with Lipschitz relative boundary, and let
+\(B\Subset V\cap M^\circ\) be a nonempty coordinate ball.  Assume
+that \(V\setminus\overline B\) is connected and that
+\(V\cap\pa M\) contains a nonempty open patch; in particular,
+\(M\setminus\overline V\) does not shield \(B\) from the boundary.
+Then there are
+boundary data \(f_k\) whose \(L_\gamma\)-harmonic solutions satisfy
+\begin{equation}\label{eq:localized}
+  \int_B|\nabla u_k|_g^2\,dV_g\longrightarrow\infty,
+  \qquad
+  \int_{M\setminus\overline V}|\nabla u_k|_g^2\,dV_g
+  \longrightarrow0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We record why the Euclidean proof in \cite{Gebauer} applies here.
+For a measurable set \(D\subset M\), let
+\[
+  T_Df=\nabla u_f|_D,\qquad
+  T_D:H^{1/2}(\pa M)\longrightarrow L^2(D;T^*M).
+\]
+The Hilbert-space range argument used for localized potentials is
+coordinate-free.  Failure of \eqref{eq:localized} would give a
+constant \(C\) such that
+\[
+  \|T_Bf\|_{L^2(B)}
+  \leq
+  C\|T_{M\setminus\overline V}f\|_{L^2}
+  \quad\text{for every }f,
+\]
+or, equivalently by the range lemma, an inclusion of the
+corresponding adjoint ranges.  Green's identity identifies those
+adjoints with boundary traces of solutions having divergence-form
+sources in the indicated sets.  Unique continuation for the smooth
+uniformly elliptic operator \(L_\gamma\), and connectedness of
+\(V\setminus\overline B\) to the boundary patch, propagate the
+resulting equality into that region.  A local singular solution with
+pole in \(B\), constructed from the Green parametrix in a coordinate
+ball, contradicts the range inclusion.  This is the proof of
+\cite[Theorem 2.7]{Gebauer}; its ingredients are Green's formula, the
+Hilbert-space range lemma, local singular solutions, and unique
+continuation, all of which remain valid on \(M\).
+
+Gebauer formulates the construction using Neumann-generated
+solutions.  Taking their boundary traces as \(f_k\) produces the same
+solutions in the Dirichlet formulation, up to an irrelevant additive
+constant, and hence the same gradients.  The range contradiction
+first gives solutions for which the quotient of the energy in \(B\)
+by the energy in \(M\setminus\overline V\) tends to infinity.  If
+these two gradient norms are \(a_k\) and \(b_k\), multiplying the
+boundary data by \((a_kb_k)^{-1/2}\) gives simultaneously
+\(a_k\to\infty\) and \(b_k\to0\); the case \(b_k=0\) is immediate by
+scaling.  This is the normalization in \eqref{eq:localized}.
+\end{proof}
+
+\begin{remark}
+For a relatively closed \(D\subset M\), define
+\(\mathcal A_{\pa}(D)\) to be the union of those components \(C\) of
+\(M\setminus D\) for which
+\(\overline C\cap(\pa M\setminus D)\) contains an open boundary
+patch.  Set
+\[
+  \out(D)=M\setminus\mathcal A_{\pa}(D).
+\]
+The usual formulation is that the concentration set not lie in the
+outer hull of the smallness set.  The operative condition is boundary
+accessibility, not convexity.  The stronger hypotheses in Lemma
+\ref{lem:localized} avoid technicalities involving irregular
+components.
+\end{remark}
+
+\begin{theorem}[An exposed sign is visible]\label{thm:exposed-sign}
+Let \(\delta=\gamma_2-\gamma_1\).  Suppose there are
+\(B\Subset V\cap M^\circ\), with \(V\) relatively open in \(M\),
+satisfying Lemma
+\ref{lem:localized} such that
+\[
+  \delta\geq0\ \text{on }V,\qquad
+  \delta\geq\kappa>0\ \text{on }B.
+\]
+There is no restriction on \(\delta\) in \(M\setminus V\).  Then
+\(\La_{\gamma_1}\neq\La_{\gamma_2}\).  The analogous statement holds
+with all inequalities reversed.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma \ref{lem:localized} to \(\gamma_2\).  The lower bound in
+\eqref{eq:mono-bounds}, and the fact that the Lipschitz boundary of
+\(V\) has zero volume, give
+\[
+  D_{f_k}
+  \geq
+  \kappa\int_B|\nabla u_{2,k}|^2\,dV_g
+  -
+  \|\delta_-\|_{L^\infty}
+  \int_{M\setminus\overline V}|\nabla u_{2,k}|^2\,dV_g
+  \longrightarrow+\infty.
+\]
+This is impossible if the DN maps are equal.  For a negative exposed
+region, use \(\gamma_1\)-solutions and the upper bound in
+\eqref{eq:mono-bounds}.
+\end{proof}
+
+\begin{corollary}[Necessary shielding of both signs]
+\label{cor:hull-shielding}
+Let
+\[
+  D_\pm=\supp(\delta_\pm),\qquad
+  \delta_\pm=\max\{\pm\delta,0\}.
+\]
+If \(\La_{\gamma_1}=\La_{\gamma_2}\), then
+\begin{equation}\label{eq:hull-inclusions}
+  \{\delta>0\}\subset\out(D_-),\qquad
+  \{\delta<0\}\subset\out(D_+).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+If a point of \(\{\delta>0\}\) lay in
+\(\mathcal A_{\pa}(D_-)\), a sufficiently small ball around it could
+be joined to an open boundary patch through the component of
+\(M\setminus D_-\) containing it.  A slightly smaller
+boundary-reaching Lipschitz region \(V\) would satisfy
+\(\delta\geq0\) on \(V\), and Theorem \ref{thm:exposed-sign} would
+contradict equality of the DN maps.  The negative inclusion follows
+by reversing signs.
+\end{proof}
+
+\begin{corollary}[Finite outer-layer sign changes]\label{cor:layers}
+Suppose \(M\) admits a smooth layer parameter
+\(\rho:M\to[0,L]\), with \(\rho=0\) at the boundary, such that every
+sublevel region \(\{\rho<s\}\) is connected to \(\pa M\) and remains
+so after removal of a sufficiently small interior ball.  Suppose
+\(\gamma_j=\Gamma_j(\rho)\), and assume there is a finite partition
+of \([0,L]\) into intervals on each of which
+\(\Gamma_2-\Gamma_1\) has a fixed weak sign.  Then
+\[
+  \La_{\gamma_1}=\La_{\gamma_2}
+  \quad\Longrightarrow\quad
+  \gamma_1=\gamma_2.
+\]
+\end{corollary}
+
+\begin{proof}
+If the difference is nonzero, its first nonzero layer when moving
+inward from \(\pa M\) has a sublayer on which it has a fixed strict
+sign.  A ball in that sublayer is connected to the boundary through
+a region on which the difference has the same weak sign.  Choosing
+the outer endpoint of this region to be a regular value of \(\rho\)
+makes the relative boundary Lipschitz.  Theorem
+\ref{thm:exposed-sign} gives a contradiction.
+\end{proof}
+
+\begin{obstruction}[Alternating shielding]\label{obs:shielding}
+Monotonicity does not settle arbitrary smooth factors.  In a collar,
+the smooth function
+\[
+  \delta(\rho,y)
+  =
+  \varepsilon\chi(\rho)e^{-1/\rho^2}\sin(1/\rho),
+  \qquad \rho>0,
+\]
+extended by \(0\) at \(\rho=0\), has infinitely many positive and
+negative shells accumulating at the boundary.  Each fixed-sign shell
+is separated from the boundary by shells of the opposite sign.
+Neither sign is exposed in the sense of Theorem
+\ref{thm:exposed-sign}.  This is not an invisible conductivity and
+not a counterexample; it is an exact reason that one-sided localized
+potentials do not complete the proof.
+\end{obstruction}
+
+\section{Crossed needles: a bilinear Runge route}
+
+\subsection{The proposed estimate}
+
+Consider more generally
+\[
+  L_j=-\Delta_g+q_j,\qquad Q=q_1-q_2,
+\]
+with zero outside the Dirichlet spectra, and let \(G_j\) be the
+Dirichlet Green kernels.  Alessandrini's identity says
+\begin{equation}\label{eq:aless-general}
+  \int_MQ\,u_1u_2\,dV_g=0
+\end{equation}
+for every pair \(L_ju_j=0\) when the DN maps agree.
+
+Fix distinct \(x,z\in M^\circ\).  In dimension \(n\geq3\), one can
+choose two thin curves from the boundary to \(x\) and \(z\) that are
+disjoint away from their endpoints.  Standard needle-sequence Runge
+approximation suggests choosing global solutions with
+\[
+  u_k\longrightarrow G_1(x,\cdot)
+  \quad\text{in }H^1_{\mathrm{loc}}\text{ off the first needle},
+  \qquad
+  v_k\longrightarrow G_2(\cdot,z)
+  \quad\text{in }H^1_{\mathrm{loc}}\text{ off the second needle}.
+\]
+Each closed needle includes its Green-function pole.
+The needed statement is bilinear, not merely qualitative Runge.
+
+\begin{conjecture}[Crossed-needle product control]\label{conj:crossed}
+The needle sequences may be chosen so that
+\begin{equation}\label{eq:crossed-limit}
+  Q\,u_kv_k
+  \longrightarrow
+  Q\,G_1(x,\cdot)G_2(\cdot,z)
+  \quad\text{in }L^1(M).
+\end{equation}
+\end{conjecture}
+
+\begin{conditional}[Crossed needles imply global uniqueness]
+\label{cond:crossed}
+If Proposed Lemma \ref{conj:crossed} holds for all distinct
+\(x,z\in M^\circ\), then
+\[
+  \La_{q_1}=\La_{q_2}
+  \quad\Longrightarrow\quad
+  q_1=q_2.
+\]
+In particular it would prove the conformal problem
+\eqref{eq:target}.
+\end{conditional}
+
+\begin{proof}
+Letting \(k\to\infty\) in \eqref{eq:aless-general} gives
+\[
+  F(x,z)
+  :=
+  \int_MG_1(x,y)Q(y)G_2(y,z)\,dV_g(y)=0
+\]
+for \(x\neq z\).  The Schwartz kernel of \(R_1M_QR_2\) is therefore
+supported on the diagonal.  In the interior this operator is
+pseudodifferential of order \(-4\).  A pseudodifferential operator
+whose kernel is supported on the diagonal is a differential
+operator; negative order forces it to be zero.  Localizing away from
+the boundary and then using \(L_1(R_1M_QR_2)L_2=M_Q\) gives \(Q=0\).
+Equivalently, in operator notation,
+\[
+  R_1M_QR_2=0,
+\]
+where \(R_j=L_j^{-1}\) with Dirichlet boundary conditions.
+The resolvent identity is
+\[
+  R_1-R_2=-R_1M_QR_2,
+\]
+for the convention \(Q=q_1-q_2\).  Therefore \(R_1=R_2\).
+Taking inverses on their
+common domain gives \(L_1=L_2\), hence \(q_1=q_2\).
+\end{proof}
+
+\subsection{The precise defect in ordinary Runge approximation}
+
+Let \(\Gamma_1,\Gamma_2\) denote the closed needles.  Standard
+qualitative Runge gives, for each compact set
+\(K_i\Subset M^\circ\setminus\Gamma_i\),
+\[
+  \|u_k-G_1(x,\cdot)\|_{H^1(K_1)}\to0,\qquad
+  \|v_k-G_2(\cdot,z)\|_{H^1(K_2)}\to0.
+\]
+It gives no uniform estimate as the compact sets approach the
+needles or the outer boundary.  To display the central quantitative
+problem, fix disjoint thin tubular neighborhoods \(T_1,T_2\)
+containing the needles and their endpoint balls, and write
+\[
+  A_k=\|u_k\|_{H^1(T_1)},\qquad
+  B_k=\|v_k\|_{H^1(T_2)}.
+\]
+A strengthened construction would have to make \(v_k\) accurate on
+\(T_1\), \(u_k\) accurate on \(T_2\), and both factors controlled in
+a thin outer collar.  Even ignoring the additional collar term, the
+two tube errors have the schematic form
+\begin{equation}\label{eq:cross-error}
+  A_k\varepsilon_k^{(2)}
+  +
+  B_k\varepsilon_k^{(1)}
+  +
+  \varepsilon_k^{(1)}\varepsilon_k^{(2)}.
+\end{equation}
+The approximation costs \(A_k,B_k\) can grow faster than the
+opposite tolerances decay.  Choosing the two approximations
+sequentially is circular: tightening the second tolerance may increase
+its blow-up enough to destroy the first product estimate.
+
+\begin{obstruction}[Possible needle defect measure]
+Ordinary Runge approximation controls each factor only away from its
+own excluded tube.  It does not rule out concentration of
+\(Qu_kv_k\,dV_g\) on the needles or their junction regions.  A
+simultaneous quantitative Runge theorem, strong enough to force all
+terms in \eqref{eq:cross-error} to zero, is the missing estimate.
+Topological disjointness of the tubes alone does not give analytic
+control.
+\end{obstruction}
+
+The product-span lemma is the one-moment version of this same issue.
+Crossed needles would prove the entire potential problem; the
+product-span condition asks only that one particular target have no
+bilinear defect.
+
+\section{Relationship with the general DN-flow program}
+
+The scalar conductivity equation has an exact interior-DN Riccati
+evolution, but the same unresolved issue already occurs in the general
+metric problem: equality of complete symbols does not control the
+off-diagonal smoothing kernel.  The canonical derivation, its sign
+convention, and its proposed backward-uniqueness estimate are therefore
+recorded only in Module~03.  Nothing in the present note assumes that
+estimate.
+
+\section{Virtual harmonic conformal measurements}
+
+The following identity is an exact attempt to extract more nonlinear
+geometric information from the given \emph{linear} DN map.
+
+Let \(b\in C^\infty(\pa M)\) and let \(a=H_b\) be its \(g\)-harmonic
+extension.  Assume \(a>0\) and set
+\[
+  g_a=a^{4/(n-2)}g.
+\]
+Since \(\Delta_ga=0\),
+\begin{equation}\label{eq:harmonic-orbit-pde}
+  \diver_g(a^2\nabla u)=a\Delta_g(au).
+\end{equation}
+Thus the solution with boundary value \(f\) is
+\[
+  u_f=a^{-1}H_{bf}.
+\]
+Writing the response as the natural flux relative to the fixed
+measure \(dS_g\), one obtains the computable identity
+\begin{equation}\label{eq:harmonic-orbit-dn}
+  \La_{a^2}^{\mathrm{flux}}f
+  =
+  b\La_g(bf)-bf\La_gb.
+\end{equation}
+Geometrically, this is the DN bilinear form of \(g_a\) after the
+known boundary density change is transferred to \(dS_g\).
+Therefore \(\La_g\) determines the responses of an entire virtual
+orbit of harmonic conformal metrics without any additional
+measurements.
+
+Differentiate \eqref{eq:harmonic-orbit-dn} at
+\[
+  b_t=1+t\beta,\qquad a_t=1+tH_\beta.
+\]
+For arbitrary boundary values \(f,h\), this gives
+\begin{equation}\label{eq:trilinear-moment}
+  2\int_MH_\beta
+  \langle dH_f,dH_h\rangle_g\,dV_g
+  =
+  \pair{\beta\La_gf+\La_g(\beta f)-f\La_g\beta}{h}.
+\end{equation}
+Hence the data compute a family of trilinear harmonic-energy moments
+on every smooth manifold.
+
+There is a useful exact form of the whole family.  Fix positive
+boundary data \(b\), let \(a=H_b\), and, for boundary values
+\(\beta,f,h\), set
+\[
+  B=H_{b\beta},\qquad F=H_{bf},\qquad J=H_{bh}.
+\]
+The corresponding functions \(B/a,F/a,J/a\) are \(g_a\)-harmonic.
+Applying \eqref{eq:trilinear-moment} on \(g_a\), and then using
+\eqref{eq:harmonic-orbit-dn}, shows that \(\La_g\) computes
+\begin{equation}\label{eq:rational-moments}
+  \mathfrak I_g(b;\beta,f,h)
+  =
+  2\int_M aB
+  \left\langle
+    d\left(\frac{F}{a}\right),
+    d\left(\frac{J}{a}\right)
+  \right\rangle_g\,dV_g.
+\end{equation}
+If \(g_1\) and \(g_2\) have the same normalized boundary geometry and
+the same DN map, then
+\[
+  \mathfrak I_{g_1}(b;\beta,f,h)
+  =
+  \mathfrak I_{g_2}(b;\beta,f,h)
+\]
+for every admissible quadruple of boundary functions, where all
+harmonic extensions are taken in their respective metrics.
+
+\begin{conjecture}[Injectivity of the rational harmonic-energy family]
+\label{conj:moment-closure}
+Let \(g_2=w^{4/(n-2)}g_1\) with the boundary normalization
+\eqref{eq:boundary-normalization}.  Equality
+\[
+  \mathfrak I_{g_1}(b;\beta,f,h)
+  =
+  \mathfrak I_{g_2}(b;\beta,f,h)
+\]
+for every positive \(b\) and every \(\beta,f,h\) forces \(w=1\).
+\end{conjecture}
+
+The motivation is Stone--Weierstrass: harmonic functions separate
+points through the Poisson embedding, and products of their boundary
+coordinate functions generate a large algebra.  Equations
+\eqref{eq:trilinear-moment} and \eqref{eq:rational-moments} supply
+weights by harmonic functions, which are absent from the elementary
+bilinear energy form.  Proposed Lemma \ref{conj:moment-closure} is a
+precise paired-metric closure question; it is not being inferred from
+Stone--Weierstrass alone.
+
+\begin{obstruction}[Iteration of the virtual orbit collapses]
+The construction does not create an infinite hierarchy of new
+conformal orbits.  If \(\alpha\) is \(g_a\)-harmonic, then
+\[
+  0=\diver_g(a^2\nabla\alpha)=a\Delta_g(a\alpha),
+\]
+so \(a\alpha\) is \(g\)-harmonic and
+\[
+  \alpha^{4/(n-2)}g_a
+  =
+  (a\alpha)^{4/(n-2)}g.
+\]
+Repeated harmonic conformal changes therefore reduce to a single
+change.  Any gain must come from injectivity of the fixed rational
+family \eqref{eq:rational-moments}, not from iteration.
+\end{obstruction}
+
+\begin{obstruction}[The available moments have a tensor weight]
+Equation \eqref{eq:trilinear-moment} determines
+\[
+  \int_M H_\beta
+  \langle dH_f,dH_h\rangle_g\,dV_g,
+\]
+not arbitrary scalar moments
+\(\int_MH_\beta H_fH_h\,dV_g\).  The rational family
+\eqref{eq:rational-moments} still couples harmonic values to a
+Gram-tensor weight.  No closure theorem is known that removes this
+weight on an arbitrary manifold.  Moreover, the unknown factor \(w\)
+in the conformal reduction is \(q\)-harmonic, not \(g\)-harmonic.
+Thus \eqref{eq:harmonic-orbit-dn} does not directly produce the
+missing sign \(\int q\leq0\).
+\end{obstruction}
+
+This route is nevertheless falsifiable: the next useful theorem is
+Proposed Lemma \ref{conj:moment-closure}, or a stronger statement
+identifying the two Poisson images from the paired family
+\eqref{eq:rational-moments}.  Poisson embeddings are an established
+framework for turning sufficient harmonic-function information into
+geometric recovery \cite{LLS}; the issue here is whether the fixed
+rational family has the required injectivity.
+
+\section{Linearization and additional stress tests}
+
+\subsection{The linearized problem is not easier in general}
+
+Let \(w_t=1+t\rho+O(t^2)\), with
+\[
+  \rho|_{\pa M}=\pa_\nu\rho|_{\pa M}=0.
+\]
+Then
+\[
+  q_t=t\Delta_g\rho+O(t^2).
+\]
+The linearization of the Schr\"odinger DN map is
+\begin{equation}\label{eq:linearization}
+  \pair{D\La_0[\Delta_g\rho]f}{h}
+  =
+  \int_M(\Delta_g\rho)H_fH_h\,dV_g
+  =
+  2\int_M\rho
+  \langle dH_f,dH_h\rangle_g\,dV_g.
+\end{equation}
+The last equality follows from two integrations by parts and
+harmonicity of \(H_f,H_h\).
+
+Conversely, suppose a smooth \(p\) annihilates every product
+\(H_fH_h\).  Taking \(h=1\) shows
+\(\int_MpH_f=0\) for every harmonic \(H_f\).  If
+\[
+  \Delta_g\rho=p,\qquad \rho|_{\pa M}=0,
+\]
+then Green's identity gives \(\pa_\nu\rho=0\).  Thus any putative
+kernel of harmonic-product completeness already lies in the
+admissible conformal tangent class.  The linearized conformal problem
+is exactly the arbitrary-manifold product-density problem; the
+ground-state condition does not eliminate its kernel at first order.
+
+\subsection{A structural constraint on counterexamples}
+
+\begin{test}[The Markov structure]\label{test:markov}
+At zero frequency the conductivity DN form is nonnegative, annihilates
+constants, and is the trace of a local Dirichlet form:
+\[
+  \pair{\La_\gamma f}{f}\geq0,\qquad
+  \La_\gamma1=0.
+\]
+Any proposed counterexample or abstract operator deformation must
+preserve these constraints.  Conversely, these constraints alone do
+not prove uniqueness: finite resistor networks can have different
+interiors with the same boundary response.  A continuum proof must
+use locality and unique continuation, not only positivity of the
+boundary form.
+\end{test}
+
+\section{Synthesis and explicit remaining targets}
+
+The attempt yields the following unconditional result.
+
+\begin{theorem}[Geometry-free partial conformal uniqueness]
+\label{thm:partial-summary}
+On every smooth compact connected background \((M,g)\), \(n\geq3\),
+the full DN map determines a conformal factor in each of the following
+classes:
+\begin{enumerate}
+  \item factors ordered relative to one another;
+  \item factors whose conductivity difference has a boundary-exposed
+  strict sign region in the sense of Theorem
+  \ref{thm:exposed-sign};
+  \item layered factors with only finitely many radial sign changes
+  under the hypotheses of Corollary \ref{cor:layers}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+This is Theorems \ref{thm:ordered} and
+\ref{thm:exposed-sign}, together with Corollary
+\ref{cor:layers}, after using the exact conformal-to-conductivity
+reduction \eqref{eq:conductivity-equivalence}.
+\end{proof}
+
+For the unrestricted problem, an economical sufficient statement is
+Proposed Lemma \ref{conj:constant-product}.  It asks only for the
+constant to lie in one weighted product-span closure and would
+combine with the positive
+identity
+\[
+  \int_Mq\,dV_g=\int_M|\nabla\log w|_g^2\,dV_g.
+\]
+The crossed-needle lemma is stronger and would solve the full
+potential problem.  The general Riccati route in Module~03 is
+geometrically different: it would recover a boundary collar, with
+global interface propagation remaining separate.
+The harmonic-orbit identity supplies a genuinely computable rational
+harmonic-energy family, but its injectivity is open.
+
+The best next technical step is therefore one of the following,
+stated in decreasing order of economy:
+\begin{enumerate}
+  \item prove approximation of \(1\) by finite sums of solution
+  products in \(L^1(|q|\,dV_g)\) for invisible ground-state
+  potentials;
+  \item prove a two-tube quantitative Runge estimate that rules out
+  bilinear defect measures;
+  \item prove injectivity of the rational harmonic-energy family
+  \eqref{eq:rational-moments}.
+\end{enumerate}
+At present none of these steps is established on an arbitrary smooth
+manifold.  Consequently this note does not prove
+\eqref{eq:target}; it narrows the problem to explicit analytic
+statements and proves the monotonicity-based subclasses above.
+
+\begin{thebibliography}{99}
+
+\bibitem{CFO}
+C.~I. C\^arstea, A.~Feizmohammadi, and L.~Oksanen,
+\emph{Remarks on the anisotropic Calder\'on problem},
+Proc. Amer. Math. Soc. \textbf{151} (2023), no.~10, 4461--4473,
+\href{https://doi.org/10.1090/proc/16455}{doi:10.1090/proc/16455}.
+
+\bibitem{DEHKN}
+T.~Daud\'e, A.~Enciso, B.~Helffer, N.~Kamran, and F.~Nicoleau,
+\emph{A sharp regularity threshold for uniqueness in Riemannian
+Calder\'on-type problems},
+preprint (2026),
+\href{https://arxiv.org/abs/2605.21705}{arXiv:2605.21705}.
+
+\bibitem{DKLS}
+D.~Dos Santos Ferreira, Y.~Kurylev, M.~Lassas, and M.~Salo,
+\emph{The Calder\'on problem in transversally anisotropic
+geometries},
+J. Eur. Math. Soc. \textbf{18} (2016), 2579--2626,
+\href{https://doi.org/10.4171/JEMS/649}{doi:10.4171/JEMS/649}.
+
+\bibitem{DKSU}
+D.~Dos Santos Ferreira, C.~E. Kenig, M.~Salo, and G.~Uhlmann,
+\emph{Limiting Carleman weights and anisotropic inverse problems},
+Invent. Math. \textbf{178} (2009), 119--171,
+\href{https://doi.org/10.1007/s00222-009-0196-4}
+{doi:10.1007/s00222-009-0196-4}.
+
+\bibitem{Gebauer}
+B.~Gebauer,
+\emph{Localized potentials in electrical impedance tomography},
+Inverse Probl. Imaging \textbf{2} (2008), no.~2, 251--269,
+\href{https://doi.org/10.3934/ipi.2008.2.251}{doi:10.3934/ipi.2008.2.251}.
+
+\bibitem{LLS}
+M.~Lassas, T.~Liimatainen, and M.~Salo,
+\emph{The Poisson embedding approach to the Calder\'on problem},
+Math. Ann. \textbf{377} (2020), 19--67,
+\href{https://doi.org/10.1007/s00208-019-01818-3}
+{doi:10.1007/s00208-019-01818-3}.
+
+\bibitem{LU}
+M.~Lassas and G.~Uhlmann,
+\emph{On determining a Riemannian manifold from the
+Dirichlet-to-Neumann map},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{34} (2001), 771--787,
+\href{https://doi.org/10.1016/S0012-9593(01)01076-X}
+{doi:10.1016/S0012-9593(01)01076-X}.
+
+\bibitem{LSStone}
+T.~Liimatainen and M.~Salo,
+\emph{Applications of the Stone--Weierstrass theorem in the
+Calder\'on problem},
+Ann. Fenn. Math. \textbf{49} (2024), 583--600,
+\href{https://doi.org/10.54330/afm.148911}
+{doi:10.54330/afm.148911}.
+
+\end{thebibliography}
+
+\end{document}

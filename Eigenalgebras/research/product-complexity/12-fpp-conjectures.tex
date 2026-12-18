@@ -1,0 +1,376 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{12}
+\DeclareMathOperator{\Sym}{Sym}
+
+\title{12. The weaker condition: geometric conjectures for finite product bases}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Depends on:} notes 1 and 4.\qquad
+\textbf{Constrained by:} note~13, which supplies the counterexamples that force
+this shape of conjecture.\qquad
+\textbf{Status:} open.  The uniform-$N$ machinery does not apply; the analytic
+bootstrap of note~4 does.
+\end{center}
+
+\medskip
+
+\begin{caution}[This is a different problem]
+Dropping the uniformity in $N$ changes the subject completely.  For manifolds
+admitting an $N$-product basis the answer is ``flat, always'' (note~8).  For
+those merely admitting a finite product basis the class is large: it
+contains every compact homogeneous space, since products of matrix
+coefficients decompose through finite tensor product decompositions.  None of
+the dynamical and flatness machinery of notes 2, 3 and 5--8 survives:
+Theorem~2.1 needs a uniform bound to produce a uniform number of frequencies,
+and those later arguments need Theorem~2.1.  The exception is the analytic
+bootstrap, Lemma~4.3, which uses only finiteness of each individual product.
+\end{caution}
+
+\section{Reduction to primitive pieces}
+
+\begin{fact}[Product reduction]\label{fact:product}
+For closed $M_1,M_2$, the product $M_1\times M_2$ admits a finite product basis
+if and only if both factors do.
+\end{fact}
+
+\begin{proof}
+If both factors admit finite product bases, tensor products of their basis
+elements form an eigenbasis of the product, and products have finite spectral
+support.
+
+Conversely, suppose $M_1\times M_2$ admits a finite product basis.  By
+Proposition~1.3 its finite spectral algebra is closed under multiplication.
+For $u,v\in\calA(M_1)$, the lifts $u\otimes1,v\otimes1$ belong to
+$\calA(M_1\times M_2)$, so $(uv)\otimes1$ has finite spectral support on the
+product.  Averaging this finite expansion over $M_2$ commutes with the
+Laplacian and leaves a finite spectral expansion of $uv$ on $M_1$.  Thus
+$\calA(M_1)$ is an algebra, and Proposition~1.3 gives a finite product basis
+on $M_1$.  The same argument applies to $M_2$.
+\end{proof}
+
+By the de Rham decomposition theorem, the universal Riemannian cover of a
+closed manifold splits as $\R^r\times P_1\times\cdots\times P_k$ with the $P_i$
+complete, simply connected, non-Euclidean and de Rham irreducible, uniquely up
+to order and isometry.  Fact~\ref{fact:product} says the conjecture should be
+formulated on those irreducible blocks, and general examples assembled from
+them by Riemannian products followed by division by compatible deck groups.
+
+\begin{definition}[Primitive nonhomogeneous]\label{def:primitive}
+A closed Riemannian manifold $M$ is \emph{primitive nonhomogeneous} if it is
+simply connected, de Rham irreducible, and $\Isom(M)$ does not act transitively.
+\end{definition}
+
+\section{Quadratic minimal spherical geometries}
+
+The nonhomogeneous examples that do occur all have the following shape.
+
+\begin{definition}[Quadratic minimal spherical geometry]\label{def:qmsg}
+A compact Riemannian manifold $X$ is a \emph{quadratic minimal spherical
+geometry} if it admits an isometric embedding $X\hookrightarrow S(V)$ into the
+unit sphere of a Euclidean space $V$ such that
+\begin{enumroman}
+\item $X$ is a smooth connected component of a real algebraic subset of $S(V)$;
+\item $X$ is minimal in the round sphere $S(V)$;
+\item the tangent projection $X\to\Sym(V)$, $x\mapsto\Pi_x$ (Euclidean
+orthogonal projection onto $T_xX\subset V$), is the restriction to $X$ of a
+$\Sym(V)$-valued polynomial map on $V$ of degree at most $2$.
+\end{enumroman}
+\end{definition}
+
+\begin{idea}
+Minimality means the coordinate functions of the embedding lie in a
+\emph{single} Laplace eigenspace, by Takahashi's theorem \cite{Takahashi}.
+Quadratic control of $x\mapsto\Pi_x$ makes $\Delta_X$ preserve the restrictions
+of polynomials of degree at most $d$, which is exactly the mechanism behind a
+finite product basis.  The algebraicity condition is retained as a proposed
+classification constraint; it is \emph{not} needed for the sufficiency result
+below.  Condition (iii) is stronger than being cut out by quadratic equations:
+quadratic equations alone do not give degree-$2$ control of $\Pi_x$.
+\end{idea}
+
+\begin{theorem*}[Quadratic minimal spherical geometries have finite product
+bases]
+Every quadratic minimal spherical geometry admits a finite product basis.
+\end{theorem*}
+
+\begin{proof}
+Let $X^n\hookrightarrow S(V)$ be the embedding and let
+\[
+    \mathcal P_d(X)
+    =\{p|_X:p\in\C[V],\ \deg p\le d\}.
+\]
+For a minimal submanifold of the unit sphere, the Euclidean mean-curvature
+vector is $-nx$.  With the nonnegative Laplacian convention of note~1,
+\[
+    \Delta_X(p|_X)
+    =-\operatorname{tr}\bigl(\Pi_xD^2p(x)\bigr)+n\,x\cdot Dp(x).
+\]
+Since $\Pi_x$ is polynomial of degree at most $2$, the right side is the
+restriction of a polynomial of degree at most $d$.  Hence every
+$\mathcal P_d(X)$ is finite dimensional and $\Delta_X$-invariant, so
+$\mathcal P(X)=\bigcup_d\mathcal P_d(X)$ consists of finite spectral sums.
+
+The ambient coordinate functions separate points of the embedded compact
+manifold, so $\mathcal P(X)$ is dense in $C(X)$ by Stone--Weierstrass and hence
+in $L^2(X)$.  If $u$ lies in a Laplace eigenspace $\calE_\lambda$, approximate
+it in $L^2$ by elements of $\mathcal P(X)$ and apply the spectral projection
+onto $\calE_\lambda$.  Each projected approximant remains in
+$\mathcal P(X)$, while $\calE_\lambda\cap\mathcal P(X)$ is a subspace of the
+finite-dimensional $\calE_\lambda$ and is therefore closed.  Thus
+$u\in\mathcal P(X)$.  We have proved
+$\mathcal P(X)=\calA(X)$; since polynomial restrictions form an algebra,
+Proposition~1.3 gives a finite product basis.
+\end{proof}
+
+\section{The conjectures}
+
+\begin{conjecture}[Factor necessity for finite product bases]\label{conj:main}
+If a closed connected Riemannian manifold $M$ admits a finite product basis,
+then its universal Riemannian cover has de Rham decomposition
+\[
+    \widetilde M\cong\R^r\times X_1\times\cdots\times X_a
+                    \times Y_1\times\cdots\times Y_b,
+\]
+where each $X_i$ is compact, simply connected, de Rham irreducible,
+nonhomogeneous and a quadratic minimal spherical geometry; each $Y_j$ is a
+compact homogeneous factor.
+\end{conjecture}
+
+In particular the conjecture asserts that no non-Euclidean \emph{noncompact}
+de Rham factor occurs in the universal cover of a closed manifold admitting a
+finite product basis.
+
+\begin{caution}[The quotient problem is separate]
+No general ``if'' direction is asserted here.  One must still characterise
+which properly discontinuous cocompact isometric actions on products of the
+allowed factors preserve the finite product property.  Finite isometric
+quotients of compact examples do preserve it, by taking invariants in each
+finite-dimensional eigenspace.  But note~13's screw quotient shows that
+infinite-order compact-factor monodromy can also occur alongside a Euclidean
+translation.  Calling all such actions ``admissible'' without a spectral
+criterion would merely hide this unresolved quotient problem in a definition.
+\end{caution}
+
+\begin{conjecture}[Primitive nonhomogeneous form]\label{conj:primitive}
+Let $M$ be closed, simply connected, de Rham irreducible and not isometrically
+homogeneous.  Then $M$ admits a finite product basis if and only if $M$ is a
+quadratic minimal
+spherical geometry.
+\end{conjecture}
+
+Only the forward implication is open: the reverse implication is the
+unnumbered theorem above.  Products have been removed by de Rham
+irreducibility, quotients by simple connectedness, and the
+representation-theoretic examples by nonhomogeneity.
+
+\section{The conjectural hierarchy}
+
+\[
+\boxed{
+\begin{gathered}
+\text{closed connected manifolds admitting a finite product basis}\\
+\subseteq\\
+\text{quotients whose universal covers have only the allowed factors,}
+\end{gathered}}
+\]
+the allowed factors being $\R^r$, compact de Rham irreducible homogeneous
+factors, and compact de Rham irreducible nonhomogeneous quadratic minimal
+spherical factors.  Conjecture~\ref{conj:main} is the displayed inclusion;
+turning it into an equality requires solving the quotient problem just
+described.
+
+\begin{caution}[A conjecture that must \emph{not} be made]
+\label{caution:refuted}
+It is tempting to guess the much cleaner statement
+\[
+    \text{$M$ admits a finite product basis}
+    \iff
+    \begin{gathered}
+    \text{$M$ is a finite cover of a quotient}\\
+    \text{of a compact homogeneous space,}
+    \end{gathered}
+\]
+or the variant asserting that the universal cover of such a manifold is
+homogeneous.  \textbf{Both are false.}  Note~13 constructs closed simply
+connected manifolds admitting finite product bases that are not even
+\emph{locally} homogeneous, and
+local homogeneity is inherited by covers and by local quotients; and it
+constructs a closed three-manifold admitting a finite product basis, no finite
+Riemannian cover of which
+is homogeneous.  The nonhomogeneous factors $X_i$ in
+Conjecture~\ref{conj:main} exist precisely to accommodate these examples.
+\end{caution}
+
+\begin{thebibliography}{9}
+\bibitem{Takahashi} T.~Takahashi, \emph{Minimal immersions of Riemannian
+manifolds}, J. Math. Soc. Japan \textbf{18} (1966), 380--385.
+\end{thebibliography}
+
+\end{document}

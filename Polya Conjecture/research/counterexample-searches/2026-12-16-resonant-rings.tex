@@ -1,0 +1,658 @@
+% Created: 2026-12-16
+% Edited: 2026-12-16
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\setlength{\emergencystretch}{2em}
+\title{Collective losses from rings of round holes\\near clusters and exact multiple eigenvalues}
+\author{}\date{December 16, 2026}
+\begin{document}
+\maketitle
+Use $N_U=\#\{j:\lambda_j(-\Delta_U)\le1\}$ with multiplicity
+and Dirichlet boundary conditions. Lengths are scaled by the
+wavenumber. Let $B_R$ be the open disk about zero and $s=36$.
+
+\begin{theorem}\label{main}
+Suppose $77.5\le R\le78$, $0\le r\le78$ and
+$0\le a\le\min(78-r,r\sin(\pi/s))$.
+Let $U\subset B_R$ be open, with $|U|\ge\pi(R^2-sa^2)$, disjoint
+from the $s$ open disks of radius $(a-0.08)_+$ about the vertices of
+a regular $s$-gon centred at zero of circumradius $r$. A disk of
+radius zero here is empty. Then
+\[
+                         N_U<|U|/(4\pi).
+\]
+\end{theorem}
+In particular one may remove equal disks of radius $a$ at those
+centres, displace the centres independently by up to $0.08$, or
+change the shapes subject to the core and area hypotheses.
+The disk count increases from $1458$ to $1487$ over the window,
+including $21$ states in the unit disk wavenumber interval
+$(77.566,77.766]$. This is a cluster, not an eigenvalue of
+multiplicity $21$. The proof uses the integer interval calculation
+in \path{cover.py}.
+
+\section{A finite matrix giving an upper bound on the count}
+Enlarge the host to $B_{78}$. We use strictly separated closed
+disks $K_j$ of common positive radius $b$ with centres
+$c_j=r_0 e^{2\pi\ii j/s}$, strictly inside the enlarged host and
+disjoint from $U$. All disk counts invoked below are at nonpoles,
+as checked by signs. Let $T$ take the traces on their circles with
+measure $d\theta/(2\pi)$, where $\theta$ is the local polar angle
+measured from the same fixed axis on all circles. The trace to
+$L^2$ is bounded on $H^1_0(B_{78})$. Set
+\[
+ A=-\Delta_{B_{78}}-1,\qquad G=TA^{-1}T^*.
+\]
+Here $A$ is the isomorphism of the form domain onto its dual by
+nonresonance and compactness. If a compression of $G$ has $d$
+negative directions, their lifts under $A^{-1}T^*$ are strictly
+negative for the form of $A$ and orthogonal in this form to every
+function with zero traces. The lifts intersect the zero-trace
+space trivially, by strict negativity. The nonpositive spectral
+subspaces from $U$ and the interiors of the $K_j$, extended by zero,
+have zero traces and form a direct sum orthogonal for both energy
+and mass. Since $N_{B_{78}}=1487$, min--max gives
+\begin{equation}\label{upper}
+            N_U\le1487-sN_{B_b}-d .
+\end{equation}
+This works also at an eigenvalue of $U$. All dimensions may be taken
+over the complex numbers.
+
+\paragraph{Green kernel and tail.}
+Put $Z_m=(\pi/2)Y_m-\gamma J_m$, with Euler's constant $\gamma$.
+Use the signed-order convention $J_{-m}=(-1)^mJ_m$ and likewise
+for $Z$. The kernel of $2\pi A^{-1}$ at $x,y$ is
+\[
+ -Z_0(|x-y|)
+ +\sum_{\ell\in\Z}\frac{Z_\ell(78)}{J_\ell(78)}
+      J_\ell(|x|)J_\ell(|y|)e^{\ii\ell(\arg x-\arg y)} .
+\]
+Indeed the singularity is $-\log|x-y|$, and the series cancels the
+boundary data by Graf's formula \cite[10.23.7]{dlmf}.
+The series converges uniformly on compact interior products by
+the large-order estimates \cite[10.19.1--2]{dlmf} or the power
+series. Restriction gives the trace pairing on smooth circle
+densities, by integration against the kernel and continuity of
+the logarithmic single layer (the log singularity is integrable).
+For $\ell>80$, $J_\ell(78)>0$ by the radial angular energy bound
+$j_{\ell,1}>\ell$. The checker proves
+$Z_{81}(78)<Z_{80}(78)<0$. Order recurrence makes all further $Z_\ell(78)$
+negative. Each omitted term with $|\ell|>80$ is negative semidefinite.
+Dropping them gives a form \emph{upper} bound and a lower bound on
+the number of negative directions.
+
+\paragraph{Joint compression.}
+Put $M=5$ and $\alpha_j=2\pi j/s$. For character $p$ take
+the $2M+1$ densities whose values on circle $j$ are
+\[
+     e^{\ii(p-n)\alpha_j} e^{\ii n\theta}/J_n(b),
+                    \qquad -M\le n\le M .
+\]
+Rotations separate the characters. After division by $s$ the
+upper matrix on a character has real symmetric entries, for $m\le n$,
+\begin{align*}
+ H^p_{mn}
+  ={}&-\mathbf1_{m=n}\frac{Z_m(b)}{J_m(b)}\\
+     &-\sum_{q=1}^{s-1} Z_{n-m}(2r_0\sin(\pi q/s))
+        \cos\!\left((2p-m-n)\pi q/s-(n-m)\pi/2\right)\\
+     &+s\!\!\!\sum_{\substack{|\ell|\le80\\\ell\equiv p\pmod s}}
+        \frac{Z_\ell(78)}{J_\ell(78)}
+           J_{\ell-m}(r_0)J_{\ell-n}(r_0).
+\end{align*}
+Here are details of the phases. For the free part integrate the
+$n$th density on circle $q$ first. Outside its disk this gives
+$-Z_n(|x-c_q|)e^{\ii n\arg(x-c_q)}$ times its character factor.
+Taking the diagonal-circle trace yields the first line.
+For $q\ne0$, expanding around $c_0$ gives the coefficient
+$-Z_{n-m}(|c_0-c_q|)e^{\ii(n-m)\arg(c_0-c_q)}J_m(b)$
+before the character factor. Use
+$\arg(c_0-c_q)=\pi q/s-\pi/2$ and pair $q$ with $s-q$.
+For the regular part expand $J_\ell(|x|)e^{\ii\ell\arg x}$
+on circle $j$. Its coefficient of $e^{\ii m\theta}$ is
+$J_{\ell-m}(r_0)e^{\ii(\ell-m)\alpha_j}J_m(b)$.
+Summation over $j$ gives the congruence. All translations here
+are applications of \cite[10.23.7]{dlmf}, with the singular
+self-trace obtained from outside by continuity.
+Complex conjugation identifies opposite characters up to signed
+changes of basis. Hence \eqref{upper} holds with
+\[
+ d=\sum_{p=0}^{18} w_p n_-(H^p),\qquad
+ w_0=w_{18}=1,\quad w_p=2\ (1\le p<18).
+\]
+
+\section{Covering the parameter range}
+Use integer thousandths of a length. Set
+\[
+ Y(l)=\left\lfloor\sqrt{\frac{77500^2-4\cdot10^6(1487-l)-1}{36}}\right\rfloor .
+\]
+If $N_U\le1487-l$ and $1000a\le Y(l)$, the area hypothesis implies
+strictness. In particular $Y(0)=1272$. For centres
+$z=250,750,\ldots,77750$ use $|1000r-z|\le250$.
+Since $\sin(\pi/36)<0.0872$, the upper endpoint for $1000a$ can
+be taken as
+\[
+ A_z=\min\big(78000-z+250,\lceil872(z+250)/10000\rceil\big).
+\]
+Start at $x=1272$. While $x<A_z$, use $r_0=z/1000$ and
+$b=(x-250-80)/1000$. For $1000a\ge x$ the smaller disks fit in
+the closed excluded disks by the triangle inequality. The latter
+are disjoint from the open material as their interiors are.
+The checker verifies strict separation and containment in $B_{78}$.
+With $l=sN_{B_b}+d$, it verifies $Y(l)>x$, covers the whole closed
+interval from $x$ to $Y(l)$ and replaces $x$ by $Y(l)$.
+There are $125$ bins requiring matrices, $399$ such steps, and
+the smallest advance is $370$. This proves Theorem~\ref{main}
+subject to the following arithmetic verification.
+
+\paragraph{Enclosures.}
+The checker uses integer endpoints scaled by $2^{672}$ for
+special functions, rounded outwards to $2^{100}$ for the matrices.
+Reciprocal operations require denominators of definite sign.
+Machin's identity and alternating series enclose $\pi$ and the
+cosines. After reducing by powers of two, the logarithm uses
+$2\operatorname{arctanh}((x-1)/(x+1))$ with squared argument
+below $1/4$, so three times the first omitted unsigned term of the
+arctanh series covers the log tail. For $u=x^2/4$ write
+\[
+ t_j=u^j/(j!)^2,\quad J_0(x)=\sum_{j\ge0}(-1)^jt_j,\quad
+ Z_0(x)=J_0(x)\log(x/2)-\sum_{j\ge1}(-1)^j t_j\sum_{h=1}^j h^{-1}
+\]
+by \cite[10.8.2]{dlmf}. Differentiate for $J_1=-J_0'$ and
+$Z_1=-Z_0'$, then use the three-term recurrence \cite[10.6]{dlmf}.
+At truncation before index $k\ge200$ require $5u\le k^2$.
+For $J_0$ the tail is at most $2t_k$. For the harmonic sum and
+the two series differentiated by $x\partial_x$, the unsigned
+majorant $2j^2t_j$ has successive ratio $u/j^2\le1/5$, so
+$4k^2t_k$ suffices. The explicit log factor is treated separately.
+
+Interlacing of consecutive $J$ orders \cite[10.21(i)]{dlmf}
+makes the difference of consecutive positive-zero counts either
+zero or one, determined at a nonzero endpoint by the sign change.
+Summing these differences with weights $2m+1$ gives the disk
+count. The checker goes past the last possible order by
+$j_{m,1}>m$, and checks all endpoint signs. Finally symmetric
+elimination by interval Schur complements has only sign-definite
+pivots. The number of negative pivots gives the inertia by congruence.
+The calculation requires no assumption on omitted surface modes.
+
+
+\section{Certified interaction between two rings}\label{pairs}
+For a set $K$ of closed holes in $B_R$ let
+$L(K)=N_{B_R}-N_{B_R\setminus K}$. For two groups $K_0,K_1$
+write $L_j=L(K_j)$ and $L_{01}=L(K_0\cup K_1)$.
+In this section $R=78$ and $s$ varies. Each group is a regular
+ring of $s$ closed disks of radius $a$. The circumradii are $r<t$,
+with the outer ring rotated by $\pi/s$ relative to the inner.
+The following are rigorous bounds, with the last column a lower
+bound on $L_0+L_1-L_{01}$.
+\[
+\begin{array}{r|rrr|rr|r|r}
+s&r&t&a&L_0\ge&L_1\ge& L_{01}&\text{saving}\\\hline
+56&65.458&71.692&3.660&288&286&[344,564]&10\\
+66&68.988&74.600&3.281&294&235&[360,438]&91\\
+138&73.570&76.400&1.598&224&121&[224,226]&119
+\end{array}
+\]
+In particular, in the last example adding the outer $138$ holes to
+the inner ring costs at most two states, although they cost at least
+$121$ on their own. The area saved in Weyl units by this addition
+is $138(1.598)^2/4=88.099338$, so the actual deficit decreases by
+at least $86.099338$. The remaining deficit is at least $81.801324$.
+
+\begin{proof}
+The additional checker \path{pairs.py} calls \path{cover.py}
+with the new even $s$, updating the sine and character weights.
+All other matrix conventions, the outer cutoff $80$ and $M=5$
+are unchanged. The single-ring calculation proves the two separate
+lower bounds. The interior disk $B_{r-a}$ survives both deletions.
+Conversely, the holes of the second ring can be filled with their
+own Dirichlet functions in the single-ring problem and vice versa.
+Thus
+\[
+ \max(L_0,L_1)+sN_{B_a}\ \le\ L_{01}\ \le\ 1487-N_{B_{r-a}}.
+\]
+The three core counts in order are $923,1049,1261$, and the
+hole counts are $1,1,0$. The checker verifies all strict geometric
+inequalities, including $(t-r)^2+2tr(1-\cos(\pi/s))>4a^2$.
+Using the separate lower bounds on the left gives the stated
+intervals. Each lower endpoint exceeds $sa^2/2-34$ since the
+empty disk has deficit $78^2/4-1487=34$. This proves strict
+P\'olya in all three cases. No inferred sign of a truncated
+two-ring operator enters the argument.
+\end{proof}
+
+\section{Unbounded interaction for round holes of fixed radius}
+The preceding effect persists at arbitrarily large radii. The
+following comparison gives an analytic regime where the full
+deficit is still positive.
+
+\begin{theorem}\label{row}
+Suppose $R\ge10$, $R-5/4\le r\le R-1$, $0<a\le1/100$.
+Suppose $U\subset B_R$ is open and avoids $s$ regularly spaced
+disks of radius $a$ with centres on the circle of radius $r$.
+Put $h=2\pi r/s$. Then
+\[
+ h\le4a\quad\Longrightarrow\quad N_U\le N_{B_{r+a}},
+ \qquad
+ h\le0.67\pi a\quad\Longrightarrow\quad N_U\le N_{B_{r-a/5}}.
+\]
+\end{theorem}
+\begin{proof}
+Write $b=r-a$ and extend functions in $H^1_0(U)$ by zero.
+Use the form $q(u)=\int(|\nabla u|^2-|u|^2)$.
+On $r<|x|<R$, using the outer Dirichlet endpoint along each ray
+gives a Poincar\'e constant for squared norms of at most
+$(R/r)(2(R-r)/\pi)^2<1$. Thus this outer part has strictly
+positive form for nonzero restrictions.
+On the strip $C=\{b<|x|<r\}$ each circular slice meets every
+disk and the gaps are at most $h$. Angular Dirichlet comparison
+therefore gives, for $\mu^2\le(\pi/h)^2-1$ and $\mu>0$,
+\[
+ q_C(u)\ge b\int_0^{2\pi}\int_b^r
+ (|\partial_t u|^2+\mu^2|u|^2)\,dt\,d\theta
+ \ge\mu\tanh(\mu a)\int_{\partial B_b}|u|^2\,ds .
+\]
+The last inequality follows by minimizing on each ray with the
+value at $b$ prescribed and the value at $r$ free. The minimizer
+is proportional to $\cosh(\mu(r-t))$.
+
+On $B_b$ project onto angular orders $|j|\le b$. The discarded
+part has positive form if nonzero since $j^2/|x|^2>1$ there.
+Continue the retained trace linearly to zero over a radial length
+$\ell$. For these modes on the extension interval the angular
+and mass terms together are nonpositive. Radial energy costs exactly
+\[
+ \left(\frac1\ell+\frac1{2b}\right)
+       \|\text{retained trace}\|^2_{L^2(\partial B_b)} .
+\]
+In the first case take $\mu a=0.78$, $\ell=2a$, and in the second
+$\mu a=1.48$, $\ell=0.8a$. In both cases
+$\mu^2\le(\pi/h)^2-1$ and
+$1/\ell+1/(2b)<\mu\tanh(\mu a)$, since $b>8$,
+$\tanh(0.78)>0.65$ and $\tanh(1.48)>0.89$
+(the last two follow by the positive exponential series).
+The resulting linear map to $H^1_0(B_{b+\ell})$ does not increase
+$q$. It is injective on every nonpositive subspace since a nonzero
+function in its kernel has positive form by the three region
+estimates. This proves the comparison, including threshold states.
+\end{proof}
+
+\paragraph{Two explicit rings of fixed-radius disks.}
+Take $R\ge40$, $a=1/250$, $s=\lfloor 3R/a\rfloor$,
+$r_0=R-5/4$ and $r_1=R-1$. Each ring has $s$ holes and
+$h\le0.67\pi a$ by $s\ge (3-a/R)R/a$. Its nearest chord exceeds
+$2a$ since $\sin(\pi/s)>0.99\pi/s$ and $r_j/R\ge31/32$.
+The two groups are radially separated and may be rotated independently.
+Write $U_0$ for the material after deleting only the inner group
+and $U_{01}$ after both. They satisfy strict P\'olya, since
+\[
+ N_{U_{01}}\le N_{U_0}\le N_{B_{r_0-a/5}}\le (R-5/4)^2/4
+ < (R^2-2s a^2)/4=|U_{01}|/(4\pi)
+\]
+by Theorem~\ref{row} and the disk theorem \cite[Theorem~1.2]{ball}.
+On the other hand, the two-term disk count
+$N_{B_x}=x^2/4-x/2+O(x^{2/3})$ \cite[Theorem~1]{weyl} gives
+\[
+ N_{U_0}-N_{U_{01}}
+ \le N_{B_{r_0-a/5}}-N_{B_{r_0-a}}
+ =2aR/5+o(R).
+\]
+Adding the outer ring saves $sa^2/4=3aR/4+O(1)$ in area units,
+so this addition decreases the deficit by at least
+$7aR/20-o(R)$. The same outer ring alone costs at least
+$(1+a/5)R/2-o(R)$ by Theorem~\ref{row}. Hence the interaction
+saves at least $(1/2-3a/10)R-o(R)=0.4988R-o(R)$ states relative
+to the sum of the two losses. One may take $R$ along the clustered
+sequence of the companion spiral investigation since this argument
+is uniform in $R$. The first ring already bounds the count below
+the area budget for both deletions.
+
+\paragraph{Exact multiplicity with ordinary round holes.}
+For every integer choice $m=m(R)\ge2$ with $m=o(R)$ one can also
+impose exact multiplicity $m$ at one in the final perforated domain,
+retaining the last two interaction estimates. The construction modifies the outer host. Fix the two rings for each $R$. Enlarge the outer
+radius alone arbitrarily slightly, with area change less than one,
+keeping all centres fixed. The counts on the host, the two groups
+separately and their union can all be kept unchanged with no
+threshold eigenvalue. Indeed the next gap persists by continuity
+and every counted eigenvalue moves strictly down by strict domain
+monotonicity. Continuity follows by pulling back a smooth radial
+deformation supported in the outer collar.
+
+Use the square attachment and tuning argument of \cite[section on
+exact multiplicity]{spiral} on the domain with both groups present.
+The circular outer boundary and connected smooth material satisfy
+its hypotheses. Write $K$ for the square count. The new joint
+count is exactly the old count plus $K$. Each of the other three
+counts increases by a number in $[K-m,K]$, by the gaps on the two
+sides of the limiting square cluster. Therefore the marginal cost
+of the last ring cannot increase. The interaction
+$N_{\rm host}-N_{\rm prior}-N_{\rm ring}+N_{\rm joint}$
+decreases by at most $m$, and still exceeds $0.498R$ for large $R$
+by the strict margin in the preceding estimates. The deficit
+remains positive since the square has positive deficit and the
+area change beyond adding the square can be made arbitrarily small.
+All holes are still congruent round disks of the original fixed
+radius. Here $R$ is the original radius, and the diameter after
+joining may be much larger. The exact multiple level comes from the attached region,
+so one cannot attribute the saving to excitation of those modes.
+
+
+\section{An entire ring with zero marginal loss}\label{tangent}
+There is a stronger conclusion if the radii of the two regular
+polygons can be chosen arbitrarily close to tangency. This gives an equality of inclusive counts.
+
+\begin{theorem}\label{zero}
+Fix $0<c<\pi/2$. There is a fixed $a>0$ such that for all sufficiently
+large $R$ one can place two groups $K_0,K_1$ of disjoint closed disks
+of common radius $a$ in $B_R$, each group on a regular polygon, with
+\[
+           L_{01}=L_0,\qquad L_1>cR,\qquad
+           |K_1|/(4\pi)=\pi aR/4+O(1).
+\]
+The material is connected and smooth. The joint deficit is positive.
+One can instead require exact multiplicity $m=m(R)\ge2$ at energy
+one on the joint perforation, for any integers $m=o(R)$, by changing
+the outer host via square attachment. For the new host the same
+three conclusions and positivity hold. In the latter construction
+filling \emph{any} nonempty collection of the outer holes leaves the
+inclusive count fixed and increases the count just below one by
+exactly $m$.
+\end{theorem}
+
+\begin{proof}
+First fix $2c<d_1<d_0<\pi$. Choose $a>0$ so small that
+$10a<\min(d_1-2c,d_0-d_1,\pi-d_0)$. Put
+\[
+ s_i=\lfloor\pi(R-d_i)/a\rfloor,\qquad
+ \rho_i=a/\sin(\pi/s_i)=R-d_i+e_i,\qquad |e_i|<a
+\]
+for $R$ sufficiently large. The last estimate follows from
+$\rho_i=as_i/\pi+O(a/s_i)$ with the correction positive.
+At radius $\rho_i$ the disks at the vertices of the regular polygon
+$P_i$ are tangent to their neighbors. Use $P_i$ for the closed
+polygonal region. The two rings have radial separation greater
+than $2a$ and the outer one has clearance from $\partial B_R$.
+We will move each set of centres a strictly positive, sufficiently
+small distance radially outward, with radii of holes fixed.
+
+For ring $i$ alone at tangency let $E_i$ be the closed subspace of
+$H^1_0(B_R)$ of functions vanishing almost everywhere on its disks.
+Every element has zero trace on $\partial P_i$, since the edges
+are covered by disk interiors except for finitely many points.
+It splits into its restrictions to the inside and outside of $P_i$
+extended by zero. Both parts remain in $E_i$ by the Lipschitz
+trace theorem. The outside part has strictly positive $q$ unless
+it vanishes. Indeed the inradius $p_i=\rho_i\cos(\pi/s_i)$ satisfies
+$R-p_i\le d_i+a+o(1)<\pi$ with fixed margin. Along almost every ray
+both endpoints have zero trace, so the squared-norm Poincar\'e
+constant is at most
+\[
+                      \frac{R}{p_i}\left(\frac{R-p_i}{\pi}\right)^2<1
+\]
+for large $R$. If $n_i$ is the maximum dimension of a nonpositive
+subspace of $E_i$, the same dimension is attained inside $P_i$ by
+projection and $n_i\le N_{B_{\rho_i}}$.
+
+Every such interior subspace is admissible after moving this ring
+outward. For $x\in P_i$ its distance to a vertex $\rho_i v$ with
+$|v|=1$ increases when the vertex moves out, since $x\cdot v\le\rho_i$.
+The functions thus vanish on the moved disks and belong to the
+perforated form domain by the trace theorem, now for disjoint smooth
+disks. Conversely, if for arbitrarily small positive movements
+the single-ring count exceeded $n_i$, take $n_i+1$ orthonormal
+eigenfunctions through one and pass after zero extension to weak
+$H^1_0$ and strong $L^2$ limits. Each limit vanishes on every compact
+subset of the original disk interiors in the almost everywhere sense.
+Lower semicontinuity on every linear combination yields a nonpositive
+subspace of $E_i$ of dimension $n_i+1$, a contradiction. No identification
+of a Sobolev space on the cusps and no gap at one for the tangent
+configuration are needed.
+
+Choose both movements sufficiently small. We have proved
+$N_{B_R\setminus K_i}=n_i$. Moreover the $P_0$-supported subspace
+survives the entire outer ring. Thus the joint count is $n_0$
+by inclusion. The disk expansion gives
+\[
+ L_1\ge N_{B_R}-N_{B_{\rho_1}}
+ \ge (d_1-a)R/2-o(R)>cR .
+\]
+The second ring saves $s_1a^2/4=\pi aR/4+O(1)$ without losing a
+state. Nevertheless $R^2-(s_0+s_1)a^2>\rho_0^2$, since
+$2(d_0-a)>2\pi a$. The disk theorem and $n_0\le N_{B_{\rho_0}}$
+prove strict P\'olya.
+
+For exact multiplicity apply the preceding tuning argument with
+the inner ring as the prior group. The marginal loss cannot increase,
+and it is nonnegative, so it stays zero. The isolated loss of the
+outer ring decreases by at most $m=o(R)$, absorbed by the strict
+margin $(d_1-a)/2-c$. The area calculation and preservation of
+positive deficit are unchanged. Between the inner-only and joint
+counts, all intermediate counts must agree. By strict domain
+monotonicity after any nonempty filling of outer disks, the last
+counted eigenvalue lies strictly below one. The tuned joint
+eigenvalue has multiplicity $m$, proving the assertion just below
+one.
+\end{proof}
+
+
+\paragraph{If the outer collar supports transverse modes.}
+There is another exclusion that requires no upper bound on the
+width of the collar. Take a regular ring of $s\ge3$ disks of
+radius $a$ at tangency radius $\rho=a/\sin(\pi/s)$ in $B_R$
+with $\rho+a<R$. Put $p=\rho\cos(\pi/s)$.
+The entire circle $|x|=p$ lies in the union of the tangent closed
+disks. In fact the angular distance to a nearest centre is at most
+$\pi/s$, so the squared distance is at most
+$p^2+\rho^2-2p\rho\cos(\pi/s)=a^2$, with equality only at the
+tangencies. The trace of each element of the limiting space
+defined in the preceding proof therefore vanishes on this circle.
+Splitting there instead of on the polygon and using the same
+compactness upper bound gives
+\[
+ N_U\le N_{B_p}+N_{B_R\setminus\overline B_p}
+\]
+for every open material $U\subset B_R$ avoiding the ring after
+a sufficiently small outward movement. The size of the permitted
+movement can depend on the original ring and $R$. By the strict
+annulus bound \cite[Theorem~1.1]{ann}, strict P\'olya follows
+whenever
+\[
+                \frac{|B_R\setminus U|}{4\pi}
+                  \le p^2/4-N_{B_p}.
+\]
+In particular for any fixed $0<a<2/\pi$ and $s$ sufficiently
+large this covers the whole ring by itself at arbitrary admissible
+outer radius, since $sa^2/4=(\pi a/4+o(1))p$ and the right side
+is $p/2+o(p)$. The remaining allowance may be spent on arbitrary
+other holes. For a single ring in that asymptotic regime the
+host disk bound alone suffices, since its deficit is $R/2+o(R)$.
+The separate count bound above applies also at finite $s$ and
+uses the deficit at $p$, which need not equal the host deficit.
+
+\section{Exploratory searches and reproducibility}
+The diagnostic \path{ring.cpp} uses $Y$ directly in place of $Z$,
+with the corresponding positive rescaling, and cuts the outer sum
+at $\lceil R\rceil+4$ in its scan. The data file \path{hosts} lists
+the $87$ radii tested, selected for small deficits or spectral
+clustering and nearby offsets. For each host the code varies the
+number of equally spaced holes from two up to the smaller of
+$96$ and $3.6R$ with some large sizes skipped, scans centre radii
+in steps of $0.04R$, and tests near-contact sizes and radii just
+below interior disk poles. Filling gives the preliminary necessary
+condition $s(a^2/4-N_{B_a})>R^2/4-N_{B_R}$.
+Of $1\,094\,280$ evaluations per order cutoff, $419\,777$ passed
+this condition. At $M=2$ the estimated upper count exceeded the
+area bound somewhere on $73$ hosts. At $M=7$ none did.
+These floating-point signs do not prove a result in either direction.
+
+For instance with $R=77.925927842$, $r=71.6918536146$,
+$a=6.23401188662$ and $s=36$, the apparent excess from the
+compressed upper count changed as follows at outer truncation $84$.
+\[
+\begin{array}{c|rrr}
+ M&2&3&7\\\hline
+ \text{detected loss}&293&365&414\\
+ \text{apparent excess}&25.65&-46.35&-95.35
+\end{array}
+\]
+Theorem~\ref{main} rules out this candidate even allowing
+disorder. A positive excess in an upper bound only flags a candidate.
+
+The extension \path{tworing.cpp} takes two rings with the same
+number $s$ of vertices, circumradii $r_0<r_1$, hole radii $a,b$
+and relative rotation $e\pi/s$ for $e=0,1$. In the bases above
+use actual vertex angles including the relative rotation.
+The two diagonal blocks are the one-ring matrices. With
+$\phi_q=(2q+e)\pi/s$, $z_q=r_0-r_1e^{\ii\phi_q}$ the cross block is
+\begin{align*}
+ &-\sum_{q=0}^{s-1} Y_{n-m}(|z_q|)
+  \cos((p-n)\phi_q+(n-m)\arg z_q)\\
+ &\quad+s\sum_{\substack{|\ell|\le L\\\ell\equiv p\pmod s}}
+  (-1)^{e(\ell-p)/s}\frac{Y_\ell(R)}{J_\ell(R)}
+  J_{\ell-m}(r_0)J_{\ell-n}(r_1).
+\end{align*}
+These phases follow from the same translations. Retain the entire
+cross block, using its transpose for the reverse pairing.
+The search on $57$ hosts of radius at least $30$ used
+$L=\lceil R\rceil+6$, $b/a\in\{0.65,1,1.55\}$, and the near-contact
+and sub-pole radii in the source. The entries below are floating-point
+diagnostics. A positive excess means an apparent surplus in the
+estimated upper count.
+\[
+\begin{array}{c|r|rr|rr}
+ &\text{trials}&\multicolumn{2}{c|}{\text{positive excess}}
+ &\multicolumn{2}{c}{\text{joint vs.\ separate at }M=8}\\
+ e&&M=2&M=8&\text{lower}&\text{higher}\\\hline
+ 0&145890&428&0&109985&29293\\
+ 1&194083&1038&0&145851&39413
+\end{array}
+\]
+For the strongest apparent interaction at $M=8$ the two separate
+losses were $294,286$, the joint loss $489$ and the excess
+$-144.72$. The same losses appeared at $M=12$, $L=125$.
+The first line of Section~\ref{pairs}'s table certifies a related
+configuration at rounded parameters, with weaker guaranteed saving.
+The subsequent diagnostic \path{maxsave.cpp} specifically scans for
+a positive difference between the two detected single-ring losses
+and the upper bound on the joint loss from the inner disk.
+Its successful rounded cases were checked separately with
+\path{pairs.py}. The two-ring and optimization programs are
+unnecessary for the proof.
+
+The companion \path{shift.cpp} tests the stronger shifted comparison
+from the fixed-hole index investigation \cite{shift}. With one
+eccentric inner disk it compares the estimated excess loss
+$N_{B_R}-N_{B_a}-N_U$ to the maximum of the inner minus outer
+counts of phase fractions above a common cut. It approximates the
+phase fractions using Jacobi sections of size $134$, with a check
+against the total disk deficit. Among $195\,559$ radius pairs
+$33\,867$ had a positive cut mismatch. At the tested offsets $4960$
+cases survived the first small compression, and none survived
+the subsequent tests. This calculation uses floating point and
+tolerances and supplies no proof of the stronger bound.
+The exploratory \path{core.cpp} truncates the central loss in
+angular order and \path{hybrid.cpp} scans the complementary parity
+counts. Both motivated the separate analytic spiral construction.
+None of the exploratory programs is a certificate.
+
+From this run's data directory use a temporary directory for
+executables and leave Python assertions enabled.
+\begin{verbatim}
+PYTHONDONTWRITEBYTECODE=1 python3 cover.py
+PYTHONDONTWRITEBYTECODE=1 python3 pairs.py
+for prog in ring shift core hybrid tworing maxsave; do
+  clang++ -O3 -std=c++17 "$prog.cpp" -o "$tmp/$prog"
+done
+"$tmp/ring" 2 .04 <hosts
+"$tmp/ring" 7 .04 <hosts
+for m in 2 3 7; do
+  "$tmp/ring" c 77.925927842 71.6918536146 6.23401188662 36 "$m" 84
+done
+"$tmp/tworing" 8 <hosts
+"$tmp/tworing" 77.925927842 65.45777938728 71.69185361464 \
+    56 1 3.66155229887777 3.66155229887777 12 125 12
+"$tmp/maxsave"
+"$tmp/shift"
+"$tmp/core"
+"$tmp/hybrid"
+\end{verbatim}
+
+\paragraph{Literature check.}
+The Bessel ingredients are the indicated identities in \cite{dlmf}.
+The count asymptotic of \cite[Theorem~1]{weyl} and
+\cite[Theorem~1.2]{ball} apply only to the disk comparisons here.
+The annulus result \cite[Theorem~1.1]{ann} is used on the exterior
+piece in Section~\ref{tangent}. The argument here keeps cross terms between all
+holes, in the spirit of the project's periodic resolvent
+investigations. No novelty claim is made.
+\begin{thebibliography}{9}
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/10.6}{\S10.6},
+\href{https://dlmf.nist.gov/10.8}{\S10.8},
+\href{https://dlmf.nist.gov/10.19}{\S10.19},
+\href{https://dlmf.nist.gov/10.21}{\S10.21},
+\href{https://dlmf.nist.gov/10.23}{\S10.23}.
+\bibitem{ann} N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+\href{https://arxiv.org/abs/2505.21737}{arXiv:2505.21737}.
+\bibitem{shift} Project investigation,
+\path{research/general-routes/2026-12-16-fixed-hole-index.tex}.
+\bibitem{ball} N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
+\emph{P\'olya's conjecture for Euclidean balls},
+\href{https://arxiv.org/abs/2203.07696}{arXiv:2203.07696}.
+\bibitem{weyl} Y. Colin de Verdi\`ere,
+\emph{On the remainder in the Weyl formula for the Euclidean disk},
+\href{https://arxiv.org/abs/1104.2233}{arXiv:1104.2233}.
+\bibitem{spiral} Companion investigation,
+\path{2026-12-16-spiral-holes.tex}.
+\end{thebibliography}
+
+\section*{Status and open questions}
+\begin{description}
+\item[Question.] Seek a collective surplus near large
+disk clusters. Exclude the family in Theorem~\ref{main} and
+measure the actual loss shared between rings.
+\item[Status.] Computer-assisted proof for the stated finite configurations
+and the continuous window. Analytic comparison for dense rings of
+small holes. General case open.
+\item[Hypotheses.]
+Inclusive count through one, with area and excluded cores as stated.
+\item[Inputs.]
+Project strategy, failed approaches, fixed-hole index and circle
+methods. Theorem~\ref{main} needs only the displayed Green kernel argument,
+the cited special-function facts and the enclosed checker. The
+additional exact multiplicity construction uses the companion tuning
+argument.
+\item[Conclusion.]
+The upper count is strictly smaller than the area bound throughout
+the ring window. The largest of the three finite lower bounds on
+interaction is $119$ states. In the nearly tangent family, the
+entire outer ring costs zero additional states despite a loss
+exceeding $cR$ in isolation for any fixed $c<\pi/2$ with suitable
+parameters. The first ring already precludes a surplus.
+\item[Obstructions.]
+Small Fourier compressions miss negative directions. A deficit in
+a truncated loss is insufficient for disproof.
+\item[Code and data.] \path{2026-12-16-resonant-rings.tex}
+and its same-named data directory with the nine files listed above.
+\item[Numerical evidence.]
+The scans, including the stronger cut comparison, are diagnostic.
+No external spectral tables enter the proof.
+\item[Checks and limitations.]
+Integer interval replay passed all $399$ tests and the three
+pairs. Separate fresh audits found no gap in the one-ring proof
+and checker, the paired estimates, the strip comparison, or the
+tangency and multiplicity arguments. The exploratory scans are
+outside the scope of these checks.
+\item[Next step.]
+Increase the aperture between neighboring holes through the first
+spectral crossing beyond the tangent comparison. Estimate how many
+states can return before the change in removed area absorbs the gain.
+\end{description}
+\end{document}

@@ -1,0 +1,436 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\usepackage{array}
+\setnote{13}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\PP}{\mathcal{P}}
+
+\title{13. Three examples that shape the finite-product-basis conjecture}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Depends on:} note~1 (Definition 1.2).\qquad
+\textbf{Constrains:} the factor conjecture and quotient problem of note~12.
+Each example kills a tempting simplification of that programme.
+\end{center}
+
+\medskip
+
+Three constructions, each refuting a different plausible guess.
+
+\begin{center}
+\small
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{0.30\textwidth}
+  >{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\toprule
+\textbf{Example} & \textbf{What it refutes}\\
+\midrule
+OT--FKM focal submanifolds (\S\ref{sec:otfkm})
+  & ``finite product basis $\Rightarrow$ locally homogeneous'', and every
+    statement implying it, including ``$\Rightarrow$ the universal cover is
+    homogeneous''.\\[4pt]
+Screw quotient of $S^2\times\R$ (\S\ref{sec:screw})
+  & ``finite product basis $\Rightarrow$ some finite Riemannian cover is
+    homogeneous''.\\[4pt]
+Left-invariant $\SU(2)$ (\S\ref{sec:su2})
+  & ``finite product basis $\Rightarrow$ geodesic restrictions are finite
+    exponential sums'',
+    i.e. that Theorem~2.1 might hold without uniformity.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+
+The third is the most important for the architecture of this project: it shows
+exactly which step breaks when uniformity is dropped, and hence why notes 2--8
+have no analogue without the uniform bound.
+
+\section{A nonhomogeneous example: OT--FKM focal submanifolds}
+\label{sec:otfkm}
+
+\begin{theorem}\label{thm:otfkm}
+There are closed simply connected Riemannian manifolds admitting a finite
+product basis that are not locally homogeneous.  In particular, admitting such
+a basis does not imply that the universal cover is homogeneous.
+\end{theorem}
+
+\begin{proof}
+Let $P_0,P_1,P_2,P_3$ be a symmetric Clifford system on $\R^{2l}$, so
+$P_\alpha P_\beta+P_\beta P_\alpha=2\delta_{\alpha\beta}I$, with $l=4q+4$ and
+$q\ge1$; such systems exist for every $q\ge1$ \cite{FKM}, since for $m=3$
+the relevant real Clifford module has dimension $4$ and one may take $q+1$
+copies.  Set
+\[
+    M=\bigl\{x\in S^{2l-1}:\ip{P_0x}x=\cdots=\ip{P_3x}x=0\bigr\},
+\]
+the OT--FKM focal submanifold $M_1$, with multiplicity pair
+$(m_1,m_2)=(3,l-4)=(3,4q)$.  Tang and Yan \cite{TangYan} prove these are
+simply connected and \emph{not} locally homogeneous (see the conclusion in
+their introduction following Theorems 1.1--1.2); they are minimal submanifolds
+of the unit sphere.  It remains to verify that $M$ admits a finite product
+basis.
+
+Let $\PP_d(M)=\{p|_M:p\in\C[x_1,\ldots,x_{2l}],\ \deg p\le d\}$ and
+$\PP(M)=\bigcup_d\PP_d(M)$.  We claim $\PP(M)=\calA(M)$; since $\PP(M)$ is
+closed under multiplication this gives condition (iv) of
+Proposition~1.3, hence a finite product basis.
+
+\emph{$\PP_d(M)$ is $\Delta_M$-invariant.}  At $x\in M$ the Clifford relations
+give $\ip x{P_\alpha x}=0$ and $\ip{P_\alpha x}{P_\beta x}=\delta_{\alpha\beta}$,
+so the Euclidean normal space of $M\subset\R^{2l}$ is spanned orthonormally by
+$x,P_0x,\ldots,P_3x$ and
+\[
+    \Pi_x=I-x\otimes x-\sum_{\alpha=0}^3(P_\alpha x)\otimes(P_\alpha x),
+\]
+whose entries are quadratic in $x$.  Since $M$ is minimal in the unit sphere,
+with Euclidean mean curvature vector $-nx$ where $n=\dim M$, the project's
+nonnegative Laplacian $\Delta=-\diver\nabla$ (note~1) acts on restrictions of
+polynomials by
+\[
+    \Delta_M(p|_M)=-\operatorname{tr}\bigl(\Pi_xD^2p(x)\bigr)+n\,x\cdot Dp(x).
+\]  If $\deg p\le d$ then $D^2p$ has degree at most
+$d-2$ while $\Pi_x$ has degree $2$, and $x\cdot Dp$ has degree at most $d$; so
+$\Delta_M\PP_d(M)\subset\PP_d(M)$.
+
+\emph{$\PP(M)\subset\calA(M)$.}  Each $\PP_d(M)$ is finite dimensional and
+invariant under the self-adjoint $\Delta_M$, hence has a basis of
+eigenfunctions.
+
+\emph{$\calA(M)\subset\PP(M)$.}  $\PP(M)$ contains the constants and the
+ambient coordinates, which separate points of $M\subset\R^{2l}$, so it is dense
+in $C(M)$ by Stone--Weierstrass and hence in $L^2(M)$.  Let
+$u\in\calE_\lambda$ and $p_j\in\PP_{d_j}(M)$ with $p_j\to u$ in $L^2$.  Each
+$\PP_{d_j}(M)$ is reducing for $\Delta_M$, so the spectral projection satisfies
+$\Pi_\lambda p_j\in\PP_{d_j}(M)\subset\PP(M)$, and $\Pi_\lambda p_j\to u$.  But
+$\calE_\lambda\cap\PP(M)$ is a subspace of the finite-dimensional
+$\calE_\lambda$, hence closed, so $u\in\PP(M)$.
+\end{proof}
+
+\begin{idea}
+This is the prototype behind Definition 12.3: what made the proof work was not
+homogeneity but the pair of facts that $M$ is minimal in a sphere (so the
+ambient coordinates are eigenfunctions) and that $x\mapsto\Pi_x$ is
+\emph{quadratic} (so the degree filtration is $\Delta$-invariant).  Those two
+facts are exactly conditions (ii) and (iii) of Definition~12.3.
+\end{idea}
+
+\section{No homogeneous finite cover: a screw quotient}
+\label{sec:screw}
+
+Let $R_\alpha\in\SO(3)$ be rotation of the round $S^2$ about the $z$-axis by
+$\alpha$, with $\alpha/\pi\notin\Q$.  Give $S^2\times\R$ the product metric and
+set $\delta(x,t)=(R_\alpha x,t+1)$.  The cyclic group $\langle\delta\rangle$
+acts freely, properly discontinuously, cocompactly and isometrically, so
+\[
+    M_\alpha=(S^2\times\R)/\langle\delta\rangle
+\]
+is a closed Riemannian $3$-manifold, topologically the mapping torus of a
+rotation.
+
+\emph{Eigenfunctions.}  With $\Delta_{S^2}Y_{\ell m}=\ell(\ell+1)Y_{\ell m}$
+(the nonnegative convention of note~1)
+and $Y_{\ell m}(R_\theta x)=e^{im\theta}Y_{\ell m}(x)$, put
+\[
+    \psi_{\ell mn}(x,t)=Y_{\ell m}(x)e^{i(2\pi n-m\alpha)t},
+    \qquad n\in\Z .
+\]
+Then $\psi_{\ell mn}(R_\alpha x,t+1)=\psi_{\ell mn}(x,t)$, so it descends, and
+$\Delta\psi_{\ell mn}=\bigl(\ell(\ell+1)+(2\pi n-m\alpha)^2\bigr)
+\psi_{\ell mn}$.  These give the full separated spectral decomposition.
+
+\emph{A finite product basis exists.}  The Clebsch--Gordan expansion
+$Y_{\ell_1m_1}Y_{\ell_2m_2}=\sum_Lc_LY_{L,m_1+m_2}$ has finitely many terms,
+$\abs{\ell_1-\ell_2}\le L\le\ell_1+\ell_2$, so
+\[
+    \psi_{\ell_1m_1n_1}\psi_{\ell_2m_2n_2}
+    =\sum_Lc_L\,\psi_{L,m_1+m_2,n_1+n_2},
+\]
+a finite sum of eigenfunctions.  Bilinearity gives condition (iv) of
+Proposition~1.3.
+
+\begin{proposition}\label{prop:screw}
+No finite Riemannian cover of $M_\alpha$ is homogeneous.
+\end{proposition}
+
+\begin{proof}
+$\pi_1(M_\alpha)\cong\Z$, so every finite cover is
+$M_{\alpha,k}=(S^2\times\R)/\langle\delta^k\rangle$ with
+$\delta^k(x,t)=(R_{k\alpha}x,t+k)$, and $R_{k\alpha}\ne\Id$ for all $k\ge1$
+since $\alpha/\pi\notin\Q$.  The product splitting of $S^2\times\R$ is
+intrinsic by uniqueness of the de Rham decomposition (equivalently, the
+$\R$-direction is the unique parallel line distribution).  Hence every
+isometry of $S^2\times\R$ has the form
+$(x,t)\mapsto(Bx,\epsilon t+c)$ with $B\in\OO(3)$ and $\epsilon=\pm1$.
+An isometry of $M_{\alpha,k}$ lifts to one normalising
+$\langle\delta^k\rangle$, so $BR_{k\alpha}B^{-1}=R_{\epsilon k\alpha}$; for a
+nontrivial irrational rotation this forces $B$ to preserve the rotation axis.
+Hence every isometry of $M_{\alpha,k}$ preserves the nonconstant function
+$[x,t]\mapsto\abs{z(x)}$, and cannot act transitively.
+\end{proof}
+
+\begin{caution}
+$M_\alpha$ \emph{is} locally homogeneous, being locally isometric to
+$S^2\times\R$.  So this example does not refute
+Theorem~\ref{thm:otfkm}'s target; it refutes the weaker-looking but
+different guess involving finite covers.  The two examples are genuinely
+independent.  Conjecture 12.4 survives both at the level of universal-cover
+factors, while the quotient problem separated out after that conjecture must
+allow infinite-order compact-factor monodromy precisely because of
+$M_\alpha$.
+\end{caution}
+
+\section{A finite product basis without finite geodesic restrictions:
+left-invariant \texorpdfstring{$\SU(2)$}{SU(2)}}
+\label{sec:su2}
+
+Let $G=\SU(2)$ with $E_1,E_2,E_3$ a basis of $\mathfrak{su}(2)$ satisfying
+$[E_1,E_2]=E_3$ and cyclic permutations, and let $g$ be the left-invariant
+metric with $\ip{E_i}{E_j}=I_i\delta_{ij}$ for pairwise distinct
+$I_1,I_2,I_3>0$ (say $1,2,3$).  Then $(G,g)$ is compact homogeneous.
+
+\begin{proposition}\label{prop:su2-fpp}
+$(G,g)$ admits a finite product basis.
+\end{proposition}
+
+\begin{proof}[Sketch]
+By Peter--Weyl, $L^2(G)$ is the Hilbert direct sum of the finite-dimensional
+matrix-coefficient spaces $\calM_\pi$, and each $\calM_\pi$ is preserved by
+$\Delta$: for a left-invariant field $X$ and a matrix coefficient
+$f(a)=\ell(\pi(a)v)$ one has $(Xf)(a)=\ell(\pi(a)d\pi(X)v)$, so $\Delta$ acts
+within $\calM_\pi$, whatever the left-invariant metric.  Being
+finite-dimensional and $\Delta$-invariant, $\calM_\pi$ has a basis of
+eigenfunctions, so the algebra $\mathcal R(G)$ of representative functions lies
+in $\calA(G)$; and $\mathcal R(G)$ is closed under products, since
+$\calM_\pi\calM_{\pi'}\subset\calM_{\pi\otimes\pi'}$, which decomposes into
+finitely many irreducibles.  A density argument as in
+Theorem~\ref{thm:otfkm} gives $\calA(G)=\mathcal R(G)$.
+\end{proof}
+
+\begin{proposition}\label{prop:su2-no-restriction}
+$(G,g)$ does \emph{not} have the geodesic-restriction property: there are a
+Laplace eigenfunction $u$ and a geodesic $\gamma$ such that $u\circ\gamma$ is
+not a finite sum of complex exponentials.
+\end{proposition}
+
+\begin{proof}
+Geodesics of a left-invariant metric with distinct moments of inertia are Euler
+tops.  Writing the body velocity $g^{-1}\dot g=xE_1+yE_2+zE_3$, the Euler
+equations are
+\[
+    I_1\dot x=(I_2-I_3)yz,\qquad
+    I_2\dot y=(I_3-I_1)zx,\qquad
+    I_3\dot z=(I_1-I_2)xy .
+\]
+Choose initial data with $y(0)z(0)\ne0$.  Since the $I_i$ are pairwise
+distinct, $\dot x(0)\ne0$, so $x$ is nonconstant.  The conserved energy $E$
+and squared angular momentum $J$ then eliminate $y,z$ and give
+\[
+    \ddot x=Ax+Bx^3,
+    \qquad
+    B=-\frac{2(I_1-I_2)(I_1-I_3)}{I_2I_3}\ne0,
+\]
+with $A$ a constant depending on $E,J,I_1,I_2,I_3$.  Now suppose $f$ is a
+nonconstant real finite trigonometric polynomial
+$f=\sum_{\nu\in F}c_\nu e^{i\nu t}$, $F\subset\R$ finite, with $f''=Af+Bf^3$ and
+$B\ne0$.  Let $\nu_0=\max\{\nu\in F:c_\nu\ne0\}$, which is
+positive since $f$ is real and nonconstant.  The Fourier support of $f''-Af$
+lies in $F$, but the coefficient of $e^{3i\nu_0t}$ in $Bf^3$ is
+$Bc_{\nu_0}^3\ne0$ while $3\nu_0\notin F$.  Contradiction.
+
+Suppose the geodesic-restriction property held.  The matrix coefficients
+$a\mapsto a_{ij}$ span a finite-dimensional $\Delta$-invariant space, so each is
+a finite sum of eigenfunctions; hence each $a_{ij}(\gamma(t))$ is a finite
+exponential sum, bounded on $\R$ because $\gamma(t)\in\SU(2)$, hence a finite
+trigonometric polynomial.  Then so are the entries of $\dot\gamma$ and of
+$\gamma^{-1}\dot\gamma$ (the latter being the conjugate transpose times
+$\dot\gamma$), so the component $x(t)$ is one --- contradicting the nonlinear
+equation for a nonconstant solution.
+\end{proof}
+
+\begin{checkpoint}
+This is the sharpest available statement of why uniformity is indispensable.
+A finite product basis gives finite spectral support pair by pair; it does
+\emph{not} give
+finite translation rank along geodesics.  Theorem~2.1 --- and with it every
+result in notes 3, 5, 6, 7, 8 --- depends on a uniform $N$ and genuinely fails
+without it.  If one wants a single sentence for why the bounded problem is
+solved and the unbounded one is not, this is it.
+\end{checkpoint}
+
+\begin{thebibliography}{9}
+\bibitem{FKM} D.~Ferus, H.~Karcher, H.~F.~M\"unzner,
+\emph{Cliffordalgebren und neue isoparametrische Hyperfl\"achen},
+Math. Z. \textbf{177} (1981), 479--502.
+\bibitem{TangYan} Z.~Tang, W.~Yan, \emph{Isoparametric foliation and a problem
+of Besse on generalizations of Einstein condition}, Adv. Math. \textbf{285}
+(2015), 1970--2000.
+\end{thebibliography}
+
+\end{document}

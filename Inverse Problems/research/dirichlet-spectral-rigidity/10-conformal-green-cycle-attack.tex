@@ -1,0 +1,2074 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\Status}[1]{\par\smallskip\noindent\textbf{Status: #1.}\ }
+\newcommand{\Proved}{\textnormal{\textsc{proved}}}
+\newcommand{\Conditional}{\textnormal{\textsc{conditional}}}
+\newcommand{\Heuristic}{\textnormal{\textsc{heuristic}}}
+\newcommand{\Open}{\textnormal{\textsc{open}}}
+\newcommand{\Gap}{\textnormal{\textsc{gap}}}
+\newcommand{\Warning}{\textnormal{\textsc{warning}}}
+
+\title{A Conformal Green-Cycle Attack on\\
+Smooth Planar Dirichlet Spectral Rigidity:\\
+Meromorphic Hessians and Finite-Band Recovery}
+\author{}
+\date{August 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The statement that the Dirichlet spectrum determines every bounded connected
+smooth planar domain remains open.  This note continues a conformal attack on
+the simply connected case.  A Riemann map reduces the problem to the spectrum
+of
+\[
+T_\varphi=M_{e^\varphi}(-\Delta_\D)^{-1}M_{e^\varphi},
+\qquad \varphi\ \text{harmonic},
+\]
+and hence to the cyclic Green-kernel moments
+$Z_m(\varphi)=\Tr(T_\varphi^m)$, $m\geq2$.
+
+The main new result is an exact analysis of the quadratic spectral germ at the
+disk.  The Hessian of the regularized spectral determinant admits a
+meromorphic resolvent formula.  At a disk eigenvalue $\lambda$, its double-pole
+coefficient is
+\[
+\lambda^2\|P_\lambda M_hP_\lambda\|_{\mathrm{HS}}^2.
+\]
+For a harmonic perturbation
+$h=a_0+\sum_{n\geq1}r^n(A_n\cos n\theta+B_n\sin n\theta)$, these coefficients
+recover every even modal magnitude and vanish exactly on the antipodally odd
+sector.  At the simple radial eigenvalues, the remaining Hessian has a closed
+Bessel logarithmic-derivative formula.  Rewriting it through Lommel
+polynomials proves linear independence of all odd modal coefficients at every
+finite Fourier cutoff.  Consequently the complete quadratic power spectrum is
+recovered for every band-limited conformal perturbation, modulo the first
+harmonic disk-automorphism gauge.
+
+This pole calculation yields a genuine consequence for endpoint data.  For
+any area-normalized sequence of near-disk isospectral pairs with controlled
+second-order expansions, the two leading conformal profiles have identical
+even Fourier magnitudes; if those profiles are band-limited, then all of their
+Fourier magnitudes agree.  A separate second-variation argument using only the
+audible area and perimeter shows that the tangent to an isospectral path
+through the disk is necessarily an infinitesimal disk-automorphism direction.
+The note also corrects an important logical point: equality of the spectrum at
+one nonzero perturbation size does not separately equate the quadratic, cubic,
+and higher Taylor tensors.  A blow-up or a tame nonlinear argument is needed
+to extract the hierarchy.
+
+The area-normalized perimeter supplies an explicit cubic tensor whose additive
+resonance coefficient is nonzero for every pair of frequencies at least two.
+A nonzero coefficient for each resonance does not separate individual
+products in a scalar spectral functional.  Phase separation, uniform
+control of the odd Lommel tail, and cancellation between Taylor orders
+all remain unresolved.  Recent
+counterexamples to the planar Schiffer conjecture rule out using one
+overdetermined Helmholtz frequency as a rigidity substitute, but their
+fixed-disk bifurcation and certified-contraction methods suggest a viable way
+to attack these explicit coefficient problems.  The unrestricted Dirichlet
+rigidity theorem is not proved here.
+\end{abstract}
+
+\tableofcontents
+
+\section{Status and scope}
+
+Let $\Omega\subset\R^2$ be a bounded open set with $C^\infty$ boundary, and
+write
+\[
+0<\lambda_1(\Omega)\leq \lambda_2(\Omega)\leq\cdots\to\infty
+\]
+for the Dirichlet eigenvalues, counted with multiplicity.  The desired global
+statement is
+\[
+\Spec_D(\Omega_1)=\Spec_D(\Omega_2)
+\quad\Longrightarrow\quad
+\Omega_1\text{ and }\Omega_2\text{ are congruent}.
+\label{eq:rigidity}\tag{1.1}
+\]
+Two qualifications are essential.
+
+First, ``domain'' must mean connected.  Otherwise one may translate the
+connected components independently without changing the spectrum of the
+disjoint union.  Second, even with connectedness and smooth boundary,
+\eqref{eq:rigidity} is not presently a theorem.  Polygonal counterexamples exist by
+transplantation \cite{GWW1992,BCDS1994}, but corners are spectrally audible
+\cite{LuRowlett2016}, so those examples do not settle the smooth problem.
+Known positive results include the disk, selected model classes, analytic
+symmetric classes, small-eccentricity ellipses, and local uniqueness of almost
+every ellipse \cite{Watanabe2002,Zelditch2009,HZ2022,HZ2023,Koval2026}.
+Wave-trace cancellation is a genuine obstruction to treating the ordinary
+spectrum as a marked billiard length spectrum \cite{KovalVig2024}.  Moreover,
+recent generic small-gap results show that a proof should not depend on a
+uniform separation of successive eigenvalues \cite{Boulard2026}.
+
+Two August 2026 preprints have also changed the neighboring Schiffer problem.
+Colbrook--Stepaniants construct a bounded simply connected noncircular domain
+with real-analytic boundary carrying a nonconstant Helmholtz solution with
+constant Dirichlet trace and vanishing Neumann trace
+\cite{ColbrookStepaniants2026}.  Cao-Labora--de Dios Pont construct infinitely
+many planar Schiffer counterexamples by a uniform bifurcation argument
+\cite{CaoLaboraDeDiosPont2026}.  These results do not produce a pair of
+Dirichlet-isospectral domains: they impose an overdetermined condition at one
+frequency, whereas Dirichlet isospectrality is an identity involving the
+entire spectral determinant.  They do show that Schiffer rigidity cannot be
+used as a black-box closing step.
+
+\Status{\Open}
+No proof of \eqref{eq:rigidity} is claimed below.  The proved statements are exact
+reductions and partial rigidity results designed to expose a new nonlinear
+route.
+
+The main construction is initially for simply connected domains.  The
+multiply connected case is discussed in Section~\ref{sec:multiply}.
+
+\section{Exact conformal reduction to a Green operator}
+\label{sec:reduction}
+
+Let $\Omega$ be bounded, simply connected, and smoothly bounded, and let
+$f\colon\D\to\Omega$ be a Riemann map.  Smoothness of the boundary implies that
+$f$ and $f^{-1}$ extend smoothly to the boundary.  Since $f'$ never vanishes in
+$\D$, one may choose a holomorphic logarithm
+\[
+g=\log f',\qquad q=|f'|^2=e^{2\varphi},\qquad \varphi=\Re g.
+\tag{2.1}
+\]
+Thus $q$ is positive and $\log q$ is harmonic.
+
+Let
+\[
+A=-\Delta_{\D}\colon H^2(\D)\cap H^1_0(\D)\longrightarrow L^2(\D),
+\qquad G=A^{-1},
+\tag{2.2}
+\]
+and let $M_a$ denote multiplication by $a$.
+
+\begin{proposition}[Weighted disk formulation]
+\label{prop:weighted}
+The Dirichlet spectrum of $\Omega$ is the spectrum of the generalized
+Dirichlet problem
+\[
+Av=\lambda qv\quad\text{in }\D,
+\qquad v|_{\partial\D}=0.
+\label{eq:weighted-eigenproblem}\tag{2.3}
+\]
+Equivalently, if
+\[
+T_q=M_{q^{1/2}}GM_{q^{1/2}}\colon L^2(\D)\longrightarrow L^2(\D),
+\tag{2.4}
+\]
+then $T_q$ is positive, compact, and injective, and its eigenvalues are
+\[
+\mu_j(T_q)=\lambda_j(\Omega)^{-1},
+\tag{2.5}
+\]
+with multiplicity.
+\end{proposition}
+
+\begin{proof}
+If $u$ is a Dirichlet eigenfunction on $\Omega$ and $v=u\circ f$, conformal
+invariance of the two-dimensional Dirichlet energy gives
+\[
+\int_\Omega |\nabla u|^2\dd x=\int_\D|\nabla v|^2\dd z,
+\qquad
+\int_\Omega |u|^2\dd x=\int_\D q|v|^2\dd z.
+\]
+The variational eigenvalue problem is therefore \eqref{eq:weighted-eigenproblem}.
+
+More explicitly, define the positive self-adjoint operator associated with the
+closed form
+\[
+\mathfrak b_q[w]=\int_\D\left|\nabla(q^{-1/2}w)\right|^2\dd z
+\]
+by
+\[
+B_q=M_{q^{-1/2}}AM_{q^{-1/2}}.
+\]
+Putting $w=q^{1/2}v$ identifies \eqref{eq:weighted-eigenproblem} with $B_qw=\lambda w$.
+The inverse is
+\[
+B_q^{-1}=M_{q^{1/2}}GM_{q^{1/2}}=T_q.
+\]
+The remaining assertions follow from positivity and compactness of $G$ and
+from the strict positivity of $q$.
+\end{proof}
+
+This reduction is classical in conformal spectral theory; see, for example,
+\cite{LaugesenMorpurgo1998,BurenkovGoldshteinUkhlov2015}.  A more recent
+conformal-map matrix formulation appears in \cite{BeceanuHongKwonLim2026}.
+The point here is to use the inverse operator and all of its cyclic moments.
+
+Let $G_\D(x,y)$ be the positive Dirichlet Green kernel of the disk.  Since
+$\lambda_j(\Omega)\sim 4\pi j/|\Omega|$, one has $T_q\in\cS_p$ for every
+$p>1$, and $T_q^m$ is trace class for every integer $m\geq2$.
+
+\begin{proposition}[Green-cycle formula]
+\label{prop:cycles}
+For every integer $m\geq2$,
+\begin{align}
+Z_m(q)
+&:=\sum_{j=1}^\infty\lambda_j(\Omega)^{-m}
+ =\Tr(T_q^m) \notag\\
+&=\int_{\D^m}
+   \prod_{r=1}^m q(x_r)G_\D(x_r,x_{r+1})
+   \dd x_1\cdots\dd x_m,
+\qquad x_{m+1}=x_1.
+\label{eq:green-cycle}\tag{2.6}
+\end{align}
+The integral is finite and strictly positive.
+\end{proposition}
+
+\begin{proof}
+The kernel of $T_q$ is
+\[
+K_q(x,y)=q(x)^{1/2}G_\D(x,y)q(y)^{1/2}.
+\]
+Multiplying the kernels around a cycle and integrating along the diagonal gives
+\eqref{eq:green-cycle}.  Each vertex contributes exactly one factor of $q$.  The
+logarithmic singularity of $G_\D$ is locally integrable, while trace-classness
+of $T_q^m$ justifies the trace identity.  Positivity follows from
+$G_\D(x,y)>0$ for $x,y\in\D$.
+\end{proof}
+
+Thus the spectrum supplies an infinite family of explicit positive loop
+moments of the unknown log-harmonic weight.  These are also the coefficients of
+a regularized Fredholm determinant:
+\[
+\log\det{}_2(\Id-zT_q)
+=-\sum_{m=2}^\infty \frac{z^m}{m}Z_m(q)
+\quad\text{for }|z|<\|T_q\|^{-1}.
+\tag{2.7}
+\]
+The determinant packages the data but does not add information.
+
+The use of all integer moments loses no spectral information.
+
+\begin{proposition}[Moment determinacy]
+\label{prop:moment-determinate}
+Let $T_1,T_2$ be positive compact injective operators whose eigenvalues belong
+to $\ell^2$.  Then
+\[
+\Tr(T_1^m)=\Tr(T_2^m)\quad\text{for every }m\geq2
+\label{eq:moment-equality}\tag{2.8}
+\]
+if and only if $T_1$ and $T_2$ have the same eigenvalues with multiplicity.
+Consequently, equality of all quantities $Z_m(q)$, $m\geq2$, is equivalent to
+equality of the Dirichlet spectra.
+\end{proposition}
+
+\begin{proof}
+Let $\{\mu_j^{(i)}\}$ be the positive eigenvalues of $T_i$, repeated with
+multiplicity, and define the finite measures
+\[
+\nu_i=\sum_j (\mu_j^{(i)})^2\delta_{\mu_j^{(i)}}
+\]
+on a common compact interval $[0,R]$.  Equation \eqref{eq:moment-equality} says
+\[
+\int_0^R t^k\dd\nu_1(t)=\int_0^R t^k\dd\nu_2(t)
+\qquad(k=0,1,2,\ldots).
+\]
+Polynomials are dense in $C([0,R])$, so $\nu_1=\nu_2$.  At every $t>0$, the
+mass $\nu_i(\{t\})$ equals $t^2$ times the multiplicity of $t$.  Hence the
+positive eigenvalue multisets agree.  Injectivity rules out a zero eigenspace;
+in any case an infinite-dimensional kernel would not be detected by positive
+moments and is absent for the operators $T_q$.
+\end{proof}
+
+There is also a probabilistic formulation that makes the phase-retrieval
+analogy precise.  Let
+\[
+K_q=G^{1/2}M_qG^{1/2}.
+\tag{2.9a}
+\]
+The nonzero spectra of $K_q$ and $T_q$ agree, since they are the two products
+$AB$ and $BA$ with
+$A=G^{1/2}M_{q^{1/2}}$ and $B=M_{q^{1/2}}G^{1/2}$.
+
+\begin{proposition}[A Gaussian-chaos reformulation]
+\label{prop:gaussian-chaos}
+Let $\{\xi_j\}_{j\geq1}$ be independent standard Gaussian variables and let
+$\{\mu_j\}$ be the eigenvalues of $K_q$.  The centered quadratic-chaos variable
+\[
+X_q=\sum_{j=1}^\infty \mu_j(\xi_j^2-1)
+\label{eq:gaussian-chaos}\tag{2.9b}
+\]
+converges in $L^2$.  Its cumulants satisfy
+\[
+\kappa_m(X_q)=2^{m-1}(m-1)!\,Z_m(q),
+\qquad m\geq2.
+\label{eq:gaussian-cumulants}\tag{2.9c}
+\]
+Hence the Dirichlet spectrum of $\Omega$ is equivalent to the probability law
+of the single random variable $X_q$.
+\end{proposition}
+
+\begin{proof}
+Since $K_q$ is Hilbert--Schmidt, $\sum_j\mu_j^2<\infty$, which gives
+$L^2$ convergence of \eqref{eq:gaussian-chaos}.  For sufficiently small $t$,
+\begin{align*}
+\log\mathbb E e^{tX_q}
+&=\sum_j\left(-t\mu_j-\frac12\log(1-2t\mu_j)\right)\\
+&=\sum_{m=2}^\infty \frac{2^{m-1}}{m}t^m\sum_j\mu_j^m.
+\end{align*}
+Comparing with
+$\log\mathbb E e^{tX_q}=\sum_{m\geq2}\kappa_m(X_q)t^m/m!$ proves
+\eqref{eq:gaussian-cumulants}.  Proposition~\ref{prop:moment-determinate}
+gives the converse.
+\end{proof}
+
+\begin{remark}
+In statistics, this asks whether a highly constrained variance profile can be
+recovered from one quadratic-chaos law.  In graph-limit language, the numbers
+\eqref{eq:green-cycle} are cycle densities of the kernel
+$q(x)^{1/2}G_\D(x,y)q(y)^{1/2}$.  General kernels are not determined by their
+cycle densities: those densities determine only the operator spectrum.  Any
+positive result here must therefore exploit the special diagonal weighting,
+log-harmonicity, and univalence, rather than moment determinacy alone.
+\end{remark}
+
+We can now state the exact inverse problem on the disk.  Let $\cQ$ be the set of
+weights
+\[
+q=e^{2\Re g},
+\tag{2.9}
+\]
+where $g$ is holomorphic on $\D$, smooth on $\overline\D$, and the primitive
+\[
+f(z)=a+\int_0^z e^{g(\zeta)}\dd\zeta
+\tag{2.10}
+\]
+is univalent.  Precomposition by $\psi\in\Aut(\D)$ changes the weight by
+\[
+q\longmapsto (q\circ\psi)|\psi'|^2
+\label{eq:aut-action}\tag{2.11}
+\]
+without changing the image domain.  Postcomposition by an orientation-
+preserving Euclidean motion leaves $q$ unchanged, and reflection acts by
+complex conjugation.
+
+\begin{problem}[Exact Green-moment rigidity problem]
+\label{prob:exact}
+Prove that if $q_1,q_2\in\cQ$ satisfy
+\[
+\Tr(T_{q_1}^m)=\Tr(T_{q_2}^m)
+\qquad\text{for every }m\geq2,
+\tag{2.12}
+\]
+then $q_1$ and $q_2$ differ by the action \eqref{eq:aut-action}, possibly followed by
+reflection.
+\end{problem}
+
+\Status{\Proved}
+Problem~\ref{prob:exact} is equivalent to simply connected smooth planar
+Dirichlet spectral rigidity.  It is not a weakening: Proposition
+\ref{prop:moment-determinate} recovers the complete eigenvalue multiset.
+
+\section{Strict convexity along log-conformal interpolation}
+\label{sec:convexity}
+
+The positivity of the Green kernel produces a global inequality that does not
+seem visible in the usual wave-trace formulation.  Laugesen--Morpurgo
+proved broad convexity results for zeta-type functionals as functions of the
+mass density \cite{LaugesenMorpurgo1998}.  The elementary cyclic argument
+below gives the particular strict convexity along affine lines in the
+\emph{logarithm} of the density.  This is the interpolation naturally adapted
+to the log-harmonic conformal constraint.
+
+Let $\varphi,h\in C^\infty(\overline\D;\R)$ and set
+\[
+q_t=e^{2(\varphi+th)},\qquad
+\mathcal Z_m(t)=Z_m(q_t).
+\label{eq:log-path}\tag{3.1}
+\]
+For conformal weights, $\varphi$ and $h$ are harmonic.  The calculation below
+holds without harmonicity.
+
+\begin{theorem}[Strict Green-cycle convexity]
+\label{thm:convexity}
+For every integer $m\geq2$,
+\begin{align}
+\mathcal Z_m''(t)
+=4\int_{\D^m}
+\left(\sum_{r=1}^m h(x_r)\right)^2
+\exp\left(2\sum_{r=1}^m(\varphi(x_r)+th(x_r))\right)
+\prod_{r=1}^mG_\D(x_r,x_{r+1})
+\dd x_1\cdots\dd x_m.
+\label{eq:second-variation}\tag{3.2}
+\end{align}
+If $h\not\equiv0$, then $\mathcal Z_m''(t)>0$ for every $t$.  Hence every
+integer spectral zeta value is strictly convex along every nonconstant affine
+line in $\log q$.
+\end{theorem}
+
+\begin{proof}
+Substitute \eqref{eq:log-path} into \eqref{eq:green-cycle} and differentiate under the integral.
+All factors other than the square in \eqref{eq:second-variation} are strictly positive almost
+everywhere.  If the integral vanished, then
+\[
+\sum_{r=1}^m h(x_r)=0
+\label{eq:sum-zero}\tag{3.3}
+\]
+for almost every $(x_1,\ldots,x_m)\in\D^m$.  By Fubini, fix
+$x_2,\ldots,x_m$ in a full-measure set.  Equation \eqref{eq:sum-zero} then forces
+$h(x_1)$ to be almost everywhere constant.  Substitution back into
+\eqref{eq:sum-zero} shows that this constant is zero.  Thus $h=0$, contrary to the
+hypothesis.
+\end{proof}
+
+One can also apply H\"older's inequality directly to see that
+$t\mapsto\log\mathcal Z_m(t)$ is convex.  It is strictly convex unless $h$ is
+constant; a nonzero constant still makes $\mathcal Z_m$ strictly convex.
+
+\begin{corollary}[No log-affine isospectral segment]
+\label{cor:no-segment}
+There is no nonconstant family of positive weights of the form
+\[
+q_t=e^{2(\varphi_0+th)},\qquad t\in I,
+\tag{3.4}
+\]
+whose associated operators $T_{q_t}$ are mutually isospectral.  In particular,
+if the primitives of $e^{g_0+th_\C}$ are univalent on an interval, where
+$\Re h_\C=h$, then the corresponding domains cannot form a nontrivial
+isospectral family.
+\end{corollary}
+
+\begin{proof}
+An isospectral family would make every $\mathcal Z_m(t)$ constant, contradicting
+Theorem~\ref{thm:convexity}.
+\end{proof}
+
+\begin{corollary}[Strict dip between isospectral endpoints]
+\label{cor:dip}
+Suppose $q_0=e^{2\varphi_0}$ and $q_1=e^{2\varphi_1}$ are distinct positive
+weights and $T_{q_0},T_{q_1}$ are isospectral.  For
+\[
+q_t=e^{2((1-t)\varphi_0+t\varphi_1)},\qquad 0<t<1,
+\]
+one has
+\[
+Z_m(q_t)<Z_m(q_0)=Z_m(q_1)
+\qquad\text{for every }m\geq2.
+\tag{3.5}
+\]
+\end{corollary}
+
+\begin{corollary}[Endpoint sign constraints]
+\label{cor:endpoint-signs}
+Under the hypotheses of Corollary~\ref{cor:dip}, put
+$h=\varphi_1-\varphi_0$.  Then, for every $m\geq2$,
+\[
+\Tr(M_hT_{q_0}^m)<0<\Tr(M_hT_{q_1}^m).
+\tag{3.6}
+\]
+\end{corollary}
+
+\begin{proof}
+For a differentiable strictly convex function with equal endpoint values, the
+left endpoint derivative is negative and the right endpoint derivative is
+positive.  Apply this to $t\mapsto Z_m(q_t)$ and use the derivative formula
+\[
+\frac{\dd}{\dd t}Z_m(q_t)=2m\Tr(M_hT_{q_t}^m),
+\]
+which follows directly by differentiating $T_{q_t}$ as in
+Proposition~\ref{prop:first-variation} below.
+\end{proof}
+
+\begin{remark}
+The geometric interpolation need not remain in the univalent class $\cQ$.
+Indeed, if $g_0,g_1$ are holomorphic logarithms of two univalent derivatives,
+the primitive of $e^{(1-t)g_0+tg_1}$ can lose univalence.  Therefore
+Corollary~\ref{cor:dip} is not by itself a uniqueness theorem.  Its exact
+content is that any isospectral pair must lie on opposite sides of a strict
+valley for every Green-cycle moment.
+\end{remark}
+
+\Status{\Proved}
+Theorem~\ref{thm:convexity} is a genuine global restriction on an isospectral
+pair.  The obstruction to turning it into uniqueness is not an analytic
+inequality but the absence of a reason that equal endpoint values of all these
+strictly convex functions force equal endpoints.
+
+\section{Linearization and the failure of first-order completeness}
+\label{sec:linearization}
+
+We now use logarithmic coordinates $q=e^{2\varphi}$.  In differential
+formulas $Z_m(\varphi)$ denotes the composite $\varphi\mapsto Z_m(e^{2\varphi})$,
+where the right-hand side uses the density convention of Section~2.
+Likewise, write
+\[
+T_\varphi=M_{e^\varphi}GM_{e^\varphi}.
+\]
+Along $\varphi_t=\varphi+th$,
+\[
+\dot T_\varphi=M_hT_\varphi+T_\varphi M_h.
+\label{eq:T-variation}\tag{4.1}
+\]
+Cyclicity of the trace yields the following.
+
+\begin{proposition}[First variation of the cycle moments]
+\label{prop:first-variation}
+For every $m\geq2$,
+\[
+D Z_m(\varphi)[h]
+=2m\Tr(M_hT_\varphi^m).
+\label{eq:first-variation-operator}\tag{4.2}
+\]
+Equivalently,
+\begin{align}
+D Z_m(\varphi)[h]
+=2\int_{\D^m}
+\left(\sum_{r=1}^m h(x_r)\right)
+\prod_{r=1}^m e^{2\varphi(x_r)}G_\D(x_r,x_{r+1})
+\dd x_1\cdots\dd x_m.
+\tag{4.3}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Differentiate $\Tr(T_\varphi^m)$ and use \eqref{eq:T-variation}:
+\[
+\frac{\dd}{\dd t}\Big|_{t=0}\Tr(T_{\varphi+th}^m)
+=m\Tr\bigl(T_\varphi^{m-1}(M_hT_\varphi+T_\varphi M_h)\bigr)
+=2m\Tr(M_hT_\varphi^m).
+\]
+The integral formula follows by differentiating \eqref{eq:green-cycle}.
+\end{proof}
+
+If $\{v_j\}$ is an orthonormal eigenbasis of $T_\varphi$, then
+\[
+D Z_m(\varphi)[h]
+=2m\sum_j\mu_j^m\langle hv_j,v_j\rangle.
+\label{eq:first-variation-eigenbasis}\tag{4.4}
+\]
+Thus the scalar moments see only diagonal matrix elements at first order.  This
+is the same structural loss that appears in Hadamard variation when one keeps
+only traces rather than full multiplicity blocks.
+
+At the disk the scalar first variation is maximally degenerate on conformal
+directions.
+
+\begin{proposition}[Vanishing of all first moment variations at the disk]
+\label{prop:disk-moment-blind}
+Let $\varphi=0$, so that $T_\varphi=G$.  If $h$ is harmonic on $\D$ and
+$h(0)=0$, then
+\[
+D Z_m(0)[h]=0
+\qquad\text{for every }m\geq2.
+\label{eq:disk-first-vanish}\tag{4.5}
+\]
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:first-variation-operator},
+\[
+D Z_m(0)[h]=2m\int_\D h(x)G^m(x,x)\dd x.
+\]
+Rotational invariance of the disk implies that the diagonal kernel
+$G^m(x,x)$ is radial.  The mean of a harmonic function on each centered circle
+is $h(0)=0$, so the integral vanishes.
+\end{proof}
+
+\begin{remark}
+Equation \eqref{eq:disk-first-vanish} does \emph{not} say that every individual eigenvalue branch
+has zero derivative.  At a multiple eigenvalue, a perturbation may split the
+cluster with derivatives whose sum is zero.  Smooth symmetric spectral
+functionals such as $Z_m$ record only the trace of the first-order block.
+\end{remark}
+
+The full multiplicity-safe Hadamard linearization is also far from complete at
+the disk.  Let $\Omega_t$ be a smooth deformation of the unit disk with normal
+speed $\rho(\theta)$.  If $E_\lambda$ is a Dirichlet eigenspace, first-order
+isospectrality requires the vanishing of the entire matrix
+\[
+\cM_\lambda(\rho)_{ab}
+=-\int_{\partial\D}\rho\,\partial_\nu u_a\,\partial_\nu u_b\dd s,
+\label{eq:hadamard-block}\tag{4.6}
+\]
+not merely its trace.
+
+\begin{proposition}[Infinite-dimensional Hadamard kernel at the disk]
+\label{prop:odd-kernel}
+If
+\[
+\rho(\theta+\pi)=-\rho(\theta),
+\label{eq:antipodal-odd}\tag{4.7}
+\]
+then
+\[
+\cM_\lambda(\rho)=0
+\tag{4.8}
+\]
+for every Dirichlet eigenvalue of the disk.  Hence the linearized isospectral
+kernel contains every smooth odd Fourier series
+\[
+\rho(\theta)=\sum_{k\geq0}
+\bigl(a_{2k+1}\cos((2k+1)\theta)
++b_{2k+1}\sin((2k+1)\theta)\bigr).
+\label{eq:odd-series}\tag{4.9}
+\]
+Only the $k=0$ part of \eqref{eq:odd-series} comes from translations.  Thus the
+linearized kernel is strictly larger than the Euclidean gauge.
+\end{proposition}
+
+\begin{proof}
+The disk eigenvalues are $j_{\ell,k}^2$.  For $\ell=0$ the eigenspace is
+one-dimensional and its normal trace is constant.  For $\ell\geq1$, the
+classical nonintersection of positive zeros of distinct integer-order Bessel
+functions implies that the eigenspace is
+\[
+\Span\{J_\ell(j_{\ell,k}r)\cos(\ell\theta),
+        J_\ell(j_{\ell,k}r)\sin(\ell\theta)\}.
+\]
+Up to a nonzero common constant, the boundary normal traces are
+$\cos(\ell\theta)$ and $\sin(\ell\theta)$.  Their pairwise products lie in
+\[
+\Span\{1,\cos(2\ell\theta),\sin(2\ell\theta)\}.
+\label{eq:disk-product-span}\tag{4.10}
+\]
+Every function satisfying \eqref{eq:antipodal-odd} is $L^2(S^1)$-orthogonal to all even
+Fourier modes, including the spaces in \eqref{eq:disk-product-span}.  Therefore every entry of
+\eqref{eq:hadamard-block} vanishes.  A translation by a vector $(a,b)$ has normal speed
+$a\cos\theta+b\sin\theta$; the modes of order $3,5,\ldots$ are non-rigid.
+\end{proof}
+
+\Status{\Proved}
+Proposition~\ref{prop:odd-kernel} rules out a tempting first step in a disk-based
+program: the full first-order spectral data do not identify only Euclidean
+motions.  This does not conflict with global spectral determination of the
+disk, which follows immediately from the spectrally determined area and
+perimeter and the equality case of the isoperimetric inequality.  It shows
+that any perturbative proof centered at the disk must use second and higher
+orders.  Ordering the branches cannot recover a first-order splitting
+when the entire matrix vanishes.
+
+\section{Quadratic power spectra and cubic bispectra}
+\label{sec:bispectrum}
+
+The degeneracy in Section~\ref{sec:linearization} suggests importing ideas from
+phase retrieval and invariant theory.  The unknown conformal factor is a
+harmonic function, hence an analytic Fourier signal.  Rotation acts diagonally
+on its modes.  Quadratic rotation invariants measure modal magnitudes; cubic
+resonances measure relative phases.  The Green-cycle moments produce exactly
+this hierarchy.
+
+For real harmonic functions on the disk, write
+\[
+\cH_0=\Span\{1\},\qquad
+\cH_n=\Span\{r^n\cos(n\theta),r^n\sin(n\theta)\},\quad n\geq1.
+\tag{5.1}
+\]
+Let $R_\alpha h=h\circ R_{-\alpha}$ denote rotation by $\alpha$.  The disk
+Green kernel is rotationally invariant, so
+\[
+Z_m(R_\alpha\varphi)=Z_m(\varphi).
+\label{eq:rotation-invariance}\tag{5.2}
+\]
+
+For $r\geq1$, differentiating the cycle formula gives the symmetric tensor
+\begin{align}
+D^rZ_m(0)[h_1,\ldots,h_r]
+=2^r\int_{\D^m}
+\prod_{a=1}^r\left(\sum_{j=1}^m h_a(x_j)\right)
+\prod_{j=1}^mG_\D(x_j,x_{j+1})
+\dd x_1\cdots\dd x_m.
+\label{eq:higher-derivatives}\tag{5.3}
+\end{align}
+In particular, let
+\[
+Q_m(h,k)=D^2Z_m(0)[h,k],
+\qquad
+C_m(h,k,\ell)=D^3Z_m(0)[h,k,\ell].
+\tag{5.4}
+\]
+
+\begin{theorem}[Rotational selection rules]
+\label{thm:selection}
+For every $m\geq2$:
+\begin{enumerate}
+\item The quadratic form $Q_m$ is positive definite on real
+      $C^\infty(\overline\D)$.
+\item The spaces $\cH_n$ are mutually $Q_m$-orthogonal.  On each $\cH_n$,
+      $Q_m$ is a positive scalar multiple of the Euclidean norm.  Thus there
+      are constants $c_{m,n}>0$ such that, for
+      \[
+      h_n=r^n(A_n\cos n\theta+B_n\sin n\theta),
+      \]
+      one has
+      \[
+      Q_m(h_n,h_n)=c_{m,n}(A_n^2+B_n^2).
+      \tag{5.5}
+      \]
+\item After complexification, $C_m$ vanishes on a triple of pure angular
+      modes unless their signed frequencies sum to zero.  For positive
+      frequencies $n_1,n_2,n_3$, a nonzero interaction is therefore possible
+      only when one frequency is the sum of the other two.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Formula \eqref{eq:higher-derivatives} with $r=2$ gives
+\[
+Q_m(h,h)=4\int_{\D^m}
+\left(\sum_{j=1}^m h(x_j)\right)^2
+\prod_{j=1}^mG_\D(x_j,x_{j+1})\dd x_1\cdots\dd x_m,
+\]
+which is positive for $h\neq0$ by the same Fubini argument as in
+Theorem~\ref{thm:convexity}.  This proves (i).
+
+Equation \eqref{eq:rotation-invariance} implies that $Q_m$ and $C_m$ are rotation-invariant.
+The real spaces $\cH_n$, $n\geq1$, are pairwise inequivalent irreducible
+representations of $SO(2)$.  Schur orthogonality gives
+$Q_m(\cH_n,\cH_k)=0$ for $n\neq k$, and the restriction to each $\cH_n$ is a
+scalar.  Positivity makes this scalar positive, proving (ii).
+
+For (iii), complexify and use modes $r^ne^{\pm in\theta}$.  Rotating a tensor
+entry of signed frequencies $\sigma_1n_1,\sigma_2n_2,\sigma_3n_3$ multiplies it
+by
+\[
+e^{i\alpha(\sigma_1n_1+\sigma_2n_2+\sigma_3n_3)}.
+\]
+Rotation invariance forces the entry to vanish unless the exponent is zero for
+all $\alpha$.  With three positive frequencies, this means that one equals the
+sum of the other two.
+\end{proof}
+
+
+\subsection{Endpoint equality does not separate Taylor orders}
+\label{subsec:endpoint-warning}
+
+There is a necessary logical correction to the naive phase-retrieval picture.
+For two fixed small functions $\varphi$ and $\psi$, the identities
+\[
+Z_m(\varphi)=Z_m(\psi),\qquad m\geq2,
+\]
+do \emph{not} imply equality of the quadratic terms, then of the cubic terms,
+and so on.  At one nonzero perturbation size, all homogeneous orders are
+summed together and may cancel.  The Taylor tensors become separately
+available only from a parametrized spectral germ, or from a blow-up sequence
+converging to the disk with remainders controlled at the relevant order.  Any
+local proof must therefore be quantitative; formal invariant theory at the
+origin is not enough.
+
+The next results extract the part of the quadratic germ that can be computed
+exactly and then explain what it implies for genuine endpoint isospectrality
+under a near-disk blow-up.
+
+\subsection{The meromorphic Hessian of the spectral determinant}
+\label{subsec:meromorphic-hessian}
+
+For $|z|<\lambda_1(\D)$, define
+\[
+\Phi(\varphi,z)
+=-\log\det\nolimits_2(I-zT_\varphi)
+=\sum_{m\geq2}\frac{z^m}{m}Z_m(\varphi).
+\]
+Here $\det_2$ is the Hilbert--Schmidt regularized determinant.  Put
+\[
+\mathcal R(z)=zG(I-zG)^{-1}.
+\]
+
+\begin{theorem}[Resolvent formula for the quadratic spectral germ]
+\label{thm:hessian-resolvent}
+For every real $h\in C^\infty(\overline\D)$,
+\begin{align*}
+\mathfrak H_h(z)
+&:=\frac14D_\varphi^2\Phi(0,z)[h,h]\\
+&=\Tr\!\left(M_{h^2}(zG)^2(I-zG)^{-1}\right)
+  +\Tr\!\left(M_h\mathcal R(z)M_h\mathcal R(z)\right).
+\end{align*}
+The right-hand side extends meromorphically to $\C$, with poles contained in
+the Dirichlet spectrum of the disk.  If $\lambda$ is a disk eigenvalue and
+$P_\lambda$ is the orthogonal projection onto its eigenspace, then the
+coefficient of $(\lambda-z)^{-2}$ in $\mathfrak H_h(z)$ is
+\[
+\lambda^2\|P_\lambda M_hP_\lambda\|_{\mathrm{HS}}^2.
+\]
+\end{theorem}
+
+\begin{proof}
+Differentiating the Green-cycle formula twice gives
+\begin{align*}
+Q_m(h,h)
+=4m\Bigg(&\Tr(M_{h^2}G^m)
+ +\sum_{r=1}^{m-1}\Tr(M_hG^rM_hG^{m-r})\Bigg).
+\end{align*}
+For $|z|<\lambda_1(\D)$, summing the first terms over $m$ gives
+\[
+\sum_{m\geq2}z^m\Tr(M_{h^2}G^m)
+=\Tr\!\left(M_{h^2}(zG)^2(I-zG)^{-1}\right),
+\]
+while writing $m=r+s$ in the second sum gives
+\[
+\sum_{r,s\geq1}z^{r+s}\Tr(M_hG^rM_hG^s)
+=\Tr\!\left(M_h\mathcal R(z)M_h\mathcal R(z)\right).
+\]
+The relevant products are trace class because $G$ is Hilbert--Schmidt.  This
+proves the formula and its meromorphic continuation.
+
+Near an eigenvalue $\lambda$,
+\[
+\mathcal R(z)
+=\frac{\lambda}{\lambda-z}P_\lambda
+ +\widehat{\mathcal R}_\lambda+O(\lambda-z)
+\]
+for a bounded operator $\widehat{\mathcal R}_\lambda$ on the complementary
+spectral subspace.  The first trace in the formula has at most a simple pole.
+The double pole in the second trace is
+\[
+\frac{\lambda^2}{(\lambda-z)^2}
+\Tr(M_hP_\lambda M_hP_\lambda)
+=\frac{\lambda^2}{(\lambda-z)^2}
+\|P_\lambda M_hP_\lambda\|_{\mathrm{HS}}^2,
+\]
+which proves the assertion.
+\end{proof}
+
+\subsection{Exact recovery of the even harmonic sector}
+\label{subsec:even-sector}
+
+Write a real harmonic function as
+\[
+h(r,\theta)=a_0+
+\sum_{n\geq1}r^n(A_n\cos n\theta+B_n\sin n\theta).
+\]
+Let $\lambda_{\ell,k}=j_{\ell,k}^2$, and for $\ell\geq1$ set
+\[
+\beta_{\ell,k}
+=\frac{\displaystyle\int_0^1r^{2\ell+1}
+J_\ell(j_{\ell,k}r)^2\dd r}
+{\displaystyle\int_0^1rJ_\ell(j_{\ell,k}r)^2\dd r}>0.
+\]
+
+\begin{theorem}[Maximal poles hear exactly the even modes]
+\label{thm:even-mode-recovery}
+Assume $a_0=0$.  On the two-dimensional eigenspace of
+$\lambda_{\ell,k}$, $\ell\geq1$, one has, in the normalized cosine--sine
+basis,
+\[
+P_{\ell,k}M_hP_{\ell,k}
+=\frac{\beta_{\ell,k}}2
+\begin{pmatrix}
+ A_{2\ell}&B_{2\ell}\\
+ B_{2\ell}&-A_{2\ell}
+\end{pmatrix}.
+\]
+Consequently, the coefficient of $(\lambda_{\ell,k}-z)^{-2}$ in
+$\mathfrak H_h(z)$ is
+\[
+\frac{\lambda_{\ell,k}^2\beta_{\ell,k}^2}{2}
+\bigl(A_{2\ell}^2+B_{2\ell}^2\bigr).
+\]
+In particular, the complete family of double-pole coefficients determines
+$A_{2\ell}^2+B_{2\ell}^2$ for every $\ell\geq1$, and all double poles vanish
+if and only if
+\[
+h(-z)=-h(z).
+\]
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+u_c=C_{\ell,k}J_\ell(j_{\ell,k}r)\cos(\ell\theta),
+\qquad
+u_s=C_{\ell,k}J_\ell(j_{\ell,k}r)\sin(\ell\theta)
+\]
+be an orthonormal basis of the eigenspace.  Products of the angular factors
+belong to
+\[
+\Span\{1,\cos(2\ell\theta),\sin(2\ell\theta)\},
+\]
+so only the constant and $2\ell$-th Fourier modes of $h$ contribute to the
+compressed multiplication operator.  Since $a_0=0$, direct integration gives
+\begin{align*}
+\langle hu_c,u_c\rangle
+ &=\frac{\beta_{\ell,k}}2A_{2\ell},&
+\langle hu_s,u_s\rangle
+ &=-\frac{\beta_{\ell,k}}2A_{2\ell},\\
+\langle hu_c,u_s\rangle
+ &=\frac{\beta_{\ell,k}}2B_{2\ell}.
+\end{align*}
+Thus
+\[
+\|P_{\ell,k}M_hP_{\ell,k}\|_{\mathrm{HS}}^2
+=\frac{\beta_{\ell,k}^2}{2}
+(A_{2\ell}^2+B_{2\ell}^2),
+\]
+and Theorem~\ref{thm:hessian-resolvent} gives the pole formula.  The positive
+numbers $\beta_{\ell,k}$ show that all double poles vanish precisely when all
+even Fourier coefficients vanish.  Together with $a_0=0$, this is equivalent
+to antipodal oddness.
+\end{proof}
+
+\begin{remark}
+This theorem is stronger than the abstract positivity statement in
+Theorem~\ref{thm:selection}: no comparison of the sequences $c_{m,n}$ is
+needed for the even sector.  The angular frequency $2\ell$ is labeled by the
+pole at the $\ell$-th Bessel eigenspace, and the radial factor is strictly
+positive.
+\end{remark}
+
+\subsection{The odd sector is an explicit simple-residue problem}
+\label{subsec:odd-residues}
+
+Theorem~\ref{thm:even-mode-recovery} also identifies the precise information
+that is still missing at quadratic order.  Put
+\[
+G_\lambda^\perp=(I-P_\lambda)G(I-P_\lambda),
+\qquad
+\widehat{\mathcal R}_\lambda
+=-P_\lambda+
+\lambda G_\lambda^\perp(I-\lambda G_\lambda^\perp)^{-1}.
+\]
+Expanding the formula in Theorem~\ref{thm:hessian-resolvent} one order further
+shows that the coefficient of $(\lambda-z)^{-1}$, after the double pole is
+removed, is
+\[
+\lambda\Tr(P_\lambda M_{h^2})
++2\lambda\Tr(P_\lambda M_h
+\widehat{\mathcal R}_\lambda M_h).
+\]
+For antipodally odd $h$, the double poles vanish, so these simple residues are
+the entire polar part of the quadratic determinant germ.  In the Bessel
+basis, they are explicit convergent sums of squared matrix elements
+\[
+\bigl|\langle r^ne^{in\theta}\phi_{\ell,k},
+\phi_{\ell+n,k'}\rangle\bigr|^2
+\]
+with rational weights in the disk eigenvalues.
+
+\subsection{Radial eigenvalue Hessians and Lommel rational functions}
+\label{subsec:radial-hessian}
+
+The simple residues become considerably more explicit at the radial disk
+eigenvalues $j_{0,k}^2$.  The following calculation is made on the fixed-area
+slice, so the first harmonic appears as the exact disk-automorphism kernel.
+
+For a harmonic function $h$ with $h(0)=0$, put
+\[
+\mathfrak a(h)=\frac1\pi\int_\D h^2\dd x,
+\qquad
+\widehat Q_m(h)=Q_m(h,h)-4mZ_m(0)\mathfrak a(h).
+\]
+The correction is forced by area normalization.  Indeed, if
+$\varphi_t=th+t^2k/2+o(t^2)$ and
+$\int_\D e^{2\varphi_t}\dd x=\pi$, then
+$k(0)=-2\mathfrak a(h)$, while
+$DZ_m(0)[k]=2mZ_m(0)k(0)$.  Thus $\widehat Q_m(h)$ is the actual second
+variation of $Z_m$ along any fixed-area conformal path with initial velocity
+$h$.
+
+Define the corresponding corrected determinant Hessian by
+\[
+\widehat{\mathfrak H}_h(z)
+=\frac14\sum_{m\geq2}\frac{z^m}{m}\widehat Q_m(h).
+\]
+
+\begin{lemma}[Simple poles hear simple eigenvalue Hessians]
+\label{lem:simple-pole-hessian}
+Let $\lambda(t)$ be a simple Dirichlet eigenvalue branch along such a
+fixed-area path, with $\lambda(0)=\lambda$ and $\dot\lambda(0)=0$.  Then the
+contribution of this branch to the principal part of
+$\widehat{\mathfrak H}_h(z)$ at $z=\lambda$ is
+\[
+-\frac{\ddot\lambda(0)}{4(\lambda-z)}.
+\]
+Consequently, equality of all corrected quadratic moments determines the
+second variation of every simple disk eigenvalue.
+\end{lemma}
+
+\begin{proof}
+Write $\mu(t)=\lambda(t)^{-1}$.  The contribution of this reciprocal
+eigenvalue to the regularized determinant is
+\[
+-\log(1-z\mu(t))-z\mu(t).
+\]
+Since $\dot\mu(0)=0$, its second derivative is
+\[
+\ddot\mu(0)\left(\frac{z}{1-z/\lambda}-z\right)
+=-\ddot\lambda(0)\frac{z^2}{\lambda^2(\lambda-z)}.
+\]
+The coefficient of $(\lambda-z)^{-1}$ is $-\ddot\lambda(0)$.  Dividing by
+four gives the stated principal part.
+\end{proof}
+
+\begin{theorem}[Area-normalized Hessian of a radial eigenvalue]
+\label{thm:radial-hessian}
+Let $f_t$ be a $C^2$ family of smooth univalent maps near $\overline\D$ with
+$f_0(z)=z$ and $|f_t(\D)|=\pi$.  Suppose
+\[
+\log|f_t'(z)|=t h(z)+O(t^2),
+\qquad
+h(z)=\Re\sum_{n\geq1}a_nz^n.
+\]
+Let $\lambda_{0,k}(t)$ be the simple Dirichlet eigenvalue branch issuing from
+$\lambda_{0,k}(0)=j_{0,k}^2$.  Then
+\[
+\ddot\lambda_{0,k}(0)
+=2j_{0,k}^2
+\sum_{n\geq1}\frac{|a_n|^2}{(n+1)^2}
+\left(
+1+j_{0,k}\frac{J_n'(j_{0,k})}{J_n(j_{0,k})}
+\right).
+\]
+The coefficient of $|a_1|^2$ is zero.
+\end{theorem}
+
+\begin{proof}
+Choose the holomorphic function
+$H(z)=\sum_{n\geq1}a_nz^n$ with $\Re H=h$.  Since
+$\dot f_0'=H$, a harmless translation gives
+\[
+\dot f_0(z)=\sum_{n\geq1}\frac{a_n}{n+1}z^{n+1}.
+\]
+Thus the first normal speed of the boundary is
+\[
+\rho(\theta)=\Re\sum_{n\geq1}\frac{a_n}{n+1}e^{in\theta}.
+\]
+Write the boundary as a normal graph
+\[
+r=1+t\rho(\theta)+\frac{t^2}{2}\sigma(\theta)+o(t^2).
+\]
+The fixed-area condition gives
+\[
+\int_0^{2\pi}(\sigma+\rho^2)\dd\theta=0.
+\]
+
+Put $\kappa=j_{0,k}$ and $u(r)=J_0(\kappa r)$.  Write
+$u_t=u+tu_1+t^2u_2/2+o(t^2)$ and
+$\lambda_{0,k}(t)=\kappa^2+t^2\lambda_2/2+o(t^2)$; the first eigenvalue
+variation vanishes because $\rho$ has zero mean.  The first correction solves
+\[
+(-\Delta-\kappa^2)u_1=0,
+\qquad
+u_1|_{r=1}=-\rho\,u_r(1),
+\]
+and hence
+\[
+ u_1(r,\theta)
+=-u_r(1)\Re\sum_{n\geq1}
+\frac{a_n}{n+1}
+\frac{J_n(\kappa r)}{J_n(\kappa)}e^{in\theta}.
+\]
+Bourget's theorem ensures $J_n(\kappa)\neq0$ for $n\geq1$
+\cite[\S15.28]{Watson1944}.
+
+Expanding the Dirichlet condition to second order gives
+\[
+ u_2(1,\theta)
+=-2\rho\,\partial_ru_1(1,\theta)
+ -\sigma u_r(1)-\rho^2u_{rr}(1).
+\]
+Green's identity applied to
+$(-\Delta-\kappa^2)u_2=\lambda_2u$ yields
+\[
+\lambda_2\int_\D u^2\dd x
+=u_r(1)\int_0^{2\pi}u_2(1,\theta)\dd\theta.
+\]
+Since $u_{rr}(1)=-u_r(1)$ and
+$\int\sigma=-\int\rho^2$, this becomes
+\[
+\lambda_2
+=\frac{u_r(1)}{\int_\D u^2}
+\left(
+-2\int_0^{2\pi}\rho\,\partial_ru_1(1,\theta)\dd\theta
++2u_r(1)\int_0^{2\pi}\rho^2\dd\theta
+\right).
+\]
+Fourier orthogonality now diagonalizes the expression.  Finally,
+\[
+\int_\D J_0(\kappa r)^2\dd x=\pi J_1(\kappa)^2,
+\qquad
+u_r(1)=-\kappa J_1(\kappa),
+\]
+which gives the stated formula.  At a zero of $J_0$,
+$\kappa J_1'(\kappa)/J_1(\kappa)=-1$, so the $n=1$ coefficient vanishes.
+\end{proof}
+
+The coefficients in Theorem~\ref{thm:radial-hessian} are rational functions of
+$j_{0,k}^2$.  Define polynomials
+\[
+p_0(x)=1,
+\qquad p_1(x)=2,
+\qquad
+p_m(x)=2m p_{m-1}(x)-x p_{m-2}(x),
+\]
+so explicitly
+\[
+p_m(x)=
+\sum_{r=0}^{\lfloor m/2\rfloor}
+(-1)^r2^{m-2r}
+\frac{(m-r)!^2}{r!^2(m-2r)!}x^r.
+\]
+Bessel recurrence gives, at $\kappa=j_{0,k}$,
+\[
+J_n(\kappa)
+=\kappa^{1-n}p_{n-1}(\kappa^2)J_1(\kappa).
+\]
+Hence, with
+\[
+\gamma_n(x)
+=\frac{1}{(n+1)^2}
+\left(n+1-\frac{p_n(x)}{p_{n-1}(x)}\right),
+\]
+one has
+\[
+\gamma_n(j_{0,k}^2)
+=\frac{1}{(n+1)^2}
+\left(1+j_{0,k}\frac{J_n'(j_{0,k})}{J_n(j_{0,k})}\right).
+\]
+
+\begin{lemma}[A separating family of odd Lommel quotients]
+\label{lem:lommel-separation}
+The rational functions
+\[
+\gamma_3,\gamma_5,\gamma_7,\ldots
+\]
+are linearly independent.  More precisely, if $c_1,\ldots,c_N\in\R$ and
+\[
+\sum_{r=1}^Nc_r\gamma_{2r+1}(j_{0,k}^2)=0
+\qquad\text{for every }k\geq1,
+\]
+then $c_1=\cdots=c_N=0$.
+\end{lemma}
+
+\begin{proof}
+Set $q_r=p_{2r}$.  We first record that $q_r$ has $r$ simple positive zeros
+and that its largest zero $\xi_r$ satisfies
+\[
+\xi_1<\xi_2<\cdots.
+\]
+For this, let $K_N$ be the $N\times N$ Jacobi matrix with zero diagonal and
+\[
+(K_N)_{m,m+1}=(K_N)_{m+1,m}
+=\frac{1}{2\sqrt{(m+1)(m+2)}},
+\qquad 0\leq m\leq N-2.
+\]
+More precisely, the three-term recurrence gives
+\[
+\det(yI-K_m)=\frac{y^m}{2^m m!}\,p_m(y^{-2}).
+\]
+It follows that $q_r(x)=0$ if and only if $y=x^{-1/2}$ is a positive
+eigenvalue of $K_{2r}$.  The matrix is irreducible, its spectrum is simple and
+symmetric about zero, and it has no zero eigenvalue in even dimension.  This
+proves the first assertion about the zeros.
+
+After permuting even and odd indices,
+\[
+K_{2r}=\begin{pmatrix}0&B_r\\B_r^*&0\end{pmatrix},
+\]
+where $B_r$ is an invertible lower bidiagonal matrix with positive diagonal and
+subdiagonal.  Thus
+\[
+\xi_r=\|B_r^{-1}\|^2.
+\]
+Moreover,
+\[
+B_{r+1}
+=\begin{pmatrix}B_r&0\\b_re_r^*&d_r\end{pmatrix},
+\qquad b_r,d_r>0.
+\]
+After conjugating by diagonal sign matrices, $B_r^{-1}$ has strictly positive
+entries on and below the diagonal.  Perron--Frobenius applied to
+$(B_r^{-1})^*B_r^{-1}$ therefore gives a maximizing vector $v$ for which the
+last component of $B_r^{-1}v$ is nonzero.  The block inverse formula then gives
+\[
+\|B_{r+1}^{-1}(v,0)\|^2
+=\|B_r^{-1}v\|^2
+ +\frac{b_r^2}{d_r^2}
+   |e_r^*B_r^{-1}v|^2
+>\|B_r^{-1}\|^2.
+\]
+Hence $\xi_{r+1}>\xi_r$.
+
+The denominator of $\gamma_{2r+1}$ is $q_r$.  Its numerator does not vanish at
+a zero of $q_r$, because two consecutive polynomials $p_{2r}$ and
+$p_{2r+1}$ cannot have a common zero: the recurrence would propagate such a
+zero backward to $p_0$.  Therefore $\gamma_{2r+1}$ has a genuine pole at
+$\xi_r$, while every earlier function
+$\gamma_3,\ldots,\gamma_{2r-1}$ is regular there because all of its poles are
+at most $\xi_{r-1}$.
+
+A finite linear combination in the statement is a rational function and
+vanishes at the unbounded sequence $j_{0,k}^2$, none of which is a pole by
+Bourget's theorem.  It is therefore identically zero.  Looking at the pole
+$\xi_N$ forces $c_N=0$, and descending induction gives all the remaining
+coefficients.
+\end{proof}
+
+\begin{theorem}[Band-limited quadratic power-spectrum recovery]
+\label{thm:bandlimited-power}
+Let
+\[
+h=\Re\sum_{n=2}^Na_nz^n,
+\qquad
+\widetilde h=\Re\sum_{n=2}^N\widetilde a_nz^n.
+\]
+If
+\[
+\widehat Q_m(h)=\widehat Q_m(\widetilde h)
+\qquad\text{for every }m\geq2,
+\]
+then
+\[
+|a_n|=|\widetilde a_n|
+\qquad(2\leq n\leq N).
+\]
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:even-mode-recovery} gives equality of the even magnitudes.
+Lemma~\ref{lem:simple-pole-hessian} gives equality of the second variations
+of every simple radial eigenvalue branch.  Applying
+Theorem~\ref{thm:radial-hessian} and subtracting the already equal even terms
+gives
+\[
+\sum_{\substack{3\leq n\leq N\\ n\ \mathrm{odd}}}
+\bigl(|a_n|^2-|\widetilde a_n|^2\bigr)
+\gamma_n(j_{0,k}^2)=0
+\qquad(k\geq1).
+\]
+Lemma~\ref{lem:lommel-separation} forces every coefficient to vanish.
+\end{proof}
+
+\begin{problem}[Uniform odd-tail recovery]
+\label{prob:odd-residue}
+Extend Theorem~\ref{thm:bandlimited-power} from harmonic polynomials to smooth
+or analytic harmonic functions, with a coercive estimate uniform in the
+Fourier cutoff.  Equivalently, prove quantitative injectivity of the infinite
+matrix
+\[
+\bigl(\gamma_{2r+1}(j_{0,k}^2)\bigr)_{k,r\geq1}
+\]
+on a weighted sequence space, modulo the first harmonic.
+\end{problem}
+
+The finite-band quadratic problem is therefore solved exactly.  The remaining
+issue is not algebraic injectivity at any fixed cutoff, but loss of control as
+the cutoff tends to infinity.
+
+\subsection{An audible cubic tensor with nonvanishing resonances}
+\label{subsec:perimeter-cubic}
+
+Area and perimeter provide an especially simple cubic invariant.  For a
+harmonic function $\eta$ with $\eta(0)=0$, define its area-normalized perimeter
+by
+\[
+\mathcal P(\eta)
+=\left(\frac{\pi}{\int_\D e^{2\eta}\dd x}\right)^{1/2}
+\int_{\partial\D}e^\eta\dd s.
+\]
+For conformal factors this is spectrally determined.
+
+\begin{proposition}[Quadratic and cubic perimeter tensors]
+\label{prop:perimeter-tensors}
+On harmonic directions with zero constant term,
+\begin{align*}
+D^2\mathcal P(0)[h_1,h_2]
+&=\int_{\partial\D}h_1h_2\dd s
+ -4\int_\D h_1h_2\dd x,\\
+D^3\mathcal P(0)[h_1,h_2,h_3]
+&=\int_{\partial\D}h_1h_2h_3\dd s
+ -8\int_\D h_1h_2h_3\dd x.
+\end{align*}
+After complexification,
+\[
+D^3\mathcal P(0)[z^j,z^k,\overline z^{\,j+k}]
+=2\pi\frac{j+k-3}{j+k+1}.
+\]
+In particular, every additive resonance among frequencies at least two has a
+nonzero coefficient.
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+A(\eta)=\int_\D e^{2\eta}\dd x,
+\qquad
+B(\eta)=\int_{\partial\D}e^\eta\dd s.
+\]
+On zero-constant harmonic directions, $DA(0)=DB(0)=0$.  Differentiating
+$\mathcal P=(\pi/A)^{1/2}B$ twice and three times gives the displayed formulas.
+For the resonant complex modes,
+\[
+\int_{\partial\D}z^jz^k\overline z^{\,j+k}\dd s=2\pi,
+\qquad
+\int_\D z^jz^k\overline z^{\,j+k}\dd x
+=\frac{\pi}{j+k+1},
+\]
+which proves the last assertion.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:perimeter-tensors} proves resonant nonvanishing for one
+audible cubic tensor.  It does not by itself recover each bispectral product
+from one endpoint domain: the scalar cubic term is a sum over all resonances,
+and higher Taylor orders may cancel it.  One still needs enough independent
+spectral functionals, together with the order-separation argument emphasized
+in Subsection~\ref{subsec:endpoint-warning}.
+\end{remark}
+
+\subsection{What the pole calculation gives for actual isospectral pairs}
+\label{subsec:blowup-pairs}
+
+\begin{theorem}[Even-mode agreement in a near-disk isospectral blow-up]
+\label{thm:blowup-even}
+Let $\varepsilon_\nu\downarrow0$.  Suppose $\varphi_\nu$ and $\psi_\nu$ are
+smooth real harmonic functions which are logarithmic derivative moduli of
+smooth univalent maps on $\overline\D$.  Assume that
+\[
+\int_\D e^{2\varphi_\nu}\dd x
+=\int_\D e^{2\psi_\nu}\dd x=\pi,
+\qquad
+\Spec(T_{\varphi_\nu})=\Spec(T_{\psi_\nu}),
+\]
+and, in $C^2(\overline\D)$,
+\[
+\varphi_\nu=\varepsilon_\nu h+\varepsilon_\nu^2r+o(\varepsilon_\nu^2),
+\qquad
+\psi_\nu=\varepsilon_\nu\widetilde h
++\varepsilon_\nu^2\widetilde r+o(\varepsilon_\nu^2),
+\]
+where $h,\widetilde h,r,\widetilde r$ are harmonic.  Then
+\[
+\widehat Q_m(h)=\widehat Q_m(\widetilde h)
+\qquad(m\geq2).
+\]
+If
+\[
+h=\Re\sum_{n\geq1}a_nz^n,
+\qquad
+\widetilde h=\Re\sum_{n\geq1}\widetilde a_nz^n,
+\]
+then
+\[
+|a_{2\ell}|=|\widetilde a_{2\ell}|
+\qquad(\ell\geq1),
+\]
+and equality of the audible perimeters gives
+\[
+\sum_{n\geq1}\frac{n-1}{n+1}|a_n|^2
+=
+\sum_{n\geq1}\frac{n-1}{n+1}|\widetilde a_n|^2.
+\]
+\end{theorem}
+
+\begin{proof}
+Area normalization and the mean-value property first give
+$h(0)=\widetilde h(0)=0$.  Expanding the area to second order yields
+\[
+r(0)=-\mathfrak a(h),
+\qquad
+\widetilde r(0)=-\mathfrak a(\widetilde h).
+\]
+Since $DZ_m(0)[u]=2mZ_m(0)u(0)$ for harmonic $u$, Taylor expansion gives
+\begin{align*}
+Z_m(\varphi_\nu)
+&=Z_m(0)+\frac{\varepsilon_\nu^2}{2}
+\widehat Q_m(h)+o(\varepsilon_\nu^2),\\
+Z_m(\psi_\nu)
+&=Z_m(0)+\frac{\varepsilon_\nu^2}{2}
+\widehat Q_m(\widetilde h)+o(\varepsilon_\nu^2).
+\end{align*}
+Exact isospectrality therefore gives equality of the corrected quadratic
+forms.
+
+The generating function of the correction term is
+\[
+\mathfrak a(h)\sum_{m\geq2}z^mZ_m(0)
+=\mathfrak a(h)\Tr\!\left((zG)^2(I-zG)^{-1}\right),
+\]
+which has only simple poles.  Hence the double poles of the corrected Hessian
+are exactly those in Theorem~\ref{thm:even-mode-recovery}.  Equality of the
+corrected quadratic forms for every $m$ implies equality of their meromorphic
+generating functions and therefore equality of all double-pole coefficients,
+which gives $|a_{2\ell}|=|\widetilde a_{2\ell}|$.
+
+Finally, for $h=\Re\sum a_nz^n$,
+\[
+\int_\D h^2\dd x
+=\frac\pi2\sum_{n\geq1}\frac{|a_n|^2}{n+1},
+\qquad
+\int_{\partial\D}h^2\dd s
+=\pi\sum_{n\geq1}|a_n|^2.
+\]
+The second-order expansion of perimeter on the fixed-area slice is therefore
+\[
+\frac\pi2\sum_{n\geq1}\frac{n-1}{n+1}|a_n|^2.
+\]
+The Dirichlet spectrum determines perimeter, so the two expressions agree.
+\end{proof}
+
+\begin{corollary}[Band-limited endpoint blow-ups]
+\label{cor:bandlimited-blowup}
+Under the hypotheses of Theorem~\ref{thm:blowup-even}, assume in addition that
+$h$ and $\widetilde h$ are harmonic polynomials of degree at most $N$.  After
+removing their first-harmonic disk-automorphism components, one has
+\[
+|a_n|=|\widetilde a_n|
+\qquad(2\leq n\leq N).
+\]
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:blowup-even} gives
+$\widehat Q_m(h)=\widehat Q_m(\widetilde h)$ for every $m\geq2$.  The exact
+disk-automorphism calculation shows that $\widehat Q_m$ vanishes on
+$\cH_1$, and rotational orthogonality eliminates cross terms between
+$\cH_1$ and the higher modes.  We may therefore discard the first harmonics
+and apply Theorem~\ref{thm:bandlimited-power}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:blowup-even} is deliberately a blow-up statement.  It does
+not assert that the spectrum of one fixed nearby domain exposes its quadratic
+Taylor coefficient.  It is the controlled limit that separates the orders.
+\end{remark}
+
+\subsection{Second-order tangent rigidity at the disk}
+\label{subsec:tangent-rigidity}
+
+The audible area and perimeter already give a useful consistency check on an
+isospectral deformation through the disk.
+
+\begin{proposition}[Only disk-automorphism tangents survive]
+\label{prop:path-tangent}
+Let
+\[
+\varphi_t=th+\frac{t^2}{2}k+o(t^2)
+\]
+be a $C^2$ family of smooth harmonic conformal factors with $\varphi_0=0$.
+Assume that every associated domain has the Dirichlet spectrum of the unit
+disk.  Then
+\[
+h\in\cH_1.
+\]
+Thus, in any local slice eliminating the $\Aut(\D)$ freedom, one has
+$\dot\varphi_0=0$.
+\end{proposition}
+
+\begin{proof}
+Write $h=\Re\sum_{n\geq1}a_nz^n$; the first variations of area and perimeter
+force $h(0)=0$.  Since
+\[
+|\Omega_t|=\int_\D e^{2\varphi_t}\dd x,
+\qquad
+|\partial\Omega_t|=\int_{\partial\D}e^{\varphi_t}\dd s,
+\]
+the vanishing of their second derivatives gives
+\[
+2\pi k(0)+2\pi\sum_{n\geq1}\frac{|a_n|^2}{n+1}=0
+\]
+and
+\[
+2\pi k(0)+\pi\sum_{n\geq1}|a_n|^2=0.
+\]
+Subtracting yields
+\[
+\sum_{n\geq1}\frac{n-1}{n+1}|a_n|^2=0.
+\]
+Every summand is nonnegative and vanishes only for $n=1$, so $h\in\cH_1$.
+\end{proof}
+
+\begin{remark}[Exact gauge check]
+For $a\in\C$, the disk automorphisms
+\[
+\psi_t(z)=\frac{z-ta}{1-t\overline a z}
+\]
+satisfy
+\[
+\log|\psi_t'(z)|
+=2t\Re(\overline a z)
++t^2\bigl(-|a|^2+\Re(\overline a^{\,2}z^2)\bigr)+O(t^3).
+\]
+Their weighted operators all represent the same disk.  Differentiating this
+identity gives the exact coefficient
+\[
+Q_m(\Re(a_1z),\Re(a_1z))
+=mZ_m(0)|a_1|^2.
+\]
+Thus the first harmonic is not merely an accidental kernel: its nonlinear
+correction is precisely the disk-reparametrization gauge.
+\end{remark}
+
+Suppose
+\[
+\varphi(r,\theta)=a_0+
+\Re\sum_{n\geq1}a_nr^ne^{in\theta}.
+\tag{5.6}
+\]
+The quadratic terms in all $Z_m$ have the form
+\[
+\sum_{n\geq0}c_{m,n}|a_n|^2,
+\label{eq:power-spectrum}\tag{5.7}
+\]
+while the cubic terms are linear combinations of resonant quantities of the
+form
+\[
+\Re\bigl(d_{m;j,k}a_ja_k\overline{a_{j+k}}\bigr).
+\label{eq:bispectrum-form}\tag{5.8}
+\]
+The coefficients $d_{m;j,k}$ are explicit Green-kernel integrals.  Formula
+\eqref{eq:power-spectrum} is the power spectrum; \eqref{eq:bispectrum-form} is the bispectral interaction.
+This terminology is not merely an analogy: the following elementary phase
+retrieval fact explains why the cubic resonance is the correct object.
+
+\begin{lemma}[Abstract bispectrum recovery]
+\label{lem:bispectrum}
+Let $a_1,\ldots,a_N$ and $b_1,\ldots,b_N$ be nonzero complex numbers.  Suppose
+\[
+|a_n|=|b_n|\quad(1\leq n\leq N)
+\label{eq:bispectrum-magnitudes}\tag{5.9}
+\]
+and
+\[
+a_ja_k\overline{a_{j+k}}
+=b_jb_k\overline{b_{j+k}}
+\quad\text{whenever }j,k\geq1,
+\quad j+k\leq N.
+\label{eq:bispectrum-products}\tag{5.10}
+\]
+Then there is $\alpha\in\R$ such that
+\[
+b_n=e^{in\alpha}a_n
+\qquad(1\leq n\leq N).
+\tag{5.11}
+\]
+If only reflection-invariant real parts of the quantities in \eqref{eq:bispectrum-products} are
+available, complex conjugation is an unavoidable additional ambiguity, and
+further discrete ambiguities must be excluded.
+\end{lemma}
+
+\begin{proof}
+Set $r_n=b_n/a_n$.  By \eqref{eq:bispectrum-magnitudes}, $|r_n|=1$, and \eqref{eq:bispectrum-products} gives
+$r_{j+k}=r_jr_k$.  Taking $j=1$ and proceeding inductively gives
+$r_n=r_1^n$.  Write $r_1=e^{i\alpha}$.
+\end{proof}
+
+Lemma~\ref{lem:bispectrum} uses $a_1\ne0$ in its induction.  On the
+slice with the first harmonic removed a separate argument is needed
+even for finite bands.  For example, with just modes $2$ and $3$
+there is no additive resonance among the active frequencies.  The
+magnitudes and cubic products then leave the relative phase
+$3\arg a_2-2\arg a_3$ undetermined up to reflection.  Higher-order
+invariants may be needed for such supports.
+
+\begin{conjecture}[Green-cycle phase retrieval]
+\label{conj:phase-retrieval}
+After quotienting the natural $\Aut(\D)$ action and Euclidean congruences, the
+map
+\[
+\varphi\longmapsto \bigl(Z_m(e^{2\varphi})\bigr)_{m\geq2}
+\tag{5.12}
+\]
+is locally orbit-separating on sufficiently small smooth harmonic functions.
+Equivalently, two sufficiently small log-harmonic conformal weights with all
+Green-cycle moments equal differ only by the geometric gauge and possibly
+reflection.
+\end{conjecture}
+
+A route to Conjecture~\ref{conj:phase-retrieval} has three distinct parts.
+
+\begin{enumerate}
+\item \textbf{Uniform quadratic recovery.}  The maximal poles recover every
+      even magnitude, and Theorem~\ref{thm:bandlimited-power} recovers all
+      remaining magnitudes at every finite cutoff.  Prove the uniform
+      infinite-tail estimate in Problem~\ref{prob:odd-residue}.
+\item \textbf{Resonant phase recovery.}  Proposition~\ref{prop:perimeter-tensors}
+      supplies a nonzero coefficient for every additive resonance on the
+      normalized slice.  Prove that a sufficiently rich family of spectral
+      tensors separates the corresponding real bispectral products and
+      recovers relative phases modulo rotation and reflection.
+\item \textbf{Order separation and tame tail control.}  Convert the homogeneous
+      invariant hierarchy into endpoint injectivity.  Theorem~\ref{thm:blowup-even}
+      performs this passage at quadratic order for a convergent blow-up, but a
+      full theorem needs estimates uniform in angular frequency and control of
+      cancellations between successive orders.
+\end{enumerate}
+
+\Status{\Open}
+The quadratic power spectrum is now completely recovered at every finite
+Fourier cutoff by Theorem~\ref{thm:bandlimited-power}, and
+Theorem~\ref{thm:blowup-even} shows directly how its maximal-pole part survives
+the passage from a formal germ to normalized near-disk endpoint pairs.
+Proposition~\ref{prop:perimeter-tensors} also proves that the basic additive
+cubic resonances do not vanish.  The unresolved local steps are uniform
+infinite-tail recovery, separation of the individual resonant products from
+scalar spectral functionals, and a tame nonlinear argument preventing
+cancellation between Taylor orders.
+
+\section{A finite-dimensional theorem and an explicit computation target}
+\label{sec:finite}
+
+The Green-cycle formulation admits a rigorous finite-dimensional reduction
+away from singular symmetric points.  Let $V\subset C^\infty(\overline\D)$ be
+a finite-dimensional space of harmonic functions chosen as a local slice for
+the geometric gauge, and choose integers $m_1,\ldots,m_M\geq2$.  Define
+\[
+\mathcal F(\varphi)
+=\bigl(Z_{m_1}(e^{2\varphi}),\ldots,Z_{m_M}(e^{2\varphi})\bigr).
+\label{eq:finite-map}\tag{6.1}
+\]
+
+\begin{proposition}[Finite-model rank criterion]
+\label{prop:rank}
+Let $\varphi_0\in V$ correspond to a univalent conformal map.  If
+\[
+D\mathcal F(\varphi_0)\colon V\longrightarrow\R^M
+\tag{6.2}
+\]
+is injective, then $\varphi_0$ is locally determined within $V$ by the finite
+set of spectral zeta values appearing in \eqref{eq:finite-map}.  In particular, it is
+locally determined within $V$ by the complete Dirichlet spectrum.
+\end{proposition}
+
+\begin{proof}
+Choose $\dim V$ components of \eqref{eq:finite-map} whose differentials form an
+invertible square matrix.  The inverse function theorem gives local
+injectivity of those components on $V$.
+\end{proof}
+
+At the disk, Proposition~\ref{prop:disk-moment-blind} makes
+$D\mathcal F(0)=0$ on every normalized nonconstant harmonic space, so the rank
+criterion cannot begin there.  The correct disk computation is nonlinear.
+For the band-limited model
+\[
+V_N=\bigoplus_{n=2}^N\cH_n,
+\tag{6.3}
+\]
+the area-normalized quadratic forms separate magnitudes by
+Theorem~\ref{thm:bandlimited-power}.  In fact, for each fixed $N$
+some finite set of moment orders suffices at the quadratic level.
+By rotational invariance these forms are linear in the vector
+$(|a_n|^2)_{n=2}^N$.  Any real vector is the difference of two
+nonnegative vectors, hence of two such power spectra.  The theorem
+therefore gives a trivial common kernel, so finitely many rows span
+the dual.  It gives neither a bound on the required orders nor a
+uniform lower singular-value estimate.
+
+The remaining finite-dimensional questions concern the choice and
+conditioning of these rows, the values of the resonant coefficients
+$d_{m;j,k}$, and whether a finite collection of invariant polynomials
+separates generic $O(2)$-orbits.  Even generic separation would leave
+exceptional Fourier supports to analyze.
+
+A useful spectral expansion is available.  If
+$\{\phi_{\ell,k}^{\pm}\}$ denotes the disk Bessel eigenbasis, then the
+coefficients in \eqref{eq:higher-derivatives} become convergent sums of products of matrix
+elements
+\[
+\langle M_{r^ne^{in\theta}}\phi_{\ell,k},
+        \phi_{\ell+n,k'}\rangle
+\tag{6.4}
+\]
+weighted by powers of Bessel zeros.  Angular momentum conservation is then
+literal.  These one-dimensional Bessel integrals permit symbolic or
+interval calculations of individual entries.  Numerical rank at a fixed
+cutoff does not give the tail bounds in Problem~\ref{prob:odd-residue}.
+
+\section{Two structural warnings and a reusable proof architecture}
+\label{sec:warnings}
+
+\subsection{Positive diagonal congruence is not rigid}
+
+It is tempting to forget the special Green and log-harmonic structure and hope
+for an abstract theorem saying that a positive kernel is determined by the
+spectrum of its positive diagonal congruence.  Even in dimension two this is
+false.
+
+\begin{proposition}[A finite-dimensional obstruction]
+\label{prop:matrix-obstruction}
+Let
+\[
+K=\begin{pmatrix}a&c\\c&b\end{pmatrix},
+\qquad a,b>0,\qquad ab>c^2,
+\]
+with $a\neq b$, and set
+\[
+D=\operatorname{diag}\!\left(\sqrt{b/a},\sqrt{a/b}\right).
+\]
+Then $K$ and $DKD$ are isospectral although $D\neq I$.
+\end{proposition}
+
+\begin{proof}
+If $P$ is the coordinate-swap matrix, then
+\[
+DKD=\begin{pmatrix}b&c\\c&a\end{pmatrix}=PKP.
+\]
+Thus the two matrices are orthogonally conjugate.
+\end{proof}
+
+The infinite-dimensional problem can therefore be solved only by exploiting
+features absent from a general positive matrix: the fixed disk Green
+resolvent, harmonicity of $\log q$, univalence, and the compatibility of all
+poles and all nonlinear orders.
+
+\subsection{What the new Schiffer counterexamples change}
+
+The recent Schiffer counterexamples remove one possible shortcut.
+Colbrook--Stepaniants obtain a real-analytic noncircular simply connected
+domain by reducing the overdetermined problem to a cubic equation on the fixed
+disk and validating a zero in a weighted disk-polynomial coefficient algebra
+\cite{ColbrookStepaniants2026}.  Their proof uses positive product
+linearization, an explicit inverse on a compatible range, a finite numerical
+center, and monotone estimates for the infinite tail.  Cao-Labora--de Dios
+Pont obtain infinitely many examples by introducing a relaxed real symmetry
+parameter and proving a bifurcation branch whose size is uniform in that
+parameter \cite{CaoLaboraDeDiosPont2026}.
+
+These results have two opposite implications here.  Negatively, no argument
+may reduce the unknown part of Dirichlet spectral rigidity to the assertion
+that one Schiffer-type overdetermined frequency forces a disk.  Positively,
+their proof architectures are well adapted to the explicit coefficient
+problems isolated above.  A rigorous computer-assisted local proof could:
+\begin{enumerate}
+\item express the odd simple residues and resonant Green-cycle tensors in a
+      disk-polynomial Banach algebra;
+\item construct a finite-dimensional left inverse after fixing the geometric
+      gauge;
+\item prove an a posteriori contraction or coercive estimate with monotone tail
+      bounds;
+\item certify either local injectivity or an exact nontrivial branch satisfying
+      the full determinant identity.
+\end{enumerate}
+The last phrase is essential.  Matching one overdetermined frequency, or any
+finite set of Dirichlet eigenvalues, is not a counterexample.  One must certify
+an identity of regularized spectral determinants, equivalently all eigenvalues
+with multiplicity.
+
+\section{Why several imported approaches stop short}
+\label{sec:obstructions}
+
+The conformal Green-cycle route is not asserted to dominate the established
+program.  It is useful partly because it makes the information deficit in
+several other approaches precise.
+
+\subsection{Wave trace and marked billiard data}
+
+For an isolated nondegenerate periodic billiard trajectory, wave invariants can
+encode boundary jets at its reflection points.  This powers the strongest
+analytic and symmetric rigidity results.  For a general smooth table, however,
+the spectrum gives the singularities of one scalar trace, not a labeled list of
+periodic trajectories.  Distinct orbit contributions can cancel, even to high
+finite order \cite{KovalVig2024}.  A global proof must either prevent such
+cancellation, recover labels by another invariant, or avoid periodic-orbit
+labeling.  The Green-cycle moments take the third option, at the cost of a new
+operator-moment injectivity problem.
+
+\subsection{Boundary control and missing residues}
+
+Full boundary spectral data include the boundary normal traces of the
+Dirichlet eigenfunctions and determine a compact Riemannian manifold with
+boundary under standard hypotheses \cite{BelishevKurylev1992,KKL2001}.  The
+eigenvalue list alone omits these residues.  Completeness results for boundary
+traces \cite{HanHassellHezariZelditch2015} do not reconstruct the traces from
+the eigenvalues.  In the disk model, this loss appears in \eqref{eq:first-variation-eigenbasis}: scalar
+moments see diagonal averages, not multiplication-operator matrix elements.
+
+\subsection{Quasiconformal comparison}
+
+A diffeomorphism between two domains pulls the Laplacian back to an anisotropic
+elliptic operator.  In two dimensions the associated coefficient matrix often
+has determinant one, hence reciprocal eigenvalues pointwise.  Unless the map
+is conformal, one principal direction expands while the other contracts.
+There is therefore no general Loewner ordering of the quadratic forms and no
+obvious eigenvalue monotonicity forcing conformality.  This blocks a direct
+``deform every domain toward the disk without increasing eigenvalues''
+argument.
+
+\subsection{Brownian loops and heat content}
+
+The heat trace can be interpreted through killed Brownian loops, and
+\eqref{eq:green-cycle} is a Green-loop occupation moment.  This gives positivity and
+convexity, but the ordinary trace averages over basepoints and paths.  It does
+not provide the labeled exit distributions or boundary hitting data that
+would determine the domain by probabilistic tomography.  The unresolved step
+is again separation of the weight from scalar loop averages.
+
+\subsection{Smooth transplantation}
+
+Polygonal transplantation provides an exact infinite-dimensional intertwining
+certificate.  Rounding corners preserves neither the interface reflection
+rules nor the complete spectrum.  A smooth counterexample would require a
+curved tile construction satisfying all boundary jet compatibility conditions,
+or a different exact unitary mechanism \cite{GWW1992,BCDS1994}.  In the
+present language, a counterexample in the simply connected class would be a
+pair $q_1,q_2\in\cQ$, not related by \eqref{eq:aut-action}, for which $T_{q_1}$ and
+$T_{q_2}$ are unitarily equivalent.  This is an exact operator-algebraic target
+and may be more tractable than matching finitely many numerically computed
+eigenvalues.
+
+\section{Multiply connected domains}
+\label{sec:multiply}
+
+The heat expansion determines the Euler characteristic of a smooth planar
+domain, hence the number of boundary components once connectedness is assumed.
+It does not determine the conformal modulus.  For a doubly connected domain,
+one may uniformize by an annulus
+\[
+A_r=\{r<|z|<1\},
+\]
+and obtain the same weighted problem
+\[
+-\Delta_{A_r}v=\lambda qv,
+\qquad q=|f'|^2,
+\tag{8.1}
+\]
+with $\log q$ harmonic.  The Green-cycle formula and strict log-affine
+convexity remain valid for fixed $r$, because the Dirichlet Green kernel is
+positive on every connected reference domain.  The inverse problem now has two
+layers:
+\begin{enumerate}
+\item recover the conformal modulus $r$ (or the higher connectivity moduli),
+\item recover the log-harmonic weight modulo the automorphism group of the
+      reference domain.
+\end{enumerate}
+Equality of the first heat coefficients does not settle (i).  Thus the
+simply connected Green-moment problem is the cleanest initial test, not a
+formal reduction of all topologies to one fixed operator.
+
+\section{Proposed research program}
+\label{sec:program}
+
+The meromorphic Hessian calculation changes the order of attack.
+
+\subsection*{Step 1: make the Lommel separation uniform}
+
+Theorem~\ref{thm:bandlimited-power} solves the quadratic magnitude problem at
+every fixed cutoff.  The next task is to estimate the inverse of
+\[
+\bigl(\gamma_{2r+1}(j_{0,k}^2)\bigr)_{1\leq k,r\leq N}
+\]
+as $N\to\infty$, or to replace this square block by a better weighted sampling
+scheme.  One needs bounds compatible with analytic or $C^\infty$ Fourier
+decay.  Mere nonvanishing of each finite determinant is insufficient.
+
+\subsection*{Step 2: separate the resonant phase graph}
+
+Proposition~\ref{prop:perimeter-tensors} shows that every additive resonance
+$j+k=\ell$ among modes at least two occurs with a nonzero coefficient in an
+audible cubic tensor.  Compute enough additional Green-cycle coefficients to
+separate the individual real bispectral products.  Prove that the resulting
+resonance hypergraph recovers generic phases up to rotation and reflection; if
+real cubic data leave a discrete ambiguity, identify the first higher-order
+cycle that removes it.
+
+\subsection*{Step 3: build the correct normalized slice}
+
+Fix area exactly and choose a smooth local slice for the $\Aut(\D)$ action,
+for instance by normalizing the first coefficients of the Riemann map.  The
+area correction in Theorem~\ref{thm:blowup-even} must be built into the
+nonlinear map; otherwise constant second-order terms contaminate the spectral
+Hessian.  Euclidean congruences and reflection should be quotiented
+explicitly.
+
+\subsection*{Step 4: import a disk-polynomial coefficient algebra}
+
+Adapt the positive disk-polynomial algebra and a posteriori tail strategy of
+\cite{ColbrookStepaniants2026}.  The target is not a single cubic equation but
+the map consisting of selected simple residues and resonant determinant
+coefficients.  Prove uniform multiplication, resolvent, and truncation bounds
+in a weighted analytic norm.  Certified numerics may locate the finite block,
+but the proof must include the infinite tail.
+
+\subsection*{Step 5: prove a nonlinear blow-up stability theorem}
+
+Seek an estimate of the form
+\[
+\inf_{\gamma\in\mathcal G}
+\|\varphi_1-\gamma\cdot\varphi_2\|_{X}
+\leq C\,\|\mathcal I(\varphi_1)-\mathcal I(\varphi_2)\|_{Y},
+\]
+where $\mathcal I$ is a weighted collection of determinant coefficients and
+$\mathcal G$ is the geometric gauge.  A contradiction argument should first
+use Theorem~\ref{thm:blowup-even} to identify the even leading profile, then
+the odd residue estimate, and finally the resonant tensors.  Analytic
+majorants or a Nash--Moser scheme may be needed if the inverse loses angular
+derivatives.
+
+\subsection*{Step 6: globalize only after local isolation}
+
+Osgood--Phillips--Sarnak compactness \cite{OPS1989} can prevent escape of a
+smooth isospectral family, but compactness is not uniqueness.  Uniform local
+isolation on a compact isospectral class would imply finiteness, not a
+one-point fiber.  A separate continuation or branch-separation argument would
+still be required.  Multiply connected conformal moduli add another layer and
+should be postponed until the fixed-disk problem is settled.
+
+\subsection*{Parallel counterexample test}
+
+Search for a non-geometric identity
+\[
+\det\nolimits_2(I-zT_{q_1})
+=\det\nolimits_2(I-zT_{q_2})
+\qquad(z\in\C)
+\]
+inside high-symmetry analytic conformal families.  The new Schiffer
+constructions make such a search less implausible, but Proposition
+\ref{prop:matrix-obstruction} warns that finite matrix analogues may produce
+spurious mechanisms not compatible with a disk Green operator.  An exact
+counterexample requires a certified infinite determinant identity or an
+explicit unitary intertwiner, not numerical agreement of a long finite
+spectral window.
+
+\begin{thebibliography}{99}
+
+\bibitem{BCDS1994}
+P.~Buser, J.~Conway, P.~Doyle, and K.-D.~Semmler,
+\emph{Some planar isospectral domains},
+Internat. Math. Res. Notices (1994), no.~9, 391--400.
+
+\bibitem{BeceanuHongKwonLim2026}
+M.~Beceanu, J.~Hong, H.-K.~Kwon, and M.~Lim,
+\emph{The eigenvalue problem for the Laplacian via conformal mapping and the
+Gohberg--Sigal theory},
+Potential Anal. 64 (2026), article 48,
+\href{https://doi.org/10.1007/s11118-026-10283-y}{doi:10.1007/s11118-026-10283-y}.
+
+\bibitem{BelishevKurylev1992}
+M.~I.~Belishev and Y.~V.~Kurylev,
+\emph{To the reconstruction of a Riemannian manifold via its spectral data
+(BC-method)},
+Comm. Partial Differential Equations 17 (1992), 767--804.
+
+\bibitem{Boulard2026}
+V.~Boulard,
+\emph{Generic failure of uniform separation in planar Dirichlet spectra},
+preprint (2026),
+\href{https://arxiv.org/abs/2607.26224}{arXiv:2607.26224}.
+
+\bibitem{BurenkovGoldshteinUkhlov2015}
+V.~Burenkov, V.~Gol'dshtein, and A.~Ukhlov,
+\emph{Conformal spectral stability estimates for the Dirichlet Laplacian},
+Math. Nachr. 288 (2015), no.~16, 1822--1833,
+\href{https://doi.org/10.1002/mana.201400253}{doi:10.1002/mana.201400253}.
+
+\bibitem{CaoLaboraDeDiosPont2026}
+G.~Cao-Labora and J.~de Dios Pont,
+\emph{Counterexamples to Schiffer's conjecture},
+preprint (2026),
+\href{https://arxiv.org/abs/2608.05114}{arXiv:2608.05114}.
+
+\bibitem{ColbrookStepaniants2026}
+M.~J.~Colbrook and G.~Stepaniants,
+\emph{A computer-assisted counterexample to the planar Pompeiu and Schiffer
+conjectures},
+preprint (2026),
+\href{https://arxiv.org/abs/2608.01579}{arXiv:2608.01579}.
+
+\bibitem{GWW1992}
+C.~Gordon, D.~Webb, and S.~Wolpert,
+\emph{Isospectral plane domains and surfaces via Riemannian orbifolds},
+Invent. Math. 110 (1992), 1--22.
+
+\bibitem{HanHassellHezariZelditch2015}
+X.~Han, A.~Hassell, H.~Hezari, and S.~Zelditch,
+\emph{Completeness of boundary traces of eigenfunctions},
+Proc. Lond. Math. Soc. (3) 111 (2015), no.~3, 749--773.
+
+\bibitem{HZ2022}
+H.~Hezari and S.~Zelditch,
+\emph{One can hear the shape of ellipses of small eccentricity},
+Ann. of Math. (2) 196 (2022), no.~3, 1083--1134.
+
+\bibitem{HZ2023}
+H.~Hezari and S.~Zelditch,
+\emph{Centrally symmetric analytic plane domains are spectrally determined in
+this class},
+Trans. Amer. Math. Soc. 376 (2023), no.~11, 7521--7553.
+
+\bibitem{KKL2001}
+A.~Katchalov, Y.~Kurylev, and M.~Lassas,
+\emph{Inverse Boundary Spectral Problems},
+Chapman \& Hall/CRC, 2001.
+
+\bibitem{Koval2026}
+I.~Koval,
+\emph{Local strong Birkhoff conjecture and local spectral uniqueness of almost
+every ellipse},
+Invent. Math. 244 (2026), 221--298.
+
+\bibitem{KovalVig2024}
+M.~Koval and A.~Vig,
+\emph{Silent orbits and cancellations in the wave trace},
+preprint (2024),
+\href{https://arxiv.org/abs/2408.09238}{arXiv:2408.09238}.
+
+\bibitem{LaugesenMorpurgo1998}
+R.~S.~Laugesen and C.~Morpurgo,
+\emph{Extremals for eigenvalues of Laplacians under conformal mapping},
+J. Funct. Anal. 155 (1998), no.~1, 64--108.
+
+\bibitem{LuRowlett2016}
+Z.~Lu and J.~Rowlett,
+\emph{One can hear the corners of a drum},
+Bull. Lond. Math. Soc. 48 (2016), no.~1, 85--93.
+
+\bibitem{OPS1989}
+B.~Osgood, R.~Phillips, and P.~Sarnak,
+\emph{Compact isospectral sets of plane domains},
+Ann. of Math. (2) 129 (1989), no.~2, 293--362.
+
+\bibitem{Watson1944}
+G.~N.~Watson,
+\emph{A Treatise on the Theory of Bessel Functions},
+2nd ed., Cambridge University Press, 1944.
+
+\bibitem{Watanabe2002}
+K.~Watanabe,
+\emph{Plane domains which are spectrally determined II},
+J. Inequal. Appl. 7 (2002), no.~1, 25--47.
+
+\bibitem{Zelditch2009}
+S.~Zelditch,
+\emph{Inverse spectral problem for analytic domains, II:
+$\mathbb Z_2$-symmetric domains},
+Ann. of Math. (2) 170 (2009), no.~1, 205--269.
+
+\end{thebibliography}
+
+\end{document}

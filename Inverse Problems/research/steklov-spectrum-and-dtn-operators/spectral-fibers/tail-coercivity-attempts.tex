@@ -1,0 +1,771 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{attempt}[theorem]{Attempt}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status: #1.}\ }
+
+\title{Spectral tail coercivity at an explicit planar Steklov weight:\\
+exact finite-level obstructions and the remaining infinite problem}
+\author{}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note attacks the unresolved Fourier-tail step for the explicit geometric
+weight
+\[
+ a_*(\theta)=10+2\cos2\theta+2\cos4\theta-2\sin4\theta.
+\]
+The desired conclusion would say that equality of the full spectral data at
+\(a_*\) forces all Fourier modes outside \(\{0,\pm2,\pm4\}\) to vanish.
+No such conclusion is proved here.
+
+The strongest result is instead a sharp obstruction to every finite-level
+version of that strategy.  For each \(M\), explicit real directions of
+frequencies \(8m-4\), \(1\leq m\leq M\), make the Jacobian of
+\((Z_1,\ldots,Z_M)\) lower triangular with strictly positive diagonal.
+Consequently, through \(a_*\) and in every nonzero anti-periodic tail
+direction, there is a nontrivial real-analytic curve of positive geometric
+weights on which \(Z_1,\ldots,Z_M\) are exactly constant.  An additional
+high even mode gives the same conclusion while also fixing the spectral
+perimeter.  Thus no function of finitely many zeta invariants and the
+perimeter---linear, nonlinear, sum-of-squares, or otherwise---can force the
+Fourier cutoff.  In particular, no nonzero finite affine combination of
+these invariants can have a local minimum at \(a_*\).
+
+The coercive inequality of Jollivet--Sharafutdinov is then tested at the
+target.  It provides absolute Sobolev control of \(a^m\), but its right-hand
+side at \(a_*\) is strictly positive and it has no relative remainder based
+at \(a_*\); it therefore gives a bound, not tail vanishing.  Squared residual
+functionals made from the full zeta sequence are quadratically degenerate in
+every anti-periodic direction.  The exact surviving problem is an infinite
+compatibility and tame-growth question: every finite subsystem of the
+second-order correction equations is solvable, and the zeta-only system has
+a unique formal triangular solution, but no estimate shows that the formal
+Fourier series is a smooth function.  This is the first unjustified
+implication in the full-sequence route.
+\end{abstract}
+
+\section{Scope and status discipline}
+
+The path-sum formula,
+the geometricity proof for \(a_*\), and the exact finite-cutoff uniqueness
+theorem are taken from the companion files
+\texttt{finite-fourier-models.tex} and
+\texttt{invariant-algebra-attempts.tex}.  The half-turn kernel and the
+previous four-zeta correction are taken from
+\texttt{local-rigidity-attempts.tex}.  The present note extends the latter
+correction from four zeta invariants to an arbitrary finite number, gives
+directions and diagonal entries in closed form, and incorporates perimeter.
+
+The labels used below are literal.  \emph{Proved} means that the stated
+hypotheses close the argument.  \emph{Reference input} identifies a theorem
+used from a primary source.  \emph{Conditional} names the additional
+regularity needed for an infinite series.  \emph{Formal} means coefficientwise
+algebra without convergence.  \emph{Refuted} means that an explicit family
+contradicts the proposed mechanism.  \emph{Gap} identifies the first missing
+implication; it is not presented as a theorem.
+
+\section{Path sums and the target}
+
+Use the Fourier convention
+\[
+ \widehat a_k=\frac1{2\pi}\int_0^{2\pi}
+ a(\theta)e^{-ik\theta}\,d\theta,
+ \qquad D=-i\frac d{d\theta},\qquad \Lambda=|D|,
+\]
+and let
+\begin{equation}\label{eq:Zm}
+ Z_m(a)=\operatorname{Tr}\bigl((a\Lambda)^{2m}-(aD)^{2m}\bigr).
+\end{equation}
+For a real trigonometric polynomial, the exact ordered path formula is
+\begin{equation}\label{eq:path}
+ Z_m(a)=\sum_{j_1+\cdots+j_{2m}=0}
+ N_m(j_1,\ldots,j_{2m})
+ \widehat a_{j_1}\cdots\widehat a_{j_{2m}},
+\end{equation}
+where, for \(s_0=0\) and \(s_r=j_1+\cdots+j_r\),
+\begin{equation}\label{eq:N}
+ N_m(j_1,\ldots,j_{2m})
+ =\sum_{n\in\mathbb Z}
+ \left(\prod_{r=0}^{2m-1}|n+s_r|
+       -\prod_{r=0}^{2m-1}(n+s_r)\right).
+\end{equation}
+The sum over \(n\) is finite.  Formula \eqref{eq:path} is therefore a
+polynomial identity on every finite Fourier space; all differentiations in
+Sections~\ref{sec:triangular}--\ref{sec:finite-curves} are purely finite.
+
+Write
+\begin{equation}\label{eq:target}
+ a_*(\theta)=10+e^{2i\theta}+e^{-2i\theta}
+ +(1+i)e^{4i\theta}+(1-i)e^{-4i\theta},
+ \qquad \beta=1+i.
+\end{equation}
+Thus
+\begin{equation}\label{eq:support}
+ \supp\widehat a_*\subset\{0,\pm2,\pm4\},
+ \qquad \widehat a_{*,4}=\beta,
+ \qquad \widehat a_{*,-4}=\overline\beta.
+\end{equation}
+The companion Wiener-algebra argument proves that \(a_*\) is a geometric
+weight and, more quantitatively, that the normalized outer derivative with
+boundary modulus \(a_*^{-1}\) has strictly positive real part on the closed
+disk.  This property persists under sufficiently small finite-Fourier
+perturbations: the logarithm and its harmonic conjugate depend continuously
+in the Wiener algebra, so the positive-real-part margin remains strict.
+We use this open geometric neighborhood below.
+
+We also use one exact gauge fact proved in
+\texttt{invariant-algebra-attempts.tex}: if a real Laurent-polynomial
+weight of degree at least two is carried to another Laurent-polynomial weight
+by the boundary action of a disk automorphism, then that automorphism is a
+rotation.  A nonrotation creates a finite pole that cannot cancel.  Rotations
+preserve the Fourier support indices.  Hence any trigonometric-polynomial
+weight below with a nonzero odd Fourier part is not conformally gauge-equivalent
+to \(a_*\).  Allowing the orientation-reversing boundary reflection does not
+change this conclusion, since reflection also preserves Fourier parity and
+the set of support indices.
+
+Two elementary symmetries will be used repeatedly.  If
+\(R_\pi a(\theta)=a(\theta+\pi)\), then
+\begin{equation}\label{eq:translation-invariance}
+ Z_m(R_\pi a)=Z_m(a),
+ \qquad
+ L(R_\pi a)=L(a),
+ \qquad
+ L(a)=\int_0^{2\pi}a(\theta)^{-1}\,d\theta.
+\end{equation}
+The target and every even-frequency correction below are fixed by
+\(R_\pi\); every odd-frequency function changes sign.
+
+\section{An exact triangular family for all finite zeta cutoffs}
+\label{sec:triangular}
+
+The key observation is that the maximal target frequency \(4\) produces a
+new pivot at each path length.
+
+\begin{lemma}[Cyclic invariance and positivity of the extreme path]
+\label{lem:extreme-path}
+For \(m\geq1\), put
+\begin{equation}\label{eq:Km}
+ K_m=4(2m-1)=8m-4
+\end{equation}
+and
+\begin{equation}\label{eq:Nm}
+ \mathcal N_m=
+ \sum_{n\in\mathbb Z}
+ \left(
+ \prod_{\ell=0}^{2m-1}|n+4\ell|
+ -\prod_{\ell=0}^{2m-1}(n+4\ell)
+ \right).
+\end{equation}
+Then \(\mathcal N_m\) is a finite positive integer.  Every cyclic rotation
+of the ordered path
+\[
+ (K_m,-4,\ldots,-4)
+\]
+has path coefficient \(\mathcal N_m\).
+\end{lemma}
+
+\begin{proof}
+The vertices of the displayed closed path, with its starting vertex omitted
+at the end, are
+\[
+ 0,K_m,K_m-4,\ldots,4.
+\]
+After reversing their order, this is the translate of
+\(0,4,8,\ldots,4(2m-1)\), so the integer translation \(n\mapsto n+K_m\)
+in \eqref{eq:N} gives \eqref{eq:Nm}.  A cyclic rotation merely changes the
+chosen starting vertex of the same closed path.  Its vertex set is translated
+and cyclically permuted, and the sum over all \(n\in\mathbb Z\) is unchanged.
+
+Every summand in \eqref{eq:Nm} is nonnegative: it is zero when the signed
+product is nonnegative and twice the absolute value when the signed product
+is negative.  Only finitely many are nonzero, since all \(2m\) factors have
+the same sign outside a bounded interval and their product then has positive
+sign.  At \(n=-1\), exactly the first factor is negative, so that summand is
+strictly positive.  Hence \(\mathcal N_m>0\).
+\end{proof}
+
+Define a real trigonometric direction \(h_m\) by
+\begin{equation}\label{eq:hm}
+ \widehat h_m(K_m)=\beta^{2m-1},\qquad
+ \widehat h_m(-K_m)=\overline\beta^{\,2m-1},
+ \qquad \widehat h_m(k)=0\quad(k\ne\pm K_m).
+\end{equation}
+
+\begin{theorem}[Lower-triangular zeta Jacobian]
+\label{thm:triangular}
+For all \(j,m\geq1\),
+\begin{equation}\label{eq:zero-above}
+ m>j\quad\Longrightarrow\quad dZ_j(a_*)[h_m]=0,
+\end{equation}
+while
+\begin{equation}\label{eq:diagonal}
+ dZ_m(a_*)[h_m]
+ =4m\,\mathcal N_m\,|\beta|^{4m-2}>0.
+\end{equation}
+Consequently, for every \(M\), the matrix
+\begin{equation}\label{eq:matrix}
+ \bigl(dZ_j(a_*)[h_m]\bigr)_{1\leq j,m\leq M}
+\end{equation}
+is lower triangular and invertible.  In particular,
+\(dZ_1(a_*),\ldots,dZ_M(a_*)\) are linearly independent continuous
+functionals even after restriction to trigonometric polynomials.
+\end{theorem}
+
+\begin{proof}
+Differentiate the finite polynomial \eqref{eq:path}.  A contributing term to
+\(dZ_j(a_*)[h_m]\) has one increment equal to \(K_m\) or \(-K_m\), while
+the other \(2j-1\) increments lie in \(\{0,\pm2,\pm4\}\).  Their absolute
+sum is at most \(4(2j-1)\).  If \(m>j\), then
+\(K_m=4(2m-1)>4(2j-1)\), so the increments cannot sum to zero.  This proves
+\eqref{eq:zero-above}.
+
+On the diagonal, cancellation of a \(+K_m\) increment requires the other
+\(2m-1\) increments to sum to \(-4(2m-1)\).  Since each is at least \(-4\),
+every one must equal \(-4\).  Thus the only positive-frequency extreme paths
+are the \(2m\) cyclic placements of
+\((K_m,-4,\ldots,-4)\).  By Lemma~\ref{lem:extreme-path}, their total
+contribution is
+\[
+2m\,\mathcal N_m\,
+ \widehat h_m(K_m)(\widehat a_{*,-4})^{2m-1}
+ =2m\,\mathcal N_m\,|\beta|^{4m-2}.
+\]
+The conjugate paths with one \(-K_m\) and \(2m-1\) copies of \(+4\) give
+the same real number.  Their sum is \eqref{eq:diagonal}.  The determinant of
+\eqref{eq:matrix} is the product of these positive diagonal entries.
+Linear independence of the differentials follows by duality.
+\end{proof}
+
+\status{Proved, exact and noncomputational} No symbolic enumeration is hidden
+in Theorem~\ref{thm:triangular}.  Its only inputs are the finite path formula,
+the target support bound, and the single explicitly positive path coefficient
+\(\mathcal N_m\).
+
+\begin{remark}[Why the pivot frequency is forced]
+The largest amount that \(2m-1\) target increments can cancel is
+\(4(2m-1)\).  Choosing exactly this frequency makes the balancing path
+unique and exposes a diagonal coefficient with a fixed sign.  Choosing a
+larger frequency would annihilate row \(m\) as well; choosing a smaller one
+would mix many target paths and lose the immediate sign certificate.
+\end{remark}
+
+\section{Exact finite-level tail curves}
+\label{sec:finite-curves}
+
+Call \(b\) anti-periodic if
+\begin{equation}\label{eq:anti}
+ b(\theta+\pi)=-b(\theta),
+\end{equation}
+equivalently, if its Fourier support consists of odd integers.
+
+\begin{theorem}[Every finite zeta segment admits geometric tail curves]
+\label{thm:finite-zeta-curve}
+Fix \(M\geq1\) and a nonzero real anti-periodic trigonometric polynomial
+\(b\).  There are \(\varepsilon>0\) and unique real-analytic functions
+\(p_1,\ldots,p_M:(-\varepsilon,\varepsilon)\to\R\), with
+\begin{equation}\label{eq:p-even}
+ p_m(0)=p_m'(0)=0,
+\end{equation}
+such that
+\begin{equation}\label{eq:curve-zeta}
+ a(t)=a_*+t b+\sum_{m=1}^Mp_m(t)h_m
+\end{equation}
+satisfies
+\begin{equation}\label{eq:zeta-fixed}
+ Z_j(a(t))=Z_j(a_*)\qquad(1\leq j\leq M)
+\end{equation}
+for \(|t|<\varepsilon\).  After decreasing \(\varepsilon\), all the weights
+\(a(t)\) are positive and geometric.  For every nonzero \(t\), the odd
+Fourier part \(tb\) is nonzero, so \(a(t)\) is not supported in
+\(\{0,\pm2,\pm4\}\) and is not conformally gauge-equivalent to \(a_*\).
+\end{theorem}
+
+\begin{proof}
+Apply the real-analytic finite-dimensional implicit function theorem to
+\[
+ F_j(p,t)=Z_j\left(a_*+tb+\sum_{m=1}^Mp_mh_m\right)-Z_j(a_*),
+ \qquad 1\leq j\leq M.
+\]
+The derivative in \(p\) at \((0,0)\) is the invertible matrix
+\eqref{eq:matrix}.  This gives the unique analytic correction.
+
+Every \(h_m\) and \(a_*\) is half-turn-periodic, whereas \(b\) is
+anti-periodic.  Translation by \(\pi\) and \eqref{eq:translation-invariance}
+give \(F(p,t)=F(p,-t)\).  Uniqueness in the implicit function theorem gives
+\(p(t)=p(-t)\), proving \eqref{eq:p-even}.  Positivity and the strict
+Wiener-algebra geometricity criterion recorded after \eqref{eq:support} are
+open conditions.  Finally, an even-frequency correction cannot cancel the
+nonzero odd-frequency term \(tb\).  The finite-Laurent gauge fact recorded
+above then excludes gauge equivalence to \(a_*\).
+\end{proof}
+
+The perimeter is itself spectral and must be included in a genuine
+isospectral argument.  It does not rescue a finite segment.
+
+\begin{lemma}[A perimeter pivot invisible to finitely many zetas]
+\label{lem:perimeter-pivot}
+For every \(M\geq1\), there is an even integer
+\(K_0>4(2M-1)\) and a real direction \(h_0\), supported at
+\(\{\pm K_0\}\), such that
+\begin{equation}\label{eq:h0}
+ dZ_j(a_*)[h_0]=0\quad(1\leq j\leq M),
+ \qquad dL(a_*)[h_0]\ne0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put \(q=a_*^{-2}\).  It is real and half-turn-periodic.  It has infinitely
+many nonzero Fourier coefficients.  Indeed, if it were a Laurent polynomial,
+then the identity \(a_*^2q=1\) on \(\T\) would be an identity in the Laurent
+polynomial ring \(\C[z,z^{-1}]\).  This would make \(a_*^2\) a unit.  The
+only units are \(cz^k\), whereas \(a_*\) has several nonzero Fourier
+coefficients.  This is impossible.
+
+All nonzero coefficients of \(q\) occur at even frequencies.  Choose an
+even \(K_0>4(2M-1)\) with \(\widehat q_{K_0}\ne0\), and set
+\[
+ \widehat h_0(K_0)=\widehat q_{K_0},\qquad
+ \widehat h_0(-K_0)=\overline{\widehat q_{K_0}}.
+\]
+The support argument in the first paragraph of the proof of
+Theorem~\ref{thm:triangular} gives \(dZ_j(a_*)[h_0]=0\) for \(j\leq M\).
+On the other hand,
+\[
+ dL(a_*)[h_0]=-
+ \int_0^{2\pi}h_0a_*^{-2}\,d\theta
+ =-4\pi|\widehat q_{K_0}|^2\ne0.
+\]
+\end{proof}
+
+\begin{theorem}[Finite tail curves with perimeter fixed]
+\label{thm:perimeter-curve}
+Under the hypotheses of Theorem~\ref{thm:finite-zeta-curve}, there are
+real-analytic even functions \(p_0,\ldots,p_M=O(t^2)\) such that
+\begin{equation}\label{eq:perimeter-curve}
+ \widetilde a(t)=a_*+tb+\sum_{m=0}^Mp_m(t)h_m
+\end{equation}
+is positive and geometric for small \(t\), has a nonzero odd Fourier tail
+for \(t\ne0\), is not gauge-equivalent to \(a_*\), and satisfies
+\begin{equation}\label{eq:all-finite-fixed}
+ L(\widetilde a(t))=L(a_*),\qquad
+ Z_j(\widetilde a(t))=Z_j(a_*)\quad(1\leq j\leq M).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use the implicit function theorem for the \(M+1\) functions
+\((L,Z_1,\ldots,Z_M)\) and the \(M+1\) parameters multiplying
+\((h_0,h_1,\ldots,h_M)\).  By Lemma~\ref{lem:perimeter-pivot} and
+Theorem~\ref{thm:triangular}, the Jacobian has block form
+\[
+ \begin{pmatrix}
+ dL[h_0]&*\\
+ 0&\bigl(dZ_j[h_m]\bigr)_{1\leq j,m\leq M}
+ \end{pmatrix}
+\]
+and is invertible.  Translation by \(\pi\) again makes the correction even
+in \(t\).  Positivity, geometricity, and persistence of the odd part follow
+as in Theorem~\ref{thm:finite-zeta-curve}.
+\end{proof}
+
+\begin{corollary}[No finite spectral functional forces the cutoff]
+\label{cor:no-finite-functional}
+Let \(\Phi\) be any function, with no regularity assumption, whose value at
+a weight depends only on \(L,Z_1,\ldots,Z_M\).  Equality
+\(\Phi(a)=\Phi(a_*)\) cannot force
+\(\supp\widehat a\subset\{0,\pm2,\pm4\}\), even locally among positive
+geometric trigonometric-polynomial weights and even after quotienting by the
+conformal gauge.
+\end{corollary}
+
+\begin{proof}
+The curve \eqref{eq:perimeter-curve} has exactly the same arguments of
+\(\Phi\) as \(a_*\), but has a nonzero odd Fourier part for \(t\ne0\).
+\end{proof}
+
+This includes finite polynomial combinations, maxima, convex functions,
+semialgebraic sum-of-squares certificates, and any use of a nonconsecutive
+finite set of zeta invariants: take \(M\) to be the largest index appearing.
+The obstruction is equality of the full finite data vector, not merely a
+failure of one proposed inequality.
+
+\begin{corollary}[No nontrivial finite affine coercive combination]
+\label{cor:no-affine}
+If \((\lambda_0,\lambda_1,\ldots,\lambda_M)\ne0\), then
+\begin{equation}\label{eq:affine-functional}
+ \lambda_0\bigl(L(a)-L(a_*)\bigr)
+ +\sum_{m=1}^M\lambda_m\bigl(Z_m(a)-Z_m(a_*)\bigr)
+\end{equation}
+does not have a local maximum or minimum at \(a_*\).  In particular, it
+cannot be nonnegative in a neighborhood of \(a_*\) with equality at the
+target.
+\end{corollary}
+
+\begin{proof}
+The block-invertible Jacobian in the proof of
+Theorem~\ref{thm:perimeter-curve} shows that the functionals
+\[
+ dL(a_*),\quad dZ_1(a_*),\quad\ldots,\quad dZ_M(a_*)
+\]
+are linearly independent.  Therefore
+the differential of \eqref{eq:affine-functional} is nonzero.  A differentiable
+functional with a local extremum must have zero differential.
+\end{proof}
+
+\status{Refuted} Every route based on finitely many zeta values, including a
+finite nonnegative or sum-of-squares combination, fails at the exact target.
+The result does \emph{not} construct an isospectral curve: the remaining
+infinitely many zeta invariants are allowed to vary.
+
+\section{Testing the Jollivet--Sharafutdinov coercive inequality}
+\label{sec:JS}
+
+The strongest available positive estimate for individual zeta invariants is
+the following primary-source input.
+
+\begin{theorem}[Jollivet--Sharafutdinov]\label{thm:JS}
+For each \(m\geq1\), there is \(c_m>0\) such that every real smooth \(a\)
+satisfies, with \(b=a^m\),
+\begin{equation}\label{eq:JS}
+ Z_m(a)\geq c_m\sum_{n=m+1}^{\infty}
+ n^{2m+1}|\widehat b_n|^2.
+\end{equation}
+Moreover, \(Z_m(a)=0\) if and only if
+\(\supp\widehat a\subset\{-1,0,1\}\).
+\end{theorem}
+
+\status{Reference input} This is Theorems 1.1 and 1.2 of
+Jollivet--Sharafutdinov \cite{JollivetSharafutdinov2018}.  Only the stated
+consequences are used here.
+
+If \(Z_m(a)=Z_m(a_*)\), then \eqref{eq:JS} gives
+\begin{equation}\label{eq:only-bound}
+ \sum_{n=m+1}^{\infty}n^{2m+1}
+ |\widehat{a^m}_n|^2
+ \leq \frac{Z_m(a_*)}{c_m}.
+\end{equation}
+This is useful compactness control, but it is not a vanishing statement.
+Indeed, \(a_*\) is not supported in \(\{-1,0,1\}\), so the final assertion
+of Theorem~\ref{thm:JS} gives
+\begin{equation}\label{eq:positive-target}
+ Z_m(a_*)>0\qquad\text{for every }m\geq1.
+\end{equation}
+Thus the right-hand side of \eqref{eq:only-bound} is strictly positive.
+
+\begin{attempt}[Subtract the target inequality]
+One might hope for
+\begin{equation}\label{eq:desired-relative}
+ Z_m(a)-Z_m(a_*)
+ \geq C_m\sum_{|n|>4}|\widehat a_n|^2
+\end{equation}
+near \(a_*\).  Equality of \(Z_m\) would then kill the tail.
+This does not follow by subtracting \eqref{eq:JS}: the target need not
+saturate that inequality, and subtracting two lower bounds is invalid.
+More decisively, \eqref{eq:desired-relative} is false for each fixed \(m\).
+Theorem~\ref{thm:finite-zeta-curve} with \(M=m\) gives geometric weights with
+\(Z_m(a)=Z_m(a_*)\) and a nonzero odd tail.
+\end{attempt}
+
+\begin{attempt}[A finite positive combination of the JS bounds]
+Taking nonnegative coefficients in a finite sum of \eqref{eq:JS} still gives
+only an absolute bound on Fourier coefficients of the different nonlinear
+powers \(a^m\).  It supplies no cancellation-free relative remainder at
+\(a_*\).  Corollary~\ref{cor:no-finite-functional} rules out any conclusion
+from equality of the corresponding finite zeta vector, and
+Corollary~\ref{cor:no-affine} shows that no nonzero finite affine combination
+can even have a local minimum at the target.
+\end{attempt}
+
+\status{Exact obstruction} The JS estimate is based at the zero locus of
+\(Z_m\), namely the disk-M\"obius family.  The present target lies strictly
+away from that zero locus.  A successful use of positivity would require a
+new \emph{relative} inequality based at \(a_*\), involving the entire zeta
+sequence or additional spectral structure.  No such inequality was found.
+
+\section{Full-sequence squared residuals: quadratic degeneracy}
+
+The most immediate nonnegative full-sequence candidate is
+\begin{equation}\label{eq:squares}
+ \mathcal E(a)=\sum_{m\geq1}w_m
+ |Z_m(a)-Z_m(a_*)|^2,
+ \qquad w_m>0,
+\end{equation}
+with weights chosen to make the series converge.  It vanishes exactly when
+all zeta values agree, so it is a tautological separation functional if it
+is well-defined.  The issue is whether it has usable coercivity.
+
+\begin{proposition}[Parity kills the quadratic form]
+\label{prop:square-degenerate}
+Let \(b\) be any real anti-periodic smooth function.  Then
+\begin{equation}\label{eq:first-zero}
+ dZ_m(a_*)[b]=0\qquad(m\geq1),
+ \qquad dL(a_*)[b]=0.
+\end{equation}
+Consequently, every finite truncation of \eqref{eq:squares} has zero Hessian
+at \(a_*\) in direction \(b\).
+
+More generally, suppose the residual map
+\begin{equation}\label{eq:residual-map}
+ a\longmapsto
+ \bigl(\sqrt{w_m}(Z_m(a)-Z_m(a_*))\bigr)_{m\geq1}
+\end{equation}
+is Fr\'echet differentiable from a chosen neighborhood of \(a_*\) into
+\(\ell^2\).  Then the Hessian of \(\mathcal E\) exists on these directions
+and satisfies \(d^2\mathcal E(a_*)[b,b]=0\).
+\end{proposition}
+
+\begin{proof}
+Because \(a_*\) is half-turn-periodic and \(b\) is anti-periodic,
+translation by \(\pi\) maps \(a_*+tb\) to \(a_*-tb\).  Every \(Z_m\) and
+\(L\) is translation invariant, so each scalar function of \(t\) is even.
+This proves \eqref{eq:first-zero}.  A finite squared residual therefore
+starts at order at least \(t^4\).
+
+Under the stated differentiability hypothesis, write the map
+\eqref{eq:residual-map} as \(R\).  Since \(R(a_*)=0\),
+\[
+ d^2\|R\|_{\ell^2}^2(a_*)[b,b]
+ =2\|dR(a_*)[b]\|_{\ell^2}^2=0
+\]
+by \eqref{eq:first-zero}.
+\end{proof}
+
+\status{Proved for finite truncations; conditional for the infinite sum}
+The condition on \eqref{eq:residual-map} cannot be omitted: pointwise
+\(O(t^4)\) for every summand does not justify exchanging an infinite sum and
+two derivatives.  When the condition holds, \(\mathcal E\) may still be
+quartically coercive.  Proposition~\ref{prop:square-degenerate} rules out
+only a positive quadratic Hessian, not nonlinear isolation by the full
+sequence.
+
+\section{The infinite correction equations}
+\label{sec:infinite}
+
+The finite curves locate the precise projective-limit problem.  Suppose an
+isospectral or all-zeta curve with prescribed anti-periodic tangent had an
+expansion
+\begin{equation}\label{eq:second-curve}
+ a(t)=a_*+tb+t^2r+O(t^3).
+\end{equation}
+For every \(m\geq1\), its second-order coefficient must satisfy
+\begin{equation}\label{eq:second-system}
+ dZ_m(a_*)[r]
+ +\frac12d^2Z_m(a_*)[b,b]=0.
+\end{equation}
+If perimeter is fixed, one also needs
+\begin{equation}\label{eq:second-L}
+ dL(a_*)[r]+\frac12d^2L(a_*)[b,b]=0.
+\end{equation}
+
+\begin{proposition}[Finite solvability and a formal zeta-only solution]
+\label{prop:formal}
+Every finite subsystem of \eqref{eq:second-system}, with or without
+\eqref{eq:second-L}, has a trigonometric-polynomial solution \(r\).
+Moreover, the zeta-only infinite system \eqref{eq:second-system} has a unique
+coefficientwise formal solution of the form
+\begin{equation}\label{eq:formal-r}
+ r_{\mathrm{formal}}=\sum_{m=1}^{\infty}q_mh_m.
+\end{equation}
+No convergence or smoothness is asserted.
+\end{proposition}
+
+\begin{proof}
+For the first \(M\) zeta equations, invert the matrix in
+Theorem~\ref{thm:triangular}; with perimeter included, invert the block matrix
+in Theorem~\ref{thm:perimeter-curve}.  This gives a finite Fourier solution.
+
+For the formal assertion, equation \(m=1\) uniquely determines \(q_1\)
+because \(dZ_1[h_1]\ne0\).  Once \(q_1,\ldots,q_{m-1}\) are known, row \(m\)
+contains no \(q_k\) with \(k>m\), by \eqref{eq:zero-above}, and its
+coefficient of \(q_m\) is the positive number \eqref{eq:diagonal}.  Hence it
+determines \(q_m\) uniquely.  Induction constructs the formal sequence.
+\end{proof}
+
+The proposition cuts in both directions.  It shows that no contradiction can
+appear in any fixed finite block of the second-order equations.  It also
+suggests a possible integration route: estimate the recursively determined
+\(q_m\), prove that \eqref{eq:formal-r} is smooth (or analytic), and then
+repeat at every power of \(t\) with tame bounds.  The present argument gives
+no such estimates.  Both the pivot directions \(h_m\) and the path
+coefficients \(\mathcal N_m\) grow rapidly, while the forcing
+\(d^2Z_m[b,b]\) contains an increasing number of paths.  The positive
+diagonal formula alone does not control their ratio.
+
+There is a useful but inconclusive Stirling-scale check.  The single
+\(n=-1\) summand in \eqref{eq:Nm} gives the explicit lower bound
+\[
+ \mathcal N_m\geq
+ 2\prod_{\ell=1}^{2m-1}(4\ell-1)
+ =
+ \frac{2\cdot4^{2m-1}\Gamma(2m-\tfrac14)}
+      {\Gamma(\tfrac34)}.
+\]
+Thus the diagonal has factorial growth.  On the other hand, if \(b\) is a
+fixed trigonometric polynomial, a direct bound on the number of forcing
+paths, the range of their partial sums, and each product in \eqref{eq:N}
+gives only
+\[
+ |d^2Z_m(a_*)[b,b]|\leq (C_bm)^{2m+3}.
+\]
+This is the same factorial scale up to exponential factors.  Dividing by
+the displayed diagonal therefore yields at best an exponential bound with
+an uncontrolled base, not the rapid decay required of the physical Fourier
+coefficients.  The lower-triangular contributions from the previously
+determined \(q_1,\ldots,q_{m-1}\) introduce the same issue.  Hence even the
+most immediate large-\(m\) comparison does not decide convergence.
+
+Perimeter adds a genuine coupling: a correction chosen at a later pivot
+frequency generally changes \(L\), so the finite high-frequency perimeter
+pivot from Lemma~\ref{lem:perimeter-pivot} cannot be fixed once and remain
+invisible to all later zeta rows.  One would need a simultaneous tame right
+inverse for
+\[
+ d(L,Z_1,Z_2,\ldots)(a_*),
+\]
+not merely the algebraic inverses of its finite truncations.
+
+\status{Gap} Finite solvability does not imply existence of a smooth solution
+of the countably infinite system.  This is the same failure as attempting to
+deduce a point in an inverse limit from nonempty finite projections without
+compactness or uniform bounds.  Conversely, the formal solution is not a
+counterexample to rigidity: it may fail even to define a distribution.
+
+\section{Moment, phase-retrieval, and sum-of-squares routes}
+
+\begin{attempt}[Recover a tail from moments of \(a^m\)]
+The inequalities \eqref{eq:only-bound} concern a different sequence
+\(\widehat{a^m}\) for every \(m\).  Equality of the scalar \(Z_m\) does not
+give the individual nonnegative summands, and the target already has
+nonzero coefficients of \(a_*^m\) above frequency \(m\).  There is therefore
+no triangular moment system whose zero moments kill
+\(\widehat a_n\) for \(|n|>4\).  The exact finite curves show more: every
+finite set of such aggregated scalar constraints can be met while an odd
+tail survives.
+\end{attempt}
+
+\begin{attempt}[Phase retrieval from all closed paths]
+The full collection of individual closed-path monomials would contain
+phase-sensitive bispectral information.  A zeta invariant is only one
+weighted aggregate of all length-\(2m\) paths.  No polarization parameters
+are spectrally available to separate those monomials.  The triangular
+directions exploit one extreme monomial in a derivative, but this yields a
+formal right inverse, not recovery of every path product from the scalar
+sequence.  Thus ordinary bispectrum inversion theorems do not apply.
+\end{attempt}
+
+\begin{attempt}[An invariant sum-of-squares certificate]
+A certificate depending on finitely many zeta invariants is refuted by
+Corollary~\ref{cor:no-finite-functional}.  The full residual square
+\eqref{eq:squares} is nonnegative but tautological and quadratically flat in
+all anti-periodic directions.  To turn it into a proof, one would need
+weights \(w_m\), a function-space topology, convergence and differentiability
+of the residual map, and a nonlinear estimate of the form
+\[
+ \mathcal E(a)\geq \omega\bigl(
+ \operatorname{dist}(a,\mathcal O(a_*))\bigr),
+ \qquad \omega(s)>0\quad(s>0),
+\]
+where \(\mathcal O(a_*)\) is the conformal gauge orbit.  No such modulus is
+proved, and a quadratic modulus is impossible on the anti-periodic slice by
+Proposition~\ref{prop:square-degenerate}.
+\end{attempt}
+
+\section{Claim ledger and exact remaining target}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\textwidth}
+                >{\raggedright\arraybackslash}p{0.15\textwidth}
+                >{\raggedright\arraybackslash}p{0.49\textwidth}}
+\toprule
+Claim & Status & Evidence or first obstruction\\
+\midrule
+Triangular Jacobian for every finite zeta segment & Proved & Extreme path
+at frequency \(K_m=8m-4\), with positive diagonal
+\(4m\mathcal N_m|\beta|^{4m-2}\).\\
+Finite zeta-preserving tail curves & Proved & Analytic implicit function
+theorem and parity; curves remain positive and geometric.\\
+The same curves with perimeter fixed & Proved & A high even Fourier
+coefficient of \(a_*^{-2}\) supplies a block-triangular perimeter pivot.\\
+Finite zeta/SOS functional forces the target cutoff & Refuted & The entire
+finite data vector is constant along a curve with nonzero odd tail.\\
+Finite affine nonnegative combination & Refuted & The differentials of
+\(L,Z_1,\ldots,Z_M\) are independent, so the target is not a critical point.\\
+JS coercivity forces relative tail vanishing & Refuted as a deduction from
+the published inequality & The inequality is absolute, and
+\(Z_m(a_*)>0\); finite exact curves contradict a fixed-\(m\) relative
+remainder.\\
+Quadratic coercivity of squared full-zeta residuals & Refuted under the
+natural differentiability hypothesis & Half-turn parity kills every first
+zeta derivative in every anti-periodic direction.\\
+Every finite second-order correction system & Proved solvable & Invert the
+explicit finite triangular Jacobian, with a block pivot for perimeter.\\
+Full zeta-only second-order system & Formal & Recursive coefficients exist
+uniquely, but no decay or smoothness estimate is known.\\
+Full smooth spectral tail theorem at \(a_*\) & Open & Requires an infinite
+relative coercivity estimate or a tame simultaneous inverse; neither follows
+from finite solvability or JS compactness.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The exact desired implication remains
+\begin{equation}\label{eq:desired-final}
+ \left.
+ \begin{gathered}
+ L(a)=L(a_*),\\
+ Z_m(a)=Z_m(a_*)\quad\text{for every }m\geq1
+ \end{gathered}
+ \right\}
+ \quad\Longrightarrow\quad
+ \widehat a_n=0\quad(|n|\notin\{0,2,4\}),
+\end{equation}
+up to the conformal gauge.  The first unjustified step is not finite algebra:
+all finite projections of the left side admit geometric tail curves.  It is
+the passage from those finite projections to the countably infinite system
+with estimates strong enough to control a smooth Fourier tail.  A genuine
+breakthrough must either prove such a uniform infinite relative estimate or
+show, by a tame construction, that the formal corrections actually integrate;
+the latter would refute rather than prove \eqref{eq:desired-final}.
+
+\begin{thebibliography}{9}
+
+\bibitem{JollivetSharafutdinov2018}
+A.~Jollivet and V.~Sharafutdinov,
+\emph{Steklov zeta-invariants and a compactness theorem for isospectral
+families of planar domains},
+J. Funct. Anal. \textbf{275} (2018), 1712--1755,
+doi:10.1016/j.jfa.2018.06.019; arXiv:1611.05919.
+
+\bibitem{MalkovichSharafutdinov2015}
+E.~Malkovich and V.~Sharafutdinov,
+\emph{Zeta-invariants of the Steklov spectrum for a planar domain},
+Siberian Math. J. \textbf{56} (2015), 678--698,
+doi:10.1134/S0037446615040114; arXiv:1404.2117.
+
+\end{thebibliography}
+
+\end{document}

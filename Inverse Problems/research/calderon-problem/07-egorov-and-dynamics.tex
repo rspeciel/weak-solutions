@@ -1,0 +1,417 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage[letterpaper,margin=1.2in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{conjecture}[equation]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\newtheorem{problem}[equation]{Problem}
+
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\WF}{WF}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\PsiDO}{\Psi}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+
+\title{07. Egorov, Return Symbols, and Boundary Dynamics}
+\author{}
+\date{August 2026}
+
+\begin{document}
+
+\begin{abstract}
+We record a general mechanism by which arithmetic phase locking in the
+spectrum of a first-order pseudodifferential operator forces periodicity
+of its Hamiltonian flow.  Applied to a static Dirichlet-to-Neumann map,
+this detects the geodesic dynamics of the induced boundary metric but
+not the interior geometry.  The hyperbolic Dirichlet-to-Neumann map is
+instead a Fourier integral operator whose canonical relation is the
+interior lens relation.  We isolate refinements involving return symbols
+and neighboring applications to Laplace spectra, billiards, scattering,
+and connections.  Exact ball rigidity and its global interior gap are
+owned by Module~06.
+\end{abstract}
+
+\maketitle
+
+\section{The abstract Egorov mechanism}
+
+Let $Y$ be a closed smooth manifold and let
+\[
+ P=P^*\in \PsiDO^1(Y)
+\]
+be an elliptic self-adjoint classical pseudodifferential operator with positive scalar principal symbol $p$.  Write $\Phi_t$ for the Hamiltonian flow of $p$ on $T^*Y\setminus 0$.  We assume for convenience that the level set $p^{-1}(1)$ is compact, as is automatic in the elliptic setting.
+
+The basic observation is that arithmetic information about the phases of the eigenvalues of $P$ can force the quantum propagator $e^{iTP}$ to be the identity modulo compact operators.  Egorov's theorem then turns this operator identity into an identity of classical canonical transformations.
+
+\begin{proposition}[Phase rigidity]
+\label{prop:phase-rigidity}
+Let $\{\lambda_j\}_{j=0}^\infty$ be the eigenvalues of $P$, repeated with multiplicity.  Suppose that, for some $T>0$,
+\[
+ \dist(T\lambda_j,2\pi\mathbb Z)\longrightarrow 0
+ \qquad\text{as }j\to\infty.
+\]
+Then
+\[
+ \Phi_T=\Id
+ \qquad\text{on }p^{-1}(1).
+\]
+\end{proposition}
+
+\begin{proof}
+Choose an orthonormal eigenbasis $\{\varphi_j\}$ for $P$ and set
+\[
+ K=e^{iTP}-I.
+\]
+Then
+\[
+ K\varphi_j=(e^{iT\lambda_j}-1)\varphi_j,
+\]
+and the coefficients on the right tend to zero.  Therefore $K$ is compact.
+
+For any $A\in\PsiDO^0(Y)$,
+\[
+ e^{iTP}Ae^{-iTP}-A
+ =KA+AK^*+KAK^*,
+\]
+so this difference is compact.  By Egorov's theorem it is a zeroth-order pseudodifferential operator with principal symbol
+\[
+ a\circ\Phi_T-a,
+ \qquad a=\sigma_0(A),
+\]
+up to the harmless choice of sign convention for the Hamiltonian flow.  A compact zeroth-order pseudodifferential operator has vanishing principal symbol.  Since every smooth function on $p^{-1}(1)$ can be extended homogeneously and quantized as the principal symbol of some $A\in\PsiDO^0(Y)$, we obtain
+\[
+ a\circ\Phi_T=a
+\]
+for every $a\in C^\infty(p^{-1}(1))$.  Smooth functions separate points, hence $\Phi_T=\Id$.
+\end{proof}
+
+The argument does not require comparison with any particular model operator.  The essential hypothesis is asymptotic phase locking to the lattice $2\pi\mathbb Z/T$.
+
+There is also a useful two-operator form.
+
+\begin{proposition}[Comparison of quantum phases]
+\label{prop:two-operator}
+Let $P_1,P_2\in\PsiDO^1(Y)$ be self-adjoint elliptic operators with scalar principal symbols $p_1,p_2$, and let $\Phi_t^{(j)}$ be their Hamiltonian flows.  If
+\[
+ e^{iTP_1}-e^{iTP_2}
+\]
+is compact, then
+\[
+ \Phi_T^{(1)}=\Phi_T^{(2)}
+\]
+on the common conic region on which both propagators are being compared.
+\end{proposition}
+
+\begin{proof}
+For any $A\in\PsiDO^0(Y)$, the difference
+\[
+ e^{iTP_1}Ae^{-iTP_1}-e^{iTP_2}Ae^{-iTP_2}
+\]
+is compact.  Egorov's theorem gives principal symbols $a\circ\Phi_T^{(1)}$ and $a\circ\Phi_T^{(2)}$.  They must agree for every $a$, which implies equality of the canonical maps.
+\end{proof}
+
+\begin{remark}
+If the conclusion of Proposition~\ref{prop:two-operator} holds for times $T_k\to0$ on a common conic set, then differentiation at $t=0$ gives
+\[
+ H_{p_1}=H_{p_2}.
+\]
+On a connected conic symplectic region this implies that $p_1-p_2$ is constant, and positive homogeneity of degree one forces that constant to vanish.  Thus a sufficiently rich family of phase comparisons can recover the principal symbol itself, whereas one fixed time generally recovers only the corresponding time map.
+\end{remark}
+
+\section{The static Dirichlet-to-Neumann map}
+
+Let $(M^n,g)$ be a smooth compact connected Riemannian manifold with boundary $Y=\partial M$.  For $f\in C^\infty(Y)$, let $u_f$ solve
+\[
+ \Delta_g u_f=0\quad\text{in }M,
+ \qquad
+ u_f|_Y=f,
+\]
+and define
+\[
+ \Lambda_gf=\partial_{\nu_g}u_f|_Y.
+\]
+The operator $\Lambda_g$ is a nonnegative self-adjoint elliptic pseudodifferential operator of order one, with
+\begin{equation}
+\label{eq:principal-symbol-DN}
+ \sigma_1(\Lambda_g)(y,\eta)=\abs{\eta}_{h},
+ \qquad h=g|_{TY}.
+\end{equation}
+Consequently, the Hamiltonian dynamics seen by the ordinary Egorov theorem are the geodesic dynamics of the boundary metric $h$.
+
+\begin{corollary}[Static Calder\'on phase rigidity]
+\label{cor:static-phase}
+Suppose that
+\[
+ \dist\bigl(T\sigma_j(\Lambda_g),2\pi\mathbb Z\bigr)\longrightarrow0.
+\]
+Then the time-$T$ geodesic-flow map of $(Y,h)$ is the identity on $S^*Y$.
+\end{corollary}
+
+Thus arithmetic phase locking of the Steklov spectrum forces the boundary metric to be Besse in the strong sense that every unit-speed boundary geodesic closes after a time dividing $T$.
+
+For an isotropic conductivity $\gamma$ on a fixed Euclidean domain, with
+\[
+ \nabla\cdot(\gamma\nabla u)=0,
+ \qquad
+ \Lambda_\gamma f=\gamma\partial_\nu u|_{\partial M},
+\]
+the principal symbol is
+\[
+ p_\gamma(y,\eta)=\gamma(y)\abs{\eta}_h.
+\]
+Equivalently, it is the norm function for the conformally rescaled boundary metric
+\[
+ h_\gamma=\gamma^{-2}h.
+\]
+The same phase-rigidity argument therefore detects the geodesic flow of $(Y,h_\gamma)$.
+
+Similarly, if two static Dirichlet-to-Neumann maps satisfy
+\[
+ e^{iT\Lambda_{g_1}}-e^{iT\Lambda_{g_2}}\in\cK(L^2(Y)),
+\]
+then the time-$T$ maps of the two boundary geodesic flows agree.
+
+\subsection{Why this does not solve the static Calder\'on problem}
+
+The limitation is structural.  The flow in \eqref{eq:principal-symbol-DN} lives on $T^*Y$, not on $T^*M$.  Ordinary Egorov theory for $e^{it\Lambda_g}$ therefore probes the induced boundary metric.  It does not follow interior geodesics.
+
+Moreover, the argument passes to the Calkin algebra
+\[
+ \mathcal B(L^2(Y))/\cK(L^2(Y)).
+\]
+This quotient remembers the principal symbol and discards compact, in particular smoothing, operators.  If two metrics agree to infinite order in a boundary-normal gauge, their Dirichlet-to-Neumann maps have the same complete pseudodifferential symbol and differ by a smoothing operator.  The remaining smoothing kernel can nevertheless contain global information about the interior.  It is precisely this nonlocal information that principal-symbol Egorov discards.
+
+This explains the usual division of labor in the Calder\'on problem.  Boundary symbol calculations recover the boundary metric and its normal Taylor coefficients, up to the natural gauge, while global recovery requires Runge approximation, complex geometric optics, boundary control, Gaussian beams, integral geometry, Poisson embeddings, or related global arguments; see \cite{LeeUhlmann1989,LassasUhlmann2001,LassasLiimatainenSalo2020}.
+
+A second obstruction is that abstract spectral equality is not enough.  If two Dirichlet-to-Neumann maps have the same eigenvalues, an abstract unitary can identify their eigenbases, but there is no reason for that unitary to be pseudodifferential or Fourier integral.  Egorov's theorem has no geometric content for an arbitrary unitary intertwiner.  The phase-rigidity argument avoids this problem because it applies a scalar function directly to the given operator.
+
+\section{The hyperbolic Calder\'on analogue}
+
+The correct interior counterpart of the static argument is supplied by the wave equation.  Consider
+\[
+ \begin{cases}
+ (\partial_t^2-\Delta_g)u=0&\text{in }(0,T)\times M,\\
+ u=f&\text{on }(0,T)\times\partial M,\\
+ u|_{t=0}=\partial_tu|_{t=0}=0.
+ \end{cases}
+\]
+The hyperbolic Dirichlet-to-Neumann map is
+\[
+ \Lambda_g^{\mathrm{hyp}}f=\partial_\nu u|_{(0,T)\times\partial M}.
+\]
+Microlocally away from tangential rays, this is a Fourier integral operator.  Its canonical relation maps incoming boundary covectors to outgoing boundary covectors by following the corresponding interior geodesic, and records the travel time.  Thus its canonical relation is the lens relation.
+
+The Fourier-integral analogue of the Egorov principle is therefore
+\[
+\begin{gathered}
+ \text{operator equality or sufficiently strong closeness}
+ \Longrightarrow
+ \text{equality of canonical relations},\\
+ \text{equality of canonical relations}
+ \Longrightarrow
+ \text{equality of lens data}.
+\end{gathered}
+\]
+Stefanov, Uhlmann, and Vasy show that sufficiently close hyperbolic Dirichlet-to-Neumann maps, under an a priori agreement near the boundary and appropriate visibility assumptions, have exactly the same lens relation and travel-time function on the visible set \cite{StefanovUhlmannVasy2015}.  The proof uses coherent states concentrated at one phase-space point: if the canonical maps differed, the two operators would send the same coherent state to microlocally separated outputs, preventing small operator-norm difference.  For suitable classes of metrics, lens or boundary rigidity then recovers the metric; see, for example, \cite{StefanovUhlmann2005}.
+
+This gives the useful dictionary
+\[
+\begin{array}{c|c|c}
+\text{operator}&\text{canonical dynamics}&\text{geometric content}\\
+\hline
+\Lambda_g\text{, static}&\text{boundary geodesic flow}&\text{boundary metric and jets}\\
+\Lambda_g^{\mathrm{hyp}}&\text{interior lens relation}&\text{interior metric under rigidity hypotheses}.
+\end{array}
+\]
+
+High fixed-frequency Calder\'on problems are intermediate between these two pictures.  Gaussian beams or geometric-optics solutions concentrate along interior geodesics, and equality of boundary data produces integral identities governed by geodesic ray transforms.  This can yield metric or potential recovery under geometric assumptions ensuring injectivity of the relevant transforms.
+
+\section{Return symbols and quantitative phase locking}
+\label{sec:return-symbols}
+
+The compactness conclusion contains more information than the equality of canonical relations.  Suppose
+\[
+ U(T)=e^{iTP}
+\]
+and $U(T)-I$ is compact.  Once Proposition~\ref{prop:phase-rigidity} gives $\Phi_T=\Id$, the canonical relation of $U(T)$ is the diagonal.  Hence $U(T)$ is a zeroth-order pseudodifferential operator, modulo the standard Maslov-bundle bookkeeping.  Compactness implies
+\[
+ \sigma_0(U(T))=1,
+\]
+and therefore
+\[
+ U(T)-I\in\PsiDO^{-1}(Y).
+\]
+The principal symbol of the return propagator is a transport monodromy along the closed bicharacteristic.  Schematically, on half-densities it has the form
+\[
+ \exp\left(
+ i\int_0^T p_{\mathrm{sub}}(\Phi_t\rho)\,dt
+ +i\frac{\pi}{2}\mu(\rho)
+ \right),
+\]
+where $p_{\mathrm{sub}}$ is the subprincipal symbol and $\mu$ is a Maslov index.  Thus $U(T)-I$ compact imposes a trajectory-by-trajectory quantization condition on the subprincipal transport.
+
+For Dirichlet-to-Neumann operators, lower symbols contain the second fundamental form, mean curvature, normal derivatives of the metric or conductivity, and lower-order coefficients.  This suggests that exact or approximate spectral phase locking should produce closed-geodesic transform identities for boundary jets, potentially stronger than global heat-invariant identities.
+
+There is also a quantitative refinement.  Let $d=\dim Y$ and suppose that
+\[
+ \lambda_j-\tau_j=O(j^{-N}),
+ \qquad
+ e^{iT\tau_j}=1.
+\]
+Then the singular values of
+\[
+ K=e^{iTP}-I
+\]
+satisfy
+\[
+ s_j(K)=O(j^{-N}).
+\]
+After periodicity is known, $K\in\PsiDO^{-1}(Y)$.  Singular-value asymptotics for negative-order classical pseudodifferential operators imply that a nonzero order-$(-1)$ principal symbol produces decay of order $j^{-1/d}$.  Consequently,
+\[
+ N>\frac1d
+\]
+forces the order-$(-1)$ symbol to vanish and hence $K\in\PsiDO^{-2}(Y)$.  More generally, decay beyond $j^{-m/d}$ should force successive return-symbol coefficients to vanish through order $-m$.  The calculation of these return symbols for a Steklov operator on a Zoll boundary is a concrete research problem.
+
+\section{Further applications of the same mechanism}
+
+The same operator-to-dynamics principle applies in several neighboring settings.
+
+\subsection{Laplace spectral clustering}
+
+Taking $P=\sqrt{-\Delta_g}$ on a closed manifold, the condition
+\[
+ \dist\bigl(T\sqrt{\lambda_j},2\pi\mathbb Z\bigr)\to0
+\]
+forces every geodesic to close after time dividing $T$.  This is the closed-manifold analogue of the Steklov argument and is closely related to spectral clustering on Zoll manifolds.
+
+\subsection{Billiards}
+
+Semiclassical boundary monodromy operators quantize the billiard map $\beta$.  A microlocal identity
+\[
+ M_h^q=I+O(h^\infty)
+\]
+forces
+\[
+ \beta^q=\Id
+\]
+on the corresponding phase-space region.  Lower return symbols then contain transport and reflection data.
+
+\subsection{Scattering}
+
+Semiclassical scattering matrices are Fourier integral operators quantizing classical scattering relations.  Agreement with the identity, or with a model scattering matrix, modulo smoothing forces equality of the corresponding classical scattering maps.
+
+\subsection{Magnetic and connection problems}
+
+For matrix-valued boundary maps, Egorov transport includes both the scalar Hamiltonian motion and parallel transport in a vector bundle.  A return operator equal to the identity modulo compact or smoothing terms should impose periodicity of the scalar flow.  It should also constrain magnetic or Yang--Mills holonomy along the closed trajectories.
+
+\section{Research problems on return symbols}
+
+The discussion isolates several concrete problems.
+
+\begin{problem}
+Compute the order-$(-1)$ and order-$(-2)$ symbols of
+\[
+ e^{iT\Lambda_g}-I
+\]
+when the boundary metric is Zoll with common period $T$, and express them geometrically in terms of the second fundamental form and normal derivatives of the ambient metric.
+\end{problem}
+
+\begin{problem}
+Determine whether the decay condition
+\[
+ \sigma_j(\Lambda_g)-\sigma_j(\Lambda_{B_r})=O(j^{-N}),
+ \qquad N>\frac1{n-1},
+\]
+forces the first return symbol to vanish and whether the resulting closed-geodesic transform identities alone imply umbilicity of the boundary.
+\end{problem}
+
+\section{Conclusion}
+
+The Egorov mechanism has a precise range.  For a static DN map it turns
+arithmetic phase information into periodicity of the boundary optical
+geodesic flow; it does not recover the interior from the smoothing
+remainder.  For the hyperbolic DN map, the Fourier-integral canonical
+relation detects the interior lens relation.  The next microlocal task is
+therefore to compute and interpret the lower return symbols, without
+mistaking them for a solution of the static smooth Calder\'on problem.
+
+\begin{thebibliography}{99}
+
+\bibitem{LassasLiimatainenSalo2020}
+M.~Lassas, T.~Liimatainen, and M.~Salo,
+``The Poisson embedding approach to the Calder\'on problem,''
+\emph{Math. Ann.} \textbf{377} (2020), 19--67.
+
+\bibitem{LassasUhlmann2001}
+M.~Lassas and G.~Uhlmann,
+``On determining a Riemannian manifold from the Dirichlet-to-Neumann map,''
+\emph{Ann. Sci. \`Ecole Norm. Sup. (4)} \textbf{34} (2001), 771--787.
+
+\bibitem{LeeUhlmann1989}
+J.~M. Lee and G.~Uhlmann,
+``Determining anisotropic real-analytic conductivities by boundary measurements,''
+\emph{Comm. Pure Appl. Math.} \textbf{42} (1989), 1097--1112.
+
+\bibitem{PolterovichSher2015}
+I.~Polterovich and D.~A. Sher,
+``Heat invariants of the Steklov problem,''
+\emph{J. Geom. Anal.} \textbf{25} (2015), 924--950.
+
+\bibitem{Reilly1977}
+R.~C. Reilly,
+``Applications of the Hessian operator in a Riemannian manifold,''
+\emph{Indiana Univ. Math. J.} \textbf{26} (1977), 459--472.
+
+\bibitem{StefanovUhlmann2005}
+P.~Stefanov and G.~Uhlmann,
+``Stable determination of generic simple metrics from the hyperbolic Dirichlet-to-Neumann map,''
+\emph{Int. Math. Res. Not.} (2005), no.~17, 1047--1061.
+
+\bibitem{StefanovUhlmannVasy2015}
+P.~Stefanov, G.~Uhlmann, and A.~Vasy,
+``On the stable recovery of a metric from the hyperbolic DN map with incomplete data,''
+preprint, arXiv:1505.02853.
+
+\bibitem{UhlmannZhai2024}
+G.~Uhlmann and J.~Zhai,
+``On the anisotropic Calder\'on's problem,''
+arXiv:2409.01583, withdrawn; the arXiv record states that the argument is incorrect.
+
+\bibitem{Zworski2012}
+M.~Zworski,
+\emph{Semiclassical Analysis},
+Graduate Studies in Mathematics, vol.~138, American Mathematical Society, Providence, RI, 2012.
+
+\end{thebibliography}
+
+\end{document}

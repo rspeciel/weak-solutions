@@ -1,0 +1,995 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15
+% Merged from: 2026-11-19-isotropic-square-grid.tex, 2026-11-19-isotropic-grid-lattice-tail.tex, 2026-11-19-four-way-square-networks.tex, 2026-11-20-small-window-assemblies.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{partAtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partBtheorem}{Theorem}
+\newtheorem{partBlemma}[partBtheorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{partCtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partDtheorem}{Theorem}
+\newtheorem{partDlemma}[partDtheorem]{Lemma}
+\begin{document}
+\section*{Grids, corridors and small windows}
+The isotropic grid proof uses the lattice tail in the next part. The corridor and window estimates have separate geometric hypotheses.
+
+\textbf{Reading guide.} Each part uses its own notation and numbering. Checks refer to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{Strict Dirichlet P\'olya for the isotropic half-area square grid}
+\item \hyperlink{part-2}{An explicit large-frequency ellipse bound for the isotropic square network}
+\item \hyperlink{part-3}{An all-energy Dirichlet count for four-way square networks}
+\item \hyperlink{part-4}{P\'olya's inequality for planar chambers joined by short windows}
+\end{enumerate}
+
+% ==== Part 1: 2026-11-19-isotropic-square-grid.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Id}{\mathsf I}
+\newcommand{\diag}{\operatorname{diag}}
+\hypertarget{part-1}{}
+\section*{1\quad Strict Dirichlet P\'olya for the isotropic half-area square grid}
+{\small\textit{2026-11-19}\quad\href{2026-11-19-isotropic-square-grid/}{Scripts and evidence}}\par
+
+Normalize the corridor width to one. Put $r=1+\sqrt2$, $q=1+r$
+and $A=1+2r=r^2=q^2/2$. In each square of the $q\mathbb Z^2$ grid
+take the closed horizontal and vertical rectangles of width one
+passing through the center from side to side. For a nonempty finite
+set $\mathcal C$ of cells let $G_{\mathcal C}$ be the interior of
+the union of these closed crosses. Joined tips communicate across
+the full common width. Unjoined tips are physical Dirichlet boundary.
+
+\begin{partAtheorem}\label{p1-main}
+For every finite $\mathcal C$ and every $E>0$ the inclusive
+Dirichlet count, with multiplicities, satisfies
+\[
+ N_{G_{\mathcal C}}(E)<\frac{|\mathcal C|A E}{4\pi}
+                         =\frac{|G_{\mathcal C}| E}{4\pi}.
+\]
+The statement is invariant under dilation. In particular an
+$m$ by $m$ array gives a connected half-area subset of a square
+with $(m-1)^2$ holes. Its four-way junction squares occupy a
+fraction $1/(3+2\sqrt2)$ of its material.
+\end{partAtheorem}
+
+Physical coupling at a junction matters on a fixed intermediate
+frequency window. Cutting all four faces already gives five
+Neumann-bracketed states per periodic cell at $E=\pi^2$, above
+the area allowance $A\pi/4<5$. We keep whole horizontal rows at
+the frequencies where this cut loses too much.
+
+\section{Two comparisons and their range of use}
+
+Write $s=E/\pi^2$ and $t=\sqrt s$. For a full link of length $r$
+between neighboring junction squares, Neumann cuts at the ends and
+Dirichlet conditions on the long sides give the inclusive count
+\[
+ P(s)=\sum_{1\le j\le\sqrt s}
+            \bigl(1+\lfloor r\sqrt{s-j^2}\rfloor\bigr).
+\]
+Two physical tips of length $r/2$ cost at most one full link. Indeed
+each half-link has Dirichlet--Neumann longitudinal indices giving
+$\#\{i\ge0:2i+1\le r\sqrt{s-j^2}\}
+\le(1+\lfloor r\sqrt{s-j^2}\rfloor)/2$ in each transverse mode.
+There is one full link per cell in each direction when counting
+each tip as a half. Neumann bracketing thus gives
+\begin{equation}\label{p1-cutall}
+ \frac{N_{G_{\mathcal C}}(\pi^2s)}{|\mathcal C|}
+    \le Q(s)+2P(s),\qquad
+ Q(s)=\#\{(i,j)\in\mathbb Z_{\ge0}^2:i^2+j^2\le s\}.
+\end{equation}
+At $t\ge1024$, the
+\hyperlink{part-2}{Part~2, companion
+lattice-tail estimate} proves $Q(s)+2P(s)<\pi A s/4$.
+Its analytic estimate and short exact arithmetic check are
+independent of the coupled comparison below.
+
+For $s<1$ the cut count is one. This suffices for $1/3\le s<1$.
+For $0<s\le1/3$, the transverse Dirichlet inequality bounds the
+total mass of any normalized occupied eigenfunction on the links
+by $s$. Every point outside the junction squares belongs to such
+a link up to null sets. With $\rho$ the occupied projection
+density, the free heat-kernel bound at time $1/E$ gives
+\[
+ (1-s) N_{G_{\mathcal C}}(E)\le
+ \int_{\rm junctions}\rho\le|\mathcal C|\,\mathrm e E/(4\pi).
+\]
+Since $\mathrm e/(1-s)< A$ in this range, the claim follows.
+
+For the second comparison put Neumann cuts only where a vertical
+link meets a junction. The vertical pieces still cost at most
+$P(s)$ per cell. What remains is a collection of horizontal runs.
+Each is a strip of width one. Its two longitudinal walls have a
+Neumann segment of length one over each junction and Dirichlet
+segments of length $r$ between junctions. Its exterior ends carry
+Dirichlet conditions. For $K\in\N$ let $R_K(s)$ be the count at
+energy $\pi^2s$ on a length-$Kq$ strip with $K$ identical pairs
+of such segments, starting at the beginning of a junction and
+ending after the last link. Give both longitudinal ends Neumann
+conditions. Then
+\begin{equation}\label{p1-cutvertical}
+   \frac{N_{G_{\mathcal C}}(\pi^2s)}{|\mathcal C|}
+                   \le P(s)+R_K(s)/K .
+\end{equation}
+In fact take $K$ copies of a run of $m$ cells with its Dirichlet
+ends and join them into a horizontal circle of $Km$ cells.
+Zero end traces embed their direct sum into this form domain.
+Cut this same circle at $m$ equally spaced junction beginnings
+with Neumann conditions to obtain $m$ copies of the $K$-cell
+strip. Thus the run costs at most $mR_K(s)/K$, for every $m$
+including $m<K$. This also justifies the change of cut location
+from link midpoints to junction beginnings. Sum over the runs.
+
+\section{Transverse trace constraint}
+
+Reflect about the horizontal midline and work separately in each
+parity. For $y\in(0,1)$ use $e_j(y)=\cos(\pi j y)$ with $j$ even
+or odd, respectively. Its squared norm is $m_0=1$ or $m_j=1/2$
+for $j>0$. On the link segments the wall trace conditions reduce
+in either parity to the single condition $\sum_j c_j(x)=0$ on
+the coefficients of $u=\sum_j c_j(x)e_j(y)$. This is valid almost
+everywhere there by $H^1$ slicing; absolute convergence of the trace
+series follows from Cauchy--Schwarz and the transverse $H^1$ norm.
+On the junction segments there is no such constraint.
+
+At a rational test energy $s$, retain the finite list $\mathcal J$
+of all modes of the chosen parity with $j^2\le s$ and one
+additional mode of that parity. Write $c=(c_j)_{j\in\mathcal J}$
+and $M=\diag(m_j)$. The discarded modes have positive shifted
+energy even after their longitudinal derivatives are dropped. On
+a link segment their shifted transverse energy in units of $\pi^2$
+is at least
+\[
+ \frac{|\sum_{j\in\mathcal J} c_j|^2}{T},\qquad
+ T=\sum_{j\notin\mathcal J}\frac{1}{m_j(j^2-s)},
+\]
+where the sum runs only over the chosen parity. This is weighted
+Cauchy--Schwarz with the wall trace condition. For a rational
+upper bound $\overline T$, sum exactly the first 50 omitted terms,
+ending at index $x$, and add $x/(x^2-s)$. Indeed the remaining
+sum is bounded by $\int_x^\infty (y^2-s)^{-1}dy\le x/(x^2-s)$.
+The resulting lower shifted form on the retained vector field is
+\begin{equation}\label{p1-effective}
+ \int\bigl(\pi^{-2}c'{}^T M c'+c^THc\bigr)\,dx,\quad
+ H=\diag(m_j(j^2-s))+
+       \mathbf1_{\rm link}\,\overline T^{-1}\mathbf1\mathbf1^T .
+\end{equation}
+Real coefficients suffice for these real boundary conditions.
+If all retained components vanish, the full shifted form is
+strictly positive on every nonzero function. Therefore restriction
+to the retained components is injective on the nonpositive spectral
+subspace; its dimension is at most the nonpositive index of
+\eqref{p1-effective}. The finite calculation bounds this index from
+above in each parity.
+
+\section{A lower endpoint form with rational coefficients}
+
+Split each length-one or length-$r$ segment into $2^d$ equal
+subintervals. All tests have $s\ge1$. Put $n=\lfloor\sqrt s\rfloor$
+and $d=11+2\lfloor\log_2 n\rfloor$. For the physical length $h$ of
+a subinterval use $h_-\le h\le h_+$, obtained from
+\[
+               2.414213562373095<r<2.414213562373096 .
+\]
+On the subinterval
+rescaled to $[0,1]$ write $c=p+v$, where $p$ interpolates its
+two endpoint values linearly and $v$ vanishes at both endpoints.
+The derivative cross term vanishes. The shifted energy of $v$
+is bounded below by $g\|v\|_2^2$ with
+\[
+           g=1/(2h_+)-h_+s>0 .
+\]
+Here $M\ge\Id/2$, $H\ge-s\Id$ and the unit interval zero-end
+Poincar\'e constant is $\pi^2$. Completing the square in the
+cross term $2h\int p^THv$ and using $H\ge-s\Id$ gives the
+following endpoint lower form:
+\begin{align*}
+ & (p(1)-p(0))^T C(p(1)-p(0))+\int_0^1 p^T Fp ,\\
+ & C=\frac{M}{(355/113)^2h_+},\qquad
+ F=h_-H-\left[(h_+-h_-)s+
+                    h_+^2\|H\|_{\rm row}^2/g\right]\Id .
+\end{align*}
+The maximum absolute row sum bounds the operator norm. The
+zero-end form is strictly positive, so the endpoint map is
+injective on every nonpositive subspace. Integrating the linear
+interpolant gives diagonal blocks $A_0=C+F/3$ and off-diagonal
+blocks $B_0=-C+F/6$. These matrices bound the continuous count
+from the required side. The code verifies $g>0$ at every use.
+
+The calculation represents all endpoint forms in integer units of
+$2^{-55}$. For an initial endpoint matrix of dimension $2m$,
+$m=|\mathcal J|$, round each entry down and subtract $2m$ units
+on each diagonal entry. This is a lower quadratic form by the
+maximum absolute row-sum bound for the rounding error.
+
+\section{Dyadic joining and the inclusive inertia bound}
+
+At any stage keep an upper bound $n$ on the eliminated nonpositive
+index and a lower form on the remaining coordinates. More precisely
+the continuous count under any further endpoint gluing or added
+endpoint form is bounded by $n$ plus the nonpositive index of the
+assembled remaining form. This statement is preserved by a decrease
+of that form and by the exact congruence eliminating a nonzero real
+scalar pivot. A negative pivot costs one; a positive pivot costs
+zero. A zero pivot can first be decreased to minus one unit.
+For a remaining block of dimension $m'$ the program rounds each
+entry of the exact scalar Schur complement upward by less than one
+unit, then subtracts $m'$ units on its diagonal. This again produces
+a lower form. Permutations for pivoting only relabel coordinates.
+In particular the upper count includes an exact eigenvalue at the
+test energy.
+
+For two identical intervals with endpoint blocks $(A,B;B,A)$,
+the middle node has coefficient $2A$ and couples through
+$B(x_{\rm left}+x_{\rm right})$. Eliminate its coordinates from
+the auxiliary block matrix
+\[
+               \begin{pmatrix}2A&B\\B&0\end{pmatrix}.
+\]
+If this produces cost $h$ and residual lower block $Z$, the
+doubled interval has cost $2n+h$ and endpoint blocks $A+Z,Z$.
+Indeed the residual is pulled back by
+$(x_{\rm left},x_{\rm right})\mapsto x_{\rm left}+x_{\rm right}$.
+The middle coordinates undergo an invertible triangular change
+under each exact square completion. Lower-form inequalities
+remain valid after this pullback. This proves the update even
+when some internal eliminations have negative or zero pivots.
+
+After $d$ doublings each full segment has its own cost and endpoint
+form. For $K=1$ assemble its two segment types on three nodes and
+eliminate all coordinates. For $K=4$, successively join endpoint
+blocks from left to right. With incoming residual $Y$, a segment
+$(A,B;B,A)$ gives pivot block $Y+A$, coupling $B$, and exterior
+diagonal $A$. The same lower Schur calculation gives the new
+residual and cost. The first incoming residual is zero and the
+last node is free. Add the internal segment costs and both parity
+counts. This bounds $R_K(s)$ as required in \eqref{p1-cutvertical}.
+
+\section{Coverage of the energy interval}
+
+The \href{2026-11-19-isotropic-square-grid/verify.py}{standalone
+verifier} uses integer arithmetic and rational fractions only.
+Set $D=10^8$ and round each squared-frequency event in
+\eqref{p1-cutall} down to the grid $D^{-1}\mathbb Z$. Square events
+$i^2+j^2$ have weight one. Link events $j^2+i^2(3-2\sqrt2)$,
+$j\ge1,\ i\ge0$, have weight two. Integer square roots give their
+exact downward rounding; for $i>0$, $2Di^2\sqrt2$ is irrational.
+Include every event whose rounded value is at most $1024^2$.
+Moving events to the left gives an upper step function including
+the jumps. The strict lower area coefficient used for payment is
+\[
+       c_*=\frac{103993}{33102}\,
+              \frac{1+2(2.414213562373095)}{4}<\frac{\pi A}{4}.
+\]
+The code verifies the rational bounds on $r$ by squaring and on
+$\pi$ by Machin's identity and the alternating arctangent series.
+
+Between successive rounded events of squared frequency, retain an
+exceptional interval only where the upper step count exceeds
+$c_*s$. Round its right endpoint outward to the grid, truncating
+at the next event. Event points are checked with their new inclusive
+step values. On each remaining closed interval $[a,b]$, compare
+\[
+     P(b)+R_K(b)/K\quad\hbox{with}\quad c_*a
+\]
+by using the rational upper bound on $r$ in $P(b)$ and the
+endpoint-form calculation for $R_K(b)$. Success for either $K=1$
+or $4$ proves the inequality throughout by monotonicity. If needed
+the checker bisects this interval at a grid point. The computation
+gives
+\[
+ \begin{array}{lc}
+ \text{Unmerged lattice events} & 2{,}812{,}037\\
+ \text{Initial exceptional intervals} &151\\
+ \text{Certified leaves using }K=1 &149\\
+ \text{Certified leaves using }K=4 &5 .
+ \end{array}
+\]
+On every coupled leaf the rational reserve exceeds $39/1000$
+states per cell. The verifier prints its exact minimum.
+Combined with the low and high estimates, this proves
+Theorem~\ref{p1-main}. No accuracy assumption on floating-point
+eigenvalues enters any step.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Computer-assisted proof with an independent analytic tail and its finite coefficient check.
+\par\textbf{Limit.} Independent
+Neumann cuts at all node faces exceed the area budget already at
+$t=1$. A single scalar open-mode estimate ceases to apply as
+multiple transverse channels become propagating.
+\par\textbf{Files.} This note and the sibling
+\path{2026-11-19-isotropic-square-grid/verify.py}. The companion
+tail has its own proof and verification record.
+\par\textbf{Computation.} The finite
+certificate and tail coefficient sums use exact integer bounds.
+Diagnostic spectra do not contribute to the conclusion.
+\par\textbf{Checks.} Replayed all
+compact-energy events and coupled leaves. Checked mass conventions,
+trace convergence, the closed-mode kernel, direction of rounding,
+gluing at shifted cuts and inclusive endpoints. No formal proof
+assistant or external referee verification is claimed.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-11-19-isotropic-grid-lattice-tail.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+
+\hypertarget{part-2}{}
+\section*{2\quad An explicit large-frequency ellipse bound for the isotropic square network}
+{\small\textit{2026-11-19}\quad\href{2026-11-19-isotropic-grid-lattice-tail/}{Scripts and evidence}}\par
+
+Set $\ell=1+\sqrt2$. Each pitch-$(1+\ell)$ square cell contains
+one unit square junction and four rectangular half-links of width
+one and length $\ell/2$ from its faces to the cell sides. Neighboring
+half-links join into full length-$\ell$ links. All longitudinal
+link sides are Dirichlet. A finite array consists of any finite
+selection of cells with Dirichlet conditions on the physical boundary,
+including every dangling tip. Equivalently one may take a periodic
+array and impose any Bloch twist on its period boundaries. A cell
+has material area $1+2\ell=\ell^2$, half its ambient square area.
+For material of width $w$ scale the entire geometry by $w$ and put
+$t=w\sqrt E/\pi$.
+
+\begin{partBtheorem}\label{p2-main}
+For $t\ge1024$, the inclusive count through $E$ on a finite array
+with $M$ cells satisfies
+\[
+ N(E)\le\frac{|G|E}{4\pi}-\frac{Mt}{64}.
+\]
+The same bound holds in each twisted periodic fiber, using the number
+of cells and material area in one period. In fact the direct sum
+after placing Neumann conditions on junction--link interfaces
+already satisfies the bound. No Bloch averaging is needed here.
+\end{partBtheorem}
+
+\section{A convex lattice polygon in a disk}
+
+For $s\ge1$ set
+\[
+ G_s(t)=\#\{(i,j)\in\mathbb Z^2:(i/s)^2+j^2\le t^2\},
+ \qquad r_s(q)=\sqrt{(q_1/s)^2+q_2^2}.
+\]
+A primitive vector means a nonzero integer pair with coprime
+coordinates, with both signs included.
+
+\begin{partBlemma}\label{p2-pick}
+For $t>\sqrt2$ and $\alpha>0$,
+\[
+ G_s(t)-\pi s t^2\le
+ 1+2\pi\alpha t+
+ \frac{\sqrt{t}}{(1-\sqrt2/t)^{3/2}}K(s,\alpha),
+ \qquad
+ K(s,\alpha)=\frac{4}{3\sqrt s}
+     \sum_{q\ {\rm primitive}}\big(1/(2r_s(q))-\alpha\big)_+^{3/2}.
+\]
+There are only finitely many nonzero terms in $K$.
+\end{partBlemma}
+
+\begin{proof}
+Use coordinates in which the ellipse is the disk of radius $t$
+and the lattice is $\Lambda=s^{-1}\mathbb Z\times\mathbb Z$.
+The convex hull $P$ of the disk's lattice points contains the
+concentric disk of radius $t-\sqrt2$: the four corners of the
+rectangular lattice cell containing any point of that smaller disk
+are within $\sqrt{1+s^{-2}}\le\sqrt2$ of it. In particular $P$
+contains the origin in its interior.
+
+Consider a maximal directed polygon edge of length $h$. Its line
+is at distance at least $t-\sqrt2$ from the origin. If the two
+endpoint radii are $a,b$ and the central angle is $0<\theta<\pi$,
+the triangle area gives $ab\sin\theta\ge(t-\sqrt2)h$.
+The sector between these endpoint rays loses area
+\[
+ \tfrac12(t^2\theta-ab\sin\theta)
+ \ge\tfrac12 t^2(\theta-\sin\theta)
+ \ge\tfrac1{12}t^2\sin^3\theta
+ \ge \frac{\beta h^3}{12t},\qquad \beta=(1-\sqrt2/t)^3 .
+\]
+Here $a,b\le t$ and $\arcsin u\ge u+u^3/6$ on $[0,1]$, including
+$\theta\ge\pi/2$ because $\theta\ge\arcsin(\sin\theta)$.
+These sectors have disjoint interiors and cover the disk.
+
+Write each oriented lattice edge as $m(q_1/s,q_2)$ with $q$
+primitive and $m$ a positive integer. Then $h=m r_s(q)$ and
+the number of boundary lattice points of $P$ is the sum of
+the $m$'s. All lattice points in $P$ are counted by $G_s(t)$,
+and conversely. Pick's theorem on this covolume-$1/s$ lattice
+and the summed area loss give
+\[
+ G_s(t)-\pi s t^2
+ \le 1+\sum_{\rm edges}\left(\frac m2-
+                \frac{s\beta}{12t}m^3r_s(q)^3\right).
+\]
+The polygon perimeter is at most $2\pi t$ by monotonicity of
+perimeter for convex bodies (equivalently, integrate their
+projection lengths). Reserve $\alpha$ times this perimeter
+and maximize the remaining edge contribution over real $m\ge0$.
+For $r=r_s(q)$ the maximum of
+$(1/2-\alpha r)m-s\beta r^3m^3/(12t)$ is
+\[
+ \frac{4\sqrt t}{3\sqrt{s\beta}}\,(1/(2r)-\alpha)_+^{3/2}.
+\]
+A directed primitive vector occurs along at most one maximal edge
+of a convex polygon. Summing over all primitive vectors proves the
+claim.
+\end{proof}
+
+\section{Endpoint counts and the boundary of an array}
+Work at width one by scaling. Let $Q(t)$ count a full Neumann unit
+square and $L(t)$ count a full length-$\ell$ link with two Neumann
+short ends and Dirichlet longitudinal sides. Setting $n=\lfloor
+t\rfloor$, $p=\lfloor\ell t\rfloor$, separation and reflection
+across both axes yield the exact inclusive formulas
+\[
+ Q(t)=\frac{G_1(t)+4n+3}{4},\qquad
+ L(t)=\frac{G_\ell(t)-2p+2n-1}{4}.
+\]
+Indeed the square keeps both nonnegative axes and the origin;
+the link keeps the zero longitudinal index and strictly positive
+transverse indices. Thus the separated per-cell estimate has
+\[
+ 4(Q+2L) =G_1+2G_\ell+8n-4p+1.                       \tag{1}
+\]
+For the actual global problem Neumann bracketing enlarges the form
+domain, including at an inclusive eigenvalue. If $D(t)$ is the
+count of a dangling half-link with Dirichlet physical tip, it obeys
+$2D(t)\le L(t)$. For each transverse index $1\le j\le t$ set
+$x=\ell\sqrt{t^2-j^2}$. The two counts for that mode are
+$2\lfloor(x+1)/2\rfloor$ and $\lfloor x\rfloor+1$, respectively.
+This inequality also holds at $x=0$ and at every integer $x$.
+The number of full links plus half the number of dangling tips
+is exactly $2M$. Hence the finite-array bracket is at most
+$M(Q+2L)$. In a twisted periodic cell there are two full links
+per junction, counted with multiplicities per period. A link
+crossing a period seam is still a single rectangle after the
+junction interfaces are cut; its seam phase is removed by a
+unitary choice of trivialization on that rectangle. Thus every
+twisted fiber has the same separated bound.
+
+\section{Constants for the infinite tail}
+
+Take $\alpha=1/30$. The attached
+\href{2026-11-19-isotropic-grid-lattice-tail/verify.py}{integer verification}
+gives
+\[
+ K(1,1/30)\le\frac{77923}{12288}<7,\qquad
+ K(\ell,1/30)\le\frac{886509}{81920}<\frac{23}{2}.
+\]
+For reproducibility, put $D_0=65536$ and take a rational upper
+bound $a/b$ on $s$, either $1$ for $s=1$ or $2415/1000$ for
+$s=\ell$. Sum over $|x|\le37$, $|y|\le15$, $\gcd(x,y)=1$,
+which includes every term with $r_s(x,y)<15$. Define the integer
+$v$ by rounding down
+$D_0\sqrt{x^2 b^2/a^2+y^2}$, and skip $v\ge15D_0$.
+The remaining $v$ are positive. Sum
+\[
+ \left\lceil\sqrt{\frac{D_0^2(15D_0-v)^3}{(30v)^3}}\right\rceil .
+\]
+The two integer sums are $311692$ and $818316$. Each summand
+bounds $D_0(1/(2r_s)-1/30)_+^{3/2}$ above.
+Multiplication by $4/(3D_0)$ and by the respective bounds
+$1$ and $13/20$ on $s^{-1/2}$ gives the displayed fractions.
+The square roots are integer operations with exact last-bit
+comparisons. No value of an actual network eigenvalue is sampled.
+
+Combine (1) with Lemma~\ref{p2-pick}, $n\le t$, $p\ge\ell t-1$,
+and $\beta^{-1/2}\le(1-1/512)^{-3/2}<101/100$ for $t\ge1024$.
+Since $K(1,1/30)+2K(\ell,1/30)<30$ and $\sqrt t\le t/32$,
+four times the per-cell Weyl budget minus four times the bracket
+is at least
+\[
+ \bigl[4(\ell-2)-\pi/5-(30/32)(101/100)\bigr]t-8 .
+\]
+This is greater than $t/16$: use $\sqrt2>707/500$,
+$\pi<22/7$, and
+$207/125-22/35-303/320-1/128>1/16$. Division by four and
+multiplication by $M$ prove Theorem~\ref{p2-main}.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorem~\ref{p2-main} is proved for $t\ge1024$
+using the specified integer sums. Lemma~\ref{p2-pick} holds at all
+$t>\sqrt2$. The all-domain conjecture is open.
+\par\textbf{Inputs.} The strategy and failure register, the \hyperlink{part-3} {Part~3, earlier four-way network theorem}, standard Pick's theorem and convex perimeter monotonicity. The explicit sector and edge bounds are proved here.
+\par\textbf{Limit.} Counting
+all lattice rows by their lengths discards flooring gains of linear
+order. The earlier sum-of-aspect-ratios condition $B\ge9M$ fails
+here since $B=2(1+\sqrt2)M$. Neither observation decides the
+ordinary Dirichlet spectrum.
+\par\textbf{Files.} This note and the sibling
+\path{2026-11-19-isotropic-grid-lattice-tail/verify.py}.
+\par\textbf{Computation.} Two finite
+directed-primitive-vector upper sums are certified by integer
+arithmetic. No empirical asymptotic discrepancy or continuum
+simulation enters the proof.
+\par\textbf{Checks.} Checked the
+affine lattice covolume, polygon vertex sectors, each boundary
+multiplicity, inclusive axes, exterior half-link endpoints, twisted
+seams and final constants. Executed the integer certificate.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-11-19-four-way-square-networks.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\N}{\mathbb N}
+\hypertarget{part-3}{}
+\section*{3\quad An all-energy Dirichlet count for four-way square networks}
+{\small\textit{2026-11-19}\quad\href{2026-11-19-four-way-square-networks/}{Scripts and evidence}}\par
+
+Let $G$ be a bounded Lipschitz planar open set built from $M\ge1$
+square junctions and finitely many rectangular links. The interiors
+of the pieces are disjoint and their closures cover $\overline G$.
+Each junction $v$ has side $a_v$. Each link $e$ has length $\ell_e>0$,
+width $b_e>0$, and both its longitudinal sides on the physical
+Dirichlet boundary. One or both of its short ends attach to junctions.
+Any unattached end is entirely on the physical Dirichlet boundary.
+The assigned interfaces have positive length and each junction has
+at most four attached ends. There are no other interfaces across
+which adjacent open pieces communicate. Part of an attached end
+may remain Dirichlet. The links need not have comparable lengths,
+and all four sides of a junction can open onto adjoining links.
+
+\begin{partCtheorem}\label{p3-main}
+Suppose that for some $w>0$ and $\kappa=1001/1000$,
+\[
+ w\le a_v,b_e\le\kappa w,\qquad B:=\sum_e\ell_e/b_e\ge9M.
+\]
+Write $N_G(E)$ for the Dirichlet count through and including $E$,
+with multiplicities, and put $t=w\sqrt E/\pi$. For every $E>0$,
+\[
+ N_G(E)<\frac{|G|E}{4\pi}.
+\]
+For $t\ge1/2$ a quantitative version is
+\begin{equation}\label{p3-remainder}
+ N_G(E)\le\frac{|G|E}{4\pi}-
+               \left(\frac{M}{32}+\frac{B-9M}{4}\right)t.
+\end{equation}
+In particular equal-width networks require only
+$\sum_e\ell_e\ge9wM$. No minimum length is imposed on any one link.
+\end{partCtheorem}
+
+\section{Transverse mass at low energy}
+
+Let $\rho_{G,E}$ be the diagonal of the occupied spectral projection.
+Dirichlet heat-kernel domination by the free plane kernel at time
+$1/E$ gives $\rho_{G,E}\le \mathrm e E/(4\pi)$ almost everywhere.
+On a link the transverse Dirichlet inequality gives
+\[
+ \|u\|_{L^2(e)}^2\le \frac{b_e^2}{\pi^2}
+                            \|\partial_\perp u\|_{L^2(e)}^2 .
+\]
+This follows for compactly supported smooth functions on $G$ by
+one-dimensional slicing, and extends to the Dirichlet form domain
+by approximation. Sum over all links and use the energy bound on
+each normalized occupied eigenfunction. Thus for $\kappa t<1$,
+\[
+  (1-\kappa^2t^2)N_G(E)
+      \le\sum_v\int_{Q_v}\rho_{G,E}
+      \le\frac{\mathrm e E}{4\pi}\sum_v a_v^2 .
+\]
+The total area is $A=\sum_v a_v^2+\sum_e(\ell_e/b_e)b_e^2
+\ge( M+B)w^2\ge10Mw^2$. For $t\le1/2$ the ratio
+$4\pi N_G(E)/(AE)$ is at most
+$\mathrm e\kappa^2/[10(1-\kappa^2/4)]<0.37$.
+The estimate uses no geometric control on a line crossing several
+short links or turning through successive junctions.
+
+\section{Counting the square and the whole link}
+
+Define
+\[
+ S(s)=\sum_{j\ge1}\sqrt{(s^2-j^2)_+},\quad
+ D(s)=\frac{\pi s^2}{4}-S(s),\quad
+ Q(s)=\#\{(i,j)\in\mathbb Z_{\ge0}^2:i^2+j^2\le s^2\}.
+\]
+Write $s_v=a_v\sqrt E/\pi$, $s_e=b_e\sqrt E/\pi$, and
+$r_e=\ell_e/b_e$. Put Neumann conditions at all interfaces.
+The resulting direct sum enlarges the form domain. Each junction
+can be bounded by a full Neumann square with count $Q(s_v)$.
+For a link with two attached ends we retain the whole rectangle:
+its inclusive count is at most
+\[
+       r_e S(s_e)+\lfloor s_e\rfloor .
+\]
+Indeed each positive transverse index $j\le s_e$ contributes at
+most $1+r_e\sqrt{s_e^2-j^2}$. A link with one physical end has
+Dirichlet--Neumann longitudinal indices $i+1/2$, $i\ge0$, giving
+instead $r_e S(s_e)+\lfloor s_e\rfloor/2$. If a transverse
+frequency equals the threshold, the first bound includes its
+zero longitudinal mode. The sum of these coefficients of the
+integer parts is half the total number of attached ends and is at
+most $2M$. Consequently
+\begin{equation}\label{p3-sum}
+ N_G(E)\le\sum_v Q(s_v)+2M\lfloor\kappa t\rfloor
+                                  +\sum_e r_e S(s_e).
+\end{equation}
+The area budget is exactly $\sum_v \pi s_v^2/4+
+\sum_e r_e\pi s_e^2/4$. All bracketing is performed on the physical
+Dirichlet domain; the result includes any coupling of transverse
+modes at a shared junction.
+
+For $1/2\le t<\sqrt{63/64}$ we have $\kappa t<1$ and
+\eqref{p3-sum} gives $N_G(E)\le M$. Since
+$10\pi t^2/4\ge1+t/32$ and $\pi t^2/4\ge t/4$ here,
+\eqref{p3-remainder} follows from $A\ge(M+B)w^2$. In particular the
+inclusive count at the lower endpoint causes no problem.
+
+\section{A strip deficit and the finite interval}
+
+For $s>0$ the strictly decreasing positive part of a quarter circle
+has a strictly smaller right-endpoint sum than its integral, so
+$D(s)>0$. A useful quantitative estimate is
+\begin{equation}\label{p3-trap}
+ D(s)\ge\frac{s}{2}-\frac{\sqrt{2s}}{6}.
+\end{equation}
+Write $n=\lfloor s\rfloor$, $\delta=s-n$ and
+$f(x)=\sqrt{s^2-x^2}$. The unit-interval trapezoid inequality for
+the concave $f$ on $[0,n]$ gives a deficit at least
+$(s-f(n))/2$ there. For $\delta>0$ we have
+$f(x)\ge f(n)\sqrt{(s-x)/\delta}$ on $[n,s]$.
+Thus $D(s)\ge s/2-(1/2-2\delta/3)f(n)$, also when $\delta=0$.
+Use $f(n)\le\sqrt{2s\delta}$ where the coefficient is positive.
+The maximum of $(1/2-2\delta/3)\sqrt\delta$ over $[0,1]$ is
+$1/6$ at $\delta=1/4$, proving \eqref{p3-trap}. In particular
+$D(s)\ge s/4$ for $s\ge\sqrt{63/64}$, and
+$D(s)\ge5s/12$ for $s\ge8$.
+
+At large $t$, count the two axes of the Neumann square separately:
+$Q(s)\le1+2\lfloor s\rfloor+S(s)$. From \eqref{p3-sum}, the area
+budget minus its upper estimate is at least
+\[
+  \sum_v D(s_v)+\sum_e r_e D(s_e)-M(1+4\kappa t).
+\]
+For $t\ge8$ this is at least
+\[
+ M\bigl[(50/12-4\kappa)t-1\bigr]+(B-9M)t/4
+ \ \ge\ Mt/32+(B-9M)t/4 .
+\]
+
+For $\sqrt{63/64}\le t\le8$, the following rational check proves
+the same result. Cover $t^2$ by the closed intervals $[a/64,b/64]$
+with $b=a+1$ and $63\le a<4096$. Put $u=\kappa\sqrt{b/64}$.
+For $s\in[t,\kappa t]$,
+\[
+ Q(s)\le Q(u),\qquad
+ D(s)\ge\frac{\pi a}{256}-S(u),\qquad D(s)\ge t/4 .
+\]
+In the sum $\sum_e r_eD(s_e)$ apply the second lower bound
+to a total weight $9M$ and the third to the rest. Including the
+square areas and the end counts in \eqref{p3-sum}, it suffices that
+\begin{equation}\label{p3-finite}
+  \frac{10(333/106)a}{256}
+      -Q(u)-2\lfloor u\rfloor-9S(u)-\frac{\sqrt{b/64}}{32}>0 .
+\end{equation}
+Here $333/106<\pi$. For each rational square $x/y$ in this check,
+an upper bound on its square root is obtained by rounding upward
+to a multiple of $2^{-16}$ using integer square roots. The lattice
+count $Q(u)$ and $\lfloor u\rfloor$ use exact integer floors.
+The standard-library
+\href{2026-11-19-four-way-square-networks/verify.py}{verification}
+checks all 4,033 inequalities. The least certified residual is
+$968069/111149056$ at $a=319$. This proves \eqref{p3-remainder}
+and Theorem~\ref{p3-main}.
+
+\section{Exact half-area arrays and comparison}
+
+Choose horizontal and vertical lattice pitches $9w/4$ and $10w$.
+Place a $w$-square junction at every cell center. An interior link
+joins neighboring junction faces and has length $5w/4$ horizontally
+or $9w$ vertically. At the outer rectangle, each unattached
+half-link ends on the physical boundary at the cell edge.
+Each cell has area $45w^2/2$ and contains material of area
+\[
+        w^2+w(5w/4+9w)=45w^2/4 .
+\]
+For $M$ cells, $B=(41/4)M>9M$. The junctions account for exactly
+$4/45$ of all material at every array size. The interior junctions
+are genuinely four-way and have no exposed side. In an $m_x$ by
+$m_y$ rectangle exactly $(m_x-1)(m_y-1)$ bounded complementary
+rectangles are enclosed, one between each adjacent pair of rows
+and columns. The network is connected. Taking $m_x=40n$,
+$m_y=9n$, $n\in\N$, gives an exact square of side $90nw$, which
+may be scaled to the unit square. Each of these half-area sets
+satisfies the strict count at \emph{every} energy. Restriction to a
+finite subcollection of cells, with the resulting dangling tips
+Dirichlet, likewise preserves the exact area and $B/M$.
+
+The earlier \href{../circular-holes/2026-10-12-holonomy-extensions.tex}
+{thin rectangular network theorem} uses a complete exposed side on
+every junction and, in the equal-width case with $K$ rectangular
+links, the sufficient condition $\sum\ell_e\ge4w(K+4M)$.
+The displayed arrays violate its exposed-side hypothesis and even
+the weaker numeric condition $\sum\ell_e\ge16wM$. The present
+theorem makes a different incidence assumption and accounts for
+the Dirichlet end of a dangling link. Neither argument requires
+small area of the bounded complementary components.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorem~\ref{p3-main} is proved using the stated finite
+integer verification. The general planar Dirichlet conjecture is open.
+\par\textbf{Limit.} Cutting
+all interfaces at low energy leaves one spurious constant per
+junction; the transverse mass estimate deals directly with globally
+occupied states. A uniform diagonal chord gap need not hold for
+arbitrarily short links.
+\par\textbf{Files.} This note and the sibling
+\path{2026-11-19-four-way-square-networks/verify.py}.
+\par\textbf{Computation.} Exact rational
+certificate for the bounded scalar interval. No computed continuum
+eigenvalue or experimental absence of surplus enters the proof.
+\par\textbf{Checks.} Verified all
+4,033 closed intervals, the infinite tail, incidence and area
+normalizations, threshold multiplicities, and square-array hole
+counts. Independent peer or formal checking has not been performed.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-11-20-small-window-assemblies.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\hypertarget{part-4}{}
+\section*{4\quad P\'olya's inequality for planar chambers joined by short windows}
+{\small\textit{2026-11-20}}\par
+
+Let $P$ be a bounded connected Lipschitz polygon, allowing finitely
+many boundary components. For relatively open boundary intervals
+$W$ call $N_{P,W}(E)$ the inclusive count of the closed form
+\[
+   \int_P|\nabla u|^2,\qquad
+   u\in H^1(P),\quad \operatorname{Tr}u=0
+                   \quad\text{a.e. on }\partial P\setminus W .
+\]
+Thus $W$ is the part carrying a natural Neumann condition. A
+prototype is called strictly P\'olya if its ordinary Dirichlet
+eigenvalues satisfy $|P|\lambda_j(P)>4\pi j$ for every $j$.
+Every rectangle has this property: the southwest unit cells of
+its positive frequency lattice points inside the quarter ellipse
+are contained in that ellipse and omit a set of positive measure.
+
+\begin{partDtheorem}\label{p4-assembly}
+Fix finitely many strictly P\'olya polygonal prototypes and a finite
+integer $J$. There is an $\varepsilon>0$ such that on any prototype
+$P$, for every union $W$ of at most $J$ intervals on its boundary
+of total length $\le\varepsilon|\partial P|$,
+\[
+                    N_{P,W}(E)< |P|E/(4\pi)\quad(E>0).
+\]
+In particular, take any finite planar assembly of similar copies of
+these prototypes, in arbitrary orientations and with arbitrary
+positive scale factors. The copies have disjoint interiors and the
+only communications between distinct chambers are through matching
+open subsegments on their straight sides. Assume the stated window
+bound on each copy, with the length measured relative to its own
+perimeter. The ordinary Dirichlet count of the assembly satisfies
+the same strict bound with its total area, independently of the
+number of copies and their incidence graph.
+\end{partDtheorem}
+
+Here an assembly is an actual planar open set consisting of the
+chamber interiors and their opened interfaces, up to any admitted
+or deleted finite set of endpoints. All closed portions of the
+walls retain their Dirichlet conditions, including internal slits.
+Branching is permitted whenever the matching subsegments arise
+in such an embedding. No independent abstract graph embedding is
+claimed. The fixed-domain spectral input for general polygons and
+an alternative elementary rectangular proof are given below.
+
+\section*{The local reduction}
+For every fixed positive integer $j$,
+\begin{equation}\label{p4-conv}
+     \lim_{\delta\downarrow0}
+       \inf_{|W|\le\delta}\lambda_j(P,W)=\lambda_j(P,\varnothing).
+\end{equation}
+No bound on the number of windows is needed here. For any sequence
+$|W_n|\to0$, orthonormal bases through the $j$th level have bounded
+$H^1(P)$ norms by Dirichlet comparison. Pass to subsequences weakly
+in $H^1$, strongly in $L^2(P)$ and strongly in $L^2(\partial P)$
+for their traces, by the compact trace theorem on bounded Lipschitz
+domains. The limiting traces vanish: a fixed $L^2$ function has
+vanishing squared integral on $W_n$, while all the approximating
+traces vanish off $W_n$. The limits form an orthonormal Dirichlet
+$j$-space. Weak lower semicontinuity for every linear combination
+and min--max prove \eqref{p4-conv}.
+
+Partition each boundary component into short arcs, cutting at
+vertices as well. For sufficiently short windows there is a finite
+list of fixed sets $V$ with the following properties: each $W$ is
+contained up to finitely many endpoints in some $V$, each $V$ is a
+finite union of arcs, and $2|V|<|\partial P|$. Indeed subdivide
+into arcs of maximum length less than $|\partial P|/(8\max(1,J))$
+and choose the window length bound below the minimum subdivision
+length. Each interval meets at most two cells in positive length.
+Use the cells it meets. The listed trace-zero conditions ignore
+finitely many endpoint values.
+
+For each fixed $V$ use the spectral asymptotic
+\begin{equation}\label{p4-weyl}
+ N_{P,V}(k^2)=\frac{|P|}{4\pi}k^2+
+       \frac{2|V|-|\partial P|}{4\pi}k+o_{P,V}(k).
+\end{equation}
+The coefficient of $k$ is strictly negative. Taking the maximum
+of the finitely many resulting cutoffs gives strict P\'olya at
+all sufficiently high energies, uniformly in $W$, by form inclusion.
+Below that cutoff only finitely many ranks need be considered:
+each mixed count there is bounded by the pure Neumann count of
+$P$. For these ranks the isolated Dirichlet inequalities are
+strict, so \eqref{p4-conv} gives a positive common length bound.
+This proves the local assertion of Theorem~\ref{p4-assembly}.
+
+Under dilation, the window proportion and the product of area and
+energy are invariant. Restricting an ordinary Dirichlet trial on
+the assembly to its individual chambers gives an isometry in
+mass and form into the orthogonal sum of the indicated mixed
+spaces. Indeed this holds for compact smooth interior trials by
+restriction and the trace condition on the closed walls, and then
+by completion. Interfaces and endpoints have zero area. Min--max
+bounds the global count by the sum of the mixed counts, proving
+the assertion. The same comparison on an actual periodic assembly
+with finitely many chamber orbits bounds every Bloch fiber by
+the sum per period: cut along chamber interfaces, choose one lift
+of each chamber, and forget all matching conditions and phases.
+This statement requires that the fundamental region represent
+each chosen planar chamber once up to edge identifications.
+
+\section*{The fixed polygonal input and its endpoints}
+We specify the analytic ingredients of \eqref{p4-weyl}. We use the
+fixed-time Fourier Tauberian and smooth-face local Weyl estimates
+of V.~Ivrii, \emph{Microlocal Analysis, Sharp Spectral Asymptotics
+and Applications}, \href{https://www.math.utoronto.ca/ivrii/Victor_Ivrii_Microlocal_Analysis\%2C_Sharp_Spectral_Asymptotics_and_Applications.pdf}
+{author's July 2023 manuscript}, Sections 4.5.2 (particularly
+(4.5.32), pp.~360--362), 7.4.1--7.4.2 (pp.~681--683).
+The \href{../eccentric-annuli/2026-12-15-thin-annulus-geometry.tex}
+{Part~3, fixed-time localization argument and source check} records these
+inputs, including the signed local face coefficients and the
+Tauberian time/phase-volume estimate. The present deduction uses
+these local estimates only on interior or single smooth-face
+charts strictly separated from every corner and boundary-condition
+transition. No uniform estimate through a shrinking Neumann patch
+and no two-term law quoted at a smooth D/N junction are required.
+
+Include all junctions and polygon vertices in a finite singular
+set $Z$. A neighborhood of any one of them in $P$ is a fixed
+wedge of angle strictly between $0$ and $2\pi$, with angle $\pi$
+allowed for a junction. In a dyadic annulus of radius $a$ around
+its center, $k^{-1}\lesssim a\le \eta$, use a bounded number of
+interior or single-face charts of scale comparable to $a$.
+Dilation reduces them to bounded smooth charts with local
+frequency $ka$. The short-time one-term local Weyl remainder
+there is $O(ka+1)$, retaining the exact localized area. The
+boundary term on the annulus is itself $O(ka)$. These estimates
+sum to $O(\eta k+\log k)$ per singular point. At radius
+$O(k^{-1})$ the local contribution is $O(1)$. One justification
+is the bounded Lipschitz domain Nash inequality
+\[
+ \|v\|_2^4\le C_P\|v\|_1^2(\|\nabla v\|_2^2+\|v\|_2^2)
+ \qquad(v\in H^1(P)),
+\]
+obtained by the usual localized reflection extension and the
+planar Nash inequality. Mixed boundary conditions give a Markov
+form with domain contained in $H^1(P)$; applying Nash to its heat
+flow gives $\|e^{-tH}\|_{1\to\infty}\le C_P/t$ for $0<t\le1$.
+Thus its diagonal spectral density at $k^2$ is at most $C'_P k^2$
+almost everywhere by heat domination of its own spectral projector.
+This estimate also covers reentrant polygonal vertices. The
+finite number of wedge angles and the separation between distinct
+points of $Z$ are fixed throughout.
+
+Away from these neighborhoods a boundary collar of thickness $d$
+uses the signed flat-face estimate, with coefficient $+1/(4\pi)$
+per unit length for N and $-1/(4\pi)$ for D. In the localization
+of the cited source its integrated remainder beyond the two terms
+is $O_\eta(dk)+o(k)$; the sign is also obtained by reflection in
+the Euclidean half-plane. The remaining spatial support is strictly
+interior. For each fixed travel time $T$, trajectories hitting
+$Z$ or grazing a side have zero Liouville measure by straight-line
+unfolding: there are countably many finite reflection words and
+for each starting point only a null set of corresponding directions.
+A finite-time accumulation of reflections can only approach a
+vertex; locally in its wedge a straight line missing the tip sweeps
+at most $\pi$ of unfolded polar angle. Thus accumulation contributes
+no further regular trajectories. Periodic sets have zero measure
+too. For a fixed reflection word let $x\mapsto Mx+b$ be its
+unfolded plane isometry. Return of the velocity requires $Mv=v$.
+If $M\ne I$ this allows at most two unit directions. If $M=I$
+a positive period requires a straight segment of displacement $b$,
+again specifying the direction (and $b=0$ gives no positive period).
+
+For clarity, first fix the neighborhoods and collar. Enclose the
+finite-time singular and returning phase points in a set of measure
+less than $\tau$. On the remaining compact set a finite partition
+admits reflected propagation to time $T$ with no positive-time
+returns away from zero, and no encounter with a junction. The
+Dirichlet or Neumann sign of each reflection does not change
+this flow. On the discarded set use the fixed short time $t_0$
+from the interior support to the boundary. The cited Tauberian
+bound on the interior remainder is $C(T^{-1}+\tau/t_0)k+o(k)$,
+with $o(k)$ for the fixed choices. The principal term is the exact
+localized area; the Euclidean Laplacian has zero subprincipal
+symbol. First make $\eta$ small, then $d$, then $T^{-1}$ and
+$\tau/t_0$, and take the frequency limit only after the choices.
+This yields \eqref{p4-weyl}. If using a nonthreshold version, bracket
+each frequency by regular frequencies at distance $o(1)$; the
+change of the two displayed terms is $o(k)$. This proves the
+inclusive formula. The source evidence here is the specified
+local microlocal input and its existing project check, as distinct
+from the following proof that uses only rectangle counting.
+
+\section*{An elementary version with windows on all four sides}
+For a rectangle $(0,L)\times(0,H)$ the local and assembly assertions
+have a separate elementary proof when $L>2(2J+1)H$ (or after
+interchanging the axes). The positions of the windows on all four
+sides are unrestricted. Relax both vertical faces completely to N.
+Cover the projections on $(0,L)$ of all horizontal windows by a
+union of at most $J$ intervals from a finite list of choices, with
+total length $d$ so small that
+\[
+                        (2J+1)H+d<L/2 .
+\]
+This is possible using a sufficiently fine fixed partition and
+covering each short interval by one or two adjacent mesh cells.
+If an interval crosses a polygon vertex it meets at most one
+horizontal side for sufficiently small length. Cut vertically
+at all cover endpoints with Neumann conditions. There are
+$m\le2J+1$ columns. Give columns over the covered set Neumann
+conditions everywhere. Elsewhere keep D on the two horizontal
+faces. This independent sum bounds $N_{P,W}$ above.
+
+Set $K=\sqrt E/\pi$ and $G(y)=(K^2-y^2/H^2)^{1/2}$ on
+$0\le y\le HK$. In a column of width $l$ with horizontal D
+the count is at most $HK+l\sum_{j=1}^{\lfloor HK\rfloor}G(j)$.
+Concavity and the trapezoid inequality on $[0,\lfloor HK\rfloor]$
+give
+\[
+ \sum_{j=1}^{\lfloor HK\rfloor}G(j)
+       \le \pi HK^2/4-K/2+O_H(\sqrt K),
+\]
+since the last height is $O_H(\sqrt K)$. With horizontal N the
+extra row costs at most $lK+1$. Add the columns:
+\[
+       N_{P,W}(E)\le |P|E/(4\pi)
+               +(mH-L/2+d)K+O_{P,J}(\sqrt K+1).
+\]
+The coefficient is strictly negative. This gives the required
+high-frequency cutoff; \eqref{p4-conv} gives the low ranks. The
+independent relaxed columns can overcount at low energies, which
+is why the finite-rank comparison is made on the actual chamber.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Proved using fixed-time local spectral asymptotics. The stated long-rectangle class also has an elementary proof.
+\par\textbf{Inputs.} \href{../overview/strategy.tex}{Strategy}, \href{../overview/failed-approaches.tex}{failure register}, \href{../general-routes/2026-12-15-covers-and-cuts.tex} {Part~3, fixed-cluster short-window convergence}, \href{../early-investigations/2026-09-08-two-rectangle-gluing.tex} {two-rectangle boundary comparison}, and the smooth-face and Tauberian restrictions specified above.
+\par\textbf{Limit.} Finite-rank convergence alone does not control levels escaping to
+infinity as the windows shrink. Neumann bracketing need not give
+strictly P\'olya individual chambers for large windows.
+\par\textbf{Computation.} No numerical
+input. The microlocal references were checked through the local
+project's cited-source account, without a fresh primary-source audit.\par\endgroup
+
+\par\clearpage\endgroup
+\end{document}

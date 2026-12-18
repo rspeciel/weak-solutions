@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\Xc}{\mathbb X}
+\newcommand{\DN}{\Lambda}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\contr}{\mathbin{\lrcorner}}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{exa}[thm]{Example}
+
+\title{Classification in Simply Connected Space Forms}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Let $\Xc_c^{m+1}$ be the complete simply connected Riemannian space form
+of sectional curvature $c$, where $m\geq2$.  Thus
+\[
+ \Xc_0^{m+1}=\mathbb R^{m+1},\qquad
+ \Xc_c^{m+1}=\mathbb H_c^{m+1}\ \text{if }c<0,
+\]
+and $\Xc_c^{m+1}$ is a round sphere if $c>0$.
+
+A \emph{smooth compact connected domain}
+$\Omega\subset\Xc_c^{m+1}$ means the closure of a connected open subset
+whose boundary is a smooth embedded hypersurface.  We use the positive
+boundary Laplacian and the outward Dirichlet-to-Neumann map, so
+\[
+    \Omega\text{ is DNC}
+    \quad\Longleftrightarrow\quad
+    [\Delta_{\partial\Omega},\DN_\Omega]=0.
+\]
+For the outward unit normal $\nu$,
+\[
+    \II(X,Y)=g(\nabla_X\nu,Y),
+    \qquad
+    H=\operatorname{tr}_{g|_{\partial\Omega}}\II.
+\]
+
+
+The proof uses four inputs, each owned elsewhere in the corpus:
+boundary-component isospectrality in \path{01-general-results.tex}, parallel
+boundary geometry in \path{07-curvature-and-geodesic-consequences.tex}, and
+the separated geodesic-ball and Clifford-domain constructions in
+\path{08-separable-caps.tex}.
+
+\section{The classical geometric input}
+
+\begin{thm}[Parallel hypersurfaces in space forms]
+\label{space:parallel-classification}
+Let $\Sigma^m$ be a compact, connected, embedded hypersurface in
+$\Xc_c^{m+1}$, and suppose that its second fundamental form is parallel.
+\begin{enumerate}
+\item If $c\leq0$, then $\Sigma$ is a geodesic sphere.
+\item If $c>0$, rescale to $c=1$.  Then $\Sigma$ is either a geodesic
+hypersphere or, up to an ambient isometry,
+\begin{equation}\label{space:clifford-hypersurface}
+    \Sph^p(r)\times\Sph^q(s)
+    \subset\Sph^{m+1}(1),
+    \qquad
+    p,q\geq1,\quad p+q=m,\quad r^2+s^2=1.
+\end{equation}
+\end{enumerate}
+\end{thm}
+
+This is the relevant compact part of the classical classification of
+isoparametric hypersurfaces; see \cite[Sections~1--2]{Cecil}.  Its elementary
+reduction is as follows.  If $A$ is the shape operator, $\nabla A=0$ makes
+its eigenvalues constant and its eigendistributions parallel.  A two-plane
+spanned by vectors from distinct eigendistributions has zero intrinsic
+sectional curvature, so the Gauss equation gives
+\[
+    c+\kappa\mu=0
+\]
+for distinct principal curvatures $\kappa,\mu$.  Hence there are at most
+two principal curvatures; in the flat case, at most one of them can be
+nonzero.  The imported part is the global identification of the complete
+embedded models and the exclusion, by compactness, of Euclidean cylinders
+and hyperbolic products.
+
+\section{Nonpositive curvature}
+
+For $c\leq0$, a geodesic sphere of radius $r>0$ has induced metric
+\[
+    s_c(r)^2g_{\Sph^m},
+    \qquad
+    s_0(r)=r,\qquad
+    s_c(r)=\frac{\sinh(\sqrt{-c}\,r)}{\sqrt{-c}}\quad(c<0).
+\]
+The function $s_c$ is strictly increasing.  Since the first positive
+eigenvalue of the round sphere
+$(\Sph^m,\rho^2g_{\Sph^m})$ is $m/\rho^2$, two geodesic spheres in
+$\Xc_c^{m+1}$ are Laplace-isospectral only if they have the same geodesic
+radius.
+
+\begin{lem}[Outer sphere and spherical holes]\label{space:nesting}
+Let $c\leq0$, and let $\Omega\subset\Xc_c^{m+1}$ be a smooth compact
+connected domain whose boundary components are geodesic spheres.  Then one
+component is an outer sphere: if it bounds the geodesic ball $B_0$, then
+\[
+    \Omega\subset\overline{B_0}.
+\]
+Every other boundary sphere bounds a geodesic ball strictly contained in
+$B_0$, and $\Omega$ lies outside that inner ball.
+\end{lem}
+
+\begin{proof}
+Every geodesic sphere separates the noncompact space form into a bounded
+ball and an unbounded exterior.  The connected set $\Omega^\circ$ is
+disjoint from each boundary sphere, so it lies entirely on one side of
+that sphere.
+
+Choose a point of $\Omega^\circ$ and a geodesic ray to infinity which is
+transverse to the boundary.  Compactness implies that the ray eventually
+leaves $\Omega$.  At its last crossing of $\partial\Omega$, it passes from
+$\Omega$ to the unbounded side of a boundary sphere $\Sigma_0$.  Thus
+$\Omega^\circ$ lies on the bounded side of $\Sigma_0$, proving
+$\Omega\subset\overline{B_0}$.
+
+Let $\Sigma_j$ be another boundary component and let $B_j$ be the ball it
+bounds.  Since $\Sigma_j\subset\partial\Omega\subset\overline{B_0}$ and is
+disjoint from $\Sigma_0$, it lies in $B_0$.  Two geodesic balls with
+disjoint boundaries are either disjoint or nested, so $B_j\subset B_0$.
+The domain cannot lie inside $B_j$, because points of $\Omega$ accumulate
+on the outer boundary $\Sigma_0$, which is disjoint from
+$\overline{B_j}$.  Therefore $\Omega$ lies on the exterior side of
+$\Sigma_j$, and $B_j$ is a removed inner ball.
+\end{proof}
+
+\begin{lem}[Equal-radius balls do not nest]
+\label{space:no-equal-nesting}
+Two distinct geodesic balls of the same radius in
+$\Xc_c^{m+1}$, $c\leq0$, cannot be nested.
+\end{lem}
+
+\begin{proof}
+Let their centers have distance $d>0$ and common radius $r$.  Continue the
+geodesic from the first center through the second center a further distance
+$r$.  The resulting point lies on the second sphere and has distance
+$d+r>r$ from the first center.  Thus the second ball is not contained in
+the first; the reverse containment fails symmetrically.
+\end{proof}
+
+\begin{thm}[Euclidean and hyperbolic rigidity]
+\label{space:nonpositive}
+Let $c\leq0$ and let
+$\Omega\subset\Xc_c^{m+1}$ be a smooth compact connected domain.  Then
+\[
+    [\Delta_{\partial\Omega},\DN_\Omega]=0
+    \quad\Longleftrightarrow\quad
+    \Omega\text{ is a geodesic ball}.
+\]
+No connectedness assumption on $\partial\Omega$ is required.
+\end{thm}
+
+\begin{proof}
+Suppose $\Omega$ is DNC.  By the parallel-boundary result in Document~\path{07-curvature-and-geodesic-consequences.tex},
+\(\nabla\II=0\) on every boundary component.  Together with
+Theorem~\ref{space:parallel-classification}, this makes every boundary
+component a geodesic sphere.  By boundary isospectrality from Document~\path{01-general-results.tex}, all
+these spheres are Laplace-isospectral.  The round-sphere eigenvalue
+calculation above therefore shows that they all have the same geodesic
+radius.
+
+Lemma~\ref{space:nesting} says that every component other than the outer
+sphere would bound a ball nested inside the outer ball.  This contradicts
+Lemma~\ref{space:no-equal-nesting}.  Hence the boundary is connected, and
+compactness forces $\Omega$ to be the geodesic ball bounded by it.
+
+Conversely, geodesic polar coordinates separate the Laplacian on a
+geodesic ball.  Each spherical-harmonic space on the boundary is preserved
+by harmonic extension and by outward normal differentiation.  Thus
+$\Delta_{\partial\Omega}$ and $\DN_\Omega$ have a common orthogonal
+eigenbasis and commute.
+\end{proof}
+
+For Euclidean domains with connected boundary, the ball-rigidity statement
+is Theorem~1.3 of \cite{GKLP22}.  The argument here also yields
+\(\nabla\II=0\), extends to hyperbolic space, and removes the boundary
+connectedness assumption by combining parallel boundary geometry with the
+off-diagonal Dirichlet-to-Neumann blocks.
+
+\section{The round sphere}
+
+\begin{lem}[The domain is one complementary component]
+\label{space:spherical-separation}
+Let $\Sigma\subset\Sph^{m+1}$ be a smooth, connected, closed, embedded
+hypersurface, and let $\Omega$ be a smooth connected domain with
+$\partial\Omega=\Sigma$.  Then $\Sph^{m+1}\setminus\Sigma$ has exactly two
+connected components, and $\Omega^\circ$ is one of them.
+\end{lem}
+
+\begin{proof}
+Because $\Sigma$ is the boundary of a domain, it is two-sided.  The
+Jordan--Brouwer separation theorem gives exactly two complementary
+components, both having boundary $\Sigma$.  The connected set
+$\Omega^\circ$ lies in one component, say $U$.  It has no relative
+boundary inside $U$, because its full boundary is $\Sigma$.  Hence
+$\Omega^\circ$ is both open and closed in the connected space $U$, so
+$\Omega^\circ=U$.
+\end{proof}
+
+For $p,q\geq1$, $p+q=m$, and $a\in(0,\pi/2)$, write
+\begin{equation}\label{space:clifford-level}
+ \Sigma_{p,q,a}
+ =\Sph^p(\cos a)\times\Sph^q(\sin a)
+ \subset\Sph^{m+1}
+ \subset\mathbb R^{p+1}\times\mathbb R^{q+1}.
+\end{equation}
+Using
+\[
+    (\cos t\,x,\sin t\,y),
+    \qquad 0\leq t\leq\frac{\pi}{2},
+\]
+the two complementary components are explicitly
+\[
+    0\leq t<a
+    \qquad\text{and}\qquad
+    a<t\leq\frac{\pi}{2}.
+\]
+Their closures are respectively diffeomorphic to
+\[
+    \Sph^p\times D^{q+1}
+    \qquad\text{and}\qquad
+    D^{p+1}\times\Sph^q.
+\]
+Thus there is no additional domain with the same connected Clifford
+boundary.
+
+\begin{thm}[Classification in the round sphere]
+\label{space:spherical}
+Let $\Omega\subset\Sph^{m+1}$ be a smooth compact connected domain with
+connected boundary.  Then $\Omega$ is DNC if and only if exactly one of the
+following holds:
+\begin{enumerate}
+\item $\partial\Omega$ is a geodesic hypersphere and $\Omega$ is one of
+the two geodesic balls it bounds;
+\item $\partial\Omega$ is congruent to some $\Sigma_{p,q,a}$ from
+\eqref{space:clifford-level}, and $\Omega$ is one of its two complementary
+Clifford domains.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+If $\Omega$ is DNC, the parallel-boundary input gives
+\(\nabla\II=0\) on its connected boundary.  The positive-curvature part of
+Theorem~\ref{space:parallel-classification} classifies that boundary, and
+Lemma~\ref{space:spherical-separation} identifies $\Omega$ with one of its
+two complementary components.
+
+Conversely, geodesic balls are DNC by radial separation of variables, and
+both complementary Clifford domains are DNC by the separated construction in Document~\path{08-separable-caps.tex}.
+\end{proof}
+\bibliographystyle{plain}
+\bibliography{bib}
+
+\end{document}

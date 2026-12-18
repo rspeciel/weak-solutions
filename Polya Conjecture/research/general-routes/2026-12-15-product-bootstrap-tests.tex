@@ -1,0 +1,1294 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15, 2026-12-16
+% Merged from: 2026-10-14-product-bootstrap.tex, 2026-10-14-product-bootstrap-algebra.tex, 2026-10-14-product-bootstrap-boundary.tex, 2026-10-14-product-bootstrap-model-test.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^{\mathrm{3}}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{\mathrm{1}}}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{0393}{\ensuremath{\Gamma}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{1D40}{\ensuremath{^{\mathrm{T}}}}
+\DeclareUnicodeCharacter{2016}{\ensuremath{\|}}
+\DeclareUnicodeCharacter{2074}{\ensuremath{^{\mathrm{4}}}}
+\DeclareUnicodeCharacter{2075}{\ensuremath{^{\mathrm{5}}}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_{\mathrm{0}}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{\mathrm{1}}}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_{\mathrm{2}}}}
+\DeclareUnicodeCharacter{2083}{\ensuremath{_{\mathrm{3}}}}
+\DeclareUnicodeCharacter{2084}{\ensuremath{_{\mathrm{4}}}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2191}{\ensuremath{\uparrow}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{227C}{\ensuremath{\preccurlyeq}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\theoremstyle{plain}
+\newtheorem{partAtheorem}{Theorem}[section]
+\newtheorem{partAproposition}[partAtheorem]{Proposition}
+\newtheorem{partAlemma}[partAtheorem]{Lemma}
+\newtheorem{partAcorollary}[partAtheorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{partAremark}[partAtheorem]{Remark}
+\begin{document}
+\section*{Product bootstrap and boundary terms}
+Check the algebraic, boundary and model assumptions separately before using a product estimate. These are historical tests of a route to the unrestricted inequality.
+
+\textbf{Reading guide.} Each part uses its own notation and numbering. Status and checks belong to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{How far can an eigenfunction-product bootstrap go toward planar P\'olya? Exact identities, countermodels, and a global successor}
+\item \hyperlink{part-2}{Dirichlet product bootstrap: exact identities, two obstructions, and the normalized successor}
+\item \hyperlink{part-3}{Boundary-compatible eigenfunction-product bootstrap}
+\item \hyperlink{part-4}{Product bootstrap: an excluded old model and a surviving geometric comparison model}
+\end{enumerate}
+
+% ==== Part 1: 2026-10-14-product-bootstrap.tex ====
+% Merged from: RESULT.md; product_bootstrap.tex
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Polya}{P\'olya}
+\hypertarget{part-1}{}
+\section*{1\quad How far can an eigenfunction-product bootstrap go toward planar P\'olya? Exact identities, countermodels, and a global successor}
+{\small\textit{2026-10-14}\quad\href{2026-10-14-product-bootstrap/}{Scripts and evidence}}\par
+
+\section{Target, status, and reduction to smooth domains}
+The full target is
+\begin{equation}\label{p1-target}
+ A\lambda_k(D)\ge4\pi k,\qquad A=|D|,
+\end{equation}
+for every nonempty bounded open $D\subset\R^2$ and every $k\ge1$.
+Eigenvalues are those of the Friedrichs Dirichlet Laplacian, repeated with
+multiplicity. Equivalently, the inclusive count satisfies
+$N_{\le}(E)\le AE/(4\pi)$. No connectivity, boundary regularity, or topology
+assumption is part of the target.
+
+For the differential calculations let $D$ be smooth and bounded, possibly
+disconnected, and choose a complete real orthonormal basis
+$Hu_i=\lambda_i u_i$, $H=-\Delta_D$.
+A proof of \eqref{p1-target} for all such domains would suffice: choose a smooth
+inner exhaustion $D_n\Subset D$ with $|D_n|\to|D|$.
+Density of $C_c^\infty(D)$ in $H_0^1(D)$ and the min--max principle give
+$\lambda_k(D_n)\downarrow\lambda_k(D)$ (or the same convergence for a
+non-nested approximating sequence). Passing to the limit proves the claim.
+This does not make higher boundary identities valid directly on rough sets,
+nor supply uniform control of their individual terms.
+\section{The exact product module}
+Put
+\[
+ f_{ij}=u_i u_j,\quad c_{ijr}=\int_Du_i u_j u_r,\quad
+ a_r=\int_Du_r,\quad Q_{ij,kl}=\int_Du_i u_j u_k u_l.
+\]
+All spectral sums below retain every mode. Each $f_{ij}\in\Dom H$; both its
+value and its normal derivative vanish at the boundary.
+The constant $1$ is in $L^2(D)$, but is not a zero-energy Dirichlet mode.
+Parseval and multiplication give
+\begin{gather}
+ \sum_r a_r^2=A,\qquad \sum_r a_rc_{ijr}=\delta_{ij},\label{p1-unit}\\
+ Q_{ij,kl}=\sum_r c_{ijr}c_{klr}
+ =\sum_r c_{ikr}c_{jlr}=\sum_r c_{ilr}c_{jkr}.\label{p1-cross}
+\end{gather}
+These sums converge absolutely by Cauchy--Schwarz.
+
+\begin{partAproposition}[Polarized energy crossing]\label{p1-energycross}
+For every four indices, including repetitions,
+\begin{equation}\label{p1-polarized}
+ \sum_r\lambda_r(c_{ijr}c_{klr}+c_{ikr}c_{jlr}+c_{ilr}c_{jkr})
+ =(\lambda_i+\lambda_j+\lambda_k+\lambda_l)Q_{ij,kl}.
+\end{equation}
+In particular,
+\begin{equation}\label{p1-diagonal}
+ \sum_r\lambda_r c_{iir}^2=\frac{4\lambda_i}{3}\sum_r c_{iir}^2.
+\end{equation}
+\end{partAproposition}
+\begin{proof}
+Expand the three forms $q(u_iu_j,u_ku_l)$ and its two other pairings. Each
+of the six terms formed by differentiating two distinct factors occurs
+twice. Testing the eigenvalue equation of each factor against the product
+of the other three and adding gives the same expression. The test functions
+vanish on the boundary. The spectral form identity proves \eqref{p1-polarized}.
+\end{proof}
+
+Let $G_{ij}=\nabla u_i\cdot\nabla u_j$. The product rule gives
+\begin{equation}\label{p1-gamma}
+ Hf_{ij}=(\lambda_i+\lambda_j)f_{ij}-2G_{ij},\qquad
+ \langle G_{ij},u_r\rangle
+ =\frac{\lambda_i+\lambda_j-\lambda_r}{2}c_{ijr}.
+\end{equation}
+Thus moments $\sum_r\lambda_r^m c_{ijr}^2$ are finite for $m=0,1,2$.
+Every polarized sum used below is absolutely convergent by weighted
+Cauchy--Schwarz.
+
+Write $J_{ij}=u_{i,x}u_{j,y}-u_{i,y}u_{j,x}$. The matrix indexed by
+antisymmetric pairs,
+\begin{align}
+ W_{ij,kl}=\frac14\sum_r\big[&
+ (\lambda_i+\lambda_k-\lambda_r)(\lambda_j+\lambda_l-\lambda_r)c_{ikr}c_{jlr}
+ \notag\\[-2pt]
+ &-(\lambda_i+\lambda_l-\lambda_r)(\lambda_j+\lambda_k-\lambda_r)c_{ilr}c_{jkr}
+ \big],\label{p1-jacobian}
+\end{align}
+satisfies
+\[
+ W_{ij,kl}=\int_D J_{ij}J_{kl},\qquad W\succeq0.
+\]
+Indeed $J_{ij}J_{kl}=G_{ik}G_{jl}-G_{il}G_{jk}$ and \eqref{p1-gamma} applies.
+The positivity itself is not exclusive to dimension two: in higher
+dimensions it is the Gram matrix of exterior two-forms. The additional
+planar information is that the gradient matrix has pointwise rank at most
+two and that the $J_{ij}$ form a scalar Poisson algebra.
+
+One must not expand the rank condition as an unjustified triple infinite
+sum. A valid version sets $G^{(t)}_{ij}=e^{-tH}G_{ij}$. For any three indices,
+\[
+ \lim_{t\downarrow0}\int_D\det[G^{(t)}_{i_ai_b}]_{a,b=1}^3=0.
+\]
+Strong $L^3$ convergence and boundedness prove this assertion. At fixed
+$t>0$ the exponentially regularized spectral expansion is legitimate.
+The determinant need not vanish at positive $t$: smoothing can increase
+rank.
+
+\section{Two decisive obstructions to an intrinsic bootstrap}
+\subsection{The unit does not fix area}
+On any fixed smooth planar domain replace $dx$ by $s\,dx$ and the energy
+form by $s\int|\nabla f|^2$, with $s>0$. The operator and its eigenvalues
+are unchanged, while
+\begin{equation}\label{p1-rescale}
+ u_i\mapsto s^{-1/2}u_i,\quad c_{ijr}\mapsto s^{-1/2}c_{ijr},\quad
+ a_r\mapsto s^{1/2}a_r,\quad A\mapsto sA.
+\end{equation}
+Every homogeneous local product, differential, crossing, and consistently
+scaled boundary identity survives, including \eqref{p1-unit} and the rank-two
+condition. Hence these premises cannot imply any positive lower bound on
+$A\lambda_k/k$. Adding local coordinate relations
+$\Gamma(x,x)=\Gamma(y,y)=1$ and $\Gamma(x,y)=0$ does not remove this freedom.
+One must impose a metric--measure normalization, such as the actual
+Euclidean Fourier Parseval identity or the canonical local Weyl coefficient.
+
+\subsection{Canonical normalization and sharp heat control still fail}
+\begin{partAtheorem}[A normalized intrinsic countermodel]\label{p1-cylinder}
+The flat cylinder
+\[
+ \mathcal C=(0,\pi)\times(\R/\pi\Z)
+\]
+with Dirichlet ends and its canonical area satisfies the full intrinsic
+product algebra, rank-two gradient identities, canonical Weyl normalization,
+\[
+ K_{\mathcal C}(t;z,z)<\frac1{4\pi t}\quad(t>0),
+\]
+and every sharp Riesz bound
+\begin{equation}\label{p1-riesz}
+ \sum_j(E-\lambda_j)_+^\sigma
+ \le\frac{A}{4\pi(\sigma+1)}E^{\sigma+1},\qquad \sigma\ge1.
+\end{equation}
+It even satisfies $A\lambda_k\ge\pi^2k$ for every $k$.
+Nevertheless $A\lambda_1=\pi^2<4\pi$.
+\end{partAtheorem}
+\begin{proof}
+An orthonormal complex basis and its spectrum are
+\[
+ u_{m,n}=\frac{\sqrt2}{\pi}\sin(mx)e^{2iny},\qquad
+ \lambda_{m,n}=m^2+4n^2,\quad m\ge1,\ n\in\Z.
+\]
+The area is $\pi^2$ and the ground-state eigenvalue is $1$.
+All intrinsic assertions follow from this genuine smooth flat surface and
+its complete eigenbasis. For example the constant coefficients are
+$\sqrt2(1-(-1)^m)/m$ when $n=0$, and zero otherwise; their squared sum is
+$8\sum_{m\text{ odd}}m^{-2}=\pi^2$.
+
+For \eqref{p1-riesz}, partition the right half-plane into cells
+$[m-1,m]\times[2n-1,2n+1]$, each of area two. The mean of $|\xi|^2$ in a
+cell is $m^2+4n^2-m+2/3\le\lambda_{m,n}$.
+For convex decreasing $f$, Jensen's inequality and monotonicity give
+$2f(\lambda_{m,n})\le\int_{\mathrm{cell}}f(|\xi|^2)$.
+Summing yields
+\[
+ \sum_{m,n}f(\lambda_{m,n})\le\frac14\int_{\R^2}f(|\xi|^2)\dd\xi.
+\]
+Use $f(s)=(E-s)_+^\sigma$ or $f(s)=e^{-ts}$. The Weyl coefficient
+$N(E)=\pi E/4+O(\sqrt E)$ follows by elementary lattice-cell estimates.
+
+For the pointwise heat assertion temporarily use side length $L$ and put
+$q=e^{-L^2/(4t)}$. The interval diagonal is maximal at its midpoint.
+Indeed its sine expansion expresses it as
+$[\vartheta_3(0,r)-\vartheta_3(\pi x/L,r)]/(2L)$,
+$r=e^{-\pi^2t/L^2}$; the Jacobi product \cite{p1-DLMF} shows that every
+positive factor depending on $x$ is minimized at $x=L/2$.
+The image formulas give
+\[
+ K_{(0,L)}(t;L/2,L/2)=\frac{\vartheta_4(q)}{\sqrt{4\pi t}},\qquad
+ K_{\R/L\Z}(t;y,y)=\frac{\vartheta_3(q)}{\sqrt{4\pi t}}.
+\]
+The absolutely convergent theta series imply
+$\vartheta_3(q)\vartheta_4(q)=\vartheta_4(q^2)^2<1$.
+To check the identity, cancel the opposite-parity terms in the double
+series and substitute $a=(m+n)/2$, $b=(m-n)/2$ in the remaining terms.
+Positivity follows from the interval kernel, and the strict upper bound
+from pairing consecutive terms of the alternating series. Multiplying the
+two heat kernels proves the claim.
+
+Finally,
+\[
+ N_{\le}(E)\le\sqrt E+\frac\pi4E\le E\quad(E\ge22),
+\]
+where the first inequality compares the decreasing transverse lattice sum
+with an integral; the second follows from $\pi<22/7$.
+Below $22$, the jump energies and inclusive counts are respectively
+\[
+\begin{array}{c|rrrrrrrrr}
+ E&1&4&5&8&9&13&16&17&20\\ \hline
+ N_{\le}(E)&1&2&4&6&7&9&10&12&16.
+\end{array}
+\]
+They prove $N_{\le}(E)\le E$ everywhere and hence $A\lambda_k\ge\pi^2k$.
+\end{proof}
+
+This is a countermodel to specified premises, not a counterexample to
+planar \Polya. The cylinder is not a planar Euclidean domain. Its periodic
+direction has a nonzero translation period. All intrinsic local identities
+survive that period, regardless of how many are imposed.
+Since $\pi>3.1$, the model also satisfies every coefficient bound
+$A\lambda_k\ge C\pi k$ with $C\le3.1$, including the currently recorded
+$C=6596868440064/2150618428331$.
+The cylinder fails the planar Faber--Krahn inequality on its connected
+component. Thus the theorem does not refute a strengthened system which
+also imposes that geometric input. It identifies the insufficiency of the
+listed intrinsic, heat, and Riesz premises, rather than of every possible
+bootstrap augmentation.
+
+\section{Boundary terms and the correct moment threshold}
+Let $p_i=\partial_\nu u_i$, where $\nu$ is outward, and let $\kappa$ be
+convex-positive signed curvature. For a pair $a=(i,j)$ write
+\[
+ f_a=u_i u_j,\qquad g_a=Hf_a,\qquad
+ b_a=g_a|_{\partial D}=-2p_i p_j.
+\]
+The eigenfunction equation at the boundary gives
+\begin{equation}\label{p1-boundarytrace}
+ \partial_\nu g_a=-2\kappa b_a.
+\end{equation}
+In particular $g_a$ generally does not belong to $H_0^1(D)$.
+
+The first signed correction to closed-manifold derivative reduction is
+\begin{equation}\label{p1-hessian}
+ \int_Du_r\,\nabla^2u_i:\nabla^2u_j
+ =\frac{(\lambda_i+\lambda_j-\lambda_r)^2}{4}c_{ijr}
+ -\frac12\int_{\partial D}p_i p_j p_r\dd s.
+\end{equation}
+To prove it, use the flat Bochner product identity
+$-\Delta G_{ij}=(\lambda_i+\lambda_j)G_{ij}-2\nabla^2u_i:\nabla^2u_j$,
+then Green's formula against $u_r$. Although $u_r$ vanishes at the boundary,
+$G_{ij}=p_i p_j$ there. The last term in \eqref{p1-hessian} is signed and
+cannot be discarded.
+
+\begin{partAproposition}[Sharp moment barrier]\label{p1-momentbarrier}
+If $p_i p_j$ is not identically zero on $\partial D$, then
+\[
+ \sum_r\lambda_r^p c_{ijr}^2<\infty\quad(p<5/2),\qquad
+ \sum_r\lambda_r^p c_{ijr}^2=\infty\quad(p\ge5/2).
+\]
+In particular the third moment of every nonzero eigenfunction square
+diverges.
+\end{partAproposition}
+\begin{proof}
+For a finite collection of pairs set
+\[
+ M_{ab}=\int_Dg_ag_b,\quad B_{ab}=\int_{\partial D}b_ab_b,\quad
+ J_{ab}=\int_D\nabla g_a\cdot\nabla g_b+\frac72\int_{\partial D}\kappa b_ab_b.
+\]
+The smooth Dirichlet heat-content expansion, Theorems 1.2--1.3 of
+\cite{p1-Heat}, and \eqref{p1-boundarytrace} give
+\begin{equation}\label{p1-heatexpansion}
+ K(t):=\sum_r\lambda_r^2e^{-t\lambda_r}c_rc_r^T
+ =M-\frac2{\sqrt\pi}\sqrt t\,B-tJ+O(t^{3/2}),
+\end{equation}
+where $c_r=(c_{ar})_a$. Specifically, the coefficient of $t$ in
+$\langle g,e^{-tH}h\rangle$ is
+\[
+ -\int_D\nabla g\cdot\nabla h+
+ \int_{\partial D}(g\partial_\nu h+h\partial_\nu g)
+ +\frac12\int_{\partial D}\kappa gh.
+\]
+Substitution yields $-J$.
+For the positive scalar measure $d\mu=\sum_r\lambda_r^2c_{ijr}^2\delta_{\lambda_r}$,
+Tonelli's theorem gives, for $0<\alpha<1$,
+\[
+ \int_0^\infty t^{-1-\alpha}\int(1-e^{-t\lambda})\dd\mu(\lambda)\dd t
+ =\frac{\Gamma(1-\alpha)}\alpha\int\lambda^\alpha\dd\mu(\lambda).
+\]
+The inner integral is asymptotic to a positive multiple of $\sqrt t$ when
+$b_{ij}\ne0$, proving the threshold. Lower exponents follow from finiteness
+of the second moment; higher exponents diverge by comparison.
+For a nonzero square, $p_i$ cannot vanish identically: otherwise zero
+extension of $u_i$ would be a nonzero $L^2(\R^2)$ Helmholtz solution, whose
+Fourier transform would be supported on a measure-zero circle.
+\end{proof}
+
+The remainder in \eqref{p1-heatexpansion} is domain dependent. The matrix $B$
+is positive, but $J$ has no asserted sign. If $z$ lies in the nullspace of
+$B$ and $F=\sum_a z_af_a$, then $HF$ has zero value and, by
+\eqref{p1-boundarytrace}, zero normal derivative at the boundary. Consequently
+$F\in\Dom H^2$. If $H^2F$ has nonzero boundary trace, its next critical
+spectral exponent is $9/2$. Compatible combinations can therefore have
+better tails, but they must be identified rather than assumed.
+
+\subsection{Positive rational tails}
+The finite positive matrix measure
+\[
+ \dd\mu(\lambda)=\sum_r\lambda_r^2c_rc_r^T\delta_{\lambda_r}(\dd\lambda)
+\]
+has mass $M$. Define
+\[
+ S(s)=\int\frac{\dd\mu(\lambda)}{\lambda+s},\qquad
+ R(s)=M-sS(s)=\int\frac\lambda{\lambda+s}\dd\mu(\lambda),\quad s>0.
+\]
+These are finite and $0\preceq R(s)\preceq M$. The exact Laplace identity
+$R(s)=s\int_0^\infty e^{-st}(M-K(t))\dd t$ yields
+\begin{equation}\label{p1-resolventasymp}
+ R(s)=s^{-1/2}B+s^{-1}J+O(s^{-3/2}).
+\end{equation}
+Subtracting the leading term does not preserve positivity. For example
+$\dd\mu=\mathbf1_{[1,\infty)}\lambda^{-3/2}\dd\lambda$ gives
+\[
+ R(s)=\frac2{\sqrt s}\left(\frac\pi2-\arctan\frac1{\sqrt s}\right)
+ =\frac\pi{\sqrt s}-\frac2s+O(s^{-2}).
+\]
+Thus positivity alone permits a negative finite part.
+
+Remove all modes with $\lambda\le\Lambda$ exactly and use subscripts $>$
+for the remaining mass and transform. For positive sample points $s_i$,
+\begin{gather}
+ 0\preceq S_>(s)\preceq M_>/(\Lambda+s),\label{p1-tailone}\\
+ \mathcal K_{ij}:=\frac{S_>(s_i)-S_>(s_j)}{s_j-s_i}
+ =\int\frac{\dd\mu_>(\lambda)}{(\lambda+s_i)(\lambda+s_j)},\label{p1-tailtwo}\\
+ (\mathcal K_{ij})_{ij}\succeq0,\qquad
+ \big(S_>(s_j)-(\Lambda+s_i)\mathcal K_{ij}\big)_{ij}\succeq0.\label{p1-tailthree}
+\end{gather}
+On the diagonal use $\mathcal K_{ii}=-S_>'(s_i)$. The second block
+positivity is the integral with numerator $\lambda-\Lambda$.
+These constraints preserve a common exterior measure. They do not bound
+its mass by known geometric data and do not supply a finite-$s$ remainder
+for \eqref{p1-resolventasymp}.
+
+\section{The viable global product--Fourier coupling}
+For an actual planar domain define
+\[
+ b_r(p)=\int_De^{ip\cdot x}u_r(x)\dd x,\qquad
+ M_{ij}(p)=\int_De^{ip\cdot x}u_i(x)u_j(x)\dd x.
+\]
+These are a common family, not independent variables:
+\begin{gather}
+ M_{ij}(p)=\sum_r c_{ijr}b_r(p),\quad
+ \sum_r|b_r(p)|^2=A,\label{p1-mixedfactor}\\
+ \frac1{(2\pi)^2}\int_{\R^2}b_i(p)\overline{b_j(p)}\dd p=\delta_{ij}.
+ \label{p1-frame}
+\end{gather}
+The series in \eqref{p1-mixedfactor} is absolutely convergent at each $p$.
+Unlike the homogeneous intrinsic identities, \eqref{p1-frame} fixes the
+measure normalization: under \eqref{p1-rescale} its left side gains a factor $s$.
+
+\begin{partAproposition}[Three common moments]\label{p1-mixed}
+For $m=0,1,2$,
+\begin{equation}\label{p1-mixedmoments}
+ \frac1{(2\pi)^2}\int_{\R^2}|p|^{2m}M_{ij}(p)\overline{M_{kl}(p)}\dd p
+ =\sum_r\lambda_r^m c_{ijr}c_{klr}.
+\end{equation}
+\end{partAproposition}
+\begin{proof}
+The cases $m=0,1$ are Parseval for the zero extensions and the Dirichlet
+form. Since $f_{ij}$ has zero value and normal derivative, its zero
+extension belongs to $H^2(\R^2)$ and its distributional Laplacian is the
+zero extension of $-Hf_{ij}$. Apply Parseval and polarize for $m=2$.
+\end{proof}
+The fourth Fourier moment of an individual nonzero zero-extended
+eigenfunction is infinite. The fourth moment in \eqref{p1-mixedmoments} is
+therefore a genuine additional product constraint. Extending to $m=3$
+is invalid: both sides diverge for a nonzero square. On the Fourier side,
+global $H^3$ would force the zero extension of $H(u_i^2)$ to lie in $H^1$,
+contradicting its nonzero boundary trace.
+
+Let $U_pf=e^{ip\cdot x}f$. Its matrix in the full real eigenbasis is
+$M(p)$, and
+\begin{equation}\label{p1-covariance}
+ U_pU_q=U_{p+q},\quad U_pH_0^1(D)=H_0^1(D),\quad
+ q(U_pf,U_pg)=\int_D(\nabla f+ipf)\cdot\overline{(\nabla g+ipg)}.
+\end{equation}
+In particular, for real $f\in H_0^1(D)$,
+\begin{equation}\label{p1-boostone}
+ \sum_r\lambda_r|\langle u_r,U_pf\rangle|^2=q(f)+|p|^2\|f\|_2^2.
+\end{equation}
+For real $f\in\Dom H$, the second moment is
+\begin{equation}\label{p1-boosttwo}
+ \sum_r\lambda_r^2|\langle u_r,U_pf\rangle|^2
+ =\|Hf+|p|^2f\|_2^2+4\|p\cdot\nabla f\|_2^2.
+\end{equation}
+Writing $M_0=\|f\|_2^2$, $M_1=q(f)$, and $M_2=\|Hf\|_2^2$,
+the angular average at $|p|=r$ is $M_2+4r^2M_1+r^4M_0$.
+These formulas require the actual common modulation and operator domains.
+
+\subsection{An exact three-mode certificate excluding the cylinder}
+On the cylinder choose a measurable square fundamental domain and multiply
+by $e^{iy}$. This gives a continuous unitary multiplication group on $L^2$
+and a normalized Fourier frame. It fails form-domain preservation across
+the periodic seam.
+For $u=u_{1,0}$ the coefficients of $e^{iy}u$ in the $m=1$ sector are
+\[
+ \alpha_n=\frac{e^{i\pi}-1}{i\pi(1-2n)},\qquad
+ |\alpha_n|^2=\frac4{\pi^2(1-2n)^2}.
+\]
+Their total mass is one but their energy is infinite. More strongly, just
+the modes $n=-1,0,1$ have energy
+\begin{equation}\label{p1-finitecertificate}
+ \sum_{n=-1}^1(1+4n^2)|\alpha_n|^2
+ =\frac{236}{9\pi^2}>2.
+\end{equation}
+Euclidean covariance \eqref{p1-boostone} would require the full sum to be
+$\lambda_1+1=2$. Since every omitted term is nonnegative,
+\eqref{p1-finitecertificate} is a finite, exact exclusion certificate for this
+model. It is not a universal counting certificate.
+
+The product--Fourier identity also detects the seam directly. The
+cylinder ground square has Fourier transform proportional to
+\[
+ \left(\int_0^\pi e^{ip_xx}\sin^2x\dd x\right)
+ \frac{e^{i\pi p_y}-1}{ip_y}.
+\]
+Its $p_y^2$-weighted squared integral is infinite, whereas its intrinsic
+first spectral product moment is finite. Thus \eqref{p1-mixedmoments} at
+$m=1$ already rules out this particular attempted common realization.
+No claim is made that each abstract module separately rules it out.
+
+\subsection{The actual boundary in Fourier variables}
+With $\widehat v(\xi)=\int e^{-i\xi\cdot x}v(x)\dd x$, zero extension and
+distributional Green identities give
+\begin{gather}
+ (|\xi|^2-\lambda_i)\widehat{u_i}=\widehat{p_i\,ds},\label{p1-boundaryfourier}\\
+ |\xi|^4\widehat{f_a}=\widehat{-\Delta g_a}
+ -2\widehat{\kappa b_a\,ds}+i\xi\cdot\widehat{b_a\nu\,ds},\label{p1-boundaryfourierproduct}\\
+ \widehat{\nu\,ds}=-i\xi\widehat{1_D},\qquad
+ \int_{\partial D}x_\alpha\nu_\beta\dd s=A\delta_{\alpha\beta}.
+ \label{p1-normalization}
+\end{gather}
+The product transform is also $(2\pi)^{-2}\widehat u_i*\widehat u_j$.
+These identities retain a common embedded boundary, its normal, and
+Euclidean area. Replacing their measures by unrelated positive matrices
+would discard precisely the information needed to distinguish local
+flatness from planar realization.
+
+\section{A new uniformity obstruction: smooth slit approximations}
+\begin{partAproposition}\label{p1-slit}
+For every $E>\pi^2$ there is a sequence of smooth bounded simply connected
+planar domains $D_n$ of area $\pi$, with $\lambda_1(D_n)\le E$, whose
+normalized ground states satisfy
+\[
+ \|H_{D_n}(u_{1,n}^2)\|_2^2
+ =\sum_r\lambda_r(D_n)^2c_{11r}(D_n)^2\longrightarrow\infty.
+\]
+\end{partAproposition}
+\begin{proof}
+Consider the unit disk slit along the positive radial axis,
+$D=\{0<r<1,\ 0<\theta<2\pi\}$.
+Its positive normalized ground state and eigenvalue are
+\[
+ u(r,\theta)=\sqrt{\frac2{\pi r}}\sin(\pi r)\sin(\theta/2),
+ \qquad\lambda_1=\pi^2.
+\]
+Separation of variables verifies the equation and boundary conditions;
+positivity identifies the ground state. The normalization follows from
+$\int_0^1\sin^2(\pi r)\dd r=1/2$ and
+$\int_0^{2\pi}\sin^2(\theta/2)\dd\theta=\pi$.
+Near the tip,
+\[
+ u^2=\pi r(1-\cos\theta)+O(r^3),\qquad
+ -\Delta(u^2)=-\frac\pi r+O(r).
+\]
+The latter is not square integrable; on an annular neighborhood its squared
+integral has leading divergence $2\pi^3\log(1/\varepsilon)$.
+
+Choose smooth simply connected inner approximations exhausting $D$,
+obtained by rounding a thin slit and the outer corners. Their areas tend
+to $\pi$, eigenvalues tend to $\pi^2$, and positive normalized ground
+states converge locally smoothly to $u$; these facts follow from min--max,
+compactness, simplicity, and interior elliptic regularity. Fatou on compact
+subsets then forces the displayed second product moments to tend to infinity.
+Dilate each approximant to area $\pi$. The dilation factors tend to one;
+eigenvalues and squared $H(u^2)$ norms scale by factors tending to one.
+The required energy bound holds eventually.
+\end{proof}
+
+Thus there is no uniform second-product-moment budget based only on fixed
+area, a bounded ground-state energy, and rank. Even simply connected smooth
+domains can degenerate this way. A proof via smooth exhaustion may still
+use identities containing these quantities, but the large terms must cancel
+or be controlled relatively. It cannot assume a geometry-independent tail
+cutoff paid for by a uniform $M_2$ bound.
+
+\section{A bounded successor from compensated compactness}\label{p1-wente-section}
+The slit obstruction suggests using a quantity where the dangerous
+gradient products cancel before estimating. Planar Jacobians provide such
+a quantity. Their unweighted $L^2$ norm need not have a useful uniform
+budget, but their $H^{-1}$ norm does.
+For primary-source context, \cite[Theorem 1]{p1-Topping} gives the optimal
+Dirichlet $L^\infty$ Wente estimate on regular bounded domains. The estimate
+and rough-domain extension needed here are proved directly below.
+
+\begin{partAproposition}[A uniform negative-moment module]\label{p1-wente}
+For every bounded open planar $D$ and real $a,b\in H_0^1(D)$,
+\begin{equation}\label{p1-wenteenergy}
+ \|\operatorname{Jac}(a,b)\|_{H^{-1}_D}^2
+ \le\frac1{2\pi}q(a)q(b),
+\end{equation}
+where the dual norm uses the Dirichlet energy norm on $H_0^1(D)$.
+Consequently, for Dirichlet eigenfunctions and
+$\beta_{ijr}=\langle\operatorname{Jac}(u_i,u_j),u_r\rangle$,
+\begin{equation}\label{p1-negative-moment}
+ \sum_r\frac{|\beta_{ijr}|^2}{\lambda_r}
+ \le\frac{\lambda_i\lambda_j}{2\pi}.
+\end{equation}
+The constant is explicit and is not asserted to be optimal.
+\end{partAproposition}
+\begin{proof}
+First let $a,b\in C_c^\infty(\R^2)$ and write $J=\operatorname{Jac}(a,b)$.
+The logarithmic potential
+$w(x)=-(2\pi)^{-1}\int\log|x-y|J(y)\dd y$ solves $-\Delta w=J$.
+In polar coordinates centered at $x$, put
+$A(r)=\int_0^{2\pi}a(r,\theta)b_\theta(r,\theta)\dd\theta$.
+The angular integral of the Jacobian times $r$ is $A'(r)$.
+Integration by parts therefore gives
+\[
+ w(x)=\frac1{2\pi}\int_0^\infty\frac1r
+ \int_0^{2\pi}(a-\overline a)b_\theta\dd\theta\dd r.
+\]
+There is no endpoint term: $A(r)=O(r^2)$ at zero and it vanishes at large
+$r$. Circle Wirtinger and Cauchy--Schwarz yield
+\[
+ \|w\|_\infty\le\frac1{2\pi}
+ \left(\int\frac{|a_\theta|^2}{r}\dd r\dd\theta\right)^{1/2}
+ \left(\int\frac{|b_\theta|^2}{r}\dd r\dd\theta\right)^{1/2}
+ \le\frac1{2\pi}\|\nabla a\|_2\|\nabla b\|_2.
+\]
+The total Jacobian is zero, so $w=O(|x|^{-1})$ and
+$\nabla w=O(|x|^{-2})$ at infinity. Integration by parts and
+$\|J\|_1\le\|\nabla a\|_2\|\nabla b\|_2$ give
+\[
+ \int_{\R^2}|\nabla w|^2=\int_{\R^2}wJ
+ \le\frac1{2\pi}\|\nabla a\|_2^2\|\nabla b\|_2^2.
+\]
+This is the elementary compensated estimate underlying Wente's method.
+Extend $H_0^1(D)$ functions by zero and approximate in $H^1$ by compactly
+supported smooth functions. Bilinearity and the displayed estimate make
+their Jacobians Cauchy in the energy dual; their distributional limit is
+the desired Jacobian. Restriction to tests in $H_0^1(D)$ can only decrease
+the dual norm, proving \eqref{p1-wenteenergy}. Expansion in the complete
+Dirichlet form basis proves \eqref{p1-negative-moment}.
+\end{proof}
+
+Unlike the second product moments, \eqref{p1-negative-moment} remains uniform
+on the smooth slit approximants, and is valid directly on their rough
+limit. It supplies a correlated matrix bound, not just separate scalars.
+Fix a finite eigenfunction list and $a=\sum_i x_i u_i$. Set
+$\Lambda=\operatorname{diag}(\lambda_i)$, $E_a=x^T\Lambda x$,
+$v=\Lambda x$, and
+\[
+ \mathcal W^a_{jk}
+ =\sum_r\frac{\beta_{ajr}\beta_{akr}}{\lambda_r},\qquad
+ \beta_{ajr}=\langle\operatorname{Jac}(a,u_j),u_r\rangle.
+\]
+Then
+\begin{equation}\label{p1-wente-matrix}
+ 0\preceq\mathcal W^a\preceq
+ \frac1{2\pi}(E_a\Lambda-vv^T).
+\end{equation}
+For $a\ne0$, replace $b=\sum_j y_j u_j$ by
+$b-q(a,b)a/E_a$. Its Jacobian with $a$ is unchanged, and its energy is
+$y^T\Lambda y-(x^T\Lambda y)^2/E_a$. Apply
+\eqref{p1-wenteenergy}; the case $a=0$ is immediate.
+Removing finitely many terms gives the exact tail budget
+\begin{equation}\label{p1-wente-tail}
+ 0\preceq\mathcal W^a_>\preceq
+ \frac1{2\pi}(E_a\Lambda-vv^T)-\mathcal W^a_{\le R}.
+\end{equation}
+It is a budget for a negative Jacobian moment, not an upper bound for the
+divergent or unbounded positive product moments.
+
+There are also legitimate common algebra identities. The tensor
+$\beta_{ijr}$ is totally antisymmetric, and the Poisson product rule gives
+\begin{equation}\label{p1-poisson-crossing}
+ \sum_r c_{ijr}\beta_{rkl}
+ =\sum_r c_{ilr}\beta_{jkr}+\sum_r c_{jlr}\beta_{ikr}.
+\end{equation}
+For smooth functions this follows from Stokes and
+$\{u_iu_j,u_k\}=u_i\{u_j,u_k\}+u_j\{u_i,u_k\}$, tested against $u_l$.
+The spectral sums converge absolutely using
+$\sum_r\lambda_r c_{ijr}^2<\infty$ and
+$\sum_r\lambda_r^{-1}\beta_{klr}^2<\infty$.
+On arbitrary bounded open sets the eigenfunctions are bounded by the
+Dirichlet heat bound, so their products belong to $H_0^1$; bounded smooth
+approximation and the dual estimate justify the same identities.
+
+The mixed tail can itself be kept as a bounded positive matrix. If $d_r$
+is the vector of coefficients of a finite list of products and $\beta_r$
+the vector for a fixed anchor as above, set
+\[
+ C_>=\sum_{r>R}\lambda_r d_rd_r^T,\qquad
+ X_>=\sum_{r>R}d_r\beta_r^T,\qquad
+ U^a=\frac1{2\pi}(E_a\Lambda-vv^T).
+\]
+The common-tail Gram identity and \eqref{p1-wente-tail} imply
+\begin{equation}\label{p1-mixed-tail-gram}
+ \begin{pmatrix}C_>&X_>\\X_>^T&U^a-\mathcal W^a_{\le R}\end{pmatrix}
+ \succeq0.
+\end{equation}
+Indeed, first use the actual tail $\mathcal W^a_>$ in the lower block and
+sum outer products of $(\sqrt{\lambda_r}d_r,\beta_r/\sqrt{\lambda_r})$;
+then increase the lower block by a positive matrix. For modes with
+$\lambda_i\le E$, the heat cap at $t=1/E$ gives
+$\|u_i\|_\infty^2\le eE/(4\pi)$. Consequently
+\begin{equation}\label{p1-first-budget}
+ \int u_i^2u_j^2\le\frac{eE}{4\pi},\qquad
+ q(u_i u_j)\le2\bigl(\|u_i\|_\infty^2\lambda_j+
+ \|u_j\|_\infty^2\lambda_i\bigr)\le\frac{eE^2}\pi.
+\end{equation}
+Thus each diagonal of $C_>$ has a uniform finite budget even though its
+second-moment analogue does not. These estimates provide certified finite
+tail variables and crossing-error bounds; they do not provide a uniform
+rate of decay of the first-moment tail as $R$ increases. Nor does
+\eqref{p1-wente-matrix}, proved for a fixed anchor, justify the same
+rank-independent bound for an arbitrary antisymmetric two-form of indices.
+
+Thus a revised finite hierarchy can introduce the common antisymmetric
+tensor $\beta$, impose \eqref{p1-poisson-crossing}, and retain the full PSD
+tails in \eqref{p1-wente-tail} and \eqref{p1-mixed-tail-gram}. This avoids one
+demonstrated uniformity failure.
+It does not itself prove a counting improvement or replace global
+Euclidean modulation. In fact the Dirichlet energy, Jacobian two-form,
+and inverse-Laplacian energy are conformally invariant. The cylinder is
+conformally an annulus and satisfies this compensated module as well.
+The new proof obligation is to turn the uniformly controlled antisymmetric
+channels and the global Fourier module into a useful matrix dual, instead
+of reverting to uncontrolled symmetric gradient products.
+
+\section{An attempted direct closure and the information it loses}
+The most immediate scalar use of the common first moment does not improve
+known counting estimates. This can be quantified.
+Let $u_1,\ldots,u_k$ have eigenvalues at most $E$ and set
+\[
+ \rho=\sum_{i\le k}u_i^2,\quad \sigma=\sum_{i\le k}\lambda_i u_i^2,
+ \quad S=\int_D\rho^2,\quad G=\int_D|\nabla\rho|^2,
+ \quad F(p)=\sum_{i,j\le k}|M_{ij}(p)|^2.
+\]
+Compression of the unitary $U_p$ gives $0\le F\le k$, and
+\begin{equation}\label{p1-tracecollapse}
+ \frac1{(2\pi)^2}\int F=S,\qquad
+ \frac1{(2\pi)^2}\int|p|^2F
+ =2\int_D\rho\sigma-\frac12G\le2ES-\frac12G.
+\end{equation}
+For the identity, sum $q(u_i u_j)$ and use
+$\Delta\rho=2\sum|\nabla u_i|^2-2\sigma$.
+The planar bathtub inequality for a function bounded by $k$ gives
+\[
+ \frac1{(2\pi)^2}\int |p|^2F\ge\frac{2\pi}{k}S^2.
+\]
+Also $|\widehat\rho|\le\int\rho=k$; the same inequality applied to
+$|\widehat\rho|^2$ gives $G\ge2\pi S^2/k^2$.
+Since $S\ge k^2/A$, \eqref{p1-tracecollapse} yields only
+\begin{equation}\label{p1-weakclosure}
+ AE\ge\pi(k+1/2).
+\end{equation}
+This is weaker than the classical Li--Yau consequence $AE\ge2\pi k$.
+
+The sharp estimate for the common matrix system remains open. Part 2
+shows why positivity of the scalar inverse transforms cannot supply
+it. Part 3 gives the higher boundary terms, and Part 4 checks the
+model spectrum and cylinder coefficients.
+\section{Verification and reproducibility}
+The analytic derivations were checked in separate algebra, boundary, and
+model investigations, with cross-checks of the heat coefficients,
+Fourier signs, multiplicity hypotheses, and cylinder formulas. Agreement
+between checks is not a proof certificate; the proofs and imported
+hypotheses are given above.
+
+Exact rational computations verify the finite cylinder boost obstruction,
+the low-energy cylinder counts, the Bessel and area enclosures, and
+separated square product moments. For the latter, on $(0,\pi)^2$,
+\[
+ u_{11}=\frac2\pi\sin x\sin y,\qquad
+ c_{rs}=\frac{128}{\pi^3rs(r^2-4)(s^2-4)}\quad(r,s\text{ positive odd}),
+\]
+with zero coefficients otherwise. Direct integration gives
+\[
+ M_0=\frac9{4\pi^2},\quad M_1=\frac6{\pi^2},\quad M_2=\frac{32}{\pi^2},
+\]
+and the third moment diverges. For $a=0,1,2$ and $N\ge3$, the one-dimensional
+tail used in the rational check is
+\[
+ \sum_{\substack{n>N\\n\text{ odd}}}\frac{n^{2a}}{n^2(n^2-4)^2}
+ \le\left(1-\frac4{(N+1)^2}\right)^{-2}\frac{N^{2a-5}}{5-2a}.
+\]
+This follows by bounding $(1-4/n^2)^{-2}$ and the decreasing integral tail.
+For the genuine square boost $e^{iy}u_{11}$ the nonzero transverse
+coefficients are $\alpha_2=1/2$ and
+$\alpha_n=-8i/[\pi n(n^2-4)]$ for odd $n$.
+Their total mass is $1$ and energy is $3$, in agreement with
+\eqref{p1-boostone}. The check at cutoff $127$ encloses the energy between
+$2.9999994845$ and $3.0000015961$, using proved positive tails.
+Bounds on $\pi$ use Machin's formula and rational alternating-series
+remainders. Displayed decimals are only presentations of rational intervals.
+
+An independent interval resolvent formula checks the first boundary-tail
+constants analytically; separated rectangle heat sums were also evaluated
+as floating diagnostics. No finite-element spectrum, numerical optimization
+certificate, proof-assistant build, or universal coefficient improvement is
+claimed. Compilation of this standalone document is a separate check from
+mathematical verification.
+
+\begin{thebibliography}{9}
+\bibitem{p1-BB} F. Bertucci and J. Bonifacio,
+\emph{Bootstrapping Euclidean Lattices}, arXiv:2606.13771v1 (2026),
+\href{https://arxiv.org/html/2606.13771v1}{primary manuscript}.
+Sections 3.4--4.2 concern flat tori and orbifolds; their boundary-free
+derivative reductions are not assumed here.
+\bibitem{p1-Heat} M. van den Berg, P. Gilkey and R. Seeley,
+\emph{Heat content asymptotics with singular initial temperature distributions},
+J. Funct. Anal. 254 (2008), 3093--3122,
+doi:10.1016/j.jfa.2008.03.002.
+\href{https://pages.uoregon.edu/gilkey/dirPDF/S01-10gHeatContentSing.pdf}{Author manuscript},
+Theorems 1.2--1.3, smooth Dirichlet specialization.
+\bibitem{p1-Multiplicity} B. Helffer, T. Hoffmann-Ostenhof, F. Jauberteau and C. L\'ena,
+\emph{On the multiplicity of the second eigenvalue of the Laplacian in non
+simply connected domains---with some numerics---}, arXiv:1903.05998v1 (2019),
+\href{https://arxiv.org/pdf/1903.05998}{primary manuscript},
+Section 4 and Proposition 4.2. The stated $C^{1,+}$ regularity permits
+corners of opening $\alpha\pi$, $0<\alpha\le2$, and includes smooth domains.
+\bibitem{p1-DLMF} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/20.5.E3}{equation 20.5.3}, Jacobi product for
+$\vartheta_3$.
+\bibitem{p1-Topping} P. Topping,
+\emph{The optimal constant in Wente's $L^\infty$ estimate},
+Comment. Math. Helv. 72 (1997), 316--328,
+\href{https://ems.press/content/serial-article-files/42761?nt=1}{primary article},
+Theorem 1. The matrix and energy-dual consequences used here are derived
+in Section \ref{p1-wente-section}.
+\end{thebibliography}
+
+\subsection{Checks and reproduction}
+The original checks used the following paths from the project root. Run in a scratch copy to leave the saved receipts unchanged.
+
+\begingroup\small\raggedright
+\par \nolinkurl{python3} \nolinkurl{-B} \nolinkurl{research/general-routes/2026-10-14-product-bootstrap/computations/check_mixed_boost.py}
+\par \nolinkurl{python3} \nolinkurl{-B} \nolinkurl{research/general-routes/2026-10-14-product-bootstrap-model-test/computations/exact_checks.py}
+\par \nolinkurl{python3} \nolinkurl{-B} \nolinkurl{research/general-routes/2026-10-14-product-bootstrap-boundary/computations/check_tail.py}
+\par\endgroup
+
+The first two scripts check exact finite identities and enclosures.
+The third gives floating diagnostics. The saved verification receipt
+describes the original source and build only.
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-10-14-product-bootstrap-algebra.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-2}{}
+\section*{2\quad Dirichlet product bootstrap: exact identities, two obstructions, and the normalized successor}
+{\small\textit{2026-10-14}}\par
+
+\subsection*{What the product matrix does not encode}
+Use the notation and smooth hypotheses of Part 1.
+Let $d_{ijr}=(\lambda_i+\lambda_j-\lambda_r)c_{ijr}/2$.
+Dirichlet gradients are normal on the boundary, so $J_{ij}$ vanishes
+there. Stokes and Parseval with $\beta_{ijr}=\int J_{ij}u_r$
+give $\sum_r a_r\beta_{ijr}=0$ and $W_{ij,kl}=\sum_r\beta_{ijr}\beta_{klr}$.
+Positivity of $W$ alone misses compatibility with the Poisson product rule.
+\subsubsection{3.2 Rank two requires care under spectral expansion}
+For any finite list of functions, the pointwise matrix \texttt{G=(G\_ij)} is positive semidefinite and has rank at most two. In particular every three-by-three principal determinant vanishes. Expanding the determinant directly as an unregularized triple spectral sum is not justified by the two-moment estimates alone.
+
+A safe version uses the Dirichlet heat semigroup componentwise:
+
+\[
+G^{(t)}_{ij}=e^{-tH}G_{ij}
+=\sum_r e^{-t\lambda_r}d_{ijr}u_r.
+\tag{3.6}
+\]
+
+For \texttt{t\textgreater{}0} the kernel is nonnegative, hence every matrix \texttt{G\^{}(t)(x)} is positive semidefinite. Smoothing generally increases its rank: its three-by-three determinants need not vanish at positive time. Since the original \texttt{G\_ij} are bounded and smooth, sub-Markov contraction and strong \texttt{L\^{}3} convergence imply
+
+\[
+\int_\Omega\det\bigl[G^{(t)}_{i_a i_b}\bigr]_{a,b=1}^3
+\longrightarrow0\quad(t\downarrow0).
+\tag{3.7}
+\]
+
+For fixed positive \texttt{t}, expansion gives an absolutely convergent sum of triple products \texttt{c\_rst} with the exponential factor \texttt{exp(-t(lambda\_r+lambda\_s+lambda\_t))}. Thus (3.7) is a legitimate Abel-regularized spectral rank constraint. Replacing it by an exact zero at positive \texttt{t}, or by an unproved absolute convergence assertion at \texttt{t=0}, would change the identity.
+
+\subsection*{What the scalar bounds permit}
+Write $g=|\widehat\rho|^2$ using the unnormalized transform in Part 1.
+Even adding $g\le kF$ does not improve
+\eqref{p1-weakclosure}. With measure $dp/(2\pi)^2$, both bathtub
+minima are attained by
+\[
+F(p)=k\,1_{\{|p|^2\le4\pi S/k\}},\qquad
+g(p)=k^2\,1_{\{|p|^2\le4\pi S/k^2\}},
+\tag{7.15}
+\]
+
+These simultaneous profiles have mass $S$ each and satisfy $g\le kF$.
+Even positive inverse transforms allow
+$F=k e^{-\alpha|p|^2}$, $g=k^2 e^{-k\alpha|p|^2}$,
+$\alpha=k/(4\pi S)$. Their second moments are $4\pi S^2/k$ and
+$4\pi S^2/k^2$. Taking $S=k^2/A$ allows $AE=2\pi k+\pi$ in the
+aggregate identities. Neither example supplies a common compact
+support or a spectral realization.
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-10-14-product-bootstrap-boundary.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-3}{}
+\section*{3\quad Boundary-compatible eigenfunction-product bootstrap}
+{\small\textit{2026-10-14}\quad\href{2026-10-14-product-bootstrap-boundary/}{Scripts and evidence}}\par
+
+\subsection*{Boundary coefficients beyond the leading term}
+In Part 1 notation set $q_a=-\Delta g_a$ as a differential expression.
+Write $K(t)=\sum_r\lambda_r^2e^{-t\lambda_r}c_rc_r^T$,
+$M_{ab}=\int_Dg_ag_b$, $B_{ab}=\int_{\partial D}b_ab_b$ and
+$J_{ab}=\int_D\nabla g_a\cdot\nabla g_b+
+(7/2)\int_{\partial D}\kappa b_ab_b$.
+The smooth heat-content coefficient of order $t^{3/2}$ in
+\cite{p1-Heat} gives
+
+\[
+K(t)=M-\frac2{\sqrt\pi}\sqrt t B-tJ+t^{3/2}T+O(t^2),
+\tag{13}
+\]
+
+where $q_a$ denotes the boundary trace in the following integrals,
+
+\[
+T_{ab}=\frac4{3\sqrt\pi}\int_{\partial D}(q_ab_b+b_aq_b)
+-\frac2{3\sqrt\pi}\int_{\partial D}(\partial_\tau b_a)(\partial_\tau b_b)
++\frac1{6\sqrt\pi}\int_{\partial D}\kappa^2b_ab_b.
+\tag{14}
+\]
+
+Use $\partial_{\nu\nu}g_a=-q_a+2\kappa^2 b_a-\partial_{\tau\tau}b_a$,
+$\partial_\nu g_a=-2\kappa b_a$ and tangential integration by parts.
+No positivity of $T$ or $J$ follows. For a real combination
+$F=\sum_a z_af_a$ in the nullspace $z^TBz=0$, $HF$ has zero value
+and normal derivative. Hence $F\in\operatorname{Dom}(H^2)$. If
+$H^2F$ has nonzero boundary trace, the same leading heat argument
+shifts the critical exponent to $9/2$ for the spectral moments of $F$.
+
+For $R(s)=\sum_r\lambda_r^3 c_rc_r^T/(\lambda_r+s)$, integrating
+$M-K(t)$ against $se^{-st}dt$ gives
+$B/\sqrt s+J/s+O(s^{-3/2})$.
+With $p=(\partial_\nu u_i)_i$ and $|\nu|=1$, retain the positive measure
+
+\[
+\begin{pmatrix}1\\\nu_1\\\nu_2\end{pmatrix}
+\begin{pmatrix}1&\nu_1&\nu_2\end{pmatrix}
+\otimes p(x)p(x)^T\,ds,
+\tag{25}
+\]
+
+whose two normal diagonal blocks sum to its scalar block. Such algebraic relations retain more than B, although enforcing that every measure comes from the same multiplicity-one planar boundary remains a genuine global requirement.
+
+For comparison, Rellich's identity gives
+
+\[
+\int_{\partial D}(x\cdot\nu)p_i p_j
+=2\lambda_i\delta_{ij}
+ +(\lambda_i-\lambda_j)\int_Du_j\,x\cdot\nabla u_i.
+\tag{26}
+\]
+
+The weight x·ν is generally signed, especially on holes, so (26) is not an unqualified positive Gram identity. Its diagonal is 2λ\_i. Both its coordinate field and the normal Fourier identity are genuine global Euclidean information.
+\subsection*{Interval and square checks}
+On $(0,\pi)$ let $v_n=\sqrt{2/\pi}\sin(nx)$ and $f=v_1^2$. Direct integration gives
+
+\[
+c_n=\langle f,v_n\rangle
+=\begin{cases}-8\sqrt{2/\pi}/[\pi n(n^2-4)],&n\text{ odd},\\0,&n\text{ even}.\end{cases}
+\tag{27}
+\]
+
+Here $B=\sum_{\mathrm{ends}}(Hf)^2=32/\pi^2$ and $J=\int |(Hf)^\prime|^2=32/\pi$. Partial fractions and the elementary odd-integer sum give the exact regularization
+
+\[
+R(s)=\sum_n\frac{n^6c_n^2}{n^2+s}
+=\frac{32}{\pi^2}\frac{s^{3/2}}{(s+4)^2}
+       \tanh\frac{\pi\sqrt s}{2}
+ +\frac{32}{\pi(s+4)}.
+\tag{28}
+\]
+
+Expansion gives
+$R(s)=32\pi^{-2}s^{-1/2}+32\pi^{-1}s^{-1}-256\pi^{-2}s^{-3/2}
++O(s^{-2})$. Along odd integers $n^5c_n^2\sim128/(\pi^3 n)$,
+giving logarithmic divergence at the critical exponent.
+On $(0,\pi)^2$ separate the two factors for $u_{11}^2$.
+The boundary integral and second moment are $\int_{\partial D}
+(\partial_\nu u_{11})^4=24/\pi^3$ and $M=32/\pi^2$.
+The \href{2026-10-14-product-bootstrap-boundary/computations/check_tail.py}{heat script}
+and \href{2026-10-14-product-bootstrap-boundary/computations/tail_checks.json}{output}
+are floating diagnostics. The square has corners and lies outside
+the smooth heat-content hypotheses.
+
+At a smooth connected optimizer with $h$ holes and
+$\sum a_j(\partial_\nu u_j)^2=1$, take $F=\sum a_j u_j^2$.
+Then $b=-2$, $B=4P$ with perimeter $P$, and
+$J=\|\nabla HF\|_2^2+28\pi(1-h)$ by Gauss--Bonnet.
+Positivity of $R$ cannot force $J\ge0$. A positive measure
+$\lambda^{-3/2}\mathbf1_{[1,\infty)}d\lambda$ against
+$\lambda/(\lambda+s)$ yields $\pi/\sqrt s-2/s+O(s^{-2})$ by direct integration.
+
+\subsection*{Beyond a fixed anchor}
+Write $\mathcal J$ for the Jacobian, $\|\cdot\|_{-1,\Omega}$ for
+the energy-dual norm and $\Lambda=\operatorname{diag}(\lambda_j)$.
+There is a further limitation to polarization. A bound for every decomposable pair (a,b) does \textbf{not} by itself imply the same operator bound for an arbitrary two-form of spectral coefficients. A safe extension is as follows. For a real skew-symmetric m×m matrix A, let \(F_A=\sum_{i<j}A_{ij}\mathcal J(u_i,u_j)\) and \(K=\Lambda^{1/2}A\Lambda^{1/2}\). Orthogonal block diagonalization of K, applied to the energy-orthonormal functions \(u_i/\sqrt{\lambda_i}\), gives
+
+\[
+\|F_A\|_{-1,\Omega}
+\leq\frac1{2\sqrt{2\pi}}\|K\|_{S_1},
+\tag{46}
+\]
+
+where \(\|\cdot\|_{S_1}\) is the sum of singular values. Each 2×2 block with singular value σ contributes at most σ/√(2π), and contributes 2σ to the trace norm. Replacing this by a Hilbert--Schmidt bound costs a rank factor. No rank-independent estimate with \(\sum_{i<j}\lambda_i\lambda_j A_{ij}^2\) is inferred here.
+
+\subsubsection{9.4. Slit cancellation and the remaining Euclidean obstruction}
+The antisymmetric channel cancels the previously problematic leading slit singularity. In a neighborhood of a straight Dirichlet slit tip, use polar coordinates 0\textless θ\textless2π. The separated local Helmholtz expansion of an eigenfunction has the first terms
+
+\[
+u_i=a_i r^{1/2}\sin(\theta/2)+b_i r\sin\theta+O(r^{3/2}),
+\tag{47}
+\]
+
+with the corresponding differentiated remainder estimate. All leading gradients are parallel to the same singular vector field. Their leading Jacobian therefore vanishes. More explicitly, for \(f=r^\alpha\sin(\alpha\theta)\) and \(g=r^{2\alpha}\sin(2\alpha\theta)\),
+
+\[
+\mathcal J(f,g)=-2\alpha^2r^{3\alpha-2}\sin(\alpha\theta).
+\]
+
+At α=1/2 this gives
+
+\[
+\mathcal J(u_i,u_j)
+=-\tfrac12(a_i b_j-b_i a_j)r^{-1/2}\sin(\theta/2)+O(1),
+\tag{48}
+\]
+
+which is locally L². On the other hand \(\nabla u_i\cdot\nabla u_j=a_i a_j/(4r)+O(r^{-1/2})\), whose square is not locally integrable when a\_i a\_j≠0. Formula (48) is an explicit local cancellation, not a geometry-uniform L² estimate; its coefficients may depend badly on the domain. The uniform assertion proved above is the H\ensuremath{^{\mathrm{-1}}} estimate in Part 1.
+
+\subsection{Primary sources}
+M. van den Berg, P. Gilkey and R. Seeley, \emph{Heat content asymptotics with singular initial temperature distributions}, J. Functional Analysis 254 (2008), 3093--3122, doi:10.1016/j.jfa.2008.03.002. The smooth setting and coefficients used here are Theorems 1.2 and 1.3 of the \href{https://pages.uoregon.edu/gilkey/dirPDF/S01-10gHeatContentSing.pdf}{author manuscript}, corresponding to \href{https://arxiv.org/abs/0803.0675}{arXiv:0803.0675}. The relevant statement, curvature/normal conventions, and initial heat coefficients were checked directly; the entire pseudodifferential proof was not re-audited.
+
+P. Topping, \emph{The optimal constant in Wente's L∞ estimate}, Comment. Math. Helv. 72 (1997), 316--328, doi:10.1007/S000140050018. \href{https://ems.press/journals/cmh/articles/195}{Publisher article}, \href{https://ems.press/content/serial-article-files/42761?nt=1}{primary PDF}. Theorem 1 states \(\|\phi\|_\infty\leq(4\pi)^{-1}\int(|\nabla a|^2+|\nabla b|^2)\) for regular bounded planar domains and H¹ data. Rescaling a and b inversely gives the product constant 1/(2π). The theorem statement and conventions were read directly. It supplies historical context; the proof of \eqref{p1-wenteenergy} in Part 1 is independent and includes arbitrary bounded open sets with H₀¹ data. No optimal energy constant is imported from this source.
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-10-14-product-bootstrap-model-test.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-4}{}
+\section*{4\quad Product bootstrap: an excluded old model and a surviving geometric comparison model}
+{\small\textit{2026-10-14}\quad\href{2026-10-14-product-bootstrap-model-test/}{Scripts and evidence}}\par
+\subsection{1. The exact repaired first twelve eigenvalues}
+The input is the complete argument in \nolinkurl{research/early-investigations/2026-09-13-infinite-tail-repair.tex}, especially Sections 5--11. Its analytic infinite-tail theorem is used as a supplied input; its entire contraction/positivity proof was read, but no new independent certification of that theorem is claimed.
+
+The base levels are the exactly defined infinite sequence
+
+\[
+x=(I+\varepsilon SK)^{-1}\Lambda,\qquad
+0<\varepsilon\le10^{-40},
+\]
+
+with
+
+\[
+x_1=\frac{93}{23},\quad |x_2-9|<10^{-25},\quad
+\|x-\Lambda\|_X<10^{-25},\quad
+\alpha>\frac{5347}{5175}-10^{-25}.
+\]
+
+Level \texttt{x\_l} has multiplicity \texttt{4l−3}. First take the direct sum with the copy scaled by three, then double every state as in the complex-isotropy construction. Before the optional overall rescaling that makes \texttt{x₂=9}, the result has
+
+\[
+\boxed{\lambda_1=\lambda_2=x_1,\qquad
+\lambda_3=\cdots=\lambda_{12}=x_2,\qquad
+\lambda_{13}=\lambda_{14}=3x_1=\frac{279}{23}.}
+\]
+
+The next base level is near \texttt{549/23}, so it lies above \texttt{3x₁}. The assigned area is
+
+\[
+A=\frac{16\pi}{3\alpha}.
+\]
+
+In particular, \texttt{x₂} is not asserted to be the rational number 9 before the optional rescaling. Its exact definition retains the entire infinite tail. The rank-12 Pólya ratio is \texttt{x₂/(9α)\textless{}0.97}.
+
+\subsection{2. A smooth-planar exclusion of that model}
+\subsubsection{2.1 A strict elementary spectral gap bound}
+For every connected bounded planar Dirichlet domain, let \texttt{u₁} be the normalized ground state and set
+
+\[
+a_j=\left|\int x u_1u_j\right|^2+
+    \left|\int y u_1u_j\right|^2.
+\]
+
+The Dirichlet product rule and completeness give
+
+\[
+\sum_j(\lambda_j-\lambda_1)a_j=2,
+\qquad
+\sum_j(\lambda_j-\lambda_1)^2a_j=4\lambda_1.
+\tag{2.1}
+\]
+
+All terms with nonzero gap have gap at least \texttt{λ₂−λ₁}. Therefore \texttt{λ₂≤3λ₁}. Equality would force every nonzero coordinate coefficient to lie at the single level \texttt{3λ₁}, apart from the ground-state coefficient. Consequently both derivatives of \texttt{u₁} would belong to \texttt{H₀¹}, because
+
+\[
+(H-\lambda_1)(x_a u_1)=-2\partial_a u_1
+\]
+
+would have finite spectral support. The zero extension would then belong to \texttt{H²(R²)} and solve \texttt{−Δu₁=λ₁u₁} on the whole plane. Its \texttt{L²} Fourier transform would be supported on a circle, hence would vanish. This contradiction proves
+
+\[
+\boxed{\lambda_2<3\lambda_1.}
+\tag{2.2}
+\]
+
+This argument is the strictness mechanism already available from the actual-domain coordinate moment identities. No sharp Payne--Pólya--Weinberger ratio is needed.
+
+\subsubsection{2.2 Component counting and area}
+Suppose a bounded planar domain with smooth components realized the displayed spectrum and area. Exactly two components have ground state \texttt{x₁}, since each connected component has a simple ground state. On each of these components, (2.2) and the absence of a global level strictly between \texttt{x₂} and \texttt{3x₁} force its second eigenvalue to equal \texttt{x₂}.
+
+The external input is the planar multiplicity bound
+
+\[
+\operatorname{mult}(\lambda_2(D))\le3.
+\tag{2.3}
+\]
+
+Its precise source is Helffer, Hoffmann-Ostenhof, Jauberteau and Léna, \emph{On the multiplicity of the second eigenvalue of the Laplacian in non simply connected domains---with some numerics---}, Proposition 4.2 and the preceding Section 4, \href{https://arxiv.org/pdf/1903.05998}{arXiv:1903.05998v1}. The stated regularity is \texttt{C\^{}\{1,ε\}} with permitted corners of opening \texttt{απ}, \texttt{0\textless{}α≤2}; it covers smooth components and imposes no simple-connectivity assumption. Their bound is three, not two.
+
+The two components beginning at \texttt{x₁} contribute at most six of the ten states at \texttt{x₂}. At least four additional components must therefore have ground state \texttt{x₂}: any other component contributing an \texttt{x₂} state has no lower available ground level, and its ground state is simple. Faber--Krahn on these six components gives
+
+\[
+A\ge \pi j_{0,1}^2\left(\frac2{x_1}+\frac4{x_2}\right).
+\tag{2.4}
+\]
+
+Only the classical Faber--Krahn theorem, in its standard planar normalization \texttt{\textbar{}D\textbar{}λ₁(D)≥πj\_\{0,1\}²}, is imported here. The needed numerical enclosure is elementary and certified below.
+
+Set \texttt{η=10\ensuremath{^{\mathrm{-25}}}}. The exact inequalities used are
+
+\[
+\begin{aligned}
+\frac A\pi
+&>\frac{289}{50}\left(\frac{46}{93}+\frac4{9+\eta}\right)
+>5.4278136200,\\
+\frac A\pi
+&<\frac{16}{3(5347/5175-\eta)}
+<5.1617729569.
+\end{aligned}
+\]
+
+The difference between the displayed rational bounds is greater than \texttt{1/4}. To prove \texttt{j\_\{0,1\}²\textgreater{}289/50}, use the positive odd truncation through degree seven of
+
+\[
+J_0\!\left(\sqrt{289/50}\right)
+=\sum_{r\ge0}\frac{(-1)^r(289/200)^r}{(r!)^2}.
+\]
+
+The tail alternates with decreasing terms. Also \texttt{J₁(t)≥t/2−t³/16\textgreater{}0} up to this argument, so \texttt{J₀} decreases on the whole interval and has no earlier zero. The exact rational truncation and area gap are retained in the computation output.
+
+\textbf{Conclusion:} this old model is already impossible in the smooth planar class by classical geometric information. Its exclusion would not, by itself, demonstrate new strength of a product bootstrap. No nonlinear product completion was solved here, and the regularity hypothesis in (2.3) has not been silently extended to arbitrary bounded open sets.
+
+\subsection{4. The square flat cylinder}
+Let
+
+\[
+M=(0,\pi)\times(\mathbb R/\pi\mathbb Z),
+\qquad ds^2=dx^2+dy^2,
+\]
+
+with Dirichlet conditions at \texttt{x=0,π}. Its area is \texttt{A=π²}. A complex orthonormal eigenbasis is
+
+\[
+u_{m,n}(x,y)=\frac{\sqrt2}{\pi}\sin(mx)e^{2iny},
+\quad m\ge1,\ n\in\mathbb Z,
+\qquad \lambda_{m,n}=m^2+4n^2.
+\tag{4.1}
+\]
+
+Real and imaginary combinations give a real orthonormal basis. The ground state is simple with \texttt{λ₁=1}, and
+
+\[
+\frac{A\lambda_1}{4\pi}=\frac\pi4<1.
+\tag{4.2}
+\]
+
+There are two smooth boundary circles and no singularities of the metric. The failure of Euclidean planar realization is global, not a failure of local rank, smoothness or flatness.
+
+\subsubsection{4.1 Full products and the unit}
+Define
+
+\[
+J(a)=\begin{cases}(1-(-1)^a)/a,&a\ne0,\\0,&a=0,\end{cases}
+\]
+
+and
+
+\[
+I_{mpq}=\frac14\{J(q+m-p)+J(q-m+p)-J(q+m+p)-J(q-m-p)\}.
+\]
+
+Then the exact product expansion coefficients are
+
+\[
+C_{(m,n),(p,r)}^{(q,s)}
+:=\int_Mu_{m,n}u_{p,r}\overline{u_{q,s}}
+=\frac{2\sqrt2}{\pi^2}I_{mpq}\,\mathbf1_{s=n+r}.
+\tag{4.3}
+\]
+
+These give the complete infinite expansion \texttt{u\_i\ u\_j=Σ\_a\ C\_\{ij\}\^{}a\ u\_a}, with all crossing identities following from genuine pointwise multiplication and Parseval. In the real basis, for example,
+
+\[
+\sum_a C_{ija}C_{k\ell a}=\int_Mu_iu_ju_ku_\ell
+=\sum_a C_{ika}C_{j\ell a}.
+\]
+
+The constant coefficients in the complex basis are
+
+\[
+c_{m,n}=\int_M\overline{u_{m,n}}
+=\frac{\sqrt2(1-(-1)^m)}m\,\mathbf1_{n=0}.
+\]
+
+Thus
+
+\[
+\sum_{m,n}|c_{m,n}|^2=8\sum_{m\ \mathrm{odd}}\frac1{m^2}=\pi^2=A.
+\tag{4.4}
+\]
+
+In a real basis, \texttt{Σ\_a\ c\_a\ C\_\{ija\}=δ\_\{ij\}}. These sums converge by Cauchy--Schwarz. The constant belongs to \texttt{L²} but not to the Dirichlet form domain: \texttt{Σλ\_a\textbar{}c\_a\textbar{}²=∞}. It must not be inserted as a zero-energy Dirichlet eigenvector.
+
+Already the first product has infinitely many nonzero coefficients:
+
+\[
+I_{11q}=\frac4{q(4-q^2)}\quad(q\ \mathrm{odd}),
+\qquad I_{11q}=0\quad(q\ \mathrm{even}).
+\tag{4.5}
+\]
+
+Thus truncating the tail even for \texttt{u₁²} would destroy exactness. The full Parseval identity here is \texttt{Σ\_\{q≥1\}I\_\{11q\}²=3π²/16}.
+
+For the heat and Riesz proofs and the all-rank estimate
+$A\lambda_k\ge\pi^2 k$, see Part 1. Disjoint replication preserves
+all three and violates the desired bound at every replicated complete
+ground-state cut. The componentwise Faber--Krahn test still fails.
+\subsection{5. What must be added to a product bootstrap}
+The cylinder carries a parallel orthonormal coframe \texttt{dx,dy}, but \texttt{dy} has nonzero period around the circular direction. There cannot be globally defined smooth functions \texttt{X,Y} whose gradients are an orthonormal frame. Such a pair would define a local isometry to the Euclidean plane. On the universal flat strip, the orthogonal derivative of this map must be constant: writing its columns as a rotation and imposing equality of mixed derivatives forces the rotation angle to be constant. Its period around the cylinder would then be a nonzero vector, contradicting single-valuedness.
+\subsection{6. Reproduction and evidence}
+Run from a scratch copy of the model investigation directory.
+
+\begin{verbatim}
+python3 -B computations/exact_checks.py
+\end{verbatim}
+
+The script uses only the Python standard library and writes \nolinkurl{research/general-routes/2026-10-14-product-bootstrap-model-test/computations/exact_checks.json}. Its assertions use exact integers and rational numbers. It checks the Bessel enclosure, the strict rational area contradiction, the repaired first-level ordering, all low-energy cylinder counts needed by the all-energy proof, the coefficient comparison, frequency-cell means and explicit triple-product formulas. Decimal values in the output are labeled as presentation only.
+
+The heat, Riesz and infinite crossing statements are analytic deductions above. They were not inferred from numerical sampling. No semidefinite or nonlinear moment optimizer, finite-element solver, full-tail phase completion, or Lean build was run. No truncation of the repaired infinite model was substituted for its definition. The exact script was executed successfully after the final correction to its level-three perturbation bound.
+
+\subsection*{Why the omitted second moment cannot be capped}
+Along the smooth slit exhaustion in Part 1, for normalized ground
+states $v$ with eigenvalue at most $E$, the heat bound gives
+$\int v^4\le eE/(4\pi)$. At a fixed cutoff $T$ the retained second
+moment is therefore at most $T^2 eE/(4\pi)$, so the exterior
+contribution alone diverges. Cancellation between unbounded terms
+remains possible.
+
+There is a simple exact scalar calculation showing where a direct moment estimate stops. For a normalized real eigenfunction \texttt{u}, put \texttt{λ=λ\_u}, \texttt{S₀=∫u⁴}, and \texttt{M\_a=Σ\_r\ λ\_r\^{}a\ c\_\{uur\}²}. The product energy identity and an expansion of \texttt{H(u²)} give
+
+\[
+M_1=\frac{4\lambda}{3}S_0,\qquad
+M_2=\frac{4\lambda^2}{3}S_0+4\int|\nabla u|^4.
+\tag{7.8}
+\]
+
+Here \texttt{∫u²\textbar{}∇u\textbar{}²=(λ/3)∫u⁴}, obtained by testing the eigenvalue equation with \texttt{u³}. The Fourier transform of \texttt{u²} has absolute value at most one because \texttt{∫u²=1}. Filling the lowest-frequency disk therefore gives the elementary Fourier moment lower bounds
+
+\[
+M_1\ge2\pi S_0^2,\qquad
+M_2\ge\frac{16\pi^2}{3}S_0^3.
+\tag{7.9}
+\]
+
+The disk in this calculation has radius squared \texttt{4πS₀}, since Fourier measure is \texttt{dp/(2π)²}. Combining the first inequality with (7.8) and \texttt{S₀≥1/A} yields only \texttt{Aλ≥3π/2}, weaker than established inequalities. Combining the second one with (7.8) merely bounds the unknown fourth power of the gradient from below. That term is precisely unbounded in the fixed-area sequence above. No coefficient improvement follows from this scalar contraction of the mixed module; any improvement would need genuinely collective product constraints or a cancellation that this contraction discards.
+\par\clearpage\endgroup
+\end{document}

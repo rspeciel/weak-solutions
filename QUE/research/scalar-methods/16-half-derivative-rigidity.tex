@@ -1,0 +1,620 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,
+  citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Rigidity from a half-derivative spatial marginal},
+  pdfauthor={}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Q}{\mathscr Q}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\DeclareMathOperator{\Rea}{Re}
+
+\title{Rigidity from a half-derivative spatial marginal}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\begin{abstract}
+Let $M$ be a closed connected hyperbolic surface. A positive invariant
+probability measure on $SM$ is Liouville measure if its projection to $M$
+has an $H^{1/2}$ density. The proof combines an elementary weak estimate
+for the fibre Hilbert transform, global averaging along the hyperbolic
+frame, and a positive variance identity. A single cosine test of the
+smooth central limit theorem makes the projected density constant.
+The uniform-projection theorem then identifies the measure. That theorem applies to every
+closed oriented surface whose geodesic flow is Liouville-ergodic.
+\end{abstract}
+
+\paragraph{Place in the collection.}
+This is Note~16, an independent endpoint proof. The
+\href{run:uniform-projection-rigidity.tex}{standalone article}
+gives a proof for the uniform marginal. Note~06 discusses its applications.
+\href{run:../models-and-obstructions/17-subcritical-sobolev-marginals.tex}{Note~17}
+constructs nonconstant $H^s\setminus H^{1/2}$ Gibbs marginals for each
+fixed $s<1/2$, with the parameter chosen after $s$.
+\href{run:18-classical-regularity-and-pressure.tex}{Note~18} strengthens
+rigidity to membership in every $H^{1/2-\epsilon}$ and computes the exact
+endpoint and scalar covariance multipliers. Regularity of quantum limits
+remains the missing estimate.
+
+\section{Statement and fibre Fourier calculus}
+
+Let $(M,g)$ be a closed connected surface of curvature $-1$. Write
+\[
+ dA=\frac{d\operatorname{vol}_g}{\operatorname{vol}_g(M)},
+ \qquad Y=SM,\qquad \pi:Y\longrightarrow M.
+\]
+Let $G_t$ be the geodesic flow, $X$ its generator, and $L$ Liouville
+probability measure. In an oriented local orthonormal frame,
+\[
+ dL=dA(x)\,\frac{d\theta}{2\pi}.
+\]
+All Sobolev spaces on $M$ are isotropic $L^2$ spaces. With the
+nonnegative Laplacian $\Delta$, the convention is
+$\norm f_{H^s}=\norm{(1+\Delta)^{s/2}f}_{L^2(dA)}$.
+
+\begin{theorem}\label{thm:main}
+Suppose that $\mu$ is a positive Borel probability measure on $SM$,
+invariant under the geodesic flow, and
+\[
+ \pi_*\mu=f\,dA,\qquad f\in H^{1/2}(M).
+\]
+Then $f=1$ almost everywhere and $\mu=L$.
+\end{theorem}
+
+\begin{corollary}[Finite nonnegative measures]\label{cor:finite-positive}
+If a finite nonnegative invariant measure $\mu$ satisfies
+$\pi_*\mu=f\,dA$ with $f\in H^{1/2}(M)$, then
+$\mu=\mu(SM)L$.
+\end{corollary}
+
+\begin{proof}
+For $m=\mu(SM)>0$, apply Theorem~\ref{thm:main} to $m^{-1}\mu$.
+If $m=0$, positivity gives $\mu=0$.
+\end{proof}
+
+The measure $\mu$ may be singular and need not be reversible.
+All arguments specific to the rigidity statements are proved below.
+The external dynamical input is the classical smooth-observable central
+limit theorem, used in the precise form stated in
+Section~\ref{sec:completion}. We also use standard elliptic regularity and
+the local difference-quotient description of $H^{1/2}$. In particular,
+ergodicity and the regularization of singular measures are proved here.
+
+Until the final reduction, assume that $M$ is oriented. Let $V$ generate
+fibre rotations and put
+\[
+ H=[V,X],\qquad
+ \eta_+=\tfrac12(X-iH),\qquad
+ \eta_-=\tfrac12(X+iH).
+\]
+The fields $X,H,V$ form a global frame, preserve $L$, and satisfy
+\begin{equation}\label{eq:brackets}
+ [V,X]=H,\qquad [V,H]=-X,\qquad [X,H]=-V.
+\end{equation}
+The first two identities, and the Fourier calculus below, hold on every
+oriented Riemannian surface. The last identity uses curvature $-1$.
+
+Write $U_ta=a\circ G_t$ and let $R_\theta$ denote pullback by fibre
+rotation through $\theta$. For $k\in\Z$, set
+\[
+ P_ka=\frac1{2\pi}\int_0^{2\pi}R_\theta a\,e^{-ik\theta}\,d\theta,
+ \qquad
+ \Omega_k=\{a\in C^\infty(Y):Va=ika\}.
+\]
+We identify measures with scalar distributions relative to $L$, so that
+the measure $aL$ corresponds to the function $a$.
+The bilinear distributional pairing gives
+$\langle P_kT,a\rangle=\langle T,P_{-k}a\rangle$.
+Fourier series converge in $C^\infty$ for smooth functions and in
+distributions for distributions. Thus Fourier coefficients determine a
+distribution.
+
+The projections are averages of rotations with coefficients of modulus
+one. Consequently, for a finite measure $\nu$,
+\begin{equation}\label{eq:mode-mass}
+ \norm{P_k\nu}_{\mathrm{TV}}\le \norm{\nu}_{\mathrm{TV}},
+ \qquad
+ |P_k\nu|\le P_0\nu\quad\hbox{if }\nu\ge0.
+\end{equation}
+If $\nu\ge0$ and $\pi_*\nu=f\,dA$, then $P_0\nu=fL$; hence every
+$P_k\nu$ is an $L^1(L)$ function, with pointwise modulus at most $f$.
+This uses only averaging, not disintegration.
+
+The identities $[V,\eta_\pm]=\pm i\eta_\pm$ give
+$\eta_\pm:\Omega_k\to\Omega_{k\pm1}$. These are first-order elliptic
+operators between line bundles over $M$. Indeed, in a local oriented
+orthonormal frame $(e_1,e_2)$,
+\begin{equation}\label{eq:elliptic}
+ \eta_-\bigl(a(x)e^{ik\theta}\bigr)
+ =e^{i(k-1)\theta}
+   \left(\tfrac12(e_1+ie_2)a+c_k a\right),
+\end{equation}
+where $c_k$ is smooth. Its principal symbol at a real base covector $\xi$
+has modulus $|\xi|_g/2$. These are the usual surface Fourier formulas;
+see also \cite[Section~2.1]{BLP}.
+
+For an invariant real measure, its coefficients $u_k=P_k\nu$ satisfy
+\begin{equation}\label{eq:recurrence}
+ u_{-k}=\overline{u_k},\qquad
+ \eta_+u_{k-1}+\eta_-u_{k+1}=0.
+\end{equation}
+Define the fibre Hilbert transform on distributions by
+\[
+ \HH u_k=-i\sgn(k)u_k,\qquad \sgn(0)=0.
+\]
+It preserves real distributions and is bounded on $L^2$.
+
+Velocity reversal $\iota(x,v)=(x,-v)$ satisfies
+$\iota G_t=G_{-t}\iota$ and acts on weight $k$ by $(-1)^k$.
+Thus
+\begin{equation}\label{eq:even}
+ \nu=\tfrac12(\mu+\iota_*\mu)
+\end{equation}
+is invariant, has the same marginal as $\mu$, and has only even
+Fourier weights.
+
+\begin{lemma}[Ergodicity by contraction]\label{lem:ergodic}
+On a closed connected oriented hyperbolic surface, every
+$a\in L^2(Y,L)$ with $Xa=0$ distributionally is constant.
+\end{lemma}
+
+\begin{proof}
+The distributional equation gives $U_ta=a$: differentiate its pairing
+with a smooth test function transported by the flow.
+Put $W_\pm=H\pm V$. Since $[X,W_\pm]=\mp W_\pm$,
+\[
+ U_t e^{sW_\pm}U_{-t}=e^{e^{\mp t}sW_\pm}.
+\]
+All these flows preserve $L$. Thus
+\[
+ \norm{e^{sW_\pm}a-a}_2
+ =\norm{e^{e^{\mp t}sW_\pm}a-a}_2.
+\]
+Let $t\to+\infty$ for $W_+$ and $t\to-\infty$ for $W_-$.
+Strong continuity on $L^2$ yields $W_\pm a=0$. Therefore $Xa=Ha=Va=0$.
+Since these fields form a frame, every distributional first derivative
+of $a$ vanishes. Connectedness makes $a$ constant.
+\end{proof}
+
+\section{Uniform projection: a finite inverse identity}\label{sec:uniform}
+
+This section uses no curvature assumption.
+
+\begin{theorem}[Uniform-projection rigidity]\label{thm:uniform}
+Let $M$ be a closed connected oriented Riemannian surface whose geodesic
+flow is ergodic with respect to Liouville probability $L$.
+Every invariant positive probability $\mu$ on $SM$ with
+$\pi_*\mu=dA$ equals $L$.
+\end{theorem}
+
+See Section~4 of the
+\href{run:uniform-projection-rigidity.tex}{uniform-projection article}
+for the finite reciprocal proof. Its reversal symmetrization is
+\eqref{eq:even} here. Ergodicity is needed to recover the original
+probability from its symmetrization as well as to identify the invariant
+reciprocal.
+
+\section{A weak Hilbert estimate and global averaging}\label{sec:averaging}
+
+\begin{lemma}[Positive-input Hilbert estimate]\label{lem:weak-H}
+For $h\in C^\infty(Y)$ with $h\ge0$ and $\lambda>0$,
+\begin{equation}\label{eq:weak-H}
+ L\{|\HH h|>\lambda\}\le\frac{2\norm h_1}{\lambda}.
+\end{equation}
+Consequently, if
+$K_t=U_t\HH U_{-t}-\HH$, then
+\begin{equation}\label{eq:weak-K}
+ L\{|K_th|>\lambda\}\le\frac{8\norm h_1}{\lambda}
+ \qquad(t\in\R).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $W=h+i\HH h$ and $m=P_0h$. The smooth function
+$A=\lambda+W$ has only nonnegative Fourier weights and $\Rea A\ge\lambda$.
+Choose $c>0$ so small that $\norm{1-cA}_\infty<1$; for example,
+$0<c<2\lambda/\norm A_\infty^2$ works. The geometric series
+\[
+ A^{-1}=c\sum_{j=0}^\infty(1-cA)^j
+\]
+converges uniformly. The zeroth Fourier coefficient is multiplicative
+on functions with nonnegative weights, so
+\[
+ P_0(A^{-1})=c\sum_{j=0}^\infty(1-c(\lambda+m))^j
+ =\frac1{\lambda+m}.
+\]
+Pointwise,
+\[
+ \Rea\frac{W}{\lambda+W}
+ =\frac{|W|^2+\lambda h}{|W|^2+2\lambda h+\lambda^2}
+ \ge \tfrac12\mathbf1_{\{|\HH h|>\lambda\}}.
+\]
+On the other hand,
+\[
+ \int_Y\Rea\frac{W}{\lambda+W}\,dL
+ =\int_M\frac{m}{\lambda+m}\,dA
+ \le\frac{\norm h_1}{\lambda}.
+\]
+This proves \eqref{eq:weak-H}. Apply it to $h$ and $U_{-t}h$ at threshold
+$\lambda/2$ and use preservation of $L$ to obtain \eqref{eq:weak-K}.
+\end{proof}
+
+For the rest of the document, the curvature is again $-1$.
+
+\begin{lemma}[Global averaging]\label{lem:averaging}
+For all sufficiently small $\varepsilon>0$, there are positive,
+mass-preserving smoothing operators $J_\varepsilon$
+commuting with $\HH$, with $J_\varepsilon a\to a$ in $L^1$ for every
+$a\in L^1$, such that the following holds. If $\nu$ is a finite measure
+and every $P_k\nu$ is an $L^1(L)$ function, then, for every fixed $t$,
+\begin{equation}\label{eq:commutator}
+ [J_\varepsilon^t,\HH]\nu\longrightarrow0
+ \quad\text{in }L^1,\qquad
+ J_\varepsilon^t=U_{-t}J_\varepsilon U_t.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $z=(z_1,z_2,z_3)\in\R^3$, put
+\[
+ Z_z=z_1X+z_2H+z_3V,\qquad
+ T_\varepsilon^\rho
+ =\int_{\R^3}\rho(z)e^{\varepsilon Z_z}\,dz,
+ \qquad \rho\in C_c^\infty(\R^3).
+\]
+Let $\Phi_z^s$ be the flow of $Z_z$, and write
+$e^{sZ_z}a=a\circ\Phi_z^s$. These flows are complete and preserve $L$. Hence
+\begin{equation}\label{eq:averaging-continuity}
+ \norm{T_\varepsilon^\rho}_{L^1\to L^1}\le\norm\rho_1,
+ \qquad
+ T_\varepsilon^\rho a\longrightarrow\left(\int\rho\right)a
+ \quad\text{in }L^1.
+\end{equation}
+For a fixed compact parameter support and sufficiently small
+$\varepsilon>0$, the map $z\mapsto\Phi_z^\varepsilon(y)$ has invertible
+differential, uniformly in $y$: in local coordinates it is
+$\varepsilon(X,H,V)_y+O(\varepsilon^2)$. A change of variables therefore
+gives a smooth integral kernel for $T_\varepsilon^\rho$.
+
+Let $r_\theta$ be ordinary rotation of the $(z_1,z_2)$-plane.
+The first two bracket identities give
+\[
+ R_\theta T_\varepsilon^\rho R_{-\theta}
+ =T_\varepsilon^{\rho\circ r_{-\theta}}.
+\]
+Decompose $\rho$ into its Fourier modes for this parameter rotation:
+\[
+ \rho_m(z)=\frac1{2\pi}\int_0^{2\pi}
+ e^{-im\theta}\rho(r_{-\theta}z)\,d\theta,\qquad
+ T_{\varepsilon,m}=T_\varepsilon^{\rho_m}.
+\]
+Then $T_{\varepsilon,m}$ sends weight $k$ to weight $k+m$.
+Integration by parts in $\theta$ gives
+\begin{equation}\label{eq:parameter-decay}
+ \sum_m |m|\,\norm{\rho_m}_1<\infty,
+ \qquad
+ \int\rho_m=0\quad(m\ne0).
+\end{equation}
+In particular, $T_{\varepsilon,m}a\to0$ in $L^1$ for $m\ne0$ and
+$a\in L^1$, by \eqref{eq:averaging-continuity}.
+
+Write $\nu_k=P_k\nu$. By \eqref{eq:mode-mass},
+$\norm{\nu_k}_1\le\norm{\nu}_{\mathrm{TV}}$. On distributions,
+\[
+ [T_{\varepsilon,m},\HH]\nu
+ =i\sum_k\bigl(\sgn(k+m)-\sgn k\bigr)T_{\varepsilon,m}\nu_k.
+\]
+Only finitely many weights cross zero, and
+\[
+ \sum_k|\sgn(k+m)-\sgn k|=2|m|.
+\]
+Thus
+\begin{equation}\label{eq:crossing-bound}
+ \norm{[T_{\varepsilon,m},\HH]\nu}_1
+ \le2|m|\,\norm{\rho_m}_1\,\norm{\nu}_{\mathrm{TV}}.
+\end{equation}
+Each summand tends to zero in $L^1$; the $m=0$ commutator vanishes.
+The summable bound \eqref{eq:parameter-decay} proves
+\begin{equation}\label{eq:any-average-commutes}
+ [T_\varepsilon^\rho,\HH]\nu\longrightarrow0
+ \quad\text{in }L^1.
+\end{equation}
+The parameter Fourier series converges smoothly with a common compact
+support, so its operator decomposition is valid on distributions;
+\eqref{eq:crossing-bound} gives absolute convergence of the commutator
+series in $L^1$.
+
+Choose $\rho\ge0$, $\int\rho=1$, invariant under $r_\theta$, and set
+$J_\varepsilon=T_\varepsilon^\rho$. It is positive, mass-preserving,
+and commutes with $\HH$. The bracket relations also show that conjugation
+by $U_t$ acts linearly on the span of $X,H,V$. A linear change of parameters
+therefore gives $J_\varepsilon^t=T_\varepsilon^{\rho_t}$ for a fixed
+smooth compactly supported probability density $\rho_t$.
+Apply \eqref{eq:any-average-commutes} to $\rho_t$ to obtain
+\eqref{eq:commutator}. All limiting statements here hold for fixed $t$;
+no uniformity in $t$ is required.
+\end{proof}
+
+\begin{corollary}[Weak control of invariant increments]\label{cor:increments}
+Let $\nu$ be a positive finite invariant measure with
+$P_k\nu\in L^1(L)$ for every $k$. If $d_t=K_t\nu$ belongs to $L^1(L)$,
+then
+\begin{equation}\label{eq:weak-increments}
+ L\{|d_t|>\lambda\}\le\frac{8\nu(Y)}{\lambda}
+ \qquad(\lambda>0).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The function $h_\varepsilon=J_\varepsilon\nu$ is smooth, nonnegative,
+and has integral $\nu(Y)$. Since $J_\varepsilon$ commutes with $\HH$
+and $U_{-t}\nu=\nu$,
+\[
+ K_tJ_\varepsilon\nu-J_\varepsilon d_t
+ =U_t[\HH,J_\varepsilon^t]\nu\longrightarrow0
+ \quad\text{in }L^1.
+\]
+Also $J_\varepsilon d_t\to d_t$ in $L^1$.
+Thus $K_th_\varepsilon\to d_t$ in $L^1$, and
+\eqref{eq:weak-K} passes to the limit by Fatou's lemma along an
+almost-everywhere convergent subsequence. The bound is independent of $t$.
+\end{proof}
+
+\section{The variance is a half-derivative energy}\label{sec:variance}
+
+Base functions are pulled back by $\pi$ without changing notation.
+For real $g\in L^2(M)$, define, allowing the value $+\infty$,
+\begin{equation}\label{eq:Q}
+ \Q(g)=\int_0^\infty
+ \norm{U_tg-g}_2^2\frac{\cosh t}{\sinh^2t}\,dt.
+\end{equation}
+
+\begin{lemma}\label{lem:half}
+There is $C_M<\infty$ such that
+\[
+ \Q(g)\le C_M\norm g_{H^{1/2}(M)}^2
+ \qquad(g\in H^{1/2}(M)).
+\]
+Moreover, $\Q(g)=0$ if and only if $g$ is constant almost everywhere.
+\end{lemma}
+
+\begin{proof}
+Choose $0<t_0<\operatorname{inj}(M)$.
+The polar-coordinate identity
+$d\operatorname{vol}_g(y)=\sinh t\,dt\,d\theta$ shows that the part of
+\eqref{eq:Q} with $0<t<t_0$ is
+\[
+ \frac1{2\pi}\int_M dA(x)\int_{B(x,t_0)}
+ |g(y)-g(x)|^2
+ \frac{\cosh d(x,y)}{\sinh^3d(x,y)}\,d\operatorname{vol}_g(y).
+\]
+Its kernel is comparable to $d(x,y)^{-3}$, the local difference kernel
+for $H^{1/2}$ in dimension two. The remaining part is bounded by
+$4\norm g_2^2/\sinh t_0$.
+If $\Q(g)=0$, the local difference form vanishes. On every sufficiently
+small ball, almost every pair of points therefore has the same value of
+$g$. Hence $g$ is locally constant almost everywhere, and connectedness
+makes it constant.
+\end{proof}
+
+In particular, the triangle inequality in the weighted $L^2$ space in
+\eqref{eq:Q} gives
+\begin{equation}\label{eq:Q-continuity}
+ |\Q(g)^{1/2}-\Q(f)^{1/2}|\le\Q(g-f)^{1/2}.
+\end{equation}
+For a real base function, write
+\[
+ S_T(Hg)=\int_0^T U_tHg\,dt,\qquad
+ Z_T(g)=T^{-1/2}S_T(Hg).
+\]
+For rough functions the integral is initially understood distributionally.
+
+\begin{lemma}[Variance identity and endpoint estimate]\label{lem:variance}
+For every real $g\in C^\infty(M)$,
+\begin{equation}\label{eq:variance}
+ \norm{Z_T(g)}_2^2\le\Q(g),\qquad
+ \lim_{T\to\infty}\norm{Z_T(g)}_2^2=\Q(g).
+\end{equation}
+For every real $f\in H^{1/2}(M)$ and fixed $T>0$,
+$S_T(Hf)\in L^2(Y)$, and
+\begin{equation}\label{eq:uniform-approximation}
+ \sup_{T>0}\norm{Z_T(f)-Z_T(g)}_2
+ \le\Q(f-g)^{1/2}\qquad(f,g\in H^{1/2}(M)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For smooth real $g$, put
+$C_g(t)=\langle U_tg,g\rangle$ and
+$D_g(t)=C_g(0)-C_g(t)=\frac12\norm{U_tg-g}_2^2$.
+The bracket identities imply
+\[
+ U_{-t}VU_t=\cosh(t)V+\sinh(t)H.
+\]
+Since $Vg=0$, this gives $VU_tg=\sinh(t)U_tHg$; also $VHg=-Xg$.
+Integration by parts yields
+\begin{equation}\label{eq:correlation}
+ \langle U_tHg,Hg\rangle
+ =\frac{\langle VU_tg,Hg\rangle}{\sinh t}
+ =-\frac{C_g'(t)}{\sinh t}
+ =\frac{D_g'(t)}{\sinh t}.
+\end{equation}
+The correlation of the real observable $Hg$ is even. Stationarity
+and one integration by parts therefore give
+\begin{align}
+ \norm{Z_T(g)}_2^2
+ &=2\int_0^T(1-t/T)\frac{D_g'(t)}{\sinh t}\,dt \notag\\
+ &=-\int_0^T\norm{U_tg-g}_2^2
+       \frac{d}{dt}\left(\frac{1-t/T}{\sinh t}\right)\,dt.
+       \label{eq:finite-variance}
+\end{align}
+The endpoint at zero vanishes because $D_g(t)=O(t^2)$.
+For $0<t<T$,
+\[
+ 0\le-\frac{d}{dt}\left(\frac{1-t/T}{\sinh t}\right)
+ \le\frac{\cosh t}{\sinh^2t},
+\]
+where the upper bound is equivalent to $\sinh t\le t\cosh t$.
+Extend the kernel by zero for $t\ge T$. It converges pointwise to
+$\cosh t/\sinh^2t$, so dominated convergence proves
+\eqref{eq:variance}.
+
+For $f\in H^{1/2}(M)$, choose real smooth $g_j\to f$ in $H^{1/2}$.
+The estimate just proved and Lemma~\ref{lem:half} make
+$Z_T(g_j)$ Cauchy in $L^2$, uniformly in $T$.
+For each fixed $T$, its limit agrees with the distributional time
+integral: differentiation, smooth pullback, and integration over a fixed
+compact time interval are continuous on distributions.
+Passing to the limit gives \eqref{eq:uniform-approximation}.
+\end{proof}
+
+\section{Proof of half-derivative rigidity}\label{sec:completion}
+
+We use the following consequence of the smooth central limit theorem for
+the geodesic flow \cite{Ratner}. If $a\in C^\infty(Y)$ is real and
+$\int_Y a\,dL=0$, then
+\begin{equation}\label{eq:CLT}
+ \lim_{T\to\infty}\int_Y
+ \cos\left(\frac1{\sqrt T}\int_0^T U_ta\,dt\right)dL
+ =e^{-\sigma_a^2/2},\qquad
+ \sigma_a^2=\lim_{T\to\infty}
+ \frac1T\norm{\int_0^T U_ta\,dt}_2^2.
+\end{equation}
+The case $\sigma_a^2=0$ is included. Only $a=Hg$ with
+$g\in C^\infty(M)$ will be used.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First suppose that $M$ is oriented, and let
+$\nu=\frac12(\mu+\iota_*\mu)$. Its zeroth coefficient is $f$ and its odd
+coefficients vanish. By positivity and \eqref{eq:mode-mass},
+$|P_k\nu|\le fL$, so all its coefficients are integrable.
+In \eqref{eq:recurrence}, the Fourier weights of $X\HH\nu$ cancel
+except at $1$ and $-1$. Thus
+\[
+ X\HH\nu=i(\eta_+-\eta_-)f=Hf.
+\]
+Invariance of $\nu$ and integration along the flow give
+\begin{equation}\label{eq:increment}
+ d_T:=S_T(Hf)
+ =U_T\HH\nu-\HH\nu
+ =(U_T\HH U_{-T}-\HH)\nu.
+\end{equation}
+By Lemma~\ref{lem:variance}, this distribution belongs to $L^2$.
+Corollary~\ref{cor:increments} therefore yields
+\begin{equation}\label{eq:uniform-weak}
+ L\{|d_T|>\lambda\}\le\frac8\lambda
+ \qquad(T,\lambda>0).
+\end{equation}
+
+The elementary inequality $1-\cos s\le\min(s^2/2,2)$ turns this tail
+bound directly into
+\begin{align}
+ 0\le\int_Y(1-\cos Z_T(f))\,dL
+ &\le \int_Y\min\left(\frac{|d_T|^2}{2T},2\right)dL \notag\\
+ &=\frac1T\int_0^{2\sqrt T}s\,L\{|d_T|>s\}\,ds
+ \le\frac{16}{\sqrt T}.
+ \label{eq:cosine-small}
+\end{align}
+For smooth real $g$, the observable $Hg$ has mean zero because $H$
+preserves $L$. Equations~\eqref{eq:CLT} and \eqref{eq:variance},
+together with $|\cos a-\cos b|\le|a-b|$, now give
+\begin{align}
+ 1-e^{-\Q(g)/2}
+ &=\lim_{T\to\infty}\int_Y(1-\cos Z_T(g))\,dL \notag\\
+ &\le \limsup_{T\to\infty}
+ \left(\frac{16}{\sqrt T}+\norm{Z_T(g)-Z_T(f)}_1\right)
+ \le \Q(g-f)^{1/2}.
+ \label{eq:cosine-comparison}
+\end{align}
+Let $g\to f$ in $H^{1/2}$. By Lemma~\ref{lem:half} and
+\eqref{eq:Q-continuity}, we obtain $\Q(f)=0$.
+Hence $f$ is constant, and $\int_Mf\,dA=1$ makes $f=1$.
+Lemma~\ref{lem:ergodic} and Theorem~\ref{thm:uniform} now give $\mu=L$.
+
+If $M$ is nonorientable, let $p:\widetilde M\to M$ be its orientation
+double cover. Lift $\mu$ by assigning half its mass to each lift of every
+point of $SM$. The resulting invariant probability on $S\widetilde M$
+has marginal $(f\circ p)\,d\widetilde A$, where $\widetilde A$ is
+normalized area. Smooth finite-cover pullback preserves $H^{1/2}$.
+The oriented case identifies the lift with Liouville probability;
+pushing down proves the theorem.
+\end{proof}
+
+\begin{corollary}[Signed measures: constancy of the marginal]
+\label{cor:signed}
+Let $\mu$ be a finite real invariant measure on the unit tangent bundle
+of a closed connected hyperbolic surface. If
+$\pi_*\mu=f\,dA$ with $f\in H^{1/2}(M)$, then
+$f=\mu(SM)$ almost everywhere.
+\end{corollary}
+
+\begin{proof}
+On an oriented surface, symmetrize $\mu$ and call the result $\nu$.
+The recurrence
+$\eta_-u_{2m}=-\eta_+u_{2m-2}$, starting at $u_0=f$, and elliptic
+regularity give $u_k\in H^{1/2}$ for every even $k$; odd coefficients
+vanish. Thus all coefficients are integrable, and
+$\norm{u_k}_1\le\norm{\nu}_{\mathrm{TV}}$ by \eqref{eq:mode-mass}.
+No uniform Sobolev estimate in $k$ is needed.
+
+For smooth real $h$, write
+$h=h_{\delta,+}-h_{\delta,-}$, where
+$h_{\delta,\pm}=(\sqrt{h^2+\delta^2}\pm h)/2$.
+Both terms are smooth and nonnegative. Applying \eqref{eq:weak-H}
+at threshold $\lambda/2$ and letting $\delta\downarrow0$ gives
+\[
+ L\{|\HH h|>\lambda\}\le\frac{4\norm h_1}{\lambda}.
+\]
+The proof of Corollary~\ref{cor:increments}, using
+$\norm{J_\varepsilon\nu}_1\le\norm{\nu}_{\mathrm{TV}}$, now gives
+$L\{|d_T|>\lambda\}\le16\norm{\nu}_{\mathrm{TV}}/\lambda$.
+The cosine comparison \eqref{eq:cosine-comparison} is unchanged, so
+$f$ is constant. Its integral is $\mu(SM)$. The orientation double
+cover gives the general case as above.
+\end{proof}
+
+\begin{thebibliography}{2}
+
+\bibitem{BLP}
+J.~Bohr, T.~Lefeuvre, and G.~P. Paternain,
+\emph{Invariant distributions and the transport twistor space of closed
+surfaces}, Journal of the London Mathematical Society (2)
+\textbf{109} (2024), no.~5, article e12894, 39~pp.
+\href{https://doi.org/10.1112/jlms.12894}{doi:10.1112/jlms.12894};
+\href{https://arxiv.org/abs/2301.07391}{arXiv:2301.07391}.
+
+\bibitem{Ratner}
+M.~Ratner,
+\emph{The central limit theorem for geodesic flows on $n$-dimensional
+manifolds of negative curvature},
+Israel Journal of Mathematics \textbf{16} (1973), 181--197.
+\href{https://doi.org/10.1007/BF02757869}{doi:10.1007/BF02757869}.
+
+\end{thebibliography}
+\end{document}

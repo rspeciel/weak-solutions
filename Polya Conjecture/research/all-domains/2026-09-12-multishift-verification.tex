@@ -1,0 +1,505 @@
+% Created: 2026-09-12
+% Edited: 2026-11-19, 2026-12-15, 2026-12-16, 2026-12-17
+% Merged from: AUDIT.md; COVERAGE.md; LEAN_VERIFICATION.md; analytic-audit.md; domain-audit.md; certificate/AUDIT.md; lean/SEMANTIC_AUDIT.md; lean/interval-report.md; lean/spline-report.md; lean/dual-evidence/README.md; and 2 more
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{\mathrm{1}}}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_{\mathrm{0}}}}
+\DeclareUnicodeCharacter{2096}{\ensuremath{_{\mathrm{k}}}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb{C}}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+}\makeatother
+\begin{document}
+\section{Independent audit of the unrestricted multishift bound}
+12 September 2026. This audit examines the complete \texttt{3.00678298497\ldots{}π} argument and the scope of its partial Lean formalization.
+
+\textbf{Mathematical verdict: no gap found in the complete argument for the stated coefficient. The analytic reduction and its full continuous scalar certificate pass independent verification. No correction, weakened conclusion, or additional domain hypothesis was needed.} This is a computer-assisted analytic proof; the status of its subsequent Lean formalization is recorded separately.
+
+For every nonempty bounded open set Ω in the plane, of ordinary area A, the verified result is
+
+\[
+N_{\le}(E)<\frac{4276707746615}{3214783021056}\frac{AE}{4\pi}
+\quad(E>0),
+\qquad
+\lambda_k(\Omega)>
+\frac{12859132084224\pi}{4276707746615}\frac{k}{A}
+\quad(k\ge1).
+\]
+
+The coefficient is \texttt{3.006782984972953\ldots{}π}. Eigenvalues are those of the Friedrichs Dirichlet Laplacian and include multiplicities. Neither connectedness, smooth boundary, convexity nor any topological restriction is assumed. The full coefficient \texttt{4π} remains unresolved in this project. This audit does not establish novelty or a comparison with the current literature's best bound.
+
+\subsection{Analytic checks}
+\hypertarget{f-coverage-md}{}\hypertarget{f-analytic-audit-md}{}
+Use the \href{2026-09-11-proof-synthesis.tex}{September synthesis},
+from the multishift theorem through the rational witness, with the
+linked arrays. The analytic and independent domain audits agreed. For the ordinary
+occupancy normalization see
+\href{https://arxiv.org/html/2405.16354v1\#S2.SS1}{Steinerberger, Section 2.1}.
+The shifted frame is derived separately.
+For each fixed shift, distinct signed modulation parameters give
+orthogonal energy vectors. For a tie the coordinate commutator
+annihilates the compressed momentum. Add Bessel inequalities across
+shifts without asserting mutual orthogonality. The energy moment
+annuls the multiplier after radial integration. The ordinary cap
+leaves strict slack near the origin since $V(0)=2$ and only finitely
+many eigenfunctions enter.
+
+\protect\hypertarget{f-domain-audit-md}{}{}\paragraph{Arbitrary open sets.}
+Extend by zero through $C_c^\infty$ completion into a containing
+rectangle. This preserves weak first derivatives and gives Poincar\'e
+and compactness. For $u$ in the Friedrichs domain and smooth bounded
+multipliers $g$ with bounded first two derivatives, $gu\in H_0^1$
+and $-\Delta(gu)=gHu-2\nabla g\cdot\nabla u-u\Delta g\in L^2$
+distributionally. This justifies both coordinate and exponential
+commutators without boundary regularity. Fourier transformation is
+applied to the zero-extended first derivatives only.
+
+\subsubsection{7. External inputs checked on their authors' sources}
+The following were accessed during this audit. These are checks of standard foundations, not a novelty search.
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://www.math.ucdavis.edu/~hunter/pdes/pde_notes.pdf}{John K. Hunter, \emph{Notes on Partial Differential Equations}}, revised 18 June 2014: Theorem 4.9, p. 98, proves Poincaré for arbitrary open sets bounded in one direction; Theorem 3.49, pp. 76--77, supplies Rellich on an enclosing smooth ball; Theorem 4.23, p. 106, supplies compact resolvents on bounded open sets. Apply with identity principal coefficients and zero lower-order coefficients.
+\item
+  The same source, Definition 5.64 and Theorems 5.66, 5.70--5.71, pp. 168--171, gives Fourier differentiation, continuity and Plancherel. Its transform has prefactor \((2\pi)^{-n}\); in dimension two, multiplying that transform by \(2\pi\) gives the synthesis's unitary convention. The explicit recalculation above prevents a normalization transfer error.
+\item
+  \href{https://michaellevitin.net/Papers/dirichlet_laplacian.pdf}{Michael Levitin's author-hosted \emph{Dirichlet Laplacian} entry}, one page, confirms the Friedrichs form domain \(H_0^1\) and the discrete positive spectrum for bounded open sets. Its stronger \(H^2\) operator-domain characterization explicitly needs a smooth boundary and is not used.
+\item
+  \href{https://arxiv.org/pdf/math/0102144}{Levitin--Parnovski, arXiv:math/0102144v2}, Lemma 2.1, p. 4, gives vanishing equal-eigenvalue commutator compression. Its domain condition is verified directly above. The paper's stronger trace identities are not inputs to this proof.
+\end{itemize}
+
+The author-hosted large preliminary spectral-geometry book could not be opened by the web reader because of its file-size limit; no uninspected theorem from it is used. The sources actually used are the accessible items above.
+
+\subsection{Fresh computational evidence}
+\begin{longtable}{@{}lrrr@{}}
+\toprule
+\begin{minipage}[b]{0.18\columnwidth}\raggedright
+Execution\strut
+\end{minipage} & \begin{minipage}[b]{0.24\columnwidth}\raggedleft
+Inspected rectangles\strut
+\end{minipage} & \begin{minipage}[b]{0.24\columnwidth}\raggedleft
+Accepted leaves\strut
+\end{minipage} & \begin{minipage}[b]{0.24\columnwidth}\raggedleft
+Maximum depth\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.18\columnwidth}\raggedright
+Original product enclosure\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+2,202,367\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+1,101,184\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+30\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.18\columnwidth}\raggedright
+Original endpoint enclosure\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+1,990,135\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+995,068\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+29\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.18\columnwidth}\raggedright
+Product enclosure with integer/undefined-behavior sanitizers\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+2,202,367\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+1,101,184\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+30\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.18\columnwidth}\raggedright
+Endpoint enclosure with integer/undefined-behavior sanitizers\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+1,990,135\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+995,068\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+29\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.18\columnwidth}\raggedright
+Independent arbitrary-precision enclosure\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+2,798,417\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+1,399,209\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+30\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Every execution passed. Assertions remained enabled. The independent checker reads only the JSON data, uses decimal coordinate scales, forms polynomial and spline products exactly before final rounding, and uses different subdivision tie-breaking. It checks neighborhoods of both singular axes. The remaining unbounded region q≥2 follows analytically from μ≥1/3 and nonnegative kernels. There is no grid-sampling inference or omitted small-spectral-ratio regime.
+
+The \href{2026-09-12-multishift-verification/certificate/independent-result.json}{independent receipt}, \href{2026-09-12-multishift-verification/certificate/execution.json}{original execution receipt}, and associated logs retain input hashes, compiler, parameters, counts and results. A compressed \href{2026-09-12-multishift-verification/certificate/original-product-tree.bin.gz}{complete subdivision tree} is preserved with its \href{2026-09-12-multishift-verification/certificate/tree-format.json}{format and limits}. The tree alone does not prove its recorded leaf bounds or constitute a Lean proof.
+
+\protect\hypertarget{f-certificate-audit-md}{}{}
+
+\subsection{Independent scalar-certificate audit}
+Date: 2026-09-12. This audit is independent of the spectral-analytic audit.
+
+\textbf{Result:} the claimed scalar inequality and exact cost pass this audit. No repair of the witness or enclosure argument was needed. Both original modes were rerun, both were also run under integer/undefined-behavior sanitizers, and a separately written arbitrary-precision verifier established the entire continuous inequality. This document does not itself establish the analytic connection to the Dirichlet spectrum or a Lean kernel proof.
+
+\subsubsection{Precisely what is certified}
+Let \texttt{D=2\^{}30}. Read the nine rows and multiplier row in \texttt{research/all-domains/2026-09-11-proof-synthesis/data/polya\_multishift\_data.json}. Each of the nine functions is affine between knots \texttt{i/40}, with value \texttt{row{[}i{]}/D}, and is zero for \texttt{r\textgreater{}=3}. Row zero defines \texttt{V}; subsequent rows define \texttt{W\_tau} for
+
+\begin{verbatim}
+tau = 0, 1/4, 9/16, 1, 25/16, 9/4, 49/16, 4.
+\end{verbatim}
+
+The multiplier \texttt{mu} is affine between its 41 knots on \texttt{{[}0,1{]}}. For \texttt{q\textgreater{}0}, \texttt{0\textless{}s\textless{}=1}, define
+
+\begin{verbatim}
+a = sqrt(s^2+tau)
+h_tau(r) = r*(r^2+tau)*W_tau(r)
+K_tau(q,s) = [h_tau(q+a)+h_tau(abs(q-a))]/[2*q*(s^2+tau)]
+R(q,s) = V(q) + sum_tau K_tau(q,s) + mu(s)*(q^2-s^2) - 1.
+\end{verbatim}
+
+The verified statement is
+
+\begin{verbatim}
+forall q>0, forall 0<s<=1, R(q,s) >= -1/500.
+\end{verbatim}
+
+The exact integrated cost is
+
+\begin{verbatim}
+C0 = integral_0^3 2*r*(V(r)+sum_tau W_tau(r)) dr
+   = 855341549323/644245094400;
+rho = 499/500;
+C = C0/rho = 4276707746615/3214783021056 < 4/3;
+4/C = 12859132084224/4276707746615 > 3.
+\end{verbatim}
+
+All knot values are nonnegative and all nine last endpoints are zero. The multiplier lies in \texttt{{[}518082043/1073741824,1{]}}, in particular \texttt{mu\textgreater{}=1/3}. \texttt{V(0)=2}; continuity consequently gives positivity near zero. The data checker also confirms every sparse Appendix A entry and every embedded C++ entry agrees with the JSON. Thus the certificate is about exactly the printed witness, rather than a related optimizer output.
+
+\subsubsection{Enclosure proof, including all limiting regimes}
+Consider a nondegenerate rectangle \texttt{{[}q0,q1{]}\ x\ {[}s0,s1{]}} in \texttt{{[}0,2{]}\ x\ {[}0,1{]}}. Only its intersection with \texttt{q,s\textgreater{}0} is the target. In particular, both \texttt{q1} and \texttt{s1} are strictly positive even for a rectangle touching an axis.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The exact extrema of an affine spline on an interval occur among its endpoints and intervening knots. Constant extension beyond the last knot is zero for all \texttt{V,W\_tau}; including such arguments therefore gives the correct zero bound. The multiplier is evaluated only on \texttt{{[}0,1{]}}.
+\item
+  Let \texttt{d=q0\^{}2-s1\^{}2} and let \texttt{mlo,mhi} bound \texttt{mu}. Since \texttt{mu\textgreater{}=0}, the lower bound for \texttt{mu(s)*(q\^{}2-s\^{}2)} is \texttt{mlo*d} when \texttt{d\textgreater{}=0}, and \texttt{mhi*d} when \texttt{d\textless{}0}. This second case is essential: multiplying the negative number by the lower multiplier bound would have the wrong direction.
+\item
+  Monotonicity of the square root encloses \texttt{a} between roots of the endpoint radicands. Addition and the absolute-value image of an interval then enclose both arguments of \texttt{h}. These are intervals of nonnegative radii.
+\item
+  On any such interval \texttt{{[}l,u{]}}, the polynomial \texttt{r*(r\^{}2+tau)} is nonnegative and increasing, while the spline is nonnegative. Hence \texttt{h(r)\textgreater{}=l*(l\^{}2+tau)*min\_{[}l,u{]}\ W\_tau}. No correlation between the two factors is assumed, and no derivative of the spline is needed.
+\item
+  Each kernel has nonnegative numerator and positive denominator. Replacing the numerator by its nonnegative lower bound and the denominator by \texttt{2*q1*(s1\^{}2+tau)} gives a lower bound. This denominator stays positive for \texttt{tau=0} even on boxes with \texttt{s0=0} or \texttt{q0=0}.
+\item
+  Summing these bounds and the signed multiplier bound gives a lower bound for \texttt{R} at every positive point of the box. Endpoint evaluation at the singular axes is never used to assert a value of \texttt{K} there.
+\item
+  Each nondegenerate midpoint split exactly covers its parent by two closed children. Successful termination with no pending boxes therefore covers the whole initial rectangle; shared edges cause no missing points. Both axis neighborhoods are covered, with no positive lower cutoff.
+\item
+  For \texttt{q\textgreater{}=2}, the nonnegative kernels and \texttt{V}, together with \texttt{mu\textgreater{}=1/3} and \texttt{s\textless{}=1}, give \texttt{R\textgreater{}=\ (q\^{}2-s\^{}2)/3-1\textgreater{}=0}. Thus there is no unverified infinite tail. The theorem only asks for \texttt{s\textless{}=1}.
+\end{enumerate}
+
+The original product mode implements these statements with outward rounding. Its lower quadratic difference is rounded down; monotonicity in a nonnegative multiplier still justifies the sign choice made using that rounded value, including when the exact difference crosses zero.
+
+\subsubsection{Original endpoint mode}
+On a segment where \texttt{W} is affine and positive and \texttt{r\textgreater{}0}, direct differentiation gives
+
+\begin{verbatim}
+(log(r*(r^2+tau)*W(r)))''
+  = -(3*r^4+tau^2)/(r^2*(r^2+tau)^2) - (W'(r)/W(r))^2 < 0.
+\end{verbatim}
+
+Concavity of the logarithm implies the value on a closed subsegment is at least the lesser endpoint value. Zero spline endpoints or \texttt{r=0} follow by continuity; an identically zero segment is immediate. Taking interval endpoints and all intervening knots therefore gives the minimum bound used by this mode. The C++ precomputed knot formula equals exactly the scaled value of \texttt{h(k/40)}, rounded down. This mode is valid, but the audited theorem does not depend on it: the product mode and separate verifier suffice.
+
+\subsubsection{Original arithmetic and termination audit}
+\texttt{S=2\^{}40} in the C++ implementation. All reached coordinates obey \texttt{0\textless{}=q\textless{}=2*S}, \texttt{0\textless{}=s\textless{}=S}; root enclosures are at most \texttt{3*S}, so all radii are at most \texttt{5*S}. Data initialization checks \texttt{0\textless{}=row\textless{}=4*D}; the actual maximum is \texttt{2*D}. The actual multiplier maximum is \texttt{D}. These imply the following conservative bounds before signed narrowing:
+
+\begin{itemize}
+\tightlist
+\item
+  Spline evaluation numerators are at most \texttt{4*S\^{}2\ \textless{}\ 2\^{}83}.
+\item
+  Square-root radicands are at most \texttt{5*S\^{}2\ \textless{}\ 2\^{}83}; the Newton start and all squared comparisons are far below 128-bit unsigned overflow. The final integer root is checked by \texttt{x*x\textless{}=n\textless{}(x+1)*(x+1)}.
+\item
+  Polynomial/spline products used for \texttt{h} are at most \texttt{580*S\^{}2\ \textless{}\ 2\^{}90} before the last fixed-point division. The sum of two stored \texttt{h} bounds is at most \texttt{1160*S\ \textless{}\ 2\^{}51}, and its subsequent division numerator is below \texttt{2\^{}91}.
+\item
+  A precomputed knot numerator is at most \texttt{4*S*120*(120\^{}2+4*40\^{}2)*S\ =\ 9984000*S\^{}2\ \textless{}\ 2\^{}104}.
+\item
+  The cost identity products are below \texttt{2\^{}102}, even using the coarser allowed \texttt{4*D} bound for every entry. Their signs are positive.
+\end{itemize}
+
+Every such product is far below the signed 128-bit limit \texttt{2\^{}127-1}. \texttt{fldiv} corrects truncating division on negative remainders, so it is true floor division; \texttt{cldiv} reverses the sign correctly for all reached operands. Every quotient is range-checked before conversion to a signed 64-bit value. Absolute values never approach the minimum 64-bit integer because their arguments lie between \texttt{-3*S} and \texttt{2*S}. The code refuses \texttt{NDEBUG} builds.
+
+These static bounds address the 128-bit intermediates. \textbf{For all executed signed 64-bit additions, conversions and products, the complete sanitized runs additionally found no overflow or other integer/undefined-behavior diagnostic.} This is a finite execution check, not a claim that the helper functions support arbitrary 128-bit inputs. Both sanitized modes exited normally with every assertion enabled.
+
+The search guard is a failure condition, never acceptance. Actual termination occurred at depth at most 30, long before the minimum-width failure or the 100,000,000-inspection budget. Therefore neither a failed box nor an omitted unprocessed stack was silently accepted.
+
+\subsubsection{Executions and independent implementation}
+\begin{longtable}{@{}lrrrl@{}}
+\toprule
+Execution & Inspected & Accepted leaves & Max depth & Result\tabularnewline
+\midrule
+\endhead
+Original product & 2,202,367 & 1,101,184 & 30 & PASS\tabularnewline
+Original endpoint & 1,990,135 & 995,068 & 29 & PASS\tabularnewline
+Product, integer/UB sanitized & 2,202,367 & 1,101,184 & 30 & PASS\tabularnewline
+Endpoint, integer/UB sanitized & 1,990,135 & 995,068 & 29 & PASS\tabularnewline
+Independent decimal/arbitrary integers & 2,798,417 & 1,399,209 & 30 & PASS\tabularnewline
+\bottomrule
+\end{longtable}
+
+The independent verifier reads only the JSON; it imports none of the original certificate code. Its coordinate denominator is \texttt{S=10\^{}12}, its final bound denominator is \texttt{B=10\^{}18}, and its integer arithmetic is unbounded Python arithmetic. It splits the \texttt{s} direction at a side-length tie, whereas the original splits \texttt{q}. The resulting partition and leaf counts consequently differ. Square roots use Python's integer square root, independently checked against the defining square inequalities.
+
+At any coordinate \texttt{x/S}, a spline value is represented \textbf{exactly} as a numerator over \texttt{D*S}. No intermediate fixed-point floor is used. Write the shift in coordinate-squared units as \texttt{T=tau*S\^{}2}. If \texttt{w} is the exact minimum spline numerator on a radius interval with lower endpoint \texttt{l}, the lower \texttt{h} numerator is exactly \texttt{l*(l*l+T)*w}, with denominator \texttt{D*S\^{}4}. The resulting kernel contribution is therefore this numerator divided by \texttt{2*q1*(s1*s1+T)*D*S}. Only the completed contribution is rounded down to denominator \texttt{B}. The multiplier product is also formed exactly before its single final floor. These different denominator manipulations are derived directly from the displayed real inequality.
+
+The independent verifier integrates each affine segment using its exact intercept and slope, independently of the original weighted-sum cost formula. It gives the same exact cost and eigenvalue coefficient. It accepts 61 leaves touching \texttt{q=0} and 49 touching \texttt{s=0}. Its lowest accepted lower bound is
+
+\begin{verbatim}
+-199999863777677/100000000000000000 > -1/500.
+\end{verbatim}
+
+\texttt{independent-result.json} records the input/script/partition hashes, counts, costs, scales and execution time (198.25 seconds). \texttt{execution.json} records the compiler, platform and four original executions. The separate logs retain the complete outputs.
+
+\subsubsection{Export for further formal verification}
+\texttt{original-product-tree.bin.gz} stores the complete original product partition and its exact accepted integer bounds. \texttt{tree-format.json} specifies the binary format and hashes. \texttt{export\_original\_tree.py} instruments a temporary copy of the original source, runs it with sanitizers, then independently reconstructs the entire tree. Its checks establish that the root is exactly covered, every split is nondegenerate, every recorded bound passes the acceptance inequality, and all counts/depths match the original run. The exported original partition has 32 leaves touching \texttt{q=0} and 51 touching \texttt{s=0}.
+
+\textbf{The tree parser does not recompute the analytic lower bound at each leaf.} It is a reusable replay artifact, not a Lean certificate by itself. A Lean checker must prove its enclosure algorithm sound, recompute and check each leaf bound, and prove the tree covers the root. The original or independent checker passing cannot be substituted as an axiom, \texttt{sorry}, or unchecked external-oracle answer.
+
+\subsubsection{Reproduction}
+Run from the project root; outputs are written only into this audit directory or an automatically deleted scratch directory:
+
+\begin{verbatim}
+python3 research/all-domains/2026-09-11-proof-synthesis/certificates/check_multishift_data.py
+python3 research/all-domains/2026-09-12-multishift-verification/certificate/independent_decimal_verifier.py --output research/all-domains/2026-09-12-multishift-verification/certificate/independent-result.json
+python3 research/all-domains/2026-09-12-multishift-verification/certificate/export_original_tree.py
+\end{verbatim}
+
+The original compilation flags were \texttt{clang++\ -O3\ -std=c++17}; the sanitizer runs used \texttt{clang++\ -O2\ -g\ -std=c++17\ -fsanitize=undefined,integer\ -fno-sanitize-recover=all}. Run the resulting scratch executable without arguments for product mode or with \texttt{-\/-endpoint} for endpoint mode.
+
+\subsubsection{Remaining boundary and informative next test}
+The scalar witness is now independently verified as a computer-assisted real inequality. The next test is a Lean proof of the generic box enclosure and tree coverage, followed by kernel-checked replay of this exported tree. The separate analytic audit must also validate the shifted Bessel caps, the dual integration identity, moment cancellation and the strictness argument before the unrestricted spectral theorem is claimed. None of the scalar executions formalizes those continuum analytic statements.
+
+\protect\hypertarget{f-lean-verification-md}{}{}
+
+\subsection{Lean verification of the multishift argument}
+The mathematical audit found no gap in the unrestricted \texttt{3.006782984972953\ldots{}π} theorem and required no mathematical repair. The Lean work began after that analytic gate. It proves substantial components of that argument, but \textbf{the full all-domain eigenvalue theorem is not yet a Lean theorem}.
+
+\textbf{Final combined verification: PASS.} All \textbf{116 supporting theorems} in the eight modules compile without errors or warnings. The all-theorem axiom audit reports only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The frozen sources agree with the independently reviewed semantic-audit hashes, and all 50 preserved original input files remain byte-identical.
+
+The exact target is defined in \href{2026-09-12-multishift-verification/lean/Assembly.lean}{lean/Assembly.lean} as \texttt{Polya.MultishiftAssembly.UniversalMultishiftBound}. It uses the original project's concrete smooth-core variational eigenvalue and quantifies over every nonempty bounded open planar set and every positive spectral rank. This is a definition of a proposition, neither a theorem nor an axiom.
+
+\subsubsection{What is formalized}
+\begin{longtable}{@{}ll@{}}
+\toprule
+\begin{minipage}[b]{0.47\columnwidth}\raggedright
+Module\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Mathematical content\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-09-12-multishift-verification/lean/Frame.lean}{Frame.lean}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Operators with explicit domains; eigenspace commutator cancellation, signed gauge energy Gram matrix and derived orthonormality; abstract rank-one Bessel cap with the correct factor 1/2\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-09-12-multishift-verification/lean/FourierBessel.lean}{FourierBessel.lean}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Concrete finite-measure L² plane-wave test function and its exact norm; actual integral Bessel inequality and planar area budget \texttt{A/(4π²)}, derived without an assumed budget\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-09-12-multishift-verification/lean/Dual.lean}{Dual.lean}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Actual Lebesgue folding identity, weighted kernel transport, radial duality from caps and individual moments, and positive integrated slack from continuity and strict occupancy at zero\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-09-12-multishift-verification/lean/Interval.lean}{Interval.lean}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Integer/real rounding bridges, root enclosures, signed multiplier rule, actual kernel and residual bounds, the unbounded tail, and finite rectangular-tree coverage\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-09-12-multishift-verification/lean/Spline.lean}{Spline.lean}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Concrete floor-based affine spline, endpoint and knot minimum, exact rational evaluator, integer minimum soundness throughout each interval, physical coordinate scaling and tails\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-09-12-multishift-verification/lean/Witness.lean}{Witness.lean}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+All actual integer knot arrays, dimensions and endpoint checks by kernel reduction; exact multiplier bounds, cost numerator, rho and improved coefficient; conditional final eigenvalue algebra\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-09-12-multishift-verification/lean/SplineCost.lean}{SplineCost.lean}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Actual affine-segment radial integrals, including coordinate scaling, Jacobian and amplitude denominator\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.47\columnwidth}\raggedright
+\href{2026-09-12-multishift-verification/lean/Assembly.lean}{Assembly.lean}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Exact target, agreement of the two kernel definitions, residual-to-dual conversion, rectangle-plus-tail reduction and complete sum of local spline-cell integrals\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The separate \protect\hyperlink{f-lean-semantic-audit-md}{semantic audit} checks these statements against the analytic proof. In particular, it checks multiplicities, both signs, the single Fourier direction, totalized division and array access, the sign of the moment term, endpoint coverage, and which assumptions still need a concrete spectral realization. A successful build is not used as a substitute for that statement audit.
+
+\subsubsection{Precise remaining formal obligations}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Construct the arbitrary-bounded-open Friedrichs Dirichlet eigensystem and identify it with the project's real smooth-core variational eigenvalues. This includes Sobolev zero extension, complexification, weak product rules and the concrete domain-preserving commutator/gauge identities.
+\item
+  Apply the proved L² Fourier Bessel theorems to the actual energy frame: prove the Fourier-gradient rank-one identity, polar/angular reduction, individual Plancherel moments and profile regularity. Prove the zero-frequency strictness premise using Poincaré. The Fourier module uses \texttt{ℝ\ ×\ ℝ}, while the original target uses \texttt{EuclideanSpace\ ℝ\ (Fin\ 2)}; their measure-preserving identification remains an interface obligation.
+\item
+  Assemble the particular physical splines from the typed arrays, prove their global continuity and required witness properties, and identify their positive-half-line integrals with the already evaluated sum of affine-cell integrals. The local integration formula is proved; this global identification is not silently assumed complete.
+\item
+  Instantiate the exact integer box checker using the proved enclosure lemmas and \textbf{recompute and kernel-check every accepted leaf} of the saved finite partition. The integer spline-minimum theorem is proved, but no theorem yet supplies the full concrete rectangle premise. The original and independent verifier runs are audited exact-computation evidence, not Lean axioms or a completed Lean replay.
+\item
+  Assemble the actual finite spectral cut at \texttt{E\ =\ λ\_k}, with positivity, multiplicities, \texttt{0\ \textless{}\ s\_j\ ≤\ 1}, cardinality at least \texttt{k}, and the strict final inequality.
+\end{enumerate}
+
+These are formalization obligations, not additional hypotheses on Ω and not newly discovered gaps in the audited mathematical argument. No theorem claims that merely providing the final integrated budget proves the missing spectral construction: each conditional interface is exposed in its statement.
+
+\subsubsection{Reproducible compiler and axiom verification}
+The authoritative result is \href{2026-09-12-multishift-verification/lean-verification.json}{lean-verification.json}, produced by \href{2026-09-12-multishift-verification/verify_lean.py}{verify\_lean.py}. It records the exact theorem inventory, module hashes, compiler commands, every theorem's axiom audit, and the explicit field \texttt{target\_is\_proved:\ false}. The complete final output is retained under \href{2026-09-12-multishift-verification/lean/final-evidence/}{lean/final-evidence/}.
+
+The environment is Lean \textbf{4.29.1} and the original project's pinned mathlib revision \textbf{5e932f97dd25535344f80f9dd8da3aab83df0fe6}. Compilation uses byte-identical real source copies in isolated temporary storage. The checker freshly compiles every new module, inspects the actual dependencies of every declared theorem, and permits only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. It separately compares all Lean witness arrays with the original JSON and checks preservation of the original proof and Lean inputs.
+
+No \texttt{sorry}, additional project axiom, or \texttt{native\_decide} is used to close the new proofs. In particular, finite arithmetic facts about the witness use kernel reduction rather than an unchecked external answer. All-source and all-theorem verification is distinct from the earlier per-module receipts.
+
+The direct Lean compiler is used to produce the checked modules and then inspect their axioms. An optional full Lake build attempted during setup stopped at the ProofWidgets browser-asset target. That asset failure is not reported as a successful full Lake build; the subsequent direct source compilations check the mathematical sources against the pinned dependencies.
+
+From the project root, with the pinned toolchain installed and public cache downloads available, reproduce the complete formal-component check with:
+
+\begin{verbatim}
+python3 -B research/all-domains/2026-09-12-multishift-verification/verify_lean.py --prepare --download-cache
+\end{verbatim}
+
+This copies the pinned local package sources, downloads only their public compiled dependencies, writes fresh evidence in this investigation and removes its temporary build directory on exit. It does not modify canonical mathematical or Lean sources. The compiler path may be supplied with \texttt{-\/-lake} on another machine.
+
+The next informative finite-certificate task is a concrete checker whose acceptance theorem concludes the rectangle premise of \texttt{full\_dual\_of\_rectangle} for these actual physical splines. That would join the existing exact integer-minimum, real enclosure and tree-coverage proofs before undertaking the full stored replay.
+
+\protect\hypertarget{f-lean-semantic-audit-md}{}{}
+
+\subsection{Semantic audit of the multi-shift Lean components}
+Audit date: 2026-09-12, with a final source pass after the integer spline minimum and concrete Fourier Bessel module were added. This is a statement-and-proof review against the argument in the synthesis and the \protect\hyperlink{f-domain-audit-md}{direct domain audit}. It is separate from compilation, kernel axiom inspection, and the external exact-arithmetic certificate runs. No Lean source was changed during this semantic pass, and no overlapping build was run.
+
+\textbf{Result:} no incorrect normalization, sign, domain quantifier, multiplicity restriction, or circular premise was found in the reviewed modules. The modules prove substantial components of the analytic argument. They do \textbf{not} yet prove the all-domain eigenvalue theorem in Lean. In particular, a proposition named for the universal theorem is defined, but it is not asserted as a theorem. The remaining bridges are itemized below.
+
+The module-by-module scope and unresolved bridges are given above.
+The table below identifies the reviewed versions.
+
+\subsubsection{8. Reviewed source snapshot}
+The table counts actual theorem declarations after removing comments. Total: 116 theorem declarations in these eight modules at the final frozen source snapshot. Compilation and final axiom inventories are owned by the parent verification run; this count is a semantic source inventory, not a replacement for them.
+
+\begin{longtable}{@{}lrl@{}}
+\toprule
+\begin{minipage}[b]{0.27\columnwidth}\raggedright
+File\strut
+\end{minipage} & \begin{minipage}[b]{0.37\columnwidth}\raggedleft
+Theorems\strut
+\end{minipage} & \begin{minipage}[b]{0.27\columnwidth}\raggedright
+SHA-256\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+Frame.lean\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+13\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+393587360254923ceb87dca5262eb5bdb49008c93f3da56f7cd96c729c44f488\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+FourierBessel.lean\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+17\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+d503ece304eb3536de6a7e5f2a51ddc7faf26f866a11870d7316e1b686f7b07c\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+Dual.lean\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+16\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+10ccd64d173c7006cfaf985b94ce2a635ca2cebae44b1bee2b136d192e510085\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+Interval.lean\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+23\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+320b3278f37cdc6d816eb45d9fc2230509ffebeb8bd5f72b53dbe281dfdeea6a\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+Witness.lean\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+14\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+d353d668b604a67a4bf90aa532dcdf90fdb7d17c48170e3dba32e47924a4b30e\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+SplineCost.lean\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+5a97024f6ac9f30a5fa69e39c264d33cacce0ccb857f1d42081a4134fe5150d2\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+Spline.lean\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+27\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+fd542fd0ec90dd4618b6fcec4e4ab36ba67bf48c7d7a06827b6ddcec34e15952\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.27\columnwidth}\raggedright
+Assembly.lean\strut
+\end{minipage} & \begin{minipage}[t]{0.37\columnwidth}\raggedleft
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+f0b1f9bcfa1f646e0f91fbef48cee10fcacbbf3b27c3e99ce61a3c27ce031d09\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{f-lean-interval-report-md}{}
+\hypertarget{f-lean-spline-report-md}{}
+\hypertarget{f-lean-dual-evidence-readme-md}{}
+\hypertarget{f-lean-fourier-bessel-evidence-readme-md}{}
+\hypertarget{f-lean-frame-evidence-readme-md}{}
+
+\subsection{Module checks}
+Use the combined verification procedure above for the eight modules.
+The frame, dual and Fourier evidence directories also retain their
+individual compiler and axiom records. Their conditional statements
+cannot replace the missing concrete spectral construction, integral
+identifications and full verified subdivision.
+
+\end{document}

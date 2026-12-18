@@ -1,0 +1,915 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dd}{\,d}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\OZ}{\widetilde\Omega}
+\newcommand{\Oraw}{\Omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sone}{\mathbb S^1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\title{Z\"ust's Nonlinear Two-Form and the Realizable-Jet Frontier\\
+for the Filling Area Conjecture}
+\author{}
+\date{August 2026}
+
+\hypersetup{
+  pdftitle={Zust's Nonlinear Two-Form and the Realizable-Jet Frontier},
+  pdfauthor={},
+  pdfsubject={Nonlinear calibration tests for the filling area conjecture},
+  pdfkeywords={filling area, injective hull, calibration, distance profiles, realizable jets}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note imports Z\"ust's exact nonlinear two-form on the injective hull of
+the circle into the conventions of the present filling-area corpus and tests
+it against the existing local rejection families.  Three exact calculations
+are favorable.  At the central profile, the form weights the odd
+frequency-$k$ plane by $1/k$, so the high-frequency Abel obstruction is
+suppressed.  A general transverse odd mode has strictly negative second
+variation on the canonical plane.  Most importantly, on the Bessel family
+which gives a positive quartic defect for the uncorrected first-moment
+hemisphere map, Z\"ust's density is
+\[
+ 1-\frac1{24}\eps^4+O(\eps^6).
+\]
+Thus the nonlinear coefficient itself repairs that obstruction.  Along this
+one family its quartic effect relative to the first-moment form is exactly
+the effect of $-(23/27)\,d\Rea E_3\wedge d\Ima E_3$.
+
+The unrestricted form cannot presently be used as a global calibration.
+A reproducible finite quadrature finds a strict value above one on an explicit
+antipodally-tight local profile plane having a macroscopic
+orientation-reversed block.  This is a computational diagnostic, not a
+certified inequality.  The underlying plane satisfies all universal local
+profile and eikonal constraints, but at unit amplitude it cannot be the
+regular projected jet of a Riemannian distance fan in the flat-product-collar
+setting of the project's fan theorem: unit projected amplitude would identify
+it with the raw fan, whereas its direction map has positive-measure repeated
+directions.  Note~20 gives a distinct, rigorous countermodel even
+for a cyclically ordered smooth fan.  The open problem is a sharp bound
+on jets of fillings with the full boundary-distance normalization,
+or a quantitative inequality paying every excess by visual order inversion
+and antipodal slack.  No proof of the filling area conjecture is claimed.
+\end{abstract}
+
+\tableofcontents
+
+\section{Status and standing setup}
+
+Put
+\[
+ C=\mathbb R/2\pi\mathbb Z,
+ \qquad
+ d_C(s,t)=\min_{k\in\mathbb Z}|s-t+2\pi k|.
+\]
+Let $(M,g)$ be a compact connected oriented smooth Riemannian surface with
+one boundary component and an orientation-preserving parametrization
+$\iota:C\to\partial M$.  The exact normalization is
+\begin{equation}
+ d_M(\iota(s),\iota(t))=d_C(s,t).
+ \label{eq:exact-normalization}
+\end{equation}
+For $\alpha\in C$, write
+\[
+ u_\alpha(p)=d_M(p,\iota(\alpha))
+\]
+and use the established antipodal splitting
+\begin{equation}
+ F_\alpha=\frac{\pi+u_\alpha-u_{\alpha+\pi}}2,
+ \qquad
+ G_\alpha=\frac{u_\alpha+u_{\alpha+\pi}-\pi}2.
+ \label{eq:FG}
+\end{equation}
+Then $F(p)$ belongs to
+\begin{equation}
+ \Ecal(C)=\left\{f\in W^{1,\infty}(C):
+ 0\le f\le\pi,\quad f_{\alpha+\pi}=\pi-f_\alpha,
+ \quad |f'|\le1\ \text{a.e.}\right\}.
+ \label{eq:E}
+\end{equation}
+At a regular point, in an oriented orthonormal frame $(e_1,e_2)$, put
+\begin{equation}
+ v_\alpha=dF_\alpha(e_1),
+ \qquad
+ w_\alpha=dF_\alpha(e_2),
+ \qquad
+ q^{\mathrm o}_\alpha=v_\alpha+iw_\alpha.
+ \label{eq:projected-jet}
+\end{equation}
+The antipodal Pythagorean identity gives
+\begin{equation}
+ v_\alpha^2+w_\alpha^2
+ =1-|dG_\alpha|^2\le1
+ \quad\text{for a.e. }\alpha.
+ \label{eq:disk-condition}
+\end{equation}
+
+The status vocabulary is strict.  Results proved below are called
+\emph{exact}.  Results imported from Z\"ust's paper are marked
+\emph{external theorem}.  A displayed finite-quadrature value is a
+\emph{computational diagnostic}; it is neither an interval certificate nor
+a continuum proof.  A statement called a problem or conjecture is open.
+
+\section{The nonlinear form in the project normalization}
+
+Let $\Ecal^\circ(C)=\Ecal(C)\setminus C$, where $C$ denotes the embedded
+boundary-profile circle.  Every $f\in\Ecal^\circ(C)$ takes values in
+$(0,\pi)$.  For $0<\beta-\alpha<\pi$, define
+\begin{align}
+ p_{\alpha\beta}(f)
+ :=\frac{%
+  \sin^2(\beta-\alpha)-\cos^2f_\alpha-\cos^2f_\beta
+  +2\cos(\beta-\alpha)\cos f_\alpha\cos f_\beta}
+ {\sin^2(\beta-\alpha)\sin^2f_\alpha\sin^2f_\beta}.
+ \label{eq:p}
+\end{align}
+The spherical-triangle interpretation in \cite{Zuest} gives
+\begin{equation}
+ p_{\alpha\beta}(f)
+ =\frac{\sin^2\angle_{z}(\alpha,\beta)}
+        {\sin^2(\beta-\alpha)}
+ =\frac{h_{\alpha\beta}(f)^2}
+ {\sin^2f_\alpha\sin^2f_\beta}\ge0,
+ \label{eq:p-geometric}
+\end{equation}
+where $z$ is the unique upper-hemisphere point having spherical distances
+$f_\alpha,f_\beta$ from the two equatorial points, and
+$h_{\alpha\beta}(f)$ is its Euclidean height.
+
+\begin{definition}[Normalized Z\"ust form]
+For $f\in\Ecal^\circ(C)$, set
+\begin{equation}
+ \OZ_f
+ =\frac1\pi\int_0^\pi\int_\alpha^\pi
+ p_{\alpha\beta}(f)\,
+ d\pi_\alpha\wedge d\pi_\beta\,\dd\beta\dd\alpha,
+ \label{eq:Z-form}
+\end{equation}
+where $\pi_\alpha(f)=f_\alpha$.  Thus
+\begin{equation}
+ \OZ_f(v,w)
+ =\frac1\pi\int_0^\pi\int_\alpha^\pi
+ p_{\alpha\beta}(f)
+ (v_\alpha w_\beta-v_\beta w_\alpha)
+ \,\dd\beta\dd\alpha.
+ \label{eq:Z-density}
+\end{equation}
+\end{definition}
+
+Z\"ust denotes by $\omega$ the same integral without $1/\pi$; the normalized
+form $\widetilde\omega$ in his introduction is $\omega/\pi$.  Formula
+\eqref{eq:Z-form} is therefore the comass-one normalization.  The
+base-point-independent version is
+\begin{equation}
+ \OZ_f(v,w)
+ =\frac1{4\pi}\int_0^{2\pi}\int_\alpha^{\alpha+\pi}
+ p_{\alpha\beta}(f)
+ (v_\alpha w_\beta-v_\beta w_\alpha)
+ \,\dd\beta\dd\alpha.
+ \label{eq:full-circle-form}
+\end{equation}
+
+\begin{proposition}[Closedness and exactness]
+\label{prop:exactness}
+On every truncated convex set
+\[
+ \Ecal_\eta(C)=\{f\in\Ecal(C):\eta\le f\le\pi-\eta\},
+ \qquad 0<\eta<\pi/2,
+\]
+the form $\OZ$ is closed and exact in the metric-current sense of
+\cite{Zuest}.  Its action on a finite-mass two-current depends only on the
+boundary current.
+\end{proposition}
+
+\begin{proof}
+This is Z\"ust's Lemma~3.6, with the factor $1/\pi$ restored.  The elementary
+reason for closedness is already visible termwise: the coefficient
+$p_{\alpha\beta}(f)$ depends only on the two coordinates
+$f_\alpha,f_\beta$, so
+\[
+ d\!\left(p_{\alpha\beta}\,
+ d\pi_\alpha\wedge d\pi_\beta\right)=0.
+\]
+For each fixed pair, the corresponding two-form is exact on
+$(0,\pi)^2$.  Uniform coefficient bounds on $\Ecal_\eta(C)$ justify
+integration over $(\alpha,\beta)$ and the current action.  Convexity then
+also gives a standard radial homotopy primitive.
+\end{proof}
+
+For $|z|<1$, let
+\begin{equation}
+ h_z(\alpha)=\arccos\Rea(ze^{-i\alpha})
+ \label{eq:hemisphere-profile}
+\end{equation}
+be the round-hemisphere profile.  If
+$r=|z|$ and $a_\alpha=\Rea(ze^{-i\alpha})$, then
+\begin{equation}
+ p_{\alpha\beta}(h_z)
+ =p_\alpha(h_z)p_\beta(h_z),
+ \qquad
+ p_\alpha(h_z)
+ =\frac{\sqrt{1-r^2}}{1-a_\alpha^2},
+ \qquad
+ \int_Cp_\alpha(h_z)\dd\alpha=2\pi.
+ \label{eq:product-coefficient}
+\end{equation}
+The planar isoperimetric inequality consequently gives the following
+external theorem.
+
+\begin{theorem}[Z\"ust: exact hemispherical calibration]
+\label{thm:hemisphere-calibration}
+At every interior hemisphere profile $h_z$,
+\[
+ |\OZ_{h_z}(v,w)|\le\mu^{\mathrm{ir}}(v\wedge w),
+\]
+with equality on the oriented tangent plane of the embedded hemisphere.
+Moreover
+\begin{equation}
+ [\![\mathbb S^2_+]\!](\OZ)=2\pi.
+ \label{eq:hemisphere-action}
+\end{equation}
+The form is almost calibrating near the hemispherical locus: away from the
+boundary-profile circle, its inscribed-Riemannian comass differs from one by
+$O(\dist(f,\mathbb S^2_+)^\xi)$ for every $1<\xi<2$.
+\end{theorem}
+
+The theorem does not say that $\OZ$ has global comass one; Z\"ust reports
+numerical evidence to the contrary.  Nor does exactness on a fixed
+$\Ecal_\eta(C)$ by itself justify applying the singular limiting form to a
+current meeting the boundary-profile circle.  The contraction below gives a
+clean finite-$\eta$ formulation of the closure target.
+
+\section{Exact boundary action through central contraction}
+
+For $0<\lambda<1$, define the central contraction
+\begin{equation}
+ C_\lambda f=\frac\pi2+\lambda\left(f-\frac\pi2\right).
+ \label{eq:central-contraction}
+\end{equation}
+Then $C_\lambda\Ecal(C)\subset\Ecal_{(1-\lambda)\pi/2}(C)$.  For the
+projected profile map $F:M\to\Ecal(C)$ put
+\[
+ F^\lambda=C_\lambda\circ F.
+\]
+The current action $(F^\lambda)_\#[\![M]\!](\OZ)$ is therefore well-defined.
+It depends only on the contracted boundary loop
+\[
+ D_s^\lambda(\alpha)
+ =\frac\pi2+\lambda\left(d_C(s,\alpha)-\frac\pi2\right).
+\]
+Write this boundary action as $B_Z(\lambda)$.
+
+\begin{proposition}[Sharp limiting boundary action]
+\label{prop:contracted-action}
+For every exactly normalized filling,
+\begin{equation}
+ \int_M(F^\lambda)^*\OZ=B_Z(\lambda),
+ \qquad
+ \lim_{\lambda\uparrow1}B_Z(\lambda)=2\pi.
+ \label{eq:contracted-action}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The first equality is Proposition~\ref{prop:exactness} and the exact boundary
+trace.  To see the limit without using a singular primitive, fix
+$0<\beta-\alpha<\pi$.  The curve
+\[
+ s\longmapsto(d_C(s,\alpha),d_C(s,\beta))
+\]
+is the positively oriented boundary of the familiar distance-profile
+parallelogram in $[0,\pi]^2$; equivalently, the two-coordinate projection of
+the hemisphere boundary has degree $+1$ onto that parallelogram.  Central contraction replaces it by the
+homothetic parallelogram $P_{\alpha\beta}^\lambda$ of ratio $\lambda$ about
+$(\pi/2,\pi/2)$.  The pair contribution to the action is
+\[
+ \frac1\pi\int_{P_{\alpha\beta}^\lambda}
+ p(\beta-\alpha,x,y)\dd x\dd y.
+\]
+The integrand is nonnegative and the parallelograms increase to the full
+one as $\lambda\uparrow1$.  Monotone convergence, followed by Tonelli in
+$(\alpha,\beta)$, gives the limiting action of the hemisphere boundary
+current.  This is $2\pi$ by
+Theorem~\ref{thm:hemisphere-calibration}.
+\end{proof}
+
+\begin{corollary}[Exact closure criterion]
+\label{cor:closure}
+Suppose there is a sequence $\lambda_j\uparrow1$ such that every realizable
+projected jet $(f,v,w)$ satisfies
+\begin{equation}
+ \OZ_{C_{\lambda_j}f}(\lambda_jv,\lambda_jw)\le1.
+ \label{eq:contracted-jet-target}
+\end{equation}
+Then every exactly normalized filling has area at least $2\pi$.
+\end{corollary}
+
+\begin{proof}
+The differential of $F^{\lambda_j}$ is
+$(\lambda_jv,\lambda_jw)$.  Integrating
+\eqref{eq:contracted-jet-target} and applying
+Proposition~\ref{prop:contracted-action} gives
+$B_Z(\lambda_j)\le\Area(M)$.  Let $j\to\infty$.
+\end{proof}
+
+This criterion is one-sided and restricted to actual projected distance
+jets.  It neither asks for absolute comass nor for a bound on the full
+tangent cone of $\Ecal(C)$.
+
+\section{The central profile: an exact spectral calculation}
+
+Let $f_0=\pi/2$.  Then $p_{\alpha\beta}(f_0)=1$.
+
+\begin{proposition}[Inverse-frequency form at the center]
+\label{prop:central-spectrum}
+Let $v,w$ be anti-periodic real functions with Fourier expansions
+\begin{align*}
+ v&=\sum_{\substack{n\ge1\\n\text{ odd}}}
+ (a_n\cos n\alpha+b_n\sin n\alpha),\\
+ w&=\sum_{\substack{n\ge1\\n\text{ odd}}}
+ (c_n\cos n\alpha+d_n\sin n\alpha).
+\end{align*}
+Whenever the displayed series may be paired by $L^2$ approximation,
+\begin{equation}
+ \OZ_{f_0}(v,w)
+ =\sum_{\substack{n\ge1\\n\text{ odd}}}
+ \frac{a_nd_n-b_nc_n}{n}.
+ \label{eq:central-spectrum}
+\end{equation}
+In particular,
+\begin{equation}
+ \OZ_{f_0}(\cos k\alpha,\sin k\alpha)=\frac1k
+ \qquad(k\text{ odd}).
+ \label{eq:k-plane}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the full-circle formula \eqref{eq:full-circle-form} with
+$p\equiv1$.  Translation in $\alpha$ kills unequal frequencies.  For the
+$k$th diagonal block,
+\[
+ \frac1\pi\int_0^\pi\int_\alpha^\pi
+ \sin(k(\beta-\alpha))\dd\beta\dd\alpha
+ =\frac1{\pi}\int_0^\pi(\pi-t)\sin(kt)\dd t
+ =\frac1k.
+\]
+Finite Fourier sums give \eqref{eq:central-spectrum}; approximation gives
+the stated extension.
+\end{proof}
+
+For a unit plane path
+$q=v+iw=\sum_{\substack{n\in\mathbb Z\setminus\{0\}\\n\text{ odd}}}
+c_ne^{in\alpha}$, this becomes
+\begin{equation}
+ \OZ_{f_0}(v,w)
+ =\sum_{\substack{n\in\mathbb Z\setminus\{0\}\\n\text{ odd}}}
+ \frac{|c_n|^2}{n}.
+ \label{eq:central-complex-spectrum}
+\end{equation}
+Thus the genuine high-frequency plane which gives Abel value $k$ has Z\"ust
+value $1/k$.  Reversing its orientation gives $-1/k$.  Two elementary mixed
+tests are
+\begin{align}
+ q_a^+(\alpha)&=\frac{e^{i\alpha}+ae^{3i\alpha}}{1+a},
+ &\OZ_{f_0}(q_a^+)&=\frac{1+a^2/3}{(1+a)^2}<1,\label{eq:mixed-positive}\\
+ q_a^-(\alpha)&=\frac{e^{i\alpha}+ae^{-3i\alpha}}{1+a},
+ &\OZ_{f_0}(q_a^-)&=\frac{1-a^2/3}{(1+a)^2}<1
+ \label{eq:mixed-negative}
+\end{align}
+for $0<a<1$.  The normalization ensures $|q_a^\pm|\le1$.  Hence neither a
+small positive high-frequency block nor a small orientation-reversed block
+is an immediate central counterexample.
+
+\section{Transverse expansion at the central hemisphere profile}
+
+Let
+\begin{equation}
+ f_\eps(\alpha)=\frac\pi2+\eps\phi(\alpha),
+ \qquad
+ \phi(\alpha+\pi)=-\phi(\alpha).
+ \label{eq:central-variation}
+\end{equation}
+For $t=\beta-\alpha$, put
+$c=\cos t$ and $s=\sin t$.  Direct expansion of
+\eqref{eq:p} gives
+\begin{equation}
+ p_{\alpha\beta}(f_\eps)
+ =1+\eps^2K_\phi(\alpha,\beta)+O(\eps^4),
+ \label{eq:p-second}
+\end{equation}
+where
+\begin{equation}
+ K_\phi
+ =\phi_\alpha^2+\phi_\beta^2
+ -\frac{\phi_\alpha^2+\phi_\beta^2
+        -2c\phi_\alpha\phi_\beta}{s^2}.
+ \label{eq:Kphi}
+\end{equation}
+The absence of a linear term is the first stationarity mechanism.
+Although \eqref{eq:Kphi} is written with $\sin^{-2}t$, for every fixed
+smooth anti-periodic $\phi$ the divided differences extend smoothly across
+$t=0$ and $t=\pi$.  Taylor expansion of the extended coefficient on the
+closed parameter triangle has a uniform remainder.  Thus the expansion may
+be integrated term by term in the smooth mode tests below.
+
+\begin{proposition}[Exact odd-mode second variation]
+\label{prop:odd-mode-variation}
+For $k\in\{0,1,2,\ldots\}$, take
+$\phi(\alpha)=\cos((2k+1)\alpha)$ and test on the canonical plane
+$q_0=e^{i\alpha}$.  Then
+\begin{equation}
+ \OZ_{f_\eps}(\cos\alpha,\sin\alpha)
+ =1-\eps^2\sum_{j=1}^k
+ \left(\frac1{2j-1}+\frac1{2j+1}\right)+O(\eps^4).
+ \label{eq:odd-mode-variation}
+\end{equation}
+In particular, the coefficient for the third mode is $-4/3$.
+\end{proposition}
+
+\begin{proof}
+Use \eqref{eq:full-circle-form}.  Integration in $\alpha$ gives
+\begin{align*}
+ \int_C(\phi_\alpha^2+\phi_{\alpha+t}^2)\dd\alpha&=2\pi,\\
+ \int_C\phi_\alpha\phi_{\alpha+t}\dd\alpha
+ &=\pi\cos((2k+1)t).
+\end{align*}
+The quadratic coefficient is therefore
+\begin{align*}
+ \frac12\int_0^\pi
+ \frac{\cos t\bigl(\cos((2k+1)t)-\cos t\bigr)}{\sin t}
+ \dd t.
+\end{align*}
+The identity
+\[
+ \frac{\cos((2k+1)t)-\cos t}{\sin t}
+ =-2\sum_{j=1}^k\sin(2jt)
+\]
+and
+\[
+ \int_0^\pi\cos t\sin(2jt)\dd t
+ =\frac1{2j-1}+\frac1{2j+1}
+\]
+give \eqref{eq:odd-mode-variation}.
+\end{proof}
+
+This is stronger than merely passing the high-frequency tangent-plane test:
+the form becomes more negative, to second order, as the profile itself moves
+in every pure odd direction transverse to the first harmonic.
+
+\section{The Bessel quartic family and the moment correction}
+
+Consider the exact local family already used in the project stress tests,
+\begin{equation}
+ U(x,y;\alpha)
+ =\frac\pi2-\eps\cos\alpha+x\cos\alpha+y\sin\alpha.
+ \label{eq:Bessel-family}
+\end{equation}
+At $(x,y)=(0,0)$,
+\begin{equation}
+ f_\eps=\frac\pi2-\eps\cos\alpha,
+ \qquad
+ v=\cos\alpha,
+ \qquad
+ w=\sin\alpha.
+ \label{eq:Bessel-jet}
+\end{equation}
+For sufficiently small $\eps$, this is a two-sided local family in
+$\Ecal(C)$ and satisfies $v^2+w^2=1$.
+
+\begin{theorem}[Exact quartic repair by Z\"ust's coefficient]
+\label{thm:Bessel-quartic}
+On the Bessel jet \eqref{eq:Bessel-jet},
+\begin{equation}
+ \OZ_{f_\eps}(v,w)
+ =1-\frac1{24}\eps^4+O(\eps^6).
+ \label{eq:Bessel-Zuest}
+\end{equation}
+In particular, Z\"ust's form has the opposite quartic sign from the
+uncorrected first-moment hemisphere form.
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+ x=\cos\alpha,
+ \qquad y=\cos\beta,
+ \qquad c=\cos(\beta-\alpha),
+ \qquad A=x^2+y^2,
+ \qquad B=xy.
+\]
+Since $\cos f_\eps=\sin(\eps\cos\alpha)$, expansion of
+\eqref{eq:p}, using
+\begin{equation}
+ x^2+y^2-2cxy=1-c^2,
+ \label{eq:cosine-relation}
+\end{equation}
+gives
+\begin{equation}
+ p_{\alpha\beta}(f_\eps)
+ =1+\eps^2(A-1)+\eps^4P_4+O(\eps^6),
+ \label{eq:Bessel-p-expansion}
+\end{equation}
+where
+\begin{equation}
+ P_4=\frac23A^2-B^2-\frac23A+\frac13cB.
+ \label{eq:P4}
+\end{equation}
+Identity \eqref{eq:cosine-relation} cancels the apparent
+$\sin^{-2}(\beta-\alpha)$ singularities.  The resulting coefficient extends
+smoothly to the closed triangle, and the displayed $O(\eps^6)$ remainder is
+uniform there.
+The plane determinant is
+$v_\alpha w_\beta-v_\beta w_\alpha=\sin(\beta-\alpha)$.
+The quadratic integral vanishes.  For the quartic term, set
+$t=\beta-\alpha$ and $L=\pi-t$.  Elementary trigonometric integration gives
+\begin{align}
+ &\int_0^L
+ \left(2A^2-3B^2-2A+\cos(t)B\right)\dd\alpha
+ \notag\\
+ &\qquad=\frac38(\pi-t)\cos(2t)
+ -\frac9{16}\sin(2t)-\frac18\sin(4t).
+ \label{eq:P4-inner-integral}
+\end{align}
+The last two terms are orthogonal to $\sin t$ on $(0,\pi)$, while
+\[
+ \int_0^\pi(\pi-t)\sin t\cos(2t)\dd t=-\frac\pi3.
+\]
+As $3P_4=2A^2-3B^2-2A+cB$, the normalized quartic coefficient is
+\[
+ \frac1{3\pi}\cdot\frac38\cdot\left(-\frac\pi3\right)
+ =-\frac1{24}.
+\]
+This proves \eqref{eq:Bessel-Zuest}.
+\end{proof}
+
+The project first-moment form and its first defect correction satisfy on the
+same family
+\begin{align}
+ \mathcal J_1
+ &=1+\frac5{64}\eps^4+\frac{53}{1152}\eps^6+O(\eps^8),
+ \label{eq:first-moment-series}\\
+ \Xi_3
+ &=\frac9{64}\eps^4-\frac{99}{128}\eps^6+O(\eps^8).
+ \label{eq:Xi3-series}
+\end{align}
+Consequently
+\begin{equation}
+ \frac5{64}-\frac{23}{27}\frac9{64}=-\frac1{24}.
+ \label{eq:23-over-27}
+\end{equation}
+Thus, \emph{on this family and only to quartic order}, Z\"ust's nonlinear
+form has the same correction relative to $\mathcal J_1$ as
+$-(23/27)\Xi_3$.  This is not a global identity of forms.  Indeed, a direct
+sixth-order algebraic expansion, checked numerically by convergent midpoint
+quadrature, suggests
+\begin{equation}
+ \OZ_{f_\eps}(v,w)
+ =1-\frac1{24}\eps^4-\frac{13}{432}\eps^6+O(\eps^8),
+ \label{eq:Bessel-sixth-diagnostic}
+\end{equation}
+whereas $\mathcal J_1-(23/27)\Xi_3$ has a different sixth-order coefficient.
+Equation \eqref{eq:Bessel-sixth-diagnostic} is recorded as a
+\emph{computationally and algebraically cross-checked diagnostic}; unlike
+Theorem~\ref{thm:Bessel-quartic}, no hand-verifiable reduction of its
+sixth-order integral is supplied here.
+
+\section{Mixed and orientation-reversed blocks}
+
+The exact central formulas \eqref{eq:mixed-positive}--\eqref{eq:mixed-negative}
+show that small isolated mixed blocks have a strict zeroth-order gap.  A
+finite midpoint quadrature on the Bessel profile was also applied to these
+two paths.  At $700$ half-circle nodes the values were as follows:
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+path & $a$ & $\eps=0$ & $\eps=0.3$ & $\eps=0.5$\\ \hline
+$q_a^+$ & $0.1$ & $0.829200$ & $0.834018$ & $0.841642$\\
+$q_a^+$ & $0.4$ & $0.537414$ & $0.549903$ & $0.573301$\\
+$q_a^-$ & $0.1$ & $0.823690$ & $0.823397$ & $0.821140$\\
+$q_a^-$ & $0.4$ & $0.482993$ & $0.482782$ & $0.481182$
+\end{tabular}
+\end{center}
+These are computational diagnostics only.  Their margins suggest that this
+particular two-block test is not close to violating the upper bound.
+
+The situation changes for a coherent macroscopic reversed block.
+
+\subsection{An explicit formal noncalibration diagnostic}
+
+Let
+\begin{equation}
+ f_*(\alpha)=\frac{19}{20}d_C(0,\alpha)
+              +\frac1{20}d_C(\pi/2,\alpha),
+ \qquad
+ f_{*,\eta}=(1-\eta)f_*+\eta\frac\pi2.
+ \label{eq:formal-profile}
+\end{equation}
+Then $f_{*,\eta}\in\Ecal(C)$ and
+$\Lip(f_{*,\eta})\le1-\eta$.  On $[0,\pi]$, begin with the continuous angle
+\begin{equation}
+ \theta_0(\alpha)=
+ \begin{cases}
+  \frac43\alpha,&0\le\alpha\le\frac\pi2,\\[2mm]
+  \frac{2\pi}{3}-\frac18(\alpha-\frac\pi2),
+      &\frac\pi2\le\alpha\le\pi.
+ \end{cases}
+ \label{eq:reversed-angle}
+\end{equation}
+It runs backwards on most of the second half.  To impose anti-periodic
+endpoint compatibility, fix $\sigma=10^{-2}$, retain $\theta_0$ on
+$[0,\pi-\sigma]$, and interpolate affinely from
+$\theta_0(\pi-\sigma)$ to $\pi$ on $[\pi-\sigma,\pi]$.  Call the resulting
+Lipschitz angle $\theta$, put
+\begin{equation}
+ q(\alpha)=e^{i\theta(\alpha)},
+ \qquad v=\Rea q,
+ \qquad w=\Ima q,
+ \label{eq:reversed-path}
+\end{equation}
+and extend by $q(\alpha+\pi)=-q(\alpha)$.
+
+For every $\eta>0$, the local family
+\begin{equation}
+ U(x,y;\alpha)=f_{*,\eta}(\alpha)+xv(\alpha)+yw(\alpha)
+ \label{eq:formal-local-family}
+\end{equation}
+belongs to $\Ecal(C)$ for all sufficiently small $(x,y)$: antipodal tightness
+is automatic, $f_{*,\eta}$ stays uniformly in $(0,\pi)$, and
+\[
+ |\partial_\alpha U|
+ \le1-\eta+\sqrt{x^2+y^2}\,\|\theta'\|_\infty\le1
+\]
+in a small disk.  Moreover
+\begin{equation}
+ |\nabla_{x,y}U(0,0;\alpha)|^2=v(\alpha)^2+w(\alpha)^2=1.
+ \label{eq:formal-eikonal}
+\end{equation}
+Thus this is an exact two-sided local profile plane satisfying all the
+universal injective-hull and eikonal constraints.
+
+For $\eta=10^{-3}$, midpoint quadrature of
+\eqref{eq:Z-density} gives:
+\begin{center}
+\begin{tabular}{c|rrrr}
+number of half-circle nodes & $400$ & $800$ & $1200$ & $1600$\\ \hline
+$\OZ_{f_{*,\eta}}(v,w)$
+ & $1.0058196$ & $1.0045884$ & $1.0042702$ & $1.0041650$
+\end{tabular}
+\end{center}
+The same calculation without the endpoint correction converges near
+$1.0107$, and the endpoint-compatible values remain stably above one.
+The quadrature used the exact coefficient \eqref{eq:p}, midpoint cells in
+$0<\alpha<\beta<\pi$, and the factor $h^2/\pi$.  No optimizer enters the
+displayed final test: all functions are explicitly given by
+\eqref{eq:formal-profile}, \eqref{eq:reversed-angle}, and the final affine
+endpoint interpolation.
+
+\begin{remark}[Epistemic status]
+The displayed sequence is strong evidence that the unrestricted
+injective-hull tangent-plane inequality is false.  It is not a rigorous
+counterexample because no interval-arithmetic or analytic quadrature error
+bound has been supplied.  More importantly, even a certified inequality
+$>1$ would refute only the unrestricted form, not the realizable-jet target
+\eqref{eq:contracted-jet-target}.
+\end{remark}
+
+At $\eta=0$, the value before endpoint correction is approximately $1.0126$
+at $1600$ nodes.  Hence scaling a violating plane path by a constant $r<1$
+still leaves a formal violation whenever $r^2\OZ>1$; the required amplitude
+can be arbitrarily close to one, corresponding to very small Pythagorean
+slack.
+This warns that a successful restriction cannot merely assume a fixed
+positive amount of discarded slack.
+
+\section{Exclusion of the reversed block under the flat-collar hypothesis}
+
+In this section only, assume in addition that the filling has a flat product
+boundary collar.  This is the hypothesis of the regular minimizing-fan
+theorem proved in Document \texttt{05}; it is available in the normalized
+counterexample reduction, but it is not part of the arbitrary exactly
+normalized setup of Section~1.  Without this collar hypothesis, the
+injectivity statement used below has not been established in this corpus.
+
+At a regular point, write the raw visual direction and its antipodal split as
+\begin{equation}
+ q_\alpha=du_\alpha(e_1)+i\,du_\alpha(e_2),
+ \quad
+ q_\alpha^{\mathrm o}=\frac{q_\alpha-q_{\alpha+\pi}}2,
+ \quad
+ q_\alpha^{\mathrm e}=\frac{q_\alpha+q_{\alpha+\pi}}2.
+ \label{eq:raw-split}
+\end{equation}
+Then $q^{\mathrm o}=v+iw$ and
+\begin{equation}
+ \Rea(q^{\mathrm o}\overline{q^{\mathrm e}})=0,
+ \qquad
+ |q^{\mathrm o}|^2+|q^{\mathrm e}|^2=1.
+ \label{eq:complex-Pythagorean}
+\end{equation}
+
+\begin{lemma}[Unit projected amplitude recovers the raw fan]
+\label{lem:unit-recovers-raw}
+If $|q^{\mathrm o}_\alpha|=1$ at a regular pair $(p,\alpha)$, then
+$q^{\mathrm e}_\alpha=0$ and
+\begin{equation}
+ q_\alpha=q^{\mathrm o}_\alpha,
+ \qquad
+ q_{\alpha+\pi}=-q^{\mathrm o}_\alpha.
+ \label{eq:raw-equals-projected}
+\end{equation}
+Consequently, if $|q^{\mathrm o}|=1$ almost everywhere, the projected
+direction map is the raw minimizing-geodesic fan almost everywhere.
+\end{lemma}
+
+\begin{proof}
+This is immediate from \eqref{eq:complex-Pythagorean} and
+\eqref{eq:raw-split}.
+\end{proof}
+
+Under the additional product-collar hypothesis, the established fan theorem
+in the project says that a regular raw fan is
+essentially injective: positive-measure repetition of visual directions is
+not allowed.  The path \eqref{eq:reversed-path} traverses a positive-length
+arc forward, then traverses part of it backward, and finally crosses it again
+in the endpoint correction.  It therefore has positive-measure repeated
+directions.  By Lemma~\ref{lem:unit-recovers-raw}, its unit-amplitude plane
+cannot be a regular realized projected distance jet.  This is the first
+structural constraint, beyond the universal tangent geometry of
+$\Ecal(C)$, that actually rejects the diagnostic.
+
+Essential injectivity alone will not settle the problem.  Positive-genus
+visual fans may have interval-exchange order defects even when they are
+essentially injective and orientation preserving on each smooth branch.
+Moreover, when $|q^{\mathrm o}|<1$, the even component rotates the raw unit
+direction away from the projected direction, and a repeated projected
+direction need not be a repeated raw direction.  The next inequality must
+therefore combine coefficient geometry, raw cyclic order, and the exact
+Pythagorean slack.
+
+\section{The new restricted-calibration problems}
+
+\begin{problem}[Realizable Z\"ust upper density]
+\label{prob:realizable-Zuest}
+Prove the contracted inequality \eqref{eq:contracted-jet-target} for a
+sequence $\lambda_j\uparrow1$ and every realizable projected profile jet.
+A separate sufficient variant would be an integrated inequality with an
+error tending to zero which is paid by the established global $G$-energy
+budget.
+\end{problem}
+
+By Corollary~\ref{cor:closure}, the exact inequality proves the filling area
+conjecture.  Here realizability includes the global boundary-distance normalization.
+The reversed block above fails a local test under the flat-collar
+hypothesis.  Note~20 shows why that test alone cannot suffice.  Its
+distinct countermodel has cyclic order and unit amplitude and can be
+realized by a smooth minimizing fan on a disk with geodesic boundary.
+The construction does not impose the distances between all boundary
+points.
+
+A more geometric alternative would avoid proving a pure pointwise bound.
+
+\begin{problem}[Order--slack dichotomy for Z\"ust excess]
+\label{prob:order-slack}
+At a realizable jet, derive from
+\[
+ \OZ_f(q^{\mathrm o})>1
+\]
+one of the following quantitative conclusions:
+\begin{enumerate}
+\item a positive amount of $1-|q^{\mathrm o}|^2=|q^{\mathrm e}|^2$ which
+can be charged by the odd-energy gap;
+\item a raw visual order inversion whose radial depth is bounded above in
+terms of the weighted excess;
+\item a cancellation-aware local current producing a topology-carrying
+domain with surgery surplus below the deficit.
+\end{enumerate}
+The constants must remain sharp enough as the Abel radius and the central
+contraction tend to one.
+\end{problem}
+
+The coefficient $p_{\alpha\beta}(f)$ is well suited to such a statement: it
+contains both the pair separation and the two radial profile values through
+the spherical comparison height \eqref{eq:p-geometric}.  This is precisely
+the radial information absent from direction-only Abel stress tests.
+
+\subsection{A mixed exact-form program}
+
+The Bessel comparison \eqref{eq:23-over-27} suggests expanding $\OZ$ in
+the moment-defect coordinates
+\[
+ E_n=Z_n-Z_1^n.
+\]
+It would be incorrect to identify $\OZ$ with a constant combination of the
+$d\Rea E_n\wedge d\Ima E_n$: the sixth-order mismatch already rules out that
+interpretation.  A more plausible normal form is an infinite, profile-
+dependent exact expansion containing
+\begin{itemize}
+\item diagonal and mixed moment-defect forms;
+\item coefficients depending on the first moment $Z_1$;
+\item terms coupling moment defects to the even slack $G$;
+\item a remainder controlled by raw fan order or by a realizability
+identity.
+\end{itemize}
+Every added term must be globally exact or have zero boundary action.  A
+formal Taylor match without this property does not preserve the sharp
+$2\pi$ action.
+
+\section{Further tests}
+
+Interval quadrature could certify or refute the particular numerical
+diagnostic in \eqref{eq:formal-profile}--\eqref{eq:reversed-path}.
+Independently, a sixth-order expansion of $\OZ$ in first and third
+moment defects, including mixed orientations, could isolate the first
+coefficient missed by $\Xi_3$.  Neither test supplies the global input
+needed for Problem~\ref{prob:order-slack}.
+
+\appendix
+
+\section{Calculation and computation ledger}
+
+The following records the evidence basis of every nontrivial calculation in
+this note.
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.28\textwidth}|
+ >{\raggedright\arraybackslash}p{0.20\textwidth}|
+ >{\raggedright\arraybackslash}p{0.42\textwidth}}
+item & status & check\\ \hline
+normalization and action of $\OZ$
+ & external theorem / exact
+ & Z\"ust's $\omega$ divided by $\pi$; hemisphere density and action checked
+ against the product coefficient\\
+central $1/k$ spectrum
+ & exact
+ & full-circle Fourier orthogonality and direct triangular integral\\
+odd-mode second variation
+ & exact
+ & coefficient expansion followed by an elementary sine sum\\
+Bessel coefficient $-1/24$
+ & exact
+ & explicit fourth-order coefficient and the one-dimensional integral
+ \eqref{eq:P4-inner-integral}\\
+Bessel sixth coefficient $-13/432$
+ & computational and algebraic diagnostic
+ & formal sixth-order coefficient evaluated by midpoint quadrature; values
+ converged to the displayed rational, but no certified remainder bound\\
+two-block Bessel table
+ & computational diagnostic
+ & $700$ midpoint nodes; exact central values used as benchmarks\\
+reversed-block violation
+ & computational diagnostic
+ & explicit functions, deterministic midpoint rule, convergence through
+ $1600$ half-circle nodes; no optimizer in the final displayed example
+\end{tabular}
+\end{center}
+
+For the quartic calculation, an independent numerical midpoint check gave
+the coefficients
+\[
+ 0.99999943\quad(\eps^0),
+ \qquad -1.7\times10^{-15}\quad(\eps^2),
+ \qquad -0.04166674\quad(\eps^4)
+\]
+at $1200$ nodes, consistent with $1,0,-1/24$.  These numerical values are
+not needed for Theorem~\ref{thm:Bessel-quartic}; they only check the hand
+calculation.
+
+\begin{thebibliography}{9}
+
+\bibitem{Zuest}
+R.~Z\"ust,
+``The Riemannian hemisphere is almost calibrated in the injective hull of
+its boundary,''
+arXiv:2104.04498v2 (2025).
+
+\end{thebibliography}
+
+\end{document}

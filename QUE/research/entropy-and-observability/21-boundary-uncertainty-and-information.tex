@@ -1,0 +1,1564 @@
+\documentclass[11pt]{article}
+\input{../../support/continuation_preamble.tex}
+\title{Note 21: Boundary uncertainty, crossratios, and information bounds\\[0.4em]\large Continuation of the QUE research handoff}
+\author{}
+\date{11 November 2026}
+\begin{document}
+% Preserve the numbering of the original bibliography.
+\nocite{Handoff2026,Kangabire2024,RossiShmerkin2019,Lindblad1975,
+LiebRuskai1973,CD2026NUP}
+\maketitle
+
+\begin{abstract}
+An exact two-projection norm gives a weighted uncertainty
+estimate for the ordinary discrete Fourier transform, including its twiddle
+factors. A parameter-averaged Fourier integral operator estimate identifies
+the dimensional gain available from transverse parameters. Convolution
+flattening produces large-mass Frostman submeasures for certain classical
+crossratio laws, while local logarithmic models delimit what these estimates
+can imply. Quantum information inequalities quantify the cost of adaptive
+profiles in one fixed finite-dimensional register. The positive automorphic
+measurement construction required to apply these inequalities to every exact
+eigenstate has not been obtained. Note~20 now supplies an actual positive
+boundary state in a common Fourier space, but not the required measurement
+estimates. Positive torus models also separate entropy balance,
+independence, and collision exponents from Fourier energy in a fixed
+balanced cone.
+The final section records a weaker sparse Fourier-growth target, its
+quantitative entropy and Green-energy consequences, and the distinction
+between excluding periodic components and proving QUE. Every quantum
+Fourier cutoff is fixed before the high-energy limit.
+\end{abstract}
+\QUEContinuationContext
+\tableofcontents
+\clearpage
+
+\section{Scope, notation, and the missing quantum bridge}
+\label{bu:scope}
+
+\status{The finite-dimensional inequalities, parameter-averaging estimates,
+local countermodels, and information bounds below are proved statements.
+The convolution input is an external theorem, cited precisely.
+Their application to all exact Laplace eigenfunctions on a closed
+hyperbolic surface remains conditional on a positive finite-frequency
+automorphic measurement construction that has not been obtained.}
+
+The geometric objective is QUE for every sequence of exact eigenvectors
+on a fixed closed surface of curvature $-1$, including arbitrary complex
+vectors in repeated eigenspaces. This note records the boundary and
+uncertainty developments after the original handoff. It does not identify
+classical boundary product laws with finite-frequency quantum states.
+In particular, weak convergence against fixed smooth functions does not
+justify restrictions to sets whose scale tends to zero.
+
+The geometric bundle, when needed, is denoted by $Y=SM$. In the
+one-dimensional estimates, $X_h$ and $Y_h$ denote subsets of a real
+coordinate line; the latter notation is unrelated to the bundle $Y$.
+Norms of operators are operator norms unless a Schatten subscript is
+displayed; norms of vectors are Hilbert norms. Logarithms are natural except in dyadic formulas, where
+powers of $2$ specify the convention. A positive contraction is an
+operator $E$ satisfying $0\le E\le I$.
+
+The logical organization is as follows. A weighted discrete uncertainty
+estimate quantifies the cost of allowing bad symbolic digits.
+A parameter-averaged FIO estimate isolates the exact dimensional gain
+that a transverse boundary parameter would provide. A convolution
+argument constructs such a gain for certain \emph{classical} crossratio
+laws. An information inequality then allows parameter-dependent inputs,
+provided all constraints act on one common finite-dimensional state.
+Local crossing identities are examined separately: they do not supply
+that common-state construction.
+
+\section{Weighted uncertainty for the ordinary discrete Fourier transform}
+\label{bu:weighted}
+
+\subsection{An exact two-projection norm}
+
+Let $U$ be a unitary operator on a finite-dimensional Hilbert space, let
+$P$ be a nonzero orthogonal projection, and set
+\[
+ q=\norm{PUP},\qquad D_z=P+e^{-z}(I-P),\qquad z\ge0.
+\]
+
+\begin{lemma}[Two-projection formula]\label{bu:two-projections}
+With the preceding assumptions,
+\begin{equation}\label{bu:two-proj-norm}
+ \norm{D_zUD_z}
+ =\exp\!\left[-z+\arsinh(q\sinh z)\right].
+\end{equation}
+The formula includes $P=I$, for which $q=1$ and the norm is $1$.
+The assumption $P\ne0$ is essential: if $P=0$, the norm is $e^{-2z}$.
+\end{lemma}
+
+\begin{proof}
+Set $Q=U^*PU$. Multiplication on the left by $U^*$ reduces the norm to
+\[
+ \norm{\bigl(Q+e^{-z}(I-Q)\bigr)
+             \bigl(P+e^{-z}(I-P)\bigr)}.
+\]
+The two projections $P,Q$ have equal rank and
+$\norm{QP}=\norm{PUP}=q$. Decompose their joint action into the usual
+one-dimensional intersection spaces and two-dimensional principal-angle
+planes. On a principal-angle plane, choose coordinates in which
+\[
+ P=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ Q=\begin{pmatrix}
+       c^2&c\sqrt{1-c^2}\\c\sqrt{1-c^2}&1-c^2
+    \end{pmatrix},
+ \qquad 0\le c\le1.
+\]
+The product of the two positive diagonal-weight operators has determinant
+$e^{-2z}$. A direct singular-value computation gives its larger singular
+value as
+\[
+ e^{-z}\left(\sqrt{1+c^2\sinh^2z}+c\sinh z\right).
+\]
+This expression is increasing in $c$. On $P\cap Q$ the norm is $1$,
+corresponding to $c=1$; on an orthogonal $P$--$Q$ pair it is $e^{-z}$,
+corresponding to $c=0$; on $P^\perp\cap Q^\perp$ it is $e^{-2z}$.
+Since $P\ne0$, the maximum is obtained at the largest principal cosine,
+namely $q$. Finally,
+$\exp(\arsinh t)=t+\sqrt{1+t^2}$.
+\end{proof}
+
+\begin{remark}
+If $q=0$ and $P\ne0$, $\Ran P$ and $\Ran Q$ are orthogonal, and
+\eqref{bu:two-proj-norm} equals $e^{-z}$. If $q=1$, no strict contraction
+is obtained. For a nonempty alphabet in an ordinary Fourier matrix,
+$q>0$, since all matrix entries are nonzero. A proper alphabet can
+nevertheless have $q=1$; strict one-step contraction must be checked
+at the chosen block size.
+\end{remark}
+
+\subsection{Digit weights and the FFT}
+
+For $M\ge2$, write
+\[
+ (\mathcal F_Mu)(k)=M^{-1/2}\sum_{j=0}^{M-1}
+           e^{-2\pi\iu jk/M}u(j).
+\]
+Fix a nonempty alphabet $\mathcal A\subset\{0,\ldots,M-1\}$ and suppose
+\[
+ q=\norm{\one_{\mathcal A}\mathcal F_M\one_{\mathcal A}}<1.
+\]
+For $j=j_0+Mj_1+\cdots+M^{n-1}j_{n-1}$, define the number of bad digits
+\[
+ K_n(j)=\sum_{\ell=0}^{n-1}\one_{\mathcal A^c}(j_\ell),
+ \qquad D_{n,z}(j)=e^{-zK_n(j)}.
+\]
+
+\begin{proposition}[Weighted ordinary-DFT estimate]\label{bu:fft}
+For every $z\ge0$,
+\begin{equation}\label{bu:fft-weight}
+ \norm{D_{n,z}\mathcal F_{M^n}D_{n,z}}
+ \le
+ \exp\!\left\{n[-z+\arsinh(q\sinh z)]\right\}.
+\end{equation}
+This is an estimate for the ordinary Fourier transform, including its
+twiddle factors, and not only for a tensor-product or Walsh model.
+\end{proposition}
+
+\begin{proof}
+Let $N=M^{n-1}$. Write the input index as $j=j_0+Mj'$ and the output
+index as $k=k'+Nk_0$. Then
+\[
+ \frac{jk}{MN}
+ =\frac{j_0k_0}{M}+\frac{j'k'}N+\frac{j_0k'}{MN}
+       \pmod{\Z}.
+\]
+After the associated digit-ordering permutations,
+\[
+ \mathcal F_{MN}
+   =(\mathcal F_M\otimes I_N)\,\mathcal T\,
+      (I_M\otimes\mathcal F_N),
+\]
+where $\mathcal T$ is multiplication by
+$e^{-2\pi\iu j_0k'/(MN)}$. The digit weight factors as
+$D_{n,z}=D_{1,z}\otimes D_{n-1,z}$. The twiddle factor commutes with both
+diagonal weights. Consequently
+\[
+ D_{n,z}\mathcal F_{MN}D_{n,z}
+ =
+ (D_{1,z}\mathcal F_MD_{1,z}\otimes I_N)\,
+ \mathcal T\,
+ (I_M\otimes D_{n-1,z}\mathcal F_ND_{n-1,z}),
+\]
+with the same harmless index permutations. Norm submultiplicativity
+and Lemma~\ref{bu:two-projections} prove the induction.
+\end{proof}
+
+Let
+\[
+ X_{n,\alpha}=\{j:K_n(j)\le\alpha n\},\qquad 0\le\alpha\le1.
+\]
+Since $\norm{\one_{X_{n,\alpha}}D_{n,z}^{-1}}\le e^{z\alpha n}$,
+we obtain the following consequence.
+
+\begin{corollary}[Allowed bad digits]\label{bu:hamming}
+\begin{equation}\label{bu:hamming-bound}
+ \norm{\one_{X_{n,\alpha}}\mathcal F_{M^n}\one_{X_{n,\alpha}}}
+ \le e^{-nI_q(\alpha)},\qquad
+ I_q(\alpha)=\sup_{z\ge0}
+       \bigl[(1-2\alpha)z-\arsinh(q\sinh z)\bigr].
+\end{equation}
+For $0<q<1$, the exponent is positive exactly when
+\[
+ \alpha<\frac{1-q}{2}.
+\]
+At $\alpha=0$, $I_q(0)=-\log q$.
+\end{corollary}
+
+\begin{proof}
+The derivative at $z=0$ of the expression being maximized is
+$1-2\alpha-q$. Moreover
+\[
+ \frac{d}{dz}\arsinh(q\sinh z)
+ =\frac{q\cosh z}{\sqrt{1+q^2\sinh^2z}}
+\]
+is increasing from $q$ to $1$. The criterion follows, and the
+$\alpha=0$ limit follows from
+$\arsinh(q\sinh z)=z+\log q+o(1)$ as $z\to\infty$.
+\end{proof}
+
+Differentiating \eqref{bu:fft-weight} at $z=0$ also gives an operator
+uncertainty inequality:
+\begin{equation}\label{bu:infinitesimal}
+ K_n+\mathcal F_{M^n}^*K_n\mathcal F_{M^n}
+ \ge n(1-q)I.
+\end{equation}
+Indeed, for every unit vector $u$, the squared norm on the left side of
+\eqref{bu:fft-weight}, applied to $u$, has derivative
+$-2\inner{(K_n+\mathcal F^*K_n\mathcal F)u}{u}$ at zero.
+
+\subsection{Why a cardinality or entropy deficit does not control the gap}
+
+Kangabire's Theorem~1 \cite{Kangabire2024} gives a concrete obstruction.
+For every fixed $d\in(1/2,1)$ and all sufficiently large $M$, the
+contiguous alphabet
+\[
+ \mathcal A_M=\left\{j:\left|j-\frac M2\right|
+                      \le\frac{M^d}{2}\right\}
+\]
+has fractal uncertainty exponent
+\begin{equation}\label{bu:kangabire}
+ \beta(M,\mathcal A_M)
+ \le170\exp\!\left(-\frac{\pi}{4}M^{2d-1}\right).
+\end{equation}
+Here the actual alphabet dimension is
+$\log|\mathcal A_M|/\log M=d+O(M^{-d}/\log M)$.
+The pure-digit case of Proposition~\ref{bu:fft} implies
+\[
+ \beta(M,\mathcal A_M)\ge-\frac{\log q_M}{\log M}.
+\]
+It follows that
+\begin{equation}\label{bu:qsmallgap}
+ 1-q_M\le-\log q_M
+ \le170(\log M)\exp\!\left(-\frac{\pi}{4}M^{2d-1}\right).
+\end{equation}
+If $M$ itself grows exponentially with a symbolic block length, this
+one-block gap can be doubly exponentially small in that length.
+
+Thus a Shannon--McMillan statement saying that the frequency of atypical
+blocks tends to zero does not, by itself, put that frequency below
+$(1-q_M)/2$. A quantitative relation between atypical frequency and the
+actual Fourier gap is necessary. The digit estimate does not establish
+such a relation for surface eigenfunctions.
+
+\section{A transverse parameter gives an averaged uncertainty estimate}
+\label{bu:averaged-fio}
+
+Consider
+\begin{equation}\label{bu:fio}
+ (B_{h,t}u)(x)
+ =(2\pi h)^{-1/2}\int
+      e^{\iu\phi(t,x,y)/h}a_h(t,x,y)u(y)\,dy,
+ \qquad 0<h\le1.
+\end{equation}
+Assume all variables range over fixed compact intervals, the amplitudes
+are smoothly supported in the interiors of these intervals with uniformly
+bounded derivatives, and
+\begin{equation}\label{bu:twist}
+ |\partial_t\partial_y\phi|\ge c_0>0,
+\end{equation}
+with constant sign on the relevant rectangle. Local versions follow by
+a fixed finite partition of unity. The phase and the finitely many
+derivatives needed below are uniformly bounded there.
+
+For a positive finite parameter measure $\sigma_h$, put
+\[
+ m_h=\sup_{t\in\R}\sigma_h([t,t+h]).
+\]
+
+\begin{theorem}[Averaging at the semiclassical parameter scale]
+\label{bu:averaged-theorem}
+For every measurable output set $X_h$,
+\begin{equation}\label{bu:averaged-main}
+ \int\norm{\one_{X_h}B_{h,t}u}_2^2\,d\sigma_h(t)
+ \le C|X_h|h^{-1}m_h\norm u_2^2.
+\end{equation}
+The constant is independent of $h,\sigma_h,X_h,u$.
+\end{theorem}
+
+\begin{proof}
+Fix $x$ and regard $T_xu(t)=B_{h,t}u(x)$ as an operator from the
+$y$ variable to $L^2(d\sigma_h)$. Its $T_xT_x^*$ kernel is
+\[
+ K_x(t,t')=(2\pi h)^{-1}\int
+ e^{\iu[\phi(t,x,y)-\phi(t',x,y)]/h}
+ a_h(t,x,y)\overline{a_h(t',x,y)}\,dy.
+\]
+By \eqref{bu:twist} and the mean value theorem,
+the absolute value of the $y$ derivative of this phase difference is
+at least $c_0|t-t'|$. Repeated integration by parts in $y$, combined
+with the trivial bound when $|t-t'|\lesssim h$, gives
+\[
+ |K_x(t,t')|\le C_Nh^{-1}(1+|t-t'|/h)^{-N}.
+\]
+Partition the $t'$ line into intervals of length $h$. Each has
+$\sigma_h$-mass at most $m_h$, so, for $N>1$,
+\[
+ \sup_t\int |K_x(t,t')|\,d\sigma_h(t')
+ \le C_N h^{-1}m_h\sum_{j\in\Z}(1+|j|)^{-N}
+ \le C h^{-1}m_h.
+\]
+The same bound holds with $t,t'$ exchanged. Schur's test therefore gives
+\[
+ \norm{T_x}_{L^2_y\to L^2(d\sigma_h)}^2
+ =\norm{T_xT_x^*}\le C h^{-1}m_h,
+\]
+uniformly in $x$. Integration over $x\in X_h$ proves the claim.
+\end{proof}
+
+\begin{corollary}[Dimensional form]\label{bu:dimensional}
+If $|X_h|\le Ch^{1-d}$ and
+$\sigma_h([t,t+h])\le A h^\eta$, then
+\begin{equation}\label{bu:dimensional-form}
+ \int\norm{\one_{X_h}B_{h,t}u}_2^2\,d\sigma_h(t)
+ \le C A h^{\eta-d}\norm u_2^2.
+\end{equation}
+Thus $\eta>d$ gives a power gain. No regularity assumption on $u$ is
+needed.
+\end{corollary}
+
+For $N$ equally weighted parameters separated by at least $c/N$,
+$m_h\le C(h+N^{-1})$, so
+\begin{equation}\label{bu:discrete-parameters}
+ \frac1N\sum_{j=1}^N\norm{\one_{X_h}B_{h,t_j}u}_2^2
+ \le C|X_h|\left(1+\frac1{Nh}\right)\norm u_2^2.
+\end{equation}
+If $|X_h|\lesssim h^{1-d}$, the condition $N\gg h^{-d}$ makes the
+right side tend to zero. A fixed number of parameters cannot yield
+this conclusion from \eqref{bu:discrete-parameters}.
+
+\subsection{The critical exponent is sharp for the one-sided estimate}
+
+The logarithmic phase itself permits a counterexample at $\eta=d$.
+Let $\mathcal F_h$ be the unitary semiclassical Fourier transform and set
+\begin{equation}\label{bu:log-unitary}
+ I_h=\mathcal F_h^{-1}|\xi|^{-2\iu/h}\mathcal F_h.
+\end{equation}
+This is a unitary operator on $L^2(\R)$. Off the diagonal, its
+distribution kernel is
+\[
+ K_h(s)=c_h|s|^{-1+2\iu/h},\qquad |c_h|\asymp h^{-1/2}.
+\]
+The last assertion follows either from the homogeneous Fourier
+transform or stationary phase on compact sets away from $s=0$.
+
+Choose $v\in\mathcal S(\R)$ with $\norm v_2=1$ and
+$\supp\widehat v\Subset(1,2)$, and set
+\[
+ v_h(x)=h^{-1/2}v(x/h),\qquad u_h=I_h^{-1}v_h.
+\]
+The input $u_h$ is microlocalized near a fixed compact interval contained
+in $(-2,-1)$: in the inverse transform its stationary equation is
+$x+2/\xi=0$. Let
+\[
+ B_{h,t}=\tau_t I_h,\qquad (\tau_t w)(x)=w(x-t).
+\]
+Then $B_{h,t}u_h=v_h(\,\cdot-t)$.
+
+Let $\sigma$ be a $d$-Ahlfors--David probability on a compact set $K$ in
+a small interval, with $0<d<1$, and let $X_h=K(Ch)$ be its $Ch$
+neighborhood. For fixed sufficiently large $C$,
+\[
+ |X_h|\lesssim h^{1-d},\qquad
+ \sup_t\sigma([t,t+h])\lesssim h^d,
+\]
+while
+\[
+ \inf_{t\in K}\norm{\one_{X_h}B_{h,t}u_h}_2^2
+ \ge\int_{-C}^C|v(s)|^2\,ds.
+\]
+The right side can be made arbitrarily close to $1$.
+
+Fixed input and output cutoffs can now be inserted on separated compact
+charts. Nonstationary phase outside the input stationary interval gives
+an $O(h^\infty)$ error. The resulting local FIO has phase
+\[
+ \phi(t,x,y)=2\log|x-y-t|,
+ \qquad \partial_t\partial_y\phi=-\frac2{(x-y-t)^2}.
+\]
+The truncated operator is not claimed to be globally unitary.
+Its action on the constructed states has the preceding asymptotics.
+This proves sharpness of the critical case for the \emph{one-sided}
+averaged estimate. The input occupies a macroscopic interval, so this
+does not contradict a two-sided fractal uncertainty principle.
+
+\subsection{Finite families and volume alone}
+
+Suppose finitely many elliptic graph FIOs $B_{h,1},\ldots,B_{h,k}$ have
+a common admissible input phase point. A coherent state at that point
+has input width $O(\sqrt h)$ and output width $O(\sqrt h)$ around the
+corresponding output point for each operator. For $d>1/2$,
+$h^{1-d}\gg\sqrt h$. Take $Y_h$ to be an interval of length
+$O(h^{1-d})$ around the input point, and $X_h$ the union of $k$
+such intervals around the output points. Then the input and every
+output are concentrated on these sets, although
+\[
+ |Y_h|\lesssim h^{1-d},\qquad |X_h|\lesssim_k h^{1-d}.
+\]
+Thus simultaneous volume bounds and a fixed finite family of phases
+do not by themselves yield the required uncertainty gain.
+
+\section{Crossratio flattening for classical product laws}
+\label{bu:crossratio}
+
+\subsection{A scale-uniform convolution input}
+
+A probability measure $\nu$ on $\R$ is called uniformly perfect if
+there are $A>1$ and $\gamma>0$ such that
+\[
+ \nu(B(x,Ar))\ge2^\gamma\nu(B(x,r))
+\]
+whenever its support is not contained in $B(x,Ar)$.
+Only uniformly bounded families of such constants will be used.
+Uniform bi-Lipschitz changes of coordinate preserve this property after
+adjusting the constants. Dyadic discretization preserves it at scales
+above the discretization scale, again with adjusted constants.
+
+The external input is Rossi--Shmerkin \cite[Proposition 3.1]{RossiShmerkin2019}.
+For $q=2$, uniformly perfect discretized probabilities $\nu^{(m)}$
+with a fixed positive lower bound on support diameter improve
+convolution norms by a factor $2^{-\epsilon m}$ whenever the other
+factor has $\ell^2$ norm at least $2^{-s_0m/2}$, for any fixed
+$s_0<1$. The exponent $\epsilon>0$ and the threshold in $m$ are
+uniform when the uniform-perfectness constants and $s_0$ are fixed.
+
+The following useful alternative keeps all scales, not only a
+subsequence. Suppose
+\[
+ \norm{\mu^{(m)}}_{\ell^2}^2\le C_s2^{-sm}.
+\]
+If $\norm{\mu^{(m)}}_{\ell^2}>2^{-s_0m/2}$, use the convolution gain;
+otherwise use Young's inequality. Accounting for the bounded number
+of neighboring dyadic cells needed to compare discretized convolution
+with the discretization of the continuous convolution gives
+\begin{equation}\label{bu:convolution-alternative}
+ \norm{(\mu*\nu)^{(m)}}_{\ell^2}^2
+ \le C\bigl(C_s2^{-(s+2\epsilon)m}+2^{-s_0m}\bigr).
+\end{equation}
+This alternative is what permits a uniform improvement after taking
+large-mass restrictions of an exact-dimensional measure.
+
+\subsection{The crossratio law}
+
+Let $I_a,I_b,I_c,I_e$ be four compact, pairwise separated intervals.
+Let $a,b,c,e$ be independent random variables with respective
+probability laws $\nu_a,\nu_b,\nu_c,\nu_e$ supported on those intervals.
+Assume $\nu_a$ is exact dimensional of dimension $d\in(0,1)$, and
+$\nu_c$ is uniformly perfect with support of positive diameter.
+There is no dimension hypothesis on $\nu_b,\nu_e$.
+Let $\sigma$ be the law of
+\begin{equation}\label{bu:crossratio-law}
+ \tau=\log\left|
+ \frac{(a-b)(c-e)}{(a-e)(c-b)}
+ \right|.
+\end{equation}
+
+\begin{proposition}[A large-mass improved Frostman submeasure]
+\label{bu:crossratio-flattening}
+There exists $\eta>d$ such that, for every $\delta>0$, there is a
+positive submeasure $\sigma_\delta\le\sigma$ satisfying
+\begin{equation}\label{bu:crossratio-good}
+ \sigma_\delta(\R)>1-\delta,\qquad
+ \sigma_\delta(B(t,r))\le C_\delta r^\eta
+ \quad(t\in\R,\ 0<r\le1).
+\end{equation}
+The exponent $\eta$ is independent of $\delta$.
+No improved global $L^2$ dimension for the full measure $\sigma$ is
+asserted.
+\end{proposition}
+
+\begin{proof}
+For fixed $b,e$, put
+\[
+ \varphi_{b,e}(x)=\log\left|\frac{x-b}{x-e}\right|.
+\]
+On $I_a$ and $I_c$, these maps are uniformly bi-Lipschitz, since
+\[
+ \varphi_{b,e}'(x)=\frac{b-e}{(x-b)(x-e)}
+\]
+is uniformly bounded above and away from zero. The conditional law
+of $\tau$ is
+\[
+ (\varphi_{b,e})_*\nu_a*
+       (-\varphi_{b,e})_*\nu_c.
+\]
+The second factor is uniformly perfect with constants uniform in $b,e$.
+
+Fix $s_0=(1+d)/2<1$ and obtain the uniform convolution gain
+$\epsilon>0$ for this threshold. Choose $s<d$ so close to $d$ that
+\[
+ \eta_0:=\min(s+2\epsilon,s_0)>d.
+\]
+Exact dimensionality implies that, for any prescribed loss of mass,
+one can restrict $\nu_a$ to a submeasure $\widetilde\nu_a$ of that
+mass with finite $s$-energy. Indeed, first choose $s<t<d$, then
+restrict to a large-mass set on which the pointwise $t$-Frostman
+bounds have one uniform constant. The layer-cake formula gives finite
+$s$-energy.
+
+Normalize this restriction to a probability. Its images under
+$\varphi_{b,e}$ have uniformly bounded $s$-energy, so their discretized
+$\ell^2$ norms obey the assumed bound in
+\eqref{bu:convolution-alternative}, uniformly in $b,e$.
+Consequently each conditional convolution has dyadic square-sum
+bounded by $C_\delta2^{-\eta_0m}$.
+Mixing over $b,e$ preserves this bound by convexity of the squared
+$\ell^2$ norm.
+
+After restoring the mass of $\widetilde\nu_a$, this produces a
+submeasure $\sigma_0\le\sigma$ of mass greater than $1-\delta/2$ with
+finite $\eta$-energy for any fixed $d<\eta<\eta_0$.
+The passage from dyadic square-sums to energy uses the layer-cake
+formula and the bounded number of adjacent dyadic cells meeting a
+ball.
+
+Let
+\[
+ U_\eta^{\sigma_0}(t)=\int|t-s|^{-\eta}\,d\sigma_0(s).
+\]
+Finite energy allows us to choose $K$ so that the restriction
+$\sigma_\delta=\one_{\{U_\eta^{\sigma_0}\le K\}}\sigma_0$
+loses less than $\delta/2$ mass. If a ball $B(t,r)$ meets this
+restriction in positive mass, choose a point $t'$ of the good set
+inside the ball. Then
+\[
+ \sigma_\delta(B(t,r))
+ \le\sigma_0(B(t',2r))\le K(2r)^\eta.
+\]
+This proves \eqref{bu:crossratio-good}.
+\end{proof}
+
+\begin{corollary}[Classical parameter law plus averaged FIO]
+\label{bu:crossratio-fio}
+Suppose the phase in \eqref{bu:fio} satisfies
+\eqref{bu:twist}, $\sup_{h,t}\norm{B_{h,t}}\le C$, and
+$|X_h|\lesssim h^{1-d}$. For the fixed classical law $\sigma$ in
+Proposition~\ref{bu:crossratio-flattening},
+\[
+ \int\norm{\one_{X_h}B_{h,t}u_h}_2^2\,d\sigma(t)\longrightarrow0
+\]
+uniformly for unit inputs $u_h$ independent of $t$.
+\end{corollary}
+
+\begin{proof}
+Use the submeasure $\sigma_\delta$ in
+Theorem~\ref{bu:averaged-theorem}. The good contribution is bounded by
+$C_\delta h^{\eta-d}$ and the omitted mass contributes at most
+$C^2\delta$. First take $h\to0$ with $\delta$ fixed; then let
+$\delta\to0$. The constant $C_\delta$ need not stay bounded.
+\end{proof}
+
+\subsection{What is still needed at the quantum level}
+
+The conclusion just proved concerns a positive classical product law
+of four independent endpoints. In an automorphic boundary expression,
+these same endpoint variables can determine the input profile,
+the output set, and the oscillatory phase. A parameter-dependent
+modulation can compensate the putative gain. A Möbius change of
+variables transforms the logarithmic phase by separated terms, but
+also moves the profiles and concentration sets.
+
+The missing construction must therefore specify a positive
+finite-frequency parameter law and the actual operators acting on
+the actual states. Fixed-test convergence of Patterson--Sullivan
+distributions is insufficient for this purpose. It is also not enough
+to know the dimension of a classical ergodic component: no assertion
+that every ergodic component is itself a quantum limit is used here.
+
+\section{Local crossing and reality do not impose equidistribution}
+\label{bu:local-crossing}
+
+The following local model retains the logarithmic kernel and an exact
+rank-one crossing identity.
+Let $I_h$ be \eqref{bu:log-unitary}. For a smooth $u_h$, define
+\begin{equation}\label{bu:rihaczek}
+ R_h(y,x)=K_h(y-x)u_h(x)\overline{I_hu_h(y)}.
+\end{equation}
+It is used on compact endpoint charts separated from the diagonal.
+For $a\in C_c^\infty$ on such a chart, let $A_{a,h}$ have kernel
+$a(y,x)K_h(y-x)$. Then
+\begin{equation}\label{bu:rihaczek-pair}
+ \inner{R_h}{a}
+ :=\iint a(y,x)R_h(y,x)\,dx\,dy
+ =\inner{I_h^*A_{a,h}u_h}{u_h}.
+\end{equation}
+This notation is a bilinear distributional pairing, not the
+sesquilinear Hilbert-space inner product on the left.
+
+The canonical graph of $I_h$ on $\xi\ne0$ is
+\[
+ (x,\xi)\longmapsto (y,\eta)=(x+2/\xi,\xi).
+\]
+The operator $I_h^*A_{a,h}$ is microlocally a pseudodifferential
+operator with principal symbol
+\[
+ (x,\xi)\longmapsto a(x+2/\xi,x).
+\]
+Consequently any positive semiclassical probability on a compact input
+phase-space chart yields a positive weak limit of $R_h$ on the
+corresponding endpoint chart. Conversely any probability on such an
+endpoint chart can be obtained in this way. To realize it by pure
+states, approximate it by finite atomic measures and use sums of
+well-separated coherent states, letting the number of atoms increase
+sufficiently slowly. Off-diagonal coherent-state terms vanish against
+fixed pseudodifferential tests.
+
+For every four endpoints for which the kernels are defined,
+\begin{equation}\label{bu:crossing-identity}
+ R_h(y_1,x_1)R_h(y_2,x_2)
+ =
+ \frac{K_h(y_1-x_1)K_h(y_2-x_2)}
+      {K_h(y_1-x_2)K_h(y_2-x_1)}
+ R_h(y_1,x_2)R_h(y_2,x_1).
+\end{equation}
+This follows by cancellation of the four rank-one factors. The kernel
+ratio is the corresponding absolute crossratio to the power
+$-1+2\iu/h$. The identity holds whether or not the weak limit
+equidistributes.
+
+\subsection{An exact antiunitary reality condition}
+
+Let $C$ denote complex conjugation and set $J_h=CI_h$.
+The Fourier multiplier in \eqref{bu:log-unitary} is even and has unit
+modulus, so
+\[
+ CI_hC=I_h^{-1},\qquad J_h^2=I.
+\]
+If $J_hu_h=u_h$, then $I_hu_h=\overline{u_h}$ and
+\[
+ R_h(y,x)=K_h(y-x)u_h(x)u_h(y),
+\]
+which has the same boundary-factor form as a real
+Patterson--Sullivan expression.
+Semiclassically $J_h$ acts by
+\[
+ j(x,\xi)=(x+2/\xi,-\xi);
+\]
+this swaps the two endpoints and is an involution.
+
+Every reversal-symmetric positive probability on a separated pair of
+endpoint charts can be realized while imposing $J_hu_h=u_h$ exactly.
+First construct $v_h$ for half the desired measure on $\xi>0$.
+The states $v_h$ and $J_hv_h$ have disjoint microlocal supports.
+Then
+\[
+ u_h=\frac{v_h+J_hv_h}{\norm{v_h+J_hv_h}}
+\]
+is exactly $J_h$-fixed, and its semiclassical measure is the equal
+mixture of the prescribed half and its $j$-image.
+
+\status{These are local models. They do not satisfy global
+$\Gamma$-covariance and are not claimed to arise from eigenfunctions
+on a compact quotient. Their role is to show that local rank-one
+crossing, the logarithmic phase, the real-state intertwining condition,
+and positivity of the limiting measure do not alone force QUE.}
+
+\section{Information bounds for adaptive profiles}
+\label{bu:information}
+
+\subsection{One parameter}
+
+For density matrices $\rho,\omega$, write
+\[
+ D(\rho\Vert\omega)=\Tr\bigl(\rho(\log\rho-\log\omega)\bigr),
+ \qquad S(\rho)=-\Tr(\rho\log\rho),
+\]
+with the usual support convention, and let
+$H_2(p)=-p\log p-(1-p)\log(1-p)$.
+
+\begin{lemma}[Cost of adapting to one parameter]\label{bu:one-info}
+Let $\dim\mathcal H=D<\infty$, let $\sigma$ be a probability law, let
+$0<\varepsilon\le1$, and suppose
+\[
+ 0\le E(t)\le I,\qquad \int E(t)\,d\sigma(t)\le\varepsilon I.
+\]
+For an arbitrary measurable family of density matrices $\rho_t$, put
+$\bar\rho=\int\rho_t\,d\sigma(t)$ and
+$p=\int\Tr(E(t)\rho_t)\,d\sigma(t)$. Then
+\begin{equation}\label{bu:one-info-bound}
+ \int D(\rho_t\Vert\bar\rho)\,d\sigma(t)
+ \ge p\log(1/\varepsilon)-H_2(p).
+\end{equation}
+In particular the right side is at most $\log D$.
+\end{lemma}
+
+\begin{proof}
+Apply the binary measurement with effect $E(t)$, conditional on the
+classical parameter, to the joint classical--quantum state and to
+the product reference state $\sigma\otimes\bar\rho$.
+The actual success probability is $p$, whereas the reference success
+probability is
+\[
+ q=\Tr\left[\left(\int E(t)\,d\sigma(t)\right)\bar\rho\right]
+ \le\varepsilon.
+\]
+Relative-entropy monotonicity under a quantum channel
+\cite{Lindblad1975} gives
+\[
+ \int D(\rho_t\Vert\bar\rho)\,d\sigma(t)
+ \ge d(p\Vert q)
+ \ge p\log(1/\varepsilon)-H_2(p).
+\]
+The left side equals $S(\bar\rho)-\int S(\rho_t)\,d\sigma(t)$ and is
+therefore bounded above by $\log D$.
+\end{proof}
+
+For the sharp finite example, let $t$ be uniform on
+$\{1,\ldots,D\}$, take $E(t)=|e_t\rangle\langle e_t|$, and
+$\rho_t=|e_t\rangle\langle e_t|$. Then the average effect is $I/D$,
+success is $1$, and the information cost is exactly $\log D$.
+Thus allowing the state to depend on the parameter cannot be ignored.
+
+\subsection{Several parameters acting on one state}
+
+\begin{theorem}[A common finite-dimensional information budget]
+\label{bu:multi-info}
+Let $T=(T_1,\ldots,T_k)$ have joint law $P$ and actual marginals $P_i$.
+For each full tuple $\mathbf t$, let $\rho_{\mathbf t}$ be one density
+matrix on the same $D$-dimensional Hilbert space. For numbers
+$0<\varepsilon_i\le1$, suppose
+\[
+ 0\le E_i(t_i)\le I,\qquad
+ \int E_i(t_i)\,dP_i(t_i)\le\varepsilon_iI.
+\]
+Set $p_i=\mathbb E_P\Tr(E_i(T_i)\rho_T)$. Then
+\begin{equation}\label{bu:multi-info-bound}
+ \sum_{i=1}^k
+ \left[p_i\log(1/\varepsilon_i)-H_2(p_i)\right]
+ \le \log D+\TC(P),
+ \qquad
+ \TC(P)=D\left(P\Big\Vert\bigotimes_iP_i\right).
+\end{equation}
+For independent parameters $\TC(P)=0$.
+\end{theorem}
+
+\begin{proof}
+Let $\rho_{t_i}$ be the conditional average state given $T_i=t_i$.
+Lemma~\ref{bu:one-info} bounds the $i$th cost by the mutual information
+$I(T_i:Q)$ of this classical parameter and the common quantum register.
+The chain rule and nonnegativity of conditional mutual information give
+\[
+ I(T_i:Q)
+ \le I(T_i:Q\mid T_{<i})+I(T_i:T_{<i}).
+\]
+Summation yields
+\[
+ \sum_iI(T_i:Q)\le I(T:Q)+\TC(P)\le\log D+\TC(P).
+\]
+The conditional-information inequality is a consequence of strong
+subadditivity \cite{LiebRuskai1973}. For standard Borel parameter
+spaces one can first use finite measurable partitions and then refine;
+this avoids assigning finite values to divergent differential
+entropies. The extended-value statement remains valid if
+$\TC(P)=+\infty$.
+\end{proof}
+
+\begin{corollary}[Different reference averaging laws]\label{bu:reference-laws}
+If the effect bounds instead use reference probabilities $\sigma_i$,
+\[
+ \int E_i\,d\sigma_i\le\varepsilon_iI,
+\]
+then
+\begin{equation}\label{bu:reference-info}
+ \sum_i\left[p_i\log(1/\varepsilon_i)-H_2(p_i)\right]
+ \le\log D+D\left(P\Big\Vert\bigotimes_i\sigma_i\right).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Use the product reference state $\sigma_i\otimes\bar\rho$ in the
+binary-measurement argument. Its relative entropy from the actual
+joint marginal is $I(T_i:Q)+D(P_i\Vert\sigma_i)$. Sum and use
+\[
+ D\left(P\Big\Vert\bigotimes_i\sigma_i\right)
+ =\TC(P)+\sum_iD(P_i\Vert\sigma_i).
+\]
+\end{proof}
+
+The use of the actual marginals in
+\eqref{bu:multi-info-bound} is essential. Conditioning or reweighting
+the parameters can change these marginals. A deterministic relation
+among continuous parameters often makes $\TC(P)=+\infty$; useful
+applications then require finite estimates after the appropriate
+scale discretization.
+
+\begin{corollary}[Semiclassical exponents]\label{bu:info-exponents}
+Suppose $D_h\le Ch^{-\kappa}$,
+$\varepsilon_i(h)\le C_i h^{\alpha_i}$,
+$p_i(h)\to p_i$, and
+$\TC(P_h)/\log(1/h)\to\tau<\infty$. Then
+\begin{equation}\label{bu:info-exponent}
+ \sum_i p_i\alpha_i\le\kappa+\tau.
+\end{equation}
+\end{corollary}
+
+Thus a fixed positive contraction exponent can be accumulated over
+enough independent parameters, even when the one common state adapts
+to all of them. Every effect must depend only on its own parameter:
+allowing $E_i$ to use the other parameters gives side information and
+invalidates this conclusion. Using $k$ separate tensor factors changes
+the register dimension to $D^k$ and the budget to $k\log D$.
+
+\subsection{An elementary near-invariance version}
+
+\begin{proposition}[A common adaptive vector]\label{bu:common-vector}
+Let $E_i(T_i)$ be independent random positive contractions on
+$\C^D$, with $\mathbb E E_i\le\varepsilon_iI$. Then
+\[
+ \mathbb E\norm{E_k\cdots E_1}_{\HS}^2
+ \le D\prod_i\varepsilon_i.
+\]
+If $\sum_i\delta_i<1$, the probability that there exists a unit vector
+$w=w(T_1,\ldots,T_k)$ satisfying
+$\norm{(I-E_i(T_i))w}\le\delta_i$ for all $i$ is at most
+\begin{equation}\label{bu:common-vector-prob}
+ \frac{D\prod_i\varepsilon_i}{(1-\sum_i\delta_i)^2}.
+\end{equation}
+For a joint law bounded by $C$ times the product law, multiply the
+right side by $C$.
+\end{proposition}
+
+\begin{proof}
+Condition on the first $k-1$ parameters, use $E_k^2\le E_k$ and
+trace positivity, and iterate. On the event in question,
+\[
+ E_k\cdots E_1-I
+ =\sum_{i=1}^k E_k\cdots E_{i+1}(E_i-I)
+\]
+implies $\norm{E_k\cdots E_1}\ge1-\sum_i\delta_i$.
+Markov's inequality for the squared Hilbert--Schmidt norm proves
+\eqref{bu:common-vector-prob}.
+\end{proof}
+
+If $\inner{E_iw}{w}\ge1-\epsilon_i'$, then
+$\norm{(I-E_i)w}^2\le\epsilon_i'$, since $(I-E_i)^2\le I-E_i$.
+The proposition is therefore useful when concentration is close to
+complete. The information inequality also permits fixed success
+probabilities strictly between zero and one.
+
+\section{Finite-rank reduction and normalization issues}
+\label{bu:rank}
+
+On the boundary circle with normalized Lebesgue measure, let $P_h$
+project onto Fourier modes $|n|\le C/h$, and let $Y_h$ be a fixed
+measurable set independent of every parameter. Set
+\[
+ A_h=P_h\one_{Y_h}P_h,\qquad
+ \Pi_h=\one_{[\theta,1]}(A_h),\qquad0<\theta<1.
+\]
+Since the diagonal kernel of $P_h$ is its dimension,
+\begin{equation}\label{bu:rank-bound}
+ \rank\Pi_h\le\theta^{-1}\Tr A_h
+ \le C\theta^{-1}h^{-1}|Y_h|.
+\end{equation}
+In particular $|Y_h|\lesssim h^{1-d}$ gives rank $O(h^{-d})$.
+
+Suppose unit profiles $u_T\in\Ran P_h$ obey
+\[
+ \mathbb E_P\inner{A_hu_T}{u_T}\ge1-\delta_h,\qquad\delta_h\to0.
+\]
+Because $I-A_h\ge(1-\theta)(I-\Pi_h)$ on $\Ran P_h$,
+\[
+ \mathbb E_P\norm{(I-\Pi_h)u_T}^2
+ \le\frac{\delta_h}{1-\theta}.
+\]
+Normalize $\Pi_hu_T$ when nonzero, choosing a fixed unit vector in
+$\Ran\Pi_h$ otherwise. This changes no parameter law. The elementary
+trace-distance formula for pure states shows that the average success
+probability of any positive contraction changes by at most
+$\sqrt{\delta_h/(1-\theta)}$.
+The compressed effects satisfy the same averaged inequalities:
+\[
+ \int\Pi_hE_i(t_i)\Pi_h\,dP_i(t_i)\le\varepsilon_i\Pi_h.
+\]
+Therefore \eqref{bu:info-exponent} applies with $\kappa=d$.
+No rate for $\delta_h\to0$ is required after division by $\log(1/h)$.
+
+\begin{remark}[A fixed subspace is required]\label{bu:fixed-subspace}
+A small rank for every parameter-dependent projector $\Pi_T$ does not
+give one common small-dimensional register. Thus a moving input set
+$Y_T$ cannot be inserted into the preceding argument without an
+additional identification. Parameter-dependent output sets are allowed
+in the abstract information theorem, but the actual averaged-effect
+inequality must then be proved for those moving sets; volume alone does
+not prove it.
+\end{remark}
+
+For FIOs with $\norm{B_i(t)}\le C_i$, the correct effects are
+\[
+ E_i(t)=C_i^{-2}B_i(t)^*\one_{X_i(t)}B_i(t).
+\]
+If the physical output squared norm tends to $1$, the normalized
+success tends to $C_i^{-2}$, not automatically to $1$.
+Likewise, normalizing profiles whose norms depend on the parameters
+changes a norm-weighted parameter law to
+\[
+ d\widetilde P(T)=
+ \frac{\norm{v_T}^2}{\mathbb E_P\norm{v_T}^2}\,dP(T).
+\]
+The new marginals or the reference-law penalty in
+\eqref{bu:reference-info} must be used.
+
+\subsection{Good-law restrictions and the order of limits}
+
+Proposition~\ref{bu:crossratio-flattening} gives improved Frostman
+submeasures of arbitrarily large mass, not a power estimate for the
+discarded mass. To use a power gain in
+Corollary~\ref{bu:info-exponents}, fix $\delta>0$ first and normalize the
+good submeasure. Its Frostman constant is then fixed while $h\to0$.
+For independent parameters, conditioning each on its own good set
+preserves independence. A success probability tending to $1$ remains
+so after conditioning on an event of fixed positive probability.
+For a success probability merely bounded below, choose the discarded
+mass smaller than that lower bound and track the resulting constant.
+For correlated laws, use \eqref{bu:reference-info}; conditioning cannot
+silently be treated as preserving the previous total-correlation bound.
+
+\subsection{Zero information rate does not imply a product density}
+
+A stationary ergodic process can have sublinear past--future block
+mutual information and still have singular infinite past--future
+coupling. For an explicit example, take an independent product of a
+Bernoulli process and a Sturmian coding of an irrational rotation.
+An $n$-block of the rotation coding has at most $n+1$ values: the
+partition boundaries are successive points of one irrational orbit.
+Thus its block entropy, and hence the past--future mutual information
+of equal blocks, is $O(\log n)$. The Bernoulli factor contributes
+positive entropy and zero past--future information.
+
+Nevertheless each infinite half of the rotation coding determines the
+rotation phase, because the partition boundaries are dense. Under the
+joint past--future law, these recovered phases agree; under the product
+law they are independent nonatomic variables. The infinite coupling is
+singular. This example does not construct a surface invariant measure
+with a prescribed regular marginal. It shows why a zero information
+rate cannot replace the Hölder local-product hypothesis in the
+classical Gibbs argument.
+
+\section{Entropy balance does not supply conic Fourier energy}
+\label{bu:entropy-cones}
+
+The following two models concern positive measures on
+$\mathbb T^2=(\R/\Z)^2$. They are not asserted to be endpoint laws of
+stationary ergodic processes or invariant measures on a compact hyperbolic
+surface. They isolate two distinct failures of proposed finite-scale
+arguments. Fourier coefficients use the convention
+$\widehat\sigma(k)=\int e^{-2\pi\iu kx}\,d\sigma(x)$.
+
+\subsection{Balanced entropies with bounded mutual information}
+
+Let $m$ be Haar probability on $\mathbb T$, and let $\nu$ be the standard
+middle-thirds Cantor probability, with independent digits $0,2$ of equal
+probability. Set
+\begin{equation}\label{bu:entropy-mixture}
+ \kappa=\tfrac12(\nu\otimes m+m\otimes\nu),\qquad
+ \sigma=\tfrac12(\nu+m),\qquad
+ d=\frac{\log2}{\log3},\quad h=\frac{1+d}{2}<1.
+\end{equation}
+For the partition into intervals of length $3^{-n}$, let $X_n,Y_n$
+be the two quantized coordinates of a random point with law $\kappa$.
+Write $H$ for discrete Shannon entropy with natural logarithms.
+
+\begin{proposition}[Entropy balance without balanced Fourier energy]
+\label{bu:entropy-mixture-prop}
+The two marginals of $\kappa$ equal $\sigma$, and
+\begin{align}
+ H(X_n)=H(Y_n)&=hn\log3+O(1),\label{bu:mixture-marginal-entropy}\\
+ H(X_n,Y_n)&=2hn\log3+O(1),\label{bu:mixture-joint-entropy}\\
+ 0\le I(X_n:Y_n)&\le\log2.\label{bu:mixture-information}
+\end{align}
+Nevertheless
+\begin{equation}\label{bu:mixture-Fourier}
+ \widehat\kappa(k,\ell)=0\qquad(k\ell\ne0).
+\end{equation}
+In particular, the Fourier energy vanishes in every cone bounded away
+from the coordinate axes, including every balanced mixed-sign cone.
+\end{proposition}
+
+\begin{proof}
+Let $Z$ be the fair binary variable selecting the two product components.
+The triadic entropies of $\nu$ and $m$ are exactly $n\log2$ and
+$n\log3$. Thus
+\[
+ H(X_n\mid Z)=H(Y_n\mid Z)=\tfrac n2(\log2+\log3),\qquad
+ H(X_n,Y_n\mid Z)=n(\log2+\log3).
+\]
+For any discrete variable $W$, the difference between $H(W)$ and
+$H(W\mid Z)$ lies in $[0,H(Z)]$. This proves the entropy assertions.
+Conditional on $Z$, the coordinates are independent; data processing
+for the Markov chain $X_n,Z,Y_n$ gives
+$I(X_n:Y_n)\le H(Z)=\log2$. Finally,
+\[
+ \widehat\kappa(k,\ell)
+ =\tfrac12\widehat\nu(k)\one_{\{\ell=0\}}
+  +\tfrac12\one_{\{k=0\}}\widehat\nu(\ell).
+\]
+\end{proof}
+
+This example defeats an implication using only balanced block entropy
+rates and $I(X_n:Y_n)=o(n)$. It does not defeat an argument using uniform
+typical sets for an ergodic process. Indeed, $\sigma$ is not exact
+dimensional: its Cantor part has local dimension $d$, whereas its
+Lebesgue part has local dimension $1$, both on sets of positive
+$\sigma$-measure. The single number $h$ is the quantized entropy rate,
+not its almost-everywhere local dimension.
+
+\subsection{Independent singular factors with equal Fourier-energy exponents}
+
+The next example removes the mixture and gives independent singular
+factors. It makes no assertion about their pointwise dimensions.
+
+Fix an integer $q\ge4$ and a number $0<a<1$. Partition the positive
+integers, successively for $j=1,2,\ldots$, into an $x$ block of length
+$j^2$, an unused gap of length $j$, a $y$ block of length $j^2$, and
+another unused gap of length $j$. Let $S_x,S_y$ be the unions of the
+corresponding blocks. Then
+\begin{equation}\label{bu:alternating-density}
+ \#(S_i\cap[1,N])=\tfrac12N+O(N^{2/3}),\qquad i=x,y,
+\end{equation}
+and the distance between opposite-label indices tends to infinity when
+both indices tend to infinity.
+
+For $S=S_x$ or $S_y$, define the trigonometric Riesz product
+\begin{equation}\label{bu:riesz-definition}
+ p_{S,N}(t)=\prod_{n\in S\cap[1,N]}
+                  (1+a\cos(2\pi q^nt)),\qquad
+ d\nu_S=\lim_{N\to\infty}p_{S,N}(t)\,dt,
+\end{equation}
+where the limit is weak. Its existence and normalization are included
+in the proof below. Put $\lambda=\nu_{S_x}\otimes\nu_{S_y}$ and
+\[
+ \gamma=\frac{\log(1+a^2/2)}{2\log q}>0,\qquad
+ \mathcal C_\Lambda
+ =\{(k,\ell)\in\Z^2:k\ell<0,
+                  \ \Lambda^{-1}\le |k/\ell|\le\Lambda\},
+ \quad \Lambda>1.
+\]
+
+\begin{proposition}[Asymptotic exponents do not synchronize annuli]
+\label{bu:riesz-cones}
+Both $\nu_{S_x}$ and $\nu_{S_y}$ are singular probabilities, and both
+satisfy the same Fourier-energy asymptotic
+\begin{equation}\label{bu:riesz-energy}
+ \sum_{|k|\le R}|\widehat\nu_{S_i}(k)|^2
+       =R^{\gamma+o(1)}\qquad(R\to\infty).
+\end{equation}
+The coordinates of $\lambda$ are independent, so their quantized mutual
+information is zero at every scale. For every fixed $\Lambda>1$, however,
+only finitely many Fourier coefficients of $\lambda$ in
+$\mathcal C_\Lambda$ are nonzero. This conic regularity persists under
+every fixed smooth localization: for $b\in C^\infty(\mathbb T^2)$ and
+every $A>0$,
+\begin{equation}\label{bu:riesz-localized}
+ |\widehat{b\lambda}(k,\ell)|
+ \le C_{b,A,\Lambda}(1+|k|+|\ell|)^{-A},
+ \qquad (k,\ell)\in\mathcal C_\Lambda.
+\end{equation}
+The same assertions hold for fixed balanced cones in either same-sign
+quadrant.
+\end{proposition}
+
+\begin{proof}
+Finite sums $\sum_n\epsilon_nq^n$, with
+$\epsilon_n\in\{-1,0,1\}$, have unique representations. Indeed, for a
+nonzero difference of two representations, the highest nonzero term
+has magnitude at least $q^r$, whereas all lower terms together have
+magnitude at most $2\sum_{n<r}q^n<q^r$. Each $p_{S,N}$ is therefore
+nonnegative with integral one. Its Fourier coefficients stabilize at
+every fixed integer frequency: a nonzero sum with highest index $r$
+has magnitude between
+\begin{equation}\label{bu:riesz-leading-scale}
+ c_-q^r\le\left|\sum_n\epsilon_nq^n\right|\le c_+q^r,
+ \qquad c_-:=\frac{q-2}{q-1},\quad c_+:=\frac q{q-1}.
+\end{equation}
+Weak compactness and uniqueness of Fourier coefficients prove the
+weak limit. Its Fourier support consists of these finite sums with
+indices in $S$, and
+\begin{equation}\label{bu:riesz-coefficients}
+ \widehat\nu_S\!\left(\sum_{n\in S}\epsilon_nq^n\right)
+       =(a/2)^{\#\{n:\epsilon_n\ne0\}}.
+\end{equation}
+
+Summing the squared coefficients whose highest index is at most $N$
+gives exactly
+\[
+ \left(1+\frac{a^2}{2}\right)^{\#(S\cap[1,N])}.
+\]
+Equation~\eqref{bu:riesz-leading-scale} sandwiches the Fourier square
+sum over $|k|\le q^N$ between this expression with $N-1$ and with $N$.
+Equation~\eqref{bu:alternating-density} proves
+\eqref{bu:riesz-energy}, first for $R=q^N$ and then for all $R$ by
+monotonicity.
+
+For completeness, singularity follows directly from these coefficients.
+Enumerate $S=\{n_1<n_2<\cdots\}$. Under $\nu_S$, the functions
+$\cos(2\pi q^{n_j}t)$ have expectation $a/2$, variance at most one,
+and zero covariance for distinct indices, by
+\eqref{bu:riesz-coefficients}. Under Lebesgue measure their means are
+zero and their covariances also vanish. Chebyshev's inequality along
+the subsequence of $J^2$ summands, followed by Borel--Cantelli, gives
+almost-everywhere convergence of their averages to $a/2$ under $\nu_S$
+and to zero under Lebesgue measure. The boundedness of the summands
+fills the gaps between successive squares. These disjoint full-measure
+sets prove singularity.
+
+If $\widehat\lambda(k,\ell)\ne0$ with $k\ell\ne0$, the highest indices
+in the two representations belong respectively to $S_x,S_y$.
+For $(k,\ell)\in\mathcal C_\Lambda$, equation
+\eqref{bu:riesz-leading-scale} bounds the difference of these indices
+by a constant depending only on $q,\Lambda$. Their growing separation
+therefore leaves only finitely many such pairs of indices, and hence
+only finitely many such Fourier coefficients.
+
+Finally, fix a slightly wider balanced cone. Its intersection with
+the Fourier support is finite. For a sufficiently large lattice point
+$\zeta$ in the original cone, its distance from that support is at least
+$c_\Lambda|\zeta|$: a fixed angular neighborhood of the original cone
+lies in the wider cone. Since $|\widehat\lambda|\le1$,
+\[
+ |\widehat{b\lambda}(\zeta)|
+ \le\sum_{\xi\in\supp\widehat\lambda}
+                   |\widehat b(\zeta-\xi)|
+ \le\sum_{|\eta|\ge c_\Lambda|\zeta|}|\widehat b(\eta)|.
+\]
+Rapid decrease of the Fourier coefficients of $b$ proves
+\eqref{bu:riesz-localized}. The sign of the two coordinates did not
+enter the argument.
+\end{proof}
+
+The fixed-constant two-sided collision law in the reversible Gibbs
+argument in Note~18 gives a fixed annulus ratio carrying a definite
+power of Fourier energy at every sufficiently large scale. The weaker
+asymptotic~\eqref{bu:riesz-energy} does not do so: each factor has
+arbitrarily long gaps in its logarithmic frequency scales, and the two
+factors never synchronize in any fixed balanced cone at high frequency.
+Independence and equal limiting Fourier-energy exponents do not repair
+this loss. No equal Shannon entropy rate or exact pointwise dimension
+is claimed for the Riesz products here.
+
+\subsection{A stationary scale model restores a fixed cone}
+
+Within the preceding Riesz-product model there is a precise sufficient
+condition that excludes the alternating-block construction. It is a
+statement about stationarity of the frequency labels, not an assertion
+that a general geodesic current admits such labels.
+
+Let $(\omega_n)_{n\in\Z}$ be a stationary ergodic process with disjoint
+labels in $\{x,y,0\}$, and suppose
+\[
+ \rho_x:=\mathbb P(\omega_0=x)>0,\qquad
+ \rho_y:=\mathbb P(\omega_0=y)>0.
+\]
+For a realization $\omega$, set
+$S_i(\omega)=\{n\ge1:\omega_n=i\}$, and use the same fixed
+$q\ge4$ and $0<a<1$ for both Riesz products in
+\eqref{bu:riesz-definition}. Write
+\[
+ \lambda_\omega=\nu_{S_x(\omega)}\otimes\nu_{S_y(\omega)},\qquad
+ \gamma_i=\rho_i\frac{\log(1+a^2/2)}{\log q},\quad i=x,y.
+\]
+
+\begin{proposition}[Synchronization from a stationary label process]
+\label{bu:stationary-riesz}
+There is a finite $\Lambda>1$, depending on the law of the label process,
+$q$, and $a$, such that for almost every realization and every
+$0\le s<(\gamma_x+\gamma_y)/2$,
+\begin{equation}\label{bu:stationary-conic-divergence}
+ \sum_{(k,\ell)\in\mathcal C_\Lambda}
+       (1+k^2+\ell^2)^{-s}|\widehat\lambda_\omega(k,\ell)|^2
+       =+\infty.
+\end{equation}
+Both marginal Fourier energies are
+$R^{\gamma_i+o(1)}$. More precisely, there are fixed $0<c<C$ and a
+set of positive-density integers $n$, depending on the realization,
+such that
+\begin{equation}\label{bu:stationary-shell}
+ \sum_{\substack{(k,\ell)\in\mathcal C_\Lambda\\
+                   cq^n\le\sqrt{k^2+\ell^2}\le Cq^n}}
+       |\widehat\lambda_\omega(k,\ell)|^2
+ \ge q^{(\gamma_x+\gamma_y)n+o(n)}.
+\end{equation}
+No assertion is made at the threshold $s=(\gamma_x+\gamma_y)/2$.
+\end{proposition}
+
+\begin{proof}
+Ergodicity and the mean ergodic theorem give
+\[
+ \frac1N\sum_{j=1}^N
+       \mathbb P(\omega_0=x,\omega_j=y)
+       \longrightarrow\rho_x\rho_y>0.
+\]
+Choose a fixed positive lag $j_0$ for which this probability is positive.
+For almost every realization, Birkhoff's theorem gives a positive-density
+set of $n$ with $\omega_n=x$ and $\omega_{n+j_0}=y$, as well as
+\[
+ \#(S_i\cap[1,N])=\rho_iN+o(N),\qquad i=x,y.
+\]
+The Fourier-ball calculation in Proposition~\ref{bu:riesz-cones} gives
+the asserted marginal exponents.
+
+Put $b_0=a^2/2$ and $c_0=1+b_0$. At each selected $n$, the squared
+Fourier coefficients of the first factor whose highest active index is
+exactly $n$ sum to
+\[
+ b_0c_0^{\#(S_x\cap[1,n])-1}.
+\]
+The analogous sum for the second factor with highest index $n+j_0$ is
+$b_0c_0^{\#(S_y\cap[1,n+j_0])-1}$. Both sets of frequencies are
+symmetric about zero and exclude zero, so exactly half the product of
+these sums lies in the mixed-sign quadrants. By
+\eqref{bu:riesz-leading-scale}, it lies in one fixed balanced cone and
+one annulus with radii $cq^n,Cq^n$, for constants depending only on
+$q,j_0$. Its energy is
+\[
+ \tfrac12b_0^2
+ c_0^{\#(S_x\cap[1,n])+\#(S_y\cap[1,n+j_0])-2}
+       =q^{(\gamma_x+\gamma_y)n+o(n)},
+\]
+which proves \eqref{bu:stationary-shell}. The weighted contribution is
+at least a fixed constant times
+$q^{(\gamma_x+\gamma_y-2s)n+o(n)}$ along this set of $n$.
+It tends to infinity for the stated strict range of $s$, proving
+\eqref{bu:stationary-conic-divergence}.
+\end{proof}
+
+\status{A geometric proof must use additional structure beyond the
+entropy equalities in Proposition~\ref{bu:entropy-mixture-prop}, and
+beyond independence and common Fourier-energy exponents in
+Proposition~\ref{bu:riesz-cones}. Stationarity of suitable scale
+statistics supplies such an input in the specific model of
+Proposition~\ref{bu:stationary-riesz}. No realization of that model by
+surface endpoint laws, or applicable scale-stationarity theorem for
+general surface endpoint laws, has been established here. Global lattice
+invariance is not identified with that missing theorem.}
+
+\section{What the nonlinear phase does, and does not, currently provide}
+\label{bu:nonlinear}
+
+For a phase $\Theta(x,y)$, the nonlinear condition used by
+Cohen--Dyatlov is
+\begin{equation}\label{bu:nonlinear-condition}
+ \partial_x\partial_y\log|\partial_x\partial_y\Theta|\ne0.
+\end{equation}
+For $\Theta=w\log|x-y|$ with $w\ne0$,
+\[
+ \Theta_{xy}=\frac{w}{(x-y)^2},\qquad
+ \partial_x\partial_y\log|\Theta_{xy}|
+ =-\frac2{(x-y)^2},
+\]
+and the ratio of the second expression to the first is $-2/w$.
+Thus the logarithmic phase has the required local nonlinearity.
+
+Theorem~1.1 of \cite{CD2026NUP} also imposes quantitative branching
+and nonconcentration conditions. For two sets of the same
+Ahlfors--David dimension, its own discussion in Section~3.1.2 explains
+that the displayed regime is near dimension $1/2$; the theorem does not
+give a gain for every pair of dimensions below $1$ merely from
+\eqref{bu:nonlinear-condition}. No unrestricted QUE conclusion is
+inferred from it here.
+
+\begin{target}[A positive automorphic common-state construction]
+\label{bu:target}
+For an actual exceptional exact-eigenfunction sequence, construct a
+finite-dimensional space $\mathcal H_h$ and a single normalized state
+$\rho_{\mathbf t,h}$, together with sufficiently many parameter effects
+$E_{i,h}(t_i)$, such that:
+\begin{enumerate}
+\item $\dim\mathcal H_h\le Ch^{-\kappa}$ with one fixed $\kappa$;
+\item the actual averaged effects satisfy
+      $\int E_{i,h}\,dP_{i,h}\le C_i h^{\alpha_i}I$;
+\item the success probabilities have limits $p_i>0$ with
+      $\sum_i p_i\alpha_i>\kappa$;
+\item the actual parameter total correlation is $o(\log(1/h))$.
+\end{enumerate}
+All these objects must arise from the same automorphic eigenstate, with
+their norms, parameter laws, and moving cutoffs explicitly controlled.
+\end{target}
+
+Theorem~\ref{bu:multi-info} would rule out such an exceptional sequence.
+The FIO estimate and crossratio proposition explain a possible source
+of the exponents $\alpha_i$. They do not establish items (1)--(4).
+In particular, pulling different profiles back to one register can
+destroy the averaged-effect bound, and introducing independent tensor
+copies increases the dimension budget. Local crossing and the
+antiunitary model in Section~\ref{bu:local-crossing} show that global
+automorphy must enter this remaining step.
+
+\paragraph{Subsequent progress on the ambient state.}
+The positive boundary regularization proved in Note~20 gives
+$b_{\lambda,u}=\sqrt\lambda(D_\theta^2+\lambda^2)^{-1/2}T_{\lambda,u}$
+with mass bounded above and below and squared Fourier tail $O(A^{-1})$
+beyond $A\lambda$. Cutting off at $A_\lambda\lambda$, with
+$A_\lambda\to\infty$ and $\log A_\lambda=o(\log\lambda)$,
+and normalizing gives an actual state in one common space of dimension
+$\lambda^{1+o(1)}$, uniformly over exact eigenspace vectors. The
+trace-norm approximation error is $O(A_\lambda^{-1/2})$.
+Thus an ambient register is available with every fixed exponent
+$\kappa>1$, and with asymptotic logarithmic dimension exponent one.
+Compression preserves any averaged-effect bound already proved on the
+boundary space. This does not construct the parameter-dependent states
+or verify the simultaneous measurement requirements in items (2)--(4).
+
+Moreover, the lattice canonical transformations and the Knapp--Stein
+reality involution preserve or exchange the same two endpoint foliations,
+as proved in Note~20. Their conjugates alone do not produce additional
+transverse measurement foliations. Qualitative dimension of a limiting
+endpoint carrier supplies no concentration rate in neighborhoods of
+width $\lambda^{-1}$ and hence no smaller Fourier rank. These are
+specific remaining restrictions on the information approach, not a
+failure of the finite-dimensional inequalities.
+
+\section{Sparse boundary Fourier growth, entropy, and periodic components}
+\label{bu:sparse-Fourier}
+
+\status{The classical implications and their limit-first transfer are
+audited deductions from the positive current realization and the
+entropy--endpoint arguments of Note~18. The required quantum bound
+on the actual boundary autocorrelations remains unproved.}
+
+Let $\mu$ be an invariant probability on $SM$, let $\mathcal B\mu$
+be the positive globally weighted current of Note~18, and put
+\[
+ \sigma_\mu=(\pi_1)_*\mathcal B\mu,\qquad
+ S_\mu(N)=\sum_{|m|\le N}|\widehat\sigma_\mu(m)|^2,\qquad
+ d_\partial(\mu)=
+ \liminf_{N\to\infty}\frac{\log(1+S_\mu(N))}{\log N}.
+\]
+The current uses the squared endpoint-distance weight and the
+normalizations of Notes 18 and 20. Its mass is uniformly bounded
+above and below for invariant probabilities. In particular
+$0\le d_\partial(\mu)\le1$. This is a Fourier-energy growth exponent,
+not a pointwise dimension or a claim about Fourier decay.
+
+\begin{proposition}[Component entropy from a sparse growth exponent]
+\label{bu:sparse-entropy}
+For the ergodic decomposition $\mu=\int\eta\,d\tau(\eta)$,
+\[
+ \mathop{\rm ess\,inf}_{\eta\sim\tau}h_\eta
+       \ge1-d_\partial(\mu).
+\]
+In particular $d_\partial(\mu)=0$ implies $\mu=L$.
+\end{proposition}
+
+\begin{proof}
+Suppose a positive submeasure comes from components of entropy at
+most $h_0<1$. The entropy--endpoint argument of Note~18 supplies,
+in one fixed flowbox and after a positive-mass restriction, a
+forward endpoint set covered by at most
+$C_\epsilon e^{(h_0+\epsilon)T}$ intervals of length $Ce^{-T}$,
+for every sufficiently large $T$. The restriction can be chosen
+once for all these large times. The global positive current
+dominates this local submeasure by a fixed positive constant.
+
+For a positive circle measure with mass at least $m_0$ on a union
+of $J$ intervals of length $C/N$, smoothing by a positive Fejer
+kernel at frequency comparable to $N$ and applying Cauchy--Schwarz
+on enlarged intervals gives
+\[
+ \sum_{|m|\le C'N}|\widehat\sigma(m)|^2
+       \ge c\,m_0^2N/J.
+\]
+The kernel places a fixed positive proportion of each point mass
+inside such an enlargement. Thus, after changing fixed constants,
+\[
+ S_\mu(N)\ge c_\epsilon N^{1-h_0-\epsilon}
+ \quad\hbox{for every sufficiently large }N.
+\]
+This all-scale lower bound is why the liminf in the definition is
+sufficient. If a positive set of components had entropy less than
+$1-d_\partial(\mu)$, the displayed estimate would contradict that
+definition. Entropy one has the unique invariant probability $L$.
+\end{proof}
+
+\subsection{A uniform pressure version}
+
+Let $f$ be a real smooth centered observable, $L(f)=0$, and normalize
+pressure by $\mathcal P(0)=1$. For $\delta>0$, define
+\[
+ I_f(\delta)=
+ \sup_{t>0}\{t\delta-(\mathcal P(tf)-1)\}.
+\]
+For every $\beta<I_f(\delta)$ there are $c>0$ and $N_0$ such that
+\begin{equation}\label{bu:uniform-pressure-Fourier}
+ \mu(f)\ge\delta\quad\Longrightarrow\quad
+ S_\mu(N)\ge cN^\beta\quad(N\ge N_0),
+\end{equation}
+uniformly over invariant probabilities with the indicated bias.
+Only positive $\beta$ are useful. If this class of measures is
+empty, the assertion is vacuous.
+
+To verify the uniformity, choose $t>0$ and $a<\delta$ with
+$\beta<ta-\mathcal P(tf)+1$. Invariance gives the time-average event
+\[
+ \mu\left\{\frac1T\int_0^T f\circ G_s\,ds\ge a\right\}
+       \ge\frac{\delta-a}{\|f\|_\infty-a}.
+\]
+Choose Bowen-separated centers \emph{inside this event}. Each has
+weight at least $e^{taT}$, so the pressure partition bound controls
+their number by
+$C_\epsilon e^{(\mathcal P(tf)-ta+\epsilon)T}$.
+They cover the event by forward Bowen balls. A finite flowbox
+cover and positivity retain a uniform positive endpoint mass.
+The preceding Fejer estimate proves
+\eqref{bu:uniform-pressure-Fourier}. Choosing centers outside the
+event would not justify the weight lower bound.
+
+\subsection{Green energy and the exact order of quantum limits}
+
+Use probability area on $M$ and a real orthonormal scalar eigenbasis
+$\Delta\psi_m=E_m\psi_m$, with $\psi_0=1$. Define
+\[
+ D(\mu)=\sum_{m>0}\frac{|\mu(\psi_m)|^2}{E_m+2}.
+\]
+The entropy--Green estimate recorded in Note~18 gives
+$D(\mu)\le C_M(1-h_\mu)$. Since entropy is affine under ergodic
+decomposition, Proposition~\ref{bu:sparse-entropy} implies
+\begin{equation}\label{bu:sparse-Green}
+ D(\mu)\le C_M d_\partial(\mu).
+\end{equation}
+This is a classical estimate for invariant probabilities. Its
+quantum use requires the following order of limits.
+
+Let $V_M=\operatorname{area}(M)$ and let
+$b_{\lambda,u}=\sqrt\lambda(D^2+\lambda^2)^{-1/2}T_{\lambda,u}$
+be the unnormalized positive boundary vector of Note~20 for a
+unit exact eigenfunction. Set
+\[
+ c_{\lambda,u}(m)=\frac4{V_M}
+       \sum_{k\in\Z}b_{\lambda,u}(k+m)
+                         \overline{b_{\lambda,u}(k)},\qquad
+ M_N=\limsup_{\substack{\lambda\to\infty\\
+                         \lambda\ {\rm spectral}}}
+       \ \sup_{\substack{u\in\ker(\Delta-\lambda^2-1/4)\\
+                         \|u\|_2=1}}
+          \sum_{|m|\le N}|c_{\lambda,u}(m)|^2.
+\]
+The autocorrelations converge absolutely by Cauchy--Schwarz.
+The cutoff $N$ is fixed before taking the energy limsup.
+The factor $4/V_M$ makes the limiting coefficients exactly those
+of $\sigma_\mu$; omitting it would not change any growth exponent.
+The supremum is over the whole eigenspace, not a selected basis.
+
+Let $\mathcal Q$ be the compact set of all quantum limits from these
+full eigenspaces. Fixed-test boundary realization gives
+\[
+ M_N=\max_{\mu\in\mathcal Q}S_\mu(N).
+\]
+Indeed, a maximizing sequence at each fixed $N$ has a quantum-limit
+subsequence, and conversely every quantum limit is realized by such
+a subsequence. Define
+\[
+ d_*=\liminf_{N\to\infty}\frac{\log(1+M_N)}{\log N}.
+\]
+Then every quantum limit satisfies
+\begin{equation}\label{bu:sparse-quantum-conclusion}
+ d_\partial(\mu)\le d_*,\qquad
+ D(\mu)\le C_Md_*,\qquad
+ \mathop{\rm ess\,inf}h_\eta\ge1-d_*.
+\end{equation}
+In particular the unproved target
+\begin{equation}\label{bu:sparse-target}
+ M_{N_j}\le N_j^{o(1)}
+ \quad\hbox{along some unbounded sequence }N_j
+\end{equation}
+would prove QUE. It asks only for a sparse sequence of cutoffs.
+It does not assert an all-scale Sobolev bound or exchange $N$ with
+the high-energy limit. No convergence rate for the boundary
+realization at growing $N=N(\lambda)$ is being assumed.
+
+For exact eigenfunctions write
+$D(u)=\sum_{m>0}|\int\psi_m|u|^2\,dA|^2/(E_m+2)$.
+The separate uniform scalar-output tail estimate in Note~06 allows
+passage from fixed scalar coefficients to this full sum. Together
+with \eqref{bu:sparse-quantum-conclusion} it yields
+$\limsup_E\sup_{\|u\|=1,u\in\ker(\Delta-E)}D(u)\le C_Md_*$.
+Without that separate tail input, weak convergence alone would
+justify only finite scalar sums.
+
+The trivial estimate currently supplied by bounded boundary mass is
+$M_N=O(N)$. No subpower improvement for actual exact eigenstates has
+been obtained. The same sparse criterion works for the critical-log
+positive current of Note~22: its weight is locally positive, has
+finite global mass, and dominates the order-one weight up to a
+fixed factor. Its corresponding autocorrelations must again be
+taken at fixed $N$ before the energy limit.
+
+\subsection{The weaker Wiener target excludes precisely periodic mass}
+
+\begin{proposition}[Endpoint atoms and periodic components]
+\label{bu:Wiener-periodic}
+For an invariant probability $\mu$, the first marginal of its
+positive weighted current has an atom if and only if $\mu$ has a
+nonzero periodic-orbit component. Consequently
+\[
+ M_N=o(N)
+ \quad\Longleftrightarrow\quad
+ \text{no quantum limit has a nonzero periodic-orbit component}.
+\]
+This condition is weaker than the subpower target
+\eqref{bu:sparse-target}.
+\end{proposition}
+
+\begin{proof}
+An endpoint atom gives positive measure to a projected weak-stable
+leaf. This leaf is the quotient of the corresponding lifted leaf
+by the stabilizer of the endpoint. It is a standard Borel immersed
+leaf, so its finite invariant restriction may be pulled back.
+For a torsion-free cocompact group the stabilizer is trivial or
+cyclic hyperbolic. In the trivial case a real translation coordinate
+precludes a nonzero finite invariant measure. In the cyclic case
+coordinates may be chosen as $(v,t\bmod\ell)$ with flow
+$(v,t)\mapsto(e^{-s}v,t+s)$. Poincare recurrence forces $v=0$,
+the closed orbit. Conversely, each periodic component gives atoms
+at its lifted endpoints. Positivity and the strictly positive
+weight away from the diagonal preserve both implications.
+
+Wiener's formula for a finite positive circle measure is
+\[
+ \lim_{N\to\infty}\frac{S_\mu(N)}{2N+1}
+       =\sum_x\sigma_\mu(\{x\})^2.
+\]
+For the uniform statement use compactness of
+$\{\sigma_\mu:\mu\in\mathcal Q\}$. If every member is atomless,
+compactness implies uniform nonconcentration on short arcs.
+The normalized Dirichlet kernel is bounded by
+$\min(1,C/(N\,\dist(x,y)))$. Splitting its double integral into
+$\dist(x,y)<r$ and its complement proves
+$\sup_{\mu\in\mathcal Q}S_\mu(N)/N\to0$.
+Conversely one periodic component in one quantum limit gives a
+positive lower bound by Wiener's formula.
+\end{proof}
+
+The conclusion concerns positive periodic \emph{components}, not
+only quantum limits wholly supported on one orbit. Atomlessness
+alone supplies no rate and does not exclude singular nonperiodic
+endpoint marginals. The pressure and entropy estimates above are
+the stronger classical mechanisms needed for QUE.
+
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

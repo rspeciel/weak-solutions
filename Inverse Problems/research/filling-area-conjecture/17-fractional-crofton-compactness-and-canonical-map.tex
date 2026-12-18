@@ -1,0 +1,938 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Fractional Crofton Compactness and the Canonical First-Moment Map},
+  pdfauthor={},
+  pdfsubject={Weak compactness, exact convex duality, and a canonical Crofton synthesis for the filling area conjecture},
+  pdfkeywords={filling area, relative Pu, Crofton selection, Young measures, first moment, equivariant map}
+}
+
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Length}{\operatorname{Length}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\,d}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\RP}{\mathbb {RP}}
+\newcommand{\Sph}{\mathbb S}
+
+\title{Fractional Crofton Compactness and the Canonical First-Moment Map}
+\author{}
+\date{August 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note studies two steps in the projective-line route to
+Gromov's filling area conjecture.  First, for a fixed smooth equivariant
+degree-one map to the sphere, we prove that the set of incidence densities
+obtained by measurable fractional choices among one-sided pullback
+components is weakly compact in $L^2$.  The proof measurably enumerates the
+finite component fibers, extracts the component weights weak-* in
+$L^\infty$ by a diagonal argument, and, crucially, uses the full Crofton
+incidence measure to control the infinite enumeration tail.  It follows that the minimum selected
+traffic density exists.  We then prove the exact Fenchel dual formula and the
+self-consistent componentwise KKT condition for the selection problem of
+Note~14.  A separate trace lemma shows that the integral of an
+$L^2$ test function along almost every pullback component is well defined,
+independently of its area-a.e. representative.
+
+Second, we combine the canonical first moment of the antipodally tight
+distance profile with the antipodal quotient.  Composing the first-moment
+disk map with an explicit smooth radial parametrization of the hemisphere
+and doubling gives a canonical Lipschitz, equivariant, degree-one sphere map.
+It admits smooth neat hemisphere-factored equivariant approximations.  For
+every generic projective line, such an approximation has exactly one one-sided
+pullback component: it is the double of the unique inverse-image arc joining
+the two antipodal boundary points.  Thus fractional component selection
+disappears for this canonical subclass.
+
+A sufficiently small $L^2$ incidence density for the essential arcs would
+give the sharp bound.  Note~20 shows that the fixed smooth radial lift
+used here fails this test on the round hemisphere for every allowed
+smoothing sequence.  The traffic compactness theorem still applies to the
+square-root graph approximations of that note.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope, standing data, and proof status}
+
+Let $(X,h)$ be a closed oriented smooth Riemannian surface and let
+$\tau:X\to X$ be a fixed-point-free orientation-reversing isometry.  Let
+\begin{equation}\label{eq:F-equivariant}
+ F:X\longrightarrow\Sph^2,
+ \qquad F\circ\tau=-F,
+ \qquad \deg F=1,
+\end{equation}
+be smooth.  It descends to a map
+\(
+ \bar F:S=X/\langle\tau\rangle\to\RP^2
+\)
+of absolute degree one.  Denote by
+$\cL\simeq\RP^2$ the space of unoriented projective lines, equipped with its
+rotation-invariant probability measure $\nu$.  If $\ell\in\cL$, let
+$C_\ell\subset\Sph^2$ be the corresponding great circle.
+
+The preceding projective Crofton note proves the following inputs.  There is
+a full-measure open set $\cL_{\rm reg}$ of lines transverse to $\bar F$.
+For $\ell\in\cL_{\rm reg}$ the pullback
+$\bar F^{-1}(\ell)$ has a finite, nonempty, odd-cardinality set
+$\cO_\ell$ of one-sided components.  If $c\in\cO_\ell$, its lift
+$\widetilde c\subset X$ is a connected $\tau$-invariant smooth circle.  If
+$m(dF)$ is the mean elliptic radius of $dF$, then
+\begin{equation}\label{eq:full-Crofton}
+ \int_{\cL}\int_{F^{-1}(C_\ell)}u\dd s_h\dd\nu(\ell)
+ =\int_Xu B_F\dd A_h,
+ \qquad
+ B_F:=\frac12m(dF),
+\end{equation}
+for every nonnegative Borel function $u$.
+
+The fixed-map selection problem and the sharp filling estimate are
+distinct.  Compactness gives an optimal selector for each $F$.  The sharp
+bound would require control of the value of this minimum as well.
+
+\section{The measurable component bundle and fractional barycenters}
+\label{sec:bundle}
+
+For $c\in\cO_\ell$ write
+\begin{equation}\label{eq:component-measure}
+ \mu_{\ell,c}:=\mathcal H^1_h\llcorner\widetilde c.
+\end{equation}
+The component bundle is
+\begin{equation}\label{eq:component-bundle}
+ \cE_F
+ :=\{(\ell,c):\ell\in\cL_{\rm reg},\ c\in\cO_\ell\}.
+\end{equation}
+Locally over $\cL_{\rm reg}$, the proper-submersion theorem trivializes the
+full pullback family and its connected components.  One-sidedness is locally
+constant.  Consequently \eqref{eq:component-bundle} is a standard Borel
+space, the projection $p:\cE_F\to\cL_{\rm reg}$ is finite-to-one, and
+\begin{equation}\label{eq:measure-valued-Borel}
+ (\ell,c)\longmapsto\mu_{\ell,c}
+\end{equation}
+is Borel as a map into the finite Radon measures on $X$ with their weak
+topology.  It is continuous on every local component sheet.  We use the
+standard proper-submersion and standard-Borel selection theorems in this
+form; see \cite{Hirsch,Kechris}.
+
+\begin{definition}[Fractional selector and barycenter]
+\label{def:selector}
+A fractional selector is a Borel probability kernel
+\begin{equation}\label{eq:kernel}
+ \ell\longmapsto w_\ell\in\cP(\cO_\ell).
+\end{equation}
+Its selected incidence measure is
+\begin{equation}\label{eq:incidence-measure}
+ \Lambda_w
+ :=\int_{\cL_{\rm reg}}
+       \sum_{c\in\cO_\ell}w_\ell(c)\mu_{\ell,c}\dd\nu(\ell).
+\end{equation}
+Its density, when it exists, is denoted by $s_w$:
+\begin{equation}\label{eq:sw-def}
+ \Lambda_w=s_wA_h.
+\end{equation}
+Let
+\begin{equation}\label{eq:barycenter-set}
+ \cB_F:=\{s_w:w\text{ is a fractional selector}\}\subset L^2(X).
+\end{equation}
+\end{definition}
+
+The full Crofton measure gives much more than a uniform total-mass bound.
+
+\begin{lemma}[Uniform Crofton domination]
+\label{lem:domination}
+Every fractional selector has a density and
+\begin{equation}\label{eq:pointwise-domination}
+ 0\le s_w\le B_F=\frac12m(dF)
+ \qquad\text{almost everywhere on }X.
+\end{equation}
+In particular $\cB_F$ is bounded in $L^\infty(X)$ and in $L^2(X)$.
+\end{lemma}
+
+\begin{proof}
+For a fixed regular line, a convex combination of the chosen component
+measures is bounded by the sum of all component measures, hence by arclength
+on the full inverse image $F^{-1}(C_\ell)$.  Thus, for $u\ge0$,
+\[
+ \int_Xu\dd\Lambda_w
+ \le\int_{\cL}\int_{F^{-1}(C_\ell)}u\dd s_h\dd\nu(\ell)
+ =\int_XuB_F\dd A_h
+\]
+by \eqref{eq:full-Crofton}.  Radon--Nikodym gives
+\eqref{eq:pointwise-domination}.  Since $F$ is smooth and $X$ is compact,
+$B_F$ is bounded.
+\end{proof}
+
+\section{Weak closedness and compactness of the barycenter set}
+\label{sec:compactness}
+
+The missing point in the earlier formal dual was the following theorem.
+
+\begin{theorem}[Weak compactness of fractional Crofton barycenters]
+\label{thm:weak-compactness}
+For every fixed smooth equivariant map $F$ satisfying
+\eqref{eq:F-equivariant}, the set $\cB_F$ is nonempty, convex, and weakly
+compact in $L^2(X)$.  More generally, every sequence of fractional selectors
+$w_j$ has a subsequence and a fractional selector $w$ such that
+\begin{equation}\label{eq:weak-barycenter-convergence}
+ s_{w_j}\rightharpoonup s_w
+ \qquad\text{weakly in }L^2(X).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Nonemptiness follows from the measurable component selection already
+available over $\cL_{\rm reg}$, and convexity follows by mixing kernels.  We
+prove sequential weak compactness.
+
+\medskip
+\noindent
+\emph{Step 1: measurable enumeration and weak-* limits of the weights.}
+The Lusin--Novikov theorem applied to the finite-to-one Borel projection
+$p:\cE_F\to\cL_{\rm reg}$ gives a Borel enumeration
+\begin{equation}\label{eq:component-enumeration}
+ \cO_\ell=\{c_1(\ell),\ldots,c_{N(\ell)}(\ell)\},
+ \qquad 1\le N(\ell)<\infty,
+\end{equation}
+where $N$ is Borel and the sections $c_k$ are Borel on
+$\{N\ge k\}$.  Extend the $j$th kernel by
+\begin{equation}\label{eq:extended-weights}
+ w_{j,k}(\ell):=
+ \begin{cases}
+  w_{j,\ell}(c_k(\ell)),&N(\ell)\ge k,\\
+  0,&N(\ell)<k.
+ \end{cases}
+\end{equation}
+These functions lie in the unit ball of $L^\infty(\cL,\nu)$.  Since
+$L^1(\cL,\nu)$ is separable, a diagonal Banach--Alaoglu argument gives a
+subsequence and functions $w_k\in L^\infty$ such that
+\begin{equation}\label{eq:weights-weak-star}
+ w_{j,k}\overset{*}{\rightharpoonup}w_k
+ \quad\text{in }L^\infty(\cL,\nu)
+ \qquad(k\ge1).
+\end{equation}
+Positivity and the relation $w_{j,k}=0$ on $\{N<k\}$ pass to the limit.
+
+No probability mass escapes to $k=\infty$.  Indeed,
+\begin{equation}\label{eq:weight-tail}
+ 0\le\sum_{k>K}w_{j,k}(\ell)
+ \le\mathbf 1_{\{N>K\}}(\ell).
+\end{equation}
+For every fixed $K$, weak-* convergence gives
+\(
+ \sum_{k\le K}w_k\le1
+\)
+almost everywhere.  It also gives
+\[
+ \int_{\cL}\sum_{k\le K}w_k\dd\nu
+ =\lim_j\int_{\cL}\sum_{k\le K}w_{j,k}\dd\nu
+ \ge1-\nu\{N>K\}.
+\]
+Since $N<\infty$ almost everywhere, monotone convergence as
+$K\to\infty$ shows
+\begin{equation}\label{eq:limit-probability}
+ \sum_{k=1}^\infty w_k(\ell)=1
+ \quad\text{for almost every }\ell.
+\end{equation}
+Thus $w_\ell(c_k(\ell)):=w_k(\ell)$ defines a fractional selector.
+
+\medskip
+\noindent
+\emph{Step 2: passage to the barycenter.}
+Fix $u\in L^2(X)$.  With the almost-every-line trace convention proved in
+Lemma~\ref{lem:L2-traces} below, put
+\begin{equation}\label{eq:Iku}
+ I_k^u(\ell)
+ :=\mathbf 1_{\{N\ge k\}}(\ell)
+   \int_{\widetilde c_k(\ell)}u\dd s_h.
+\end{equation}
+Full Crofton domination gives
+\begin{equation}\label{eq:enumerated-trace-L1}
+ H_u(\ell):=\sum_{k=1}^{N(\ell)}|I_k^u(\ell)|\in L^1(\cL,\nu),
+ \qquad
+ \int_{\cL}H_u\dd\nu\le\int_X|u|B_F\dd A_h.
+\end{equation}
+For each fixed $k$, \eqref{eq:weights-weak-star} therefore gives
+\begin{equation}\label{eq:fixed-k-pass}
+ \int_{\cL}w_{j,k}I_k^u\dd\nu
+ \longrightarrow
+ \int_{\cL}w_kI_k^u\dd\nu.
+\end{equation}
+The infinite tail is uniformly negligible:
+\begin{equation}\label{eq:barycenter-tail}
+ \left|\int_{\cL}\sum_{k>K}w_{j,k}I_k^u\dd\nu\right|
+ \le\int_{\{N>K\}}H_u\dd\nu\longrightarrow0,
+\end{equation}
+and the same bound holds for the limiting weights.  Summing
+\eqref{eq:fixed-k-pass} and using \eqref{eq:barycenter-tail} yields
+\begin{equation}\label{eq:pairing-pass}
+ \langle u,s_{w_j}\rangle_{L^2}
+ \longrightarrow\langle u,s_w\rangle_{L^2}.
+\end{equation}
+This is exactly \eqref{eq:weak-barycenter-convergence}.  Weak sequential
+compactness and weak compactness agree in the Hilbert space $L^2(X)$.
+\end{proof}
+
+\begin{remark}[Where the proof would fail without Crofton domination]
+A compact-hyperspace proof would have to confront the fact that Hausdorff
+convergence of embedded circles does not control their lengths.  The
+enumeration proof avoids that false continuity assertion.  The tail
+\eqref{eq:barycenter-tail} is controlled by the \emph{full} inverse-image
+coarea function, and finiteness of every component fiber prevents probability
+mass from escaping to the infinite enumeration index.
+\end{remark}
+
+\section{The \texorpdfstring{$L^2$}{L2} trace convention, exact duality, and KKT}
+\label{sec:duality}
+
+At first sight, the expression
+\(
+ \int_{\widetilde c}u\dd s_h
+\)
+is not defined for an $L^2(X,A_h)$ equivalence class, because a curve has
+zero area.  Averaging over the Crofton family removes this ambiguity.
+
+\begin{lemma}[Almost-every-line traces of $L^2$ functions]
+\label{lem:L2-traces}
+Let $u\in L^2(X,A_h)$ and choose any Borel representative.  Then for
+$\nu$-almost every regular line all integrals
+\begin{equation}\label{eq:L2-component-integral}
+ I_u(\ell,c):=\int_{\widetilde c}u\dd s_h,
+ \qquad c\in\cO_\ell,
+\end{equation}
+are finite.  Their values are independent, for almost every line, of the
+chosen area-a.e. representative.  Moreover,
+\begin{equation}\label{eq:L2-trace-bound}
+ \int_{\cL}\sum_{c\in\cO_\ell}|I_u(\ell,c)|\dd\nu(\ell)
+ \le\int_X|u|B_F\dd A_h<\infty.
+\end{equation}
+The map $(\ell,c)\mapsto I_u(\ell,c)$ is Borel after modification on a
+$q$-null set for every admissible component kernel $q$.
+\end{lemma}
+
+\begin{proof}
+The sum over one-sided components is bounded by the integral over the full
+inverse image.  Apply \eqref{eq:full-Crofton} to $|u|$.  The right-hand side
+is finite because $B_F\in L^\infty$ and $L^2(X)\subset L^1(X)$ on the
+compact surface.  This proves finiteness and
+\eqref{eq:L2-trace-bound}.  If two representatives differ on an area-null
+set $N$, the Crofton formula applied to $\mathbf 1_N|u-v|$ shows that their
+full-curve integrals agree for almost every line, hence so do all component
+integrals.  Finally, the measure-valued map
+\eqref{eq:measure-valued-Borel} integrates bounded Borel functions
+measurably.  Truncation and positive/negative decomposition give the claim
+for $u$.
+\end{proof}
+
+Define the concave functional
+\begin{equation}\label{eq:Phi-def}
+ \Phi_F(u)
+ :=\int_{\cL}\min_{c\in\cO_\ell}I_u(\ell,c)\dd\nu(\ell),
+ \qquad u\in L^2(X).
+\end{equation}
+Lemma~\ref{lem:L2-traces} makes this an unambiguous finite quantity.  A
+measurable minimizer exists because the fiber is finite and the component
+integrals are Borel.  This fixed-incidence argument is compatible with the
+general modulus--probability-measure duality of
+Ambrosio--Di~Marino--Savar\'e \cite{ADMS}, but the proof below is a direct
+Hilbert-space projection argument tailored to the constrained component
+bundle.
+
+\begin{theorem}[Exact fractional-selection duality and KKT]
+\label{thm:exact-duality}
+There is a unique minimum-norm density
+\begin{equation}\label{eq:sstar}
+ s_*\in\cB_F,
+ \qquad
+ \|s_*\|_2=\min_{s\in\cB_F}\|s\|_2.
+\end{equation}
+It satisfies the exact dual formula
+\begin{equation}\label{eq:exact-dual}
+ \frac12\|s_*\|_2^2
+ =\sup_{u\in L^2(X)}
+ \left\{
+   \Phi_F(u)-\frac12\|u\|_2^2
+ \right\}.
+\end{equation}
+The supremum is attained uniquely at $u=s_*$.  If $w_*$ is any fractional
+selector with $s_{w_*}=s_*$, then for almost every line
+\begin{equation}\label{eq:KKT-support}
+ \supp w_{*,\ell}
+ \subset
+ \operatorname*{argmin}_{c\in\cO_\ell}
+ \int_{\widetilde c}s_*\dd s_h.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Weak compactness of $\cB_F$ and weak lower semicontinuity of the norm give a
+minimizer.  Strict convexity of the squared norm and convexity of $\cB_F$
+give uniqueness of its density.  The representing kernel need not be
+unique.
+
+For every $u\in L^2(X)$, fiberwise minimization and measurable selection
+give
+\begin{equation}\label{eq:linear-min}
+ \inf_{s\in\cB_F}\langle u,s\rangle_{L^2}
+ =\Phi_F(u).
+\end{equation}
+Indeed, the pairing with $s_w$ is the integral of the convex combinations of
+$I_u(\ell,c)$, and a measurable kernel concentrated on the fiberwise
+minimizers attains the right-hand side.
+
+The Hilbert-space projection condition for the point of $\cB_F$ closest to
+zero is
+\begin{equation}\label{eq:projection-condition}
+ \langle s_*,s-s_*\rangle\ge0
+ \qquad(s\in\cB_F).
+\end{equation}
+Therefore
+\begin{equation}\label{eq:Phi-sstar}
+ \Phi_F(s_*)=\inf_{s\in\cB_F}\langle s_*,s\rangle
+ =\|s_*\|_2^2.
+\end{equation}
+For arbitrary $u$ and $s\in\cB_F$, Fenchel's inequality gives
+\[
+ \Phi_F(u)-\frac12\|u\|_2^2
+ \le\langle u,s\rangle-\frac12\|u\|_2^2
+ \le\frac12\|s\|_2^2.
+\]
+Choose $s=s_*$ and then use $u=s_*$ together with
+\eqref{eq:Phi-sstar}; this proves \eqref{eq:exact-dual}.  The objective is
+strictly concave because it is the sum of the concave functional $\Phi_F$
+and $-\|u\|_2^2/2$, so the maximizer is unique.
+
+Finally, let $w_*$ represent $s_*$.  Equations
+\eqref{eq:linear-min} and \eqref{eq:Phi-sstar} imply
+\begin{align*}
+ 0
+ &=\langle s_*,s_{w_*}\rangle-\Phi_F(s_*)\\
+ &=\int_{\cL}\sum_{c\in\cO_\ell}w_{*,\ell}(c)
+ \left(
+  I_{s_*}(\ell,c)-\min_{c'\in\cO_\ell}I_{s_*}(\ell,c')
+ \right)\dd\nu(\ell).
+\end{align*}
+The integrand is nonnegative.  It therefore vanishes almost everywhere,
+which is exactly \eqref{eq:KKT-support}.
+\end{proof}
+
+\begin{corollary}[Attainment of the selected traffic energy]
+\label{cor:provisional-resolved}
+For every fixed smooth equivariant degree-one map, the fractional selected
+traffic energy
+\begin{equation}\label{eq:T-def}
+ \mathfrak T(F):=\frac14\min_{s\in\cB_F}\|s\|_2^2
+\end{equation}
+is attained, and its exact dual and KKT equations are
+\eqref{eq:exact-dual} and \eqref{eq:KKT-support}.  No additional continuum
+compactness assumption is needed.
+\end{corollary}
+
+\begin{remark}
+This is a structural theorem, not the sharp estimate
+$\|s_*\|_2^2\le\pi$.  Compactness prevents the optimizing selector from
+escaping through singular line parameters; it does not bound the value of
+the optimum.
+\end{remark}
+
+\section{The canonical first-moment disk map}
+\label{sec:first-moment}
+
+Return to an exactly normalized filling $(M,g)$ with boundary
+$\iota:C\to\partial M$, where $C=\mathbb R/2\pi\mathbb Z$.  For
+$\alpha\in C$, put
+\begin{equation}\label{eq:projected-profile}
+ \mathcal F_\alpha(p)
+ =\frac{\pi+d(p,\iota(\alpha))-d(p,\iota(\alpha+\pi))}{2}.
+\end{equation}
+The first-moment theorem of Note~13 gives the Lipschitz map
+\begin{equation}\label{eq:Xcal}
+ \cX(p)
+ :=\frac1\pi\int_Ce^{i\alpha}
+          \cos\bigl(\mathcal F_\alpha(p)\bigr)\dd\alpha
+ \in\overline{\mathbb D},
+ \qquad
+ \cX(\iota(s))=e^{is}.
+\end{equation}
+In particular $\cX:(M,\partial M)\to
+(\overline{\mathbb D},\Sph^1)$ has relative degree one.
+
+The usual orthogonal graph parametrization
+\(
+ z\mapsto(z,\sqrt{1-|z|^2})
+\)
+is not Lipschitz at the unit circle.  We instead use the smooth radial
+diffeomorphism
+\begin{equation}\label{eq:Phi}
+ \Phi(re^{is})
+ :=\left(\sin\frac{\pi r}{2}\cos s,
+          \sin\frac{\pi r}{2}\sin s,
+          \cos\frac{\pi r}{2}\right),
+ \qquad 0\le r\le1.
+\end{equation}
+At $r=0$ this is interpreted by its smooth Cartesian extension.  It maps the
+closed disk diffeomorphically onto the closed northern hemisphere and is the
+identity on the equator under the standard boundary identification.
+
+Let $\Sigma$ be the orientation double of the antipodal quotient.  A useful
+model is
+\begin{equation}\label{eq:double-model}
+ \Sigma
+ =\bigl(M_+\sqcup M_-\bigr)
+   \big/
+   \bigl((\iota(s),+)\sim(\iota(s+\pi),-)\bigr),
+\end{equation}
+with deck map $\tau(p,+)=(p,-)$.
+
+\begin{theorem}[Canonical Lipschitz equivariant double]
+\label{thm:canonical-double}
+Define $Y=\Phi\circ\cX:M\to\Sph^2_+$ and
+\begin{equation}\label{eq:Yhat}
+ \widehat Y(p,+)=Y(p),
+ \qquad
+ \widehat Y(p,-)=-Y(p).
+\end{equation}
+Then $\widehat Y:\Sigma\to\Sph^2$ is a globally Lipschitz map satisfying
+\begin{equation}\label{eq:Yhat-properties}
+ \widehat Y\circ\tau=-\widehat Y,
+ \qquad
+ \deg\widehat Y=1.
+\end{equation}
+It is determined by the canonical first moment \eqref{eq:Xcal} and the fixed
+radial parametrization \eqref{eq:Phi}.
+\end{theorem}
+
+\begin{proof}
+On the identified boundary points,
+\[
+ Y(\iota(s))=(\cos s,\sin s,0),
+ \qquad
+ -Y(\iota(s+\pi))=(\cos s,\sin s,0),
+\]
+so \eqref{eq:Yhat} is well defined and continuous.  It is Lipschitz on each
+half.  A shortest path between points in opposite halves may be divided at
+the seam; equality of the two boundary traces then gives a global Lipschitz
+bound.  Equivariance is immediate.
+
+The map $Y:(M,\partial M)\to(\Sph^2_+,\partial\Sph^2_+)$ has relative
+degree one because its boundary restriction has degree one.  A regular value
+in the open northern hemisphere has preimages only in $M_+$ under
+$\widehat Y$, with the same signed count.  Hence
+$\deg\widehat Y=1$.
+\end{proof}
+
+\begin{remark}[The exact regularity conclusion]
+Theorem~\ref{thm:canonical-double} proves Lipschitz regularity, not
+smoothness.  Distance functions and the first-moment map need not be smooth
+across cut loci.  Even if the map on each half were smooth up to the
+boundary, arbitrary normal jets would not automatically match under the
+twisted seam identification.  These are genuine regularity issues, but they
+can be removed by approximation without changing equivariance or degree.
+\end{remark}
+
+\section{Smooth hemisphere-factored approximation}
+\label{sec:smoothing}
+
+The following relative approximation keeps the additional fact that each
+half maps into a fixed hemisphere.  This is stronger than merely smoothing
+$\widehat Y$ equivariantly.
+
+\begin{proposition}[Smooth canonical approximants]
+\label{prop:smooth-approximants}
+There are smooth maps of pairs
+\begin{equation}\label{eq:Xj}
+ \cX_j:(M,\partial M)\longrightarrow
+ (\overline{\mathbb D},\Sph^1),
+ \qquad
+ \cX_j(\iota(s))=e^{is},
+\end{equation}
+such that $\cX_j\to\cX$ uniformly and in $W^{1,p}(M)$ for every finite
+$p$.  They may moreover be chosen neat in the sense that
+\begin{equation}\label{eq:neat-Xj}
+ \cX_j^{-1}(\Sph^1)=\partial M,
+ \qquad\text{equivalently}\qquad
+ (\Phi\circ\cX_j)^{-1}(\partial\Sph^2_+)=\partial M.
+\end{equation}
+They may be chosen so that $Y_j=\Phi\circ\cX_j$ has, in a shrinking
+product collar with inward coordinate $t\ge0$, the normal form
+\begin{equation}\label{eq:collar-normal-form}
+ Y_j(t,s)
+ =\bigl(\cos t\cos s,\cos t\sin s,\sin t\bigr).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:Fj}
+ F_j(p,+)=Y_j(p),
+ \qquad
+ F_j(p,-)=-Y_j(p)
+\end{equation}
+defines a smooth equivariant degree-one map
+$F_j:\Sigma\to\Sph^2$, and $F_j\to\widehat Y$ uniformly and in
+$W^{1,p}(\Sigma)$.
+\end{proposition}
+
+\begin{proof}
+The trace of $\cX$ is the smooth map $e^{is}$ and $\cX$ is Lipschitz.  On a
+collar of width $2\varepsilon_j$, replace it, using a cutoff and convex
+interpolation in the disk, by
+\begin{equation}\label{eq:radial-collar-X}
+ \cX_j(t,s)=\left(1-\frac{2t}{\pi}\right)e^{is}
+ \qquad(0\le t\le\varepsilon_j).
+\end{equation}
+The original map differs from its boundary trace by $O(t)$, so this
+modification tends to zero uniformly and in every finite $W^{1,p}$ norm as
+$\varepsilon_j\downarrow0$.  Smooth the remaining interior map relative to
+the inner edge of the collar.  Convexity of the disk preserves the target.
+After this smoothing, multiply away from the collar by a smooth radial
+factor which equals one on the displayed collar and is strictly less than
+one at every point outside it.  Choose the factor uniformly convergent to
+one, with its $C^1$ distance from one tending to zero (choose the contraction
+size after fixing its transition profile).  The collar formula already has
+norm strictly less than one for $t>0$;
+the radial factor makes the norm strictly less than one everywhere else in
+the interior.  Thus the resulting maps satisfy \eqref{eq:neat-Xj}, with the
+stated convergence.  Formula \eqref{eq:Phi} converts
+\eqref{eq:radial-collar-X} into \eqref{eq:collar-normal-form}.
+
+In a signed collar coordinate $r$ on the double, the two formulas in
+\eqref{eq:Fj} combine to
+\[
+ (r,s)\longmapsto
+ (\cos r\cos s,\cos r\sin s,\sin r),
+\]
+which is smooth across $r=0$.  Smoothness elsewhere is immediate.
+Equivariance and degree one follow as in Theorem~\ref{thm:canonical-double}.
+\end{proof}
+
+\begin{remark}
+The approximation is not asserted to preserve exact distance-profile
+identities pointwise.  It preserves the first-moment map in the limit,
+boundary degree, hemisphere factorization, equivariance, and the topological
+class.  Any estimate which is not stable under this approximation still
+requires an additional argument.
+\end{remark}
+
+\section{Hemisphere factorization makes the one-sided component unique}
+\label{sec:unique-component}
+
+The main topological simplification is independent of the special formula
+for $\cX$.
+
+\begin{theorem}[Unique crosscap component for neat hemisphere maps]
+\label{thm:unique-component}
+Let
+\begin{equation}\label{eq:Y-pair}
+ Y:(M,\partial M)\longrightarrow
+ (\Sph^2_+,\partial\Sph^2_+)
+\end{equation}
+be smooth and suppose $Y|_{\partial M}$ is the standard degree-one
+parametrization of the equator.  Assume in addition that $Y$ is neat:
+\begin{equation}\label{eq:Y-neat}
+ Y^{-1}(\partial\Sph^2_+)=\partial M.
+\end{equation}
+Double $Y$ by $-Y$ as in
+\eqref{eq:Fj}.  For almost every projective line $\ell\ne\partial\Sph^2_+$,
+the pullback on the quotient contains exactly one one-sided component.
+Its lift to the orientation double is obtained by doubling a unique embedded
+arc
+\begin{equation}\label{eq:essential-arc}
+ a_\ell\subset M
+\end{equation}
+joining the two antipodal points of $\partial M$ determined by $\ell$.
+Every other pullback component is a closed curve contained in
+$\operatorname{int}M$ and is two-sided in the quotient.
+\end{theorem}
+
+\begin{proof}
+The intersection
+\begin{equation}\label{eq:beta-line}
+ \beta_\ell:=C_\ell\cap\Sph^2_+
+\end{equation}
+is a properly embedded semicircle whose endpoints are antipodal points of
+the equator.  For almost every line, $Y$ is transverse to $\beta_\ell$ in
+the interior.  At the boundary, the standard boundary parametrization is
+automatically transverse to the two endpoints when
+$\ell\ne\partial\Sph^2_+$.  Neatness excludes any interior preimage of an
+endpoint.  Therefore
+$Y^{-1}(\beta_\ell)$ is a compact smooth one-manifold with boundary.  Since
+$Y|_{\partial M}$ parametrizes the equator once, the boundary of this
+one-manifold consists of exactly two points, the antipodal preimages of the
+endpoints of $\beta_\ell$.
+
+Every compact one-manifold component is a circle or an interval.  There are
+only two boundary points in total, so they are the endpoints of one and the
+same interval component $a_\ell$; all other components are interior circles.
+After antipodal identification of the boundary, the endpoints of
+$a_\ell$ are identified, and the resulting circle crosses the crosscap seam
+once.  It is therefore one-sided.  Interior circles stay inside the
+orientable part of the quotient and are two-sided.  Doubling the one-sided
+circle gives the asserted connected $\tau$-invariant lift.
+\end{proof}
+
+\begin{remark}[Why neatness is essential]
+The map-of-pairs condition alone does not imply
+\eqref{eq:Y-neat}: an interior point may map to the equator.  Such a point
+can be an additional preimage of an endpoint of $\beta_\ell$, or can produce
+a non-neat degeneracy of the pullback.  Hence the theorem is not valid under
+the map-of-pairs hypothesis alone.  Proposition~\ref{prop:smooth-approximants}
+supplies exactly the missing hypothesis for the canonical sequence.
+\end{remark}
+
+\begin{corollary}[No fractional choice for the canonical approximants]
+\label{cor:no-choice}
+For every smooth approximant $F_j$ in
+Proposition~\ref{prop:smooth-approximants}, the component set
+$\cO_\ell$ is a singleton for almost every line.  Hence $\cB_{F_j}$ is a
+singleton and the KKT equation of Theorem~\ref{thm:exact-duality} is
+automatic.  All nontrivial analytic content is in the size of the incidence
+density of the essential arcs \eqref{eq:essential-arc}.
+\end{corollary}
+
+\begin{remark}[Canonical pullback arcs in the first-moment disk]
+For $Y_j=\Phi\circ\cX_j$, put
+\begin{equation}\label{eq:disk-arc}
+ \gamma_\ell:=\Phi^{-1}(\beta_\ell)
+ \subset\overline{\mathbb D}.
+\end{equation}
+Then $a_{j,\ell}$ is the unique boundary-to-boundary component of
+$\cX_j^{-1}(\gamma_\ell)$.  Thus the selected curves are defined entirely
+from the first moment of the projected distance profiles.  The other
+components of $\cX_j^{-1}(\gamma_\ell)$ are interior cycles and are exactly
+the sheets discarded by crosscap selection.
+\end{remark}
+
+\section{Essential arcs and the failure of cycle payment for the fixed lift}
+\label{sec:cycle-payment}
+
+For a smooth neat hemisphere-factored map $Y_j$, define the essential-arc density
+$a_j$ on $M$ by
+\begin{equation}\label{eq:aj-density}
+ \int_Mu a_j\dd A_g
+ :=\int_{\cL}\int_{a_{j,\ell}}u\dd s_g\dd\nu(\ell).
+\end{equation}
+Restricting the selected-circle incidence on the double to either copy of
+$M$ gives $a_j$.  Hence, if $s_j$ is the selected density on $\Sigma$,
+\begin{equation}\label{eq:norm-double}
+ \|s_j\|_{L^2(\Sigma)}^2
+ =2\|a_j\|_{L^2(M)}^2.
+\end{equation}
+The sharp crosscap selection target becomes
+\begin{equation}\label{eq:canonical-target}
+ \|a_j\|_{L^2(M)}^2\le\frac\pi2.
+\end{equation}
+
+There is an exact way to isolate the gain which selection must provide.  Put
+\begin{equation}\label{eq:bj-rj}
+ b_j:=\frac12m(dY_j),
+ \qquad
+ r_j:=b_j-a_j.
+\end{equation}
+The full Crofton formula and Theorem~\ref{thm:unique-component} show that
+$r_j\ge0$ is precisely the averaged incidence density of all interior
+pullback cycles.  In particular
+\begin{equation}\label{eq:cycle-decomposition}
+ 0\le a_j\le b_j,
+ \qquad
+ \|a_j\|_2^2
+ =\|b_j\|_2^2-\int_Mr_j(2b_j-r_j)\dd A_g.
+\end{equation}
+If
+\begin{equation}\label{eq:Cj}
+ \cC(F_j):=\int_\Sigma m(dF_j)^2\dd A
+\end{equation}
+is the full elliptic-perimeter energy, symmetry gives
+\begin{equation}\label{eq:C-b}
+ \cC(F_j)=8\|b_j\|_{L^2(M)}^2.
+\end{equation}
+The degree inequality gives $\cC(F_j)\ge4\pi$.  Combining
+\eqref{eq:canonical-target}--\eqref{eq:C-b} yields the following exact
+reformulation.
+
+\begin{remark}[Failed estimate for the fixed lift]
+The proposed asymptotic estimate for a sequence of smooth first-moment
+approximants was
+\begin{equation}\label{eq:cycle-payment}
+ \int_Mr_j(2b_j-r_j)\dd A_g
+ \ge\frac{\cC(F_j)-4\pi}{8}+o(1).
+\end{equation}
+This gives $\limsup_j\|a_j\|_2^2\le\pi/2$.  Conversely, the weaker sufficient
+condition $\liminf_j\|a_j\|_2^2\le\pi/2$ gives
+\eqref{eq:cycle-payment} after passing to a subsequence and changing the
+$o(1)$ term.
+\end{remark}
+
+The left side is the exact $L^2$ gain from deleting all closed pullback
+cycles; the right side is the entire excess of the unselected Crofton energy
+above its spherical value.  This formulation distinguishes two issues that
+the crude estimate $a_j\le b_j$ merges:
+\begin{enumerate}
+\item negative-Jacobian or multiple-sheet excess, which should be visible in
+the interior cycles;
+\item anisotropy or backtracking on the unique essential arc, which need not
+be removed by deleting cycles.
+\end{enumerate}
+Note~20 gives an example of the second phenomenon.  On the round
+hemisphere the map obtained with \eqref{eq:Phi} has strictly positive
+anisotropy excess.  For every smoothing sequence of
+Proposition~\ref{prop:smooth-approximants}, $r_j\to0$ in $L^2$ and the
+right side of \eqref{eq:cycle-payment} has a strictly positive limit.
+All moment defects $E_n=Z_n-Z_1^n$ vanish there.  Thus corrections built
+to vanish on the hemispherical locus cannot pay this excess.
+
+\section{Stability of the path plan under canonical smoothing}
+\label{sec:path-stability}
+
+Connected components of level sets are not stable under uniform or Sobolev
+convergence of maps.  Fortunately, the filling implication only needs a
+limit of the resulting path plans, not a limiting component decomposition.
+
+\begin{theorem}[Traffic compactness for smooth canonical approximants]
+\label{thm:traffic-stability}
+Let $F_j$ be any sequence of smooth neat hemisphere-factored equivariant maps
+on the fixed double $(\Sigma,h,\tau)$, in the sense of
+\eqref{eq:Y-neat}.  For almost every line, take the unique
+one-sided lifted circle, choose a uniformly distributed basepoint and one of
+the two orientations, and traverse half of the circle.  Let $\Pi_j$ be the
+resulting probability plan on constant-speed paths from $x$ to $\tau x$, and
+let $s_j$ be the selected-circle incidence density, so the traffic density is
+$g_j=s_j/2$.
+
+If
+\begin{equation}\label{eq:sj-bounded}
+ \sup_j\|s_j\|_{L^2(\Sigma)}<\infty,
+\end{equation}
+then, after passage to a subsequence, there are
+$s\in L^2(\Sigma)$ with $s\ge0$ almost everywhere and a probability plan
+$\Pi$ on deck-displacing
+rectifiable paths such that
+\begin{equation}\label{eq:sj-weak}
+ s_j\rightharpoonup s\quad\text{in }L^2,
+ \qquad
+ \eta_\Pi\le\frac12sA_h.
+\end{equation}
+In particular $\Pi$ has a traffic density $g_\Pi$ satisfying
+\begin{equation}\label{eq:limit-traffic-bound}
+ 0\le g_\Pi\le\frac12s,
+ \qquad
+ \|g_\Pi\|_2^2
+ \le\frac14\|s\|_2^2
+ \le\frac14\liminf_j\|s_j\|_2^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Weak $L^2$ compactness gives the first convergence in
+\eqref{eq:sj-weak}.  Since every incidence density $s_j$ is nonnegative and
+the positive cone of $L^2$ is weakly closed, $s\ge0$ almost everywhere.  The
+expected length under $\Pi_j$ is
+\begin{equation}\label{eq:expected-length}
+ \int\Length(\gamma)\dd\Pi_j(\gamma)
+ =\int_\Sigma g_j\dd A_h
+ \le\frac12\Area(\Sigma)^{1/2}\|s_j\|_2.
+\end{equation}
+Thus these expectations are uniformly bounded.  Constant-speed paths of
+length at most $R$ form an equicontinuous compact subset of
+$C([0,1],\Sigma)$.  Markov's inequality applied to
+\eqref{eq:expected-length} proves tightness of the plans.  Let
+$\Pi_j\rightharpoonup\Pi$.  The closed endpoint condition passes to the
+limit, and lower semicontinuity of length shows that $\Pi$ is concentrated
+on rectifiable deck-displacing paths.
+
+For every nonnegative continuous $u$ on $\Sigma$, weighted arclength
+\(
+ \gamma\mapsto\int_\gamma u\dd s_h
+\)
+is lower semicontinuous under uniform convergence.  Portmanteau and weak
+$L^2$ convergence therefore give, using that continuous $u$ belongs to
+$L^2(\Sigma)$,
+\[
+ \int\int_\gamma u\dd s_h\dd\Pi(\gamma)
+ \le\liminf_j\int_\Sigma ug_j\dd A_h
+ =\lim_j\frac12\int_\Sigma us_j\dd A_h
+ =\frac12\int_\Sigma us\dd A_h.
+\]
+This is the measure domination in \eqref{eq:sj-weak}.  Radon--Nikodym and
+weak lower semicontinuity of the $L^2$ norm give
+\eqref{eq:limit-traffic-bound}.
+\end{proof}
+
+\begin{corollary}[Canonical essential-arc closure criterion]
+\label{cor:canonical-closing}
+For an exactly normalized filling, suppose the smooth canonical approximants
+of Proposition~\ref{prop:smooth-approximants} can be chosen so that
+\begin{equation}\label{eq:liminf-canonical}
+ \liminf_{j\to\infty}\|a_j\|_{L^2(M)}^2\le\frac\pi2.
+\end{equation}
+Then its orientation double carries a deck-displacing probability plan with
+$L^2$ traffic at most $\pi/4$.  Consequently the relative Pu displacement
+inequality holds for this filling.
+\end{corollary}
+
+\begin{proof}
+Equations \eqref{eq:norm-double} and \eqref{eq:liminf-canonical} give
+$\liminf\|s_j\|_2^2\le\pi$.  Apply
+Theorem~\ref{thm:traffic-stability}.  The elementary $L^2$ traffic criterion
+then gives
+\(
+ \ell_\tau^2\le(\pi/4)\Area(\Sigma)
+\),
+which is exactly the required relative Pu inequality on the orientation
+double.
+\end{proof}
+
+\begin{remark}[Scope of the criterion]
+The hypothesis of Corollary~\ref{cor:canonical-closing} fails for the round
+model with the fixed lift.  Theorem~\ref{thm:traffic-stability} only uses
+control of the incidence densities.  In Note~20 one instead regularizes the
+composite square-root graph with quadratic contact at the boundary.  For
+those approximants the sharp estimate is open even with the argument
+restricted to putative positive-deficit counterexamples.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{ADMS}
+L.~Ambrosio, S.~Di Marino, and G.~Savar\'e,
+``On the duality between $p$-modulus and probability measures,''
+\emph{J. Eur. Math. Soc.} \textbf{17} (2015), 1817--1853.
+
+\bibitem{Hirsch}
+M.~W. Hirsch,
+\emph{Differential Topology},
+Springer, New York, 1976.
+
+\bibitem{Kechris}
+A.~S. Kechris,
+\emph{Classical Descriptive Set Theory},
+Springer, New York, 1995.
+
+\end{thebibliography}
+
+\end{document}

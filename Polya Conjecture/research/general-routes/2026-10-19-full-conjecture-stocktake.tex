@@ -1,0 +1,564 @@
+% Created: 2026-10-19
+% Edited: 2026-11-19, 2026-12-15
+% Merged from: RESULT.md; INTEGRATION.md; annular_reserves_and_small_satellites.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\D}{\mathbb D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\title{Annular counting reserves and additional circular holes}
+\author{}
+\date{19 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{03A0}{\ensuremath{\Pi}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2016}{\ensuremath{\|}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{{}^{\prime}}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_{\mathrm{0}}}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_{\mathrm{2}}}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{1D53B}{\ensuremath{\mathbb{D}}}
+}\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The verified retained-phase estimates for eccentric circular annuli imply
+quantitative counting deficits at every occupied energy in a thin regime,
+and uniformly at sufficiently high frequency for all annuli. Dirichlet
+bracketing then pays for arbitrarily many additional circular holes with
+small total radius. An explicit consequence is strict P\'olya for an outer
+unit disk with one hole of radius at least $399/400$ and additional holes
+of total radius at most $1/10$. This eliminates zero-area degeneration at
+every fixed finite hole bound. Using the strict simply connected theorem
+at tangent limits gives a further, non-effective uniform small-satellite
+theorem for arbitrary eccentric annuli. These are deductions from stated
+existing inputs; the unrestricted conjecture remains open.
+\end{abstract}
+
+\section{Conventions and imported estimates}
+
+For a bounded open planar set $U$, let
+\[
+ N_U(E)=\#\{j:\lambda_j(U)\le E\},\qquad
+ d_U(E)=\frac{|U|E}{4\pi}-N_U(E).
+\]
+The spectrum is the Friedrichs Dirichlet spectrum, with multiplicities.
+All counts in this note are inclusive. Strict positivity of $d_U(E)$
+for every $E>0$ implies $|U|\lambda_j(U)>4\pi j$ for every rank.
+
+Normalize the outer radius to one, and put
+\[
+ G_{r,a}=\D\setminus\overline{B(ae_1,r)},\qquad
+ 0<r<1,\quad 0\le a<1-r.
+\]
+At frequency $t>0$, write $\mu=rt$, $x=at$, $\delta=t-\mu$.
+The following are inputs from the eccentric proof and its complete
+19 October verification \cite{Ecc,Audit}. They are stated here with the
+full hypotheses needed below. Their finite certificates are not rerun
+in this note.
+
+\begin{enumerate}
+\item The absolute radial bound is
+\begin{equation}\label{eq:radial}
+ \lambda_1(G_{r,a})\ge\frac{\pi^2}{4(1-r)^2}-\frac1{4r^2}.
+\end{equation}
+\item There is a differentiable continuous phase sum $\B$, and a
+nonnegative squared Hilbert--Schmidt quantity $H(t,\mu,x)$, such that
+at every positive frequency, including spectral endpoints,
+\begin{equation}\label{eq:retained}
+ N_{G_{r,a}}(t^2)\le\B(t)-\B(\mu)-\frac{H(t,\mu,x)}{3\pi}.
+\end{equation}
+One has $\B'(s)\le s/2+3/5$ for every $s\ge1$.
+\item For the circular phase correlations $L_\ell$,
+\begin{equation}\label{eq:weights}
+ H(t,\mu,x)=\sum_{\ell\in\mathbb Z}J_\ell(x)^2L_\ell(t,\mu)
+ \ge\inf_{\ell\in\mathbb Z}L_\ell(t,\mu).
+\end{equation}
+The full integer angular multiplicity is included. For $\ell\ne0$,
+\begin{equation}\label{eq:nonzero}
+ L_\ell(t,\mu)\ge\frac65t-25\quad(t\ge500,\ \mu>0).
+\end{equation}
+For $t\ge200$ and $3/2\le\delta\le t/4$,
+\begin{equation}\label{eq:zero}
+ L_0(t,t-\delta)\ge\frac{27}{20}t+5.
+\end{equation}
+For $t\ge1000$, $t/2\le\mu\le4t/5$ and every integer $\ell$,
+\begin{equation}\label{eq:macro}
+ L_\ell(t,\mu)-\frac{9\pi}{5}(t-\mu)>\frac9{20}t.
+\end{equation}
+\item Write $D(t)=N_{\D}(t^2)$ and
+$E_D(t)=D(t)-t^2/4+t/2$. Then
+\begin{equation}\label{eq:disk-envelopes}
+ E_D(t)\le\frac4{25}t\quad(t\ge1000),\qquad
+ E_D(s)\ge-\frac4{25}s-1\quad(s\ge0).
+\end{equation}
+\end{enumerate}
+
+For clarity, the original circular phases are
+$c_m(s)=(Y_m(s)-iJ_m(s))/(Y_m(s)+iJ_m(s))$ and
+$L_\ell(t,\mu)=\sum_{m\in\mathbb Z}|c_m(t)-c_{m-\ell}(\mu)|^2$.
+The estimates above apply at arbitrary energies; none requires
+$(t^2-\mu^2)/4$ to be an integer.
+
+One additional disk input is
+\begin{equation}\label{eq:disk-deficit}
+ d_{\D}(s^2)<s\qquad(s>0).
+\end{equation}
+An elementary proof from the Bessel phase enclosure, including a
+low-frequency trial-space argument, is given in Appendix A of
+\cite{HoleCount}. The relevant external phase and inclusive counting
+inputs are \cite[Theorem 1.4 and Corollary 1.7]{FLPS}.
+
+Whenever $t\ge\mu\ge1$, integration in \eqref{eq:retained} gives
+\begin{equation}\label{eq:reserve}
+ d_{G_{r,a}}(t^2)\ge\frac{H(t,\mu,x)}{3\pi}-\frac35(t-\mu).
+\end{equation}
+This follows because $|G_{r,a}|t^2/(4\pi)=(t^2-\mu^2)/4$.
+
+\section{An explicit reserve for thin annuli}
+
+\begin{lemma}\label{lem:thin}
+Let $h=1-r\le1/400$. At every occupied energy,
+\begin{equation}\label{eq:thin}
+ N_{G_{r,a}}(t^2)>0\quad\Longrightarrow\quad
+ d_{G_{r,a}}(t^2)>\frac{t}{10},
+\end{equation}
+uniformly in $0\le a<h$.
+\end{lemma}
+\begin{proof}
+Occupation and \eqref{eq:radial} imply
+\[
+ (ht)^2\ge\frac{\pi^2}{4}-\frac{h^2}{4r^2}
+ \ge\frac{\pi^2}{4}-\frac1{4\cdot399^2}>\frac94.
+\]
+The last inequality follows already from $\pi>25/8$.
+Thus $\delta=ht>3/2$, $t>600$, $\mu=rt>1$, and
+$\delta\le t/400<t/4$. Both \eqref{eq:nonzero} and
+\eqref{eq:zero} apply, so
+\[
+ H(t,\mu,x)\ge\frac65t-25>\frac{23}{20}t.
+\]
+Using \eqref{eq:reserve} and $\pi<10/3$ yields the convenient rational bound
+\[
+ d_{G_{r,a}}(t^2)>
+ \left(\frac{23}{200}-\frac3{2000}\right)t
+ =\frac{227}{2000}t>\frac{t}{10}.
+\]
+The occupation hypothesis is essential at small frequencies; a uniform
+linear lower bound is not asserted below the first eigenvalue.
+\end{proof}
+
+\begin{theorem}[One large hole and small additional holes]\label{thm:thin}
+Let $G=G_{1-h,a}$ with $0<h\le1/400$ and $0\le a<h$. Remove any
+finite collection of pairwise disjoint closed disks compactly contained
+in $G$, with positive radii $s_i$ satisfying
+\[
+ \sum_i s_i\le\frac1{10}.
+\]
+Then $\Omega=G\setminus\bigcup_i\overline{B_i}$ satisfies
+$|\Omega|\lambda_j(\Omega)>4\pi j$ for every $j\ge1$.
+There is no bound on the number of additional disks.
+\end{theorem}
+\begin{proof}
+The zero extensions of $H_0^1(\Omega)$ and $H_0^1(B_i)$ form an
+orthogonal direct-sum subspace of $H_0^1(G)$. Hence min--max gives
+\begin{equation}\label{eq:bracket}
+ N_\Omega(t^2)+\sum_iN_{B_i}(t^2)\le N_G(t^2).
+\end{equation}
+Area additivity and scaling imply
+\begin{equation}\label{eq:pay}
+ d_\Omega(t^2)\ge d_G(t^2)-\sum_i d_{\D}(s_i^2t^2).
+\end{equation}
+If $N_G(t^2)=0$, then $N_\Omega(t^2)=0$ and $d_\Omega(t^2)>0$.
+Otherwise Lemma~\ref{lem:thin} and \eqref{eq:disk-deficit} give
+\[
+ d_\Omega(t^2)>\frac t{10}-t\sum_i s_i\ge0.
+\]
+The empty additional collection follows directly from the lemma and
+the unoccupied case. All comparisons include spectral endpoints.
+\end{proof}
+
+\begin{corollary}[Bounded-hole thin degeneration]\label{cor:thin}
+For a unit outer disk with $m\ge2$ strictly interior, pairwise disjoint
+closed circular holes, let the largest radius be $1-h$. Strict P\'olya
+holds at every rank if
+\[
+ h\le\min\left\{\frac1{400},\frac1{10(m-1)}\right\}.
+\]
+For each fixed finite $M$, a sequence of such counterexamples with at
+most $M$ holes cannot have area tending to zero.
+\end{corollary}
+\begin{proof}
+If $c$ is the center of the largest hole, $|c|\le h$.
+For another hole of radius $s$ and center $b$, containment and
+disjointness imply
+\[
+ 1-h+s\le|b-c|\le |b|+|c|\le1-s+h,
+\]
+so $s\le h$. Theorem~\ref{thm:thin} applies.
+
+For the last assertion, take a convergent subsequence of the finitely
+many centers and radii, padding by zero radii if necessary. If the area
+tends to zero, the limiting finite disk packing fills the unit disk in
+measure. Unless one disk is the entire unit disk, a positive-radius disk
+has an arc inside the unit disk away from the finitely many contact
+points with other circles. A small neighborhood on the exterior side
+of that arc then has positive uncovered area, a contradiction. Thus the
+largest radius tends to one, and the explicit first assertion eventually
+excludes every member of the sequence. The zero- and one-hole cases are
+already covered by the disk and verified eccentric theorems.
+\end{proof}
+
+\section{A reserve at high frequency for every eccentric annulus}
+
+\begin{proposition}\label{prop:high}
+For every $0<r<1$, $0\le a<1-r$ and $t\ge1000$,
+\[
+ N_{G_{r,a}}(t^2)>0\quad\Longrightarrow\quad
+ d_{G_{r,a}}(t^2)>\frac{t}{250}.
+\]
+\end{proposition}
+\begin{proof}
+There are three regimes.
+If $r\le1/2$, disk bracketing gives
+$N_G(t^2)\le D(t)-D(\mu)$. By \eqref{eq:disk-envelopes},
+\[
+ d_G(t^2)\ge\frac{17}{50}t-\frac{33}{50}\mu-1
+ \ge\frac{t}{100}-1\ge\frac{9t}{1000}>\frac{t}{250}.
+\]
+If $1/2\le r\le4/5$, use \eqref{eq:macro}, \eqref{eq:weights}
+and \eqref{eq:reserve} to obtain
+$d_G(t^2)>3t/(20\pi)>t/250$.
+
+Finally let $r\ge4/5$, so $\mu\ge800$ and $\delta\le t/5$.
+If $\delta\le3/2$, then
+\[
+ \delta^2\left(1+\frac1{4\mu^2}\right)
+ \le\frac94\left(1+\frac1{4\cdot800^2}\right)<\frac{\pi^2}{4},
+\]
+and \eqref{eq:radial} gives $\lambda_1(G)>t^2$, contrary to
+occupation. Thus $\delta>3/2$, and the two correlation estimates give
+$H\ge6t/5-25$. Therefore
+\[
+ \frac{d_G(t^2)}t\ge\frac2{5\pi}-\frac3{25}-\frac{25}{3\pi t}
+ >\frac7{55}-\frac3{25}-\frac{25}{9000}
+ =\frac1{250}+\frac{49}{99000}>\frac1{250}.
+\]
+Here $\pi<22/7$, $\pi>3$, and $t\ge1000$ suffice.
+\end{proof}
+
+\section{A non-effective uniform small-satellite theorem}
+
+This section additionally uses strict P\'olya for every bounded simply
+connected planar domain \cite[Theorem 1.2]{TW}, and fixed-rank spectral
+continuity for finite circular configurations through tangencies and
+vanishing disks \cite[Section 3]{Contacts}. It does not invoke a
+parameter-uniform Weyl theorem. At zero radius a point is omitted as a
+set of zero $H^1$ capacity. At internal tangency the positive-area
+crescent is simply connected, so the irregular-boundary scope of
+\cite{TW} is relevant.
+
+\begin{theorem}\label{thm:uniform}
+There exists an absolute $c_*>0$ such that for every strictly contained
+eccentric circular annulus of outer radius one,
+\[
+ N_G(t^2)>0\quad\Longrightarrow\quad d_G(t^2)>c_*t.
+\]
+Consequently strict P\'olya holds after removing any finite collection
+of additional disjoint closed interior disks whose total radius is at
+most $c_*$. The constant is not numerically evaluated here.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:high} handles $t\ge1000$. Consider $t\le1000$.
+Occupation excludes $r\ge999/1000$ by \eqref{eq:radial}: throughout
+that range its right side is greater than $10^6$. Disk containment also
+excludes $t\le1$.
+
+Consider the compact parameter box
+\[
+ 0\le r\le999/1000,\qquad 0\le a\le1-r,\qquad1\le t\le1000,
+\]
+including tangent and zero-radius limiting domains. Fixed-rank spectral
+continuity makes the occupied subset $\lambda_1(G_{r,a})\le t^2$
+closed. All counts in this box are bounded by $N_\D(10^6)$.
+Consequently the inclusive counting function, a finite sum of indicators
+of closed conditions $\lambda_j(G_{r,a})\le t^2$, is upper
+semicontinuous. Thus $d_{G_{r,a}}(t^2)/t$ is lower semicontinuous.
+
+This function is positive everywhere on the occupied subset: use the
+verified strict eccentric theorem at separated parameters, the strict
+disk theorem when $r=0$, and \cite{TW} at tangency. It therefore has a
+positive minimum $c_{\rm low}$. Set
+$c_*=\tfrac12\min\{c_{\rm low},1/250\}$. This proves the first
+claim. Equation~\eqref{eq:pay} and \eqref{eq:disk-deficit}, with the
+unoccupied case treated separately, prove the second.
+\end{proof}
+
+\begin{remark}[Limits and next problem]
+The explicit thin theorem is a corollary of the verified annular
+estimates and disk deficit bound; its new proof involves no further
+parameter certificate. The final non-effective theorem has the
+additional external simply connected and contact-continuity inputs.
+Neither statement controls arbitrary total radius of the remaining
+holes. In particular, tiny disks may have small total area but large
+total radius. No universal hole cap or all-domain proof follows.
+For fixed hole count the zero-area escape is now excluded. A global
+finite-rank reduction at that hole count would additionally require the
+separate uniform positive-area high-frequency theorem; this note does
+not audit that theorem. An informative next task is to make the
+low-frequency reserve effective, and then test the two-hole deficit
+comparison in the complementary geometry.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Ecc} \emph{Eccentric annuli: simplified proof}, 18 October 2026,
+maintained 40-page research manuscript. Inputs: radial exclusion;
+retained-phase counting; exact weighted identity; phase budget;
+correlation bounds; disk envelopes. The accompanying stocktake records
+the exact source identity and dependency paths.
+\bibitem{Audit} \emph{Complete eccentric-annulus verification},
+19 October 2026, operator/analytic audits and exhaustive certificate
+regeneration record. These recorded computations are imported, not
+reexecuted for this note.
+\bibitem{HoleCount} \emph{Quantitative hole-count reduction},
+14 October 2026, Appendix A, uniform upper bound for the disk deficit.
+\bibitem{Contacts} \emph{Circular contacts and P\'olya},
+14 October 2026, Section 3, fixed-rank continuity through finite contacts
+and vanishing holes.
+\bibitem{FLPS} N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
+\emph{Uniform enclosures for the phase and zeros of Bessel functions
+and their derivatives}, \href{https://arxiv.org/abs/2402.06956v3}
+{arXiv:2402.06956v3}, Theorem 1.4 and Corollary 1.7.
+\bibitem{TW} Q. Tang and Z. Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar Domains},
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1},
+Theorem 1.2.
+\end{thebibliography}
+
+
+\section*{Two auxiliary obstructions and a two-hole test}
+\hypertarget{f-integration-md}{}
+\hypertarget{3-a-missing-signed-phase-minorant-is-now-proved}{%
+\subsection{3. The signed phase minorant}\label{3-a-missing-signed-phase-minorant-is-now-proved}}
+
+The \href{../circular-holes/2026-10-19-two-hole-deficit-handoff.tex}{two-hole structural addendum} imports a degree-two minorant from an unavailable predecessor. The following elementary proof supplies that scalar premise.
+
+Set
+
+\[
+\kappa_1=\frac1{3\pi}+\frac2{9\sqrt3},\qquad
+\kappa_2=\frac1{3\pi}-\frac1{9\sqrt3},
+\]
+
+\[
+f_2(e^{i\theta})=
+\frac29(1-\cos\theta)+\frac19(1-\cos2\theta)
+-\kappa_1\sin\theta-\kappa_2\sin2\theta.
+\]
+
+Then \texttt{f₂(1)=0}, its circular mean is \texttt{1/3}, and
+
+\[
+f_2(e^{2\pi iy})\le y\qquad(0\le y<1).
+\]
+
+\textbf{Proof.} Let \texttt{g(θ)=θ/(2π)−f₂(e\^{}\{iθ\})}. Direct differentiation factors as
+
+\[
+g'(\theta)=(1+2\cos\theta)q(\theta),\quad
+q(\theta)=2\kappa_2\cos\theta+
+\frac{\kappa_1-2\kappa_2}{2}-\frac29\sin\theta.
+\]
+
+The three values are
+
+\[
+q(0)=\frac1{2\pi}>0,\quad
+q(2\pi/3)=-\frac1{2\pi}<0,\quad
+q(4\pi/3)=-\frac1{2\pi}+\frac{2\sqrt3}{9}>0.
+\]
+
+An affine nonconstant sinusoid has at most two zeros per period. These signs force exactly two simple zeros, \texttt{α∈(0,2π/3)} and \texttt{β∈(2π/3,4π/3)}. The successive signs of \texttt{g′}, split at \texttt{α,2π/3,β,4π/3}, are \texttt{+,−,+,−,+}. Its minima are therefore among \texttt{0,2π/3,4π/3}, where direct substitution gives \texttt{g=0}; the remaining endpoint has \texttt{g(2π)=1}. Hence \texttt{g≥0}. ∎
+
+This is a \textbf{signed} minorant: \texttt{f₂′(0)=−1/π}. It must not be identified with the separate nonnegative quadratic witnesses. Its proof does not validate the structural addendum's uniform microlocal moment theorem or evaluate its cutoff.
+
+The complete two-hole handoff and addendum were read. The unresolved analytic verification is the uniform Gaussian propagation/remainder argument through the circle/translation product, including limiting tangency after excluding glancing strips. No concrete contradiction was identified in the bounded review, but a full independent reconstruction of those uniform estimates was not completed. Even accepting the qualitative moment theorem, its \texttt{T\_c} is unevaluated and the bounded-frequency two-hole comparison is still open.
+
+\hypertarget{4-two-derivative-isometries-still-do-not-force-the-abstract-sharp-count}{%
+\subsection{4. A normal countermodel with two derivative isometries}\label{4-two-derivative-isometries-still-do-not-force-the-abstract-sharp-count}}
+
+The \href{2026-10-19-dirichlet-frame-obstructions.tex}{19 October frame source} correctly distinguishes the two physical derivative isometries from consequences retaining only one chirality. A comparison with \href{2026-09-11-note-26-holomorphic-and-projection-obstructions.tex}{Note 26} shows that simply adding the second isometry is already insufficient abstractly. The construction can also retain infinite-rank defects and the correct leading weak spectral asymptotic.
+
+Use the recent source's notation \texttt{B} for the positive inverse operator and \texttt{D} for the derivative operator. On \texttt{ℓ²(ℕ)} define
+
+\[
+D_0=\bigoplus_{j\ge1}\begin{pmatrix}0&(2j)^{-1/2}\\-(2j)^{-1/2}&0\end{pmatrix},
+\quad K=D_0^*D_0,\quad q_n=c/n,\quad\|q\|=1,
+\quad G=K+q\otimes q.
+\]
+
+Note 26's complete argument proves that
+
+\[
+G-D_0^*D_0=G^{1/2}\Pi G^{1/2}=q\otimes q,
+\]
+
+where \texttt{Π} is a rank-one orthogonal projection, and that \texttt{D₀G\ensuremath{^{\mathrm{-1}}}/²} extends to a coisometry. Briefly, \texttt{⟨q,(K+t)\ensuremath{^{\mathrm{-1}}}q⟩→∞}; the rank-one resolvent formula gives \texttt{‖G\ensuremath{^{\mathrm{-1}}}/²q‖²=1}. This supplies the projection. The normalized operator has initial projection \texttt{I−Π} and dense, hence closed full range.
+
+Since \texttt{D₀*\ =\ −D₀}, both normalizations hold:
+
+\[
+D_0G^{-1}D_0^*=I,\qquad D_0^*G^{-1}D_0=I.
+\]
+
+These are bounded Gram products of the closures of \texttt{G\ensuremath{^{\mathrm{-1}}}/²D₀*} and \texttt{G\ensuremath{^{\mathrm{-1}}}/²D₀}. They are not claims about unrestricted products of unbounded inverses. Both positive defects coincide with \texttt{q⊗q}.
+
+Now take
+
+\[
+a_1=9/10,\qquad a_j=\tfrac1{10}2^{-(j-1)}\ (j\ge2),\qquad
+B=\bigoplus_ja_jG,\qquad D=\bigoplus_j\sqrt{a_j}D_0.
+\]
+
+The operators are compact and injective with dense range. The two isometries persist. Both defects
+
+\[
+C=B-D^*D=C'=B-DD^*
+\]
+
+are positive of infinite rank, have trace one, and satisfy the weighted projection identities \texttt{CB\ensuremath{^{\mathrm{-1}}}C=C} and \texttt{C′B\ensuremath{^{\mathrm{-1}}}C′=C′}. The operators also retain real skew symmetry.
+
+Nevertheless, since \texttt{Σn\ensuremath{^{\mathrm{-2}}}\textless{}2}, we have \texttt{c²\textgreater{}1/2} and
+
+\[
+b_1(G)\ge\langle Gq,q\rangle
+=1+\langle Kq,q\rangle>5/4,
+\quad b_1(B)>9/8>\operatorname{Tr}C=1.
+\]
+
+Thus the desired inequality \texttt{k\ b\_k(B)≤Tr\ C} fails already at rank one. Here \texttt{b\_k} denotes decreasing positive compact-operator eigenvalues.
+
+It also has the correct leading asymptotic. Rank-one interlacing gives \texttt{n\ b\_n(G)→1} and \texttt{n\ b\_n(G)≤2}. Consequently, with \texttt{N\_B(s)=\#\{k:b\_k(B)\textgreater{}s\}},
+
+\[
+sN_B(s)=\sum_j a_j\left[\frac{s}{a_j}N_G(s/a_j)\right]\longrightarrow\sum_ja_j=1
+\]
+
+by dominated convergence. The two isometries, infinite-rank projection defects, and leading Weyl asymptotic together therefore do not close the abstract implication.
+
+\textbf{Precise excluded structure.} This \texttt{D} is nonzero normal with nonzero imaginary eigenvalues. It is not quasinilpotent and does not satisfy the physical affine multiplier factorization
+
+\[
+I+\zeta D=e^{\zeta M^*}e^{-\zeta N}\qquad(\zeta\in\mathbb C),
+\]
+
+which forces invertibility for every \texttt{ζ}. This is an abstract countermodel, not a planar domain counterexample and not a refutation of the full Euclidean module. A meaningful operator successor must couple the two chiral identities to that multiplier structure.
+
+A related finite-dimensional check is useful: if \texttt{B\textgreater{}0} is a finite matrix and both exact normalized isometries hold, \texttt{D} is invertible and \texttt{DD*=D*D=B}, so both defects vanish. A truncated physical model must therefore retain exterior matrices. For a spectral projection \texttt{P} of \texttt{B}, put \texttt{Q=I−P}, \texttt{A=PDP}; then
+
+\[
+A^*B_P^{-1}A+X_P=I_P,\qquad
+AB_P^{-1}A^*+Y_P=I_P,
+\]
+
+\[
+X_P=PD^*QB_Q^{-1}QDP\ge0,\qquad
+Y_P=PDQB_Q^{-1}QD^*P\ge0.
+\]
+
+Treating these as unrelated positive slack loses the correlations that the full physical model needs.
+
+\hypertarget{first-a-genuinely-coupled-two-hole-calculation}{%
+\subsubsection{First: a genuinely coupled two-hole calculation}\label{first-a-genuinely-coupled-two-hole-calculation}}
+
+For a unit disk with two circular holes, let \texttt{F\_i} fill hole \texttt{i}, and define
+
+\[
+H(E)=\max_{i=1,2}\{d_{F_i}(E)-d_{B_i}(E)\}.
+\]
+
+The \href{../circular-holes/2026-10-19-two-hole-deficit-handoff.tex}{current handoff} asks whether \texttt{H(E)≥0} for every geometry and every positive energy. This is sufficient for two-hole Pólya, since
+
+\[
+d_\Omega(E)=d_{F_i}(E)-d_{B_i}(E)+g_i(E),\qquad g_i(E)\in\mathbb Z_{\ge0}.
+\]
+
+It is stronger than Pólya. A failure requires both true differences to be negative. A negative lower estimate is not such a failure, and even a true failure need not violate Pólya because the integer gains remain.
+
+\section*{Status and open questions}
+The annular arguments inherit the
+\href{../eccentric-annuli/2026-10-18-eccentric-proof-simplification.tex}{retained-phase bounds}
+and \href{../eccentric-annuli/2026-10-19-eccentric-verification.tex}{verification}.
+The original audited source had SHA-256
+\par\noindent{\small\texttt{cba9bc4dedfb5d2dd03ee259cd72cba8535d121915b00f484e544a23dde2e272}}.
+For the disk deficit see
+\href{../circular-holes/2026-10-14-hole-count-reduction.tex}{the hole-count reduction, Appendix A}.
+The original bounded reviews checked the scaling, shifts, occupied
+thresholds, multiplicities and compactness arguments. The
+\href{2026-10-19-full-conjecture-stocktake/verification.json}{verification record}
+includes six rational comparisons. The
+\href{2026-10-19-full-conjecture-stocktake/integration.json}{integration record}
+concerns the original documents. No exhaustive certificate was regenerated.
+
+The signed scalar minorant leaves open the uniform two-hole remainder
+and the numerical central cutoff. The
+\href{2026-10-19-five-route-selection.tex}{quasinilpotent shift example}
+drops the exact Gram identities retained by the normal example above.
+For the coupled index with its full positive tail use the
+\href{2026-10-19-two-route-handoffs.tex}{scattering synthesis}.
+The torsion approach also needs a quantitative comparison. A regular
+equality domain selected from a violation need not locally optimize.
+At a genuine smooth unrestricted optimizer the torsion-direction excess
+is nonnegative, zero for a simple top mode. Descent at nonmaximum
+critical levels need not pay for regular-level ascent.
+
+For counterexample searches, the triangular periodic ratios
+$0.98899576$ and $0.98532245$ on the denser phase grid were floating
+diagnostics. Unfavorable conforming Ritz results cannot exclude a
+continuum surplus. Any proposed violation needs full multiplicities,
+consistent mass and boundary costs.
+\end{document}

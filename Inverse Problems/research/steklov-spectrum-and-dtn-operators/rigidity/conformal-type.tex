@@ -1,0 +1,489 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{researchtarget}[theorem]{Research target}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\title{Can one hear triply connected conformal type?\\
+Annuli, circle domains, and the first higher-connectivity gap}
+\author{}
+\date{3 September 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+For a bounded smooth planar domain, the ordinary Steklov spectrum determines
+the number of boundary components and the multiset of their lengths.  This is
+not yet a reconstruction theorem: a multiply connected conformal model also
+has finite-dimensional moduli and one boundary weight on each component.  We
+give the exact circle-domain reduction, prove that recovery of the normalized
+circle domain and its geometric boundary weight would recover the Euclidean
+domain, and isolate the two inverse problems that remain.  For annuli, a July
+2026 version-one preprint of Jin--Wang supplies an explicit determinant formula
+recovering the conformal modulus and a sharp \(\zeta(-2)\) equality case that
+determines circular annuli.  These recent assertions are recorded as cited
+preprint results, not as results proved in this note.  A second Jin--Wang
+preprint, submitted 23 August 2026, proves \(C^\infty\)-compactness for every
+smooth planar Steklov-isospectral family, closing the degeneration problem at
+all connectivities \cite{JinWangCompactness2026}.  For three or more boundary
+components, conformal-moduli recovery and boundary-weight recovery remain
+open.
+\end{abstract}
+
+\section{Scope, conventions, and claim labels}
+
+Throughout, \(\Omega\subset\mathbb{C}\) is a bounded connected domain with
+\(C^\infty\) boundary
+\[
+  \partial\Omega=\Gamma_1\sqcup\cdots\sqcup\Gamma_b.
+\]
+The outward-normal Dirichlet-to-Neumann operator is
+\[
+  \Lambda_\Omega f=\partial_\nu Hf\big|_{\partial\Omega},
+\]
+and its eigenvalues are listed with multiplicity:
+\[
+  0=\sigma_0<\sigma_1\leq\sigma_2\leq\cdots.
+\]
+Domains are identified only up to Euclidean rigid motion, with reflection
+allowed.  Exact equality of spectra fixes scale.
+
+The labels used below have the following meanings.
+\begin{itemize}
+  \item \textsc{Proved here}: the argument is contained in this note.
+  \item \textsc{Proved/reference}: the assertion is a theorem in a cited
+  published primary source and its role here has been checked.
+  \item \textsc{Reference---v1 preprint}: the assertion is quoted either from
+  arXiv:2607.10108v1, submitted 11 July 2026, or from
+  arXiv:2608.22330v1, submitted 23 August 2026; the citation identifies which
+  source is used, and each should be version-checked before external use.
+  \item \textsc{Conditional}: the conclusion follows once a named open input
+  is supplied.
+  \item \textsc{Heuristic}: a proposed mechanism or dimension count, not a
+  proof of spectral injectivity.
+  \item \textsc{Open}: no proof or counterexample is asserted.
+\end{itemize}
+
+\begin{conjecture}[Triply connected conformal type]
+\label{conj:multi}
+If two bounded smooth triply connected planar domains have the same ordinary
+Steklov spectrum, then they are conformally equivalent, allowing permutation
+of boundary components.
+\end{conjecture}
+
+\noindent
+\textsc{Open}.  The annular result in Section~\ref{sec:annular-result} does
+not address the coupled moduli of a triply connected domain.
+
+\section{What the spectrum already proves about the boundary}
+
+For positive numbers \(L_1,\ldots,L_b\), let \(\mathcal S(L_1,\ldots,L_b)\)
+denote the ordered multiset union
+\begin{equation}\label{eq:model-spectrum}
+  \bigsqcup_{j=1}^b
+  \left\{\frac{2\pi k}{L_j},\frac{2\pi k}{L_j}:k=1,2,\ldots\right\}.
+\end{equation}
+
+\begin{theorem}[Girouard--Parnovski--Polterovich--Sher]
+\label{thm:gpps}
+Let \(M\) be a smooth compact Riemannian surface with boundary components of
+lengths \(L_1,\ldots,L_b\).  Its positive Steklov spectrum agrees with
+\(\mathcal S(L_1,\ldots,L_b)\) modulo \(O(j^{-\infty})\).  More strongly, the
+full Steklov spectrum determines \(b\) and the unordered multiset
+\(\{L_1,\ldots,L_b\}\).
+\end{theorem}
+
+\noindent
+\textsc{Proved/reference}; see \cite{GPPS2014}.  In particular, exact
+isospectrality of smooth planar domains preserves the number of holes and the
+individual boundary lengths, not merely the total perimeter.
+
+\begin{corollary}\label{cor:annulus-stratum}
+If a smooth planar domain is Steklov isospectral to a doubly connected domain,
+then it too is doubly connected and has the same two boundary lengths, up to
+interchange.
+\end{corollary}
+
+\begin{warning}[What Theorem~\ref{thm:gpps} does not recover]
+The theorem does not locate one boundary component relative to another, does
+not determine the conformal class, and does not reconstruct a boundary
+parametrization.  Its all-orders model is block diagonal by boundary
+component.  The coupling between distinct components is smoothing-size data;
+discarding that remainder discards precisely the interior information needed
+for rigidity.
+\end{warning}
+
+\section{Circle-domain and weighted-operator reduction}
+\label{sec:circle-reduction}
+
+\subsection{The conformal model}
+
+A \emph{circle domain} is a domain in the Riemann sphere whose complementary
+components are round closed disks or points.  Koebe uniformization, in the
+finitely connected nondegenerate case used here, gives the following.
+
+\begin{theorem}[Koebe uniformization]
+\label{thm:koebe}
+Every finitely connected planar domain bounded by nondegenerate Jordan curves
+is conformally equivalent to a circle domain.  The circle domain is unique up
+to a M\"obius transformation of the Riemann sphere.
+\end{theorem}
+
+\noindent
+\textsc{Proved/reference}.  The classical finite-connectivity theorem is also
+contained in the more general circle-domain work cited in \cite{HeSchramm1993}.
+For a bounded domain, one may normalize the outer boundary to be \(\mathbb{S}^1\) and
+write
+\begin{equation}\label{eq:circle-domain}
+  C_{\mathfrak m}
+  =\mathbb D\setminus\bigcup_{j=1}^{b-1}
+    \overline{D(c_j,r_j)},
+\end{equation}
+where the closed disks are disjoint and lie in \(\mathbb D\).  The symbol
+\(\mathfrak m\) denotes the resulting conformal moduli after the remaining
+M\"obius normalization and boundary permutations are quotiented out.  For
+\(b=2\) there is one real modulus.  For \(b\geq3\), the generic real dimension
+of the genus-zero moduli space is
+\begin{equation}\label{eq:moduli-dimension}
+  \dim_{\mathbb{R}}\mathcal M_{0,b}=3b-6.
+\end{equation}
+
+For a smooth boundary, a conformal map
+\(F:C_{\mathfrak m}\to\Omega\) extends smoothly to the boundary and has
+nonvanishing derivative there.  Define the geometric boundary weight
+\begin{equation}\label{eq:multi-weight}
+  a=|F'|^{-1}\big|_{\partial C_{\mathfrak m}}>0.
+\end{equation}
+
+\subsection{The exact operator}
+
+Planar harmonicity is conformally invariant, while outward normal derivatives
+scale by \(|F'|^{-1}\).  Pullback of the Steklov equation therefore gives
+\begin{equation}\label{eq:weighted-eqn}
+  a\Lambda_{C_{\mathfrak m}}v=\sigma v
+  \qquad\hbox{on }\partial C_{\mathfrak m}.
+\end{equation}
+On the fixed Hilbert space \(L^2(\partial C_{\mathfrak m},ds)\), the
+self-adjoint representative is
+\begin{equation}\label{eq:multi-operator}
+  A_{\mathfrak m,a}
+  =a^{1/2}\Lambda_{C_{\mathfrak m}}a^{1/2}.
+\end{equation}
+Exactly as in the simply connected reduction, the pullback including the
+boundary Jacobian is a unitary equivalence, and hence
+\begin{equation}\label{eq:spectral-reduction}
+  \operatorname{Spec}(\Lambda_\Omega)=\operatorname{Spec}(A_{\mathfrak m,a}).
+\end{equation}
+
+If \(\psi:C_{\mathfrak m'}\to C_{\mathfrak m}\) is a conformal equivalence
+and \(F'=F\circ\psi\), then
+\begin{equation}\label{eq:gauge}
+  a'=\frac{a\circ\psi}{|\psi'|}.
+\end{equation}
+Thus the inverse problem concerns pairs \((\mathfrak m,a)\) modulo
+\eqref{eq:gauge}, permutations of indistinguishable boundary components, and
+anticonformal reflection.
+
+\begin{proposition}[A recovered circle-domain pair determines the domain]
+\label{prop:reconstruction}
+Let \(F_k:C_{\mathfrak m}\to\Omega_k\), \(k=1,2\), be conformal
+diffeomorphisms, smooth on the closures.  If
+\[
+  |F_1'|=|F_2'|\qquad\hbox{on }\partial C_{\mathfrak m},
+\]
+then \(F_2=e^{i\gamma}F_1+c\) for some \(\gamma\in\mathbb{R}\), \(c\in\mathbb{C}\).
+Consequently, recovery of \((\mathfrak m,a)\) modulo the gauge above recovers
+\(\Omega\) up to Euclidean congruence.
+\end{proposition}
+
+\begin{proof}
+The quotient \(q=F_2'/F_1'\) is holomorphic and nonzero on
+\(C_{\mathfrak m}\), smooth on its closure, and satisfies \(|q|=1\) on every
+boundary component.  The harmonic function \(\log|q|\) has zero boundary
+values.  The maximum principle gives \(\log|q|=0\) throughout
+\(C_{\mathfrak m}\).  A holomorphic function with image in the unit circle is
+constant by the open mapping theorem, so \(q=e^{i\gamma}\).  Integration on
+the connected domain gives \(F_2=e^{i\gamma}F_1+c\).  A reflected comparison
+reduces to the same argument after complex conjugation.
+\end{proof}
+
+\begin{remark}[A realizability issue]
+Proposition~\ref{prop:reconstruction} compares two weights already known to
+come from conformal embeddings.  An arbitrary positive function on all
+boundary circles need not be the boundary modulus of the derivative of a
+single-valued univalent map.  Constructive recovery must also impose the
+harmonic-conjugate and primitive period conditions.  These conditions are not
+needed for uniqueness between two valid geometric pairs, but they cannot be
+ignored when parametrizing candidate weights.
+\end{remark}
+
+\begin{researchtarget}[Exact multiply connected reduction]
+\label{target:pair-injectivity}
+Prove, on the geometric locus,
+\[
+  \operatorname{Spec}(A_{\mathfrak m,a})=\operatorname{Spec}(A_{\mathfrak n,b})
+  \quad\Longrightarrow\quad
+  (\mathfrak m,a)\sim(\mathfrak n,b)
+\]
+under conformal or anticonformal circle-domain gauge.
+\end{researchtarget}
+
+This target has two logically separate parts: recover the moduli
+\(\mathfrak m\), and then recover the weights on the resulting fixed model.
+
+\section{The annular determinant and the July 2026 result}
+\label{sec:annular-result}
+
+\subsection{Cylinder coordinates and modulus}
+
+Let
+\[
+  \mathcal C_\ell=\mathbb{S}^1\times[0,\ell],
+  \qquad g_0=d\theta^2+dt^2.
+\]
+It is conformal to the round annulus
+\begin{equation}\label{eq:annulus-modulus}
+  \mathcal A_q=\{q<|z|<1\},
+  \qquad q=e^{-\ell}.
+\end{equation}
+For the product cylinder, separation of variables gives the two parity
+families
+\begin{equation}\label{eq:cylinder-spectrum}
+  \sigma_k^{(+)}=k\tanh\frac{k\ell}{2},
+  \qquad
+  \sigma_k^{(-)}=
+  \begin{cases}
+    k\coth\dfrac{k\ell}{2},&k\ne0,\\[3pt]
+    2/\ell,&k=0,
+  \end{cases}
+\end{equation}
+for \(k\in\mathbb Z\), with the value at \(k=0\) in the first family equal
+to zero.  Formula \eqref{eq:cylinder-spectrum} is quoted from
+\cite{JinWang2026}.
+
+For the positive spectrum define
+\begin{equation}\label{eq:zeta-det}
+  \zeta_\Omega(s)=\sum_{\sigma_j>0}\sigma_j^{-s},
+  \qquad
+  \det{}'\Lambda_\Omega=\exp\bigl(-\zeta_\Omega'(0)\bigr).
+\end{equation}
+Guillarmou--Guillop\'e proved the conformal invariance
+\begin{equation}\label{eq:det-conformal}
+  \frac{\det{}'\Lambda_g}{\operatorname{Length}_g(\partial M)}
+  =
+  \frac{\det{}'\Lambda_h}{\operatorname{Length}_h(\partial M)}
+\end{equation}
+for conformally related metrics on a compact surface
+\cite{GuillarmouGuillope2007}.  Jin--Wang compute on the cylinder
+\begin{equation}\label{eq:cylinder-det}
+  \log\det{}'\Lambda_{\mathcal C_\ell}
+  =\log\frac{2}{\ell}+2\log(2\pi).
+\end{equation}
+Since \(\operatorname{Length}_{g_0}(\partial\mathcal C_\ell)=4\pi\),
+\eqref{eq:det-conformal}--\eqref{eq:cylinder-det} give
+\begin{equation}\label{eq:recover-l}
+  \boxed{
+  \ell=\frac{2\pi\,\operatorname{Length}_g(\partial M)}{\det{}'\Lambda_g}.}
+\end{equation}
+
+\begin{theorem}[Annular conformal class; Jin--Wang v1]
+\label{thm:annular-modulus}
+The Steklov spectrum of a smooth annular surface determines its conformal
+class.  In cylinder coordinates, its modulus is the value in
+\eqref{eq:recover-l}.
+\end{theorem}
+
+\noindent
+\textsc{Reference---v1 preprint}.  The determinant and total boundary length
+are both spectral, so the right side of \eqref{eq:recover-l} uses only the
+ordinary spectrum.  For a planar round annulus of radii \(0<R_-<R_+\), this
+recovers \(\ell=\log(R_+/R_-)\).
+
+\subsection{The sharp \(\zeta(-2)\) equality case}
+
+Write an annular metric on the recovered cylinder as
+\[
+  g=e^{2\varphi}g_0,
+  \qquad a=e^{-\varphi}|_{\partial\mathcal C_\ell}.
+\]
+The two component lengths satisfy
+\begin{equation}\label{eq:length-constraints}
+  L_i=\int_{\Sigma_i}a^{-1}\,d\theta,
+  \qquad i=1,2.
+\end{equation}
+Jin--Wang expand the spectral value \(\zeta_g(-2)\) as a nonnegative
+quadratic form in the two-component Fourier coefficients of \(a\).  Together
+with Cauchy--Schwarz in \eqref{eq:length-constraints}, this yields a sharp
+lower bound.  Equality forces \(a\) to be constant on each boundary circle.
+For a flat metric, \(\varphi\) is harmonic, so its two constant boundary
+values determine it and give a conical frustum.
+
+\begin{theorem}[Conical frusta and circular annuli; Jin--Wang v1]
+\label{thm:jin-wang}
+Fix the two boundary lengths and the annular conformal class.  Among flat
+annular surfaces, the lateral surface of the corresponding conical frustum is
+the unique minimizer of \(\zeta(-2)\).  Consequently:
+\begin{enumerate}
+  \item every conical frustum is determined by its Steklov spectrum among all
+  flat smooth annular surfaces;
+  \item every planar annulus bounded by two concentric circles is determined
+  by its Steklov spectrum among all bounded planar domains with smooth
+  boundary.
+\end{enumerate}
+\end{theorem}
+
+\noindent
+\textsc{Reference---v1 preprint}; this is Theorem 1.3 and Corollary 1.4 of
+\cite{JinWang2026}.  The second comparison class really is all smooth planar
+domains: Theorem~\ref{thm:gpps} first forces any isospectral competitor into
+the annular stratum, and every planar domain is flat.
+
+\begin{warning}[No general annular injectivity follows]
+Theorem~\ref{thm:annular-modulus} recovers the modulus for every smooth
+annulus, but Theorem~\ref{thm:jin-wang} obtains rigidity only at the sharp
+equality class where the weight is constant on each cylinder boundary.  It
+does not show that the spectrum determines an arbitrary pair of annular
+boundary weights.
+\end{warning}
+
+The same preprint also asserts \(C^\infty\)-compactness of every Steklov
+isospectral family of flat annular surfaces.  Jin--Wang's subsequent preprint
+proves the corresponding theorem for every compact smooth planar domain,
+without a connectivity restriction \cite{JinWangCompactness2026}.  Compactness
+is not uniqueness.
+
+\section{A determinant/modulus blueprint for general annuli}
+
+The annular problem now has a clean division of labor.
+
+\begin{enumerate}
+  \item \textbf{Recover topology and lengths.}  Use
+  Theorem~\ref{thm:gpps} to obtain \(b=2\) and \(\{L_1,L_2\}\).
+  This step is \textsc{proved/reference}.
+
+  \item \textbf{Recover the modulus.}  Form the zeta determinant from the
+  ordinary spectrum and use \eqref{eq:recover-l}.  \textsc{Reference---v1
+  preprint}.
+
+  \item \textbf{Fix the model.}  Work on \(\mathcal C_\ell\), quotienting
+  simultaneous rotation, reversal of \(\theta\), and interchange of the two
+  boundary components when allowed by the data.  Enforce the two constraints
+  \eqref{eq:length-constraints}.  \textsc{Proved reduction}.
+
+  \item \textbf{Use all negative zeta values.}  The identities proposed in
+  \cite{JinWang2026} have the form
+  \begin{equation}\label{eq:annular-zeta}
+    \zeta_g(-2m)
+    =\operatorname{Tr}\bigl((a\Lambda_{\mathcal C_\ell})^{2m}-(aD)^{2m}\bigr),
+    \qquad m\geq1.
+  \end{equation}
+  Expand these as explicit zero-sum polynomials in the two-component Fourier
+  coefficients of \(a\).  \textsc{Reference formula/proposed use}.
+
+  \item \textbf{Prove separation on geometric weights.}  Show that equality
+  of the data
+  \[
+    \{L_1,L_2,\zeta(-2),\zeta(-4),\ldots\},
+  \]
+  or of a demonstrably richer family of spectral invariants, forces gauge
+  equivalence.  \textsc{Open}.
+
+  \item \textbf{Upgrade local to global.}  The cited compactness theorem plus
+  pointwise local rigidity would give only a finite isospectral fiber.  A
+  separate one-sheet, monotonicity, or global separation argument is required
+  for uniqueness.  \textsc{Open}.
+\end{enumerate}
+
+The first unjustified implication in a general annular proof is Step 5, not
+the recovery of the modulus.
+
+\section{Connectivity at least three: exact obstructions}
+\label{sec:higher-connectivity}
+
+Suppose \(b\geq3\).  The normalized circle-domain model contains
+\(3b-6\) real conformal parameters and one positive function on each boundary
+component.  The following obstructions are logically distinct.
+
+\subsection*{Gap H1: conformal-moduli recovery}
+
+The conformal invariant \(\det{}'\Lambda/\operatorname{Length}(\partial\Omega)\) supplies one
+real scalar.  For \(b=2\), the conformal moduli space is one-dimensional and
+the cylinder formula is invertible.  For \(b\geq3\), a single scalar has
+differential of rank at most one and cannot furnish local coordinates on the
+\((3b-6)\)-dimensional moduli space.  Additional conformally invariant
+spectral quantities, or a simultaneous inversion of moduli and weights, are
+required.  No such complete family is known here.
+
+\subsection*{Gap H2: separating moduli from boundary weights}
+
+Negative zeta values such as \eqref{eq:annular-zeta} depend on the boundary
+weights as well as on the reference DtN operator, and hence on the moduli.
+Even if infinitely many values are used, one must prove that their joint map
+is injective; it is not valid to count infinitely many scalar equations and
+declare the unknowns determined.
+
+\subsection*{Resolved input H3: degeneration and compactness}
+
+Circle domains may degenerate when an inner circle shrinks, two circles
+collide, or an inner circle approaches the outer boundary.  Boundary lengths
+alone do not visibly exclude these degenerations.  Jin--Wang now prove that
+every Steklov-isospectral family of compact smooth planar domains is compact
+in the \(C^\infty\) topology \cite[Theorem~1.2]{JinWangCompactness2026}; their
+Theorem~6.4 treats the case of at least three boundary components.  Thus
+degeneration is no longer a gap in the triply connected problem.  This is a
+compactness theorem modulo the identifications in the authors' definition;
+it supplies neither conformal-moduli recovery nor boundary-weight
+injectivity, so Gaps H1 and H2 remain.
+
+\subsection*{Gap H4: unlabeled components and symmetry}
+
+Theorem~\ref{thm:gpps} returns an unordered length multiset.  Repeated lengths
+do not label components, and a circle domain may have nontrivial conformal
+automorphisms.  Any injectivity statement must quotient boundary permutations
+and automorphisms before a derivative is called injective.
+
+\subsection*{Gap H5: the smoothing off-diagonal blocks}
+
+Microlocally, the high-frequency DtN operator is the direct sum of the
+one-dimensional \(|D|\) models on the boundary components.  Interaction
+between distinct components is a smoothing operator.  A proof based only on
+principal symbols, heat coefficients, or the arithmetic progressions
+\eqref{eq:model-spectrum} cannot recover the circle configuration.  One must
+extract exact information from the smoothing off-diagonal blocks through
+global spectral invariants.
+
+\begin{researchtarget}[First higher-connectivity milestone]
+For \(b=3\), construct a normalized three-parameter circle-domain slice and a
+finite or countable family of ordinary spectral invariants whose derivative
+has rank three in the moduli directions at one explicitly chosen nonsymmetric
+geometric pair.  The boundary-weight directions must either be fixed or
+included in the same rank calculation.
+\end{researchtarget}
+
+\noindent
+\textsc{Open}.  A rank witness would establish only a local finite-dimensional
+result near that pair; it would not prove global rigidity or arbitrary-weight
+injectivity.
+
+\section{Triply connected target}
+
+Choose a normalized three-parameter circle-domain slice.  A concrete local
+target is to construct ordinary spectral invariants whose joint derivative
+has rank three in the moduli directions at one nonsymmetric geometric pair,
+while fixing or simultaneously controlling the three boundary weights.  This
+would be a local finite-dimensional theorem, not global conformal rigidity.
+
+\bibliographystyle{plain}
+\bibliography{../steklov-references}
+
+\end{document}

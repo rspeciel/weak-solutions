@@ -1,0 +1,512 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Conformal Thinning and Traffic Compactness},
+  pdfauthor={},
+  pdfsubject={Integrated proof status and new cross-route reductions for the filling area conjecture},
+  pdfkeywords={filling area, conformal traffic, antipodal slack, Crofton, calibration, wall systems}
+}
+
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Length}{\operatorname{Length}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,d}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Fillge}{\operatorname{Fill}_{\geq}}
+\newcommand{\wideM}{\widehat M}
+
+\title{Conformal Thinning and Traffic Compactness}
+\author{}
+\date{August 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study conformal variations and the compactness of path plans.
+First, a normalized metric whose antipodal slack is positive in the interior
+admits genuine area-decreasing conformal perturbations on every compact
+interior core while preserving all boundary distances.  Thus a strictly
+collared counterexample is not even a local conformal area minimizer; on any
+fixed interior support retaining positive weighted area in the limit
+inferior, a minimizing sequence has a subsequence along which the
+minimum slack tends to zero.  Second, the squared $L^2$ traffic of a path plan
+is exactly invariant under conformal change.  Combined with the proved
+thickness of conformal doubles, this removes conformal-factor concentration
+from the compactness of any already-constructed uniformly bounded traffic
+plans.
+
+We relate these results to the calibration, Crofton, interface and wall
+approaches of Notes~15--18.  Note~20 rules out the original fixed-lift
+Crofton estimate.  The corresponding problem for the square-root graph
+remains open.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope and status discipline}
+
+The standing geometric object is a compact connected oriented smooth
+Riemannian surface $(M,g)$ with one boundary component parametrized by
+$C=\mathbb R/2\pi\mathbb Z$ and exact boundary distances
+\[
+ d_g(\iota(s),\iota(t))=d_C(s,t).
+\]
+The conjectured conclusion is $\Area(M,g)\geq2\pi$.  A least-genus
+counterexample, if one exists, is written
+\begin{equation}\label{eq:deficit}
+ \Area(M,g)=2\pi-\delta,
+ \qquad \delta>0.
+\end{equation}
+
+The variational results below apply independently of the open
+estimates at the end of the note.  The numerical tests of Note~16
+and finite wall or modulus models are diagnostics only.
+
+\section{Strict antipodal slack permits local conformal thinning}
+
+For $s\in C$, put
+\[
+ G_s(p)=\frac{d_g(p,\iota(s))+d_g(p,\iota(s+\pi))-\pi}{2},
+ \qquad
+ \mathfrak g(p)=\min_{s\in C}G_s(p).
+\]
+Thus any path from $\iota(s)$ to $\iota(s+\pi)$ which passes through $p$
+has length at least $\pi+2G_s(p)\geq\pi+2\mathfrak g(p)$.
+
+\begin{proposition}[Compactly supported thinning under strict slack]
+\label{prop:local-thinning}
+Assume
+\begin{equation}\label{eq:strict-slack}
+ \mathfrak g^{-1}(0)=\partial M.
+\end{equation}
+Let $0\not\equiv\psi\in C_c^\infty(\operatorname{int}M)$ satisfy
+$\psi\geq0$, put $K=\operatorname{supp}\psi$, and set
+\[
+ m_K=\min_K\mathfrak g>0,
+ \qquad P=\|\psi\|_\infty.
+\]
+For every
+\begin{equation}\label{eq:t-range}
+ 0<t\leq \frac{2m_K}{P(\pi+2m_K)}
+\end{equation}
+the conformal metric
+\begin{equation}\label{eq:thinned-metric}
+ g_t=(1-t\psi)^2g
+\end{equation}
+is positive and exactly normalized.  Moreover
+\begin{equation}\label{eq:area-decrease}
+ \Area(M,g_t)
+ =\Area(M,g)-\int_M(2t\psi-t^2\psi^2)\dd A_g
+ <\Area(M,g)
+\end{equation}
+after decreasing $t$ if necessary so that $tP<1$.
+\end{proposition}
+
+\begin{proof}
+The conformal factor equals one on the boundary, so boundary arcs retain
+their original lengths.  It is enough to prove that every antipodal path
+$\gamma$ has $g_t$-length at least $\pi$.
+
+If $\gamma$ avoids $K$, its length is unchanged.  If it meets $K$, choose
+$p\in\gamma\cap K$ and split the path at $p$.  Its original length $L_g$
+satisfies
+\[
+ L_g(\gamma)
+ \geq d_g(\iota(s),p)+d_g(p,\iota(s+\pi))
+ \geq\pi+2m_K.
+\]
+Since $1-t\psi\geq1-tP$, condition \eqref{eq:t-range} gives
+\[
+ L_{g_t}(\gamma)
+ \geq(1-tP)L_g(\gamma)
+ \geq(1-tP)(\pi+2m_K)
+ \geq\pi.
+\]
+The standard antipodal reduction now gives every boundary-pair distance
+inequality; the unchanged shorter boundary arc gives equality.  Formula
+\eqref{eq:area-decrease} is the conformal area formula, and its final
+inequality follows from $\psi\geq0$, $\psi\not\equiv0$, and $tP<1$.
+\end{proof}
+
+\begin{corollary}[Strict metrics are not local conformal minimizers]
+\label{cor:not-local-min}
+No exactly normalized metric satisfying \eqref{eq:strict-slack} is a local
+minimum of area among exactly normalized conformal metrics with the same
+boundary trace.  In particular, the strict-collar metric constructed in
+Document \texttt{15} can always be thinned by a nonzero bump supported in
+any prescribed nonempty open set compactly contained in the interior.
+\end{corollary}
+
+\begin{remark}[What this does and does not imply]
+The strict-collar enlargement and the subsequent thinning have competing
+first-order area costs.  Proposition~\ref{prop:local-thinning} lowers the
+area relative to the \emph{already enlarged} metric; it does not show that
+the two-step metric has smaller area than the original counterexample.  It
+therefore does not prove the conjecture or nonattainment of the global
+infimum.  It does prove that a direct method cannot converge to a smooth
+strict-slack minimizer without creating new active interior paths.
+\end{remark}
+
+The same proof gives a useful quantitative minimizing-sequence test.
+
+\begin{proposition}[Near-minimizer slack--mass dichotomy]
+\label{prop:slack-mass-dichotomy}
+Let $g_j$ be exactly normalized metrics in one fixed topological class, with
+areas tending to the infimum in that class.  Fix a nonzero
+$\psi\in C_c^\infty(\operatorname{int}M)$, $\psi\geq0$.  It is impossible
+to have simultaneously
+\begin{equation}\label{eq:uniform-slack-mass}
+ \liminf_{j\to\infty}
+ \min_{\operatorname{supp}\psi}\mathfrak g_j>0,
+ \qquad
+ \liminf_{j\to\infty}\int_M\psi\dd A_{g_j}>0.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:slack-mass-alternative}
+ \liminf_{j\to\infty}
+ \min_{\operatorname{supp}\psi}\mathfrak g_j=0
+ \quad\text{or}\quad
+ \liminf_{j\to\infty}\int_M\psi\dd A_{g_j}=0.
+\end{equation}
+Each alternative gives a corresponding subsequence; neither quantity is
+asserted to converge along the full sequence.
+\end{proposition}
+
+\begin{proof}
+If both bounds in \eqref{eq:uniform-slack-mass} held, then, after discarding
+finitely many indices, the parameter $t$ in
+Proposition~\ref{prop:local-thinning} could be chosen independently of $j$.
+For a smaller fixed $t$,
+\[
+ \int_M(2t\psi-t^2\psi^2)\dd A_{g_j}
+ \geq t\int_M\psi\dd A_{g_j}
+\]
+because $t\|\psi\|_\infty\leq1$.  The resulting exactly normalized metrics
+would improve the areas by a fixed positive amount, contradicting convergence
+to the infimum.
+\end{proof}
+
+This dichotomy identifies the density-level phenomenon which remains after
+the conformal classes themselves have been shown not to degenerate.
+
+\section{The \texorpdfstring{$L^2$}{L2} traffic objective is conformally invariant}
+
+Let $(\Sigma,h)$ be a closed oriented surface with a fixed-point-free
+involution $\tau$.  Let $\Pi$ be a probability measure on rectifiable paths
+$\gamma:[0,1]\to\Sigma$, taken with absolutely continuous parametrizations,
+and with $\gamma(1)=\tau\gamma(0)$.  Its $h$-occupation measure is
+\begin{equation}\label{eq:occupation}
+ \eta_{\Pi,h}(A)
+ =\int\!\int_0^1
+   \mathbf 1_A(\gamma(t))|\dot\gamma(t)|_h\dd t\dd\Pi(\gamma).
+\end{equation}
+Arclength is counted with parametrized multiplicity; this convention is
+essential when a path retraces part of its image.
+When $\eta_{\Pi,h}=q_h\dd A_h$, define
+\begin{equation}\label{eq:traffic-energy}
+ \mathcal T_h(\Pi)=\int_\Sigma q_h^2\dd A_h.
+\end{equation}
+
+\begin{proposition}[Exact conformal invariance of traffic]
+\label{prop:traffic-conformal}
+Let $h'=e^{2u}h$ for a bounded continuous function $u$.  Then
+$\eta_{\Pi,h}$ has an $L^2$ density if and only if
+$\eta_{\Pi,h'}$ does, and
+\begin{equation}\label{eq:density-transform}
+ q_{h'}=e^{-u}q_h,
+ \qquad
+ \boxed{\mathcal T_{h'}(\Pi)=\mathcal T_h(\Pi).}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Arclength and area transform by
+$\dd s_{h'}=e^u\dd s_h$ and
+$\dd A_{h'}=e^{2u}\dd A_h$.  Therefore
+\[
+ \eta_{\Pi,h'}=e^u\eta_{\Pi,h}
+ =e^uq_h\dd A_h=e^{-u}q_h\dd A_{h'}.
+\]
+Squaring the density and integrating proves \eqref{eq:density-transform}.
+\end{proof}
+
+This identity explains why the relative-Pu path-plan route is naturally
+compatible with conformal compactness: conformal factors may concentrate,
+but they do not change the congestion energy of a fixed path plan.
+
+\begin{theorem}[Traffic compactness after fixing the conformal structures]
+\label{thm:varying-traffic-compactness}
+Let $h_j$ be smooth metrics on a fixed closed surface $\Sigma$ converging
+smoothly to $h_\infty$, and let fixed-point-free involutions $\tau_j$
+converge smoothly to a fixed-point-free involution $\tau_\infty$.  Suppose
+$\Pi_j$ is a deck-displacing
+probability plan for $\tau_j$, parametrized at constant $h_j$-speed, with
+\begin{equation}\label{eq:uniform-traffic}
+ \eta_{\Pi_j,h_j}=q_j\dd A_{h_j},
+ \qquad
+ \sup_j\int_\Sigma q_j^2\dd A_{h_j}<\infty.
+\end{equation}
+Then a subsequence converges weakly to a deck-displacing plan $\Pi_\infty$
+for $\tau_\infty$, and
+\begin{equation}\label{eq:traffic-liminf}
+ \mathcal T_{h_\infty}(\Pi_\infty)
+ \leq\liminf_j\mathcal T_{h_j}(\Pi_j).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Pass first to a subsequence on which the right side of
+\eqref{eq:traffic-liminf} converges to its liminf.
+Cauchy--Schwarz gives a uniform expected-length bound:
+\[
+ \int\Length_{h_j}(\gamma)\dd\Pi_j(\gamma)
+ =\int_\Sigma q_j\dd A_{h_j}
+ \leq\Area(\Sigma,h_j)^{1/2}\|q_j\|_{L^2(h_j)}.
+\]
+Smooth convergence makes the metrics uniformly equivalent.  Markov's
+inequality and Arzel\`a--Ascoli therefore give tightness on the path space.
+More explicitly, uniform equivalence gives a constant $C_0$ such that every
+constant-$h_j$-speed path of $h_j$-length at most $R$ is
+$C_0R$-Lipschitz with respect to $h_\infty$.  The set of
+$C_0R$-Lipschitz paths is a fixed compact subset of
+$C([0,1],\Sigma)$, and Markov's inequality puts all but $O(R^{-1})$ of every
+$\Pi_j$ in this set.  After taking a subsequence, $\Pi_j\rightharpoonup
+\Pi_\infty$.  Lower semicontinuity of length also shows that the limit is
+concentrated on rectifiable paths.  The endpoint relation is closed and
+$\tau_j\to\tau_\infty$, so the limiting paths are deck displacing.
+
+Measure arclength temporarily with $h_\infty$.  Smooth convergence gives
+numbers $\epsilon_j\to0$ such that, as measures,
+\[
+ (1-\epsilon_j)\eta_{\Pi_j,h_j}
+ \leq\eta_{\Pi_j,h_\infty}
+ \leq(1+\epsilon_j)\eta_{\Pi_j,h_j},
+\]
+and the area forms have the same uniform comparison.  Write
+\[
+ \eta_{\Pi_j,h_\infty}=\widetilde q_j\dd A_{h_\infty}.
+\]
+Then $\widetilde q_j\geq0$ and the uniform comparisons give the quantitative
+bound
+\begin{equation}\label{eq:varying-density-comparison}
+ \|\widetilde q_j\|_{L^2(h_\infty)}^2
+ \leq(1+o(1))\|q_j\|_{L^2(h_j)}^2.
+\end{equation}
+Extract a weakly convergent density
+$\widetilde q_j\rightharpoonup q$ in $L^2(h_\infty)$.  The positive cone is
+weakly closed, so $q\geq0$.
+Weighted arclength is lower semicontinuous under uniform convergence of
+paths.  Portmanteau, applied to every nonnegative continuous test function,
+shows
+\[
+ \eta_{\Pi_\infty,h_\infty}\leq q\dd A_{h_\infty}.
+\]
+Its Radon--Nikodym density $q_\infty$ therefore satisfies
+$0\leq q_\infty\leq q$.  Weak lower semicontinuity together with
+\eqref{eq:varying-density-comparison} proves
+\eqref{eq:traffic-liminf}.
+\end{proof}
+
+\begin{corollary}[No additional conformal-factor compactness is needed for
+an existing traffic bound]
+\label{cor:no-density-gap}
+Consider a fixed-genus sequence of conformal doubles with deficit bounded
+below.  After the conformal-compactness reduction of Document \texttt{18},
+suppose markings and normalized smooth reference metrics are chosen so that
+the reference metrics and deck maps converge smoothly.  If each double
+carries a deck-displacing plan of traffic at most $C$ in its original
+metric, then a limiting deck-displacing plan of traffic at most $C$ exists
+on the limiting reference surface.
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{prop:traffic-conformal} transfers each bound to the smooth
+reference metric.  Apply Theorem~\ref{thm:varying-traffic-compactness}.
+\end{proof}
+
+The corollary passes an existing bound to the limit.  Constructing the
+plans with $C=\pi/4$ is a separate problem.  The fixed-lift construction
+of Note~17 fails the sharp test, as discussed below.
+
+\section{Four approaches and their limitations}
+
+\subsection{Gate A: realizable nonlinear calibration}
+
+Let $F$ be the projected distance-profile map and $C_\lambda$ the central
+contraction.  The exact target from Document \texttt{16} is
+\begin{equation}\label{eq:gate-A}
+ \widetilde\omega_{C_\lambda F(p)}
+       (\lambda\dd F(e_1),\lambda\dd F(e_2))\leq1
+\end{equation}
+for a sequence $\lambda\uparrow1$ and for almost every point of every exactly
+normalized filling, evaluated on its realizable projected jet.  The
+boundary action then tends to $2\pi$, so \eqref{eq:gate-A} proves the
+conjecture.  The relevant hypothesis
+is global realization in an exactly normalized filling.  Note~20
+constructs a smooth minimizing fan with cyclic order and unit projected
+amplitude for which the density exceeds one.  Its boundary distances need
+not satisfy the normalization.
+
+\subsection{Gate B: essential arcs and the choice of lift}
+
+For the fixed smooth radial lift in Note~17 the proposed cycle-payment
+inequality is false.  Note~20 proves that on the hemisphere the incidence
+of discarded cycles tends to zero while the anisotropy excess stays
+strictly positive.
+
+The corrected sufficient condition in Note~20 uses the square-root graph
+with quadratic boundary contact.  For every exactly normalized filling
+of area below $2\pi$, seek a sequence of those smooth neat approximants
+whose essential-arc densities satisfy
+\begin{equation}\label{eq:gate-B}
+ \limsup_{j\to\infty}\|a_j^\sharp\|_{L^2(M)}^2\leq\frac{\pi}{2}.
+\end{equation}
+The traffic compactness theorem of Note~17 then gives the sharp
+deck-displacing plan.  The fixed-lift obstruction on the round model
+does not refute this modified estimate.
+
+\subsection{Gate C: full interface compression}
+
+For a connected positive-genus one-boundary core
+$H\Subset\operatorname{int}M$ with connected complement, least genus gives
+\begin{equation}\label{eq:gate-C-lower}
+ \Fillge(\partial H,d_H)\geq\Area(H)+\delta.
+\end{equation}
+The closing target is a disk with the reverse strict inequality.  The first
+missing implication is that signed Abel excess or positive-slack incidence
+forces quantified non-tightness of the complete interface metric.  A tight
+span alone cannot do this, and tight square-celled disks show that a network
+description may instead certify rigidity.
+
+\subsection{Gate D: weighted symplectic localization}
+
+For a wall system, the matrix $B=X+A$ is the mod-$2$ intersection Gram
+matrix of capped walls and has rank at most $2g$.  Every alternating matrix
+already has a minimal symplectic realization, so rank and parity alone give
+no genus-free numerical bound.  The first missing implication is a weighted
+cellular theorem that turns a symplectic pivot packet into a regular
+neighborhood whose boundary replacement cost is strictly paid by the
+missing-crossing energy.
+
+\section{Cross-route bridge problems}
+
+\begin{problem}[Calibration excess and discarded cycles]
+\label{prob:calibration-crofton}
+For the sharp graph approximants of Note~20 under the positive-deficit
+hypothesis of Gate~B, let $b_j^\sharp$ be the
+full half-Crofton density and $r_j^\sharp=b_j^\sharp-a_j^\sharp$ the
+density of discarded cycles.  Compare the positive part of the realizable
+Z\"ust density excess with $r_j^\sharp(2b_j^\sharp-r_j^\sharp)$ and the
+odd-energy slack.  Can a signed integrated estimate imply
+\eqref{eq:gate-B}?  The precise normalization is given by the sharp-graph
+inequality in Note~20.
+\end{problem}
+
+\begin{problem}[Near-active-core traffic]
+\label{prob:near-active-traffic}
+In the alternative of Proposition~\ref{prop:slack-mass-dichotomy} where a
+fixed topology core retains positive area, turn the paths whose antipodal
+slack tends to zero on that core into a probability plan.  Prove that the squared $L^2$ norm
+of its occupation density is at most $\pi/4$ on the conformal double.
+\end{problem}
+
+This would join the variational and Crofton routes.  Proposition
+\ref{prop:traffic-conformal} shows that density concentration is not itself
+an obstruction after the plan has been constructed; the missing step is the
+angularly balanced selection of near-active paths.
+
+\begin{problem}[Weighted walls control interface non-tightness]
+\label{prob:walls-interface}
+Discretize the complete interface metric $d_H$ by a self-reverse weighted
+wall system with a proved continuum error.  Bound the cost of planar
+pseudoline completion by the original wall area plus a weighted symplectic
+defect, and show that Abel overrotation forces that defect below $\delta$ for
+some slack-selected core.
+\end{problem}
+
+This formulation incorporates the exact negative tests.  A completion
+theorem without weights ignores metric scale; a rank-only theorem is defeated
+by complete bipartite Gram matrices; and a finite wall approximation without
+uniform control of all interface paths does not produce a Riemannian disk.
+
+\begin{problem}[Order--slack--handle trichotomy]
+\label{prob:trichotomy}
+Consider the positive-deficit, least-genus setting of Gates~B and~C.
+At every projected jet with Z\"ust density above one, seek at least one
+quantitative alternative:
+\begin{enumerate}
+\item enough even Pythagorean energy to pay the excess;
+\item enough closed Crofton-cycle incidence to prove
+\eqref{eq:gate-B};
+\item a localized raw-order inversion whose associated capped walls carry a
+topology core satisfying the strict reverse of \eqref{eq:gate-C-lower}.
+\end{enumerate}
+The estimates must be stable under central contraction and smoothing.
+\end{problem}
+
+A local allocation in this last problem would have to sum to a global
+estimate without double-counting energy or topology.  Note~20 proves
+qualitative positive rank for an appropriate hull.  Controlling the cost
+of merging its walls within the available area remains open.
+
+\section{Hypotheses needed in Notes~15--19}
+
+\begin{enumerate}
+\item The unique-side conclusion for the doubled canonical map requires a
+neat approximation, not merely a map of pairs.
+\item The elementary rejection of a unit-amplitude first-order jet is valid
+for a flat product boundary collar; it was not promoted to an unrestricted
+realizability theorem.
+\item The continuous weak-admissibility argument requires a strictly positive
+continuous extremal density with trace one.  Continuity alone is insufficient.
+\item The varying-metric traffic compactness theorem uses occupation measures
+with path multiplicity, fixed compact path sets obtained from uniform metric
+equivalence, and a lower-semicontinuity comparison of the quadratic
+densities.
+\item The slack--mass alternative is a subsequential \(\liminf\) dichotomy;
+the stronger unqualified limit statement was not justified.
+\item The wall calculation requires neat shortcut families, pairwise distinct
+wall endpoints, simultaneous pushes, and total genus when the wall
+neighborhood is disconnected.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{Badger}
+M.~Badger,
+``Beurling's criterion and extremal metrics for Fuglede modulus,''
+\emph{Ann. Acad. Sci. Fenn. Math.} \textbf{38} (2013), 677--689.
+
+\bibitem{Cossarini}
+M.~Cossarini,
+``Discrete surfaces with length and area and minimal fillings of the
+circle,'' arXiv:2009.02415 (2020).
+
+\bibitem{Zuest}
+R.~Z\"ust,
+``The Riemannian hemisphere is almost calibrated in the injective hull of
+its boundary,'' arXiv:2104.04498v2 (2025).
+
+\end{thebibliography}
+
+\end{document}

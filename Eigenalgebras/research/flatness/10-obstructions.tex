@@ -1,0 +1,343 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{10}
+
+\title{10. Direct obstructions, and the orbifold warning}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Depends on:} notes 1, 2, 5, 8.\qquad
+\textbf{Logical status:} everything here is a \emph{corollary} of the main
+theorem of note~8.  The spherical and dynamical arguments are independent
+checks; the Lie-group argument is recorded in its shortest form as a curvature
+corollary of that theorem.
+\end{center}
+
+\medskip
+
+Before the general theorem was available, much of the evidence for it came
+from exclusions of standard model geometries.  The spherical and dynamical
+arguments remain useful direct tests.  For bi-invariant Lie groups, the main
+theorem followed by the curvature formula gives a much shorter and stronger
+argument than a separate highest-weight calculation.
+
+\section{Spherical space forms}
+
+\begin{theorem}\label{thm:spheres}
+Let $n\ge2$ and let $M=S^n/\Gamma$ be a spherical space form with the quotient
+of the unit round metric.  Then $M$ admits no $N$-product basis, for any finite
+$N$.
+\end{theorem}
+
+\begin{proof}
+Let $\calH_L$ denote the degree-$L$ spherical harmonics on $S^n$ and let
+$\gamma(\theta)=\cos\theta\,e_1+\sin\theta\,e_2$ parametrise the great circle
+$C_0$ in the $(x_1,x_2)$-plane.  For $h\in\calH_L$ the restriction
+$h\circ\gamma$ is the restriction of a homogeneous degree-$L$ polynomial to
+$(\cos\theta,\sin\theta)$, hence a trigonometric polynomial with frequencies
+in the set $A_L=\{-L,-L+2,\ldots,L\}$ of the $L+1$ integers of the same
+parity as $L$.  For $k\in A_L$ let $c_k(h)$ be the $k$-th Fourier coefficient
+of $h\circ\gamma$.  Two observations.
+
+First, \emph{no $c_k$ vanishes identically on $\calH_L$}.  The classical
+spherical harmonic $Y_L^{\abs k}$ on the $2$-sphere in the variables
+$(x_1,x_2,x_3)$ is a harmonic polynomial of degree $L$, hence (being
+independent of $x_4,\ldots,x_{n+1}$) also a degree-$L$ harmonic on $S^n$; the
+circle $C_0$ is the equator $\{x_3=0\}$ of that $2$-sphere, on which
+$Y_L^{\abs k}$ restricts to a nonzero multiple of
+$P_L^{\abs k}(0)\,e^{i\abs k\theta}$, and $P_L^{\abs k}(0)\ne0$ exactly when
+$L-\abs k$ is even, i.e. when $k\in A_L$.  Conjugating handles $k<0$.
+
+Second, fix $0\ne h\in\calH_L$ and $k\in A_L$, and consider
+$\Omega_k(h)=\{\rho\in\SO(n+1):c_k(h\circ\rho)\ne0\}$.  The function
+$\rho\mapsto c_k(h\circ\rho)$ is real analytic on $\SO(n+1)$, and it is not
+identically zero: if it were, $c_k$ would vanish on
+$\Span\{h\circ\rho:\rho\in\SO(n+1)\}$, which is a nonzero invariant subspace
+of $\calH_L$ and hence, by irreducibility of $\calH_L$ under $\SO(n+1)$ (here
+$n\ge2$), all of $\calH_L$ --- contradicting the first observation.  So each
+$\Omega_k(h)$ is open and dense in the connected group $\SO(n+1)$, and the
+finite intersection $\bigcap_{k\in A_L}\Omega_k(h)$ is nonempty.  Any $\rho$
+in it exhibits a great circle, namely $\rho(C_0)$ suitably parametrised, along
+which $h$ has all $L+1$ allowed frequencies present: translation rank exactly
+$L+1$.
+
+Now let $M=S^n/\Gamma$ admit an $N$-product basis.  Eigenfunctions of $M$ with
+eigenvalue $L(L+n-1)$ lift to $\Gamma$-invariant elements of $\calH_L$, and
+infinitely many degrees $L$ occur, by the Weyl law on $M$.  Choose $L$ with
+$L+1>N$ and a distinguished basis element $\varphi$ with that eigenvalue; let
+$0\ne h\in\calH_L$ be its lift and pick a great circle as above.  Great
+circles project to geodesics of $M$, and the geodesic restriction of
+$\varphi$ along the projected geodesic coincides with the restriction of $h$
+along the great circle; so it has translation rank $L+1>N$, contradicting
+Theorem~2.1.
+\end{proof}
+
+\section{Bi-invariant metrics on compact Lie groups}
+
+\begin{theorem}\label{thm:lie}
+Let $K$ be a compact connected Lie group with a bi-invariant metric.  If
+$(K,g)$ admits an $N$-product basis for some finite $N$, then $K$ is abelian.
+Hence, among compact connected Lie groups with bi-invariant metrics, such a
+basis exists exactly for flat tori.
+\end{theorem}
+
+\begin{proof}
+By the main theorem (Theorem~8.3), $g$ is flat.  For a bi-invariant metric and
+linearly independent $X,Y\in\mathfrak k$, the sectional curvature is
+\[
+    \sec(X,Y)
+    =\frac{\norm{[X,Y]}^2}
+           {4\bigl(\norm X^2\norm Y^2-\ip{X}{Y}^2\bigr)} .
+\]
+Flatness therefore forces $[X,Y]=0$ for every $X,Y$, so
+$\mathfrak k$ is abelian.  A compact connected abelian Lie group is a torus.
+Conversely, a bi-invariant metric on a torus is flat, and note~9 supplies a
+sparse product basis.
+\end{proof}
+
+\section{Negative curvature and chaos}
+
+\begin{theorem}\label{thm:anosov}
+No closed Riemannian manifold whose geodesic flow is Liouville-ergodic has
+an $N$-product basis for any finite $N$.  In particular no closed manifold of
+negative sectional
+curvature does, and neither does any manifold carrying a single hyperbolic
+closed geodesic.
+\end{theorem}
+
+\begin{proof}
+This is Corollaries 5.4--5.8 of note~5, together with the Anosov property of
+geodesic flows in negative curvature.
+\end{proof}
+
+\begin{idea}
+The direct mechanisms are worth naming.  Spheres die by \emph{frequency
+growth} along a single geodesic; chaotic manifolds die by \emph{dynamics},
+because the hypothesis forces every orbit closure to be a torus of dimension
+at most $n$ while $\dim S^*M=2n-1$.  The Lie-group statement is instead the
+immediate interaction of the main theorem with the elementary curvature
+formula for a bi-invariant metric.
+\end{idea}
+
+\section{The orbifold warning}
+
+This is the most instructive near-counterexample in the subject, and it
+explains why smoothness appears as a hypothesis rather than as decoration.
+
+Consider the non-free quotient $\T^2/\{\pm1\}$.  On the flat torus the
+invariant orbit sums
+\[
+    \gamma_\xi=e^{2\pi i\ip\xi x}+e^{-2\pi i\ip\xi x}
+\]
+satisfy the perfectly sparse rule
+\[
+    \gamma_\xi\gamma_\eta=\gamma_{\xi+\eta}+\gamma_{\xi-\eta},
+\]
+so the quotient carries a uniform $2$-term product rule.  If $\T^2/\{\pm1\}$
+were a smooth Riemannian manifold it would be a counterexample to the
+classification of $2$-product bases in note~9.
+
+\begin{lemma}[Non-free finite quotients are singular]\label{lem:orbifold}
+Let $X$ be a connected smooth Riemannian manifold and let a finite group $F$
+act effectively by isometries.  If $p\in X$ has nontrivial stabiliser $F_p$,
+then the metric quotient $X/F$ is not a smooth Riemannian manifold without
+boundary near the image of $p$.
+\end{lemma}
+
+\begin{proof}
+The slice theorem identifies the metric tangent cone of $X/F$ at $[p]$ with
+$T_pX/F_p$, where $F_p$ acts orthogonally.  This linear action is effective:
+an isometry fixing $p$ whose derivative at $p$ is the identity is the identity
+on the connected manifold $X$.  The fixed space of every nonidentity element
+has Lebesgue measure zero, so almost every orbit in $T_pX$ has
+$\abs{F_p}$ points.  Consequently the $n$-dimensional Hausdorff measure of a
+radius-$r$ ball about the vertex of $T_pX/F_p$ is
+\[
+    \frac{\omega_n}{\abs{F_p}}\,r^n .
+\]
+At an interior point of a smooth $n$-dimensional Riemannian manifold the
+corresponding density is $\omega_n$.  Since $\abs{F_p}>1$, the quotient cannot
+be smooth without boundary at $[p]$.  For $\T^2/\{\pm1\}$ concretely, the four
+fixed points become cone points of total angle $\pi$.
+\end{proof}
+
+\begin{caution}
+The moral is that the sparse product rule is an \emph{orbifold} phenomenon,
+not a manifold one, and it is only smoothness that rules the orbifolds out.
+Every proof in notes 6--8 must therefore use smoothness somewhere, and it does:
+in the requirement that $\calU$ be an open subset of the smooth manifold $S^*M$
+and in the elliptic regularity underlying note~4.  A version of the theory for
+orbifolds would need a genuinely different statement, since $\T^2/\{\pm1\}$
+would then be an example.  This is also the reason the conjectural
+``unfolding'' picture --- that a sparse product basis should always be addition
+in a hidden
+abelian group, modulo a finite group --- is a statement about finite
+\emph{covers}, not about $M$ itself.
+\end{caution}
+
+\end{document}

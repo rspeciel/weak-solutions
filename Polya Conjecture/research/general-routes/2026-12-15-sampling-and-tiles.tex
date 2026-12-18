@@ -1,0 +1,903 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15
+% Merged from: 2026-11-19-fourier-sampling-density.tex, 2026-11-19-slow-weyl-tile.tex, 2026-11-19-positive-projector-majorants.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{partAtheorem}{Theorem}
+\newtheorem{partAproposition}{Proposition}
+\theoremstyle{plain}
+\newtheorem{partBtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partCtheorem}{Theorem}
+\newtheorem{partClemma}[partCtheorem]{Lemma}
+\begin{document}
+\section*{Sampling, tiles and positivity}
+Critical sampling, rates in Weyl asymptotics and positivity of a projector majorant are stronger requirements than the sharp count. The tile tests separate these properties.
+
+Each part uses its own notation and numbering. Checks refer to the original work. The general inequality remains open.
+\begin{enumerate}
+\item \hyperlink{part-1}{Critical Fourier sampling for the full Dirichlet counting function}
+\item \hyperlink{part-2}{A planar translation tile with arbitrarily late lower Weyl deficits}
+\item \hyperlink{part-3}{The optimal trace of a positivity-preserving majorant of the planar Dirichlet spectral projector}
+\end{enumerate}
+
+% ==== Part 1: 2026-11-19-fourier-sampling-density.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+
+\hypertarget{part-1}{}
+\section*{1\quad Critical Fourier sampling for the full Dirichlet counting function}
+{\small\textit{2026-11-19}}\par
+
+Can a sampling theorem for signals supported on a drum count its
+Dirichlet states at every energy? Let $\Omega\subset\mathbb R^2$ be
+nonempty, open and bounded, $A=|\Omega|$, and $d=A/(2\pi)^2$.
+Set $e_\xi(x)=A^{-1/2}\exp(i\xi\cdot x)$ on $\Omega$.
+A sampler consists of a locally finite set of distinct nodes $\Lambda$
+and positive weights $t_\lambda$ such that
+\[
+       \sum_{\lambda\in\Lambda}t_\lambda|\langle e_\lambda,f\rangle|^2
+       =\|f\|_2^2\qquad(f\in L^2(\Omega)).
+\]
+For a sampler of error $\delta$ replace the equality by frame bounds
+$1-\delta,1+\delta$, $0\le\delta<1$. An exact sampler always exists:
+extend $f$ by zero to a containing square and use its Fourier series.
+The set $\Omega$ is called spectral when it has an orthonormal basis
+of exponentials $e_\lambda$.
+
+\begin{partAtheorem}\label{p1-main}
+Let $m(W)$ be the infimum of the number of nodes in a translate of
+$W$, over all exact samplers and all translations. The limit
+\[
+       D_*=\lim_{R\to\infty}\frac{m(B_R)}{\pi R^2}
+\]
+exists. For the strict Dirichlet counting function at every $E>0$,
+\[
+      N_\Omega^<(E)\le m(B_{\sqrt E})\le \pi E D_*,
+      \qquad D_*\ge d .
+\]
+Equality $D_*=d$ holds exactly for spectral sets. In particular
+P\'olya holds at all ranks on every bounded open spectral set.
+The full density bound persists for approximate samplers. If
+$\delta_j\to0$, $R_j\to\infty$, $\Lambda_j$ has frame error at most
+$\delta_j$ and $x_j\in\mathbb R^2$, then
+\[
+ \liminf_{j\to\infty}\frac{\#(\Lambda_j\cap B_{R_j}(x_j))}
+                            {\pi R_j^2}\ge D_* .
+\]
+In particular, density tending to $d$ is possible only on spectral sets.
+\end{partAtheorem}
+
+\section{Counting by linear constraints}
+Translating the nodes preserves the frame bounds, by modulation.
+For $u\in H^1_0(\Omega)$ integration by parts gives
+$\langle e_\lambda,\partial_j u\rangle
+=i\lambda_j\langle e_\lambda,u\rangle$. This uses approximation
+by compactly supported smooth functions and makes no regularity
+assumption on the boundary. If $u$ annihilates the sampling nodes
+in $B_R$, then
+\[
+        (1+\delta)\|\nabla u\|^2
+          \ge R^2(1-\delta)\|u\|^2 .
+\]
+Thus the map to the indicated samples is injective on the entire
+strict spectral subspace below $R^2(1-\delta)/(1+\delta)$. Use
+$\delta=0$ to obtain the first counting inequality for the open ball.
+At an inclusive threshold the same argument uses the closed ball:
+if a nonzero test annihilates it, at least one sample outside the
+ball is nonzero and the displayed inequality is strict.
+Independently, taking a right limit in the bound by $\pi E D_*$
+gives $N_\Omega^\le(E)\le\pi E D_*$.
+
+For clarity, the existence of $D_*$ is a geometric property of
+the class of samplers. For a half-open square $Q_L$ of side $L$,
+let $D_0=\sup_{\ell>0} m(Q_\ell)/\ell^2$. The containing-square
+Fourier sampler and averaging its translates bound this supremum.
+Tiling most of a large square by fixed disjoint $\ell$-squares gives
+$\lim m(Q_L)/L^2=D_0$. Inscribing such grids in disks gives
+$\liminf m(B_R)/(\pi R^2)\ge D_0$. Conversely take a sampler and
+a translate with the minimal number of nodes in $Q_L$, $L>2R$.
+Average the count for $B_R+x$ over the concentric square of side
+$L-2R$. The average is at most $\pi R^2 m(Q_L)/(L-2R)^2$, by
+Fubini. Letting $L\to\infty$ proves $m(B_R)\le\pi R^2D_0$ for
+each fixed $R$ and gives $D_*=D_0$.
+
+\section{Rigidity at the critical density}
+Write $\nu=\sum t_\lambda\delta_\lambda$. We first give a uniform
+weighted density estimate, including for $\delta\le1/2$. Choose
+$f\in C_c^\infty(\Omega)$ with $\|f\|=1$ and nonzero integral.
+The Schwartz function $h(q)=|\langle e_q,f\rangle|^2$ is bounded
+below near zero and satisfies $\int h=1/d$ by Plancherel. Testing
+all modulations of $f$ gives $1-\delta\le\int h(\lambda-p)d\nu(\lambda)
+\le1+\delta$. In particular the masses of translates of unit squares
+are uniformly bounded by a constant depending just on $f,\Omega$.
+For every disk $B$ of radius $R\ge1$ it follows that
+\[
+          |\nu(B)-d|B||\le d\delta |B|+C_\Omega(R+1).          \tag{1}
+\]
+Indeed integrate the preceding frame bounds on $B$. Relative to
+$\nu(B)\int h$, the error is at most
+$\int h(q)\nu(B\mathbin{\triangle}(B+q))\,dq$. The symmetric
+difference is in a boundary strip of width $|q|$; it is covered
+by $O((R+1)(1+|q|)^2)$ unit squares. Schwartz decay gives the
+claimed error. Testing a frame on $e_\lambda$ also gives
+$t_\lambda\le1+\delta$. For an exact frame (1) proves $D_*\ge d$.
+If $\Omega$ has an exponential orthonormal basis, its unit weights
+give the reverse bound by (1); local finiteness follows from
+orthogonality and continuity of $\langle e_0,e_q\rangle$ near zero.
+
+Suppose approximate samplers have disks of increasing radii $R_j$
+and node counts at most $(d+o(1))\pi R_j^2$, with $\delta_j\to0$.
+Translate their indicated disks to the origin. By (1),
+\[
+   \sum_{\lambda\in B_{R_j}}(1+\delta_j-t_\lambda)=o(R_j^2).
+\]
+Choose $\ell_j\to\infty$ slowly enough that $\ell_j<R_j/2$ and
+$\ell_j^2$ times this sum divided by $R_j^2$ tends to zero.
+Averaging over centers in $B_{R_j/2}$ gives one $\ell_j$-disk
+where the sum itself is $o(1)$. Recenter the sampler on this disk.
+Every local weight now tends uniformly to one. For distinct local
+nodes $\lambda,\mu$, the upper frame bound gives
+\[
+ t_\mu|\langle e_\lambda,e_\mu\rangle|^2
+                 \le1+\delta_j-t_\lambda=o(1).
+\]
+Since the inner product is continuous as a function of the difference
+and has value one at zero, the local nodes have a uniform positive
+separation. By diagonal compactness of separated finite configurations
+on compact sets, a subsequence of their weighted measures converges
+vaguely to a simple counting measure. For every
+$f\in C_c^\infty(\Omega)$ the frame sum passes to this limit: the
+uniform unit-square mass bound and the Schwartz decay of its Fourier
+transform control the tails. The limiting exponentials give an
+isometry on a dense subspace, hence a Parseval frame on $L^2(\Omega)$.
+Its unit norms imply orthogonality by testing on each frame element,
+and the isometry implies completeness. This proves the rigidity
+assertion, including the case of fixed zero frame error. In
+particular, if $D_*=d$, taking exact samplers and disks minimizing
+the counts at increasing radii proves spectrality.
+
+\subsection*{Approximation at the full optimal density}
+
+Suppose instead that there are approximate samplers as in
+Theorem~\ref{p1-main} for which a subsequence of the disk densities
+tends to a finite $D<D_*$. Recenter their disks at zero and use
+this subsequence. Fix $r$ with $m(B_r)>D\pi r^2$, possible by the
+limit defining $D_*$. Choose a center $X_j$ uniformly in
+$B_{R_j-\sqrt{R_j}}$. For any $0<s\le\sqrt{R_j}$, Fubini gives
+\[
+ \mathbb E\,\#(\Lambda_j\cap B_s(X_j))
+ \le \frac{\#(\Lambda_j\cap B_{R_j})\,\pi s^2}
+           {\pi(R_j-\sqrt{R_j})^2}=(D+o(1))\pi s^2 ,
+\]
+with the error bound uniform in $s$ after division by $\pi s^2$.
+Consequently, for all large $j$, the probability that the $r$-ball
+has fewer than $m(B_r)$ nodes is at least some $\eta>0$, by Markov's
+inequality. For positive integers $L\le\sqrt{R_j}$ the expected
+$L$-ball count is bounded by $C L^2$ with one $C$.
+Choose integers $M_L$ so that $\sum_{L\ge1}CL^2/M_L<\eta/2$.
+Another application of Markov's inequality and a union bound give
+a center where the $r$-ball has at most $m(B_r)-1$ nodes and every
+such $L$-ball has at most $M_L$ nodes.
+
+Translate these centers to zero. The unweighted counting measures
+are uniformly bounded on each compact set for all large $j$.
+Along a diagonal subsequence they converge vaguely to a locally
+finite point measure, with possible integer multiplicities: on any
+fixed compact ball the atoms come from at most $M_L$ node positions
+in a larger ball. Extract also the weighted measures on this
+subsequence. Since $0<t_\lambda\le1+\delta_j$, their limit is
+supported on the same locally finite configuration. Merge atoms
+which coincide and discard zero weights. This produces an exact
+sampler: for each $f\in C_c^\infty(\Omega)$ its frame identity
+passes to the limit by the uniform weighted unit-square bound and
+Schwartz tails, and the limiting isometry extends by density.
+The number of distinct nodes of this sampler in the open $B_r$
+is at most the limiting unweighted mass there, which in turn is at
+most $m(B_r)-1$ by lower semicontinuity of open-set mass under vague
+convergence. This contradicts the definition of $m(B_r)$. The
+lower bound $D_*$ is optimal, since exact samplers minimizing
+the counts in growing disks approach it.
+
+\section{A quantitative disk test}
+For the unit disk one has the strict bound
+\[
+                  D_*\ge (1+10^{-5})/(4\pi).
+\]
+To see this use the kernel
+$\phi(s)=\langle e_\lambda,e_\mu\rangle=2J_1(s)/s$ for
+$s=|\mu-\lambda|$. For an exact sampler, its weighted Gram matrix
+is an orthogonal projection. Positivity of its complementary
+projection gives
+\[
+       t_\lambda t_\mu |\phi(s)|^2
+          \le(1-t_\lambda)(1-t_\mu) \quad(\lambda\ne\mu).
+\]
+Thus nodes with weight at least $499/500$ must be separated by more
+than $a=191/50$. In fact $\phi(s)>1/499$ for $0\le s\le a$.
+At $a$ this follows from the rational lower bound
+$\sum_{j=0}^7(-a^2/4)^j/(j!(j+1)!)>1/499$, using the alternating
+tail. The equation for $\sqrt{s}J_1(s)$ and interval Poincar\'e
+give gaps at least $\pi$ between zeros, including the initial
+interval from zero. Since $a<2\pi$ and $J_1(a)>0$, $J_1$ stays
+positive through $a$. Now $(s^2J_2)'=s^2J_1$ and
+$\phi'=-2J_2/s$ show $\phi$ decreases there.
+
+By \href{https://arxiv.org/abs/1009.4322}{the planar circle packing
+theorem}, the upper density of these heavy nodes is at most
+$2/(\sqrt3\,a^2)<(199/200)d$, $d=1/(4\pi)$. The count estimate
+is uniform over samplers on large squares: periodically repeat a
+square's nodes with period its side plus $a$ in both directions.
+The same asymptotic estimate on a disk follows by surrounding it
+with squares of side $\sqrt R$ meeting it. As the other nodes have
+weight at most $499/500$, (1) now implies
+\[
+  D_*\ge d\left(1+\frac{1}{499\cdot200}\right)>(1+10^{-5})d.
+\]
+The rough numerical comparison for the packing fraction follows
+already from $\pi<22/7$ and $\sqrt3>1.732$.
+
+\section{What stationary measurements detect about holes}
+Use unnormalized $\widehat u(\xi)=\int e^{-ix\cdot\xi}u(x)\,dx$ and
+$d\ell=d\xi/(2\pi)^2$. The exact sampling measures are now
+$\mu=A^{-1}\sum t_\lambda\delta_\lambda$. Their admissibility only
+depends on the open difference set $\Omega-\Omega$. More precisely,
+for a positive translation-bounded measure,
+\[
+  \int |\widehat u|^2d\mu=\|u\|^2\quad(u\in C_c^\infty(\Omega))
+  \quad\Longleftrightarrow\quad
+       (\mu-\ell)^\vee=0\ \text{on }\Omega-\Omega                 \tag{2}
+\]
+in distributions, with any consistent inverse Fourier normalization.
+Indeed polarization tests the convolution kernel against pairs of
+functions with support in $\Omega$. Approximate a point mass at
+$y\in\Omega$ by smooth functions supported near $y$ and vary the
+other test in a small ball about $x\in\Omega$. This proves vanishing
+in a neighborhood of $x-y$. Conversely every tested correlation is
+smooth and compactly supported in the difference set. Density gives
+the full Parseval identity.
+
+Even all modulations of one appropriately chosen probe suffice in
+(2). Choose a smooth real function $g$ supported in $\overline\Omega$,
+positive on $\Omega$ and zero on its complement. For example sum
+nonnegative compactly supported bumps positive on a countable cover,
+with coefficients giving convergence in every smooth norm.
+This is a compactly supported smooth function on the plane.
+Its autocorrelation $g*\widetilde g$ is smooth and strictly positive
+on $\Omega-\Omega$. Constancy at the Plancherel value of
+$\int|\widehat g(\xi-p)|^2d\mu(\xi)$ for all $p$ gives
+$(g*\widetilde g)(\mu-\ell)^\vee=0$. Smooth division yields (2).
+
+\begin{partAproposition}\label{p1-holes}
+For every connected bounded open $D\subset\mathbb R^2$ and every
+compact $K\subset D$,
+\[
+             (D\setminus K)-(D\setminus K)=D-D .
+\]
+Hence the exact samplers on $D\setminus K$ and $D$ have identical
+admissible node sets, with the same unnormalized measures $\mu$.
+Their $m(W)$ coincide in every window, and their optimal asymptotic
+densities coincide even for frame errors tending to zero. The
+drilled set may be disconnected.
+\end{partAproposition}
+\begin{proof}
+The inclusion in $D-D$ is immediate. For the reverse, take
+$x=p-q$ with $p,q\in D$. The case $x=0$ follows since $D\setminus K$
+is nonempty. Choose a connected smooth open set $U$ with
+$K\cup\{p,q\}\subset U\Subset D$. Indeed, cover this compact set
+by finitely many balls with closures in $D$ and join their centers
+by paths in $D$. Their closed balls and the paths form a connected
+compact subset of $D$. A smooth compactly supported function in $D$
+equal to one near that subset has a regular level between zero and
+one; take the superlevel component containing the subset.
+
+The smooth bounded connected $U$ has finitely many boundary circles
+and an outer Jordan curve $\Gamma\subset\partial U\subset D\setminus K$.
+Let $H$ be the bounded interior of $\Gamma$, so $U\subset H$. We use
+only $\Gamma\subset D\setminus K$; the filling $H$ may extend
+beyond $D$. Now $p\in H\cap(H+x)$. For $x\ne0$, $H+x$ also has an
+interior point beyond the maximum of $z\mapsto z\cdot x$ over
+$\overline H$. An interior path in $H+x$ from $p$ to such a point
+meets $\Gamma$. A minimizer of the same linear functional on
+$\overline H$ belongs to $\Gamma$ and lies outside $\overline{H+x}$.
+Thus the connected curve $\Gamma$ meets both $H+x$ and the exterior
+of its closure, and must meet its boundary $\Gamma+x$. An intersection
+point and its translate by $-x$ both belong to $\Gamma$. This
+realizes $x$ in the drilled difference set. Equation (2) identifies
+the admissible unnormalized measures, and Theorem~\ref{p1-main}
+identifies the optimal approximate density with the exact $D_*$.
+\end{proof}
+
+Connectivity of the parent matters. Take disks of radii three and
+one whose centers are $0$ and $v$, with $|v|=20$. Their union
+realizes $v$ as a difference. Removing the closed disk of radius
+two about $0$ makes this impossible, since equal relative
+positions in the two components would be required.
+
+In particular a disk of radius $b$ with any compact interior
+obstacle has the same difference set $B_{2b}$ as its filled disk.
+This includes concentric annuli and finitely many eccentric holes.
+At each threshold its optimal open-ball node count is at least the
+actual strict disk count, irrespective of the remaining area.
+The asymptotic sampling density, even with vanishing frame errors,
+is at least $(1+10^{-5})|B_b|/(2\pi)^2$ by scaling.
+
+The obstruction extends to energy-dependent signed convolution forms.
+Suppose a translation-invariant Hermitian distribution kernel
+represents $\int\overline{\nabla u}\cdot\nabla v-E\overline u v$
+exactly on tests in $\Omega$. Subtract the free differential kernel
+$(-\Delta-E)\delta_0$ and apply the same two-test argument. The form
+is automatically exact on every open $S$ with $S-S\subset\Omega-\Omega$.
+Its global negative index is therefore at least $N_S^<(E)$, by
+compactly supported approximation of the strict negative spectral
+subspace. In particular, if $\Omega=D\setminus K$ as in
+Proposition~\ref{p1-holes} and $|K|>0$, then $S=D$ precludes a
+stationary exact signed certificate of index at most
+$|\Omega|E/(4\pi)$ at every sufficiently high energy. To see this
+without boundary regularity, choose finitely many interior squares
+with disjoint interiors and total area greater than $|\Omega|$,
+by inner approximation of $D$ by square grids. Dirichlet bracketing
+and the elementary square Weyl law give the required strict lower
+bound for $N_D^<(E)$.
+
+\section{Finite spatial windows and the IMS identity}
+
+Let $Q$ be an open square, let $F\subset Q$ be compact and
+nowhere dense with $|F|>0$, and put $\Omega=Q\setminus F$. Such
+examples can have connected material. In a unit square take
+$F=C\times C$ with $C$ a compact nowhere-dense subset of positive
+length inside $(0,1)$. Every point of the complement can reach the
+outer collar along a horizontal or vertical segment.
+
+\begin{partAproposition}\label{p1-windows}
+At a given $E>0$, let $\chi_1,\dots,\chi_J\in C^1(Q;\mathbb R)$
+be a finite family and let $r_j\ge0$ be finite. Suppose that on
+$\Omega$ the windows satisfy
+\[
+ \sum_j\chi_j^2=1,\qquad
+ \sum_j r_j^2\chi_j^2-\sum_j|\nabla\chi_j|^2\ge E .           \tag{3}
+\]
+Write $U_j=\{x\in Q:\chi_j(x)\ne0\}$ and discard any empty
+$U_j$. On each material aperture $U_j\cap\Omega$ choose an exact
+sampler with node set $\Lambda_j$. For each
+$\lambda\in\Lambda_j\cap B_{r_j}$, impose the linear constraint
+$\widehat{\chi_j u}(\lambda)=0$ with zero extension from the
+domain of $u$. Write $M(E)=\sum_j\#(\Lambda_j\cap B_{r_j})$.
+Then
+\[
+       M(E)\ge N_Q^<(E),\qquad
+       \liminf_{E\to\infty}
+       \frac{M(E)-|\Omega|E/(4\pi)}{E}\ \ge\ \frac{|F|}{4\pi}.
+                                                               \tag{4}
+\]
+The same lower bounds hold for the rank of the combined constraints
+on $L^2(\Omega)$ after removing linear dependencies. All window
+data, including $J$, the samplers and their translations, may vary
+with $E$.
+\end{partAproposition}
+\begin{proof}
+For any open $U\subset Q$,
+$(U\cap\Omega)-(U\cap\Omega)=U-U$. Indeed, for $z\in U-U$ the
+nonempty open set $U\cap(U+z)$ contains a point outside both
+$F$ and $F+z$, since their union is nowhere dense. This point and
+its translate by $-z$ witness the required difference. By (2),
+each unnormalized sampling measure on $U_j\cap\Omega$ is therefore
+an exact sampling measure on $U_j$ with the same nodes. Moreover
+both relations in (3) extend to $Q$ by continuity and density,
+also if initially assumed only almost everywhere on $\Omega$.
+In particular the windows and their gradients are bounded on $Q$,
+by (3) and finiteness of the radii.
+
+Test the same constraints on $u\in H^1_0(Q)$. Each product $\chi_j u$
+belongs to $H^1_0(Q)$ by multiplication and compactly supported
+approximation. Its zero extension and its weak derivatives vanish
+almost everywhere off $U_j$, since the gradient of a Sobolev
+function vanishes almost everywhere on its zero set. Exact sampling
+on $U_j$ now applies both to the product and to its derivatives.
+Integration by parts for the zero extension gives Fourier factors
+$i\lambda_k$ in coordinate $k$. Thus if the indicated samples
+vanish then
+$\|\nabla(\chi_j u)\|_2^2\ge r_j^2\|\chi_j u\|_2^2$.
+Summing and using the IMS identity on the filled square yields
+\[
+ \|\nabla u\|_2^2
+ =\sum_j\|\nabla(\chi_j u)\|_2^2
+       -\int_Q\sum_j|\nabla\chi_j|^2|u|^2
+ \ge E\|u\|_2^2 .
+\]
+The combined map is therefore injective on the entire strict
+Dirichlet spectral subspace of $Q$ below $E$. Each measurement is
+represented on $Q$ by the continuous function
+$\chi_j(x)e^{i\lambda\cdot x}$. A linear combination vanishing
+almost everywhere on the dense open $\Omega$ vanishes everywhere
+on $Q$ by continuity. Hence its rank agrees on the two $L^2$ spaces.
+This proves the finite-energy assertion and the rank version.
+The square Weyl law gives the limit bound in (4) with the same
+fixed pair $Q,\Omega$ for every choice of windows.
+\end{proof}
+
+This obstruction concerns exact Fourier sampling on each individual
+aperture and the pointwise condition (3) with windows $C^1$ on the
+filled square. It compares integer ranks directly. The proof does
+not address windows defined intrinsically only on $\Omega$ or joint
+measurements that do not give separate exact aperture samplers.
+
+\par\smallskip\begingroup\small\raggedright
+\href{2026-09-11-note-05-07-geometric-reductions.tex}{the geometric reductions}.
+Energy-dependent frequencies, positive nonuniform weights and
+vanishing frame error do not remove the sampling-density loss.
+Even signed stationary exact kernels retain the full parent
+negative index after compact interior drilling.
+On a square minus a positive-area nowhere-dense compact set,
+separate exact aperture samplers and finite global $C^1$ windows
+satisfying (3) retain the filled square's full strict count, even
+after redundant constraints are removed.
+The disk bound
+uses one printed finite rational Bessel sum and analytic packing;
+there is no floating-point or search dependency.
+A global sampling proof
+needs a domain-dependent lower comparison on quadratic forms, or
+spatially varying measurements beyond the separate exact aperture
+samplers and global windows in Proposition~\ref{p1-windows}.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-11-19-slow-weyl-tile.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\hypertarget{part-2}{}
+\section*{2\quad A planar translation tile with arbitrarily late lower Weyl deficits}
+{\small\textit{2026-11-19}}\par
+
+For a bounded open set $U$, let $N_U(E)$ count the ordinary
+Friedrichs Dirichlet eigenvalues at most $E$, with multiplicity.
+Set $S_U(E)=N_U(E)-|U|E/(4\pi)$. A lower Weyl modulus is a function
+$T$ on the positive integers such that
+\[
+ E\ge T(n)\quad\Longrightarrow\quad -S_U(E)/E\le 1/n
+ \qquad(E>0).
+\]
+
+\begin{partBtheorem}
+There is a fixed computably specified bounded Jordan domain $U$ of
+area one which tiles the plane by $\Z^2$ translations and satisfies
+$S_U(E)\le0$ for every $E>0$. Its Weyl law has a computable
+lower modulus but no primitive recursive lower modulus.
+For each primitive recursive candidate, its lower bound fails on
+infinitely many closed intervals $[E_j,4E_j]$ past its stated
+thresholds.
+\end{partBtheorem}
+
+\section{The columns and their translates}
+
+At stage $j\ge1$ put
+\[
+ A=4^{1-j},\qquad b=A/4,\qquad I=(b,A),\qquad d=A-b=3A/4,
+ \qquad h=d .
+\]
+Divide $I$ into $2m_j$ equal intervals of length
+$\ell=d/(2m_j)$, where $m_j$ will be a positive power of two.
+From left to right place closed vertical columns of height one
+on these intervals, alternating floor heights $0,h,0,h,\ldots$.
+Precisely, a column on $(s,s+\ell)$ with floor $f$ is
+$[s,s+\ell]\times[f,1+f]$. Take the closure $K$ of their union
+over all stages, and let $U=\operatorname{int}K$. The only
+accumulation of column endpoints in the horizontal coordinate is zero.
+
+Inside a column the vertical open section of $U$ is $(f,1+f)$;
+at an interior seam it is
+$(\max(f_-,f_+),1+\min(f_-,f_+))$. The sections are empty at
+$x=0,1$. Each nonempty section contains $7/8$, giving a vertical
+deformation retraction onto the horizontal segment at that height.
+The two stepped floor and ceiling paths, with vertical segments
+across every jump, tend respectively to $(0,0)$ and $(0,1)$ at
+the left end since $h\to0$. Each is a simple continuous arc:
+parametrize each finite polygonal stage on an interval of length
+$2^{-j}$, gluing the jumps at stage ends; the stage diameters on
+each path tend to zero. The paths are disjoint since the lower one
+lies at height at most $3/4$ and the upper one at height at least one.
+Joining their endpoints by the exterior vertical edges gives a
+Jordan curve bounding $U$. The boundary comprises countably many
+line segments including the left edge, and has area zero.
+
+For almost every $x\in(0,1)$ the section has length exactly one,
+so $|U|=1$. The open $\Z^2$ translates have disjoint interiors:
+horizontally distinct translates have disjoint horizontal projections,
+and vertical sections have length at most one. Their closures cover
+the plane since the closed columns and their integer translates cover
+each vertical line, including the seams and the left limiting edge.
+For an integer $L\ge1$, the $L^2$ translates indexed by
+$\{0,\ldots,L-1\}^2$ lie in $(0,L)\times(0,L+1)$.
+Zero extension of their Dirichlet trial spaces and the rectangular
+lattice count give
+\[
+ L^2N_U(E)\le N_{(0,L)\times(0,L+1)}(E)
+                    \le L(L+1)E/(4\pi).
+\]
+For the last bound, place a unit lattice square below and to the
+left of each positive integer point in the frequency quarter ellipse.
+Divide by $L^2$ and take $L\to\infty$. This proves P\'olya at every
+energy independently of the choices of $m_j$.
+
+\section{A uniform deficit on each frequency window}
+
+A Neumann rectangle with sides $a,c$ has count at $t^2$ at most
+\[
+ ac t^2/(4\pi)+(a+c)t/\pi+1,
+\]
+by the same quarter-ellipse upper bound plus the two coordinate axes.
+For stage $j$, cut all previous columns at their vertical seams,
+relaxing them to full Neumann rectangles. In the current stage
+cut out the central rectangle $I\times(h,1)$ and give it full
+Neumann boundary. The remaining current material consists of
+$2m_j$ teeth of width $\ell$ and height $h$, alternately below and
+above this rectangle. Each tooth retains at least one genuine
+Dirichlet side of height $h$: its neighbor within the same stage
+has the opposite floor level. This applies also to the two end
+teeth since $2m_j\ge2$. Release all other sides to Neumann.
+The first eigenvalue of each resulting rectangle is
+$\pi^2/(4\ell^2)>1/\ell^2$ by separation. Teeth therefore contribute
+no states throughout the closed interval
+\begin{equation}\label{p2-eq:window}
+       (2\ell)^{-2}\le E=t^2\le \ell^{-2}.
+\end{equation}
+
+All subsequent material lies in $(0,b)\times(0,1+b)$.
+Use the whole enclosing Neumann rectangle for this reserve.
+To justify the upper bracketing, extend an original form function
+by zero to $\R^2$ and restrict to the indicated pieces, extending
+the reserve portion in the enclosing rectangle by that same zero.
+These restrictions preserve the total mass and energy. Traces on
+the retained tooth sides vanish by approximation by $C_c^\infty(U)$.
+Thus min--max applies regardless of the eventual fine geometry
+in the reserve.
+
+The total area of the retained Neumann rectangles is
+$(1-A)+d(1-h)+b(1+b)=1-D_j$, where
+\[
+                         D_j=dh-b^2=A^2/2.
+\]
+Let $q_j=\sum_{i<j}2m_i$ count earlier columns.
+All the $q_j+2$ retained rectangles have sides at most two, so
+$C_j=4(q_j+2)$ gives, throughout \eqref{p2-eq:window},
+\begin{equation}\label{p2-eq:deficit}
+ S_U(t^2)\le-D_jt^2/(4\pi)+C_j(t+1).
+\end{equation}
+In particular the error constant is known before choosing the
+current number of teeth.
+
+\section{Choosing the scales}
+
+Enumerate all unary primitive recursive functions $T_i$ by their
+finite expressions in the initial functions, composition and
+primitive recursion. Every listed evaluation terminates, although
+uniform evaluation need only be computable. Set
+$n_j=128j/A^2$, an increasing sequence of integers, and evaluate
+$H_j=\max_{1\le i\le j}T_i(n_j)$. Choose the first power of two
+$m_j$ for which $t_0=m_j/d$ satisfies
+\[
+ t_0\ge\max(1,64C_j/D_j),\qquad
+ t_0^2>\max(H_j,j,\text{all previous window endpoints}).
+\]
+The last list is omitted at the first stage. These are finite
+rational comparisons. On the whole window
+$[E_j,4E_j]$, $E_j=t_0^2$, inequality \eqref{p2-eq:deficit} gives
+\[
+ -S_U(E)/E\ge D_j/(4\pi)-2C_j/t_0
+                >D_j/(8\pi)>j/n_j .
+\]
+Here $2C_j/t_0\le D_j/32<D_j/(8\pi)$ and $\pi<4$.
+For every fixed $i$, every $j\ge i$ gives $E_j>T_i(n_j)$
+and violates the candidate $T_i$. All choices defining the tile
+are independent of any spectral oracle.
+
+For completeness, a computable lower modulus exists. Given $n$,
+generate the construction through a stage with remaining width
+$b\le1/n$. Put separate Dirichlet boundaries on all finitely many
+columns already drawn and discard the reserve. For a Dirichlet
+rectangle the lower count is at least
+$ac t^2/(4\pi)-(a+c)t/\pi$: right endpoint sampling of the
+decreasing quarter-ellipse heights loses at most $ct/\pi$ before
+flooring, and flooring costs at most $at/\pi$. Summing gives
+$S_U(t^2)\ge-bt^2/(4\pi)-C'_n t$ with a computable integer
+$C'_n$ (twice the number of drawn columns suffices).
+Taking $t\ge\max(1,2n C'_n)$ proves the asserted modulus. The
+exact area bound already supplies a constant upper modulus.
+
+\par\smallskip\begingroup\small\raggedright
+\href{../circular-holes/2026-12-15-periodic-disk-tests.tex}{Part~6, one-sided Weyl moduli investigation}.
+A constant upper modulus coexists with the failure of every primitive
+recursive lower modulus on a simply connected tile. The general
+upper-count question on domains with holes remains open.
+A primitive recursive two-sided Weyl threshold cannot be deduced
+even from translation tiling. Thin Dirichlet teeth remove an entire
+stage's fringe area from the count on its prescribed window.
+No numerical
+spectral input. The scale algorithm is specified without enumerating
+its very large output.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-11-19-positive-projector-majorants.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cost}{\mathcal M}
+\hypertarget{part-3}{}
+\section*{3\quad The optimal trace of a positivity-preserving majorant of the planar Dirichlet spectral projector}
+{\small\textit{2026-11-19}}\par
+
+Let $H_\Omega$ be the Friedrichs Dirichlet Laplacian of a nonempty
+bounded open $\Omega\subset\R^2$, and let
+$P_E=\one_{[0,E]}(H_\Omega)$, $N(E)=\Tr P_E$, $A=|\Omega|$.
+On $L^2(\Omega)$ define, for a real orthogonal projection $P$ of finite
+rank,
+\[
+ \cost(P)=\inf\{\Tr Q:\ Q\text{ is self-adjoint and trace class},
+     \quad Q\ge P,\quad Qf\ge0\text{ whenever }f\ge0\}.
+\]
+Here $Q\ge P$ is quadratic form order. Preservation of nonnegative
+functions is a separate requirement. Put
+\[
+ D(s)=\frac1\pi\int_{|q|<1}\cos(sq_1)\,dq
+      =\frac{2J_1(s)}{s},\qquad D(0)=1,\qquad
+ c=-\min_{s\ge0}D(s).
+\]
+To verify the Bessel identity one may integrate the cosine series over
+disk cross sections. It gives
+$D(s)=\sum_{k\ge0}(-s^2/4)^k/(k!(k+1)!)$. At $s=5$, the even partial
+sum through $k=8$ is an upper bound by the alternating remainder and is
+$-5025335516471/38355131695104<-13/100$. Since $D$ is continuous and
+tends to zero by the Riemann--Lebesgue lemma, its negative minimum is attained.
+
+\begin{partCtheorem}\label{p3-thm:main}
+For every such $\Omega$,
+\[
+                 \lim_{E\to\infty}\frac{\cost(P_E)}{N(E)}=1+c>1.13.
+\]
+The infimum permits domain- and energy-dependent majorants which need
+not commute with $H_\Omega$.
+\end{partCtheorem}
+
+\section{The lower bound from translated projectors}
+Use the unitary transform $\widehat u(p)=(2\pi)^{-1}\int e^{-ipx}u(x)\,dx$
+and extend Dirichlet eigenfunctions $u_j$ by zero. Their form energies
+are $\int |p|^2|\widehat u_j|^2=\lambda_j$. Bessel's inequality gives
+$\sum_j|\widehat u_j(p)|^2\le A/(2\pi)^2$ over any orthonormal family
+supported in $\Omega$. Consequently
+\[
+ R_\Omega(E)=\Tr(E-H_\Omega)_+
+    \le\frac A{(2\pi)^2}\int (E-|p|^2)_+\,dp
+    =\frac{AE^2}{8\pi}.
+\]
+For a square the separated sine eigenvalues and Riemann sums give
+$R(E)\sim AE^2/(8\pi)$. Any finite disjoint union of open squares
+inside $\Omega$ gives a lower bound by zero extension and min--max,
+and their total area can approach $A$. Thus
+$R_\Omega(E)\sim AE^2/(8\pi)$ for every $\Omega$ here. Bounding
+$N(E)$ by the forward and backward difference quotients of $R_\Omega$
+over $[E,(1+\delta)E]$ and $[(1-\delta)E,E]$, then letting
+$\delta\downarrow0$, gives
+\[
+       N(E)\sim\frac{AE}{4\pi},\qquad
+       \sum_{\lambda_j\le E}\lambda_j=EN(E)-R_\Omega(E)
+                  \sim\frac{AE^2}{8\pi}.
+\]
+In particular no regularity of the boundary has entered.
+
+Let
+\[
+ F_E(q)=\frac{(2\pi)^2}{A}\sum_{\lambda_j\le E}
+                          |\widehat u_j(\sqrt E\,q)|^2 .
+\]
+We have $0\le F_E\le1$, $\int F_E\to\pi$ and
+$\int |q|^2F_E\to\pi/2$. Subtract the corresponding disk moments.
+The integrand of
+$\int(|q|^2-1)(F_E-\one_{|q|<1})$ is nonnegative and the integral
+tends to zero. Outside $\{||q|^2-1|<\delta\}$ this bounds $\delta$
+times the $L^1$ difference there. The remaining annulus has area
+tending to zero with $\delta$. Thus $F_E\to\one_{|q|<1}$ in $L^1$.
+
+Write $S_v$ for translation $f(x)\mapsto f(x+v)$ with zero extension
+and restriction to $\Omega$. Fourier transformation gives, uniformly
+in $h\in\R^2$,
+\[
+       \frac{\Tr S_{h/\sqrt E}P_E}{N(E)}
+       =\frac{\int e^{ih\cdot q}F_E(q)\,dq}{\int F_E}
+       =D(|h|)+o(1).
+\]
+If $Q$ is admissible then $S_vQ$ preserves nonnegative functions and
+is trace class, so $\Tr S_vQ\ge0$. To see this without evaluating a
+kernel on its diagonal, compress to the normalized indicators of a
+finite measurable partition. Each diagonal entry is nonnegative.
+Successive dyadic partitions of a containing square, restricted to
+$\Omega$ with null pieces omitted, converge strongly to the identity,
+so the compressed traces converge. Since $S_v$ is a contraction and
+$Q-P_E$ is positive,
+\[
+     \Tr(Q-P_E)\ge |\Tr S_v(Q-P_E)|\ge-\Tr S_vP_E .
+\]
+Choose $|h|$ attaining the minimum of $D$. This gives the lower bound
+in Theorem~\ref{p3-thm:main}.
+
+\section{An asymptotically optimal majorant on a square}
+It suffices by dilation to treat $U=(0,1)^2$. Set $R=\sqrt E/\pi$ and
+\[
+ D_R(z)=\sum_{n\in\mathbb Z^2,\,|n|\le R}e^{in\cdot z},
+ \qquad M_R=D_R(0),\qquad N=N_U(E).
+\]
+Here $M_R\sim\pi R^2$, and $4N=M_R+O(R)$ by reflection and the axes.
+For $T$ fixed and $|h|\le T$, $D_R(h/R)/M_R\to D(|h|)$ uniformly,
+by Riemann sums on the disk and equicontinuity in $h$. For $z$ taken
+modulo $2\pi\mathbb Z^2$ in $[-\pi,\pi]^2$, summing along the
+coordinate with largest $|z_i|$ gives
+\[
+      |D_R(z)|\le \frac{C(R+1)}{|z|}\quad (0<|z|\le\sqrt2\pi).
+\]
+Indeed each lattice row is an interval and its exponential sum is at
+most $1/|\sin(z_i/2)|$. These two facts imply, for each fixed $T\ge1$,
+\[
+  \inf_z D_R(z)/M_R\ge -c-C/T-o_T(1),\qquad
+  \sup_{\operatorname{dist}(z,2\pi\mathbb Z^2)\ge T/R}
+       |D_R(z)|/M_R\le C/T .
+\]
+Here $o_T(1)$ tends to zero as $R\to\infty$.
+
+For signs $\sigma=(\sigma_1,\sigma_2)$ acting by coordinatewise
+multiplication, the real sine projector has kernel
+\[
+ P_E(x,y)=\tfrac14\sum_{\sigma\in\{\pm1\}^2}
+          \sigma_1\sigma_2 D_R\big(\pi(x-\sigma y)\big).
+\]
+This follows by two product-to-sum identities; terms on the frequency
+axes cancel. Write $U_T=\{x\in U:\operatorname{dist}(x,\partial U)
+\le T/R\}$. When either $x$ or $y$ is outside $U_T$, each reflected
+term ($\sigma\ne(1,1)$) has at least one coordinate at distance
+$\ge\pi T/R$ from $2\pi\mathbb Z$. Thus
+\[
+ P_E(x,y)\ge -(c+C'/T+o_T(1))N
+          \qquad ((x,y)\notin U_T\times U_T).
+\]
+For all pairs $|P_E(x,y)|\le4N$ since the normalized eigenfunctions
+are bounded by $2$. Given $\varepsilon>0$, take $T$ large, then $R$
+large, and add to $P_E$ the positive operator with kernel
+\[
+     (c+\varepsilon)N+4N\one_{U_T}(x)\one_{U_T}(y).
+\]
+The resulting kernel is everywhere nonnegative. The added trace is
+at most $(c+\varepsilon+4|U_T|)N$, and $|U_T|\to0$ for fixed $T$.
+This proves the upper bound on every square.
+
+\section{Passage to arbitrary open sets}
+\begin{partClemma}\label{p3-lem:stability}
+If $P,P'$ are finite-rank real orthogonal projections on the same
+$L^2$ space, then
+\[
+    \cost(P)\le\cost(P')+2\Tr(P-P')_+ .
+\]
+In particular $\cost(P)\le2\operatorname{rank}P$.
+\end{partClemma}
+\begin{proof}
+Write $(P-P')_+=\sum_i r_i v_i\otimes v_i$ with real orthonormal
+$v_i$ and $r_i>0$. To any majorant for $P'$ add
+\[
+      \sum_i r_i\big(v_i\otimes v_i+|v_i|\otimes|v_i|\big).
+\]
+Its kernel is nonnegative pointwise almost everywhere, the addition
+dominates $(P-P')_+$, and its trace is $2\sum_i r_i$. Take the
+infimum, and set $P'=0$ for the last assertion.
+\end{proof}
+
+Choose disjoint open dyadic squares $U_i\subset\Omega$ whose union
+$G$ has full area in $\Omega$. For example take maximal dyadic squares
+with closure in $\Omega$ inside a containing dyadic grid. Every
+point off its grid lines lies in one of these squares. Identify
+$L^2(G)$ with $L^2(\Omega)$, and write $P'=\one_{[0,E]}(H_G)$,
+$P=P_E$. The Dirichlet form on $G$ is the direct sum of its square
+forms, with zero extension into $H^1_0(\Omega)$. We claim
+\[
+                      \|P-P'\|_1=o(N(E)).
+\]
+The finite eigenfunction sums of $P$ and $P'$ give the form trace
+\[
+       \Tr(H_\Omega-E)(P'-P)=R_\Omega(E)-R_G(E)=o(E N(E)).
+\]
+In the $H_\Omega$ eigenbasis every diagonal term in this difference
+is nonnegative. It follows that
+\[
+   \Tr P'\one_{((1+\delta)E,\infty)}(H_\Omega)=o(N(E))/\delta .
+\]
+In $(E,(1+\delta)E]$ the trace is bounded by the number of modes
+there, asymptotic to $\delta N(E)$ for fixed $\delta>0$.
+Consequently $\Tr P'(I-P)=o(N(E))$. Both ranks are asymptotic to
+$N(E)$, and
+\[
+ \|P-P'\|_2^2=\Tr P-\Tr P'+2\Tr P'(I-P)=o(N(E)).
+\]
+The trace-norm claim follows by Cauchy--Schwarz and
+$\operatorname{rank}(P-P')\le\Tr P+\Tr P'$.
+
+For each square the upper bound already proved applies. For fixed $E$
+only finitely many squares contribute: the first Dirichlet eigenvalue
+of a square of area $a$ is $2\pi^2/a$. The elementary bound
+$N_{U_i}(E)\le |U_i|E/(4\pi)$ follows by placing the unit square
+immediately southwest of each counted positive lattice point into
+the frequency quarter-disk. By Lemma~\ref{p3-lem:stability} these bounds
+give a summable majorant for $\cost(P_{U_i,E})/E$.
+Direct sums of admissible operators stay admissible. Dominated
+convergence over the squares and their individual limits therefore give
+\[
+   \limsup_{E\to\infty}\frac{\cost(P')}{E}
+      \le\frac{(1+c)|\Omega|}{4\pi}.
+\]
+Lemma~\ref{p3-lem:stability} and the trace-norm claim finish the proof.
+
+\section{Scope for walk and heat estimates}
+A positive combination of killed heat operators preserves nonnegative
+functions. Any construction from nonnegative path weights with this
+property, whose resulting operator dominates the spectral projection,
+must pay the trace in Theorem~\ref{p3-thm:main}. This includes
+domain-dependent choices even when only exact return traces are used
+to evaluate the resulting operator. The minimizing class in the
+theorem allows nonlocal operators and is larger than that of scalar
+heat multipliers.
+
+There is a direct discrete obstruction on actual induced square
+lattice graphs. Let $P_L$ be the nearest-neighbor walk killed outside
+$\{1,\ldots,L\}^2$, with each neighbor assigned probability $1/4$.
+Write $\Pi=\one_{[1-t,1]}(P_L)$, $t\downarrow0$ and
+$L\sqrt t\to\infty$. Then all entrywise nonnegative self-adjoint
+$Q\ge\Pi$ obey $\liminf\Tr Q/\Tr\Pi\ge1+c$.
+Indeed the normalized sine modes have frequencies
+$\theta_j=\pi j/(L+1)$ and walk eigenvalues
+$(\cos\theta_j+\cos\theta_k)/2$. The selected frequencies, scaled
+by $2\sqrt t$, fill the unit quarter-disk by Riemann sums since
+$1-\cos\theta=\theta^2/2+O(\theta^4)$ and the scaled grid spacing
+tends to zero. For the truncated horizontal shift by
+$r=\lfloor s/(2\sqrt t)\rfloor$, its diagonal expectation in mode
+$(j,k)$ is $\cos(r\theta_j)+O(2r/(L+1))$ uniformly in $j,k$.
+Extending the shifted sine across the right edge first gives exactly
+$\cos(r\theta_j)$, by sine orthogonality and
+$\sum_{x=1}^L\sin(2x\theta_j)=0$; truncation drops at most $r$ terms.
+Hence the normalized translated trace tends to $D(s)$ and the same
+contraction argument applies. The assertion concerns proofs through
+a positivity-preserving operator majorant. Signed cancellations or
+inequalities on traces alone need separate analysis.
+
+\par\smallskip\begingroup\small\raggedright
+\href{../finite-tests/2026-10-20-polya-099-reduction.tex}{positive heat filter obstruction}.
+\hfill\break
+A
+positivity-preserving Loewner majorant pays a fixed excess trace
+because the translated spectral projector has a negative limiting
+trace at some wavelength-scale displacements.
+The strict rational
+bound uses the displayed finite alternating sum. No experimental
+or computer-assisted claim is an input.\par\endgroup
+
+\par\clearpage\endgroup
+\end{document}

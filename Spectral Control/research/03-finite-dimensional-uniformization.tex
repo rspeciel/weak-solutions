@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newcommand{\cref}[1]{\autoref{#1}}
+\newcommand{\Cref}[1]{\autoref{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{proposal}[theorem]{Proposal}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sys}{\operatorname{sys}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\gradc}{\operatorname{grad}_{\!c}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\dd}{\,d}
+\newcommand{\e}{\mathrm e}
+
+\title{Finite-Dimensional Spectral Uniformization}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assuming the parameter-uniform plateau spectral-action expansion, we prove
+existence and strict local maximality of finite-spectral critical metrics in
+each fixed Galerkin model.  Projected spectral gradient flows converge to
+projected normalized Ricci flow on compact time intervals; no
+infinite-dimensional flow result is asserted.
+\end{abstract}
+
+\section{Normalized conformal coordinates}
+\label{sec:normalized-conformal-coordinates}
+
+Let \(M\) be a closed connected oriented surface, and let
+\(g_{\mathrm{cc}}\) be the area-one constant-curvature metric in a fixed
+conformal class.  Write
+\[
+  K_*:=K_{g_{\mathrm{cc}}}=2\pi\chi(M),
+  \qquad
+  L_*:=\Delta_{g_{\mathrm{cc}}}-2K_*.
+\]
+Put
+\[
+  C_0^\infty(M)
+  :=
+  \left\{
+    v\in C^\infty(M):
+    \int_Mv\,\dd A_{g_{\mathrm{cc}}}=0
+  \right\}.
+\]
+For \(u\in C_0^\infty(M)\), define
+\begin{equation}
+\label{eq:chart}
+  g[u]:=e^{2(u-c(u))}g_{\mathrm{cc}},
+  \qquad
+  c(u):=\frac12\log\int_Me^{2u}\,\dd A_{g_{\mathrm{cc}}}.
+\end{equation}
+Then \(\Area_{g[u]}(M)=1\).
+
+Let
+\[
+  \cD(g):=\log\det'\Delta_g.
+\]
+Choose a smooth nonincreasing cutoff
+\[
+  w\in C_c^\infty(\mathbb R),
+  \qquad 0\leq w\leq1,
+  \qquad w\equiv1\ \text{near }0,
+\]
+put
+\[
+  \psi(s):=-\int_s^\infty\frac{w(r)}r\,\dd r,
+\]
+and define the finite plateau functional
+\[
+  \cF_\Lambda(g)
+  :=\sum_{j\geq1}\psi\!\left(\frac{\lambda_j(g)}\Lambda\right).
+\]
+The analytic input throughout this document is the parameter-uniform
+all-orders spectral-action expansion, including finitely many derivatives
+in compact metric-parameter families.  Equivalently for the present
+finite-dimensional applications, the centered functionals converge in
+every fixed parameter \(C^q\) norm to \(\cD\) at
+\(O(\Lambda^{-L})\) for every \(L\).
+
+\begin{lemma}[Determinant Hessian]
+\label{lem:hessian}
+For \(v\in C_0^\infty(M)\),
+\begin{equation}
+\label{eq:hessian}
+  D^2\bigl(\cD(g[u])\bigr)_{u=0}(v,v)
+  =
+  -\frac1{6\pi}
+  \int_M\left(
+    |\nabla v|^2-2K_*v^2
+  \right)\dd A_{g_{\mathrm{cc}}}.
+\end{equation}
+If \(\chi(M)\leq0\), this quadratic form is strictly negative on
+nonzero mean-zero functions.  On \(S^2\), its kernel is the first
+eigenspace of the round metric, corresponding to infinitesimal conformal
+automorphisms.
+\end{lemma}
+
+\begin{proof}
+For two equal-area conformal metrics, the Polyakov formula \cite{OPS} gives
+\[
+  \cD(e^{2f}g_{\mathrm{cc}})-\cD(g_{\mathrm{cc}})
+  =
+  -\frac1{12\pi}
+  \int_M\left(|\nabla f|^2+2K_*f\right)
+  \dd A_{g_{\mathrm{cc}}}.
+\]
+Put \(f=u-c(u)\).  At zero, for mean-zero \(v\),
+\[
+  Dc(0)[v]=0,
+  \qquad
+  D^2c(0)[v,v]=2\int_Mv^2\,\dd A_{g_{\mathrm{cc}}}.
+\]
+Twice differentiating gives \cref{eq:hessian}.  When \(K_*<0\),
+\(\Delta-2K_*\) is strictly positive.  When \(K_*=0\), positivity on
+mean-zero functions is Poincar\'e's inequality.  On the round sphere,
+\(\lambda_1=2K_*\), and this eigenspace is the stated kernel.
+\end{proof}
+
+\section{A fixed Galerkin model}
+\label{sec:galerkin-model}
+
+Let \(V\subset C_0^\infty(M)\) be finite-dimensional.  On \(S^2\), assume
+that \(V\) is \(L^2\)-orthogonal to the first eigenspace.  The
+parameter-uniform plateau input stated above, together with the exact first
+variation and the relative-value argument, implies that on a sufficiently
+small fixed neighborhood \(U\subset V\), for every \(q,L\),
+\begin{equation}
+\label{eq:Cq-convergence}
+  \left\|
+    \bigl(\cF_\Lambda(g[\cdot])-C_\Lambda\bigr)
+    -\cD(g[\cdot])
+  \right\|_{C^q(U)}
+  \leq C_{q,L,U}\Lambda^{-L}
+\end{equation}
+for suitable constants \(C_\Lambda\).  The parameter set
+\(\overline U\) is compact; this compactness is required for the stated
+uniform parameter-derivative bounds.
+
+\begin{theorem}[Galerkin finite spectral uniformization]
+\label{thm:Galerkin}
+After shrinking \(U\), there is \(\Lambda_0\) such that for every
+\(\Lambda\geq\Lambda_0\), the restriction
+\[
+  u\longmapsto\cF_\Lambda(g[u]),
+  \qquad u\in U\subset V,
+\]
+has a unique critical point \(u_{\Lambda,V}\).  It is a strict local
+maximum in the finite-dimensional family \(g[U]\).  For every \(k,L\),
+\begin{equation}
+\label{eq:super-close}
+  \|u_{\Lambda,V}\|_{C^k(M)}
+  \leq C_{k,L,V}\Lambda^{-L}.
+\end{equation}
+If \(g_{\mathrm{cc}}\) is homogeneous, then
+\[
+  u_{\Lambda,V}=0
+  \qquad(\Lambda\geq\Lambda_0).
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:hessian}, zero is a nondegenerate strict local maximum of
+\(\cD(g[\cdot])|_V\).  Choose \(U\) to be a sufficiently small convex ball
+on which its Hessian is uniformly negative definite.  The
+\(C^2\) case of \cref{eq:Cq-convergence} preserves strict concavity for
+large \(\Lambda\), while the finite-dimensional implicit-function theorem
+produces a critical point near zero.  Strict concavity makes it the unique
+critical point throughout \(U\).
+
+Using the \(C^3\) case of \cref{eq:Cq-convergence}, the critical equation
+has the form
+\[
+  0
+  =
+  \nabla\cF_\Lambda(g[0])
+  +D^2\cD(g[0])u_{\Lambda,V}
+  +O(|u_{\Lambda,V}|^2)
+  +O_L(\Lambda^{-L}).
+\]
+The first term is \(O_L(\Lambda^{-L})\) for every \(L\), and the determinant
+Hessian restricted to \(V\) is invertible.  This gives
+\(|u_{\Lambda,V}|=O_L(\Lambda^{-L})\) for all \(L\); equivalence of norms on
+\(V\) gives \cref{eq:super-close}.
+
+If the isometry group of \(g_{\mathrm{cc}}\) is transitive, the diagonal
+kernel of every spectral multiplier of \(\Delta_{g_{\mathrm{cc}}}\) is
+isometry-invariant and hence constant.  Thus \(g_{\mathrm{cc}}\) is exactly
+critical for every cutoff.  Local uniqueness identifies the critical point
+in \(U\) with zero for every \(\Lambda\) in the theorem's range.
+\end{proof}
+
+\begin{corollary}[An expanding Galerkin sequence]
+\label{cor:expanding}
+Let
+\[
+  V_1\subset V_2\subset\cdots\subset C_0^\infty(M)
+\]
+be finite-dimensional spaces whose union is dense in
+\(C_0^\infty(M)\) when \(\chi(M)\leq0\), or dense in the
+codimension-three gauge-fixed subspace on \(S^2\).  One can choose
+\(\Lambda_j\to\infty\) and \(u_j\in V_j\) so that
+\[
+  \|u_j\|_{C^j}\leq2^{-j},
+  \qquad
+  g_j:=g[u_j]\longrightarrow g_{\mathrm{cc}}
+  \quad\text{in }C^\infty,
+\]
+and \(g_j\) is a strict local maximum of its finite spectral functional
+\emph{restricted to the model \(V_j\)}.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{thm:Galerkin} to \(V_j\) and choose \(\Lambda_j\) sufficiently
+large to obtain the displayed bound.
+\end{proof}
+
+\begin{remark}[What density does not imply]
+Although the admissible spaces \(V_j\) exhaust smooth directions, no
+individual \(g_j\) is thereby shown to be a local maximum in the full
+infinite-dimensional conformal class.  That stronger statement requires
+uniform inverse and second-variation estimates across the growing spaces.
+\end{remark}
+
+\section{Projected finite-dimensional flows}
+\label{sec:projected-flows}
+
+Let \(\cS\subset\mathcal M_1([g_0])\) be a smooth finite-dimensional
+conformal submanifold.  Identify \(T_g\cS\) with a finite-dimensional space
+of mean-zero conformal speeds, and let
+\(\Pi_g^\cS\) be the \(L^2(M,g)\)-orthogonal projection onto it.  Define
+\begin{align}
+  X_{\Lambda,\cS}(g)
+  &:=
+  6\pi\,\grad_{\cS}\cF_\Lambda(g)
+  =
+  6\pi\,\Pi_g^\cS\gradc\cF_\Lambda(g),
+  \label{eq:X-spectral}\\
+  X_{\mathrm{RF},\cS}(g)
+  &:=
+  \Pi_g^\cS(\overline K_g-K_g).
+  \label{eq:X-RF}
+\end{align}
+The corresponding metric equations are
+\[
+  \partial_tg_\Lambda
+  =2X_{\Lambda,\cS}(g_\Lambda)g_\Lambda,
+  \qquad
+  \partial_tg_{\mathrm{RF}}
+  =2X_{\mathrm{RF},\cS}(g_{\mathrm{RF}})g_{\mathrm{RF}}.
+\]
+
+\begin{theorem}[Compact-time convergence of projected flows]
+\label{thm:flow}
+Suppose \(g_{\mathrm{RF}}(t)\) is defined on \(0\leq t\leq T\) and its
+image lies in a compact subset of \(\cS\).  Give \(g_\Lambda\) the same
+initial metric.  Then, for all sufficiently large \(\Lambda\),
+\(g_\Lambda\) exists on \([0,T]\), and for every \(k,L\),
+\begin{equation}
+\label{eq:flow-rate}
+  \sup_{0\leq t\leq T}
+  \|g_\Lambda(t)-g_{\mathrm{RF}}(t)\|_{C^k}
+  \leq C_{k,L,T}\Lambda^{-L}.
+\end{equation}
+Along this finite-dimensional spectral flow,
+\begin{equation}
+\label{eq:projected-Lyapunov}
+  \frac{\dd}{\dd t}\cF_\Lambda(g_\Lambda(t))
+  =
+  6\pi
+  \|\grad_{\cS}\cF_\Lambda(g_\Lambda(t))\|_{L^2}^2
+  \geq0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose a compact neighborhood \(Q\subset\cS\) of the limiting trajectory.
+The projection \(g\mapsto\Pi_g^\cS\) is smooth.  The parameter-derivative
+form of the plateau estimate, used on finitely many compact coordinate
+charts covering \(Q\), gives
+\[
+  \|X_{\Lambda,\cS}-X_{\mathrm{RF},\cS}\|_{C^q(Q)}
+  \leq C_{q,L,Q}\Lambda^{-L}
+\]
+for every fixed \(q,L\).  Standard stability of ODEs on a finite-dimensional
+manifold now applies.  In local charts, while both solutions remain in a
+fixed compact neighborhood,
+\[
+  \frac{\dd}{\dd t}|y_\Lambda-y|
+  \leq C|y_\Lambda-y|+C_L\Lambda^{-L}.
+\]
+Gronwall's inequality gives \(O_L(\Lambda^{-L})\) coordinate distance.
+A finite chart continuation argument then prevents the spectral solution
+from leaving \(Q\) for large \(\Lambda\).  Smoothness of the embedding of
+\(\cS\) into the space of metrics turns coordinate distance into every
+fixed spatial \(C^k\) estimate, proving \cref{eq:flow-rate}.
+
+Finally, the conformal speed of the spectral flow is
+\(6\pi\grad_{\cS}\cF_\Lambda\).  The chain rule gives
+\cref{eq:projected-Lyapunov}.
+\end{proof}
+
+\begin{corollary}[Finite-dimensional asymptotic stability]
+\label{cor:stability}
+For each fixed \(V\) and sufficiently large \(\Lambda\), the critical point
+from \cref{thm:Galerkin} is an asymptotically stable equilibrium for the
+gradient-ascent ODE restricted to \(V\).
+\end{corollary}
+
+\begin{proof}
+The Hessian at the critical point is negative definite.  For a smooth
+finite-dimensional gradient-ascent vector field, this makes the equilibrium
+a hyperbolic sink.
+\end{proof}
+
+\section{Scope and limitations}
+
+The conclusions proved here are exactly:
+
+\begin{itemize}
+\item existence, uniqueness, and strict local maximality in each
+\emph{fixed} finite-dimensional model;
+\item local asymptotic stability in that fixed model;
+\item convergence of projected flows with the same initial data on a fixed
+compact time interval, assuming the limiting projected Ricci trajectory
+stays in a compact set.
+\end{itemize}
+
+They do not prove existence of the full infinite-dimensional spectral flow,
+a uniform basin of attraction as \(\Lambda\to\infty\), convergence as
+\(t\to\infty\), or an interchange of the limits
+\(t\to\infty\) and \(\Lambda\to\infty\).
+
+\begin{thebibliography}{9}
+
+\bibitem{OPS}
+B.~Osgood, R.~Phillips, and P.~Sarnak,
+\emph{Extremals of determinants of Laplacians},
+J. Funct. Anal. \textbf{80} (1988), no.~1, 148--211.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1893 @@
+% Maintained standalone source.
+\documentclass[11pt]{article}
+\input{../../support/continuation_preamble.tex}
+\title{Note 18: Classical regularity, scalar variance, and pressure\\[0.4em]\large Boundary rows and quantum estimates}
+\author{}
+\date{11 November 2026}
+\begin{document}
+% Preserve the numbering of the original bibliography.
+\nocite{Handoff2026,Ratner1973,PPS2015,PPSerratum2019,BCLS2015,Bowen1972,
+MSU2015,Brevig2025Riesz,KozmaOlevskii2013}
+\maketitle
+\begin{abstract}
+An $H^s$ base marginal of an invariant probability forces almost
+every ergodic component to have entropy at least $2s$, for
+$0<s<1/2$. In particular, membership in every
+$H^{1/2-\epsilon}$ forces Liouville measure. The proof uses a
+global weighted boundary current, exact discrete-series Hardy
+quadrants, and one-sided Fourier control. We then formulate sufficient
+quantum row estimates, which remain unproved. Further sections compute
+reciprocal multipliers for endpoint energy and scalar covariance,
+establish pressure duality and its limitations, and determine sharp
+marginal thresholds for a reversible Gibbs class. The endpoint and
+projection estimates from Notes~16--17 are accepted inputs.
+\end{abstract}
+\tableofcontents
+\clearpage
+
+\part{Sobolev rigidity and quantum targets}
+
+\section{Setting and main theorem}\label{cl:scope}
+
+Let $(M,g)$ be a fixed closed connected oriented surface of curvature $-1$.
+Write $V_M=\operatorname{area}(M)$, $dA=dV_g/V_M$, $Y=SM$,
+$\pi:Y\to M$, and let $L$ be
+Liouville probability. The Laplacian is nonnegative. To distinguish the
+probability normalization from the quantum estimates guide's $L^2(dV_g)$ normalization, put
+\[
+ \psi_m=\sqrt{V_M}\,\phi_m,\qquad
+ \Delta\psi_m=E_m\psi_m,\qquad
+ \inner{\psi_m}{\psi_n}_{L^2(dA)}=\delta_{mn},\qquad \psi_0=1.
+\]
+The eigenbasis is real. Scalar functions are pulled back to $Y$ without a
+change of notation. For $g\in L^2(dA)$, write $g_m=\inner g{\psi_m}$.
+Let $G_t$ be unit-speed geodesic flow and $U_tg=g\circ G_t$. 
+
+\subsection{Sobolev rigidity}\label{cl:all-subcritical}
+
+\begin{theorem}[Sobolev marginal regularity forces entropy]
+\label{cl:entropy-regularity}
+Let $\mu$ be an invariant probability on $SM$. If
+$\pi_*\mu=f\,dA$ with $f\in H^s(M)$ for some $0<s<1/2$, then
+almost every ergodic component $\mu_\omega$ satisfies
+\begin{equation}\label{cl:entropy-lower}
+ h_{\mu_\omega}(G_1)\ge2s.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[All-subcritical marginal rigidity]\label{cl:all-subcritical-target}
+Every invariant positive probability satisfying
+\[
+ \pi_*\mu=f\,dA,\qquad
+ f\in\bigcap_{\epsilon>0}H^{1/2-\epsilon}(M)
+\]
+equals $L$.
+\end{corollary}
+
+The proof in Section~9 of the \href{run:almost-half-derivative-marginal-rigidity.tex}{marginal-rigidity article}
+uses the mixed Fourier quadrants of a positive global current to
+exclude low-entropy components. Here we ask how few rows already give
+the same exclusion. The quantum estimates needed to control those rows
+remain open.
+
+
+\subsection{Conventions and prior inputs}
+
+The frame conventions are those of Note~16:
+\[
+ [V_{\rm vert},X]=H_{\rm rig},\qquad
+ [V_{\rm vert},H_{\rm rig}]=-X,\qquad
+ [X,H_{\rm rig}]=-V_{\rm vert}.
+\]
+Fibre Fourier projections are denoted $P_k$, so
+$V_{\rm vert}P_k=\iu kP_k$. Set
+\[
+ \eta_+=\tfrac12(X-\iu H_{\rm rig}),\qquad
+ \eta_-=\tfrac12(X+\iu H_{\rm rig}),\qquad
+ \mathcal H P_k=-\iu\operatorname{sgn}(k)P_k.
+\]
+In particular, $Y$ denotes the phase space throughout this note, not a
+horocycle vector field.
+
+\paragraph{Classical inputs.}
+Note~16 proves that, for a finite nonnegative invariant measure $\mu$,
+\begin{equation}\label{cl:endpoint-input}
+ \pi_*\mu=f\,dA,\quad f\in H^{1/2}(M)
+ \quad\Longrightarrow\quad \mu=\mu(Y)L.
+\end{equation}
+For a finite signed invariant measure the corresponding conclusion
+is only that $f$ is constant. Note~17 proves the projection estimate
+for invariant distributions:
+\begin{equation}\label{cl:projection-input}
+ Xw=0,\quad w\in H^a(Y)
+ \quad\Longrightarrow\quad
+ \pi_*w\in H^{a+1/2}(M),\qquad
+ \norm{\pi_*w}_{H^{a+1/2}}\le C_{M,a}\norm w_{H^a}.
+\end{equation}
+Locally this is the order $-1/2$ backprojection calculus for short
+geodesic segments; see also \cite[Theorem 3.2]{MSU2015}. The present note
+uses, and verifies in endpoint coordinates when needed, its microlocal
+inverse on the visible cone. It does not assert a global inverse on all
+transverse covectors.
+
+\paragraph{Other external inputs.}
+We use the smooth-observable central limit theorem for the geodesic flow
+with respect to $L$ \cite{Ratner1973}; the compact Gibbs construction and
+Gibbs property \cite{PPS2015,PPSerratum2019}; analyticity of pressure and
+the pressure--variance identity \cite[Proposition 3.9]{BCLS2015}; and upper
+semicontinuity of metric entropy for this flow, from entropy expansiveness
+\cite{Bowen1972}. All uses of these inputs are classical.
+
+\section{The global boundary current}
+\label{cl:global-boundary-map}
+
+Fix the disk model. Lift an invariant distribution $u$ to Hopf
+coordinates off the diagonal and write it as $\kappa_u(a,b)\,dt$,
+with endpoints $a,b\in\mathbb S^1$ and flow time $t$. Set
+$w(a,b)=|a-b|^2$.
+
+\begin{lemma}[Weighted extension]\label{cl:boundary-gluing}
+The map $\mathcal Bu=w\kappa_u$ off the diagonal extends boundedly
+from invariant $H^{-r}(Y)$ to $H^{-r}(\mathbb T^2)$ for $0<r<1$,
+consistently across these spaces. For a finite positive invariant
+measure it gives a finite positive measure with no diagonal mass,
+even without a Sobolev assumption.
+\end{lemma}
+
+See Section~2 of the
+\href{run:almost-half-derivative-marginal-rigidity.tex}{marginal-rigidity article}
+for the extension and the estimates in closest-point coordinates.
+
+\section{Endpoint dimension and positive domination}\label{cl:boundary-dimension}
+
+\begin{proposition}[Entropy bounds the dimension carrying each endpoint law]
+\label{cl:endpoint-SMB}
+Let $\mu$ be an invariant probability all of whose ergodic components,
+apart from a null set in its ergodic decomposition, have entropy at
+most $h$.
+In any fixed relatively compact lifted Hopf flow box, write its restriction
+as $\kappa(u,v)\,dt$. Each coordinate marginal of $\kappa$ is carried
+by a Borel set of Hausdorff dimension at most $h$. In particular, if
+$h<1$, both coordinate marginals are singular with respect to boundary
+Lebesgue measure. The same conclusion holds after a positive bounded
+localization of $\kappa$.
+\end{proposition}
+
+\begin{lemma}[A dominated current carrying low-entropy components]
+\label{cl:low-entropy-current}
+Let $\mu$ be an invariant probability and let $0\ne\eta\le\mu$ be an
+invariant subprobability almost every ergodic component of which has
+entropy at most $h<1$. Then $\mathcal B\eta$ is a nonzero positive submeasure
+of $\mathcal B\mu$, carried by $E\times F$ for Borel sets satisfying
+\[
+ \dim_HE,\dim_HF\le h.
+\]
+The set $E$ may also be chosen invariant under $\Gamma$.
+\end{lemma}
+
+For the proofs of Proposition~\ref{cl:endpoint-SMB} and Lemma~\ref{cl:low-entropy-current},
+see Section~8 of \href{run:almost-half-derivative-marginal-rigidity.tex}{\emph{Rigidity
+from almost a half derivative on the base}}. Forward and backward partition names
+give the two endpoint bounds in each lifted flow box. Applying those bounds to
+the dominated current and its countably many translates gives the lemma.
+
+\section{Entropy bound and boundary-row criteria}\label{cl:ergodic-regularity}
+
+The entropy bound \eqref{cl:entropy-lower} uses the full mixed
+quadrants of the weighted current of the symmetrization of $\mu$.
+Sections~5--9 of the
+\href{run:almost-half-derivative-marginal-rigidity.tex}{marginal-rigidity article}
+show how this excludes a nonzero dominated current of low entropy.
+Only the total current needs the Fourier bound. Both
+Theorem~\ref{cl:entropy-regularity} and
+Corollary~\ref{cl:all-subcritical-target} extend to nonorientable
+surfaces by the normalized lift to the orientation double cover, which
+preserves Sobolev regularity and entropy.
+
+\subsection{A finite number of boundary rows suffices}
+\label{cl:finite-boundary-rows}
+
+The positive zeroth row gives a sufficient criterion with a direct
+energy proof. A separate finite family of nonzero rows also suffices;
+its proof, deferred to Section~\ref{cl:finite-row-proof}, uses one-sided
+Fourier control and global automorphy.
+
+For an invariant positive probability $\mu$, let
+$\kappa=\mathcal B\mu$ be the finite positive weighted current from
+Lemma~\ref{cl:boundary-gluing}. This definition requires no Sobolev
+hypothesis on $\mu$. In angle coordinates $(u,v)$ define
+\[
+ \sigma_n(A)=\int_{A\times\mathbb T}e^{-\iu nv}\,d\kappa(u,v),
+ \qquad n\in\Z.
+\]
+Thus $\widehat\sigma_n(m)=\widehat\kappa(m,n)$, and
+$\sigma_0=(\pi_1)_*\kappa$ is positive.
+
+Fix an origin $O$ in the disk. Choose a compact Dirichlet fundamental
+domain $\mathcal F\subset B(O,D)$ for the torsion-free cocompact
+lattice $\Gamma$, and write $A=\operatorname{area}(M)$. Choose
+\begin{equation}\label{cl:row-number}
+ 0<c_\Gamma<\frac{2\pi e^{-D}}{A},\qquad
+ N_\Gamma\in\mathbb N,\qquad N_\Gamma c_\Gamma>1.
+\end{equation}
+This is only a sufficient choice; no optimal number of rows is claimed.
+
+\begin{proposition}[Finite-row and zeroth-row entropy criteria]
+\label{cl:finite-row-rigidity}
+Let $0<\epsilon<1/2$. Either of the following conditions implies that
+almost every ergodic component of $\mu$ has entropy at least
+$1-2\epsilon$:
+\begin{align}
+ &\sum_{m<0}(1+|m|)^{-2\epsilon}
+                  |\widehat\kappa(m,0)|^2<\infty;
+                  \label{cl:zero-row-condition}\\
+ &\sum_{m<0}(1+|m|)^{-2\epsilon}
+                  |\widehat\kappa(m,n)|^2<\infty
+       \quad\text{for every }1\le n\le N_\Gamma.
+                  \label{cl:finite-row-condition}
+\end{align}
+In particular, either condition for every $\epsilon>0$ implies
+$\mu=L$. Evenness and an $L^2$ base marginal are not hypotheses.
+\end{proposition}
+
+\begin{proof}[Proof under the positive zeroth-row condition]
+Suppose a nonzero invariant subprobability $\mu_{\rm low}\le\mu$
+is made from ergodic components of entropy at most
+$h_0<1-2\epsilon$. Lemma~\ref{cl:low-entropy-current} gives
+carrying sets $E,F$ for $0\ne\mathcal B\mu_{\rm low}\le\kappa$
+with $\dim_HE,\dim_HF\le h_0$.
+Under \eqref{cl:zero-row-condition},
+the measure $\sigma_0$ is positive, so its negative Fourier
+coefficients determine the positive ones by conjugacy. Thus
+$\sigma_0\in H^{-\epsilon}(\mathbb T)$ has finite energy of order
+$d=1-2\epsilon$: the Bessel kernel has positive singularity
+comparable to $|x-y|^{-d}$. If $\sigma_0(E)>0$, restrict to a
+positive-mass subset $E'\subset E$ on which this energy potential
+is bounded by a constant $C$. Then
+$\sigma_0(B(x,r))\le Cr^d$ for $x\in E'$. Covering $E'$ by
+intervals gives $\dim_HE'\ge d$, contradicting $\dim_HE<d$.
+Hence $\sigma_0(E)=0$.
+Since $\mathcal B\mu_{\rm low}\le\kappa$ and is carried by
+$E\times F$, this is a contradiction. Let $h_0\uparrow1-2\epsilon$
+through a countable sequence. This proves the entropy bound; taking
+$\epsilon\downarrow0$ and using uniqueness of the maximal-entropy
+measure proves its final consequence.
+\end{proof}
+
+\section{Fixed quantum tests for the row criteria}
+\label{cl:row-quantum-target}
+
+The boundary coefficients in Proposition~\ref{cl:finite-row-rigidity}
+can be tested by fixed smooth functions on the compact phase space.
+This gives a precise quantum target; it does not prove its bound.
+
+Choose a nonnegative $\rho\in C_c^\infty(\R)$ with
+$\int\rho(t)\,dt=1$. For a lifted unit tangent vector $z$, let
+$a(z),b(z)$ be its endpoints and let $t(z)$ be its signed flow time
+from the closest point of its geodesic to $O$. For integers $m,n$ set
+\begin{equation}\label{cl:row-symbol}
+ A_{m,n}([z])=
+ \sum_{\gamma\in\Gamma}w(a(\gamma z),b(\gamma z))
+       a(\gamma z)^{-m}b(\gamma z)^{-n}\rho(t(\gamma z)).
+\end{equation}
+For each fixed $m,n$, this is a smooth function on $Y$. Indeed, on
+the support of $\rho(t)$, a distance-$R$ shell has $O(e^R)$ translates,
+and each summand and all its fixed derivatives are
+$O_{m,n,k}(e^{-2R})$. In physical coordinates with bounded $t$, the
+endpoint derivatives are $O(e^{-R})$, while the derivatives of $t$
+are bounded; these are the same closest-point coordinates used in
+Lemma~\ref{cl:boundary-gluing}. The series thus converges in every
+$C^k$ norm. Unfolding the sum and integrating $\rho$ along the flow
+gives, for every invariant probability,
+\begin{equation}\label{cl:row-test-identity}
+ \mu(A_{m,n})=\widehat{\mathcal B\mu}(m,n).
+\end{equation}
+
+Let $\operatorname{Op}_h$ be a fixed semiclassical quantization, using
+smooth extensions of these symbols from the unit cosphere. A sufficient
+condition for QUE is that, for every $\epsilon>0$, either the row
+$n=0$ alone or every row $1\le n\le N_\Gamma$ satisfies
+\begin{equation}\label{cl:row-limit-first}
+ \sup_{K\ge1}\limsup_{\lambda\to\infty}
+ \sup_{\substack{\Delta u=\lambda u\\\norm u_2=1}}
+ \sum_{m=-K}^{-1}(1+|m|)^{-2\epsilon}
+ \left|\inner{\operatorname{Op}_{\lambda^{-1/2}}(A_{m,n})u}{u}
+       \right|^2<\infty.
+\end{equation}
+The spectral limit runs over Laplace eigenvalues. The constants may
+depend on $\epsilon$ and on the fixed row. To verify sufficiency,
+pass to any quantum limit with $K$ fixed, use
+\eqref{cl:row-test-identity}, and then let $K\to\infty$.
+Proposition~\ref{cl:finite-row-rigidity} gives Liouville measure.
+The supremum over the whole eigenspace keeps the multiplicity
+quantifier required for QUE. No claim about a cutoff growing with
+$\lambda$ is involved.
+
+\status{The row estimates in \eqref{cl:row-limit-first} are unproved.
+For each fixed cutoff the observables are ordinary smooth tests, but
+the required bound must be uniform over all cutoffs after the spectral
+limit. Boundedness of individual matrix elements only gives the
+divergent sum $\sum_{m\le K}m^{-2\epsilon}$ when
+$\epsilon\le1/2$. The reduction therefore specifies a smaller family
+of sufficient estimates without obtaining QUE.}
+
+\subsection{A stronger boundary-integrability criterion}
+\label{cl:boundary-integrability}
+
+The positive boundary realization in Note~20, in the section
+\emph{A positive boundary regularization of the exact state}, uses the principal
+parameter $\lambda=\sqrt{E-1/4}$ and the vector
+\[
+ b_{\lambda,u}
+ =\sqrt\lambda(D_\theta^2+\lambda^2)^{-1/2}T_{\lambda,u}.
+\]
+Here $u$ is normalized in $L^2(dA)$, with the probability-area
+convention of this note, and the boundary circle has Haar probability
+$dm$. The proved realization states that, along a quantum-limit
+subsequence,
+\begin{equation}\label{cl:boundary-density-limit}
+ |b_{\lambda,u}|^2\,dm\ \rightharpoonup\
+       \frac{V_M}{4}(\pi_1)_*\mathcal B\mu.
+\end{equation}
+The boundary vectors have uniformly bounded positive $L^2$ masses.
+
+\begin{corollary}[A sufficient uniform-integrability bound]
+\label{cl:boundary-UI}
+If the densities $|b_{\lambda,u}|^2$ are uniformly integrable, uniformly
+over normalized vectors in the full eigenspaces as $\lambda\to\infty$,
+then QUE holds. In particular, the uniform bound
+\begin{equation}\label{cl:boundary-LlogL-target}
+ \sup_{\lambda\ge1,u}\int_{\mathbb T}|b_{\lambda,u}|^2
+                   \log(2+|b_{\lambda,u}|^2)\,dm<\infty
+\end{equation}
+would suffice.
+\end{corollary}
+
+\begin{proof}
+Uniform integrability makes every weak measure limit of these
+densities absolutely continuous. By \eqref{cl:boundary-density-limit},
+the first marginal of $\mathcal B\mu$ is then absolutely continuous.
+If a positive submeasure of $\mu$ came from components of entropy
+at most $h_0<1$, Lemma~\ref{cl:low-entropy-current} would carry its
+nonzero endpoint current on $E\times F$ with $\dim_HE\le h_0<1$.
+Domination by the absolutely continuous first marginal excludes that
+submeasure. Almost every component therefore has entropy one, so $\mu=L$.
+The displayed logarithmic bound gives uniform integrability by
+truncating where $|b_{\lambda,u}|^2$ is large.
+\end{proof}
+
+This is a stronger sufficient bound, not an equivalent formulation of
+QUE. Weak convergence of densities to a constant does not itself
+imply uniform integrability. The weaker limit-first row criterion
+\eqref{cl:row-limit-first} remains the principal target here; neither
+it nor \eqref{cl:boundary-LlogL-target} has been proved.
+
+\part{Scalar-to-boundary estimates and signed row proofs}
+
+This part collects the representation-theoretic and one-sided Fourier
+inputs used in Section~\ref{cl:ergodic-regularity}, then proves the finite
+nonzero-row alternative in Proposition~\ref{cl:finite-row-rigidity}.
+
+\section{Spherical response and Sobolev control}\label{cl:angular}
+
+For the angular asymptotics below, let $C_k(E)$ be the response at
+weight $2k$ to a unit scalar coefficient in the even invariant
+recurrence at energy $E>0$. Section~4 of the
+\href{run:almost-half-derivative-marginal-rigidity.tex}{marginal-rigidity article}
+gives $C_0(E)=1$ and
+\begin{equation}\label{cl:C-product}
+ C_k(E)^2
+ =\prod_{j=1}^k
+ \frac{E+(2j-2)(2j-1)}{E+(2j-1)(2j)}
+ \le\left(\frac{E}{E+4k^2}\right)^{1/2}.
+\end{equation}
+We use its Sobolev consequence.
+
+\begin{proposition}\label{cl:spherical-inverse}
+For an even invariant distribution $\nu$ with scalar coefficient $f$,
+let $\nu_{\rm sph}$ be its projection onto the copies containing a
+zeroth $K$-type, including the trivial representation. Then for
+$\epsilon>0$,
+\begin{equation}\label{cl:spherical-Sobolev}
+ \norm{\nu_{\rm sph}}_{H^{-\epsilon}(Y)}^2
+ \le C_{M,\epsilon}\norm f_{H^{1/2-\epsilon}(M)}^2.
+\end{equation}
+\end{proposition}
+
+For the proof, split the weight sum at $|k|=\sqrt{1+E}$ as in
+Section~4 of the same article. The estimate need not control the
+nonspherical remainder. The discrete-series argument in Sections~5--6
+uses its Fourier support instead. The Casimir eigenvalue fixes the
+discrete series, since the lowest angular coefficient alone would
+allow additional series of higher lowest weight.
+
+\section{The exact one-sided model}
+\label{cl:riesz-cone-model}
+
+Let $m_{\mathbb T}$ denote Haar probability on $\mathbb T=\R/2\pi\Z$.
+The following observation identifies one way that positivity can
+couple the visible and invisible Fourier quadrants without a product
+assumption.
+
+\begin{proposition}[Exact quadrant vanishing and singular marginals]
+\label{cl:riesz-positive}
+Let $\kappa$ be a finite positive measure on $\mathbb T^2$, with first
+marginal $\nu_1$. Suppose
+\[
+ \widehat\kappa(m,n)=0\qquad\text{whenever }mn<0.
+\]
+If $\nu_1$ is singular with respect to $m_{\mathbb T}$, then
+\[
+ \kappa=\nu_1\otimes m_{\mathbb T}.
+\]
+Consequently, a nonzero such measure cannot have both coordinate
+marginals singular with respect to Haar measure.
+\end{proposition}
+
+\begin{proof}
+For $n\in\Z\setminus\{0\}$ define the complex measure
+\[
+ \kappa_n(A)=\int_{A\times\mathbb T}e^{-\iu nv}\,d\kappa(u,v).
+\]
+Positivity gives $|\kappa_n|\le\nu_1$, so $\kappa_n$ is singular.
+Its Fourier coefficients satisfy
+$\widehat{\kappa_n}(m)=\widehat\kappa(m,n)$ and vanish on one of the
+two open half-lines. The F.\ and M.\ Riesz theorem, with reflection
+when needed, says that $\kappa_n$ is absolutely continuous
+\cite[Theorem~1]{Brevig2025Riesz}.
+Thus $\kappa_n=0$. This holds for every $n\ne0$, while
+$\kappa_0=\nu_1$. Fourier uniqueness on $\mathbb T^2$ proves the
+product identity. Its second marginal is
+$\nu_1(\mathbb T)m_{\mathbb T}$.
+\end{proof}
+
+\begin{lemma}[One-sided Sobolev control excludes mass on small sets]
+\label{cl:one-sided-capacity}
+Let $\sigma$ be a finite complex measure on $\mathbb T$ such that
+\[
+ \sum_{m<0}(1+|m|)^{-2\epsilon}
+                 |\widehat\sigma(m)|^2<\infty,
+ \qquad 0<\epsilon<1/2.
+\]
+Then $|\sigma|(E)=0$ for every Borel set $E$ with
+$\dim_HE<1-2\epsilon$. The same conclusion holds with $m>0$.
+In particular, if $\sigma$ is carried by such a set, it is zero.
+\end{lemma}
+
+See Section~7 of the \href{run:almost-half-derivative-marginal-rigidity.tex}{marginal-rigidity article} for the one-sided
+argument using the Salem-set construction of
+\cite[Lemma~1.2]{KozmaOlevskii2013}. The complex-measure version
+is needed for the nonzero rows below.
+
+The full-quadrant argument in the same section applies this lemma
+to every nonzero row. We now use automorphy to reduce the number
+of rows to $N_\Gamma$.
+
+\section{Proof of the finite nonzero-row criterion}\label{cl:finite-row-proof}
+
+\begin{proof}[Proof under the finite nonzero-row condition]
+Suppose $\mu_{\rm low}\le\mu$ is a nonzero invariant subprobability
+whose components have entropy at most $h_0<1-2\epsilon$. Apply
+Lemma~\ref{cl:low-entropy-current}, choosing $E$ invariant under
+$\Gamma$, and assume \eqref{cl:finite-row-condition}.
+Lemma~\ref{cl:one-sided-capacity} gives $\sigma_n|_E=0$ for
+$1\le n\le N_\Gamma$.
+For a disk M\"obius map $\gamma$, write $J_\gamma$ for its positive
+angular derivative on the circle. The chordal identity
+\[
+ w(\gamma a,\gamma b)=J_\gamma(a)J_\gamma(b)w(a,b)
+\]
+and invariance of the unweighted current give, for $\gamma\in\Gamma$,
+\begin{equation}\label{cl:weighted-covariance}
+ \int H\,d\kappa
+ =\int H(\gamma a,\gamma b)J_\gamma(a)J_\gamma(b)
+                         \,d\kappa(a,b).
+\end{equation}
+Because $E$ is $\Gamma$ invariant, the restrictions
+$\sigma_n|_E=0$ and \eqref{cl:weighted-covariance} imply
+\[
+ \int_{E\times\mathbb T}\varphi(a)
+       J_\gamma(b)(\gamma b)^{-n}\,d\kappa(a,b)=0
+\]
+for every bounded Borel $\varphi$, every $\gamma\in\Gamma$, and
+$1\le n\le N_\Gamma$. Here complex boundary coordinates are used
+in $(\gamma b)^{-n}$; the first-coordinate Jacobian is absorbed in
+the arbitrary test function.
+
+Disintegrate $\boldsymbol1_{E\times\mathbb T}\kappa$ over its first
+marginal. For almost every first coordinate, the conditional
+probability $\eta$ consequently satisfies
+\begin{equation}\label{cl:conditional-jets}
+ \int J_\gamma(\zeta)(\gamma\zeta)^{-n}\,d\eta(\zeta)=0,
+ \qquad \gamma\in\Gamma,\quad1\le n\le N_\Gamma.
+\end{equation}
+There is a common full-measure set because $\Gamma$ is countable.
+We show that every such $\eta$ is Haar probability.
+
+Its Herglotz function is
+\[
+ F_\eta(z)=\int_{\mathbb T}\frac{\zeta+z}{\zeta-z}\,d\eta(\zeta),
+ \qquad \operatorname{Re}F_\eta>0,\quad F_\eta(0)=1.
+\]
+Write
+$\gamma(\zeta)=e^{\iu\theta}(\zeta-c)/(1-\overline c\zeta)$,
+where $c=\gamma^{-1}O$. Its transformed test function is
+\[
+ J_\gamma(\zeta)(\gamma\zeta)^{-n}
+ =e^{-\iu n\theta}(1-|c|^2)
+   \frac{\zeta(1-\overline c\zeta)^{n-1}}{(\zeta-c)^{n+1}}.
+\]
+Using
+$1-\overline c\zeta=(1-|c|^2)-\overline c(\zeta-c)$
+shows that these tests, for $n=1,\ldots,N_\Gamma$, are an
+invertible triangular combination of the kernels for
+\[
+ F_\eta^{(j)}(c)
+   =2j!\int\frac{\zeta}{(\zeta-c)^{j+1}}\,d\eta(\zeta),
+ \qquad 1\le j\le N_\Gamma.
+\]
+Thus $F_\eta'$ has a zero of multiplicity at least $N_\Gamma$ at
+every point of $\Gamma O$.
+
+The Cayley transform
+$b=(F_\eta-1)/(F_\eta+1)$ maps the disk to itself, and $b'$ has
+the same zeros with the same multiplicities. Schwarz--Pick gives
+\[
+ |b'(z)|\le\frac1{1-|z|^2}.
+\]
+If $b'$ were nonzero, Jensen's formula, after removing its finite
+order of vanishing at the origin, would therefore bound the integrated
+zero-counting function above by
+$\log(1/(1-r))+O(1)$ as $r\uparrow1$.
+
+Let $Q(r)=\#\{\gamma O:|\gamma O|\le r\}$. The fundamental-domain
+cover gives
+\[
+ A\,\#\{\gamma O:d(O,\gamma O)\le R\}
+ \ge2\pi\bigl(\cosh(R-D)-1\bigr),\qquad R>D.
+\]
+Since $r=\tanh(R/2)$,
+\[
+ \liminf_{r\uparrow1}(1-r)Q(r)\ge\frac{2\pi e^{-D}}A>c_\Gamma.
+\]
+The zeros supplied by \eqref{cl:conditional-jets} make Jensen's
+integrated counting function at least
+\[
+ N_\Gamma\int_{r_0}^r\frac{Q(t)-1}{t}\,dt
+ \ge N_\Gamma c_\Gamma\log\frac1{1-r}-O(1).
+\]
+This contradicts \eqref{cl:row-number}. Hence $b'=0$, and
+$b(0)=0$ gives $F_\eta=1$. Fourier uniqueness identifies $\eta$
+with Haar probability.
+
+It follows that
+\[
+ \boldsymbol1_{E\times\mathbb T}\kappa
+ =\bigl(\boldsymbol1_E(\pi_1)_*\kappa\bigr)\otimes m_{\mathbb T}.
+\]
+This assigns zero mass to $E\times F$, contradicting the nonzero
+positive submeasure $\mathcal B\mu_{\rm low}$. Letting $h_0$ approach
+$1-2\epsilon$ proves the entropy bound. Applying the bound for a
+countable sequence $\epsilon\downarrow0$ and using uniqueness of
+the maximal-entropy measure proves the final assertion.
+\end{proof}
+
+\part{Covariance, pressure, and Gibbs sharpness}
+
+\section{One explicit multiplier for the endpoint form}\label{cl:multiplier}
+
+For $E>0$, choose $s$ by
+\[
+ E=s(1-s),\qquad
+ s\in(0,\tfrac12]\quad(0<E\le\tfrac14),\qquad
+ s=\tfrac12+\iu\rho,\quad \rho>0\quad(E>\tfrac14).
+\]
+Define
+\begin{equation}\label{cl:c-definition}
+ c(E)=
+ \frac{\Gamma((1+s)/2)\Gamma(1-s/2)}
+      {\Gamma(s/2)\Gamma((1-s)/2)}.
+\end{equation}
+The expression is unchanged under $s\mapsto1-s$. In the principal series,
+\begin{equation}\label{cl:c-principal}
+ c(\tfrac14+\rho^2)
+ =\left|
+ \frac{\Gamma(3/4+\iu\rho/2)}{\Gamma(1/4+\iu\rho/2)}
+ \right|^2>0,
+ \qquad c(E)\sim\frac{\sqrt E}{2}\quad(E\to\infty).
+\end{equation}
+It is also positive in the complementary series. At $E=1/4$ the formula
+is interpreted directly at $s=1/2$; there is no singular case there.
+For the constant mode it is convenient to set $c(0)=0$.
+
+Recall the form from Note~16,
+\begin{equation}\label{cl:Q-definition}
+ \mathcal Q(g)=\int_0^\infty
+ \norm{U_tg-g}_{L^2(L)}^2\frac{\cosh t}{\sinh^2t}\,dt.
+\end{equation}
+
+\begin{proposition}[Exact spectral form]\label{cl:Q-spectral}
+For every real or complex $g\in H^{1/2}(M)$,
+\begin{equation}\label{cl:Q-c}
+ \boxed{\mathcal Q(g)=4\sum_{m>0}c(E_m)|g_m|^2.}
+\end{equation}
+On mean-zero functions, $\mathcal Q$ is equivalent to the squared
+$H^{1/2}$ norm. Its nullspace consists exactly of constants.
+\end{proposition}
+
+\begin{proof}
+Let $\Phi_s(t)$ be the normalized spherical function with Casimir eigenvalue
+$E=s(1-s)$. The spherical mean equation gives
+\begin{equation}\label{cl:spherical-correlations}
+ \inner{U_t\psi_m}{\psi_n}_{L^2(L)}
+ =\delta_{mn}\Phi_{s_m}(t).
+\end{equation}
+This also holds within an eigenspace of multiplicity greater than one:
+the spherical mean operator acts by the scalar solution of the radial
+ODE on every vector in that eigenspace. The radial equation and initial
+conditions are
+\[
+ \Phi_s''+\coth t\,\Phi_s'+E\Phi_s=0,\qquad
+ \Phi_s(0)=1,\quad\Phi_s'(0)=0.
+\]
+Two useful representations are
+\begin{align}
+ \Phi_s(t)
+ &=\frac1{2\pi}\int_0^{2\pi}
+   (\cosh t+\sinh t\cos\theta)^{-s}\,d\theta,
+   \label{cl:spherical-angular}\\
+ &= {}_2F_1\left(\frac s2,\frac{1-s}{2};1;-\sinh^2t\right).
+   \label{cl:spherical-hypergeom}
+\end{align}
+The hypergeometric identity follows either from the radial ODE and initial
+conditions or from the quadratic transformation of the Legendre formula.
+
+On one normalized scalar eigenfunction, integration by parts gives
+\begin{equation}\label{cl:Q-eigen-integral}
+ \mathcal Q(\psi_m)
+ =2\int_0^\infty(1-\Phi_s(t))\frac{\cosh t}{\sinh^2t}\,dt
+ =-2\int_0^\infty\frac{\Phi_s'(t)}{\sinh t}\,dt.
+\end{equation}
+The boundary term vanishes at zero since $1-\Phi_s(t)=Et^2/4+O(t^4)$,
+and vanishes at infinity. Differentiating
+\eqref{cl:spherical-hypergeom} and setting $u=\sinh t$ yields
+\[
+ -\int_0^\infty\frac{\Phi_s'(t)}{\sinh t}\,dt
+ =\frac E2\int_0^\infty
+ {}_2F_1\left(1+\frac s2,\frac{3-s}{2};2;-u^2\right)\,du.
+\]
+For $A=1+s/2$ and $B=(3-s)/2$, the Euler beta representation, followed
+by integration in $u$, gives
+\begin{align*}
+ \int_0^\infty {}_2F_1(A,B;2;-u^2)\,du
+ &=\frac1{\Gamma(B)\Gamma(2-B)}
+ \int_0^1 t^{B-1}(1-t)^{1-B}
+ \left(\int_0^\infty(1+tu^2)^{-A}\,du\right)dt\\
+ &=\frac{\Gamma(A-1/2)\Gamma(B-1/2)}{\Gamma(A)\Gamma(B)}
+ =\frac{4c(E)}E.
+\end{align*}
+All integrals are absolutely convergent for the displayed choices of $s$;
+the same computation works for complex $s$ because $0<\operatorname{Re}s<1$.
+Thus \eqref{cl:Q-eigen-integral} equals $4c(E)$. Equation
+\eqref{cl:spherical-correlations} proves the formula for finite scalar
+sums. The nonnegative integral form and spectral truncation extend it to
+$H^{1/2}$. Positivity and \eqref{cl:c-principal}, together with the fixed
+positive spectral gap of $M$, give the stated norm equivalence.
+\end{proof}
+
+\subsection{The exact angular coefficient}
+
+Factoring $E+n(n+1)=(n+s)(n+1-s)$ gives the exact formula
+\begin{equation}\label{cl:C-gamma}
+ C_k(E)^2
+ =c(E)
+ \frac{\Gamma(k+s/2)\Gamma(k+(1-s)/2)}
+      {\Gamma(k+(1+s)/2)\Gamma(k+1-s/2)}.
+\end{equation}
+Consequently, for each fixed $E>0$,
+\begin{equation}\label{cl:C-asymptotic}
+ C_k(E)^2=\frac{c(E)}k+O_E(k^{-2}),\qquad
+ \sum_{k=1}^K C_k(E)^2=c(E)\log K+O_E(1).
+\end{equation}
+These are fixed-$E$ asymptotics. No uniformity in a simultaneous limit
+$E,k\to\infty$ is asserted by \eqref{cl:C-asymptotic}.
+
+\begin{corollary}[A logarithmic angular-energy criterion]\label{cl:log-angular}
+Let $\mu$ be an invariant probability, and let
+$\nu=(\mu+\iota_*\mu)/2$ be its reversal symmetrization. Interpret the
+$L^2$ norm of a Fourier coefficient as $+\infty$ if it is not represented
+by an $L^2(L)$ function. If
+\begin{equation}\label{cl:log-budget}
+ \liminf_{K\to\infty}\frac1{\log(2+K)}
+ \sum_{k=0}^K\norm{P_{2k}\nu}_{L^2(L)}^2<\infty,
+\end{equation}
+then $\mu=L$.
+\end{corollary}
+
+\begin{proof}
+The $k=0$ term implies $\pi_*\mu=f\,dA$ with $f\in L^2(dA)$.
+The spherical part of $P_{2k}\nu$ contains the mutually orthogonal
+components $f_mC_k(E_m)v_{m,2k}$ for $m>0$. Components in discrete-series
+copies are orthogonal to them and can only increase the squared norm.
+For every finite scalar cutoff $N$, \eqref{cl:C-asymptotic} gives
+\[
+ \liminf_{K\to\infty}\frac1{\log K}
+ \sum_{k=0}^K\norm{P_{2k}\nu}_2^2
+ \ge \sum_{m=1}^N c(E_m)|f_m|^2.
+\]
+Letting $N\to\infty$ and applying Proposition~\ref{cl:Q-spectral} gives
+$f\in H^{1/2}$. The accepted endpoint rigidity input
+\eqref{cl:endpoint-input} finishes the proof.
+\end{proof}
+
+Its spherical contribution is exactly $\mathcal Q(f)/4$, so this
+criterion still requires endpoint regularity. The quantum bound
+\eqref{cl:log-budget} remains unproved.
+
+\section{The scalar covariance operator}\label{cl:scalar-covariance}
+
+For a centered real scalar function $g$, set
+\[
+ \mathcal V_T(g)=\frac1T\left\|\int_0^T U_tg\,dt\right\|_2^2,
+ \qquad
+ \mathcal V(g)=\lim_{T\to\infty}\mathcal V_T(g),
+\]
+when the limit exists. This is the variance of the scalar observable $g$,
+not the variance of $H_{\rm rig}g$. The latter is $\mathcal Q(g)$.
+
+\begin{theorem}[Exact scalar asymptotic variance]\label{cl:V-exact}
+For every centered smooth base function $g$,
+\begin{equation}\label{cl:V-c}
+ \boxed{\mathcal V(g)=\sum_{m>0}\frac{|g_m|^2}{c(E_m)}.}
+\end{equation}
+There is a constant $C_M$ such that, for every $T>0$ and every centered
+finite scalar sum,
+\begin{equation}\label{cl:V-uniform}
+ \mathcal V_T(g)\le C_M\sum_{m>0}\frac{|g_m|^2}{c(E_m)}.
+\end{equation}
+In particular the finite-time maps extend continuously, uniformly in
+$T$, from mean-zero $H^{-1/2}(M)$ into $L^2(Y,L)$, when the time integrals
+of rough inputs are defined by scalar spectral approximation.
+\end{theorem}
+
+\begin{proof}[Computation of the limiting multiplier]
+For one eigenfunction, \eqref{cl:spherical-correlations} gives
+\[
+ \mathcal V_T(\psi_m)
+ =\int_{-T}^T\left(1-\frac{|t|}T\right)\Phi_s(t)\,dt.
+\]
+The spherical function is integrable for every $E>0$ occurring here.
+Its full integral can be evaluated directly from
+\eqref{cl:spherical-angular}. For almost every $\theta$,
+\[
+ \cosh t+\cos\theta\sinh t
+ =|\sin\theta|\cosh(t+\operatorname{arctanh}(\cos\theta)).
+\]
+Because $0<\operatorname{Re}s<1$, absolute convergence permits Fubini.
+The two beta integrals are
+\[
+ \int_\R(\cosh t)^{-s}\,dt
+ =\frac{\sqrt\pi\,\Gamma(s/2)}{\Gamma((1+s)/2)},
+ \qquad
+ \frac1{2\pi}\int_0^{2\pi}|\sin\theta|^{-s}\,d\theta
+ =\frac{\Gamma((1-s)/2)}{\sqrt\pi\,\Gamma(1-s/2)}.
+\]
+Multiplication gives
+\begin{equation}\label{cl:full-spherical-integral}
+ \int_\R\Phi_s(t)\,dt=c(E)^{-1}.
+\end{equation}
+This proves \eqref{cl:V-c} for finite sums. The uniform estimate proved
+next permits passage to smooth functions and to the stated completion.
+\end{proof}
+
+\subsection{A uniform estimate in the principal-series parameter}
+
+For $E=1/4+\rho^2$, use the spectral convention
+\begin{equation}\label{cl:nu-convention}
+ \Phi_{1/2+\iu\rho}(t)=\int_\R e^{\iu\omega t}\nu_\rho(\omega)\,d\omega,
+ \qquad \int_\R\nu_\rho(\omega)\,d\omega=1.
+\end{equation}
+The density is
+\begin{equation}\label{cl:nu-density}
+ \nu_\rho(\omega)=\frac1{4\pi^2}
+ \left|
+ \frac{\Gamma(1/4+\iu(\rho-\omega)/2)
+       \Gamma(1/4+\iu(\rho+\omega)/2)}
+      {\Gamma(1/2+\iu\rho)}
+ \right|^2.
+\end{equation}
+Here is a normalization check. In the line model take the unit spherical
+vector
+\[
+ v_\rho(x)=\pi^{-1/2}(1+x^2)^{-1/2-\iu\rho}.
+\]
+On each half-line put $x=\pm e^u$ and pass to $L^2(du)$ by multiplication
+by $e^{u/2}$. The Mellin integral is
+\[
+ \int_\R e^{-\iu\omega u}e^{u/2}(1+e^{2u})^{-1/2-\iu\rho}\,du
+ =\tfrac12 B(1/4-\iu\omega/2,1/4+\iu\rho+\iu\omega/2).
+\]
+The unitary dilation action contains the scalar phase $e^{\iu\rho t}$.
+Shifting the Mellin spectral variable accordingly, using the unitary
+Fourier factor $(2\pi)^{-1/2}$, and adding the two half-lines gives
+\eqref{cl:nu-density}. Plancherel gives its total mass one. The gamma
+duplication identity also checks
+$2\pi\nu_\rho(0)=c(1/4+\rho^2)^{-1}$.
+
+Let
+\[
+ K_T(\omega)=\frac1T\left|\int_0^T e^{\iu t\omega}\,dt\right|^2.
+\]
+Then $K_T\le\min\{T,4/(T\omega^2)\}$ and $\int K_T=2\pi$.
+For $\rho\ge1$, Stirling's estimates applied to
+\eqref{cl:nu-density} give
+\[
+ \sup_{|\omega|\le\rho/2}\nu_\rho(\omega)\le C/\rho.
+\]
+If $T\le\rho^{-1}$, the mass-one property gives
+$\int K_T\nu_\rho\le T\le\rho^{-1}$. If $T>\rho^{-1}$, split at
+$|\omega|=\rho/2$. The inner part is at most $2\pi C/\rho$, and the
+outer part is at most $16/(T\rho^2)\le16/\rho$. Therefore
+\[
+ \sup_{T>0}\mathcal V_T(\psi_m)\le C/\rho
+ \le C'/c(1/4+\rho^2).
+\]
+There are only finitely many positive eigenvalues of $M$ with
+$E<5/4$. For each of them integrability of its spherical function gives
+a finite uniform bound. Enlarging $C_M$ proves
+\eqref{cl:V-uniform}, including the complementary series and the threshold
+$E=1/4$.
+
+\begin{remark}[Duality of the two variances]\label{cl:variance-duality}
+On the mean-zero scalar subspace, the endpoint form is the quadratic form
+of $4c(\Delta)$, while the scalar covariance is $c(\Delta)^{-1}$. Thus on
+each normalized scalar eigenmode the product of the two variances is
+exactly $4$. The comparison is spectral and includes all multiplicities;
+it is not an informal inverse-kernel assertion.
+\end{remark}
+
+\section{A distribution-valued occupation central limit theorem}\label{cl:occupation}
+
+For a random initial point $z$ distributed according to $L$, define the
+centered spatial occupation fluctuation
+\begin{equation}\label{cl:occupation-definition}
+ \mathcal Z_T(z)=\frac1{\sqrt T}
+ \int_0^T\bigl(\delta_{\pi(G_tz)}-dA\bigr)\,dt.
+\end{equation}
+Its $m$th coefficient, for $m>0$, is
+$T^{-1/2}\int_0^T\psi_m(\pi G_tz)\,dt$; its constant coefficient is zero.
+
+\begin{theorem}[Classical occupation CLT]\label{cl:occupation-CLT}
+For every $\sigma<-1/2$, the random distributions $\mathcal Z_T$ converge
+in law in the real Hilbert space $H^\sigma(M)$ to
+\begin{equation}\label{cl:occupation-Gaussian}
+ \mathcal Z=\sum_{m>0}c(E_m)^{-1/2}\xi_m\psi_m,
+\end{equation}
+where the $\xi_m$ are independent standard real Gaussians. The
+Cameron--Martin space of this Gaussian is the mean-zero $H^{1/2}(M)$
+space, with exact norm
+\begin{equation}\label{cl:CM}
+ \norm g_{\mathrm{CM}}^2
+ =\sum_{m>0}c(E_m)|g_m|^2=\frac14\mathcal Q(g).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The smooth-observable CLT \cite{Ratner1973}, applied to every real linear
+combination of finitely many $\psi_m$, gives finite-dimensional convergence.
+The covariance matrix is diagonal by
+\eqref{cl:spherical-correlations} and \eqref{cl:V-c}.
+Theorem~\ref{cl:V-exact} gives
+\[
+ \sup_{T>0}\mathbb E\norm{\mathcal Z_T}_{H^\sigma}^2
+ \le C_M\sum_{m>0}\frac{(1+E_m)^\sigma}{c(E_m)}<\infty
+ \qquad(\sigma<-1/2).
+\]
+The convergence of the sum follows from Weyl's law on the surface and
+$c(E)\sim\sqrt E/2$. For tightness in a fixed $H^\sigma$, choose
+$\sigma<\sigma'<-1/2$. The same estimate in $H^{\sigma'}$, together with
+the compact inclusion $H^{\sigma'}\hookrightarrow H^\sigma$, gives
+tightness. Finite-dimensional convergence identifies every subsequential
+limit with \eqref{cl:occupation-Gaussian}. The Gaussian series converges
+in mean square in $H^\sigma$ by the same summability calculation.
+Finally, the diagonal covariance gives the Cameron--Martin condition
+$\sum c(E_m)|g_m|^2<\infty$ and its exact norm. Proposition
+\ref{cl:Q-spectral} proves \eqref{cl:CM}.
+\end{proof}
+
+The randomness here is the Liouville initial point. Equality of the
+Cameron--Martin space with the rigidity endpoint supplies no
+eigenfunction statistics or quantum-limit regularity.
+
+\section{Pressure, finite moment constraints, and an infinite-dimensional obstruction}
+\label{cl:pressure}
+
+Let $\mathcal P(F)$ denote topological pressure for the geodesic flow,
+with $\mathcal P(0)=1$. Let $\mathcal P_G(Y)$ be the compact convex set
+of invariant probabilities. The variational principle is
+\[
+ \mathcal P(F)=\sup_{\mu\in\mathcal P_G(Y)}
+ \left(h_\mu(G_1)+\int F\,d\mu\right).
+\]
+Here $L$ is the unique entropy-one invariant probability.
+
+\subsection{The pressure Hessian and its finite-dimensional dual}
+
+For centered scalar $g$, the pressure--variance identity
+\cite[Proposition 3.9]{BCLS2015} and Theorem~\ref{cl:V-exact} give
+\begin{equation}\label{cl:pressure-hessian}
+ \left.\frac{d^2}{dt^2}\right|_{t=0}\mathcal P(tg)
+ =\mathcal V(g)
+ =\inner{c(\Delta)^{-1}g}{g}_{L^2(dA)}.
+\end{equation}
+The inverse is understood on the mean-zero subspace only.
+
+Fix $N$ and set
+\[
+ p_N(t)=\mathcal P\left(\sum_{m=1}^N t_m\psi_m\right)-1,
+ \qquad t\in\R^N.
+\]
+Then $p_N(0)=0$, $\nabla p_N(0)=0$, and
+\[
+ D^2p_N(0)=\diag(c(E_1)^{-1},\ldots,c(E_N)^{-1}).
+\]
+For a vector of prescribed moments $\beta\in\R^N$, define
+\begin{equation}\label{cl:JN-def}
+ J_N(\beta)=\sup_{t\in\R^N}\{t\cdot\beta-p_N(t)\}.
+\end{equation}
+
+\begin{proposition}[Finite-dimensional entropy cost]\label{cl:finite-Legendre}
+For $\beta$ in an $N$-dependent neighborhood of zero, there is a Gibbs
+state whose first $N$ scalar moments are $\beta$. It maximizes entropy
+under those constraints, and
+\begin{align}
+ J_N(\beta)
+ &=1-\max\left\{h_\mu(G_1):
+       \mu\in\mathcal P_G(Y),\ \mu(\psi_m)=\beta_m\ (1\le m\le N)\right\},
+       \label{cl:JN-entropy}\\
+ &=\frac12\sum_{m=1}^N c(E_m)\beta_m^2+O_N(|\beta|^3)
+ =\frac18\mathcal Q\left(\sum_{m=1}^N\beta_m\psi_m\right)
+       +O_N(|\beta|^3).
+       \label{cl:JN-expansion}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Analyticity of pressure and the positive definite Hessian allow the
+finite-dimensional inverse function theorem for $\nabla p_N$ at zero.
+For small $\beta$, let $t(\beta)$ solve $\nabla p_N(t)=\beta$.
+The equilibrium state $\mu_t$ has these moments, by the first derivative
+formula for pressure. For any other invariant measure with the same
+moments, the variational principle gives
+$h_\mu\le1+p_N(t)-t\cdot\beta$, with equality for $\mu_t$.
+This proves \eqref{cl:JN-entropy}. Legendre duality in finite dimensions
+inverts the Hessian, giving \eqref{cl:JN-expansion}.
+\end{proof}
+
+\subsection{Entropy deficit controls the scalar Green defect}
+\label{cl:entropy-Green}
+
+\status{Derived and checked on 11 November 2026. The estimate
+is classical and applies to every invariant probability. It supplies no
+new quantum lower bound approaching maximal entropy.}
+
+\begin{proposition}\label{cl:entropy-Green-prop}
+For every invariant probability $\mu$ on $SM$, define
+\[
+ D(\mu)=\sum_{m>0}\frac{|\mu(\psi_m)|^2}{E_m+2}.
+\]
+There is a constant depending only on the fixed surface such that
+\begin{equation}\label{cl:entropy-Green-bound}
+ D(\mu)\le C_M\bigl(1-h_\mu(G_1)\bigr).
+\end{equation}
+No ergodicity or absolute continuity of the base marginal is assumed.
+\end{proposition}
+
+\begin{proof}
+Put $\rho=\pi_*\mu-dA$. Invariance gives a uniform base ball bound
+$\pi_*\mu(B(x,\epsilon))\le C_M\epsilon$: average its indicator along
+a fixed short geodesic segment and bound the time spent in the ball.
+The heat-kernel energy estimate then gives
+$\|\rho\|_{H^{-5/8}}\le C_M$, uniformly in $\mu$.
+For the mean-zero Green potential $f=(\Delta+2)^{-1}\rho$ it follows that
+\[
+ \|f\|_{H^{11/8}}\le C_M,
+ \qquad \|f\|_{H^1}^2\le C_M D(\mu).
+\]
+Interpolation at $H^{17/16}$ and the two-dimensional Sobolev embedding
+yield
+\[
+ \|f\|_{C^{1/64}}\le C_M D(\mu)^{5/12}.
+\]
+The scalar covariance formula \eqref{cl:pressure-hessian} gives
+$\mathcal V(f)\le C_M D(\mu)$. Pressure is analytic on the fixed
+H\"older space $C^{1/64}$ near zero, so its Taylor expansion, with a
+uniform cubic remainder, implies for sufficiently small fixed $t>0$
+\[
+ \mathcal P(tf)-1\le C_M t^2D(\mu)+C_M t^3D(\mu)^{5/4}.
+\]
+The Green identity gives $\mu(f)=D(\mu)$ and $L(f)=0$.
+For rough $\rho$, justify this by scalar heat regularization: the
+positive spectral energies converge, while $f$ converges uniformly.
+The variational principle therefore gives
+\[
+ 1-h_\mu(G_1)\ge tD(\mu)-C_Mt^2D(\mu)-C_Mt^3D(\mu)^{5/4}.
+\]
+Since $D(\mu)$ is uniformly bounded by the same ball estimate, choose
+one fixed $t$ making the last two terms at most $tD(\mu)/2$.
+This proves \eqref{cl:entropy-Green-bound}.
+\end{proof}
+
+Together with Note~06's quantitative projection estimate, this turns
+entropy approaching one into explicit weak equidistribution moduli.
+The sparse boundary Fourier criterion recorded in Note~21 gives the
+further implication $D(\mu)\le C_Md_\partial(\mu)$, where
+$d_\partial$ is its Fourier-growth exponent. Neither implication proves
+that actual quantum limits have entropy one or exponent zero.
+
+\subsection{The full marginal transform has a singular feasibility set}
+
+For a probability $\sigma$ on $M$, define
+\begin{equation}\label{cl:J-full}
+ J(\sigma)=\sup_{g\in C^\infty(M;\R)}
+ \left\{\int_M g\,d\sigma-\bigl(\mathcal P(g\circ\pi)-1\bigr)\right\}.
+\end{equation}
+Let
+\[
+ \mathcal K=\{\pi_*\mu:\mu\in\mathcal P_G(Y)\}.
+\]
+It is a compact convex subset of the probability measures on $M$.
+
+\begin{proposition}[Exact marginal entropy duality]\label{cl:full-Legendre}
+With the maximum over an empty set interpreted as $-\infty$,
+\begin{equation}\label{cl:full-entropy}
+ \boxed{
+ J(\sigma)=
+ \begin{cases}
+ 1-\displaystyle\max_{\pi_*\mu=\sigma}h_\mu(G_1),&\sigma\in\mathcal K,\\
+ +\infty,&\sigma\notin\mathcal K.
+ \end{cases}}
+\end{equation}
+In particular, if $g\ne0$ is real, smooth, centered, and $1+g\ge0$, then
+\begin{equation}\label{cl:smooth-infeasible}
+ J((1+g)dA)=+\infty.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Metric entropy is upper semicontinuous on $\mathcal P_G(Y)$ for this
+entropy-expansive flow \cite{Bowen1972}. Hence each nonempty fiber
+$\{\mu:\pi_*\mu=\sigma\}$ has an entropy maximizer. Entropy is affine
+on invariant probabilities, so the right side of
+\eqref{cl:full-entropy}, extended by $+\infty$ off $\mathcal K$, is a
+convex lower semicontinuous function of $\sigma$. Its convex dual is,
+by the variational principle, $g\mapsto\mathcal P(g\circ\pi)-1$.
+The separation theorem for the closed convex epigraph gives the
+biconjugacy formula. Continuous test functions suffice; smooth ones give
+the same supremum because they are uniformly dense and pressure is
+Lipschitz in the uniform norm. Finally, the accepted endpoint rigidity
+\eqref{cl:endpoint-input} excludes every nonconstant $H^{1/2}$ marginal,
+including $(1+g)dA$. Thus that probability lies outside $\mathcal K$.
+\end{proof}
+
+The finite-dimensional quadratic formula \eqref{cl:JN-expansion} cannot
+be promoted to an infinite-dimensional inverse function theorem in an
+endpoint marginal topology. Every finite list of sufficiently small
+moments is feasible, whereas a prescribed nonzero smooth perturbation of
+the full density is infeasible. Any argument that passes to infinitely
+many constraints must account for the deterioration of its neighborhood
+and constants with $N$.
+
+\subsection{Smooth first variation, rough nonzero perturbations}
+
+Let $a$ be a centered smooth base function, and let $\mu_{\tau a}$ be the
+Gibbs state of $\tau a\circ\pi$. For each smooth scalar test $b$,
+differentiating pressure in the $a$ and $b$ directions gives
+\[
+ \left.\frac d{d\tau}\right|_{\tau=0}\mu_{\tau a}(b)
+ =\sum_{m>0}\frac{a_m b_m}{c(E_m)}.
+\]
+Thus, in the distributional sense,
+\begin{equation}\label{cl:linear-response}
+ \pi_*\mu_{\tau a}
+ =\left(1+\tau c(\Delta)^{-1}a\right)dA+o(\tau).
+\end{equation}
+The first variation is smooth. If $a$ is nonconstant, then
+$\mathcal V(a)>0$ by \eqref{cl:V-c}, so
+$\mu_{\tau a}\ne L$ for all sufficiently small nonzero $\tau$.
+Whenever its marginal is an $L^2$ density $f_\tau$, endpoint rigidity gives
+$f_\tau\notin H^{1/2}$. Therefore
+\[
+ f_\tau-1-\tau c(\Delta)^{-1}a\notin H^{1/2}
+ \qquad(\tau\ne0\text{ sufficiently small}).
+\]
+The remainder in \eqref{cl:linear-response} is small against fixed tests,
+but it is not an $H^{1/2}$ Taylor remainder. This is compatible with
+analytic pressure on H\"older potentials and with every finite-dimensional
+Taylor expansion above.
+
+\section{Pressure is not continuous in the variance topology}\label{cl:tube}
+
+Fix a simple closed geodesic $\gamma$. Let $0\le b_\epsilon\le1$ be a smooth
+cutoff in a tube of width $C\epsilon$ about $\gamma$, equal
+to one on $\gamma$, with a fixed nonzero transverse profile. Put
+\[
+ m_\epsilon=\int_M b_\epsilon\,dA=O(\epsilon),\qquad
+ a_\epsilon=b_\epsilon-m_\epsilon.
+\]
+
+\begin{proposition}[Tube test]\label{cl:tube-proposition}
+As $\epsilon\downarrow0$,
+\begin{equation}\label{cl:tube-variance}
+ \mathcal V(a_\epsilon)\asymp
+ \epsilon^2\log(1/\epsilon)\longrightarrow0.
+\end{equation}
+For every fixed $t\in\R$,
+\begin{equation}\label{cl:tube-pressure}
+ \boxed{\lim_{\epsilon\downarrow0}\mathcal P(t a_\epsilon)
+ =\max\{1,t\}.}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The multiplier $c(\Delta)^{-1}$, set to zero on constants, has order $-1$
+and principal symbol $2|\xi|_g^{-1}$. Its local kernel has a positive
+leading term proportional to $d(x,y)^{-1}$; the lower order part has a
+strictly weaker singularity. This follows from the gamma-ratio expansion
+in \eqref{cl:c-principal} and the usual elliptic spectral calculus.
+In Fermi coordinates $(s,r)$ near $\gamma$, the leading contribution to
+$\inner{b_\epsilon}{c(\Delta)^{-1}b_\epsilon}$ is comparable to
+\[
+ \int ds\int dr\,dr'\,\chi(r/\epsilon)\chi(r'/\epsilon)
+ \int_{|\tau|<c_0}\frac{d\tau}{\sqrt{\tau^2+(r-r')^2}}.
+\]
+Integration in $\tau$ between scales $\epsilon$ and $c_0$ gives the
+factor $\log(1/\epsilon)$; the two transverse integrations give
+$\epsilon^2$. The remaining regions and lower order kernel contribute
+$O(\epsilon^2)$ or a smaller term. Removing the constant mode changes
+only a smooth contribution of order $\epsilon^2$. This proves
+\eqref{cl:tube-variance}.
+
+For the pressure statement it suffices first to use $b_\epsilon$, since
+subtracting $m_\epsilon$ changes pressure by $-tm_\epsilon\to0$.
+Liouville measure and the periodic orbit give the lower bound
+$\liminf\mathcal P(tb_\epsilon)\ge\max\{1,t\}$.
+For $t\ge0$, choose equilibrium measures $\mu_\epsilon$ and pass to a
+weak limit $\mu$. If
+$p=\mu(\pi^{-1}(\gamma))$, shrinking closed tubes and the Portmanteau
+theorem give $\limsup\mu_\epsilon(b_\epsilon)\le p$.
+Invariance implies that the mass on $\pi^{-1}(\gamma)$ is supported on
+the two tangent periodic orbits. Indeed, any transverse crossing spends
+zero flow time over the curve, and invariance plus Fubini excludes mass
+on those transverse directions. Entropy affinity and $h_\nu\le1$ give
+$h_\mu\le1-p$. Upper semicontinuity of entropy therefore yields
+\[
+ \limsup\mathcal P(tb_\epsilon)
+ \le h_\mu+tp\le1+(t-1)p\le\max\{1,t\}.
+\]
+For $t<0$, $tb_\epsilon\le0$ gives the upper bound $\mathcal P\le1$,
+while the Liouville lower bound tends to one.
+\end{proof}
+
+In particular, taking any fixed $t>1$ proves that pressure is not
+continuous at zero in the norm $\mathcal V^{1/2}$ on centered smooth
+functions. This supplies a concrete obstruction to extending the pressure
+Hessian to a locally controlled nonlinear functional in that weak norm.
+It does not contradict analyticity in a fixed H\"older or smooth topology.
+
+\section{Exact Gibbs collision scaling}\label{cl:gibbs-collision}
+
+Let $F:Y\to\R$ be a real H\"older potential, and let $\mu_F$ denote its
+equilibrium probability. Define the collision exponent
+\begin{equation}\label{cl:kappa}
+ \kappa(F)=2\mathcal P(F)-\mathcal P(2F).
+\end{equation}
+We work below in the range $0<\kappa(F)<1$. All constants may depend on
+$F$ and on fixed coordinate boxes. They are not claimed to be uniform as
+$F\to0$.
+
+\begin{proposition}[Two-sided collision law]\label{cl:collision-law}
+For sufficiently small $r>0$,
+\begin{equation}\label{cl:collision-asymptotic}
+ \boxed{
+ \int_Y\mu_F(B_Y(z,r))\,d\mu_F(z)
+ \asymp r^{1+2\kappa(F)}.}
+\end{equation}
+Consequently,
+\begin{equation}\label{cl:Gibbs-Sobolev}
+ \mu_F\in H^{\kappa(F)-1-\varepsilon}(Y)
+ \quad(\varepsilon>0),\qquad
+ \mu_F\notin H^{\kappa(F)-1}(Y).
+\end{equation}
+Its base pushforward satisfies
+\begin{equation}\label{cl:Gibbs-base-lower}
+ \pi_*\mu_F\in H^s(M)\quad\text{for every }s<\kappa(F)-\tfrac12.
+\end{equation}
+If $\kappa(F)>1/2$, this pushforward is an $L^2(dA)$ density.
+\end{proposition}
+
+\begin{proof}
+Write $S_TF=\int_0^T F\circ G_t\,dt$. A fixed-radius Bowen partition
+can be chosen with each cell between Bowen balls of two fixed comparable
+radii. The compact Gibbs property for $F$ and for $2F$, and bounded
+Bowen variation of the time integral, give
+\begin{equation}\label{cl:moment-pressure}
+ \int_Ye^{S_TF}\,d\mu_F
+ \asymp e^{T(\mathcal P(2F)-\mathcal P(F))}.
+\end{equation}
+Explicitly, for centers $z_j$ of the cells,
+\[
+ \int e^{S_TF}\,d\mu_F
+ \asymp e^{-T\mathcal P(F)}\sum_j e^{S_T(2F)(z_j)},
+\]
+and the Gibbs probabilities for $2F$ compare the final sum with
+$e^{T\mathcal P(2F)}$. These are two-sided comparisons, not only
+limits after division by $T$.
+
+Constant-curvature stable and unstable coordinates compare an ordinary
+ball of radius $r=e^{-T}$ with two-sided Bowen rectangles having
+transverse widths comparable to $e^{-T}$. The ordinary ball has flow width
+comparable to $r$, whereas a fixed-radius Bowen rectangle has flow width
+comparable to one. Invariance, the Gibbs property, and a bounded change
+in $T$ therefore give, uniformly in $z$,
+\begin{equation}\label{cl:ordinary-Gibbs-ball}
+ \mu_F(B_Y(z,e^{-T}))
+ \asymp e^{-T}
+ \exp\left(\int_{-T}^T F(G_tz)\,dt-2T\mathcal P(F)\right).
+\end{equation}
+The multiplicative comparison absorbs the fixed geometric changes of
+scale. Integrating and using invariance and \eqref{cl:moment-pressure}
+at time $2T$ proves \eqref{cl:collision-asymptotic}.
+
+For $\beta\in(0,3/2)$, the local Bessel/Riesz kernel description of
+$H^{-\beta}(Y)$ has singularity $d(z,w)^{-(3-2\beta)}$. The collision
+law and layer cake give finiteness precisely when
+$3-2\beta<1+2\kappa$, that is, $\beta>1-\kappa$.
+At equality the positive energy integral contains a multiple of
+$\int_0^{r_0}dr/r$ and diverges. This proves
+\eqref{cl:Gibbs-Sobolev}; weaker negative orders follow by inclusion.
+The projection gain \eqref{cl:projection-input} gives
+\eqref{cl:Gibbs-base-lower}.
+\end{proof}
+
+\begin{remark}
+The nonmembership in \eqref{cl:Gibbs-Sobolev} is a phase-space statement.
+By itself it does not prove a sharp threshold for the base marginal:
+projection can remove singularities in an invisible cone. The next
+section supplies the additional argument for reversible Gibbs currents
+with a sufficiently regular local product amplitude.
+\end{remark}
+
+\section{The sharp reversible Gibbs marginal threshold}\label{cl:sharp-Gibbs}
+
+Let $\iota(x,v)=(x,-v)$ denote reversal. If $F\circ\iota=F$, uniqueness
+of the equilibrium state gives $\iota_*\mu_F=\mu_F$. On a separated
+Hopf rectangle, the lifted invariant measure has the form
+\begin{equation}\label{cl:Hopf-product}
+ d\widetilde\mu_F=a(u,v)\,d\nu_o(u)\,d\nu_o(v)\,dt,
+\end{equation}
+with positive amplitude $a$. Reversibility permits the same Patterson
+measure in both factors. The Gibbs cocycle and gap are locally H\"older,
+so $a$ and $a^{-1}$ have some positive H\"older exponent on each fixed
+separated rectangle; see \cite[Proposition 3.5, Lemma 3.6, and
+\S3.7]{PPS2015}.
+
+\begin{theorem}[Exact marginal index in a reversible Gibbs class]
+\label{cl:sharp-theorem}
+Suppose $F$ is reversible, $1/2<\kappa=\kappa(F)<1$, and the positive
+Hopf amplitudes satisfy, locally on separated rectangles,
+\begin{equation}\label{cl:alpha-hypothesis}
+ a,a^{-1}\in C^\alpha,\qquad 1-\kappa<\alpha.
+\end{equation}
+Then $\pi_*\mu_F=f_F\,dA$ with
+\begin{equation}\label{cl:sharp-conclusion}
+ \boxed{
+ f_F\in H^s(M)\quad(s<\kappa-\tfrac12),\qquad
+ f_F\notin H^{\kappa-1/2}(M).}
+\end{equation}
+The same Sobolev assertions may be stated for the pushforward
+distribution when $0<\kappa\le1/2$, provided
+\eqref{cl:alpha-hypothesis} holds; an $L^2$ density is then not asserted.
+\end{theorem}
+
+\subsection{Local collision estimates for the endpoint factors}
+
+For a finite positive measure $\sigma$ in a fixed Euclidean coordinate,
+write
+\[
+ C_\sigma(r)=\int\sigma(B(x,r))\,d\sigma(x).
+\]
+We first record an elementary fact that will be used to transfer
+collision estimates under fixed changes of scale:
+\begin{equation}\label{cl:collision-doubling}
+ C_\sigma(2r)\le C_d C_\sigma(r)
+\end{equation}
+in dimension $d$, with a constant independent of $\sigma$ and $r$.
+To prove it, partition into cubes of diameter at most $r$. The collision
+integral at radius $2r$ is bounded by a fixed number of neighboring-cell
+products, each controlled by $ab\le(a^2+b^2)/2$. The sum of squared cell
+masses is bounded by $C_\sigma(r)$. Iteration treats any fixed scale
+factor.
+
+Let $\nu=\nu_o$. For every nonnegative smooth cutoff $\chi$ supported in
+a nonempty boundary interval and positive on a smaller interval,
+\begin{equation}\label{cl:local-global-collision}
+ C_{\chi\nu}(r)\asymp C_\nu(r).
+\end{equation}
+The easy inequality follows from $\chi\le\norm\chi_\infty$. For the
+other one, finitely many translates of the smaller interval cover the
+boundary, by minimality of the cocompact Fuchsian action. For each fixed
+group element, its boundary map is bilipschitz and the Patterson
+quasi-invariance factor is continuous, positive, and bounded above and
+below. A subordinate finite partition of unity compares the collision
+energy of each patch with that of $\chi\nu$ at a fixed multiple of $r$.
+Summing patch energies and using Cauchy--Schwarz for their cell masses
+controls the full energy. Equation~\eqref{cl:collision-doubling}
+removes the fixed scale changes. All constants here depend on the
+chosen interval; no uniformity over shrinking intervals is claimed.
+
+In finitely many Hopf boxes covering the compact quotient, positive
+bounded amplitudes in \eqref{cl:Hopf-product} give
+\[
+ C_{\mu_F}(r)\asymp r\,C_\nu(r)^2.
+\]
+The flow-coordinate contribution is $r$, and the two transverse
+contributions are each comparable to $C_\nu(r)$ by
+\eqref{cl:local-global-collision}. Proposition~\ref{cl:collision-law}
+therefore implies
+\begin{equation}\label{cl:boundary-collision}
+ \boxed{C_{\chi\nu}(r)\asymp r^\kappa}
+\end{equation}
+for every such fixed cutoff. This argument uses reversibility to obtain
+the same boundary factor twice. The total dimension of a general product
+would not, on its own, determine each factor's collision exponent.
+
+\subsection{Visible ellipticity and the orientation pair}
+
+In the upper half-plane let $u<v$ be real endpoints. The corresponding
+geodesic satisfies
+\begin{equation}\label{cl:circle-incidence}
+ q(x,y,u,v)=(x-u)(x-v)+y^2=0.
+\end{equation}
+Local backprojection has kernel $b(x,y,u,v)\delta(q)$, where $b$ is
+smooth and nonvanishing on the chosen coordinate patch. Its input
+covectors satisfy
+\[
+ \frac{\eta_u}{\eta_v}=\frac{x-v}{x-u}.
+\]
+For $\eta_u\eta_v<0$, this ratio determines one $x\in(u,v)$ and then
+$y=\sqrt{(x-u)(v-x)}>0$. Thus the canonical relation is an elliptic
+graph on each closed cone contained in
+\begin{equation}\label{cl:visible-cone}
+ \{\eta_u\eta_v<0\}.
+\end{equation}
+It is an FIO of order $-1/2$. The label of the sign pair changes if an
+endpoint coordinate is reversed; the geometric visible cone does not.
+
+One must also account for the two oriented geodesics above a base
+covector. Invariance gives
+$\WF(\mu_F)\subset\{\xi(X)=0\}$. A covector contributing to base
+pushforward also satisfies $\xi(V_{\rm vert})=0$. For a prescribed
+nonzero base covector this selects exactly the two perpendicular
+directions $v$ and $-v$. All other directions are microlocally smooth
+after pushforward. Reversal symmetry identifies the two selected
+pushforwards exactly as distributions: choosing their cutoffs by
+reversal makes one the reversal of the other, and $\pi\circ\iota=\pi$.
+Their sum is twice either contribution. Thus there is no cancellation
+between the two branches.
+
+Elliptic inversion gives the implication
+\begin{equation}\label{cl:visible-inverse}
+ f_F\in H^s(M)
+ \quad\Longrightarrow\quad
+ a(\nu\otimes\nu)\text{ is microlocally }H^{s-1/2}
+ \text{ in every fixed closed visible cone}.
+\end{equation}
+If a desired cone reaches a different bounded interval of flow times,
+translate the flow box before applying this argument. Only finitely
+many boxes are needed for any fixed balanced cone. There is no uniform
+claim as that cone approaches a characteristic axis.
+
+\subsection{Division by a H\"older amplitude}
+
+Set $q_0=1-\kappa\in(0,1)$. Suppose, towards contradiction, that
+$f_F\in H^{1/2-q_0}$. By \eqref{cl:visible-inverse}, the localized
+transverse current $w=a(\nu\otimes\nu)$ is microlocally $H^{-q_0}$
+in the visible cone. The collision estimate independently gives
+$w\in H^{-\beta}$ locally for every $\beta>q_0$.
+
+Choose $q_0<\beta<\alpha$; if necessary decrease $\alpha$ to an exponent
+between $q_0$ and $1$. For a properly supported order-zero microlocal
+cutoff $Q$ in a slightly smaller visible cone,
+\begin{equation}\label{cl:holder-division}
+ Q(a^{-1}w)=a^{-1}Qw+[Q,a^{-1}]w.
+\end{equation}
+The first term lies in $H^{-q_0}$ because multiplication by $C^\alpha$
+functions is bounded on $H^{-q_0}$ when $q_0<\alpha$. For every
+sufficiently small $\delta>0$, the dyadic commutator bound is
+\begin{equation}\label{cl:holder-commutator}
+ [Q,a^{-1}]:H^{-\beta}\longrightarrow H^{\alpha-\beta-\delta}.
+\end{equation}
+For completeness, in the low-coefficient/high-input interaction the
+symbol difference of $Q$ gains one derivative and the low-frequency
+derivative of $a^{-1}$ costs at most the corresponding
+$2^{(1-\alpha)j}$ factor. This gives the $\alpha$ gain. In the comparable
+high-frequency interaction, the product is summable because
+$\alpha>\beta$; arbitrarily small $\delta$ absorbs the endpoint dyadic
+summation. The high-coefficient/low-input interaction is at least as
+regular. These three paraproduct regions yield
+\eqref{cl:holder-commutator}. The target exponent can be chosen positive,
+so the commutator is more regular than $H^{-q_0}$.
+
+After inserting real factorized cutoffs, it follows that
+\begin{equation}\label{cl:product-visible-regularity}
+ \lambda=(\chi_1\nu)\otimes(\chi_2\nu)
+ \text{ is microlocally }H^{-q_0}
+ \text{ in any prescribed fixed balanced visible cone}.
+\end{equation}
+The global roughness bound used in \eqref{cl:holder-commutator} is
+essential: global boundedness of multiplication alone would not justify
+discarding possible leakage from invisible frequencies.
+
+\subsection{Balanced annuli force endpoint divergence}
+
+Put $\nu_i=\chi_i\nu$. Equation~\eqref{cl:boundary-collision} and the
+Gaussian Fourier identity give
+\begin{equation}\label{cl:Gaussian-energy}
+ \int_\R e^{-\xi^2/R^2}|\widehat\nu_i(\xi)|^2\,d\xi
+ \asymp R^{1-\kappa}=R^{q_0}.
+\end{equation}
+Indeed, the left side is a positive constant times
+$R\iint e^{-cR^2|x-y|^2}\,d\nu_i(x)d\nu_i(y)$, and layer cake plus
+the two-sided collision bound gives the comparison.
+
+Equation~\eqref{cl:Gaussian-energy} implies
+$\int_{|\xi|\le R}|\widehat\nu_i|^2\asymp R^{q_0}$.
+For the lower bound, first use the upper bound on Fourier balls to
+control the Gaussian tail outside $CR$, and choose a fixed large $C$.
+Since $q_0>0$, a further fixed increase of the annulus ratio allows
+subtraction of the smaller Fourier ball. Thus there are fixed
+$0<c<C$ such that, for every large $R$,
+\begin{equation}\label{cl:annulus-one}
+ \int_{cR<|\xi|<CR}|\widehat\nu_i(\xi)|^2\,d\xi
+ \gtrsim R^{q_0}.
+\end{equation}
+These constants can deteriorate as $q_0\downarrow0$.
+
+The Fourier transform of $\lambda$ factors. Hence the balanced region
+$cR<|\xi|,|\eta|<CR$ contains at least $c'R^{2q_0}$ Fourier energy.
+Both measures are real, so each Fourier modulus is separately even.
+Exactly half of this product energy lies in either chosen pair of
+opposite sign quadrants. In particular,
+\begin{equation}\label{cl:visible-annulus}
+ \int_{\substack{cR<|\xi|,|\eta|<CR\\\xi\eta<0}}
+ |\widehat\lambda(\xi,\eta)|^2\,d\xi\,d\eta
+ \gtrsim R^{2q_0}.
+\end{equation}
+This region lies in one fixed visible cone bounded away from the axes.
+Weighting by $(1+\xi^2+\eta^2)^{-q_0}$ leaves a fixed positive
+contribution on each geometrically separated annulus. Thus the visible
+$H^{-q_0}$ energy diverges logarithmically, contradicting
+\eqref{cl:product-visible-regularity}. This proves the nonmembership in
+Theorem~\ref{cl:sharp-theorem}. The lower membership follows from
+Proposition~\ref{cl:collision-law}.
+
+\section{Small Gibbs perturbations and their fixed loss}\label{cl:small-Gibbs}
+
+Let $a\in C^\infty(M;\R)$ be centered and nonconstant, and consider
+$F_\tau=\tau a\circ\pi$. Analyticity and the pressure--variance identity
+give
+\begin{align}
+ \mathcal P(\tau a)
+ &=1+\tfrac12\tau^2\mathcal V(a)
+   +\tfrac16\tau^3\mathcal P'''(0)[a,a,a]+O(\tau^4),
+   \label{cl:pressure-series}\\
+ \kappa(F_\tau)
+ &=1-\tau^2\mathcal V(a)
+   -\tau^3\mathcal P'''(0)[a,a,a]+O(\tau^4),
+   \label{cl:kappa-series}\\
+ h_{\mu_{\tau a}}(G_1)
+ &=1-\tfrac12\tau^2\mathcal V(a)
+   -\tfrac13\tau^3\mathcal P'''(0)[a,a,a]+O(\tau^4).
+   \label{cl:entropy-series}
+\end{align}
+The entropy formula is
+$h_{\mu_{\tau a}}=\mathcal P(\tau a)-\tau\frac d{d\tau}\mathcal P(\tau a)$.
+By \eqref{cl:V-c}, $\mathcal V(a)>0$.
+
+The normalized Gibbs cocycle depends linearly on the potential and on
+the pressure normalization:
+\[
+ C_{F_\tau-\mathcal P(F_\tau)}
+ =\tau C_{a\circ\pi}-\mathcal P(F_\tau)C_1.
+\]
+On any fixed separated endpoint rectangle, the cocycle/gap regularity
+from \cite[Proposition 3.5 and Lemma 3.6]{PPS2015} therefore gives one
+fixed positive H\"older exponent for the amplitudes and their inverses
+throughout a sufficiently small interval of $\tau$. The exponent need
+not tend to zero with $\tau$. Since $1-\kappa(F_\tau)=O(\tau^2)$, the
+hypotheses of Theorem~\ref{cl:sharp-theorem} hold for every sufficiently
+small nonzero $\tau$.
+
+\begin{corollary}[A fixed loss for each fixed Gibbs perturbation]
+\label{cl:fixed-loss}
+For the preceding family and all sufficiently small $\tau\ne0$,
+\[
+ \pi_*\mu_{\tau a}=f_\tau\,dA,
+ \qquad
+ s_{\rm crit}(f_\tau)=\kappa(F_\tau)-\tfrac12
+ =\tfrac12-\tau^2\mathcal V(a)+O(\tau^3)<\tfrac12,
+\]
+in the precise sense that $f_\tau\in H^s$ for all $s<s_{\rm crit}$
+and $f_\tau\notin H^{s_{\rm crit}}$. No constants or estimates in the
+endpoint nonmembership argument are asserted to be uniform as
+$\tau\to0$.
+\end{corollary}
+
+The Gibbs examples chosen separately for prescribed $s<1/2$ therefore
+do not produce a single non-Liouville member lying in every subcritical
+Sobolev space. This is compatible with Corollary~\ref{cl:all-subcritical-target}:
+the parameter is chosen after the requested Sobolev exponent.
+
+\part{Limits of local and leading-order approaches}
+
+\section{Local cones and component extraction}\label{cl:local-obstructions}
+
+For the direct local-cone route, the missing step is a lower
+bound on Fourier energy in a fixed balanced visible cone. The local
+product structure in \eqref{cl:Hopf-product}, its sufficiently regular
+invertible amplitude, and separate Fourier evenness supply that bound
+for the stated Gibbs class. Invariance and positivity have not yet
+supplied it in general.
+
+First, zero past/future mutual-information rate does not imply a bounded
+or H\"older product density. The explicit Bernoulli--Sturmian model in
+\href{run:../entropy-and-observability/21-boundary-uncertainty-and-information.tex}{Note~21,
+``Zero information rate does not imply a product density''} is stationary
+and ergodic with positive entropy and $O(\log n)$ block mutual information,
+yet has a singular infinite past/future coupling. Both infinite halves
+recover the rotation phase outside the countable partition-boundary orbit.
+This is a symbolic obstruction, not a surface-current counterexample to
+Corollary~\ref{cl:all-subcritical-target}.
+
+Second, the sharp Gibbs theorem alone does not rule out arbitrary
+positive mixtures of distinct Gibbs measures. Domination by a density with
+positive-order Sobolev regularity does not transfer that regularity to
+each dominated component. Fourier singularities can cancel in sums of
+positive densities. Any use of an ergodic decomposition or a mixture
+would need additional componentwise regularity. The proof of
+Theorem~\ref{cl:entropy-regularity} bypasses that requirement by
+positive domination.
+
+\subsection{A positive invariant current confined to the invisible cone}
+\label{cl:concentric-obstruction}
+
+The failure of a local inverse estimate persists even with exact
+geodesic invariance, positivity, reversal symmetry, and a smooth base
+density. Work on the upper half-plane with metric
+$y^{-2}(dx^2+dy^2)$. For $r>0$, parameterize the geodesic with endpoints
+$-r,r$ by
+\begin{equation}\label{cl:concentric-geodesics}
+ z(r,t)=\bigl(r\tanh t,r\operatorname{sech}t\bigr),
+ \qquad -\infty<t<\infty.
+\end{equation}
+Its velocity has hyperbolic norm one. Let $F(r,t)$ denote its unit
+tangent lift, so $G_sF(r,t)=F(r,t+s)$. Fix a nonzero nonnegative
+$\chi\in C_c^\infty((0,\infty))$ and define
+\[
+ \widetilde\mu_+=F_*\bigl(\chi(r)\,dr\,dt\bigr),
+ \qquad
+ \widetilde\mu=\tfrac12
+       (\widetilde\mu_++\iota_*\widetilde\mu_+).
+\]
+These are positive locally finite invariant measures, and
+$\widetilde\mu$ is reversal invariant. They have infinite total mass
+because the flow parameter ranges over $\R$.
+
+\begin{proposition}[Smooth projection does not recover a local current]
+\label{cl:concentric-proposition}
+The base pushforward of $\widetilde\mu$ has the smooth density
+\begin{equation}\label{cl:concentric-density}
+ \pi_*\widetilde\mu=
+ y\,\chi\!\left(\sqrt{x^2+y^2}\right)\,d\vol_{\mathbb H^2}.
+\end{equation}
+On the oriented endpoint chart $u<v$, its transverse current is, up to
+the harmless orientation factor, the image of $\chi(r)\,dr$ under
+$r\mapsto(-r,r)$. Where $\chi>0$, its nonzero conormal covectors are
+\[
+ \eta_u=\eta_v\ne0,
+\]
+and hence lie entirely in the invisible cone
+$\eta_u\eta_v>0$.
+\end{proposition}
+
+\begin{proof}
+The map $(r,t)\mapsto z(r,t)$ is a diffeomorphism from
+$(0,\infty)\times\R$ to $\mathbb H^2$, with
+$r=\sqrt{x^2+y^2}$ and $\tanh t=x/r$. Its Jacobian has absolute value
+\[
+ \left|\det\frac{\partial(x,y)}{\partial(r,t)}\right|
+ =r\operatorname{sech}t=y.
+\]
+Consequently $d\vol_{\mathbb H^2}=dr\,dt/y$, which proves
+\eqref{cl:concentric-density}. Reversal does not change the projection.
+The endpoint current is a smooth density along the curve $u+v=0$.
+Its conormal is the line spanned by $d(u+v)$, giving the displayed
+covectors. Its wavefront contains these covectors wherever the density
+is nonzero. This also follows directly from the Fourier transform of a
+localized delta distribution in the normal variable $u+v$.
+\end{proof}
+
+This current is not invariant under a cocompact lattice, and the argument
+does not produce a measure on the compact surface $M$. There is no
+contradiction with \eqref{cl:endpoint-input}. Rather, the example rules
+out an estimate recovering all transverse Sobolev regularity from base
+regularity using only local positivity and the equation $X\mu=0$.
+Reversal swaps the two endpoint coordinates and does not move the
+invisible conormal into the visible cone. Any successful estimate for
+Corollary~\ref{cl:all-subcritical-target} must use a genuinely global
+constraint of the compact quotient.
+
+\subsection{Why entropy dimension alone gives no conic energy}
+\label{cl:entropy-cone-assessment}
+
+For an ergodic invariant probability with entropy $h_\mu=h_\mu(G_1)$,
+the pointwise dimension on $Y$ is $1+2h_\mu$ in curvature $-1$; see
+\href{https://math.huji.ac.il/~elon/Publications/led.pdf}{Ledrappier--Lindenstrauss,
+\emph{On the projections of measures invariant under the geodesic flow},
+Section~1, the formula preceding Theorem~1.1}. Removing the Lebesgue
+flow coordinate gives transverse pointwise dimension $2h_\mu$.
+The stable and unstable conditional dimensions are each $h_\mu$, by
+\href{https://math.nyu.edu/~lsy/papers/metric-entropy-part2.pdf}{Ledrappier--Young,
+\emph{The metric entropy of diffeomorphisms, Part~II},
+Corollary~7.2.2, Proposition~7.3.1, and Theorem~C$'$}, applied in both
+time directions. One may choose an ergodic time map for a flow-ergodic
+measure; its entropy and nonzero Lyapunov exponents scale by the same
+time factor. These statements concern pointwise dimension and
+disintegration along leaves. They do not themselves identify the two
+coordinate marginals of a Hopf-box restriction, assert a product law,
+or give a collision exponent. Proposition~\ref{cl:endpoint-SMB} supplies the separate carrying-set
+bound used in the global proof.
+
+The possible use of this information is to rule out concentration of
+all high-frequency energy in the invisible cone. The concentric model
+has atomic conditionals on the relevant one-dimensional transverse
+leaves, so it does not model a positive-entropy invariant probability
+on a compact quotient. However, excluding this example does not prove
+an estimate for arbitrary such probabilities. In particular,
+pointwise dimension controls typical ball masses, whereas the squared
+Fourier norm is a collision quantity and may be governed by exceptional
+sets. Equalities between dimensions do not supply the separate Fourier
+evenness used in \eqref{cl:visible-annulus}.
+
+A sufficient new bridge in the ergodic case would be the following
+statement. For every non-Liouville ergodic invariant probability with
+an $L^2$ base density, some localized transverse current $\kappa$, some
+fixed closed balanced visible cone $\mathcal C$, and some $q>0$ satisfy
+\begin{equation}\label{cl:general-visible-target}
+ \int_{\mathcal C}(1+|\eta|^2)^{-q}
+              |\widehat\kappa(\eta)|^2\,d\eta=\infty.
+\end{equation}
+The microlocal inverse would then exclude an all-subcritical base
+density, since that density would put $\kappa$ microlocally in
+$H^{-q}$ for every $q>0$. The Gibbs proof establishes this type of
+statement only under its stated product and amplitude hypotheses.
+Neither entropy dimension nor zero mutual-information rate establishes
+\eqref{cl:general-visible-target} here. A componentwise use of such
+an estimate would also encounter the regularity-transfer gap:
+positive-order marginal Sobolev regularity has not been shown to pass
+to ergodic components. The global proof above handles low-entropy submeasures
+without making that transfer.
+
+The Cayley alternative has a different unresolved step. Positivity
+produces bounded one-sided angular transforms, and at a constant
+marginal their transport equation closes exactly, as in Note~06.
+For a nonconstant rough marginal the equation contains its transverse
+derivative multiplied by nonlinear angular coefficients. Membership
+in every $H^{1/2-\epsilon}$ does not itself justify those products,
+a chain rule along geodesics, or the uniform variance approximation
+used at the $H^{1/2}$ endpoint in Note~16. No such extension is assumed.
+
+\paragraph{A representation-theoretic reduction of the same gap.}
+Proposition~\ref{cl:spherical-inverse} controls the spherical part of
+the symmetrization $\nu=(\mu+\iota_*\mu)/2$ in every $H^{-\epsilon}$
+under the all-subcritical marginal hypothesis. An estimate putting its
+nonspherical remainder in every $H^{-\epsilon}$ would therefore give
+$\nu\in\bigcap_{\epsilon>0}H^{-\epsilon}(Y)$ and hence $\nu=L$ by
+\href{run:../representation-and-horocycles/03-representation-and-regularity.tex}{Note~03,
+``Global arbitrarily small Sobolev loss''}. That argument applies
+Bessel energy and the nonergodic entropy--dimension formula to the
+positive total measure $\nu$; neither its spherical projection nor
+its remainder is assumed positive, and no componentwise Sobolev
+regularity is needed. For the original possibly non-even measure,
+$\mu\le2\nu=2L$, so invariance and Liouville ergodicity give $\mu=L$.
+
+This separate mode bound does not supply the required arbitrarily
+small loss. The finite inverse identity for a constant marginal in
+Note~16 shows that nonlinear positivity across all angular modes can
+eliminate nonspherical contributions. The boundary argument above
+instead retains those contributions and uses their exact Fourier
+quadrant support; it does not upgrade this separate mode estimate.
+
+Qualitative control in each fixed balanced cone does not control a
+whole mixed-sign quadrant: fixing one nonzero coordinate frequency
+and letting the other tend to infinity approaches an axis. Constants
+may deteriorate there, and localization destroys exact quadrant
+vanishing. Moreover, an $H^{-\epsilon}$ remainder is not zero,
+so the analytic-measure theorem does not apply to it directly.
+Compact endpoint intervals may be placed in circle charts and
+extended by zero without changing their carrying-set dimensions.
+The all-subcritical proof obtains full-quadrant control
+from the global representation decomposition instead. The
+alternating-frequency product model in Note~21 has singular independent
+marginals and rapidly decreasing Fourier coefficients in every fixed
+balanced cone, showing why local conic estimates alone do not suffice.
+No stationary or lattice-invariant realization of that model is asserted.
+
+\subsection{Fixed smooth weights and the component-extraction gap}
+\label{cl:weighted-marginals}
+
+The visible-cone calculus does give a useful stability statement for
+fixed smooth weights. It does not extend automatically to measurable
+weights selecting ergodic components.
+
+\begin{proposition}[Smoothly weighted marginals]
+\label{cl:smooth-weight-proposition}
+Let $\mu$ be a finite reversal-invariant geodesic-invariant measure on
+$Y$, and suppose $\pi_*\mu=f\,dA$ with $f\in H^s(M)$, where
+$s\in\R$. For every fixed $a\in C^\infty(Y)$, the pushforward
+$\pi_*(a\mu)$ belongs to $H^s(M)$.
+\end{proposition}
+
+\begin{proof}
+Only the even part $(a+a\circ\iota)/2$ contributes to the pushforward,
+so assume that $a$ is even. We use the local incidence calculus of
+\eqref{cl:circle-incidence}--\eqref{cl:visible-inverse}; the inversion
+step uses reversal symmetry and invariance, but not a Gibbs product
+decomposition. In a flow box write the invariant measure as
+$\kappa(u,v)\,dt$. At a nonzero base covector, exactly two directions
+contribute to the projection, and they are related by reversal.
+The associated transverse covector is visible. Reversal identifies
+the two unweighted contributions, so their elliptic principal
+amplitudes add. All other directions are microlocally smoothing at
+that covector. The elliptic inverse therefore puts the localized
+$\kappa$ in $H^{s-1/2}$ in a neighborhood of this visible covector.
+
+Inserting the smooth factor $a$ changes only the smooth amplitude of
+the backprojection operator. It remains an FIO of order $-1/2$ with
+the same local canonical graph. Its contribution thus lies
+microlocally in $H^s$ at the chosen base covector. Smooth cutoffs of
+the current preserve the established microlocal regularity; regions
+outside this canonical relation give smooth remainders. A finite
+cover of the base cosphere bundle proves global $H^s$ regularity.
+Every operator used in this argument is localized in a fixed flow
+box; no estimate at a characteristic axis is required.
+\end{proof}
+
+For example, all-subcritical regularity of the unweighted marginal
+passes to every fixed smooth localization of the invariant measure.
+The constants may depend on the localization and its derivatives.
+This quantifier matters. A restriction to a measurable collection of
+ergodic components is selected by a bounded measurable invariant
+weight, not by one fixed smooth function; an individual component
+need not even be a dominated restriction. If an invariant weight is
+approximated by smooth time averages
+\[
+ a_T=\frac1T\int_0^T a\circ G_t\,dt,
+\]
+the preceding argument supplies $H^s$ regularity separately for each
+$T$ but no uniform norm as $T\to\infty$. Transverse derivatives of
+$a_T$ can grow exponentially, while the ergodic theorem supplies no
+rate comparing its convergence to that growth. Consequently this
+proposition does not justify passing positive-order Sobolev regularity
+to an ergodic component, even after an arbitrarily small Sobolev loss.
+
+\section{Circle averaging and two-point limits}\label{cl:quantum-obstructions}
+
+\paragraph{The large-circle normalization.}
+One proposed way to obtain \eqref{cl:boundary-LlogL-target} is to
+average the original eigenfunction on very large circles or long
+horocyclic arcs. The radial equation identifies a specific loss in
+that proposal. Write the lifted eigenfunction in polar Fourier modes
+about $O$ as $u(R,\theta)=\sum_k u_k(R)e^{\iu k\theta}$, and set
+$v_k(R)=(\sinh R)^{1/2}u_k(R)$. The equation
+$\Delta u=(\lambda^2+1/4)u$ gives exactly
+\begin{equation}\label{cl:circle-radial-equation}
+ v_k''(R)+\left[\lambda^2+
+                \frac{1/4-k^2}{\sinh^2R}\right]v_k(R)=0.
+\end{equation}
+In the Poisson boundary convention of Note~20, the outgoing term of
+$u_k$ at large $R$ is
+\[
+ e^{-R/2+\iu\lambda R}c(\lambda)t_k,
+ \qquad
+ c(\lambda)=\frac{\Gamma(\iu\lambda)}
+                   {\sqrt\pi\Gamma(1/2+\iu\lambda)},\qquad
+ |c(\lambda)|^2=\frac{\coth(\pi\lambda)}{\pi\lambda}.
+\]
+The incoming term has the same absolute coefficient, with the unitary
+intertwiner phase on $t_k$. The two terms must be separated before
+identifying a boundary amplitude; the square of their sum is not the
+square of either branch.
+
+For each fixed $A$, the potential in
+\eqref{cl:circle-radial-equation} has size
+$O_A(\lambda^2e^{-2R})$ on $|k|\le A\lambda$. The Volterra
+construction of the incoming and outgoing solutions gives relative
+errors $O_A(\lambda e^{-2R})$ in both the solutions and their
+$\lambda^{-1}$-normalized radial derivatives. Thus the branch
+description is uniform on that band when $\lambda e^{-2R}\to0$,
+in particular when $R\gg\log\lambda$. For example, the operator
+\[
+ \frac1{2\iu\lambda}
+       (\partial_R+1/2+\iu\lambda)
+\]
+selects the outgoing branch to this accuracy. Recovering the
+$|k|\le A\lambda$ part of $b_{\lambda,u}$ then requires multiplication
+by $e^{R/2}$, a scalar with bounded nonzero modulus after dividing by
+$\sqrt\lambda c(\lambda)$, and the bounded multiplier
+$(1+(k/\lambda)^2)^{-1/2}$.
+
+Consequently the squared norm of an outgoing circle band is comparable,
+for fixed $A$, to $e^{-R}$ times its boundary-state band mass.
+Increasing $R$ makes that band a smaller fraction of the ordinary
+circle intensity. If an attempted averaging estimate had error
+$\lambda^C e^{-\delta R}$ for the relevant unnormalized quadratic
+quantity, the required intensity normalization would turn it into
+\[
+ \lambda^C e^{(1-\delta)R}.
+\]
+For $\delta\le1$, increasing $R$ alone does not make this error small.
+This is a conditional error calculation, not a claim that a particular
+mixing theorem supplies the assumed estimate. Moreover, the angular
+filter at frequency $O(\lambda)$ involves coherent values at angular
+separations $O(\lambda^{-1})$, corresponding to physical arc lengths
+$O(e^R/\lambda)$. Equidistribution of single-point circle or horocycle
+averages does not provide those two-point correlations. No estimate
+overcoming this normalization and coherence loss has been obtained.
+
+\subsection{What a two-point quantum argument must retain}
+\label{cl:two-point-assessment}
+
+Work on $L^2(M,dA)$, and let $\mathsf P_E$ be the complete eigenspace
+projector for $\Delta$.
+Purity is not necessary in a sufficient QUE estimate: every positive
+trace-one operator $R_E$ with
+$R_E=\mathsf P_E R_E\mathsf P_E$ has an orthonormal spectral
+decomposition
+\[
+ R_E=\sum_j p_j|u_j\rangle\langle u_j|,
+ \qquad p_j\ge0,\quad\sum_jp_j=1,\quad\Delta u_j=Eu_j.
+\]
+For a real scalar observable $a$, therefore,
+\[
+ \bigl|\Tr(R_EM_a)-L(a)\bigr|
+ \le \sup_{\substack{\Delta u=Eu\\\norm u_{L^2(dA)}=1}}
+            \left|\int_Ma|u|^2\,dA-L(a)\right|.
+\]
+A persistent bias of these mixed states produces a biased pure
+eigenvector, with no simplicity assumption. Conversely, pure states
+are included among the $R_E$.
+
+For the smooth kernel $K_E(x,y)$ of $R_E$ relative to $dA(y)$, the exact
+spectral equations are
+\begin{equation}\label{cl:two-point-eigenshell}
+ (\Delta_x-E)K_E=0,\qquad (\Delta_y-E)K_E=0.
+\end{equation}
+Together with positive operator structure and trace one, these equations
+are stronger than base positivity and a single Ward identity. However,
+replacing them by independent geodesic invariance in a product phase
+space loses the desired selection mechanism: $\mu\otimes\mu$ is
+invariant under both independent flows for every invariant probability
+$\mu$. In the homogeneous description the lattice is
+$\Gamma\times\Gamma$ in $G\times G$, a reducible product; the presence
+of two commuting geodesic actions is not itself a measure-rigidity
+argument. A proof using \eqref{cl:two-point-eigenshell} must retain
+additional information before passing to that leading limit, such as a
+controlled diagonal restriction of the kernel. No estimate permitting
+this step has been established.
+
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,884 @@
+% Created: 2026-09-11
+% Edited: 2026-09-12, 2026-10-05, 2026-11-19, 2026-12-15
+% Merged from: RESULT.md; VERIFICATION.md; extremal-domain/RESULT.md; formalization/REPORT.md; grid-defect/RESULT.md; spectral-flow/README.md; spectral-flow/RESULT.md; spectral-flow/VERIFICATION.md
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{1D62}{\ensuremath{_{\mathrm{i}}}}
+\DeclareUnicodeCharacter{1D64}{\ensuremath{_{\mathrm{u}}}}
+\DeclareUnicodeCharacter{1D65}{\ensuremath{_{\mathrm{v}}}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2211}{\ensuremath{\sum}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+}\makeatother
+\begin{document}
+\section{New mechanisms for the planar Dirichlet Pólya problem}
+The physical cut admits density control in a restricted grid regime.
+Boundary transport pays for the spectral window, while a signed heat
+test still faces a scalar obstruction. Canonical regularization recovers
+an adjacent-coefficient problem with a geometric constraint missing.
+For the subsequent physical-grid theorem see the
+\href{2026-09-11-gap-closure.tex}{density argument}.
+Formal results below are intermediate statements. See the
+\href{../../lean/README.md}{Lean guide} for their scope.
+
+
+\hypertarget{f-formalization-report-md}{}
+The \href{../../lean/Polya/Mechanisms.lean}{finite identities}
+check the reciprocal budget, angular-energy decomposition, Schur
+and signed-block arguments and a conditional canonical comparison.
+The analytic grid, coarea and obstruction results were reviewed separately.
+\protect\hypertarget{f-extremal-domain-result-md}{}{}
+
+\subsection{Canonical spectral regularization and the sharp coefficient problem}
+The full planar Dirichlet Pólya conjecture remains unproved here. This note develops a multiplicity-safe approximation to an individual eigenvalue, proves a uniform error estimate, and identifies the exact additional inequality that would give the constant \(4\pi\). An abstract spectrum then shows that even all convex trace inequalities together do not imply that inequality. The positive result is a regularization tool; the obstruction concerns a class of proof mechanisms, not the existence of a counterexample domain.
+
+Throughout, \(A=|\Omega|>0\), and \(0<\lambda_1\le\lambda_2\le\cdots\) are the Dirichlet eigenvalues, repeated with multiplicity, of a nonempty bounded open planar set. No boundary regularity is needed for the spectral constructions. Assertions about boundary derivatives are explicitly restricted to smooth perturbations for which the relevant trace derivative is justified.
+
+\subsubsection{1. A cutoff multiplicity defeats a truncated power mean}
+A recent numerical shape-optimization preprint proposes replacing the \(k\)-th eigenvalue by the finite \(p\)-norm of the first \(k\) eigenvalues, and states a differentiability claim at nonsimple eigenvalues using equal weights within each eigenspace.\footnote{Atharv Thakur, \href{https://arxiv.org/html/2606.07979v1}{\emph{A New Level Set Formulation for Improved Dirichlet Eigenvalue Minimizers}}, arXiv:2606.07979v1, 6 June 2026, definition (5), derivative discussion (8), and Theorem 3.1. The rectangle calculation in Section 1 is an independent exact check of the cutoff-multiplicity issue.} Equal weights do resolve a cluster wholly included in the sum. They do not resolve a cluster split by the index \(k\).
+
+There is an exact domain example. Set
+
+\[
+\Omega_s=(0,e^s)\times(0,e^{-s}),\qquad |\Omega_s|=1.
+\]
+
+Separation of variables gives, for sufficiently small (\textbar s\textbar),
+
+\[
+\begin{aligned}
+\lambda_1(s)&=2\pi^2\cosh(2s),\\
+\lambda_2(s)&=\pi^2\bigl(5\cosh(2s)-3|\sinh(2s)|\bigr),\\
+\lambda_3(s)&=\pi^2\bigl(5\cosh(2s)+3|\sinh(2s)|\bigr).
+\end{aligned}
+\]
+
+At \(s=0\), the second and third eigenvalues coincide. For every finite \(p\ge1\),
+
+\[
+J_p(s)=\bigl(\lambda_1(s)^p+\lambda_2(s)^p\bigr)^{1/p}
+\]
+
+has right derivative \(-D_p\) and left derivative \(D_p\), where
+
+\[
+D_p=\frac{6\pi^2 5^{p-1}}{(2^p+5^p)^{(p-1)/p}}>0.
+\]
+
+Thus \(J_p\) is not differentiable. The rectangles are Lipschitz domains, and the displayed eigenvalue calculation is exact. The same obstruction occurs for an analytic Hermitian matrix family with a cutoff through a multiple eigenvalue: the sum over the selected part of the cluster need not be differentiable. This corrects the blanket smoothing mechanism; it makes no claim about the numerical observations in the cited preprint.
+
+The familiar bound
+
+\[
+\lambda_k\le\left(\sum_{j=1}^k\lambda_j^p\right)^{1/p}
+\le k^{1/p}\lambda_k
+\]
+
+still holds. Uniform approximation and differentiability are different requirements.
+
+\subsubsection{2. A full-spectrum replacement}
+For a temperature parameter \(\theta>0\), write
+
+\[
+z_j=e^{-\lambda_j/\theta},\qquad
+Z_k=e_k(z)=\sum_{1\le i_1<\cdots<i_k}\prod_{r=1}^k z_{i_r},\qquad Z_0=1,
+\]
+
+and define
+
+\[
+\mu_k(\theta)=-\theta\log\frac{Z_k}{Z_{k-1}}. \tag{2.1}
+\]
+
+These are the standard canonical partition functions of noninteracting fermions, equivalently the traces of the exterior powers of the heat operator. Canonical occupation formulas and their treatment of degenerate levels are established statistical-mechanical tools.\footnote{Hatem Barghathi, Jiangyong Yu and Adrian Del Maestro, \href{https://arxiv.org/abs/2007.15661}{\emph{Theory of Non-Interacting Fermions and Bosons in the Canonical Ensemble}}, \emph{Physical Review Research} \textbf{2}, 043206 (2020). See also Olivier Giraud, Aurélien Grabsch and Christophe Texier, \href{https://arxiv.org/abs/1802.02555}{\emph{Correlations of occupation numbers in the canonical ensemble and application to BEC in a 1D harmonic trap}}, \emph{Physical Review A} \textbf{97}, 053615 (2018). Cited for the canonical framework; all inequalities used here have independent proofs above.} The application below is derived directly; no claim of literature novelty is made.
+
+Since \(\sum_jz_j<\infty\), all \(Z_k\) converge absolutely, and
+
+\[
+0<Z_k\le\frac{1}{k!}\left(\sum_jz_j\right)^k<\infty.
+\]
+
+For a finite Hermitian matrix, \(Z_k\) is an analytic, unitary-invariant function of the matrix entries: it is the \(k\)-th coefficient of \(\det(I+t e^{-H/\theta})\). In particular, (2.1) stays analytic through every eigenvalue crossing as long as \(k\) does not exceed the matrix dimension. The infinite-dimensional definition above is exact; an assertion of differentiability under a particular domain deformation additionally needs trace differentiability for that deformation.
+
+\hypertarget{proposition-21-positive-normalized-sensitivity}{%
+\paragraph{Proposition 2.1: positive normalized sensitivity}\label{proposition-21-positive-normalized-sensitivity}}
+
+In finite dimension,
+
+\[
+q_j:=\frac{\partial\mu_k}{\partial\lambda_j}\ge0,
+\qquad \sum_jq_j=1. \tag{2.2}
+\]
+
+Equal eigenvalues have equal sensitivities, including when their common value lies at the original cutoff \(k\).
+
+\textbf{Proof.} Let \(p_j^{(k)}\) be the probability of occupying level \(j\) in the canonical \(k\)-particle ensemble. Direct differentiation gives
+
+\[
+p_j^{(k)}=\frac{z_j e_{k-1}(z_{\ne j})}{e_k(z)},\qquad
+q_j=p_j^{(k)}-p_j^{(k-1)}.
+\]
+
+For \(k\ge2\), abbreviate
+
+\[
+a=e_{k-2}(z_{\ne j}),\quad b=e_{k-1}(z_{\ne j}),\quad
+c=e_k(z_{\ne j}),\quad z=z_j.
+\]
+
+Then
+
+\[
+q_j=\frac{zb}{c+zb}-\frac{za}{b+za}
+=\frac{z(b^2-ac)}{(c+zb)(b+za)}\ge0. \tag{2.3}
+\]
+
+Here \(b^2\ge ac\) follows from elementary-symmetric log concavity. For completeness, expand \(e_r^2-e_{r-1}e_{r+1}\) into monomials. Fix the variables appearing twice, an intersection of size \(i\), and the variables appearing once, a set of size \(2d=2(r-i)\). Their coefficient is
+
+\[
+\binom{2d}{d}-\binom{2d}{d-1}
+=\frac{1}{d+1}\binom{2d}{d}\ge0,
+\]
+
+with the second binomial interpreted as zero for \(d=0\). Every monomial has nonnegative coefficient. For \(k=1\), \(q_j=z_j/\sum_i z_i>0\) directly. Finally \(|I|=k\) for every canonical configuration, so \(\sum_j p_j^{(k)}=k\), and subtracting the corresponding identity for \(k-1\) proves the normalization. Symmetry proves the statement about ties. ∎
+
+Consequently \(\mu_k\) is nondecreasing in each spectral coordinate. It is also monotone in the Loewner order for finite Hermitian matrices, by eigenvalue monotonicity. These assertions extend to coordinatewise comparison of summable infinite spectra by finite truncation and convergence of \(Z_k\).
+
+Where a smooth-domain Hadamard formula can be differentiated termwise, the corresponding expression is
+
+\[
+D\mu_k[V]=-\int_{\partial\Omega}
+\left(\sum_jq_j(\partial_\nu u_j)^2\right)V\cdot\nu.
+\]
+
+The complete cluster weights remove the artificial cutoff choice. This formula is not used as a theorem about arbitrary open sets, and a classification of its area-constrained stationary domains is not supplied.
+
+\subsubsection{3. Uniform approximation without a uniform Weyl remainder}
+\hypertarget{proposition-31-elementary-bounds}{%
+\paragraph{Proposition 3.1: elementary bounds}\label{proposition-31-elementary-bounds}}
+
+For every \(k\ge1\), set \(E=\lambda_k\) and
+
+\[
+T_k(\theta)=\sum_{j\ge k} e^{-(\lambda_j-E)/\theta}.
+\]
+
+Then
+
+\[
+E-\theta\log T_k(\theta)
+\le\mu_k(\theta)
+\le E+\theta\log k. \tag{3.1}
+\]
+
+\textbf{Proof.} Counting each \(k\)-element set \(k\) times gives
+
+\[
+kZ_k=\sum_{|S|=k-1}z_S\sum_{j\notin S}z_j.
+\]
+
+Each \(S\) misses at least one index in \(\{1,\ldots,k\}\), so its inner sum is at least \(z_k\). Hence \(Z_k/Z_{k-1}\ge z_k/k\). Conversely, every \(k\)-element set contains at least one index \(j\ge k\), and removing that index gives
+
+\[
+Z_k\le\left(\sum_{j\ge k}z_j\right)Z_{k-1}.
+\]
+
+Taking negative logarithms proves (3.1). Infinite sums follow by positivity or finite truncation. ∎
+
+The ordinary Li--Yau estimate gives \(\lambda_j\ge2\pi j/A\), and therefore \(N(E+s)\le A(E+s)/(2\pi)\). This familiar consequence also follows from the order-one Berezin bound by Legendre duality.\footnote{Rupert L. Frank, Simon Larson and Paul Pfeiffer, \href{https://ems.press/content/serial-article-files/52272?nt=1}{\emph{Improved semiclassical eigenvalue estimates for the Laplacian and the Landau Hamiltonian}}, \emph{Journal of Spectral Theory} \textbf{16} (2026), 243--270, DOI 10.4171/JST/589. Introduction for the standard Berezin--Li--Yau estimate; Theorems 1 and 4 for strict Riesz improvements; Theorem 6 for Fourier leakage. These are external theorems, not newly formalized results.} With the convention \(N(t)=\#\{j:\lambda_j\le t\}\), Tonelli's theorem gives the exact formula
+
+\[
+T_k(\theta)=\frac1\theta\int_0^\infty e^{-s/\theta}
+\bigl(N(E+s)-k+1\bigr)\,ds.
+\]
+
+There is no missing contribution at a multiple eigenvalue: (N(E)-k+1) is precisely the number of retained eigenvalues equal to \(E\). Consequently
+
+\[
+T_k(\theta)\le\frac{A(E+\theta)}{2\pi}-k+1. \tag{3.2}
+\]
+
+The right side is at least one, since \(AE\ge2\pi k\). For fixed \(k\), (3.1)--(3.2) imply \(\mu_k(\theta)\to\lambda_k\) as \(\theta\downarrow0\).
+
+More usefully, suppose \(A\lambda_k\le Ck\), with a fixed \(C\ge2\pi\). Choose
+
+\[
+\theta_k=\frac{k}{A\log^2(k+1)}.
+\]
+
+Then both error terms in (3.1) are \(O_C(k/(A\log(k+1)))\). Thus
+
+\[
+\frac{A}{k}\,|\mu_k(\theta_k)-\lambda_k|\longrightarrow0
+\]
+
+uniformly over this domain class as \(k\to\infty\). In particular, the approximation is uniform along any putative sequence of Pólya failures with \(k\to\infty\), where \(A\lambda_k<4\pi k\). This is an actual uniform regularization theorem. It is not a uniform Weyl law and does not rule out such a sequence.
+
+\subsubsection{4. The sharp adjacent-coefficient inequality}
+Let \(c=4\pi/A\). For the comparison spectrum \(\lambda_j^W=cj\), put \(q=e^{-c/\theta}\in(0,1)\). Its elementary symmetric functions are
+
+\[
+Z_k^W=\frac{q^{k(k+1)/2}}{\prod_{r=1}^k(1-q^r)},\qquad
+\frac{Z_k^W}{Z_{k-1}^W}=\frac{q^k}{1-q^k}
+=\frac{1}{e^{ck/\theta}-1}. \tag{4.1}
+\]
+
+For a direct derivation, write each increasing \(k\)-tuple as \(i_r=r+d_r\) with \(0\le d_1\le\cdots\le d_k\). Writing the successive increments of the \(d_r\)'s makes the generating sum a product of geometric series, with exponents \(1,\ldots,k\). This gives (4.1), including the normalization \(Z_0^W=1\).
+
+\hypertarget{proposition-41-exact-equivalence}{%
+\paragraph{Proposition 4.1: exact equivalence}\label{proposition-41-exact-equivalence}}
+
+For a fixed domain, the complete collection of Pólya inequalities is equivalent to
+
+\[
+\boxed{\quad
+\frac{Z_k(\theta)}{Z_{k-1}(\theta)}
+\le \frac{1}{\exp(4\pi k/(A\theta))-1}
+\quad\text{for every }k\ge1,\ \theta>0.\quad} \tag{C}
+\]
+
+\textbf{Proof.} If \(\lambda_j\ge cj\) for all \(j\), Proposition 2.1 and finite truncation imply \(\mu_k\ge\mu_k^W\). By (4.1), this is exactly (C). Conversely, taking \(-\theta\log\) in (C) gives
+
+\[
+\mu_k(\theta)\ge ck+\theta\log(1-e^{-ck/\theta}).
+\]
+
+Letting \(\theta\downarrow0\) gives \(\lambda_k\ge ck\), by Proposition 3.1. ∎
+
+Condition (C) is unresolved. It is a sharpened formulation of the endpoint, not a new proof of it. Its advantage is that the target is smooth at every spectral multiplicity and that its zero-temperature approximation can be controlled uniformly using already available bounds.
+
+\subsubsection{5. Why convex trace estimates do not prove (C)}
+Consider the abstract spectrum
+
+\[
+\lambda_j^{\mathrm{mid}}=c(j-\tfrac12),\qquad j\ge1.
+\]
+
+For every nonnegative integrable convex function \(f\) on \([0,\infty\)), midpoint Jensen on each interval ({[}(j-1)c,jc{]}) gives
+
+\[
+\sum_{j\ge1} f(\lambda_j^{\mathrm{mid}})
+\le\frac1c\int_0^\infty f(x)\,dx. \tag{5.1}
+\]
+
+In particular, (5.1) holds for every heat function \(e^{-tx}\), every Riesz function \((E-x)_+^\gamma\) with \(\gamma\ge1\), and every grand-potential function \(\log(1+a e^{-x/\theta})\), \(a>0\). All the usual corresponding sharp semiclassical trace inequalities therefore hold simultaneously.
+
+Nevertheless, shifting every eigenvalue of the comparison spectrum by \(-c/2\) multiplies \(Z_k\) by \(e^{kc/(2\theta)}\), so
+
+\[
+\frac{Z_k^{\mathrm{mid}}}{Z_{k-1}^{\mathrm{mid}}}
+=\frac{e^{c/(2\theta)}}{e^{ck/\theta}-1}
+>\frac1{e^{ck/\theta}-1}. \tag{5.2}
+\]
+
+Thus (C) fails for every \(k,\theta\). Equivalently \(\mu_k^{\mathrm{mid}}=\mu_k^W-c/2\). This proves that bounds on the whole Fredholm determinant
+
+\[
+\det(I+a e^{-H/\theta})=\sum_{k=0}^\infty a^kZ_k
+\]
+
+obtained through (5.1) do not imply the required adjacent coefficient ratios. Pointwise domination of generating functions is not coefficient-ratio domination.
+
+This spectrum is \textbf{not asserted to be the spectrum of a planar domain}. It has no Dirichlet boundary term. The separate spectral-flow note strengthens the obstruction by preserving a prescribed negative boundary term and any fixed finite collection of signed heat-moment tests. Neither construction is a Pólya counterexample.
+
+An elementary bound is too weak: the counting identity in Proposition 3.1, with each remaining sum bounded above by \(Z_1\), gives \(Z_k/Z_{k-1}\le Z_1/k\). Combining this with \(Z_1\le A\theta/(4\pi)\) gives only
+
+\[
+\mu_k\ge\theta\log\frac{4\pi k}{A\theta},
+\]
+
+whose right side has maximum \(4\pi k/(Ae)\) as \(\theta\) varies. The left side also depends on \(\theta\), so this maximization alone is not an eigenvalue bound. This counting estimate does not supply the missing exponential denominator in (C).
+
+\subsubsection{6. The geometric ingredient still needed}
+The successful smoothing does not remove the geometry problem. To prove (C), one needs a comparison of consecutive canonical partition functions using spatial support, the Dirichlet condition, or boundary interaction beyond convex spectral traces. The recent quantitative Fourier-leakage theorem of Frank, Larson and Pfeiffer gives a strict high-frequency mass lower bound for functions supported on a set with finite regularized inradius; its spectral consequences improve Riesz means of orders at least one.\footnote{Rupert L. Frank, Simon Larson and Paul Pfeiffer, \href{https://ems.press/content/serial-article-files/52272?nt=1}{\emph{Improved semiclassical eigenvalue estimates for the Laplacian and the Landau Hamiltonian}}, \emph{Journal of Spectral Theory} \textbf{16} (2026), 243--270, DOI 10.4171/JST/589. Introduction for the standard Berezin--Li--Yau estimate; Theorems 1 and 4 for strict Riesz improvements; Theorem 6 for Fourier leakage. These are external theorems, not newly formalized results.} It does not state an adjacent-coefficient comparison.
+
+For a more precise test, use inverse temperature \(\beta=1/\theta\) and set
+
+\[
+G_k(\beta)=\log\frac{Z_{k-1}}{Z_k}-\log(e^{ck\beta}-1),
+\qquad c=4\pi/A.
+\]
+
+Let \(\mathcal E_k\) denote the canonical expectation of the sum of occupied energies. Differentiation of the convergent partition sums gives the exact identity
+
+\[
+G_k'(\beta)=\mathcal E_k-\mathcal E_{k-1}
+-\frac{ck}{1-e^{-ck\beta}}. \tag{6.1}
+\]
+
+For a domain heat trace with its leading Weyl asymptotic, \(G_k(\beta)\to0\) as \(\beta\downarrow0\) for each fixed \(k\). One way to see the ratio asymptotic is that \(Z_k\sim Z_1^k/k!\): the repeated-index contribution is bounded relative to \(Z_1^k\) by a constant depending on \(k\) times \(\operatorname{Tr}(e^{-2\beta H})/Z_1^2=O(\beta)\). Thus nonnegativity of (6.1) for all \(\beta\) would be a sufficient, stronger condition for (C).
+
+The midpoint spectrum has \(G_k(\beta)=-c\beta/2\) and \(G_k'=-c/2\), so this proposed derivative bound cannot come from convex trace inequalities alone. A geometric proof would need additional information controlling the difference of the two canonical energy expectations.
+
+There is a stronger obstruction to demanding this derivative sign. Start with \(\lambda_j=cj\) and raise only \(\lambda_2\) from \(2c\) to \(3c\). The resulting nondecreasing sequence, with a double eigenvalue at \(3c\), still satisfies every Pólya inequality. Yet, putting \(q=e^{-c\beta}\), its one-particle ratio is
+
+\[
+\frac{Z_1^{\mathrm{new}}}{Z_1^W}=1-q(1-q)^2,
+\qquad
+G_1'(\beta)=-\frac{c q(1-q)(1-3q)}{1-q(1-q)^2}.
+\]
+
+At \(\beta=(\log4)/c\), this gives the exact values
+
+\[
+G_1=\log(64/55)>0,\qquad G_1'=-3c/55<0.
+\]
+
+Thus the monotonicity proposal is strictly stronger than Pólya at the abstract spectral level. Its failure does not conflict with the equivalence in Proposition 4.1: the gap can remain positive while decreasing. No geometric realization of this shifted spectrum is asserted.
+
+The companion experiment checks (6.1) for \(1\le k\le8\), seven inverse temperatures, four area-one rectangles, three unequal disjoint rectangles of total area one, and two identical disjoint squares of total area one. All 336 computed gaps and derivatives are positive. The smallest computed derivative is approximately \(6.19396\) for the square, \(k=1\), \(\beta=0.05\). These are floating calculations with a stated spectral truncation and no validated error bound; they do not establish the derivative conjecture.
+
+Separately, 1,215 finite spectrum/index cases with rational weights check both bounds in Proposition 3.1, nonnegative sensitivities, and their exact normalization using rational arithmetic. These finite checks corroborate the formulas; the general proofs are the arguments above. The Lean module formalizes (2.3) and its nonnegativity given Newton's inequality, but not the full canonical construction or Proposition 4.1.
+
+The derivative test is consequently a conditional route with an extra demand. The more economical next target is an integrated geometric bound for the gap \(G_k\), allowing intervals on which its derivative is negative. The signed-shift example is an exact test against inadvertently imposing monotonicity stronger than the endpoint. The rectangle diagnostics have not supplied the missing geometric contribution.
+
+\subsubsection{Sources}
+\protect\hypertarget{f-grid-defect-result-md}{}{}
+
+
+\subsection{Obstructions to checkerboard reduction}
+The rectangular density estimate is subsumed by the general physical-grid proof.
+At mesh one let $e$ denote the spectral parameter for the Dirichlet stencil
+$4I-\mathrm{Adj}$. Even below $4$ elimination changes the graph and
+the spectral density.
+\subsubsection{2. Checkerboard elimination is exactly computable but loses planarity}
+Set \(h=1\) for notation; rescaling multiplies all energies by \(h^{-2}\). For any finite square grid, color vertices black and white, and write \(B\) for the black-to-white adjacency matrix. At any energy \(e<4\), put \(a=4-e>0\). Then
+
+\[
+H-eI=\begin{pmatrix}aI&-B\\-B^T&aI\end{pmatrix},\qquad
+S_e=aI-a^{-1}BB^T.
+\tag{12}
+\]
+
+Completing the square in the white coordinates proves the exact negative-inertia identity
+
+\[
+n_-(H-eI)=n_-(S_e).
+\]
+
+There is no approximation or mode truncation in this formula, and it remains valid at a global spectral threshold. Its strict negative index does not count zeros. The harmonic lift of a black vector is \((x,a^{-1}B^Tx)\), whose Euclidean mass is
+
+\[
+x^T\bigl(I+a^{-2}BB^T\bigr)x=-x^TS'_e x.
+\tag{13}
+\]
+
+Thus even before considering density, the Schur operator has energy-dependent mass.
+
+For a full \(2n\times2n\) grid, its black Schur support has
+
+\[
+V=2n^2,\qquad
+M=4n(n-1)+(2n-1)^2=8n^2-8n+1.
+\tag{14}
+\]
+
+The first term counts the horizontal and vertical distance-two pairs: each of the \(2n\) rows has \(n-1\) such black pairs, and the columns contribute the same. Each of the \((2n-1)^2\) unit cells has exactly one black diagonal, giving the second term. These are all the distinct pairs sharing a white neighbor. Each corresponding off-diagonal entry is strictly negative, equal to minus the number of common white neighbors divided by \(a\), so cancellation cannot remove an edge.
+
+At \(n=3\), (14) gives \(V=18\), \(M=49>3V-6=48\). Hence this Schur support graph is nonplanar. This is already an exact \textbf{actual square-grid} example and holds at every \(e<4\), including its low eigenvalue cutoffs. For example its first two eigenvalues are below 4, by separation of variables. It refutes the proposed assertion that checkerboard elimination preserves the planarity needed by the graph-localization theorem. The density estimate itself survives.
+
+\subsubsection{3. Elimination and nonlinear spectral density: the correction must be retained}
+The following identity keeps track of the density issue, separately from planarity. Let a real symmetric matrix be split as
+
+\[
+H-EI=\begin{pmatrix}A&-B\\-B^T&C\end{pmatrix},\qquad C>0,
+\quad T=C^{-1}B^T,
+\quad S=A-BC^{-1}B^T.
+\]
+
+Let \(U=(X;Y)\) be a matrix whose columns are the selected orthonormal eigenvectors, and put \(\phi_X=\sqrt{\operatorname{diag}(XX^T)}\), \(\phi_Y=\sqrt{\operatorname{diag}(YY^T)}\),
+
+\[
+Z=Y-TX,\qquad r=\phi_Y-T\phi_X.
+\]
+
+Completing the same square once for each column and once for the density vector gives the exact identity
+
+\[
+\boxed{
+J=\operatorname{Tr}(X^TSX)-\phi_X^TS\phi_X
++\operatorname{Tr}(Z^TCZ)-r^TCr.
+}
+\tag{15}
+\]
+
+The energy shifts cancel because the sum of the squared column norms equals the squared norm of their row-norm vector. The columns of \(X\) need not be orthonormal, so its contribution is not automatically the density defect of a coarse spectral projection.
+
+For the checkerboard decomposition (12) with a nonnegative initial cut \(\lambda_j\le E<4\), the white eigenvector equations give
+
+\[
+Z_j=-\frac{E-\lambda_j}{4-E}\,Y_j,
+\qquad
+\operatorname{Tr}(Z^TCZ)
+=\frac1{4-E}\sum_j(E-\lambda_j)^2\|Y_j\|^2
+\le\frac{E\tau}{4-E}.
+\tag{16}
+\]
+
+Here \(0\le E-\lambda_j\le E\), \(\|Y_j\|\le1\), and \(\tau=\sum_j(E-\lambda_j)\). Also \(T\ge0\), and the triangle inequality for each row yields
+
+\[
+(T\phi_X)_y\ge\|(TX)_y\|
+=\left(\sum_j\left(\frac{4-\lambda_j}{4-E}\right)^2u_j(y)^2\right)^{1/2}
+\ge(\phi_Y)_y.
+\]
+
+Thus \(r\le0\) coordinatewise. In particular (15) implies the proved estimate
+
+\[
+J\le\operatorname{Tr}(X^TSX)-\phi_X^TS\phi_X
++\frac{E\tau}{4-E}-(4-E)\|r\|^2.
+\tag{17}
+\]
+
+The small positive error in (16) is controlled at a low physical cut. The remaining coarse term minus the negative correction in (17) has not been bounded in terms of \(\tau\). Discarding that negative term and treating \(X\) as orthonormal loses essential information, as the following exact test shows.
+
+\hypertarget{a-frozen-coarse-density-can-have-an-order-rank-defect}{%
+\paragraph{A frozen coarse density can have an order-rank defect}\label{a-frozen-coarse-density-can-have-an-order-rank-defect}}
+
+Take the previously analyzed killed star \(H=(1-a)I+aL_{K_{1,n}}\), \(0<a<1\), at \(E=1\), \(m=n\). Its exact original values are
+
+\[
+\tau=a,\qquad
+J=\frac{2a}{n+1}\left(\sqrt{n(n^2+n-1)}-n\right)=O(a\sqrt n).
+\]
+
+Eliminating the hub gives
+
+\[
+S=-\frac{a}{n-1}\mathbf1\mathbf1^T,\qquad
+M_{\rm lift}=I+\frac1{(n-1)^2}\mathbf1\mathbf1^T.
+\tag{18}
+\]
+
+If one now freezes the Schur problem as the different ordinary matrix \(H_{\rm eff}=I+S\), then for \(a=1/2\), \(n\ge3\), it is positive definite and its entire \(n\)-dimensional space lies at or below \(E=1\). For this new full projection, \(P_{\rm eff}=I\), \(\phi_{\rm eff}=\mathbf1\), so
+
+\[
+\tau_{\rm eff}=\frac{an}{n-1},\qquad
+J_{\rm eff}=an,\qquad
+\frac{\tau_{\rm eff}}n\longrightarrow0,
+\quad\frac{J_{\rm eff}}n=a.
+\tag{19}
+\]
+
+Yet \(\|M_{\rm lift}-I\|=n/(n-1)^2\to0\). Thus closeness of the lifted mass to the identity does not justify transferring a spectral-density bound to this frozen coarse problem. The coarse graph is complete and its density has changed; this is not a counterexample on physical grids or to (G). Equations (15)--(17) identify the information a correct elimination argument must preserve.
+
+\subsubsection{Primary sources and provenance}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  G. Dusson, I. M. Sigal and B. Stamm, \emph{The Feshbach--Schur map and perturbation theory}, \href{https://arxiv.org/abs/2105.02058}{primary preprint}. The elimination here is its elementary finite-matrix instance; the necessary identities are derived directly in Sections 2--3, and no perturbation theorem is invoked.
+\item
+  F. Dörfler and F. Bullo, \emph{Kron Reduction of Graphs with Applications to Electrical Networks}, \href{https://arxiv.org/abs/1102.2950}{primary preprint}, published in IEEE Transactions on Circuits and Systems I \textbf{60} (2013), 150--163. Conductance-network reduction is a relevant source of the coarsening idea; no claim that this operation preserves planar support is imported from it.
+\item
+  The preceding \href{2026-09-11-endpoint-continuation.tex\#f-mean-deficit-result-md}{mean-deficit report} supplies the exact killed-star formula and distinguishes the old diagonal-cut estimate from (G). Its complete \href{2026-09-11-endpoint-continuation.tex\#f-mean-deficit-density-localization-md}{density-localization addendum} supplies the finite disjoint-function theorem used in (11). Both arguments were read in full before this derivation.
+\end{enumerate}
+
+These sources do not establish the new proposed general estimate. No literature-priority claim follows from this bounded search.
+
+\protect\hypertarget{f-spectral-flow-result-md}{}{}
+
+\subsection{Signed heat tests and boundary phase transport}
+Three results distinguish information that can be recovered from positive spectral flow from information still needed at the counting endpoint. First, a compact-arc argument closes the phase/coarea hypothesis in Note 08 for its smooth-domain impedance family. Second, a moving phase window has an explicit transport term; omitting it fails even for an interval. Third, any fixed finite collection of signed heat-defect derivatives, tested at every positive time, is compatible with recurring counting violations, sharp higher-order Riesz inequalities, and the full positive-order boundary asymptotics. The last result is an abstract spectral countermodel, not a counterexample to Pólya for domains.
+
+The missing geometric estimate remains the sharp integrated phase budget, or a restriction on spectral concentration that excludes the countermodel. No unrestricted Pólya proof or Lean formalization of the analytic arguments is claimed here.
+
+\subsubsection{2. Closing the compact-arc coarea step}
+Let \(\Omega\) be a nonempty bounded connected smooth planar domain. Disconnected smooth domains with finitely many components follow componentwise. Use the matched impedance map and its generator from Note 08:
+
+\[
+(-\Delta-k^2)u=0,\qquad (\partial_\nu-ik)u=f,
+\qquad U(k)f=(\partial_\nu+ik)u,
+\] \[
+Q(k)=-iU(k)^*U'(k),\qquad
+\langle Q(k)f,f\rangle
+=2\int_\Omega(|\nabla u|^2+k^2|u|^2).
+\tag{2}
+\]
+
+The complete arguments in Note 08 establish norm-real-analytic dependence on \(k>0\), unitarity, \(U(k)-I\) compact, and strict positivity of the quadratic form in (2) on every nonzero boundary datum. Compactness extends across a Dirichlet frequency by norm continuity. These are the analytic inputs below; trace class of \(Q\) is not assumed. The use of smooth boundary, compactness of its trace embedding, and the global impedance definition is essential to this application.
+
+For \(t>0\), put
+
+\[
+\theta(t)=\pi+2\arctan t,\qquad
+\zeta_t=e^{i\theta(t)}=\frac{t-i}{t+i}.
+\]
+
+The eigenspace \(\ker(U(k)-\zeta_t)\) is the Robin eigenspace with parameter \(tk\) at energy \(k^2\). For the pencil
+
+\[
+F_t(k)[u]=\|\nabla u\|^2+tk\|u\|_{\partial\Omega}^2-k^2\|u\|^2,
+\]
+
+the initial negative index is zero for sufficiently small positive (k). On its kernel,
+
+\[
+-\dot F_t(k)[u]
+=k^{-1}\bigl(2\|\nabla u\|^2+tk\|u\|_{\partial\Omega}^2\bigr)>0.
+\tag{3}
+\]
+
+These facts give the crossing multiplicity \(N_R(tK;K)\) on \(0<k<K\), except when \(K\) itself is a crossing. Here all spectral counts are strict and \(N_R(\alpha;K)=\#\{j:\lambda_j^R(\alpha)<K^2\}\). The exceptional target phases at \(k=K\) form a countable set and have zero angular measure.
+
+\textbf{Theorem 1 (weighted coarea under the stated analytic inputs).} For every bounded nonnegative Borel function \(w\) supported in the open lower semicircle \(\pi<\theta<2\pi\),
+
+\[
+\boxed{
+\int_0^K\operatorname{Tr}\bigl(w(U(k))Q(k)\bigr)\,dk
+=\int_\pi^{2\pi}w(e^{i\theta})
+ N_R\bigl(-K\cot(\theta/2);K\bigr)\,d\theta.}
+\tag{4}
+\]
+
+The nonnegative trace on the left is first defined by compact-arc truncation. It is integrable and agrees almost everywhere with the ordinary finite-rank window trace. In particular its integral is at most \(\pi\|w\|_\infty N_N(K\)).
+
+\textbf{Proof.} Fix \(0<\varepsilon<K\) and a closed angular arc contained in \(\pi<\theta<2\pi\). Near each \(k_0\in[\varepsilon,K]\), surround that arc by a slightly larger spectral region whose boundary avoids the spectrum of \(U(k_0)\) and the essential point \(1\). The corresponding Riesz projection has finite rank. It varies analytically for \(k\) in a neighborhood of \(k_0\). Analytic transport of the projection identifies its range with a fixed finite-dimensional Hilbert space. Taking a logarithm on a chart avoiding \(1\) reduces this family to an analytic Hermitian matrix.
+
+Finite-dimensional analytic perturbation theory supplies analytic real eigenphases and orthonormal eigenvectors locally, including through multiplicities; see Kato, Chapter II, Theorem 6.1 and §6.2.\footnote{T. Kato, \emph{Perturbation Theory for Linear Operators}, corrected second edition, Chapter II, Theorem 6.1, p. 120, and §6.2, pp. 121--122. \href{https://link.springer.com/book/10.1007/978-3-642-66282-9}{Publisher}; \href{https://www.maths.ed.ac.uk/~v1ranick/papers/kato1.pdf}{primary book text}. Only the finite-dimensional analytic selection result is used.} If \(U(k)v_j(k)=e^{i\theta_j(k)}v_j(k)\), differentiation gives
+
+\[
+\theta_j'(k)=\langle Q(k)v_j(k),v_j(k)\rangle>0.
+\tag{5}
+\]
+
+This uses the original operator eigenvectors, so derivatives of the moving finite-dimensional frame cause no extra term. On each such neighborhood the finite trace equals \(\sum_jw(e^{i\theta_j})\theta_j'\). Scalar change of variables on each increasing branch identifies its time integral with the integral of the crossing multiplicity. A finite subdivision of the compact time interval combines these local identities. Endpoint phases at subdivision times comprise a finite set and do not affect the angular integral. This proves coarea on a compact time interval and compact angular arc, first for nonnegative Borel weights on that arc by the scalar substitution formula.
+
+Now let the initial time decrease to zero and let the angular arcs increase to the open lower semicircle. Both the trace integrals and the crossing multiplicities increase. Positivity of \(Q\) allows monotone convergence; no estimate of \(\operatorname{Tr}Q\) is needed. For each fixed \(t>0\), (3) and the zero initial negative index identify the limiting crossing multiplicity with \(N_R(tK;K)\), for almost every target phase. Robin form ordering gives
+
+\[
+0\le N_R(tK;K)\le N_N(K)<\infty.
+\]
+
+Thus the angular limit is finite, which also proves integrability of the trace limit. At a non-Dirichlet frequency, the whole lower-semicircle projection has finite rank because it corresponds to the negative spectrum of the elliptic interior DtN operator. The remaining Dirichlet frequencies form a discrete set, so values there do not affect the integral. This proves (4). ∎
+
+For \(a\ge0\), let \(A_a=\pi/2-\arctan a\) and take
+
+\[
+w_a(e^{i\theta})=\frac\pi{A_a}\,
+\mathbf1_{(\pi+2\arctan a,\,2\pi)}(\theta).
+\]
+
+Changing variables \(d\theta=2\,dt/(1+t^2)\) in (4) gives the previously conditional identity
+
+\[
+\boxed{\frac1{2\pi}\int_0^K\operatorname{Tr}(w_a(U(k))Q(k))\,dk
+=\mathcal N_a(K):=\frac1{A_a}\int_a^\infty
+\frac{N_R(tK;K)}{1+t^2}\,dt.}
+\tag{6}
+\]
+
+For \(a=0\), the single Neumann parameter \(t=0\) is excluded from the crossing argument and has measure zero in (6). At a Dirichlet frequency, (6) is still interpreted directly by its Robin integral; no DtN value at a pole is used. The separate static compensation formula from Note 08 applies away from those poles.
+
+This removes the additional coarea hypothesis for the stated smooth-domain family. It supplies no inequality of the form \(\mathcal N_1(K\)\textbackslash le AK\^{}2/(4\textbackslash pi)). Santaló's principal coefficient, and the required sign of the full integrated remainder, remain different assertions.
+
+\subsubsection{3. An adaptive window pays a transport term}
+One possible response to a failing fixed window is to vary its threshold with energy. The compensation term cannot be discarded when doing so.
+
+Write \(F(K,a)=\mathcal N_a(K\)), with \(a>0\). At continuity points of the Robin count as a function of \(a\), differentiation of its defining tail average gives
+
+\[
+\partial_aF(K,a)=
+\frac{F(K,a)-N_R(aK;K)}{A_a(1+a^2)}\le0.
+\tag{7}
+\]
+
+The sign follows because \(N_R(tK;K)\) decreases in \(t\), so its tail average is at most the left endpoint count. On a compact parameter region avoiding Dirichlet poles, the static finite DtN formula makes \(F\) locally Lipschitz and piecewise analytic. For a piecewise \(C^1\) threshold path that is transverse to its switching curves, the ordinary chain rule and (6) therefore give
+
+\[
+\int_{K_0}^{K_1}\frac1{2\pi}
+\operatorname{Tr}(w_{a(k)}(U(k))Q(k))\,dk
+=F(K_1,a(K_1))-F(K_0,a(K_0))
+-\int_{K_0}^{K_1}a'(k)\partial_aF(k,a(k))\,dk.
+\tag{8}
+\]
+
+The same formula holds wherever local absolute continuity justifies the chain rule; the restricted formulation above is sufficient for the calculation. Increasing \(a\) makes the extra term nonnegative. Decreasing \(a\), equivalently expanding the angular window, can reduce the counted phase below the endpoint Robin average. It then ceases to be a valid upper bound on the Dirichlet count without the missing term.
+
+\textbf{Exact interval test.} Normalize frequency by \(x=KL/\pi\) and denote the fractional window width by \(d=2A_a/\pi\). Note 08 proves
+
+\[
+F(x,d)=n+\frac{(r-1+d)_+}{d},\qquad x=n+r,\quad0\le r<1.
+\tag{9}
+\]
+
+At integer \(x\), the average equals \(x\), even though the strict Dirichlet count there is \(x-1\). The normalized instantaneous phase density is \(\partial_xF\) with \(d\) held fixed. Set
+
+\[
+d(x)=\begin{cases}
+1/4,&0<x\le3/4,\\
+x-1/2,&3/4\le x\le1,\\
+1/2,&1\le x\le5/4.
+\end{cases}
+\]
+
+The density is zero before \(3/4\) and between \(1\) and \(5/4\). On the middle interval it is \(1/(x-1/2)\). Consequently the entire accumulated adaptive phase is
+
+\[
+\int_0^{5/4}\partial_xF(x,d(x))\,dx=\log2<1,
+\]
+
+whereas the strict Dirichlet count at \(x=5/4\) is one. The endpoint average is also one. On \(3/4<x<1\),
+
+\[
+\partial_dF=\frac{1-x}{(x-1/2)^2},\qquad
+\int_{3/4}^1\partial_dF\,d'(x)\,dx=1-\log2.
+\]
+
+This is precisely the missing transport. The failure occurs despite unitarity, positive phase velocity, and angular mean one at every frequency. It rules out a proposed adaptive-phase shortcut, not the fixed-window theorem or Pólya.
+
+\subsubsection{4. Every finite signed heat hierarchy misses sufficiently remote clusters}
+For a positive locally finite discrete spectrum define
+
+\[
+Z(t)=\sum_j e^{-t\mu_j},\qquad
+G(t)=\frac{1/t-Z(t)}t.
+\]
+
+The semiclassical normalization is \(C=1\). The desired counting inequality would imply all the signs \( (-1)^mG^{(m)}(t)\ge0\). The theorem below shows that no fixed finite initial segment of these signs suffices, even when imposed at every positive time and combined with the boundary asymptotics.
+
+\textbf{Theorem 2 (finite signed hierarchy obstruction).} Given an integer \(M\ge1\), there is a positive nondecreasing locally finite sequence \(\mu_j\) such that:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(Z(t)\le1/t\) for every \(t>0\), and \(R_\gamma(E)\le E^{\gamma+1}/(\gamma+1)\) for every \(E>0\) and every \(\gamma\ge1\). The heat trace also has the boundary expansion \[
+   Z(t)=t^{-1}-\frac{\sqrt\pi}{2}t^{-1/2}+o(t^{-1/2})
+   \qquad(t\downarrow0).
+   \tag{10a}
+   \]
+\item
+  For every fixed \(\gamma>0\), \[
+   R_\gamma(E)=\frac{E^{\gamma+1}}{\gamma+1}
+   -\frac{\Gamma(3/2)\Gamma(\gamma+1)}{\Gamma(\gamma+3/2)}
+   E^{\gamma+1/2}+o(E^{\gamma+1/2}).
+   \tag{10}
+   \]
+\item
+  For all \(t>0\) and all \(0\le m\le M\), \[
+   (-1)^mG^{(m)}(t)>0.
+   \tag{11}
+   \]
+\item
+  There are \(E_j\to\infty\) for which \[
+   \frac{N_\le(E_j)-E_j}{\sqrt{E_j}}\longrightarrow1.
+   \tag{12}
+   \]
+\end{enumerate}
+
+Moreover, for any prescribed \(0<\eta<1\), the construction can also satisfy \(\mu_k\ge\eta k\) for every \(k\). Thus any preassigned strict improvement below the endpoint coefficient can be retained as well.
+
+The constants \(C=B=1\) in (10) correspond formally to \(A=P=4\pi\), the area and perimeter of the radius-two disk. No assertion that this sequence is a domain spectrum is made.
+
+\hypertarget{41-the-reference-sequence}{%
+\paragraph{4.1. The reference sequence}\label{41-the-reference-sequence}}
+
+Let
+
+\[
+\lambda_n-\sqrt{\lambda_n}=n-\tfrac12,
+\qquad
+\lambda_n=\left(\frac{1+\sqrt{4n-1}}2\right)^2.
+\tag{13}
+\]
+
+For \(E\ge1\), its weak count is \(N_{0,\le}(E)=\lfloor E-\sqrt E+1/2\rfloor\). Hence
+
+\[
+D_0(E):=E-N_0(E)\ge\tfrac12\sqrt E\quad(E\ge1),
+\qquad D_0(E)=E\quad(0<E<1).
+\tag{14}
+\]
+
+Values at eigenvalues have no effect on the integrals. Its transform moments are strictly positive. More quantitatively, when \(0<t\le1\), integration over \(1/t\le E\le2/t\) gives
+
+\[
+J_{m,0}(t):=\int_0^\infty E^m e^{-tE}D_0(E)\,dE
+\ge\frac{e^{-2}}2t^{-m-3/2}
+>\frac1{18}t^{-m-3/2}.
+\tag{15}
+\]
+
+Here \(e<3\) suffices for the last inequality. The reference spectrum lies above the half-integer lattice \(n-1/2\). Midpoint convexity on the unit intervals proves the sharp heat and all convex Riesz upper bounds for that lattice, and hence for (13). Also \(N_0(E)=E-\sqrt E+O(1)\), which by layer cake gives (10) with error \(O_\gamma(E^\gamma)\) for the reference spectrum.
+
+\hypertarget{42-explicit-blocks-and-elementary-transport}{%
+\paragraph{4.2. Explicit blocks and elementary transport}\label{42-explicit-blocks-and-elementary-transport}}
+
+Put
+
+\[
+T_m=64\,3^m m^{m+1}\quad(m\ge1),\qquad
+X_0\ge(108MT_M)^2,
+\qquad X_j=4^jX_0.
+\tag{16}
+\]
+
+Take \(X_0\) to be an integer square. Enlarge it when necessary so \(\sqrt{X_0}\ge4/(1-\eta)\). In each disjoint interval
+
+\[
+I_j=[X_j-2\sqrt{X_j},X_j+2\sqrt{X_j}]=[L_j,U_j],
+\]
+
+replace every reference eigenvalue in \(I_j\) by their arithmetic mean \(b_j\). The order of the sequence is preserved. Since \(X_0\ge16\),
+
+\[
+L_j\ge X_j/2,\quad U_j\le3X_j/2,\quad
+q_j:=\#\{n:\lambda_n\in I_j\}\le4\sqrt{X_j}+1\le5\sqrt{X_j}.
+\tag{17}
+\]
+
+For the count-defect change \(h_j=N_0-N_\mu\) caused by this block, one has
+
+\[
+\operatorname{supp}h_j\subset I_j,\quad
+h_j\ge0\text{ to the left of }b_j,\quad
+h_j\le0\text{ to its right},\quad
+\int h_j=0,\quad
+\int|h_j|\le20X_j.
+\tag{18}
+\]
+
+The zero integral expresses preservation of the block's number and sum. If \(f\) is decreasing on \(I_j\), then
+
+\[
+\int h_j f=\int h_j(E)(f(E)-f(b_j))\,dE\ge0.
+\tag{19}
+\]
+
+This elementary signed transport fact is stronger than using the absolute size of the perturbation: most blocks contribute with the favorable sign at any given heat time.
+
+\hypertarget{43-all-finitely-many-derivative-signs-uniformly-in-time}{%
+\paragraph{4.3. All finitely many derivative signs, uniformly in time}\label{43-all-finitely-many-derivative-signs-uniformly-in-time}}
+
+For \(f_{m,t}(E)=E^m e^{-tE}\), its derivative has sign \(m-tE\). Therefore block \(j\) contributes nonnegatively to \(\int h_jf_{m,t}\) whenever \(t\ge m/L_j\). For \(m=0\), every block contributes nonnegatively for every \(t>0\), proving (11) at order zero.
+
+Fix \(1\le m\le M\). Only blocks satisfying \(X_j<2m/t\) can contribute negatively. Equations (17)--(18), and the geometric separation of \(X_j\), give
+
+\[
+\begin{aligned}
+\sum_j\left(\int h_jf_{m,t}\right)_-
+&\le20(3/2)^m\sum_{X_j<2m/t}X_j^{m+1}\\
+&\le\frac{80}3(3/2)^m(2m/t)^{m+1}\\
+&=\frac{160}3\,3^m m^{m+1}t^{-m-1}
+\le T_m t^{-m-1}.
+\end{aligned}
+\tag{20}
+\]
+
+If the set of potentially negative blocks is nonempty, then \(t<2m/X_0\le1\). The ratio of the upper bound in (20) to the lower bound \(t^{-m-3/2}/18\) in (15) is at most
+
+\[
+18T_m\sqrt t
+\le18T_M\sqrt{2M/X_0}
+\le\frac{\sqrt2}{6\sqrt M}<\frac14.
+\tag{21}
+\]
+
+The final strict comparison uses \(\sqrt2<3/2\). Thus the perturbed moment remains positive. If no block can contribute negatively, positivity follows directly from (19) and the positive reference moment.
+
+The perturbed defect grows at most like \(O(1+\sqrt E)\). Thus its Laplace transform may be differentiated to any fixed order by dominated convergence, giving
+
+\[
+(-1)^mG^{(m)}(t)
+=\int_0^\infty E^m e^{-tE}(E-N_\mu(E))\,dE.
+\tag{22}
+\]
+
+Equations (15)--(21) prove (11) for every \(t>0\). This is a uniform analytic proof, not a finite heat-time scan.
+
+\hypertarget{44-the-remaining-properties-survive}{%
+\paragraph{4.4. The remaining properties survive}\label{44-the-remaining-properties-survive}}
+
+For every convex function \(\phi\), the replacement in a block satisfies
+
+\[
+q_j\phi(b_j)\le\sum_{\lambda_n\in I_j}\phi(\lambda_n).
+\]
+
+Taking \(\phi(s)=e^{-ts}\) or \(\phi(s)=(E-s)_+^\gamma\), \(\gamma\ge1\), proves the inequalities in property 1. For every fixed \(0<\gamma\le1\), one block changes \(R_\gamma(E)\) by at most \(O_\gamma(X_j^{(1+\gamma)/2})\), using its Hölder modulus and (17). Only blocks with \(X_j=O(E)\) can contribute. Their geometric sum is \(O_\gamma(E^{(1+\gamma)/2})=o(E^{\gamma+1/2})\). For \(\gamma\ge1\), the Lipschitz constant \(\gamma E^{\gamma-1}\) gives total change \(O_\gamma(E^\gamma)\). Hence (10) survives for every fixed positive order, with no assertion uniform as \(\gamma\downarrow0\).
+
+The heat boundary expansion is an Abelian consequence of the already proved order-one expansion. Tonelli's theorem gives \[
+Z(t)=t^2\int_0^\infty e^{-tE}R_1(E)\,dE.
+\] Substitute \(R_1(E)=E^2/2-(2/3)E^{3/2}+o(E^{3/2})\). The two explicit terms integrate to \(t^{-1}-(\sqrt\pi/2)t^{-1/2}\). For the remainder, fix a large lower cutoff so its absolute value above that cutoff is at most \(\varepsilon E^{3/2}\). Its lower-interval contribution is \(O(t^2)\), and its upper-interval contribution is at most \(\varepsilon\Gamma(5/2)t^{-1/2}\). Letting \(\varepsilon\downarrow0\) proves (10a).
+
+The rescaled empirical measure in a block satisfies
+
+\[
+\frac1{\sqrt{X_j}}\sum_{\lambda_n\in I_j}
+\delta_{(\lambda_n-X_j)/\sqrt{X_j}}
+\rightharpoonup\mathbf1_{[-2,2]}(s)\,ds.
+\tag{23}
+\]
+
+Indeed, subtract the formula \(N_0(E)=E-\sqrt E+O(1)\) at the endpoints of any rescaled interval. It follows that \(q_j=4\sqrt{X_j}+o(\sqrt{X_j})\) and \(b_j=X_j+o(\sqrt{X_j})\). At \(E_j=b_j\), all block atoms are counted and
+
+\[
+N_{\mu,\le}(E_j)=N_{0,\le}(U_j)
+=X_j+\sqrt{X_j}+O(1).
+\]
+
+This proves (12). Strict-count failures also occur immediately to the right of each \(b_j\), where the strict excess persists on a nonempty interval.
+
+Finally, outside changed blocks one has \(\mu_k=\lambda_k\ge k\). Inside a block, \(\mu_k\ge L_j\) and \(k\le N_0(U_j)\le U_j\). Hence
+
+\[
+\frac{\mu_k}{k}\ge\frac{X_j-2\sqrt{X_j}}{X_j+2\sqrt{X_j}}
+\ge1-\frac4{\sqrt{X_j}}\ge\eta.
+\]
+
+This completes the theorem. ∎
+
+The new obstruction concerns the \emph{finite} signed hierarchy, not the already known equivalence with the entire infinite hierarchy. Increasing the number of checked signs only forces the adverse blocks farther out. The construction also distinguishes failure to infer counting from evidence about actual Dirichlet spectra.
+
+\subsubsection{5. Current primary inputs and their scope}
+Frank--Larson--Pfeiffer's \emph{Improved semiclassical eigenvalue estimates for the Laplacian and the Landau Hamiltonian} is published in \textbf{J. Spectr. Theory 16 (2026), 243--270}, with online publication on 26 November 2025.\footnote{R. L. Frank, S. Larson and P. Pfeiffer, \emph{Improved semiclassical eigenvalue estimates for the Laplacian and the Landau Hamiltonian}, J. Spectr. Theory 16 (2026), 243--270, DOI 10.4171/JST/589. \href{https://ems.press/content/serial-article-files/52272?nt=1}{Published primary PDF}, Theorems 1, 4 and 6; \href{https://ems.press/journals/jst/articles/14299322}{publication dates}.} Theorem 6 supplies a quantitative high-frequency Fourier leakage bound for functions supported on a set, depending on its regularized inradius. Theorems 1 and 4 consequently improve the sharp Riesz bound for every order at least one by a factor of the form \(1-c\exp(-c'\sqrt E\,\rho_\theta(\Omega))\). These results hold for arbitrary finite-measure open sets in the nonmagnetic case. This is a genuine common-support input absent from an abstract sequence. Its strictly positive remainder supplies neither the derivative sign in (1) nor a counting bound: an upper bound for \(R_1(E+h)\) cannot be subtracted from an upper bound for \(R_1(E)\). The theorem was checked in the primary published text, including its order and geometry hypotheses.
+
+Frank--Larson's \textbf{2025} Lipschitz Riesz asymptotics apply at each fixed positive order, and their discussion after Theorem 1.1 records the slow-remainder obstruction used in Note 20.\footnote{R. L. Frank and S. Larson, \emph{Riesz means asymptotics for Dirichlet and Neumann Laplacians on Lipschitz domains}, Invent. Math. 241 (2025), 999--1079, DOI 10.1007/s00222-025-01352-x. \href{https://arxiv.org/html/2407.11808v3}{Primary text}, Theorem 1.1 and subsequent discussion, and Theorem 9.1.} Theorem 9.1 is a quantitative Fourier Tauberian theorem with explicit distribution-growth and smoothed-difference assumptions. It gives error estimates, not an automatic sign of the counting remainder. Its finite-propagation application requires local wave information that is not supplied by the global positive heat inequalities. No constant in that theorem has been promoted here to the missing sharp area budget.
+
+The \textbf{April 2026} Grebenkov--Levitin--Polterovich survey cited in Note 08 is a current primary source for Helmholtz DtN dependence and Robin duality.\footnote{D. S. Grebenkov, M. Levitin and I. Polterovich, \emph{Spectral properties of the Dirichlet-to-Neumann map for the Helmholtz equation}, arXiv:2604.11526v1, 13 April 2026. \href{https://arxiv.org/abs/2604.11526}{Primary source}.} Its existence and current version were verified; this report's coarea proof uses the complete explicit impedance and pencil arguments in Note 08 together with finite-dimensional analytic perturbation theory, rather than importing an unstated global spectral-flow theorem from the survey. The spectral-flow identity and the sharp area inequality remain distinct.
+
+\subsubsection{Sources}
+Internal complete sources: \href{../all-domains/2026-09-11-note-03-04-fourier-and-riesz-obstructions.tex}{Notes 03--04}, \href{../general-routes/2026-08-09-note-08-impedance-robin-flow.tex}{Note 08}, \href{../all-domains/2026-09-08-note-20-wavelength-unsmoothing-attempt.tex}{Note 20}, \href{../overview/failed-approaches.tex}{failure register}, and \href{2026-09-11-full-proof.tex\#f-geometry-corpus-result-md}{the earlier Robin correction}.
+
+
+\paragraph{Retained evidence.}
+{\raggedright\footnotesize
+\href{2026-09-11-new-mechanisms/formalization/check.py}{\nolinkurl{formalization/check.py}}
+\href{2026-09-11-new-mechanisms/formalization/verification.json}{\nolinkurl{formalization/verification.json}}
+\href{2026-09-11-new-mechanisms/formalization/compiler.txt}{\nolinkurl{formalization/compiler.txt}}
+\href{2026-09-11-new-mechanisms/formalization/fresh-check.txt}{\nolinkurl{formalization/fresh-check.txt}}
+\href{2026-09-11-new-mechanisms/formalization/build.txt}{\nolinkurl{formalization/build.txt}}
+\href{2026-09-11-new-mechanisms/formalization/axioms.txt}{\nolinkurl{formalization/axioms.txt}}
+\href{2026-09-11-new-mechanisms/formalization/AxiomAudit.lean}{\nolinkurl{formalization/AxiomAudit.lean}}
+\href{2026-09-11-new-mechanisms/formalization/FullAxiomAudit.lean}{\nolinkurl{formalization/FullAxiomAudit.lean}}
+\href{2026-09-11-new-mechanisms/formalization/full-build.txt}{\nolinkurl{formalization/full-build.txt}}
+\href{2026-09-11-new-mechanisms/formalization/full-axioms.txt}{\nolinkurl{formalization/full-axioms.txt}}
+\href{2026-09-11-new-mechanisms/formalization/cache-summary.txt}{\nolinkurl{formalization/cache-summary.txt}}
+\href{2026-09-11-new-mechanisms/formalization/environment.json}{\nolinkurl{formalization/environment.json}}
+\href{2026-09-11-new-mechanisms/grid-defect/check_grid_defect.py}{\nolinkurl{grid-defect/check_grid_defect.py}}
+\href{2026-09-11-new-mechanisms/grid-defect/checks.json}{\nolinkurl{grid-defect/checks.json}}
+\href{2026-09-11-new-mechanisms/spectral-flow/checks.json}{\nolinkurl{spectral-flow/checks.json}}\par}
+
+\end{document}

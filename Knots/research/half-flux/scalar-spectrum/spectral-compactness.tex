@@ -1,0 +1,1409 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+\numberwithin{equation}{section}
+\newcommand{\Sph}{S^3}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\vol}{\operatorname{vol}}
+\DeclareMathOperator{\erfc}{erfc}
+\DeclareMathOperator{\erf}{erf}
+
+\title{Spectral compactness for round\\double branched covers}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider the scalar Friedrichs Laplacian on the double cover of the
+unit round three-sphere branched along a smooth knot. Each exact
+isospectral class is compact in the smooth topology of arclength-parametrized
+embeddings and meets only finitely many knot types. The argument
+combines heat invariants controlling curvature at every differential
+order with a positive Brownian interaction excluding self-contact in
+a limiting immersion. We compute the highest-derivative coefficients
+from a shape Hessian of the resolvent on a compact cylinder. A
+holomorphic deformation argument justifies differentiating its
+large-mass expansion. A half-line heat-kernel calculation gives
+the same constants. At a fixed spectral target, finitely many odd
+eigenvalues and local heat
+coefficients suffice to restrict the knot type to those in its
+exact isospectral class. Whether a spectrum is realized by both an
+unknot and a nontrivial knot remains open.
+\end{abstract}
+
+\section{Statement and strategy}\label{sec:introduction}
+
+Let $K\subset\Sph$ be a smooth unoriented knot in the unit round sphere.
+Write $\pi_K:M_K\to\Sph$ for the double cover branched along $K$,
+$\tau_K$ for its deck involution, and $\Sigma_K=\pi_K^{-1}(K)$.
+On the regular part put $g_K=\pi_K^*g_{\rm rd}$, and identify $M_K$
+with the metric completion. Its leading edge metric is
+\[
+ ds^2+dr^2+r^2d\theta^2,\qquad \theta\in\R/4\pi\Z,
+\]
+where $s$ is arclength along the branch curve. Let $\Delta_K$ be the
+nonnegative Friedrichs Laplacian, defined by closing the Dirichlet form
+on $C_c^\infty(M_K\setminus\Sigma_K)$. All spectra are counted with
+multiplicity.
+
+\begin{theorem}[Spectral compactness]\label{thm:compactness}
+Let $\Lambda=\Spec(\Delta_{K_0})$ for a smooth knot $K_0$.
+All knots with spectrum $\Lambda$ have the same length $L>0$.
+The set
+\[
+ \left\{
+ \gamma\in C^\infty(\R/L\Z,\Sph):
+ |\gamma'|=1,\ \gamma\ \text{is an embedding},\
+ \Spec(\Delta_{\gamma(\R/L\Z)})=\Lambda
+ \right\}
+\]
+is compact in $C^\infty(\R/L\Z,\Sph)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:finiteness}
+Only finitely many ambient isotopy classes
+of knots realize a given spectrum $\Lambda$. Moreover, the normal
+injectivity radius has a positive lower bound on each exact
+isospectral class.
+\end{corollary}
+
+No quotient by parametrizations or round isometries is needed.
+The domain has fixed length, and the remaining arclength
+reparametrizations and round isometries form compact groups.
+
+The proof has two parts. First, the heat invariants control the
+$L^2$-norm of every normal covariant derivative of the geodesic
+curvature. This gives smooth precompactness among immersions.
+Second, the Brownian formula for the odd heat trace produces a strictly
+positive interaction at any self-contact of a limiting immersion.
+The smooth-knot heat expansion has no constant term, so this
+interaction is incompatible with a fixed spectrum.
+
+The curvature argument also gives a finite reduction for a fixed
+realized spectrum (Corollary~\ref{cor:finite}). It uses local heat
+coefficients together with the eigenvalues. The common finite prefixes
+and, separately, the common finite positive-time heat data across
+knot types in \nolinkurl{finite-spectral-prescription-for-knots.tex}
+concern varying spectral targets.
+
+The theorem permits several components of one spectral fiber to
+carry different knot types. In particular, the following question
+remains unresolved:
+
+\begin{problem}[Hearing the unknot]\label{prob:unknot}
+If $U$ is an arbitrary smooth embedding of the unknot and
+$\Spec(\Delta_K)=\Spec(\Delta_U)$, must $K$ be unknotted?
+\end{problem}
+
+\section{The relative heat expansion}\label{sec:heat}
+
+\subsection{The odd operator}
+
+The even sector of $\Delta_K$ is unitarily equivalent to the ordinary
+round Laplacian $\Delta_0$. Removal of $K$ does not change the scalar
+$H^1$ form domain downstairs: a smooth curve in dimension three
+has zero $H^1$ capacity, as follows from logarithmic cutoffs in its
+normal disks.
+
+The odd sector is the Friedrichs connection Laplacian $P_K$ on the
+flat real metric line bundle $L_K\to\Sph\setminus K$ with character
+\[
+ \rho_K(\eta)=(-1)^{\lk(\eta,K)}.
+\]
+After complexification, local sections are antiperiodic in the
+$2\pi$ base angle. Thus
+\[
+ \Spec(\Delta_K)=\Spec(\Delta_0)\uplus\Spec(P_K).
+\]
+Write $\lambda_j^-(K)$ for the ordered odd eigenvalues, counted with
+multiplicity.
+Put
+\begin{equation}\label{eq:relative-trace}
+ H_K(t)=\Tr(e^{-tP_K})-\Tr(e^{-t\Delta_0}).
+\end{equation}
+Weighted relative traces below likewise mean differences of
+traces on the respective bundles.
+The even--odd decomposition gives
+\begin{equation}\label{eq:equivariant}
+ H_K(t)=-\Tr\bigl(\tau_K e^{-t\Delta_K}\bigr).
+\end{equation}
+We use this equivariant trace to obtain the relative expansion.
+Let $\kappa_g=\nabla_TT$ and let $D_s$ denote the metric connection
+on the normal bundle of $K$ in $\Sph$.
+
+\begin{proposition}[Structure of the heat invariants]\label{prop:heat}
+For every smooth embedded knot,
+\begin{equation}\label{eq:heat-expansion}
+ H_K(t)\sim\frac1{\sqrt{4\pi t}}\sum_{j=0}^\infty a_j(K)t^j,
+ \qquad t\downarrow0,
+\end{equation}
+without logarithmic terms. The first two coefficients are
+\begin{equation}\label{eq:first-coefficients}
+ a_0(K)=-\frac{L(K)}8,\qquad
+ a_1(K)=\frac1{256}\int_K|\kappa_g|^2\,ds-\frac{L(K)}8.
+\end{equation}
+For $j\geq1$,
+\begin{equation}\label{eq:principal-invariant}
+ a_j(K)=c_j\int_K|D_s^{j-1}\kappa_g|^2\,ds+\int_K R_j\,ds,
+\end{equation}
+where
+\begin{equation}\label{eq:cj}
+ c_j=\frac{(-1)^{j+1}(2j)!}
+ {16^{j+1}(j!)^2(j+1)!}\neq0.
+\end{equation}
+The remainder $R_j$ is a universal polynomial in curvature jets.
+Modulo integration by parts, its quadratic terms have fewer than
+$2j-2$ tangential derivatives in total. Every other nonconstant term
+has at least four curvature factors and at most $2j-4$ tangential
+derivatives in total.
+\end{proposition}
+
+The expansion and the dependence of its coefficients on curvature jets
+follow from the fixed-metric edge heat kernel. Section~\ref{sec:calculation}
+determines the principal coefficient in every order. The first two
+coefficients also have an independent derivation in
+\nolinkurl{bending-energy-heat-trace.tex}.
+
+\subsection{Restriction to the deck graph}
+
+Choose a local parallel orthonormal normal frame $E_1,E_2$ along $K$,
+and write $\kappa_g=\kappa_1E_1+\kappa_2E_2$. Fermi coordinates give
+the exact metric
+\begin{equation}\label{eq:fermi}
+ g_K=dr^2+\sin^2r\,d\theta^2+
+ \left(\cos r-(\kappa_1(s)\cos\theta+\kappa_2(s)\sin\theta)
+ \sin r\right)^2ds^2.
+\end{equation}
+Indeed, differentiating
+$\cos r\,\gamma(s)+\sin r(\cos\theta E_1(s)+\sin\theta E_2(s))$
+in $s$ gives the displayed longitudinal factor times $T$.
+This description is valid through zeros of $\kappa_g$.
+
+In the incomplete-edge norm, \eqref{eq:fermi} differs from
+$dr^2+r^2d\theta^2+ds^2$ by $O(r)$. Its link is the fixed circle
+of length $4\pi$, with scalar indicial parameters $|n|/2$,
+$n\in\Z$. It satisfies the general asymptotic admissibility
+hypotheses of \cite[Proposition~3.4]{MV}.
+Radial evenness is not being assumed.
+
+Conjugate the kernel to radial measure $dr$ by multiplication
+by $r^{1/2}$ and a smooth positive density factor.
+The Friedrichs heat kernel then has a log-free expansion at the
+edge front face, with leading order $\rho^{-2}$ in the chart
+\[
+ \rho=\sqrt t,\qquad R=r/\rho,\qquad R'=r'/\rho,\qquad
+ Y=(s-s')/\rho.
+\]
+The side-face exponents start at $\nu+\tfrac12$, $\nu\geq0$.
+Away from the ordinary temporal diagonal, the kernel vanishes
+to infinite order at the temporal face
+\cite[Definition~3.1 and Proposition~3.4]{MV}.
+
+The graph of the deck transformation has
+\[
+ R'=R,\qquad Y=0,\qquad \theta'=\theta+2\pi
+ \quad\text{on }\R/4\pi\Z.
+\]
+The restricted rescaled kernel consequently has the form
+\begin{equation}\label{eq:front-expansion}
+ \rho^{-2}\sum_{\ell\geq0}\rho^\ell h_\ell(R,s,\theta).
+\end{equation}
+At $R=0$, the left and right side-face exponents add, and their
+smallest possible sum is $1$. Thus the coefficients are integrable
+against $dR$, including any factors $(\log R)^p$.
+Here $R$ and $R'$ are the side-face defining functions, so these
+logarithms do not produce $\log\rho$.
+
+At $R=\infty$, use instead
+\[
+ \eta=t/(r')^2,\qquad \sigma=r/r',\qquad \omega=(s-s')/r'.
+\]
+On the deck graph, $\eta\to0$, $\sigma=1$, $\omega=0$, while
+$\theta'\neq\theta$. Hence this graph approaches the temporal
+face away from the center blown up to the temporal diagonal.
+The lifted graph misses that diagonal even at this corner.
+Each coefficient in \eqref{eq:front-expansion} therefore decays
+to infinite order as $R\to\infty$.
+
+The trace measure supplies $dr=\rho\,dR$ and smooth factors.
+Both ends of the $R$-integral are integrable. Pushing forward
+\eqref{eq:front-expansion} gives
+\begin{equation}\label{eq:half-powers}
+ H_K(t)\sim t^{-1/2}\sum_{\ell\geq0}b_\ell(K)t^{\ell/2}
+\end{equation}
+without logarithms. The front face is the only face with a finite
+index set mapping to $t=0$.
+
+\subsection{Locality, polynomiality, and parity}
+
+Fix $s_0$ and put $s=s_0+\rho S$, $r=\rho R$. The scaled operator,
+including its density conjugation, has an expansion
+\begin{equation}\label{eq:scaled-operator}
+ \rho^2\Delta_K
+ =\mathcal P_0+\sum_{q=1}^N\rho^q\mathcal P_q
+ +O(\rho^{N+1})
+\end{equation}
+in the local edge calculus. The leading operator $\mathcal P_0$
+is the fixed product of a line and the $4\pi$ cone.
+Taylor expansion of \eqref{eq:fermi} shows that $\mathcal P_q$
+depends polynomially on finitely many curvature jets at $s_0$.
+Each occurrence of $D_s^r\kappa_g$ has weight $r+1$; ambient
+sectional curvature has weight $2$.
+
+More explicitly, at scaled heat time $v$, let $U_\ell$ denote the
+coefficient of order $\ell$ of the kernel in these coordinates.
+$U_0$ is the product heat kernel. At each positive order the
+rescaled heat equation of \cite[Section~3.2]{MV} gives
+\[
+ (\partial_v+\mathcal P_0)U_\ell
+ =-\sum_{q=1}^\ell\mathcal P_q U_{\ell-q},
+\]
+with zero initial data and the fixed Friedrichs condition (using
+kernels for the fixed conjugated density). Hence $U_\ell$ uses
+finitely many insertions $\mathcal P_{q_1},\ldots,\mathcal P_{q_m}$
+with $q_1+\cdots+q_m=\ell$ and $q_i\geq1$.
+The leading heat kernel and indicial inverses are fixed,
+independent of the curvature jets. This proves finite-jet
+polynomial dependence of the coefficients. Equivalently, smooth
+finite-jet dependence at the zero-curvature jet and weighted
+homogeneity imply polynomiality by Taylor expansion and scaling.
+The ambient curvature can be included as a variable through the
+constant-curvature version of \eqref{eq:fermi}, whose flat limit
+is smooth. The integrability at both ends of the front face
+permits termwise integration.
+
+Normal $O(2)$ invariance, in particular rotation by $\pi$, forces
+an even number of curvature-vector factors. Reversing arclength
+forces an even total number of tangential derivatives. Every
+nonzero scalar invariant has even weight.
+This eliminates the odd terms in \eqref{eq:half-powers} and proves
+\eqref{eq:heat-expansion}.
+
+At weight $2j$, the highest-order quadratic terms are
+$\langle D_s^a\kappa_g,D_s^b\kappa_g\rangle$ with
+$a+b=2j-2$. Their integrals are multiples of
+$\int|D_s^{j-1}\kappa_g|^2$ by integration by parts. Other quadratic
+terms contain ambient curvature and fewer derivatives. A monomial
+with $p\geq4$ curvature factors has at most $2j-p\leq2j-4$
+derivatives. This proves the structure in
+\eqref{eq:principal-invariant}.
+
+\begin{lemma}[Localized leading term]\label{lem:weighted}
+For $w\in C^\infty(\Sph)$,
+\begin{equation}\label{eq:weighted}
+ \Tr\!\left(w(e^{-tP_K}-e^{-t\Delta_0})\right)
+ =-\frac1{8\sqrt{4\pi t}}\int_K w\,ds+O(\sqrt t).
+\end{equation}
+In particular, the weighted relative trace has no constant term.
+\end{lemma}
+
+\begin{proof}
+The weighted relative trace is
+$-\Tr((w\circ\pi_K)\tau_K e^{-t\Delta_K})$.
+The leading term is the straight-line coefficient times $w|_K$.
+The first-order normal Taylor terms of the weight and the metric
+are odd under a normal half-turn. A tangential first derivative
+changes sign under reversal of arclength. Thus the coefficient
+of weight one vanishes. The leading normalization is computed
+below.
+\end{proof}
+
+\section{Resolvent calculation of the principal coefficients}
+\label{sec:calculation}
+
+We determine the unknown quadratic coefficient of each local invariant
+in a flat ambient space. The Hessian for two deformations with disjoint
+supports can be computed from the undeformed Green function. The part
+supported on the longitudinal diagonal has differential order at most
+two, whereas the curvature terms start at order four.
+
+\subsection{Differentiating the compact-model expansion}\label{sec:parameter}
+
+Take $X=(\R/2\pi\Z)\times D_R$ with the flat metric and Dirichlet
+condition at the outer boundary. Put a half-flux defect on the graph
+$(s,f(s))$, where $f:S^1\to\R^2$ is small, with trivial holonomy along
+a longitude at the boundary. Denote the resulting Friedrichs operator
+by $P_f$ and the ordinary Dirichlet Laplacian by $P^{\rm free}$.
+For $m\geq1$ put
+\[
+ Z_m(f)=\Tr(P_f+m)^{-2},\qquad
+ Z_m^{\rm free}=\Tr(P^{\rm free}+m)^{-2}.
+\]
+We need to differentiate the large-$m$ expansion at the straight
+defect. The following observation allows us to start with asymptotics
+for each fixed real parameter.
+
+\begin{lemma}\label{lem:holomorphic-asymptotics}
+Let $F_h(z)$, $0<h\leq1$, be holomorphic on a disk about $0$ and
+locally uniformly $O(h^{-M})$ there. Suppose that for every real $x$
+in the disk,
+\[
+ F_h(x)\sim\sum_{j\geq0} b_j(x)h^{\lambda_j},
+ \qquad \lambda_0<\lambda_1<\cdots\longrightarrow\infty,
+\]
+and that all the $b_j$ extend holomorphically to that disk.
+Then for any fixed $k\geq0$ the expansion of $F_h^{(k)}(0)$ is
+obtained by differentiating the coefficients.
+\end{lemma}
+
+\begin{proof}
+Choose a smaller disk $D$ centered at zero, a closed real interval
+$I\subset D$ of positive length to the right of zero, and a closed disk
+$G$ about zero in $D\setminus I$. Enlarge $M$ so that
+$M\geq\max(0,-\lambda_0)$. For each fixed $J$, subtract the first
+$J+1$ terms to obtain a holomorphic remainder $U_h$ bounded on
+$\overline D$ by $C_J h^{-M}$. Fix $q<\lambda_{J+1}$ and put
+$E_h=\{x\in I:|U_h(x)|\leq h^q\}$. Each $x\in I$ belongs to $E_h$
+for all sufficiently small $h$.
+
+Let $\omega_z$ be harmonic measure for $D\setminus I$, counting both
+banks of the slit. Then $\omega_0(I)>0$ and dominated convergence
+gives $\omega_0(E_h)\to\omega_0(I)$. Harnack's inequality for
+$z\mapsto\omega_z(E_h)$ gives $\omega_z(E_h)\geq\delta>0$ on $G$
+for small $h$, with $\delta$ independent of $J,q$. For $q>0$ the
+subharmonic maximum principle applied to $\log|U_h|$ gives
+\[
+ \sup_G |U_h|\leq \max(1,C_J)h^{\delta q-(1-\delta)M}.
+\]
+Given a desired power, take $q$ and then $J$ sufficiently large.
+Cauchy's estimate gives the same power for $U_h^{(k)}(0)$.
+Restoring the finitely many terms beyond the desired truncation
+proves the assertion.
+\end{proof}
+
+For each fixed small real $x$, the relative heat trace for $P_{xf}$
+has expansion \eqref{eq:heat-expansion} with the flat local
+coefficients of its single graph. To justify this in the presence of
+the boundary, embed $X$ in a flat three-torus and add a second
+parallel defect outside $X$ so the two meridians define a sign
+character. Choose its longitudinal holonomy to agree on $X$.
+Localize to a smaller tube containing the graph, with a weight
+identically one near it. The killed Brownian bridge formula agrees
+there with the torus formula up to $O(e^{-c/t})$, since paths reaching
+the boundary cross a positive buffer. On the rest of $X$ each root
+has a fixed-radius neighborhood on which the sign bundle is trivial,
+uniformly for this fixed graph. In the difference of killed traces
+only paths leaving this neighborhood contribute. The ordinary
+Gaussian bridge bound again gives $O(e^{-c/t})$ after integration.
+The fixed-metric edge construction in Section~\ref{sec:heat} therefore
+applies and the outer boundary contributes no relative coefficient.
+Laplace transformation against $t e^{-mt}\,dt$ gives
+\begin{equation}\label{eq:laplace}
+ Z_m(xf)-Z_m^{\rm free}\sim
+ \frac1{\sqrt{4\pi}}\sum_{j\geq0}
+ \Gamma(j+\tfrac32)a_j(xf)m^{-j-3/2}.
+\end{equation}
+
+Here both sides meet the hypotheses of Lemma~\ref{lem:holomorphic-asymptotics}
+with $h=1/m$. Indeed, fix a smooth transverse cutoff $\chi$, equal to
+one near the origin and zero near the boundary. For real $z$ use
+$F_z(s,y)=(s,y+z\chi(y)f(s))$ to identify the form domains,
+conjugating by the square root of its Jacobian to use the original
+volume measure. The pulled-back form coefficients extend holomorphically
+in $z$ to a disk independent of $m$. The coefficients are obtained
+from $DF_z$, its inverse and the Jacobian, using the branch of the
+square root equal to one at zero. In the complex extension the parameter
+in the coefficients is not conjugated. For $R_m=(P_0+m)^{-1}$, the
+normalized form difference $B_m(z)=R_m^{1/2}(P_{zf}-P_0)R_m^{1/2}$
+is bounded by $C_f|z|$, uniformly for $m\geq1$. This follows from
+the uniform coefficient bounds and the form norm of $P_0+1$.
+Shrink the disk so that $\|B_m(z)\|<1/2$. The factorization
+\[
+ (P_{zf}+m)^{-1}=R_m^{1/2}(I+B_m(z))^{-1}R_m^{1/2}
+\]
+gives a holomorphic Hilbert--Schmidt resolvent. In fact
+$\|R_m^{1/2}\|_{\mathcal S_4}^4=\Tr R_m^2=O(m^{-1/2})$ by
+diamagnetic domination by the ordinary Dirichlet heat trace
+$O(t^{-3/2})$ at zero. The complex trace of the square is thus
+uniformly $O(m^{-1/2})$.
+
+The coefficients $a_j(zf)$ extend to one common disk as well.
+In graph coordinates the speed is $(1+z^2|f'|^2)^{1/2}$.
+Arclength differentiation divides $\partial_s$ by this speed,
+and normal differentiation additionally projects orthogonally off the
+unit tangent. Extending all contractions bilinearly, the jet
+polynomials from Section~\ref{sec:heat} are holomorphic wherever
+this speed has the branch equal to one at zero, independently of
+the jet order. Integration in the fixed coordinate $s$ preserves
+holomorphy. Thus \eqref{eq:laplace} may be differentiated twice in
+$z$ at zero, before the constants in these jet polynomials are known.
+
+\subsection{The edge coefficient of the resolvent}
+
+Work first at $f=0$. The two lowest antiperiodic angular modes are
+$\cos(\theta/2)$ and $\sin(\theta/2)$; each has squared $L^2$ norm
+$\pi$ on $[0,2\pi]$. For a longitudinal Fourier variable $\xi$,
+conjugation by $r^{1/2}$ turns the radial operator in either mode into
+\[
+ -\partial_r^2+\xi^2+m,
+\]
+with a Dirichlet condition at zero. Write $\alpha=\sqrt{\xi^2+m}$.
+On the half-line its Green function is
+\[
+ \frac{e^{-\alpha|r-r'|}-e^{-\alpha(r+r')}}{2\alpha}.
+\]
+Its expansion begins with $\min(r,r')-\alpha rr'$. The first
+summand is independent of the longitudinal frequency and hence is
+supported on the longitudinal diagonal after Fourier inversion.
+This extraction is valid distributionally in $s$: the half-line
+kernel is $\frac12\int_{|r-r'|}^{r+r'}e^{-\alpha u}\,du$, so its
+difference from $\min(r,r')$ is bounded by $\alpha rr'$.
+On $(0,R)$ the $rr'$ coefficient is $-\alpha\coth(R\alpha)$,
+by the Dirichlet Green function on the interval. With the angular
+normalization above, the matrix kernel of the two leading Friedrichs coefficients is
+$G_m(s-s')I_2$, where, in the infinite-line model and for $s\ne0$,
+\begin{equation}\label{eq:G}
+ G_m(s)=\frac1\pi\mathcal F^{-1}(-\sqrt{\xi^2+m})(s)
+ =\frac{\sqrt m}{\pi^2|s|}K_1(\sqrt m|s|).
+\end{equation}
+The inverse Fourier transform has normalization
+$(2\pi)^{-1}\int e^{is\xi}\cdot\,d\xi$.
+For instance, differentiating the symbol in $m$ and using
+$\mathcal F^{-1}((\xi^2+m)^{-1/2})(s)=\pi^{-1}K_0(\sqrt m|s|)$
+gives \eqref{eq:G} away from zero. Higher angular modes do not
+contribute to the leading $r^{1/2}$ coefficient.
+
+The compact product kernel differs locally from \eqref{eq:G} by
+periodic images and the Fourier multiplier with symbol
+$-\pi^{-1}\alpha(\coth(R\alpha)-1)$. Both are smooth near the longitudinal
+diagonal and exponentially small as $m\to\infty$, with the same property
+after any fixed number of longitudinal or mass derivatives (allowing
+polynomial factors in $m$). Products with the singular kernel must
+still be treated distributionally.
+
+\subsection{The boundary form}
+
+Perturb the defect to the graph $(s,\varepsilon f(s))$, where
+$f:S^1\to\R^2$ is smooth. In the two lowest angular modes write a real
+homogeneous solution near the defect as
+\[
+ u=r^{1/2}\left(a_u(s)\cos\frac\theta2+b_u(s)\sin\frac\theta2\right)
+     +o(r^{1/2}),
+\]
+and let $\mathbf a_u=(a_u,b_u)^T$. Put
+\[
+ M(f)=\begin{pmatrix} f_1&f_2\\ f_2&-f_1\end{pmatrix}.
+\]
+The bilinear stress-energy boundary form for this normal deformation is
+\begin{equation}\label{eq:flux}
+ \frac\pi2\int \mathbf a_u^T M(f)\mathbf a_v\,ds.
+\end{equation}
+For a divergence-free deformation field $X$, the first form
+derivative on homogeneous solutions is
+$-\int T_{ij}\partial_i X_j$, with
+$T=du\otimes dv+dv\otimes du-(\langle du,dv\rangle+muv)g$.
+The homogeneous equation gives $\operatorname{div} T=0$.
+The inner normal of the excised domain is $-\partial_r$, so the
+surviving flux pairs $T\partial_r$ with $X$. For $u=v$ its leading
+transverse part in the Cartesian normal frame is
+\[
+ \frac{1}{4r}(a_u^2-b_u^2,2a_ub_u).
+\]
+Multiplication by the boundary measure $r\,d\theta\,ds$ and integration
+in $\theta\in[0,2\pi]$ gives \eqref{eq:flux}; polarization gives the
+bilinear identity. In the applications below the solutions are
+resolvent kernels with source separated from the deformation support.
+Their differentiated local expansions follow directly from the flat
+Fourier and angular decomposition, so higher modes give vanishing
+boundary terms. A change of shape-derivative sign convention would
+change both flux factors and has no effect on the Hessian below.
+
+\subsection{Off-diagonal formula}
+
+Pull the forms back to the fixed bundle by ambient diffeomorphisms.
+For two deformations $f,g$ of disjoint longitudinal support we can
+choose the ambient vector fields with disjoint supports, preserving
+volume and fixing the outer boundary. In fact a transverse divergence-free
+field can equal a prescribed translation near the central axis, using
+a cut-off stream function; its coefficients may depend smoothly on
+$s$. Write $V_f,V_g$ for the corresponding first form derivatives.
+These identifications may be used for the shape Hessian since they
+give the same displaced graphs as the cutoff translations and fix the
+boundary. The mixed form derivative is zero. Resolvent differentiation
+and $\partial_mR_m=-R_m^2$ give
+\begin{equation}\label{eq:hess-trace}
+ D^2Z_m(0)[f,g]=\partial_m^2\Tr(R_mV_fR_mV_g).
+\end{equation}
+Indeed $V_i=\nabla^*C_i\nabla$ for these volume-preserving
+identifications. Between the disjoint longitudinal supports,
+$\nabla_x\nabla_y R_m(x,y)$ is smooth in the interior and
+$O((rr')^{-1/2})$ at the two axes, by the separated Friedrichs
+expansion. To see this bound directly, expand in transverse disk
+eigenfunctions of eigenvalue $\lambda$. At longitudinal separation
+$d>0$ the circle Green kernel for $-\partial_s^2+m+\lambda$ and its
+fixed derivatives decay as $e^{-d\sqrt{m+\lambda}}$ up to polynomial
+factors. In the transverse double-cover coordinate $y=w^2$, an odd
+disk eigenfunction satisfies $-\Delta_{\rm Eucl}u=4\lambda |w|^2u$,
+where $\Delta_{\rm Eucl}$ is the sum of second partial derivatives.
+It has finite Dirichlet energy, extends weakly across the polar point
+$w=0$, and is smooth there by elliptic regularity. The Dirichlet
+Poincar\'e inequality in $w$ and interior elliptic estimates give
+polynomial-in-$\lambda$ bounds on every fixed local $C^k$ norm for
+normalized eigenfunctions. Oddness gives a linear leading Taylor
+term in $w$, hence $\nabla_y u=O_\lambda(r^{-1/2})$.
+The exponential longitudinal factor sums these bounds, also after
+mass differentiation, since the transverse eigenvalue counting
+function is polynomially bounded by diamagnetic domination. Thus
+the mixed gradient kernel is square integrable against
+$r\,dr\,r'\,dr'$. The trace in
+\eqref{eq:hess-trace} is consequently a product trace of two
+Hilbert--Schmidt kernels, so the cyclic permutations and mass
+derivatives are legitimate. The kernels on these supports solve
+the homogeneous equation in each variable. Integration by parts
+in each variable converts the form variation into \eqref{eq:flux}.
+Using $\operatorname{tr}(M(f)M(g))=2f\cdot g$ gives, off the longitudinal
+diagonal, the Hessian kernel
+\begin{equation}\label{eq:offdiagonal}
+ \boxed{\displaystyle \partial_m^2\left[
+ \frac{m}{2\pi^2s^2}K_1(\sqrt m|s|)^2\right] I_2.}
+\end{equation}
+Here the displayed expression is for the infinite straight model.
+On $X$ the exact off-diagonal kernel is
+$\partial_m^2[(\pi^2/2)(G_m^X(s))^2]I_2$, where $G_m^X$ is the
+periodic Dirichlet kernel computed above. Both expressions are
+independent of the choice of extending vector fields.
+
+\subsection{Diagonal terms}
+
+One cannot use \eqref{eq:offdiagonal} directly as a global distribution:
+terms supported on the longitudinal diagonal might otherwise modify
+the heat coefficients. We now show that they cannot affect the
+curvature terms of interest.
+
+For fixed $m>0$, the full Hessian satisfies
+\begin{equation}\label{eq:C1bound}
+ |D^2 Z_m(0)[f,f]|\leq C_m\|f\|_{C^1}^2.
+\end{equation}
+Indeed the Jacobian of the cutoff translation in
+Section~\ref{sec:parameter} is $1+z\nabla\chi\cdot f$.
+The transformed metric and density terms involve only $f$ and
+$f'$. On $|z|\|f\|_{C^1}<c$, the normalized form perturbation has
+norm less than $1/2$, with $c$ independent of $f$. The resulting
+uniform bound for $Z_m(zf)$ and Cauchy's estimate give
+\eqref{eq:C1bound}.
+
+Longitudinal translations and reversals and transverse $O(2)$ symmetry
+of the compact cylinder imply that the Hessian is convolution by an even scalar
+distribution times $I_2$. Its Fourier symbol has at most quadratic
+growth by \eqref{eq:C1bound}. The small-argument expansion of $K_1$
+and the smooth compact correction to $G_m$ show that the compact
+kernel after two mass derivatives has singularity at worst $O_m(|s|^{-2}(1+|\log|s||^2))$. A symmetric
+finite-part extension has symbol of growth
+$O_m((1+|\eta|)\log^2(2+|\eta|))$; this follows by subtracting the
+constant Fourier test function and using evenness. The difference
+between any such extension and the full Hessian is supported on the
+diagonal, hence its Fourier symbol is a polynomial. The growth bound
+and symmetry force that polynomial to be
+\begin{equation}\label{eq:contact-poly}
+ C_0(m)+C_2(m)\eta^2.
+\end{equation}
+Thus coefficients of Fourier powers $\eta^{2k}$ with $k\geq2$ in the
+large-mass expansion are unaffected by the diagonal ambiguity.
+
+For $j\geq1$, take real numbers $b_n$, $0\leq n\leq j+1$, with
+$\sum_n b_n n^{2l}=\delta_{l,j+1}$ for $0\leq l\leq j+1$, using
+the Vandermonde matrix at the distinct nodes $n^2$. Applying this
+linear combination to the Fourier multipliers pairs the kernel with
+\[
+ \varphi_j(s)=\sum_n b_n\cos(ns)
+ =\frac{(-1)^{j+1}}{(2j+2)!}s^{2j+2}+O(s^{2j+4}).
+\]
+This kills both contact terms exactly for each $m$. It also makes
+the integral against the kernel before mass differentiation absolutely
+convergent, since $G_m(s)=O_m(s^{-2})$.
+
+\subsection{The coefficient calculation}
+
+The $\eta^{2k}$ moment, $k\geq2$, of the expression in square brackets
+in \eqref{eq:offdiagonal}, before differentiating in $m$, is
+\begin{equation}\label{eq:moment}
+ \frac{(-1)^k}{2\pi^2(2k)!}
+ m^{3/2-k}\int_{\R}|x|^{2k-2}K_1(|x|)^2\,dx.
+\end{equation}
+This follows by expanding $\cos(\eta s)$ and substituting
+$x=\sqrt m\,s$. The moment is integrable both at zero and at infinity.
+For $k=j+1$ this is the leading term selected by $\varphi_j$.
+On a fixed neighborhood of zero the remainder in its Taylor
+expansion has order $2j+4$, also after up to two applications of
+$s\partial_s$. Thus after scaling it costs one further power of
+$m^{-1}$, also after up to two applications of $m\partial_m$.
+All the required scaled Bessel moments converge. Outside that
+neighborhood the periodic kernel is exponentially small. Inside,
+its smooth correction and its first two mass derivatives are
+exponentially small up to polynomial factors, even after integrating
+their products with $G_m$ against $\varphi_j$. These bounds justify
+using \eqref{eq:moment} and differentiating the resulting leading term.
+
+For $j\geq1$, the quadratic term of $a_j(f)$ at the straight graph is
+$c_j\int|f^{(j+1)}|^2\,ds$. Indeed its linearized curvature is $f''$,
+the ambient curvature vanishes, and all other flat invariant monomials
+have at least four curvature factors. Its Hessian thus has Fourier
+symbol $2c_j\eta^{2j+2}$.
+
+Set $k=j+1$ in \eqref{eq:moment}. Two mass derivatives produce the
+factor $(j-\tfrac12)(j+\tfrac12)$ and the power $m^{-j-3/2}$.
+Comparing with the differentiated expansion \eqref{eq:laplace} by
+the same finite combination of Fourier modes gives
+\[
+ \frac{2c_j\Gamma(j+\tfrac32)}{\sqrt{4\pi}}
+ =\frac{(-1)^{j+1}(j-\tfrac12)(j+\tfrac12)}{2\pi^2(2j+2)!}
+   \int_{\R}|x|^{2j}K_1(|x|)^2\,dx.
+\]
+The gamma recurrence gives
+\begin{equation}\label{eq:bessel-coefficient}
+ c_j=\frac{(-1)^{j+1}\displaystyle\int_{\R}|x|^{2j}K_1(|x|)^2\,dx}
+ {2\pi^{3/2}(2j+2)!\,\Gamma(j-\tfrac12)}.
+\end{equation}
+For $j\geq1$ the integral is finite and strictly positive. Its value is
+\[
+ \int_{\R}|x|^{2j}K_1(|x|)^2\,dx
+ =\frac{2^{2j-1}}{(2j)!}
+   \Gamma(j+\tfrac12)^2\Gamma(j+\tfrac32)\Gamma(j-\tfrac12).
+\]
+Indeed insert
+$K_1(x)=\frac x4\int_0^\infty a^{-2}e^{-a-x^2/(4a)}\,da$
+for each factor at $x>0$. The Gaussian integral in $x$, followed by
+the change $(a,b)=(vu,v(1-u))$, gives the gamma and beta integrals
+displayed above. Substitution into \eqref{eq:bessel-coefficient}
+gives \eqref{eq:cj} by the half-integer gamma formula. Universality
+transfers this principal coefficient to the sphere since an ambient
+curvature factor uses two units of weight.
+
+\subsection{The length terms}
+
+The transverse heat kernel calculation in
+Appendix~\ref{sec:variation}, equation~\eqref{eq:transverse-trace},
+gives $a_0=-L/8$.
+
+For completeness, a great circle $C$ determines the remaining
+constant in $a_1$. Separation in \eqref{eq:fermi} with
+$\kappa_g=0$ gives odd eigenvalues $(n+\tfrac32)^2-1$ with
+multiplicities $(n+1)(n+2)$, $n\geq0$. Indeed, the separated
+frequencies are $k+\tfrac12+|m|+2\ell+1$,
+$k,\ell\geq0$, $m\in\Z$; their multiplicity generating function
+is $2(1-z)^{-3}$. Thus
+\[
+ \begin{split}
+ H_C(t)=\frac{e^t}{2}\biggl[
+ &\sum_{n\in\Z}\bigl((n+\tfrac12)^2-\tfrac14\bigr)
+ e^{-t(n+1/2)^2}-\sum_{n\in\Z}n^2e^{-tn^2}
+ \biggr].
+ \end{split}
+\]
+Poisson summation gives
+$H_C(t)\sim-L(C)e^t/(8\sqrt{4\pi t})$.
+The coefficient $a_1$ has only a bending term and a constant
+multiple of length. This proves \eqref{eq:first-coefficients}
+and completes Proposition~\ref{prop:heat}.
+
+\section{Uniform curvature bounds}\label{sec:bounds}
+
+\begin{proposition}\label{prop:bounds}
+For every realizable spectrum
+$\Lambda$ and integer $m\geq0$,
+there is a constant $C_m(\Lambda)$ such that
+\[
+ \|D_s^m\kappa_g\|_{L^2(K)}\leq C_m(\Lambda)
+\]
+whenever $\Spec(\Delta_K)=\Lambda$.
+The bound at order $m$ depends only on $L$ and
+$a_1,\ldots,a_{m+1}$.
+\end{proposition}
+
+\begin{proof}
+The spectrum fixes $H_K(t)$ and hence every $a_j(K)$.
+By \eqref{eq:first-coefficients}, it fixes the positive length
+$L$ and the bending energy $B=\int_K|\kappa_g|^2\,ds$.
+The next coefficient has the form
+\[
+ a_2=-\frac1{4096}\int_K|D_s\kappa_g|^2\,ds
+ +\alpha\int_K|\kappa_g|^4\,ds+\beta B+\gamma L.
+\]
+One-dimensional Sobolev interpolation gives
+\[
+ \int_K|\kappa_g|^4\,ds
+ \leq C B^{3/2}\|D_s\kappa_g\|_2+C_LB^2.
+\]
+The fixed value of $a_2$ therefore bounds
+$\|D_s\kappa_g\|_2$ by a quadratic inequality.
+
+Suppose the $H^{m-1}$ norm of $\kappa_g$ is bounded, with $m\geq2$,
+and apply \eqref{eq:principal-invariant} with $j=m+1$.
+A nonlinear remainder monomial has at least four curvature
+factors and total derivative count at most $2m-2$.
+If one factor carries at least $m$ derivatives, integrate by
+parts until that factor carries $m-1$. All other factors
+together then carry at most $m-1$ derivatives.
+Thus every resulting term has derivative order at most $m-1$
+on each factor, with at most two factors of order $m-1$.
+
+Put those factors in $L^2$ and the others in $L^\infty$.
+The bounded $H^{m-1}$ norm controls the whole term.
+The quadratic remainders have lower order and are controlled
+as well. Since $c_{m+1}\neq0$ and $a_{m+1}$ is fixed,
+\eqref{eq:principal-invariant} bounds
+$\|D_s^m\kappa_g\|_2^2$.
+All integration by parts is intrinsic to the metric normal
+connection. Interval Sobolev estimates in a parallel frame
+give constants depending only on $L$, so normal holonomy
+causes no difficulty.
+\end{proof}
+
+\begin{remark}[A bound from a single higher coefficient]
+For $m\geq1$ the values of $L$, $B$
+and $a_{m+1}$ alone bound $\|D_s^m\kappa_g\|_2$.
+Write $\kappa=\kappa_g$ and $X=\|D_s^m\kappa\|_2$.
+Use \eqref{eq:principal-invariant} with $j=m+1$.
+Integrating by parts, the remaining monomials may be written with
+all derivative orders at most $m$. In a term with $p$ curvature
+factors of derivative orders $l_i$, the weight bound reads
+\[
+ \sum_{i=1}^p(l_i+1)\leq 2m+2.
+\]
+For a lower-order quadratic term the curvature weight is strictly
+less than $2m+2$; all other nonconstant terms have $p\geq4$.
+
+The one-dimensional Gagliardo--Nirenberg inequality in parallel
+normal frames, using the fixed $L^2$ bound on $\kappa$, gives
+\[
+ \|D_s^l\kappa\|_q\leq C(1+X^{(l+1/2-1/q)/m})
+\]
+for $0\leq l<m$ and $2\leq q\leq\infty$, and for $l=m,q=2$.
+The constants can be chosen independently of the normal holonomy by
+using local parallel frames and a fixed finite cover of the arclength
+circle. The usual lower derivative interpolation estimates absorb
+cutoff terms. Choose H\"older exponents $q_i$ with
+$\sum_i 1/q_i=1$; if one derivative has order $m$, assign that factor
+$q_i=2$. For $p\geq4$ there cannot be two such factors by the weight
+bound. The resulting exponent of $X$ is at most
+\[
+ \frac{\sum_i l_i+p/2-1}{m}
+ \leq 2-\frac{p/2-1}{m}<2.
+\]
+The lower-weight quadratic terms also have exponent strictly below two.
+There are finitely many terms, so for some $\delta>0$,
+\[
+ |a_{m+1}-c_{m+1}X^2|\leq C(1+X^{2-\delta}).
+\]
+Since $c_{m+1}\ne0$, the prescribed spectral value bounds $X$.
+\end{remark}
+
+\begin{corollary}\label{cor:immersed-compactness}
+Every sequence of
+arclength-parametrized knots with the same spectrum has a subsequence
+converging in $C^\infty$ to a smooth unit-speed immersion.
+\end{corollary}
+
+\begin{proof}
+The domain circle has fixed length $L$. In $\R^4$,
+$\gamma''=\kappa_g-\gamma$. Successive differentiation and the
+normal-connection identities express higher derivatives of
+$\gamma$ in terms of curvature jets and lower derivatives.
+Proposition~\ref{prop:bounds} and Sobolev embedding give
+uniform bounds at every order. Arzel\`a--Ascoli and a diagonal
+argument give smooth subsequential convergence.
+The identity $|\gamma'|=1$ passes to the limit.
+\end{proof}
+
+\section{Immersed limits and the collision defect}\label{sec:collision}
+
+\subsection{Brownian holonomy and continuity}
+
+Let $p_0(t,x,y)$ be the round heat kernel, and let
+$\mathbb P^t_{x,x}$ be the Brownian bridge law for generator
+$-\Delta_0$. For each root outside the image of a fixed smooth
+immersed curve, almost every bridge avoids that image. Indeed, logarithmic normal cutoffs show that a finite
+union of smooth arcs has zero $H^1$ capacity and is polar.
+For an immersed parametrized closed curve $\gamma$, its
+mod-two linking number with such a loop is well-defined, even
+when its image has self-contact. Put
+$\chi_\gamma(\eta)=(-1)^{\lk(\eta,\gamma)}$.
+For an embedded knot, flat-bundle Feynman--Kac gives
+\begin{equation}\label{eq:brownian}
+ H_K(t)=\int_{\Sph}p_0(t,x,x)
+ \left(\mathbb E^t_{x,x}\chi_K-1\right)\,dx.
+\end{equation}
+One may first use smooth exhaustion domains and then pass to
+the Friedrichs limit. A bridge avoiding the compact branch
+set has positive distance from it, so exhaustion captures
+almost every path. The right-hand side of \eqref{eq:brownian}
+defines $H_\gamma(t)$ for an immersed cycle. It can also be interpreted
+as the relative trace of the Friedrichs sign-bundle operator on the
+complement of the whole image, even when part of the cycle cancels
+modulo two. The same exhaustion and domination by the round heat
+kernel justify this formula.
+
+\begin{lemma}\label{lem:continuity}
+If smooth parametrized closed immersions $\gamma_n$ converge
+uniformly to a smooth immersion $\gamma$, then
+$H_{\gamma_n}(t)\to H_\gamma(t)$ for every fixed $t>0$.
+\end{lemma}
+
+\begin{proof}
+Almost every bridge avoids the limiting image and has positive
+distance from it. For large $n$, the pointwise short-geodesic
+homotopy from $\gamma_n$ to $\gamma$ avoids that bridge.
+The mod-two linking numbers therefore agree.
+Dominated convergence in \eqref{eq:brownian} proves the claim.
+\end{proof}
+
+\subsection{A strict defect at any self-contact}
+
+\begin{proposition}\label{prop:collision}
+Let $\gamma:\R/L\Z\to\Sph$ be a smooth unit-speed immersion
+which is not injective. Then
+\begin{equation}\label{eq:strict-defect}
+ \liminf_{t\downarrow0}
+ \left(H_\gamma(t)+\frac{L}{8\sqrt{4\pi t}}\right)>0.
+\end{equation}
+The length $L$ counts parametrized multiplicity.
+\end{proposition}
+
+\begin{proof}
+Write $\Gamma=\gamma(\R/L\Z)$. Every point of $\Gamma$ has
+finitely many preimages, since $\gamma$ is an immersion on a
+compact domain. A sufficiently small ball about that point
+contains only finitely many embedded parameter branches.
+Along each local branch the distance from the center strictly
+increases on either side of its preimage for small parameter distance.
+The branches are therefore proper arcs in the ball and can be
+extended slightly beyond its boundary before closing them.
+Take a finite cover by such balls and nonnegative smooth
+weights $w_\alpha$ supported with positive buffers inside
+them, with $\sum_\alpha w_\alpha=1$ near $\Gamma$.
+Complete the partition by a weight supported away from $\Gamma$.
+
+In each matching ball $B_\alpha$, extend each individual
+proper branch to an embedded closed curve $K_{\alpha i}$
+whose intersection with $B_\alpha$ is exactly that branch.
+The closing arc lies outside $B_\alpha$, while
+$\operatorname{supp}w_\alpha$ stays a positive distance from
+its boundary.
+Set
+\[
+ S(t)=\sum_{\alpha,i}
+ \Tr\!\left(w_\alpha
+ (e^{-tP_{K_{\alpha i}}}-e^{-t\Delta_0})\right).
+\]
+Lemma~\ref{lem:weighted} gives
+\begin{equation}\label{eq:single-branches}
+ S(t)=-\frac{L}{8\sqrt{4\pi t}}+O(\sqrt t).
+\end{equation}
+The leading integral counts every parameter branch, including
+overlaps. The extensions affect these weighted traces only
+by exponentially small terms.
+
+For a loop contained in one matching ball, let $\chi_i$ be
+its character for the individual branch extensions.
+Its character for the whole immersed cycle is $\prod_i\chi_i$:
+the difference of the cycles is supported outside the ball,
+and a loop in the ball bounds there. If $N_{\rm odd}$ counts
+the indices with $\chi_i=-1$, then
+\begin{equation}\label{eq:parity-identity}
+ \prod_i\chi_i-1-\sum_i(\chi_i-1)
+ =4\left\lfloor\frac{N_{\rm odd}}2\right\rfloor\geq0.
+\end{equation}
+For any selected pair this is at least
+$4\mathbf1_{\{\chi_1=\chi_2=-1\}}$.
+Bridges based in a weight support which leave its matching
+ball have total weighted mass $O(e^{-c/t})$ for some $c>0$.
+The same estimate applies away from $\Gamma$.
+Thus all local interaction contributions to $H_\gamma(t)-S(t)$
+are nonnegative up to exponentially small errors.
+
+Choose a self-contact $p=\gamma(s_1)=\gamma(s_2)$ with
+$s_1\neq s_2$ and a matching weight positive at $p$.
+Rescale normal coordinates about $p$ by $\sqrt t$.
+The two branches converge on compact sets to their tangent
+lines. For a fixed rescaled root $y$, the bridges from
+$\exp_p(\sqrt t\,y)$ to itself converge after rescaling space and
+time to the unit-time Euclidean bridge rooted at $y$. Indeed the
+Gaussian local heat-kernel limit in the bridge density formula gives
+the finite-dimensional distributions. On the first half of its time
+interval the bridge law has density bounded by
+$\sup_z p_0(t/2,z,x)/p_0(t,x,x)\leq C$ relative to unconditioned
+Brownian motion from $x$. The latter is tight under diffusive scaling
+in normal coordinates by the bounded local diffusion coefficients
+and the fourth-moment increment estimate. Time reversal supplies
+tightness on the other half. The bridge density and time reversal are given in
+\cite[Remark~2.1]{Hsu}.
+
+There is a bounded open set of roots and an open set of loops
+linking oddly with both limiting lines. For distinct lines,
+choose a meridian disk for each line away from the other and join
+the two boundary circles to the root by paths traversed in both
+directions. For coincident lines, one meridian disk suffices. The
+chosen loop has positive distance from both lines. Each transverse
+disk intersection persists for the rescaled branches, and sufficiently
+small uniform perturbations of the loop preserve both parities.
+The support property of Brownian bridges gives a positive
+limiting measure for this event.
+
+More explicitly, restrict roots to a compact ball of positive
+volume in the
+open root set and paths to sufficiently small uniform
+neighborhoods of the chosen loops. For small $t$ these paths
+lie in the matching ball and have odd parity for both
+branches. For each rescaled root in this ball the open-set lower bound for
+weak convergence gives positive lower limiting probability. Fatou's
+lemma gives a positive lower limit for its integral over the ball. Root volume contributes
+$t^{3/2}$ and $p_0(t,x,x)\sim(4\pi t)^{-3/2}$.
+Hence this weighted interaction is bounded below by a
+positive constant independent of small $t$.
+
+Equation~\eqref{eq:parity-identity} now gives
+$\liminf_{t\downarrow0}(H_\gamma(t)-S(t))>0$.
+Together with \eqref{eq:single-branches}, this proves
+\eqref{eq:strict-defect}.
+\end{proof}
+
+\begin{remark}
+The proof requires neither a transverse double point nor
+finitely many self-intersections. Coincident tangent lines
+give the same odd-winding event for both branches.
+Coincident arcs, opposite parametrizations, repeated
+coverings, and higher multiplicities are all included in
+\eqref{eq:parity-identity}.
+At an isolated transverse contact, a finer calculation would
+evaluate the Euclidean interaction in terms of the angle between
+the two tangent lines.
+\end{remark}
+
+\section{Compactness and the remaining inverse problem}
+\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:compactness}]
+Length is fixed by $a_0$. Given a sequence in the spectral
+fiber, Corollary~\ref{cor:immersed-compactness} gives a
+smoothly convergent subsequence with unit-speed immersed
+limit $\gamma$. For every fixed $t>0$,
+Lemma~\ref{lem:continuity} gives
+$H_\gamma(t)=H_{K_0}(t)$.
+If $\gamma$ had a self-contact,
+Proposition~\ref{prop:collision} would give a strictly
+positive lower limit in \eqref{eq:strict-defect}.
+But Proposition~\ref{prop:heat} gives
+\[
+ H_{K_0}(t)+\frac{L}{8\sqrt{4\pi t}}=O(\sqrt t).
+\]
+This is a contradiction. Thus $\gamma$ is embedded.
+Equality of the heat traces gives equality of the discrete
+spectra, including multiplicities, so the limit lies in
+the same spectral fiber.
+
+The proof first passes to the limit at each fixed positive
+time and only then lets $t\downarrow0$. It uses no uniform
+heat remainder for a family whose tubular radius may
+initially tend to zero.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:finiteness}]
+The normal exponential map of an embedded curve is injective
+on a tube of positive radius. This remains true, with a
+smaller fixed radius, for sufficiently close curves in $C^2$.
+Compactness gives a uniform lower bound on the spectral fiber.
+
+Knot type is locally constant in the $C^1$ topology:
+after reparametrization, a sufficiently close curve is a
+small normal graph in a tubular neighborhood, and scaling
+the graph gives an ambient isotopy.
+A finite cover of the compact fiber by these neighborhoods
+proves finiteness of knot types.
+\end{proof}
+
+\subsection{A finite reduction at a fixed spectrum}
+
+For a fixed realized spectrum $\Lambda$, denote by $\mathcal T_\Lambda$
+the finite set of knot types occurring in its isospectral class.
+
+\begin{corollary}[Finite reduction]\label{cor:finite}
+Fix a smooth embedded knot $K_0$
+with spectrum $\Lambda$. There is an integer $N=N(K_0)$ such that
+any smooth knot $K$ satisfying
+\begin{equation}\label{eq:finite}
+ \lambda_j^-(K)=\lambda_j^-(K_0)\quad(1\leq j\leq N),\qquad
+ a_j(K)=a_j(K_0)\quad(0\leq j\leq N)
+\end{equation}
+has knot type in $\mathcal T_\Lambda$.
+\end{corollary}
+\begin{proof}
+Otherwise choose $K_n$ outside $\mathcal T_\Lambda$ satisfying
+\eqref{eq:finite} with $N=n$. The length is fixed, and for each fixed
+order the corresponding curvature estimate holds for all sufficiently
+large $n$. Diagonal extraction gives a smooth immersed limit $\gamma$.
+
+For each $t>0$ the first $n$ eigenvalues agree. The unmatched heat-trace
+tail is bounded uniformly by
+\[
+ \sum_{j>n}e^{-t\lambda_j^-(K_n)}\leq
+ e^{-t\lambda_n^-(K_0)/2}\Tr(e^{-(t/2)P_{K_n}})
+ \leq e^{-t\lambda_n^-(K_0)/2}\Tr(e^{-(t/2)\Delta_0}),
+\]
+using ordering and the diamagnetic heat-kernel bound. The same holds
+for $K_0$, so $H_{K_n}(t)\to H_{K_0}(t)$. By Lemma~\ref{lem:continuity}
+and Proposition~\ref{prop:collision}, the limit is embedded and has
+spectrum $\Lambda$. Since convergence is smooth, the knots $K_n$
+eventually have its knot type, a contradiction.
+\end{proof}
+
+\subsection*{The remaining uniqueness question}
+
+The unresolved issue in Problem~\ref{prob:unknot} concerns
+distinct components of one spectral fiber. Compactness and
+the exclusion of self-contact do not relate those components.
+The Brownian formulation identifies the limit of the
+positivity argument.
+
+Let $\mathsf M_t$ be rooted round bridge measure integrated
+over the root with weight $p_0(t,x,x)$, and put
+$I_A(\eta)=\mathbf1_{\{\lk(\eta,A)\ {\rm odd}\}}$
+for a smooth immersed mod-two $1$-cycle $A$. Then
+\[
+ H_A(t)=-2\|I_A\|_{L^2(\mathsf M_t)}^2.
+\]
+For two cycles,
+\[
+ H_{A\triangle B}(t)-H_A(t)-H_B(t)
+ =4\langle I_A,I_B\rangle_{L^2(\mathsf M_t)}\geq0.
+\]
+One knot spectrum supplies its norm profile for all $t>0$.
+The off-diagonal inner products require spectra of combined
+flux configurations. In particular, changing $A$ by a cycle
+$C$ gives
+\[
+ H_{A\triangle C}(t)-H_A(t)
+ =2\int I_C(2I_A-1)\,d\mathsf M_t,
+\]
+which has no fixed sign. There is no resulting monotonicity
+under a crossing change or an unknotting isotopy.
+Excluding an unknotted component and a nontrivial-knot
+component from the same compact spectral fiber remains
+a separate global uniqueness problem.
+
+For a fixed unknot $U$ exactly one
+of the following holds:
+\begin{enumerate}
+ \item There is a finite collection of odd eigenvalues and relative
+ heat coefficients whose values at $U$ certify unknottedness.
+ \item There is a nontrivial knot with exactly the same scalar spectrum
+ as $U$.
+\end{enumerate}
+Indeed, if no finite certificate of the displayed form exists, one
+can choose nontrivial knots matching the first $n$ eigenvalues and heat
+coefficients of $U$ for every $n$. The proof of
+Corollary~\ref{cor:finite} yields an embedded nontrivial isospectral
+limit. Conversely, an isospectral counterexample defeats every such
+finite certificate. This does not assert a uniform number of data for
+all unknots, nor a certificate using only a finite spectral prefix.
+The heat coefficients contain genuinely high-frequency information.
+
+For a negative solution of the original problem, this reduces the
+construction to a finite prescription problem at a \emph{fixed} target
+unknot, with an increasing number of heat invariants imposed. The
+usual thin-tube or small-crossing approximation of eigenvalues does
+not give this simultaneous exact matching. For a positive solution,
+one still needs a way of ruling out different knot types within one
+compact isospectral class. Neither the contact anomaly nor the
+curvature estimates supply that step.
+
+\appendix
+\section{The straight-line heat-kernel calculation}\label{sec:variation}
+
+We evaluate the Euclidean second-variation integrals directly and
+compare their expansion with the compact-model Hessian. The
+transverse trace also gives the normalization of the length term.
+
+\subsection{A fixed form domain}
+
+Let $A$ be the half-flux Friedrichs Laplacian on
+$\R^2\setminus\{0\}$, and let $A_{\rm free}$ be the plane Laplacian.
+On $\R_s\times\R^2_{x,y}$ put $P_0=-\partial_s^2+A$.
+For $f\in C_c^\infty(\R)$, deform the axis to
+$\gamma_\varepsilon(s)=(s,\varepsilon f(s),0)$.
+The volume-preserving shear
+$F_\varepsilon(s,x,y)=(s,x+\varepsilon f(s),y)$
+pulls the form back to
+\begin{equation}\label{eq:sheared-form}
+ q_\varepsilon(u)=\int\left(
+ |\partial_su-\varepsilon f'(s)\partial_xu|^2
+ +|\partial_xu|^2+|\partial_yu|^2\right).
+\end{equation}
+The form domain is fixed, and
+\begin{equation}\label{eq:VW}
+ P_\varepsilon=P_0+\varepsilon V+\varepsilon^2W,\qquad
+ V=2f'\partial_x\partial_s+f''\partial_x,\quad
+ W=(f')^2\partial_x^*\partial_x.
+\end{equation}
+The last expression is a quadratic-form insertion.
+
+These local calculations admit a compact realization.
+Take a flat product three-torus with two parallel branch circles
+at transverse points $(0,0)$ and $(0,y_1)$. Their union is zero
+in mod-two homology, so there is a flat sign bundle with meridian
+holonomy $-1$ around both circles and trivial longitudinal holonomy.
+Choose the longitudinal circle large enough to periodize the
+compactly supported $f$ with a positive buffer, and choose
+a periodic $\chi(y)$ equal to $1$ near $0$ and $0$ near $y_1$.
+The exact volume-preserving diffeomorphism
+\[
+ F_\varepsilon(s,x,y)=(s,x+\varepsilon f(s)\chi(y),y)
+\]
+pulls the form back to
+\[
+ \int\left(
+ |\partial_su-\varepsilon f'\chi\,\partial_xu|^2
+ +|\partial_yu-\varepsilon f\chi'\,\partial_xu|^2
+ +|\partial_xu|^2\right).
+\]
+This is a common-domain analytic family of closed forms on one
+$L^2$ space. Near the moving circle it is
+\eqref{eq:sheared-form}; near the other it is unchanged.
+The cutoff terms lie away from the branch locus. Subtracting
+the free calculation removes their contributions to every local
+heat coefficient.
+
+Write $H_\varepsilon^{\rm tor}(t)$ for this compact relative heat
+trace. Its expansion can also be differentiated by
+Lemma~\ref{lem:holomorphic-asymptotics}, now with $h=t$.
+Indeed the complexified torus forms are uniformly sectorial on a
+small disk. With $Q_z=P_z^{\rm tor}+1$, the factorization in
+Section~\ref{sec:parameter} gives $Q_z^{-2}$ holomorphic and bounded
+in trace norm. The sectorial resolvent formula on fixed rays gives
+$\|Q_z^2 e^{-tQ_z}\|\leq C t^{-2}$ and holomorphy in operator norm
+there (integrate $|\lambda| e^{-ct|\lambda|}$ along the rays).
+Factoring the heat operator gives the required polynomial bound.
+The same argument applies to the free family. The coefficients are
+holomorphic on a common disk by the graph formula.
+
+For the open straight-line model define the quadratic expression
+\begin{equation}\label{eq:duhamel}
+ \begin{split}
+ \mathcal D_f(t)
+ ={}&t\int_0^t
+ \Tr_{\rm rel}\!\left(Ve^{-uP_0}Ve^{-(t-u)P_0}\right)\,du\\
+ &-2t\,\Tr_{\rm rel,form}\!\left(We^{-tP_0}\right).
+ \end{split}
+\end{equation}
+Here $P_0,V,W$ are the operators in \eqref{eq:VW}. Each trace is
+the integral of a relative diagonal density, subtracting the
+corresponding free expression before integration. The $W$ insertion
+uses its form. The following evaluation gives convergence, including
+at the endpoints of the time integral. We identify the asymptotics
+with the compact trace by comparing the resulting coefficients.
+
+\subsection{The transverse relative trace}
+
+At holonomy angle $\pi$ the diagonal kernel is
+\[
+ k_\pi(t;r,r)=\frac1{4\pi t}e^{-r^2/(2t)}
+ \sum_{m\in\Z+1/2}I_{|m|}\!\left(\frac{r^2}{2t}\right).
+\]
+The identity
+\[
+ 2\sum_{n\geq0}I_{n+1/2}(z)=e^z\erf(\sqrt{2z})
+\]
+follows from the adjacent-order Bessel recurrences and the value
+at $z=0$. Consequently
+\[
+ k_\pi(t;r,r)-k_{\rm free}(t;r,r)
+ =-\frac1{4\pi t}\erfc(r/\sqrt t),
+\]
+and
+\begin{equation}\label{eq:transverse-trace}
+ \Tr_{\rm rel}(e^{-tA})
+ =-\frac12\int_0^\infty R\erfc(R)\,dR=-\frac18.
+\end{equation}
+Multiplying by the longitudinal heat density proves $a_0=-L/8$
+and the leading term in \eqref{eq:weighted}.
+Rotational symmetry gives
+\begin{equation}\label{eq:energy-zero}
+ \Tr_{\rm rel,form}(\partial_x^*\partial_xe^{-tA})
+ =\frac12\Tr_{\rm rel}(Ae^{-tA})
+ =-\frac12\partial_t\Tr_{\rm rel}(e^{-tA})=0.
+\end{equation}
+Thus the $W$ insertion contributes no local heat coefficient.
+The half-flux diagonal is $O(r)$ at the axis and the free diagonal
+is constant, so the boundary term in radial integration by parts
+is $O(r)$.
+At infinity the relative kernel decays rapidly.
+
+\subsection{The critical angular transitions}
+
+Consider
+\begin{equation}\label{eq:C-definition}
+ C(u,v)=\Tr_{\rm rel}
+ \left(\partial_xe^{-uA}\partial_x^*e^{-vA}\right),
+ \qquad u,v>0,
+\end{equation}
+with derivatives interpreted through the heat-smoothed gradient
+operators. On the angular mode $e^{im\theta}$,
+\[
+ \partial_x=\frac12e^{i\theta}\left(\partial_r-\frac mr\right)
+ +\frac12e^{-i\theta}\left(\partial_r+\frac mr\right).
+\]
+The Bessel recurrences intertwine the radial Friedrichs
+operators except in the two transitions
+\[
+ -\frac12\longrightarrow\frac12,\qquad
+ \frac12\longrightarrow-\frac12.
+\]
+In a noncritical transition, the closed radial first-order
+operator intertwines the heat semigroups, as follows from the
+Hankel transforms. Replacing every transition by its Friedrichs
+intertwining value gives the complete angular diagonal
+$\tfrac12Ae^{-(u+v)A}$, whose relative trace vanishes.
+The two exceptional channels contribute the correction computed
+below. These identities are summed on the angular diagonal
+before integrating and subtracting the free kernel.
+The free comparator has no exceptional transition: its
+order-zero Friedrichs condition excludes the logarithmic
+solution.
+
+In each exceptional channel, conjugation by $\sqrt r$ gives the
+half-line Dirichlet operator $H_D=-\partial_r^2$ and the block
+$\tfrac12\partial_r$, with domain $H_0^1(0,\infty)$. For the
+Neumann half-line Laplacian $H_N$,
+\[
+ \partial_r^*\partial_r=H_D,\qquad
+ \partial_r\partial_r^*=H_N,\qquad
+ \partial_r e^{-uH_D}\partial_r^*=H_Ne^{-uH_N}.
+\]
+The two critical channels yield
+\begin{equation}\label{eq:C-halfline}
+ C(u,v)=\frac12\Tr\left(
+ H_Ne^{-uH_N}e^{-vH_D}-H_De^{-(u+v)H_D}\right).
+\end{equation}
+Set
+\[
+ F(u,v)=\Tr\left((e^{-uH_N}-e^{-uH_D})e^{-vH_D}\right).
+\]
+With $k_t(z)=(4\pi t)^{-1/2}e^{-z^2/(4t)}$, the image kernels give
+\[
+ F(u,v)=2\int_{x,y>0}
+ k_u(x+y)\bigl(k_v(x-y)-k_v(x+y)\bigr)\,dx\,dy.
+\]
+The substitution $a=x+y$, $b=x-y$ evaluates these Gaussian
+integrals:
+\[
+ F(u,v)=\frac1\pi\arctan\sqrt{\frac uv}
+ -\frac{\sqrt{uv}}{\pi(u+v)}.
+\]
+Differentiating in $u$ with $v$ fixed gives
+\begin{equation}\label{eq:C-exact}
+ C(u,v)=-\frac12\partial_uF(u,v)
+ =-\frac{\sqrt{uv}}{2\pi(u+v)^2}.
+\end{equation}
+This expression is symmetric and integrable at the endpoints of
+the Duhamel integral.
+
+\subsection{The Fourier multiplier and the principal coefficients}
+
+Use $\widehat f(\xi)=\int_\R e^{-is\xi}f(s)\,ds$.
+Writing $t=u+v$, the longitudinal Gaussian integral is
+\begin{equation}\label{eq:gaussian}
+ \begin{split}
+ &\int_\R\frac{d\eta}{2\pi}
+ \bigl((\eta+\xi)^2-\eta^2\bigr)^2
+ e^{-u\eta^2-v(\eta+\xi)^2}\\
+ &\qquad=\frac1{\sqrt{4\pi t}}
+ \left(\frac{2\xi^2}{t}
+ +\frac{(u-v)^2\xi^4}{t^2}\right)e^{-uv\xi^2/t}.
+ \end{split}
+\end{equation}
+Combining \eqref{eq:duhamel}, \eqref{eq:C-exact}, and
+\eqref{eq:gaussian}, and integrating by parts twice in $a=u/t$,
+gives
+\begin{equation}\label{eq:hessian}
+ \begin{split}
+ \mathcal D_f(t)
+ ={}&\frac1{16\pi^{3/2}t^{3/2}}
+ \int_\R\frac{d\xi}{2\pi}|\widehat f(\xi)|^2\\
+ &\qquad\times\int_0^1
+ \frac{e^{-t\xi^2a(1-a)}-1}{[a(1-a)]^{3/2}}\,da.
+ \end{split}
+\end{equation}
+The integration by parts uses
+\[
+ \frac{d^2}{da^2}\sqrt{a(1-a)}
+ =-\frac1{4[a(1-a)]^{3/2}}.
+\]
+The displayed integral is the exact Euclidean model contraction.
+The subtraction of $1$ makes it convergent, and the boundary
+terms vanish. For a two-component normal displacement,
+replace $|\widehat f|^2$ by its squared Euclidean norm.
+
+Expanding the exponential gives
+\begin{equation}\label{eq:beta-expansion}
+ \mathcal D_f(t)
+ \sim
+ \sum_{k=1}^\infty
+ \frac{(-1)^k B(k-\tfrac12,k-\tfrac12)}
+ {16\pi^{3/2}k!}\,
+ t^{k-3/2}\int_\R|f^{(k)}|^2\,ds.
+\end{equation}
+The first terms are
+\[
+ \frac1{\sqrt{4\pi t}}\left(
+ -\frac18\int|f'|^2+\frac t{128}\int|f''|^2
+ -\frac{t^2}{2048}\int|f'''|^2+\cdots\right).
+\]
+The first term is the second variation of $-L/8$.
+For $j\geq1$,
+\[
+ \left.\partial_\varepsilon^2\right|_0
+ \int|D_s^{j-1}\kappa_{\gamma_\varepsilon}|^2\,ds
+ =2\int|f^{(j+1)}|^2\,ds.
+\]
+At the straight line all terms with at least four curvature
+factors have zero second variation. The Euclidean model removes
+the ambient-curvature terms. The identity
+\[
+ B(j+\tfrac12,j+\tfrac12)
+ =\frac{\pi(2j)!}{16^j(j!)^2}
+\]
+shows that \eqref{eq:beta-expansion} agrees term by term with the
+second derivative of the torus heat expansion, using the values of
+$c_j$ proved in Section~\ref{sec:calculation}. Hence
+\[
+ \left.\partial_\varepsilon^2H_\varepsilon^{\rm tor}(t)\right|_0
+ -\mathcal D_f(t)=O(t^N)\qquad\text{for every }N.
+\]
+In particular,
+\[
+ c_1=\frac1{256},\qquad c_2=-\frac1{4096},\qquad
+ c_3=\frac5{393216}.
+\]
+
+\begin{thebibliography}{9}
+\bibitem{Hsu}
+P.~Hsu, \emph{Brownian bridges on Riemannian manifolds},
+Probab. Theory Related Fields \textbf{84} (1990), 103--118.
+
+\bibitem{MV}
+R.~Mazzeo and B.~Vertman,
+\emph{Analytic torsion on manifolds with edges},
+Adv. Math. \textbf{231} (2012), no.~2, 1000--1040.
+\href{https://doi.org/10.1016/j.aim.2012.05.008}{DOI};
+\href{https://arxiv.org/abs/1103.0448v2}{arXiv:1103.0448v2}.
+See Section~3.2 and Proposition~3.4.
+\end{thebibliography}
+
+\end{document}

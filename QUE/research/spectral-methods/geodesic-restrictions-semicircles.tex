@@ -1,0 +1,270 @@
+% Compile with pdflatex until the references stabilize.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,hmargin=1.1in,vmargin=1.06in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Spectral independence of geodesic restrictions on hyperbolic surfaces}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H^2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\dd}{\,d}
+
+\title[Geodesic restrictions on hyperbolic surfaces]
+{Spectral independence of geodesic restrictions\\
+on hyperbolic surfaces}
+
+\begin{document}
+\maketitle
+
+Let \(M\) be a closed connected hyperbolic surface of curvature \(-1\).
+Write \(\Delta\) for the nonnegative Laplace--Beltrami operator,
+\(E_\lambda=\ker(\Delta-\lambda)\) for its eigenspaces, and \(\A(M)\)
+for their algebraic direct sum.
+
+\begin{theorem}\label{thm:restriction}
+Let \(I\) be a geodesic segment of positive length in \(M\).
+If \(u_j\in E_{\lambda_j}\) for pairwise distinct eigenvalues
+\(\lambda_1,\ldots,\lambda_N\), then
+\[
+   \left.\sum_{j=1}^N u_j\right|_I=0
+   \quad\Longrightarrow\quad
+   u_j|_I=0 \quad\text{for every }j.
+\]
+\end{theorem}
+
+Equivalently, the kernel of restriction to \(I\) on \(\A(M)\) is
+invariant under \(\Delta\).
+
+In the upper half-plane, the geodesics perpendicular to the imaginary
+axis are the semicircles \(|z|=R\). We reduce the theorem to the following
+reflection principle, where \(r(z)=-\overline z\).
+
+\begin{lemma}[Semicircle lemma]\label{lem:semicircle}
+Let \(f\) be the lift to \(\HH\) of a smooth function on a closed
+hyperbolic surface. If
+\[
+   \int_0^\pi f(Re^{i\theta})\dd\theta=0
+   \qquad\text{for every }R>0,
+\]
+then \(f\circ r=-f\).
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:restriction}]
+Lift the \(u_j\) to \(\HH\) so that a lift of \(I\) lies on the imaginary
+axis. In the coordinates \(z(t,\theta)=i e^{t-i\theta}\), \(|\theta|<\pi/2\),
+the metric is \(\sec^2\theta\,(dt^2+d\theta^2)\), hence
+\[
+   (\partial_t^2+\partial_\theta^2)u_j=-\lambda_j\sec^2\theta\,u_j.
+\]
+To transfer the Cauchy data to a harmonic function, let \(p_\lambda\)
+be the solution regular at \(1\) of
+\[
+   \big((1-v^2)p_\lambda'(v)\big)'=\lambda p_\lambda(v),
+   \qquad p_\lambda(1)=1.
+\]
+Writing \(p_\lambda(1-2s)=\sum_{k\geq0}c_ks^k\) gives
+\(c_0=1\) and \((k+1)^2c_{k+1}=(k^2+k+\lambda)c_k\), so
+\(p_\lambda\geq1\) on \([0,1]\). Define
+\[
+   V_j(t,\theta)=\frac12\int_{-\theta}^{\theta}
+       p_{\lambda_j}\!\left(\frac{\cos\theta}{\cos v}\right)
+       u_j(t,v)\dd v.
+\]
+Each \(V_j\) is harmonic. Indeed, the kernel \(K(\theta,v)\) in this
+integral satisfies
+\[
+   K_{\theta\theta}-K_{vv}=\lambda_j\sec^2v\,K,
+   \qquad K(\theta,\pm\theta)=1,
+\]
+and integrating by parts twice in \(v\) gives the claim.
+Since \(V_j(t,0)=0\) and \(\partial_\theta V_j(t,0)=u_j(t,0)\),
+the harmonic function \(\sum_j V_j\) has zero Cauchy data on our
+segment, hence vanishes identically.
+
+Letting \(\theta\to\pi/2\) by dominated convergence, we obtain the
+hypothesis of Lemma~\ref{lem:semicircle} for
+\(f=\sum_j p_{\lambda_j}(0)u_j\). It follows that
+\[
+   \sum_j p_{\lambda_j}(0)(u_j+u_j\circ r)=0
+   \quad\text{on }\HH.
+\]
+Applying \(\prod_{k\ne j}(\Delta-\lambda_k)\) gives \(u_j+u_j\circ r=0\).
+Restrict to the imaginary axis to conclude.
+\end{proof}
+
+\section*{Proof of the semicircle lemma}
+
+We may assume \(f\) is real and the surface is orientable, passing to
+the orientation double cover if necessary. Write \(F=f+f\circ r\), so that
+\begin{equation}\label{eq:quarter}
+   \int_0^{\pi/2} F(Re^{i\theta})\dd\theta=0
+   \qquad(R>0).
+\end{equation}
+Magnifying three nearby quarter-circles at the real axis gives three
+parallel vertical lines. Taking a second difference makes the
+contribution from the rest of the circles disappear.
+
+\subsection*{Three vertical lines}
+For \(u\) bounded with bounded first and second hyperbolic derivatives, set
+\begin{equation}\label{eq:vertical}
+   Tu(x+iy)=\frac1y\int_0^\infty
+   \big[u(x+y+it)-2u(x+it)+u(x-y+it)\big]\dd t.
+\end{equation}
+The integrand is \(O(\min\{1,y^2/t^2\})\), since the Euclidean second
+derivatives of \(u\) at height \(t\) are \(O(t^{-2})\).
+In particular, \(T\) preserves locally uniform convergence under uniform
+bounds of this kind. Also, for \(b(z)=a+cz\), \(a\in\R\), \(c>0\), we have
+\begin{equation}\label{eq:affine}
+   T(u\circ b)=(Tu)\circ b.
+\end{equation}
+
+For orientation-preserving isometries \(g_n\), we claim that
+\begin{equation}\label{eq:rescale}
+   g_n^{-1}(0),\ g_n^{-1}(\infty)\to\infty,
+   \quad F\circ g_n\to H\ \text{ locally uniformly}
+   \quad\Longrightarrow\quad TH=0 .
+\end{equation}
+By \eqref{eq:affine}, replacing \(g_n\) by \(g_n b\), it suffices to
+prove \(TH(i)=0\).
+
+Write \(g_n(z)=a_n(R_n+k_n(z))\) with \(a_n>0\), \(R_n\in\R\)
+and \(k_n\) a rotation about \(i\). Since \(k_n^{-1}(\infty)\to\infty\),
+we have \(k_n\to\mathrm{Id}\), and then \(|R_n|\to\infty\). Hence
+\(F(a_n(R_n+z))\to H(z)\) locally uniformly. Passing to a subsequence
+and reflecting if necessary, we may take \(R_n\to+\infty\), since
+\(T(H\circ r)(i)=TH(i)\).
+
+Put \(R=R_n\). Take the second difference of \eqref{eq:quarter} at
+the radii \(a_n(R+s)\), \(s=-1,0,1\), and substitute \(\theta=t/R\).
+After multiplying by \(R\), the integral tends to \(TH(i)\), since
+\[
+   (R+s)e^{it/R}-R\longrightarrow s+it.
+\]
+Indeed, on \(0<t<\pi R/2\) the same derivative estimate as in
+\eqref{eq:vertical} bounds the second difference by
+\(C\min\{1,(R\sin(t/R))^{-2}\}\leq C'/(1+t^2)\).
+
+\subsection*{A maximum principle}
+Let \(u\) be the lift of a smooth real function on a closed hyperbolic
+surface. We will show that \emph{if \(Tu\) has a nonzero horizontal
+period, then \(u\) is constant}. We use the fact that any sequence of
+isometric copies \(u\circ g_n\) has a subsequence converging smoothly
+on compact sets to \(u\circ g\) for some isometry \(g\). Indeed,
+composing \(g_n\) on the left by deck transformations, we can keep
+\(g_n i\) in a compact set.
+
+On each horizontal line, \(Tu\) has mean zero over a period. To see
+this, truncate \eqref{eq:vertical} at height \(A\). This gives a second
+difference of a bounded function, whose averages over long intervals
+tend to zero by translation of the intervals.
+The truncations converge uniformly in \(x\) as \(A\to\infty\).
+Now take a subsequence along which \(u(nz)\to u(gz)\). By
+\eqref{eq:affine} the corresponding transforms are \((Tu)(nz)\).
+Since their periods tend to zero and their means vanish, their locally
+uniform limit \(T(u\circ g)\) vanishes.
+
+For orientation-preserving \(g\), the condition \(T(u\circ g)=0\)
+depends only on \(g(\infty)\), by \eqref{eq:affine}. The set of such
+endpoints is nonempty, closed and invariant under the deck group.
+It cannot be a singleton, since the gradient of a Busemann function
+based there would descend to a vector field of constant nonzero
+divergence. Its convex hull is all of \(\HH\), since distance to the
+hull is bounded by compactness, whereas a missing boundary arc would
+leave out a half-plane. Hence \(T(u\circ g)=0\) for every such \(g\).
+
+Let \(p\) be a maximum point of \(u\), and let \(m(\cosh t)\) be
+the mean of \(u\) on the circle of radius \(t\) about \(p\).
+For \(h>0\), average \(T(u\circ g)(ih)=0\) over all orientation-preserving
+isometries sending \(i\) to \(p\). Since \(\cosh d(i,h+iy)=(1+y^2+h^2)/(2y)\),
+we obtain
+\[
+  \int_0^\infty\left[
+     m\!\left(\frac{1+y^2+h^2}{2y}\right)
+     -m\!\left(\frac{1+y^2}{2y}\right)\right]\dd y=0.
+\]
+Differentiate in \(h^2\) at zero, put \(y=e^t\), and integrate by parts to get
+\[
+   0=\int_0^\infty m'(\cosh t)\dd t
+    =\int_0^\infty \big[m(\cosh t)-u(p)\big]
+           \frac{\cosh t}{\sinh^2t}\dd t .
+\]
+Here \(m'\) is bounded near \(1\) by smoothness and \(m'(v)=O(1/v)\)
+at infinity by the gradient bound, so differentiation is justified by
+dominated convergence. Since \(m\leq u(p)\), every circle about \(p\)
+has mean \(u(p)\), forcing \(u\) to be constant.
+
+\subsection*{The reflected function}
+If \(F\) descends to a closed surface, apply \eqref{eq:rescale} to
+\(g_n(z)=z+n\), passing to a subsequence. We obtain an isometric copy
+of \(F\) annihilated by \(T\). By the maximum principle \(F\) is
+constant, and \eqref{eq:quarter} gives \(F=0\).
+
+It remains to see why \(F\) descends to a closed surface, since
+reflection need not preserve the deck group \(\Gamma\) of the original
+surface. It suffices to show that the functions \(F\circ\gamma\),
+\(\gamma\in\Gamma\), are finite in number, since then the stabilizer
+of \(F\) has finite index in \(\Gamma\).
+
+Suppose otherwise. Choose \(\gamma_n\in\Gamma\) giving distinct functions
+and, by compactness, \(\eta_n\in\Gamma\) such that, along a subsequence,
+\[
+   h_n=\eta_n r\gamma_n\longrightarrow h,
+   \qquad F\circ\gamma_n=f+f\circ h_n .
+\]
+We may assume \(\gamma_n^{-1}(0)\) and \(\gamma_n^{-1}(\infty)\)
+converge on the ideal boundary. The isometries
+\(d_n=h_n^{-1}h_{n+1}\) tend to the identity and are all nontrivial.
+Each fixes at most two boundary points, so we may choose \(x\in\R\)
+distinct from the limiting endpoints and fixed by none of the \(d_n\).
+
+We magnify the displacement of \(x\) to unit length. Put
+\[
+   \epsilon_n=|d_n(x)-x|,\qquad b_n(z)=x+\epsilon_n z.
+\]
+Since \(d_n\to\mathrm{Id}\) smoothly near \(x\), after passing to a
+subsequence we have
+\[
+   b_n^{-1}d_n b_n(z)=\frac{d_n(x+\epsilon_n z)-x}{\epsilon_n}
+   \longrightarrow \tau(z)=z\pm1.
+\]
+Passing to a further subsequence, let \(f\circ b_n\to f_0\) and
+\(f\circ h_n b_n\to f_1\), both isometric copies of \(f\).
+Since \(h_{n+1}b_n=h_n b_n(b_n^{-1}d_n b_n)\), we obtain
+\[
+   F\circ\gamma_n b_n\longrightarrow f_0+f_1,\qquad
+   F\circ\gamma_{n+1}b_n\longrightarrow f_0+f_1\circ\tau .
+\]
+By the choice of \(x\), the inverse images of \(0,\infty\) under both
+sequences of isometries tend to \(\infty\). Applying \eqref{eq:rescale}
+to both limits and subtracting gives \(Tf_1=(Tf_1)\circ\tau\).
+By the maximum principle, \(f_1\), hence \(f\), is constant, a
+contradiction. \hfill\(\square\)
+
+\begin{corollary}\label{cor:finite}
+For all but finitely many complete geodesics in \(M\), restriction
+to any subarc of positive length is injective on \(\A(M)\).
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:restriction} and real analyticity, the exceptional
+geodesics are precisely those contained in the nodal set of some nonzero
+eigenfunction. Judge and Mondal \cite[Theorem~1.1]{JM} proved that
+there are only finitely many such geodesics, counted as unparametrized
+images.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{JM}
+C. Judge and S. Mondal,
+\href{https://doi.org/10.1090/proc/13544}{\emph{Geodesics and nodal sets of
+Laplace eigenfunctions on hyperbolic manifolds}},
+Proc. Amer. Math. Soc. \textbf{145} (2017), 4543--4550.
+\href{https://arxiv.org/pdf/1601.05697\#page=1}{arXiv:1601.05697}.
+\end{thebibliography}
+\end{document}

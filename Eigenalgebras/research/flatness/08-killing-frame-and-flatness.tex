@@ -1,0 +1,343 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{8}
+
+\title{08. A commuting Killing frame, and flat coordinates}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Depends on:} notes 6, 7.\qquad
+\textbf{Proves:} $r=n$, and flatness.\qquad
+\textbf{Used in:} note~0, which assembles the whole argument, and note~14,
+which contrasts the sparse endpoint with Liouville quantum limits.
+\end{center}
+
+\medskip
+
+Everything is now in place.  Note~6 gave a free $\T^r$-action on $\calU$ with
+the geodesic flow inside it and $r\le n$; note~7 projected its generators to
+vector fields $V_1,\ldots,V_r$ on a ball $B\subset M$.  Three short arguments
+finish the proof.
+
+\section{The squeeze \texorpdfstring{$r=n$}{r=n}}
+
+\begin{proposition}\label{prop:r=n}
+$r=n$, and $V_1,\ldots,V_n$ is a frame on $B$.
+\end{proposition}
+
+\begin{proof}
+Project the decomposition $X=\sum_a\omega_aY_a$ of note~6 to the base.  Since
+$d\pi(X(x,v))=v$ and $\widetilde V_a(x,v)=V_a(x)$ by
+Proposition~7.1,
+\begin{equation}\label{eq:velocity-span}
+    v=\sum_{a=1}^r\omega_a(x,v)V_a(x)
+    \qquad\text{for all }(x,v)\in\calP .
+\end{equation}
+Fix $x$.  The connected open set $W_x$ of unit vectors is therefore contained
+in $\Span\{V_1(x),\ldots,V_r(x)\}$.  A proper subspace of $T_xM$ meets the unit
+sphere in a nowhere dense set, so that span is all of $T_xM$ and $r\ge n$.
+Combined with Proposition~6.8 this gives $r=n$, and $n$ spanning vectors in an
+$n$-dimensional space are a basis.
+\end{proof}
+
+\begin{checkpoint}
+The two dimension counts have met.  Contact geometry capped the phase torus at
+$n$ directions from above; the geodesic velocity, once it is known to be a
+combination of \emph{base} fields, forces $n$ from below.
+\end{checkpoint}
+
+\section{The frame commutes, and consists of Killing fields}
+
+\begin{caution}
+A frame of Killing fields does not by itself force flatness: think of a
+left-invariant frame on a nonabelian compact Lie group with a bi-invariant
+metric, where the fields are Killing and frame the tangent bundle but the
+curvature is positive.  What we obtain is the stronger package: the fields
+frame, they \emph{commute}, and each generates local isometries.  Commutation
+is what turns a frame into a coordinate frame.
+\end{caution}
+
+The torus is abelian, so $[Y_a,Y_b]=0$; and $Y_a\omega_b=0$ because $\omega$ is
+constant on orbits.  Hence from $X=\sum_b\omega_bY_b$,
+\begin{equation}\label{eq:Y-commutes-X}
+    [Y_a,X]=\sum_b(Y_a\omega_b)Y_b+\sum_b\omega_b[Y_a,Y_b]=0 .
+\end{equation}
+Since $Y_a$ is $\pi$-related to $V_a$ on $\calP$, brackets are $\pi$-related
+too, so
+\begin{equation}\label{eq:V-commute}
+    [V_a,V_b]=0\qquad\text{on }B .
+\end{equation}
+
+\begin{proposition}\label{prop:killing}
+Each $V_a$ satisfies $\mathcal L_{V_a}g=0$ on $B$.
+\end{proposition}
+
+\begin{proof}
+Let $\widehat F_s$ be the local flow of $Y_a$ on $S^*M$ and $F_s$ that of $V_a$
+on $M$.  Fix $(x,v)\in\calP$.  Since $\calP$ is open, for all sufficiently
+small $s$ (depending on $(x,v)$) the lifted orbit remains in $\calP$.
+There, being $\pi$-related gives
+$\pi\circ\widehat F_s=F_s\circ\pi$, and
+\eqref{eq:Y-commutes-X} gives
+$d\widehat F_s(X)=X\circ\widehat F_s$.  Hence
+\[
+    dF_s(v)
+    =dF_s\bigl(d\pi\,X(x,v)\bigr)
+    =d\pi\bigl(d\widehat F_s\,X(x,v)\bigr)
+    =d\pi\bigl(X(\widehat F_s(x,v))\bigr),
+\]
+which is the projection of the geodesic vector field at a point of $S^*M$,
+hence a \emph{unit} vector.  Differentiating at $s=0$ gives
+\[
+    (\mathcal L_{V_a}g)_x(v,v)
+    =\left.\frac{\dd}{\dd s}\right|_{s=0}
+       (F_s^*g)_x(v,v)=0 .
+\]
+This holds for every $v$ in the open subset $W_x$ of the unit sphere.  The
+quadratic form $v\mapsto(\mathcal L_{V_a}g)_x(v,v)$ therefore vanishes on the
+open cone over $W_x$, hence identically.  Polarisation gives
+$(\mathcal L_{V_a}g)_x=0$, and $x\in B$ was arbitrary.
+\end{proof}
+
+\begin{idea}
+The mechanism is worth stating in one line: the torus generators commute with
+the geodesic flow, so their flows send geodesics to geodesics; a map that sends
+unit-speed geodesics to unit-speed geodesics preserves the metric.  The only
+technical care needed is that we know this for an open cone of directions, not
+all of them --- and an open cone is enough, because the obstruction is a
+quadratic form.
+\end{idea}
+
+\section{Flow coordinates make the metric constant}
+
+Fix $p\in B$ and let $F_a^t$ be the local flow of $V_a$.  Because the fields
+commute, the map
+\[
+    \Theta(y^1,\ldots,y^n)=F_1^{y^1}\circ\cdots\circ F_n^{y^n}(p)
+\]
+is well defined for small $y$ and independent of the order of composition, and
+$d\Theta_0$ sends the $a$-th standard basis vector to $V_a(p)$.  Since the
+$V_a(p)$ form a basis, $\Theta$ is a chart near $p$, and in it
+\begin{equation}\label{eq:coordinate-frame}
+    V_a=\frac{\partial}{\partial y^a}.
+\end{equation}
+Set $c_{bc}=g(V_b,V_c)$.  The flow of $V_a$ preserves $g$
+(Proposition~\ref{prop:killing}) and preserves $V_b,V_c$
+(by \eqref{eq:V-commute}), so $V_a(c_{bc})=0$ for all $a,b,c$; since the $V_a$
+frame the tangent bundle, each $c_{bc}$ is constant near $p$.  By
+\eqref{eq:coordinate-frame},
+\[
+    g=\sum_{b,c=1}^nc_{bc}\dd y^b\dd y^c
+\]
+with constant coefficients.  The Christoffel symbols vanish in these
+coordinates, so $\Rm_g=0$ near $p$.
+
+\section{Globalisation}
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let $(M,g)$ be a closed connected Riemannian manifold admitting an $N$-product
+basis for some finite $N$.  Then $g$ is flat.
+\end{theorem}
+
+\begin{proof}
+For $n\le1$ the curvature vanishes for dimensional reasons, so assume
+$n\ge2$.  The argument above produces flatness on the ball $B$ of \emph{any}
+product patch $\calP\Subset\calU$, and every point of the open set $\calR$ of
+note~6 admits such a patch inside its own connected component.  The bounds
+$r\le n$ and $r\ge n$ were both proved per component, so $r=n$ on every
+component.  Hence $\Rm_g$ vanishes on $\pi(\calR)$.
+
+For any nonempty open $O\subset M$ the open set $\pi^{-1}(O)$ meets the dense
+set $\calR$, so $\pi(\calR)$ meets $O$: the flat set is dense in $M$.  The
+curvature tensor is continuous, so $\Rm_g\equiv0$.
+\end{proof}
+
+\begin{corollary}\label{cor:bieberbach}
+A closed connected Riemannian manifold admitting an $N$-product basis for some
+finite $N$ is, by the
+Killing--Hopf and Bieberbach theorems, isometric to a compact flat manifold
+$\R^n/\Gamma$ with $\Gamma$ a Bieberbach group; it is finitely covered by a flat
+torus.  Note~9 determines exactly which such manifolds occur for each $N$.
+\end{corollary}
+
+\begin{caution}[What is \emph{not} claimed]
+Theorem~\ref{thm:main} produces a commuting Killing frame only locally, on the
+ball $B$.  It does not produce a global torus action on $M$, and it should not:
+compact flat manifolds with nontrivial holonomy --- the Klein bottle, say ---
+admit $N$-product bases by note~9 and have no such global frame.  Flatness is a
+local statement, and that is all the argument delivers.
+\end{caution}
+
+\begin{remark}[Sharpness of the hypothesis]
+The uniformity in $N$ cannot be dropped.  Every compact homogeneous space
+admits a finite product basis (note~12; the Peter--Weyl mechanism is carried
+out for $\SU(2)$ in note~13, \S3), and round spheres are not flat.  What fails for the sphere is Lemma~7.2: the number of torus modes of a
+degree-$L$ spherical harmonic grows with $L$.
+\end{remark}
+
+\end{document}

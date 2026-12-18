@@ -1,0 +1,1866 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{goal}[theorem]{Goal}
+\newtheorem{target}[theorem]{Unproved target}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,d}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Op}{\operatorname{Op}}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\status}[1]{\par\noindent\textbf{Status.} #1\par}
+\title{Marginal rigidity and the quantum estimates for QUE}
+\author{}
+\date{10 November 2026; updated 14 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The objective is quantum unique ergodicity for every exact Laplace
+eigenfunction sequence on an arbitrary fixed closed surface of constant
+negative curvature, without arithmetic or simple-spectrum assumptions.
+On the classical side, an invariant probability with an $H^s$ spatial
+density, $0<s<1/2$, has entropy at least $2s$ on almost every ergodic
+component. Membership of the same density in every such space forces
+Liouville measure. For each fixed $s<1/2$, Gibbs examples permit a
+nonconstant density. This distinction determines the order of the
+cutoff and high-energy limits below. An alternative is uniform decay
+of fixed scalar periods, expressed by a single resolvent defect.
+Both quantum estimates remain open.
+\end{abstract}
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+
+\section{The intended theorem and its quantifiers}\label{sec:goal}
+
+\begin{goal}[Intrinsic QUE for constant negative curvature]\label{goal:QUE}
+Let $(M,g)$ be a closed connected smooth Riemannian surface of constant
+Gaussian curvature $-\kappa^2$, $\kappa>0$. For every sequence
+\[
+ \Delta_g u_j=E_j u_j,\qquad \norm{u_j}_{L^2(dV_g)}=1,
+ \qquad E_j\longrightarrow\infty,
+\]
+prove that
+\begin{equation}\label{eq:QUE}
+ \inner{Au_j}{u_j}\longrightarrow
+ \int_{S^*M}\sigma_0(A)\dd L
+ \qquad\text{for every }A\in\Psi^0(M),
+\end{equation}
+where $L$ is Liouville probability and $\Delta_g=-\operatorname{div}_g\nabla$.
+\end{goal}
+
+This is the geometric QUE objective in the sense of
+Rudnick--Sarnak \cite{RudnickSarnak1994}. It ranges over arbitrary complex
+unit vectors in each exact eigenspace. No orthogonality of the sequence,
+Hecke condition, preferred eigenbasis, eigenvalue simplicity, or quantitative
+rate is assumed. Quantum ergodicity of a density-one subsequence is not the
+desired conclusion. No proof of this goal is supplied here.
+
+A fixed constant rescaling reduces the problem to curvature $-1$. From now
+on $M$ is fixed, closed, connected and oriented, with $K=-1$. Constants may
+depend on $M$; no uniformity over degenerating surfaces is claimed.
+The nonorientable case is covered by lifting to the orientation double
+cover, applying the oriented assertion to the normalized lifts, and
+descending. Noncompact finite-area surfaces and escape of mass are outside
+the scope.
+
+Write
+\[
+ V=\operatorname{area}(M),\quad dA=dV/V,\quad
+ Y=SM\simeq S^*M,\quad P=\sqrt\Delta,
+ \quad \Delta\phi_m=E_m\phi_m,\quad \mu_m=\sqrt{E_m}.
+\]
+Choose a real $L^2(dV)$-orthonormal eigenbasis with
+$\phi_0=V^{-1/2}$. Let $G_t$ be unit-speed geodesic flow, $X$ its generator,
+and $\pi:Y\to M$ projection. All invariant probabilities have mass one.
+The inner product is linear in its first argument. Let $\Pi_E$ denote the
+\emph{whole} exact energy eigenspace projector for $\Delta$, and let
+$\mathsf P_\omega$ denote the whole frequency eigenspace projector for $P$.
+For $\Delta u=Eu$ put $r=\sqrt E$.
+
+The shifted principal-series parameter is $\sqrt{E-1/4}$, not $r$.
+When the semiclassical parameter $h$ in a hyperbolic propagation identity
+is used below, its convention is stated separately. Ordinary area $dV$
+and probability area $dA$ must likewise not be interchanged in the scalar
+formulas.
+
+\section{The quantum regularity targets}\label{sec:quantum-endpoint}
+
+Every semiclassical limit of exact normalized Laplace eigenfunctions is
+an invariant positive probability, and its base marginal is the weak limit
+of $|u_j|^2dV$ \cite[Chapter~5]{Zworski}. We use the following classical results.
+
+\begin{theorem}[Classical marginal criterion]\label{cl:all-subcritical-target}
+For an invariant probability $\mu$ with $\pi_*\mu=f\,dA$,
+membership of $f$ in $H^s(M)$ for $0<s<1/2$ gives entropy at least
+$2s$ on almost every ergodic component. If this holds for all such
+$s$, then $\mu=L$ and $f=1$ almost everywhere. Neither ergodicity
+nor reversal symmetry is required.
+\end{theorem}
+
+See Sections~2--9 of the
+\href{run:../research/scalar-methods/almost-half-derivative-marginal-rigidity.tex}{marginal-rigidity article}
+for the proof by boundary currents. The estimate needed to apply it
+to arbitrary exact eigenfunctions is open.
+
+The \emph{same} limiting density must belong to every subcritical space.
+Its norms need not stay bounded as $s\uparrow1/2$. Positivity,
+invariance, and constant curvature are part of the hypotheses.
+The proof controls the spherical part of the measure and the exact
+Hardy quadrants of its nonspherical remainder, then excludes low-entropy
+positive subcurrents. It does not transfer Sobolev regularity to
+individual ergodic components. It applies without assuming that
+components of quantum limits are themselves quantum limits.
+
+\paragraph{The all-subcritical quantum target.}
+Use the ordinary-area eigenbasis from Section~\ref{sec:goal}, and put
+$A_m(u_j)=\int_M\phi_m|u_j|^2\,dV$ for
+$\norm{u_j}_{L^2(dV)}=1$. Along every subsequence defining a quantum
+limit, seek
+\begin{equation}\label{eq:subcritical-quantum-low-output}
+ \boxed{\text{for every }0<s<\tfrac12,\qquad
+ \sup_{0<\Lambda<\infty}\limsup_{j\to\infty}
+ V\sum_{E_m\le\Lambda}(1+E_m)^s|A_m(u_j)|^2<\infty.}
+\end{equation}
+With $\psi_m=\sqrt V\,\phi_m$, the limiting probability-area
+coefficients are $\beta_m=\sqrt V\lim_jA_m(u_j)$, which explains
+the factor $V$. Each finite sum converges at fixed $\Lambda$.
+The same quantum-limit subsequence must satisfy all exponents;
+constants may depend on $s$ and on that limit. This identifies an
+all-subcritical density and then Theorem~\ref{cl:all-subcritical-target}
+gives $\mu=L$, proving Goal~\ref{goal:QUE}.
+
+The high-energy limit precedes the supremum over $\Lambda$.
+Every repeated output eigenspace is included in full, and the input
+ranges over arbitrary exact unit eigenvectors. Smoothness of each
+finite-energy density gives no regularity of its weak limit.
+No full uniform Sobolev bound on $V|u_j|^2$ is required.
+The estimate \eqref{eq:subcritical-quantum-low-output} is unproved.
+
+\paragraph{The stronger endpoint option.}
+\begin{theorem}[Endpoint marginal rigidity]\label{thm:ep-rigidity}
+If a finite nonnegative invariant measure $\mu$ on $Y$ satisfies
+\[
+ \pi_*\mu=f\,dA,\qquad f\in H^{1/2}(M),
+\]
+then $\mu=\mu(Y)L$ and $f=\mu(Y)$ almost everywhere.
+No ergodicity, absolute continuity on $Y$, or reversal symmetry of
+$\mu$ is required. The statement includes nonorientable $M$.
+\end{theorem}
+
+For a probability, this gives $\mu=L$. For a finite real signed invariant
+measure with the same marginal hypothesis, the available conclusion is
+only $f=\mu(Y)$ almost everywhere; rigidity of the signed measure itself
+is not asserted.
+
+The variance and cosine proof is in \href{run:../research/scalar-methods/16-half-derivative-rigidity.tex}{Note~16}.
+The corresponding quantum target is
+\begin{equation}\label{eq:ep-quantum-low-output}
+ \boxed{\sup_{0<\Lambda<\infty}\limsup_{j\to\infty}
+ V\sum_{E_m\le\Lambda}(1+E_m)^{1/2}|A_m(u_j)|^2<\infty.}
+\end{equation}
+The same normalization, full-eigenspace quantifiers, and order of limits
+as in \eqref{eq:subcritical-quantum-low-output} apply. The bound may
+depend on the quantum limit. It makes the limiting density $H^{1/2}$,
+so Theorem~\ref{thm:ep-rigidity} gives $\mu=L$ by the variance/cosine
+mechanism. This stronger estimate is also unproved.
+
+\paragraph{One positive boundary marginal suffices.}
+Fix an origin in the universal disk and write an
+invariant lifted measure as $dc_\mu(a,b)\,dt$ in oriented endpoint and
+flow-time coordinates. The weighted current
+$d\kappa_\mu=|a-b|^2dc_\mu$ extends to a finite positive measure on
+$\mathbb T^2$, with zero mass on the diagonal. It is the current
+$\mathcal B\mu$ of \href{run:../research/scalar-methods/18-classical-regularity-and-pressure.tex}{Note~18}.
+Its zeroth-row criterion gives
+\[
+ (\operatorname{pr}_1)_*\kappa_\mu
+       \in\bigcap_{\epsilon>0}H^{-\epsilon}(\mathbb T)
+       \quad\Longrightarrow\quad \mu=L.
+\]
+For one fixed $0<\epsilon<1/2$, that hypothesis instead gives entropy
+at least $1-2\epsilon$ on almost every ergodic component.
+These assertions require neither ergodicity nor reversal symmetry
+of $\mu$, nor an $L^2$ base density. The positive-row proof uses
+Bessel energy and positive domination; it does not require the
+signed-row or mixed-quadrant machinery of the spatial criterion.
+
+Here is an exact-eigenfunction realization of the positive row. In the
+normalization of this note let
+$r_j=\sqrt{E_j-1/4}$ and let $T_j$ be the boundary distribution, with
+Poisson exponent $1/2+ir_j$, of the probability-area unit vector
+$\sqrt V\,u_j$. On the boundary use $dm=d\theta/(2\pi)$ and put
+\[
+ b_j=\sqrt{r_j}(D_\theta^2+r_j^2)^{-1/2}T_j,
+ \qquad D_\theta=-i\partial_\theta.
+\]
+The positive boundary realization gives bounded $L^2$ mass,
+uniformly tight rescaled Fourier
+mass, and, along every quantum-limit subsequence,
+\[
+ (\operatorname{pr}_1)_*\kappa_\mu
+       =\frac4V\lim_{j\to\infty}|b_j|^2dm.
+\]
+The proof uses exact Patterson--Sullivan and circle-intertwiner
+multipliers; frequency tightness excludes an extra diagonal measure.
+Thus a sufficient quantum target is
+\begin{equation}\label{eq:boundary-quantum-low-output}
+ \text{for every }\epsilon>0,\qquad
+ \sup_{K\ge1}\limsup_{j\to\infty}
+ \sum_{|m|\le K}(1+m^2)^{-\epsilon}
+       \left|\int e^{-im\theta}|b_j(\theta)|^2dm(\theta)\right|^2
+       <\infty.
+\end{equation}
+As before, the estimate is required for every exact eigenfunction
+sequence, including arbitrary choices in repeated eigenspaces; the
+cutoff is fixed before the spectral limit. This estimate is unproved.
+A countermodel shows why bounded boundary square sums and exact intertwiner
+reality alone do not give it: a model satisfying both has an atomic
+limiting positive energy. The model is not automorphic. The leading
+regularized lattice covariance gives precisely classical current
+covariance, and a uniform removal of the regularizer incurs a sharp
+exponential norm loss. These obstructions identify additional
+finite-frequency information that a proof must use.
+
+Bounded fourth moments would supply only an $L^2$ limiting marginal,
+which is subcritical. The universal quartic law in
+Section~\ref{sec:quantitative} retains positive output mass at energies
+comparable to the input even along real Liouville sequences with bounded
+fourth moments. The cutoff order in \eqref{eq:ep-quantum-low-output}
+therefore distinguishes regularity of the limit from finite-energy
+oscillations.
+
+Below $H^{1/2}$, the endpoint argument in
+\href{run:../research/scalar-methods/16-half-derivative-rigidity.tex}{Note~16} lacks smooth approximation with
+$\mathcal Q(g-f)\to0$ uniformly in the time-normalized integrals.
+The Gibbs examples show that this loss cannot be repaired using
+invariance and any one fixed subcritical exponent alone. The
+all-subcritical theorem uses a different global argument. A finite-energy adaptation
+would also need its own control of the invariance and averaging errors;
+the fixed-time classical commutator limit is not a uniform quantum estimate.
+
+
+
+\subsection{Fixed boundary tests and a stronger integrability target}
+\label{sec:boundary-row-refinement}
+
+For $\kappa=\mathcal B\mu$, define the complex boundary measures
+\[
+ \sigma_n(B)=\int_{B\times\mathbb T}e^{-\iu n\varphi}
+                  \,d\kappa(\theta,\varphi),\qquad
+ \widehat\sigma_n(m)=\widehat\kappa(m,n).
+\]
+Here $\widehat\kappa(m,n)=\int e^{-\iu(m\theta+n\varphi)}d\kappa$,
+and $\sigma_0=(\operatorname{pr}_1)_*\kappa$ is positive.
+Reality makes its negative-frequency Sobolev condition sufficient:
+\begin{equation}\label{eq:positive-row-one-sided}
+ \sum_{m<0}(1+|m|)^{-2\epsilon}
+             |\widehat\kappa(m,0)|^2<\infty,
+ \qquad 0<\epsilon<\tfrac12.
+\end{equation}
+It gives the component entropy bound $1-2\epsilon$.
+
+\paragraph{The separate finite nonzero-row criterion.}
+Write $M=\Gamma\backslash\mathbb D$, fix an origin $O$, and choose
+a compact Dirichlet fundamental domain $\mathcal F\subset B(O,D)$.
+Choose
+\[
+ 0<c_\Gamma<\frac{2\pi e^{-D}}V,\qquad
+ N_\Gamma\in\N,\qquad N_\Gamma c_\Gamma>1.
+\]
+The following alternative gives the same component entropy
+bound for each $0<\epsilon<1/2$:
+\begin{equation}\label{eq:finite-nonzero-row-condition}
+ \sum_{m<0}(1+|m|)^{-2\epsilon}
+             |\widehat\kappa(m,n)|^2<\infty
+ \quad\text{for every }1\le n\le N_\Gamma.
+\end{equation}
+All $\epsilon>0$ give $\mu=L$. This sufficient row count need not be
+optimal. The finite nonzero-row result uses one-sided Fourier control
+and global automorphy in addition to positive domination; its proof
+is separate from the shorter positive zeroth-row proof. Neither
+evenness nor an $L^2$ base density is required.
+
+\paragraph{Smooth observables for the row coefficients.}
+Choose $\rho\in C_c^\infty(\R)$, $\rho\ge0$, $\int\rho=1$.
+For a lifted unit tangent vector $z$, let $a(z),b(z)\in\mathbb S^1$
+be its oriented endpoints, and $t(z)$ its signed flow time from the
+closest point of its geodesic to $O$. Put $w(a,b)=|a-b|^2$ and
+\begin{equation}\label{eq:fixed-row-symbol}
+ A_{m,n}([z])=\sum_{\gamma\in\Gamma}
+ w(a(\gamma z),b(\gamma z))
+ a(\gamma z)^{-m}b(\gamma z)^{-n}\rho(t(\gamma z)).
+\end{equation}
+For each fixed $m,n$, this is a smooth function on $Y$. On the time
+support, a distance-$R$ shell has $O(e^R)$ translates, each with all
+fixed derivatives $O_{m,n,k}(e^{-2R})$. Thus the series converges in
+every $C^k$ norm. Unfolding gives the exact identity
+\[
+ \mu(A_{m,n})=\widehat\kappa_\mu(m,n).
+\]
+Fix a semiclassical quantization, with smooth extensions of these
+symbols off the unit cosphere. A sufficient quantum estimate is that,
+for every $\epsilon>0$, either $n=0$ alone or every
+$1\le n\le N_\Gamma$ satisfies
+\begin{equation}\label{eq:fixed-boundary-row-target}
+ \boxed{\sup_{K\ge1}\limsup_{\substack{E\to\infty\\E\in\spec\Delta}}
+ \sup_{\substack{\Delta u=Eu\\\norm{u}_{L^2(dV)}=1}}
+ \sum_{m=-K}^{-1}(1+|m|)^{-2\epsilon}
+ \left|\inner{\Op_{E^{-1/2}}(A_{m,n})u}{u}\right|^2<\infty.}
+\end{equation}
+Constants may depend on $\epsilon$ and the fixed row. Pass to any
+quantum limit with $K$ fixed, then let $K\to\infty$.
+The supremum includes every vector in the whole exact eigenspace.
+These estimates remain unproved. Bounds on individual matrix elements
+do not control the sum over increasing cutoffs.
+
+\paragraph{Uniform integrability would also suffice.}
+The positive boundary realization above has normalization
+\[
+ |b_j|^2dm\rightharpoonup\frac V4\,\sigma_0.
+\]
+Uniform integrability of these densities, uniformly over all unit
+vectors in high exact eigenspaces, would make every limiting
+$\sigma_0$ absolutely continuous. Positive domination would then
+exclude every nonzero current made from components with entropy
+at most $h_0<1$, since its first endpoint law is carried by a set of
+dimension at most $h_0$. Almost every component would have entropy
+one, and $\mu=L$.
+In particular, the unproved bound
+\begin{equation}\label{eq:boundary-LlogL-target}
+ \limsup_{\substack{E\to\infty\\E\in\spec\Delta}}
+ \sup_{\substack{\Delta u=Eu\\\norm{u}_{L^2(dV)}=1}}
+ \int_{\mathbb T}|b_{r_{\rm ps},\sqrt V u}|^2
+           \log(2+|b_{r_{\rm ps},\sqrt V u}|^2)\,dm<\infty,
+ \qquad r_{\rm ps}=\sqrt{E-1/4},
+\end{equation}
+would prove QUE. Here the subscripts record the principal-series
+parameter and the probability-area unit state used to define $b$.
+This is a stronger sufficient condition, not an equivalent formulation
+of QUE: weak convergence of densities to a constant does not itself
+imply uniform integrability. The limit-first boundary row estimates
+remain the weaker sufficient targets.
+
+\subsection{Uniform projection, scalar decay, and compactness stability}
+
+\begin{theorem}[Uniform-projection rigidity]\label{thm:projection}
+On any closed connected oriented smooth Riemannian surface whose geodesic
+flow is ergodic for Liouville probability $L$, an invariant probability
+with marginal $dA$ equals $L$. No reversal symmetry or absolute
+continuity of the invariant probability is assumed.
+\end{theorem}
+
+The \href{run:../research/scalar-methods/uniform-projection-rigidity.tex}{uniform-projection article}
+proves this by a finite reciprocal identity.
+The surface hypothesis is essential, as shown by the three-dimensional
+invariant lift in \href{run:../research/models-and-obstructions/23-invariant-lifts-in-dimension-three.tex}{Note~23}.
+For our surface, the theorem gives
+\begin{equation}\label{eq:spatial-phase}
+ |u_j|^2dV\rightharpoonup dV/V
+ \quad\Longrightarrow\quad
+ \text{every semiclassical limit of }u_j\text{ is }L.
+\end{equation}
+This also handles complex eigenfunctions; the measure need not initially
+be even. There is no remaining need to prove angular equidistribution
+separately once spatial QUE is established.
+
+There is a qualitative stability statement: if probabilities $\nu_j$ satisfy
+\[
+ \pi_*\nu_j\rightharpoonup dA,\qquad
+ \nu_j(Xa)\longrightarrow0\quad\text{for every }a\in C^\infty(Y),
+\]
+then $\nu_j\rightharpoonup L$. This follows from compactness and
+Theorem~\ref{thm:projection}. This compactness proof is qualitative;
+Section~\ref{sec:recorded-Nov11} records the subsequent logarithmic
+moduli for invariant probabilities. Projection is not asserted to be
+injective on all invariant measures.
+
+\section{The precise scalar task}\label{sec:scalar}
+
+For any normalized exact eigenfunction define
+\begin{equation}\label{eq:scalar-data}
+ A_m(u)=\int_M\phi_m|u|^2\dd V,\qquad A_0=V^{-1/2},
+ \qquad
+ D(u)=\sum_{m>0}\frac{|A_m(u)|^2}{E_m+2}.
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:D-definition}
+ D(u)=\inner{|u|^2-V^{-1}}
+ {(\Delta+2)^{-1}(|u|^2-V^{-1})}\ge0.
+\end{equation}
+The inverse acts on base functions. This is a spatial negative-Sobolev
+defect, distinct from the frequency-gap resolvent in Section~\ref{sec:gaps}.
+
+\begin{theorem}[Equivalent forms of the remaining problem]\label{thm:scalar}
+Under the standing hyperbolic-surface hypotheses and
+Theorem~\ref{thm:projection}, the following are equivalent:
+\begin{enumerate}
+\item Intrinsic microlocal QUE, as in \eqref{eq:QUE}.
+\item For every fixed $m>0$,
+\begin{equation}\label{eq:period-target}
+ \sup_{\substack{\Delta u=Eu\\\norm{u}_2=1}}|A_m(u)|\longrightarrow0.
+\end{equation}
+\item For every fixed $m>0$,
+\begin{equation}\label{eq:compression-target}
+ \norm{\Pi_E M_{\phi_m}\Pi_E}_{2\to2}\longrightarrow0.
+\end{equation}
+\item The positive scalar defect tends to zero uniformly:
+\begin{equation}\label{eq:D-target}
+ \boxed{\displaystyle
+ \sup_{\substack{\Delta u=Eu\\u\ {\rm real},\ \norm{u}_2=1}}
+ D(u)\longrightarrow0\qquad(E\to\infty).}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Dependence and energy notation]
+The scalar-to-phase implication uses Theorem~\ref{thm:projection}:
+decay of every fixed nonconstant scalar coefficient gives each invariant
+semiclassical limit the base marginal $dV/V$, and uniform-projection
+rigidity then identifies that limit with $L$. The effective
+projection-stability moduli summarized in Section~\ref{sec:recorded-Nov11}
+now quantify this implication, while leaving scalar decay open.
+Here $E$ is the varying eigenvalue in $\Delta u=Eu$, whereas $E_m$
+is the eigenvalue of the fixed test function $\phi_m$; $m>0$ stays
+fixed as $E\to\infty$ through $\spec\Delta$. Both are Laplace
+eigenvalues, with frequencies $\sqrt E$ and $\sqrt{E_m}$, respectively.
+The projector $\Pi_E$ acts on the whole space $\ker(\Delta-E)$.
+\end{remark}
+
+The limits run through the spectrum. Conditions on the diagonal of one
+selected eigenbasis do not imply \eqref{eq:compression-target} in the
+presence of multiplicity. For the scalar conditions, real vectors suffice:
+if $u=v+\iu w$, then $|u|^2=v^2+w^2$, and its probability density is a
+convex combination of the normalized real densities. The square root of
+$D$ is a norm of the centered density, so the real uniform statement
+also controls complex densities.
+
+\subsection{Uniform tails and finite witnesses}
+
+The following recorded bound is already available, uniformly over all
+normalized exact eigenfunctions and their energies:
+\begin{align}
+ \sum_{E_m\le\Lambda}|A_m(u)|^2
+ &\le C_M(1+\sqrt\Lambda),\label{eq:count-bound}\\
+ \sum_{E_m>\Lambda}\frac{|A_m(u)|^2}{E_m+2}
+ &\le C_M(1+\Lambda)^{-1/2}.\label{eq:D-tail}
+\end{align}
+Its proof uses the local ball-mass estimate
+$\int_{B_s(x)}|u|^2dV\le C_Ms$ down to the wavelength
+\cite[(1.11)]{Sogge2015}, the surface sup-norm bound below that scale,
+and the heat kernel. In particular
+\[
+ \sum_m e^{-tE_m}|A_m(u)|^2\le C_Mt^{-1/2},\qquad 0<t\le1;
+\]
+dyadic summation gives \eqref{eq:D-tail}.
+
+This explains the equivalence between fixed-period decay and
+\eqref{eq:D-target}: first keep $\Lambda$ fixed while the high energy
+tends to infinity, then let $\Lambda$ increase. The current unconditional
+estimate is only
+\begin{equation}\label{eq:D-bounded}
+ D(u)=O_M(1).
+\end{equation}
+If $D$ stays above a fixed positive threshold, \eqref{eq:D-tail} forces
+a witness among finitely many fixed nonconstant scalar modes. One may
+therefore start a contradiction argument with a sequence of real exact
+unit eigenfunctions and one fixed $m>0$ for which $|A_m(u_j)|\ge\delta>0$.
+The unresolved step is to contradict such a sequence, not to prove
+another energy-independent bound on $D$.
+
+\subsection{Finite certificates: what the starting theorem already buys}
+
+For every real $a\in C^\infty(Y)$ and every fixed $\varepsilon>0$, the
+recorded separation argument gives finite real mean-zero eigenfunction
+sums $f_\pm=\sum_{m=1}^N f_{\pm,m}\phi_m$ and smooth real $g_\pm$ such that
+\begin{equation}\label{eq:certificate}
+ \pm(a-L(a))\le\varepsilon+f_\pm\circ\pi+Xg_\pm
+ \quad\text{pointwise on }Y.
+\end{equation}
+Indeed, a positive functional separating the relevant affine space from
+the open positive cone would define an invariant probability with uniform
+base projection. Theorem~\ref{thm:projection} identifies it with $L$,
+contradicting the separation. No closedness or density assertion about
+scalar-plus-coboundary functions is needed.
+
+For an invariant probability $\nu$, integration gives
+\[
+ |\nu(a)-L(a)|\le\varepsilon+
+ C_{a,\varepsilon}
+ \left(\sum_{m=1}^N
+ \frac{|\nu(\phi_m\circ\pi)|^2}{E_m+2}\right)^{1/2},
+\]
+where
+\[
+ C_{a,\varepsilon}=
+ \max_\pm\left(\sum_{m=1}^N(E_m+2)|f_{\pm,m}|^2\right)^{1/2}.
+\]
+For $A=A^*\in\Psi^0(M)$ with symbol $a$, quantizing $g_\pm$ and using
+sharp G\aa rding yields, for $Pu=ru$,
+\begin{equation}\label{eq:quantum-certificate}
+ |\inner{Au}{u}-L(a)|
+ \le\varepsilon+C_{a,\varepsilon}D(u)^{1/2}
+       +C'_{a,\varepsilon}r^{-1}.
+\end{equation}
+The relevant commutator expectation
+$\inner{\iu[P,G_\pm]u}{u}$ vanishes exactly.
+
+The number of modes, coefficients, and symbol seminorms have no effective
+dependence on $\varepsilon$ in the separation proof. Choosing
+$\varepsilon=\varepsilon(E)$ without additional estimates is unjustified.
+The certificates transfer scalar decay to phase decay; they do not produce
+scalar decay or a contraction of $D$.
+
+\section{Quantitative conversion and further exclusions}
+\label{sec:recorded-Nov11}
+
+
+The scalar-to-phase conversion is now quantitative. In probability-area
+normalization let
+\[
+ \mathfrak D(u)=\sum_{m>0}
+ \frac{|\langle |u|^2,\psi_m\rangle_{L^2(dA)}|^2}{E_m+2},
+ \quad \psi_m=\sqrt V\phi_m,
+ \quad h=(E-1/4)^{-1/2}.
+\]
+For a fixed integer $s\ge2$, put
+$\beta=4/((s+1)(s+2))$ and
+$\epsilon_u=\sqrt{\mathfrak D(u)}+h^\beta$.
+The quantitative projection-rigidity estimate for real exact
+unit states is
+\[
+ |\langle\Op_h(a)u,u\rangle-L(a)|
+ \le \frac{C_M\|a\|_{H^{s+10}}}
+ {\sqrt{\log(e+\epsilon_u^{-1})}}.
+\]
+Real positive density matrices in one full eigenspace satisfy the same
+bound with their total spatial density. For complex exact states the
+denominator becomes $\sqrt{\log\log(e^e+\epsilon_u^{-1})}$, with a
+fixed smooth seminorm in the numerator. The proof uses an exactly
+invariant normalized Patterson--Sullivan distribution, central heat
+regularization, and a finite inverse identity with a controlled
+positivity error. It does not assume positivity of that distribution.
+The unresolved estimate is still $\mathfrak D(u)\to0$.
+
+For invariant probabilities the same argument gives logarithmic
+projection moduli. An pressure estimate also gives
+\[
+ D(\mu)\le C_M(1-h_\mu(G_1)).
+\]
+There are also sparse boundary Fourier-growth criteria and their
+componentwise entropy consequences. Energy is taken to infinity before
+the fixed Fourier cutoff is increased. These are weaker sufficient
+targets than a full uniform Sobolev estimate on every finite-energy
+density; their required quantum bounds remain open.
+
+Three exclusions matter for choosing the next route.
+First, the full moving Green test for the forward Ward functional cannot
+be $o(h)$: its exact right side is
+$\sum_{m>0}E_m(E_m+2)^{-1}|A_m|^2$, bounded below by the nontrivial
+real fourth-moment floor. Fixed scalar cutoffs give a different target.
+Second, removing the upper endpoint of the square-spectrum law still
+permits a biased diffuse invariant marginal. Small beam insertions also
+change fourth moments at $o(h/|\log h|)$ residual without changing the
+quantum limit; exact projection removes that excess.
+Third, boundary defect gaps above the regularization threshold measure
+distinct Laplace spacing. At critical-log regularization zero is
+essential spectrum, and positive-width resolvents admit nonuniform
+approximate orbital states. None of these states is a
+constructed exceptional Laplace eigenfunction.
+
+There is a stronger exact quartic constraint worth retaining: the
+nonscalar remainders at different spins are coupled by common nonnegative
+holomorphic lowest-weight coefficients. At $k\asymp E^{1/4}$ the upper
+edge is governed by a parabolic-cylinder equation, rather than the
+fixed-spin Chebyshev limit. The exact triangular constraints and
+uniform recurrence asymptotics are available. Growing-degree tail
+and holomorphic-coefficient estimates remain missing.
+
+On the counterexample side, a conditional implication is
+\[
+ \#\bigl(\operatorname{Spec}\sqrt\Delta\cap[R_n-A,R_n+A]\bigr)
+ =O(\log R_n)
+ \ \Longrightarrow\ \text{an exact quantum limit with geodesic mass},
+\]
+where frequencies are counted without multiplicity, $A>0$ is fixed,
+and the surface is fixed. No surface satisfying this hypothesis has been
+identified. Exact projection and a global return estimate remain
+obstructions to constructing an exceptional exact eigenfunction;
+local dilation models do not supply that return.
+
+\section{The exact signed system available for the scalar problem}
+\label{sec:algebra}
+
+In this section $u$ is real. Write $\rho=u^2$, and let
+\[
+ c_{ijk}=\int_M\phi_i\phi_j\phi_k\dd V,
+ \qquad \rho=\sum_m A_m\phi_m.
+\]
+Thus $c_{ijk}$ is fully symmetric in the chosen real basis. For complex
+bases the output conjugation must be retained. The eigenvalues and
+multiplication tensor are the basic data; no closure of the finite
+eigenfunction span under multiplication is assumed. For fixed smooth
+inputs the spectral expansions converge with enough derivatives to justify
+the product identities below.
+
+\subsection{Associativity, the density equation, and row positivity}
+
+The multiplication tensor satisfies
+\begin{equation}\label{eq:associativity}
+ \sum_m c_{ijm}c_{k\ell m}
+ =\sum_m c_{ikm}c_{j\ell m}.
+\end{equation}
+For a real exact eigenfunction, the elementary density equation is
+\begin{equation}\label{eq:density-PDE}
+ 2\rho\Delta\rho+|d\rho|^2=4E\rho^2.
+\end{equation}
+Its signed spectral form is
+\begin{equation}\label{eq:row-equations}
+ \sum_{a,b}[3(E_a+E_b)-E_m-8E]c_{abm}A_aA_b=0
+ \quad\text{for every }m.
+\end{equation}
+The infinite multiplication matrix of the density is positive:
+\begin{equation}\label{eq:row-PSD}
+ \mathsf M(A)_{pq}=\sum_a c_{pqa}A_a
+ =\int_Mu^2\phi_p\phi_q\dd V,\qquad
+ \mathsf M(A)\succeq0,\qquad A_0=V^{-1/2}.
+\end{equation}
+Its positivity means positivity on every finite coefficient vector.
+The products $A_aA_b$ in \eqref{eq:row-equations} retain coherence.
+Replacing them by independent nonnegative variables weakens the system.
+
+Nonnegativity and \eqref{eq:density-PDE} are not a converse characterization
+of eigenfunction squares. On the circle of length $2\pi$,
+$\rho=1-\cos x$ satisfies the equation with $E=1/4$, but its local signed
+square roots are antiperiodic. Global sign monodromy is an additional issue.
+This example diagnoses the converse inference; it is not a hyperbolic
+counterexample.
+
+\subsection{The exact moments and the stress remainder}
+
+Put $M_k=\sum_m E_m^kA_m^2$, $S=M_0=\norm{u}_4^4$. The recorded identities are
+\begin{align}
+ M_1&=\frac{4E}{3}S,\label{eq:first-moment}\\
+ \sum_mE_m\bigl[E_m(E_m-1)-6EE_m+E(8E+1)\bigr]A_m^2&=0.
+ \label{eq:cubic-moment}
+\end{align}
+The second is the external hyperbolic consistency identity
+\cite[(4.3)]{Bonifacio2021}. In particular,
+\[
+ \frac{M_3}{E^3}=
+ \left(6+\frac1E\right)\frac{M_2}{E^2}
+ -\left(8+\frac1E\right)\frac{M_1}{E}.
+\]
+The lower-order terms matter at finite energy.
+
+With $\delta=-\operatorname{div}$ on symmetric tensors and
+$\Hess^0 f=\Hess f-\tfrac12(\operatorname{tr}_g\Hess f)g$, set
+\[
+ h_u=du\otimes du-\tfrac12|du|^2g,\qquad
+ \TT(M)=\{q:\operatorname{tr}_gq=0,\ \delta q=0\}.
+\]
+If the genus is $\mathfrak g\ge2$, the real TT space has dimension
+$6\mathfrak g-6$ and corresponds to holomorphic quadratic differentials.
+The exact orthogonal decomposition is
+\begin{equation}\label{eq:stress}
+ h_u=E\Hess^0(\Delta+2)^{-1}\rho+q_u,
+ \qquad q_u\in\TT(M),\qquad \norm{q_u}_2=O_M(E).
+\end{equation}
+For $H_m=\Hess^0\phi_m$,
+\[
+ \delta H_m=\frac{E_m+2}{2}d\phi_m,
+ \qquad \inner{H_m}{H_n}=\frac{E_m(E_m+2)}2\delta_{mn}.
+\]
+Writing
+\[
+ G(u)=\sum_m\frac{A_m^2}{E_m+2}=\frac1{2V}+D(u),
+\]
+the norm identity is
+\begin{equation}\label{eq:stress-norm}
+ Q_E(A):=\norm{q_u}_2^2
+ =\frac{M_2}{8}-\frac{2E^2}{3}S+E^2G(u)\ge0.
+\end{equation}
+Equivalently, for
+$J(u)=\sum_m E_m(4E-E_m)A_m^2/E^2$,
+\begin{equation}\label{eq:stress-D}
+ J(u)=8G(u)-8\frac{\norm{q_u}_2^2}{E^2},
+ \qquad
+ D(u)=\frac{\norm{q_u}_2^2}{E^2}+\frac18J(u)-\frac1{2V}.
+\end{equation}
+These identities expose a possible splitting but do not close it.
+The proposed pair $\norm{q_u}_2/E\to0$, $\limsup J(u)\le4/V$ would
+suffice; neither estimate is available. Bounding the sum in the second
+identity merely restates the original target.
+
+For fixed $\tau\in\TT(M)$, the operator
+\[
+ A_\tau=P^{-1}\bigl[-\operatorname{div}(\tau^\sharp\nabla)\bigr]P^{-1}
+\]
+is selfadjoint of order zero, with $P^{-1}$ zero on constants, and
+$\inner{A_\tau u}{u}=\inner{q_u}{\tau}/E$.
+The finite certificates therefore give
+\begin{equation}\label{eq:TT-certificate}
+ \frac{\norm{q_u}_2}{E}\le
+ \varepsilon+C_\varepsilon D(u)^{1/2}+C'_\varepsilon E^{-1/2}.
+\end{equation}
+There is no independent surviving TT obstruction once scalar QUE is known,
+but \eqref{eq:TT-certificate} is not a contraction of $D$.
+
+\subsection{Coupled-row constraints that retain more information}
+
+For basis eigenfunctions, the Gram matrix
+$K_{ij}=\inner{q_{\phi_i}}{q_{\phi_j}}$ is given entirely by scalar data:
+\begin{align}\label{eq:TT-Gram}
+ K_{ij}={}&\frac14\sum_m(E_i+E_j-E_m)^2c_{ijm}^2\notag\\
+ &-\frac12\sum_m(E_i-E_m/2)(E_j-E_m/2)c_{iim}c_{jjm}\notag\\
+ &-\frac{E_iE_j}{2}\sum_{m>0}\frac{E_m}{E_m+2}c_{iim}c_{jjm},
+ \qquad K\succeq0,\quad \rank K\le6\mathfrak g-6.
+\end{align}
+Finite rank alone cannot exclude exceptional rows: all their stress
+vectors could lie in one TT direction. Cross-row compatibility is needed.
+
+For real normalized $\Delta u=Eu$ and $\Delta f=Ff$, the mixed Bochner
+inequality is
+\begin{align}\label{eq:mixed-Bochner}
+ &\sum_m(E-E_m/2)(F-E_m/2)c_{uum}c_{ffm}\notag\\
+ &\hspace{1em}\ge
+ \sum_{m>0}
+ \frac{[(E+F)E_m-(E-F)^2]^2}{4E_m(E_m+2)}c_{ufm}^2.
+\end{align}
+Here triples involving $u$ mean their actual integrals, even when $u$
+is not a chosen basis vector. The identity comes from projecting
+\[
+ s_{u,f}=\tfrac12(du\otimes df+df\otimes du)
+          -\tfrac12\langle du,df\rangle g
+\]
+onto the scalar Hessians. For fixed low $f$, the coefficient of the target
+channel tends to $9F^2/4$, whereas ordinary gap channels can carry an
+$O(E)$ budget. This inequality alone has no closing sign.
+
+There is a localized Gram constraint. For fixed $f_a=\phi_a$, set
+$B_{am}=\inner{f_a h_u}{H_m}$. Its scalar formula is
+\begin{align}\label{eq:localized-B}
+ B_{am}={}&\frac{EE_m}{2}\sum_n A_nc_{amn}\notag\\
+ &-\frac14\sum_\ell(E+E_a-E_\ell)(E+E_m-E_\ell)c_{ua\ell}c_{um\ell}\notag\\
+ &-\frac18\sum_nE_n(E_a+E_m-E_n)A_nc_{amn}.
+\end{align}
+Then
+\begin{equation}\label{eq:localized-Gram}
+ \mathcal Q_{ab}=\inner{f_ah_u}{f_bh_u}
+ -\sum_{m>0}\frac{2B_{am}B_{bm}}{E_m(E_m+2)}\succeq0.
+\end{equation}
+The first term is also determined by the scalar tensor and eigenvalues.
+The localized remainders are generally \emph{not} TT: multiplication by
+$f_a$ creates a divergence that need not be exact. There is no automatic
+rank bound $6\mathfrak g-6$ for $\mathcal Q$.
+
+The existing coupled-row proposal is to use
+\eqref{eq:associativity}, \eqref{eq:row-equations}, \eqref{eq:row-PSD},
+\eqref{eq:TT-Gram}, \eqref{eq:mixed-Bochner}, and
+\eqref{eq:localized-Gram} together for several products $fu$, rather
+than treating each high--high row as an independent nonnegative measure.
+
+\section{Available quantitative restrictions and their exact limits}
+\label{sec:quantitative}
+
+Unless a bilinear or complex extension is explicitly stated, $u$ and
+$u_j$ in this section are real normalized exact eigenfunctions. The
+fourth-moment conclusions in particular have this real-state hypothesis.
+
+\subsection{Analytic tails, interior bands, and fourth moments}
+
+The Greilhuber--Speciel analytic-multiplier input
+\cite{GS2026} gives, for a normalized eigenfunction $f$ and sufficiently
+small fixed $\epsilon>0$,
+\[
+ \norm{e^{\epsilon P}M_f e^{-\epsilon P}}_{2\to2}
+ \le C(1+\mu_f)^{A_{\rm an}} e^{\epsilon\mu_f}.
+\]
+In particular, for $Pu=ru$,
+\begin{equation}\label{eq:analytic-tail}
+ \norm{e^{\epsilon P}(u^2)}_2
+ \le C(1+r)^{A_{\rm an}} e^{2\epsilon r}.
+\end{equation}
+Weighted output tails beyond $2r+B\log(2+r)$ can be made smaller than
+any prescribed negative power of $r$, with $B$ depending on the fixed
+weight. One consequence is
+\[
+ \sum_{E_m>4E}\frac{E_m(E_m-4E)}{E^2}A_m^2=o(1).
+\]
+This is stronger edge control than a cutoff at $(2+\epsilon)r$.
+
+Recorded consequences of these tails, the moments, and tensor positivity
+include the following.
+\begin{enumerate}
+\item If $S_j\to S<\infty$ and $u_j^2\rightharpoonup\sigma$ weakly in
+$L^2(M)$, then
+\begin{equation}\label{eq:low-output-cost}
+ S\ge\tfrac32\norm{\sigma}_2^2.
+\end{equation}
+Thus a persistent normalized fixed-low coefficient of magnitude at least
+$\delta$ costs at least $3\delta^2/2$ above $3/(2V)$ in a bounded-fourth-
+moment limit. No matching upper fourth-moment bound is known here.
+\item For each fixed $0<a<b<4$,
+\[
+ \sum_{aE\le E_m\le bE}A_m^2\le C_{a,b,M}.
+\]
+Polarization gives the corresponding same-eigenspace bilinear product
+bound, with uniformity over whole eigenspaces and complex inputs.
+\item If $S_j\to\infty$, then
+\[
+ S_j^{-1}\sum_m A_m(u_j)^2\delta_{E_m/E_j}
+ \rightharpoonup\tfrac23\delta_0+\tfrac13\delta_4.
+\]
+The zero endpoint can contain energies tending to infinity but $o(E_j)$;
+it does not assert concentration in fixed low modes.
+\end{enumerate}
+
+The geometric TT constant
+\[
+ \alpha_M=\sup_{q\in\TT(M)\setminus\{0\}}
+ \frac{\norm{q}_1}{\sqrt V\norm{q}_2}<1
+\]
+gives an unconditional recorded strict gap
+\begin{equation}\label{eq:L4-gap}
+ \liminf_{E\to\infty}V\norm{u}_4^4\ge\tfrac32+c(\alpha_M)>\tfrac32,
+ \qquad
+ c(\alpha)=
+ \begin{cases}
+ \tfrac34(1-2\alpha^2),&0\le\alpha\le\tfrac12,\\
+ \tfrac32(1-\alpha)^2,&\tfrac12\le\alpha<1.
+ \end{cases}
+\end{equation}
+The strictness uses finite-dimensional compactness and zeros of nonzero
+holomorphic quadratic differentials. The newer all-fixed-spin identities
+give the real Gaussian lower bound along Liouville sequences, as follows.
+None of these lower bounds is an upper bound forcing scalar decay.
+
+\subsection{The universal quartic law}
+
+Suppose that $u_j$ are real normalized exact eigenfunctions,
+$E_j\to\infty$, with $\|u_j\|_4^4\to S<\infty$, weak $L^2(dV)$
+limit $u_j^2\rightharpoonup\sigma$, and semiclassical limit
+$\mu=\sigma(x)dV(x)p_x(d\theta)$. Here $p_x$ is a reversal-even
+conditional probability on directions. Define the finite measures
+\[
+ \nu_j=\sum_m A_m(u_j)^2\delta_{E_m/E_j},\qquad
+ \Gamma_\mu=(2-2\cos(\theta-\varphi))_*
+       \bigl(\sigma^2dV\,p_x(d\theta)p_x(d\varphi)\bigr).
+\]
+The universal law is
+\begin{equation}\label{eq:universal-quartic}
+ \nu_j\rightharpoonup
+ 2\Gamma_\mu+
+ \left(\frac{2S}{3}-\|\sigma\|_2^2\right)\delta_0+
+ \left(\frac S3-\|\sigma\|_2^2\right)\delta_4.
+\end{equation}
+The endpoint corrections may be negative; the entire limiting measure
+is positive. The proof mechanism is as follows. Exact raising gives density
+polynomials tending to Chebyshev polynomials and the exact scalar
+projection multiplier
+\[
+ C_k(F)^2=\prod_{\ell=0}^{k-1}
+ \frac{F+2\ell(2\ell+1)}{F+(2\ell+1)(2\ell+2)},\qquad F>0.
+\]
+The finite Hodge complement includes descendants of \emph{every} lower
+holomorphic kernel, not only the top one. Its coefficients are fixed
+order-zero observables and have controlled semiclassical limits. This
+closes the previously missing fixed-spin projection step. Adjacent-spin
+products determine the odd moments. High energy is taken at each fixed
+spin before polynomial uniqueness is used; no uniform growing-spin
+estimate is assumed.
+
+For $\mu=L$, one has $\sigma=1/V$ and
+$\Gamma_\mu=\omega_{\rm arc}/V$, where
+$d\omega_{\rm arc}(x)=dx/(\pi\sqrt{x(4-x)})$ on $(0,4)$. Hence
+\begin{equation}\label{eq:Liouville-quartic}
+ \nu=\frac1V\delta_0+\frac2V\omega_{\rm arc}
+ +\left(S-\frac3V\right)
+       \left(\frac23\delta_0+\frac13\delta_4\right).
+\end{equation}
+Positivity at $4$ proves
+$\liminf_j\|u_j\|_4^4\ge3/V$ for every real Liouville sequence,
+including when its fourth moments are unbounded. This supersedes the
+earlier $9/(4V)$ finite-moment bound. It is not a claim of Gaussian
+amplitude statistics or a bound with the same constant for complex
+eigenfunctions. The finite $k=2$ Hankel checkpoint already gives
+$V\liminf\|u_j\|_4^4\ge(33+\sqrt{33})/16$ under the same Liouville
+hypothesis.
+
+More generally let $\overline p_x$ be the pushforward to unoriented
+directions and
+$\mathcal A(\mu)=\int\sigma^2\sum_\vartheta
+\overline p_x\{\vartheta\}^2dV$. The law implies
+$S\ge3\|\sigma\|_2^2-\tfrac32\mathcal A(\mu)$, so nonatomic
+conditional directions give $S\ge3\|\sigma\|_2^2$. Another
+result, obtained by Klein-model slicing, gives nonatomicity for ergodic
+invariant measures of entropy greater than $1/2$. Any use of the
+component-entropy improvement also retains the hypotheses and status of
+\eqref{eq:entropy-tail}.
+The universal law is compatible with a biased marginal when
+$S\ge3\|\sigma\|_2^2$ and does not force the missing scalar decay.
+
+\subsection{The cubic spectral hole}
+
+The cited external theorem of Wang--Zhang
+\cite[Theorem 1.1]{WangZhang2026}, on closed surfaces of nowhere-zero
+Gaussian curvature, gives for fixed smooth $w$ and same-frequency inputs
+\begin{equation}\label{eq:cubic-theorem}
+ \left|\int_M wu_1u_2u_3\dd V\right|
+ \le C_w r^{-1/6}\prod_{j=1}^3\norm{u_j}_2.
+\end{equation}
+Duality gives
+\begin{equation}\label{eq:exact-cubic-hole}
+ \norm{\mathsf P_r(wu^2)}_2\le C_wr^{-1/6},
+\end{equation}
+with no multiplicity factor. For $w=\phi_a$, this is
+\[
+ \sum_{\mu_j=r}\left|\sum_b A_bc_{abj}\right|^2
+ \le C_ar^{-1/3}.
+\]
+The signed inner sum is important.
+
+The existing work also derives a cluster extension from the arbitrary-
+$L^2$-input local estimate and rescaling in
+\cite[\S2.1 and Lemma 3.4]{WangZhang2026}. If
+$v_j\in\operatorname{Ran}\one_{[r-R,r+R]}(P)$, then
+\[
+ \left|\int_Mwv_1v_2v_3\dd V\right|
+ \le C_wR(1+r/R^3)^{-1/6}\prod_j\norm{v_j}_2,
+ \qquad 1\le R\le r/\nu_0,
+\]
+for a fixed sufficiently large $\nu_0$. In particular, for an exact input
+$u$ and $1\le R\lesssim r^{1/3}$,
+\begin{equation}\label{eq:cluster-hole}
+ \norm{\one_{[r-R,r+R]}(P)(wu^2)}_2^2
+ \le C_wr^{-1/3}R^3.
+\end{equation}
+Thus $R=o(r^{1/9})$, including logarithmic $R$, gives a vanishing hole.
+
+The QUE coefficient has two high inputs and one \emph{fixed low} output;
+the cubic estimate has three comparable high frequencies. No controlled
+signed recoupling transferring \eqref{eq:cluster-hole} to
+\eqref{eq:period-target} has been obtained. Existing fixed-input
+subconvexity or bootstrap constants cannot silently be used uniformly
+when those inputs themselves tend to high energy. The converse bootstrap
+theorem \cite{Adve2025} motivates retaining the complete consistency
+system, but gives no QUE saving from a finite relaxation.
+
+\subsection{A concrete obstruction to closing a scalar relaxation}
+\label{subsec:relaxation}
+
+The following recorded model satisfies the two exact scalar moments and
+TT norm positivity while retaining a fixed low defect. It must be excluded
+by any proposed strengthening of that relaxation.
+
+Fix a low output energy $F>0$, set $t=1/(10V)$, and put squared row weights
+$1/V,t,a,b$ at the formal energies $0,F,E/2,7E/2$. Define
+\[
+ q_E(x)=x[x(x-1)-6Ex+E(8E+1)],\qquad
+ B_E=\frac1V+\left(1-\frac{3F}{4E}\right)t,
+\]
+\begin{equation}\label{eq:two-shell}
+ b=\frac{(21/5+2/(5E))B_E-q_E(F)t/E^3}{21/5-81/(10E)},
+ \qquad a=\frac{13b-8B_E}{5}.
+\end{equation}
+For large $E$, $a,b>0$ and $a,b\to B=1/V+t$. The model satisfies
+\eqref{eq:first-moment} and \eqref{eq:cubic-moment} exactly, and
+\[
+ G\to\frac1{2V}+\frac{t}{F+2},\quad J\to\tfrac72B,\quad
+ \frac{Q_E}{E^2}\to
+ \frac1{16V}+\left(\frac1{F+2}-\frac7{16}\right)t
+ \ge\frac3{160V}>0.
+\]
+It has bounded interior mass and compatible resolvent tails. The two high
+formal energies can be replaced by actual eigenvalues asymptotic to them,
+adjusting the weights by the nonsingular two-by-two moment system.
+Since the outputs avoid the input shell, the corresponding formal density
+also has superpolynomially small exact-energy projection after multiplication
+by any fixed smooth $w$; the cubic hole does not remove this relaxation.
+
+This is not an asserted nonnegative density, eigenfunction square, or full
+consistent multiplication tensor. It need not satisfy the complete signed
+row equations, mixed positivity, or cross-row TT compatibility. Its precise
+role is to refute closure from the displayed reduced constraints alone.
+
+\section{Frequency-gap criteria as alternative targets}\label{sec:gaps}
+
+For $Pu=ru$ and a fixed $A\in\Psi^0(M)$ define the positive finite measure
+\begin{equation}\label{eq:gap-measure}
+ \nu_{A,u}=\sum_{\omega\in\spec P}
+ \norm{\mathsf P_\omega Au}_2^2\delta_{\omega-r}.
+\end{equation}
+Its total mass is $\norm{Au}_2^2$, not generally one. The zero atom contains
+the entire exact output eigenspace, and dominates
+$|\inner{Au}{u}|^2$. The identities are
+\begin{equation}\label{eq:gap-Fourier}
+ \widehat\nu_{A,u}(t)=\inner{e^{\iu t(P-r)}Au}{Au},
+ \qquad \int\xi^2\dd\nu_{A,u}(\xi)=\norm{[P,A]u}_2^2.
+\end{equation}
+Along a semiclassical limit $\mu$, fixed-time Egorov and tightness give
+\[
+ \nu_{A,u_j}\rightharpoonup\nu_{a,\mu},\qquad
+ \widehat\nu_{a,\mu}(t)=\int_Y(a\circ G_t)\overline a\dd\mu.
+\]
+If $\mathcal I_\mu$ is the flow-invariant sigma-algebra, then
+\begin{equation}\label{eq:zero-atom}
+ \nu_{a,\mu}(\{0\})=
+ \norm{\mathbb E_\mu(a\mid\mathcal I_\mu)}_{L^2(\mu)}^2.
+\end{equation}
+For nonergodic $\mu$ this need not equal $|\mu(a)|^2$.
+
+\subsection{The central-window criterion}
+
+The existing work proves that intrinsic QUE is equivalent to
+\begin{equation}\label{eq:central-window}
+ \lim_{\epsilon\downarrow0}\limsup_{r\to\infty}
+ \sup_{\substack{Pu=ru\\\norm{u}_2=1}}
+ \norm{\one_{[r-\epsilon,r+\epsilon]}(P)Au}_2^2=0
+ \quad\text{for every fixed }A\text{ with }L(a)=0.
+\end{equation}
+This equivalence is independent of uniform-projection rigidity. The
+window norm controls the diagonal directly; the reverse implication uses
+the fixed-time average
+\[
+ A_T=\frac1{2T}\int_{-T}^T e^{\iu tP}Ae^{-\iu tP}\dd t,
+ \qquad A_Tu=\operatorname{sinc}(T(P-r))Au,
+\]
+QUE for $A_T^*A_T$, and classical ergodicity after the high-energy limit.
+
+Using Theorem~\ref{thm:projection}, it suffices to prove
+\eqref{eq:central-window} for $A=M_{\phi_m}$, for each fixed $m>0$.
+The input remains an exact eigenvector. The high-energy limit precedes
+the shrinking-window limit. A two-sided operator norm on an entire
+logarithmic window is a stronger assertion, obstructed by scarred quasimodes.
+
+\subsection{A positive frequency resolvent}
+
+For $\eta>0$, set
+\begin{align}\label{eq:gap-resolvent}
+ \mathcal R_A(\eta,u)
+ &=\eta\operatorname{Im}
+ \inner{(P-r-\iu\eta)^{-1}Au}{Au}\notag\\
+ &=\int_\R\frac{\eta^2}{\xi^2+\eta^2}\dd\nu_{A,u}(\xi)\ge0.
+\end{align}
+The resolvent sign is part of the convention. Let
+\[
+ Q_A(\epsilon,R)=\sup_{\substack{r\ge R,\;Pu=ru\\\norm{u}_2=1}}
+ \nu_{A,u}([-\epsilon,\epsilon]),\qquad
+ \mathcal R_A(\eta,R)=\sup_{\substack{r\ge R,\;Pu=ru\\\norm{u}_2=1}}
+ \mathcal R_A(\eta,u).
+\]
+Positivity gives
+\begin{equation}\label{eq:resolvent-window}
+ Q_A(\eta,R)\le2\mathcal R_A(\eta,R),\qquad
+ \mathcal R_A(\eta,R)\le
+ Q_A(\epsilon,R)+\frac{\eta^2}{\epsilon^2}\norm{A}^2.
+\end{equation}
+Hence QUE is equivalent to
+\begin{equation}\label{eq:resolvent-target}
+ \lim_{\eta\downarrow0}\lim_{R\to\infty}\mathcal R_A(\eta,R)=0
+\end{equation}
+for all fixed centered $A$, or, using the starting theorem, just fixed
+nonconstant scalar eigenfunction multipliers.
+
+\begin{target}[A sufficient positive-resolvent estimate]\label{target:resolvent}
+Prove, for each fixed such multiplier,
+\[
+ \mathcal R_A(\eta,R)\le\omega_A(\eta)+e_A(R,\eta),\qquad
+ \omega_A(\eta)\longrightarrow0,
+ \quad e_A(R,\eta)\longrightarrow0\text{ as }R\to\infty
+\]
+for each fixed $\eta>0$.
+\end{target}
+No power law or error uniformity as $\eta\downarrow0$ is needed for these
+iterated limits. Only the bound $\mathcal R_A\le\norm{A}^2$ is automatic.
+The time formula is
+\begin{equation}\label{eq:Poisson}
+ \mathcal R_A(\eta,u)=\frac\eta2\int_\R e^{-\eta|t|}
+ \inner{A^*e^{\iu tP}Ae^{-\iu tP}u}{u}\dd t.
+\end{equation}
+Classical mixing cannot replace an individual quantum correlation by its
+Liouville average in \eqref{eq:Poisson} without the very equidistribution
+estimate sought. That replacement would be circular.
+
+\section{The signed multiplication-loop route}\label{sec:loops}
+
+Choose finitely many real smooth multipliers $f_a$ with $\sum_a f_a^2=1$
+and nonconstant map $F=(f_a):M\to S^{d-1}$. For a real eigenbasis put
+\[
+ F^a_{\ell j}=\inner{f_a\phi_j}{\phi_\ell},\quad
+ p_{j\ell}=\sum_a|F^a_{\ell j}|^2,\quad
+ K^{(j)}_{\ell m}=\sum_aF^a_{\ell j}\overline{F^a_{mj}}.
+\]
+Then $p$ is symmetric stochastic, while $K^{(j)}\succeq0$ has trace one
+and rank at most $d$. Fix a centered selfadjoint $A\in\Psi^0(M)$, set
+$b_j=\inner{A\phi_j}{\phi_j}$ and
+$A_{m\ell}=\inner{A\phi_\ell}{\phi_m}$. Choose an even nonnegative
+$w\in C_c^\infty(\R)$ of integral one,
+$w_T(t)=T^{-1}w(t/T)$, and
+$\widehat w(s)=\int w(t)e^{\iu ts}dt$. Define
+\begin{align}
+ \mathcal C_j(T)&=\sum_{\ell\ne m}
+ \widehat w(T(\mu_\ell-\mu_m))K^{(j)}_{\ell m}A_{m\ell},
+ \label{eq:coherence}\\
+ \mathcal R_j(T)&=\frac12\int w_T(t)\sum_a
+ \inner{[F_a(t),[F_a(t),A]]\phi_j}{\phi_j}\dd t,
+ \quad F_a(t)=e^{\iu tP}M_{f_a}e^{-\iu tP}.
+ \label{eq:loop-remainder}
+\end{align}
+The off-diagonal sum is a trace pairing minus its absolutely convergent
+diagonal, not an assumed absolutely convergent double sum. The exact identity is
+\begin{equation}\label{eq:loop}
+ (1-p_{jj})b_j=\sum_{\ell\ne j}p_{j\ell}b_\ell
+                 +\mathcal C_j(T)+\mathcal R_j(T).
+\end{equation}
+It follows from $\sum_aF_a(t)^2=\Id$ and the double commutator identity.
+The signed loop contraction retains phases lost by individual squared
+triple coefficients.
+
+Available ingredients are $1-p_{jj}\ge\kappa>0$ at high energy from
+full support \cite{DyatlovJin2018}, rapid tails
+$\sum_{|\mu_\ell-r|>R}p_{j\ell}\le C_NR^{-2N}$, and local quantum variance
+\[
+ V_A(r,R)=\sum_{|\mu_\ell-r|\le R}|b_\ell|^2=o_R(r),
+ \qquad r=\mu_j,
+\]
+uniformly over eigenbasis choices. Define the participation statistic
+\[
+ \mathcal I_j(R)=\sum_{\substack{\ell\ne j\\|\mu_\ell-r|\le R}}p_{j\ell}^2.
+\]
+At an admissible sufficiently small logarithmic time $T=c\log r$, the
+double commutator is negligible and resonance localization gives
+\begin{equation}\label{eq:loop-master}
+ \kappa|b_j|\le
+ \sqrt{\mathcal I_j(R)V_A(r,R)}
+ +|\mathcal C_j(c\log r)|+o(1)+C_N\norm{A}R^{-2N}.
+\end{equation}
+An existing sufficient, unproved pair is
+\begin{equation}\label{eq:loop-target}
+ \mathcal I_j(R)=O_R(r^{-1}),\qquad
+ \mathcal C_j(c\log r)=o(1),
+\end{equation}
+with full eigenspace and basis uniformity. More generally it suffices that
+$\mathcal I_j(R)V_A(r,R)=o(1)$, then $R\to\infty$.
+Counting gives a lower bound at scale $r^{-1}$, not the proposed upper
+bound. Qualitative spreading and averaged variance supply neither
+estimate in \eqref{eq:loop-target}. Averaging \eqref{eq:loop} is not an
+independent cancellation argument. Equal-eigenvalue terms with
+$\ell\ne m$ remain resonant and cannot be discarded.
+
+\section{Other existing mechanisms and their missing inputs}
+\label{sec:other-routes}
+
+\subsection{A smoother marginal criterion with different geometric scope}
+
+A separate Cayley-transform and orbitwise Riccati argument gives
+\begin{equation}\label{eq:regular-marginal}
+ X\nu=0,\quad \nu\in\mathcal P(Y),\quad
+ \pi_*\nu=\rho\,dA,\quad \rho\in C^{1,\alpha},\quad 0<\alpha<1
+ \quad\Longrightarrow\quad \nu=L
+\end{equation}
+in constant curvature. The endpoint theorem is stronger in the present
+setting. For a smooth marginal, the alternative argument also applies
+on closed oriented surfaces with strictly negative variable curvature:
+its bounded Cayley boundary value gives a measurable orbitwise transfer,
+regularity \cite[Theorem~2.2, printed p.~11]{HurderKatok1990} makes
+that transfer smooth, and the Pestov identity
+\cite[Section~2, equation~(1)]{PSU2014} forces
+the marginal to be constant. That extension has a different geometric
+scope and is not needed for the hyperbolic goal.
+
+\subsection{A strong angular stationarity criterion}
+
+The following identity is a separate sufficient criterion. Write $\mathsf V=V_{\rm vert}$ and let
+$\mathcal H$ be the fibre Hilbert transform with multiplier
+$-\iu\operatorname{sgn}(k)$. For every smooth real reversal-even $m$,
+\begin{equation}\label{eq:angular-stationarity}
+ \|X\mathsf V\mathcal Hm\|_2^2+\|\mathsf Vm\|_2^2
+ =\sum_{|k|\ge3}(k^2-1)\|(Xm)_k\|_2^2.
+\end{equation}
+Norms use $L$. Thus smooth even probability densities $m_j$ converge
+to $L$ if the right side tends to zero and they are weakly stationary,
+$\int(Xa)m_j\,dL\to0$ for every fixed smooth $a$. The two hypotheses
+have separate roles: the identity removes angular anisotropy, and weak
+stationarity removes the remaining base bias. No quantum estimate
+establishing the strong right-side bound is available.
+
+
+
+\subsection{Horocycle affinity and absolute overlap}
+
+Let $n_s$ be one of the horocycle flows on the compact hyperbolic phase
+space. Write a geodesic-invariant
+probability as $\mu=\alpha L+\mu_s$, $\mu_s\perp L$.
+For positive measures define Hellinger affinity by
+\[
+ \Aff(\nu,\eta)=\int
+ \sqrt{\frac{d\nu}{d\lambda}\frac{d\eta}{d\lambda}}\dd\lambda,
+ \qquad \lambda\ge\nu,\eta.
+\]
+The recorded singular-translate and affinity results state, for every
+nonzero horocycle time $s$,
+\begin{equation}\label{eq:affinity}
+ \mu_s\perp(n_s)_*\mu_s,\qquad
+ \Aff(\mu,(n_s)_*\mu)=\alpha,
+ \qquad \norm{\mu-(n_s)_*\mu}_{\rm TV}=2(1-\alpha).
+\end{equation}
+Here total variation is the full norm. The proof uses geodesic
+renormalization, square-root densities over one measure dominating
+rational translates, and compact horocycle unique ergodicity
+\cite{Furstenberg1973}.
+
+For correct positive lifts $|q_j|^2L\rightharpoonup\mu$, upper
+semicontinuity of affinity gives
+\begin{equation}\label{eq:overlap}
+ \alpha\ge\limsup_j\int_Y|q_j(z)|\,|q_j(n_sz)|\dd L(z).
+\end{equation}
+An overlap tending to one for the relevant exact eigenstates would prove
+QUE; a fixed positive lower bound gives only a positive Liouville
+component. A signed or complex matrix coefficient cannot replace this
+absolute overlap. There is no established assertion that every ergodic
+component of a quantum limit is itself a quantum limit.
+
+Such lifts are available in Han's ladder phases with a smooth
+$m^{-1/2}$ profile on $r_{\rm ps}^a<m<r_{\rm ps}^b$,
+$1/2<a<b<1$, where $r_{\rm ps}=\sqrt{E-1/4}$. They have polynomial
+growth in every fixed Sobolev norm and
+\[
+ \|(X-\iu r_{\rm ps})q_{r_{\rm ps}}\|_2
+       =O(1/\log r_{\rm ps}),\qquad
+ \|X(|q_{r_{\rm ps}}|^2L)\|_{\rm TV}
+       \le2\|(X-\iu r_{\rm ps})q_{r_{\rm ps}}\|_2.
+\]
+The weighted positive-lift lemma needs bandwidth $M=o(r_{\rm ps})$
+and fixed-shift coefficient autocorrelations tending to one. No
+eigenvalue simplicity or real-state hypothesis is used.
+
+The sharp wavefunction obstruction is
+\[
+ \|(X-\iu\omega)q\|_2\ge\frac{c}{\log(2+M)},
+ \qquad \|q\|_2=1,\quad |m|\le M,\quad\omega\in\R,
+\]
+uniformly in the principal-series parameter and automorphic embedding.
+Polynomial $K$-Sobolev control gives the same logarithmic obstruction.
+Thus improving the wavefunction residual to $o(1/\log r_{\rm ps})$
+in this class is impossible. The density inequality has no reverse
+implication: a correct positive lift with polynomial Sobolev growth and
+$\|X(|q_{r_{\rm ps}}|^2L)\|_{\rm TV}=o(1/\log r_{\rm ps})$ would
+still prove QUE by exponential mixing at a sufficiently large multiple
+of $\log r_{\rm ps}$. This density estimate is unproved.
+
+The existing block-randomization result states that independent unit phases on contiguous
+$K$-blocks of length $\ell\to\infty$ preserve the positive-lift limits
+uniformly, provided $M\to\infty$ and $M/r_{\rm ps}\to0$. If
+$w_b=(2M+1)^{-1/2}\sum_{m\in b}v_m$ and
+$S_{\rm block}=\sum_b|w_b|^2$, Steinhaus randomization gives phases with
+\[
+ \|q_{\rm phase}\|_1\ge\frac1{\sqrt2}
+                 \int_Y\sqrt{S_{\rm block}}\,dL.
+\]
+A uniform positive lower bound $c$ for the integral would give a
+Liouville component of mass at least $c^2/2$. This automorphic
+square-function lower bound is the missing estimate; randomization and
+$\int S_{\rm block}dL=1$ do not establish it. Phase changes need not
+preserve the wavefunction stationarity bound, and no simultaneous claim
+is made. A positive component would still be weaker than QUE.
+
+\subsection{The recurrent multiplication graph and its source}
+
+For finitely many separating smooth real coordinate functions satisfying
+\[
+ \sum_\beta f_\beta^2=1,\qquad
+ \sum_\beta df_\beta\otimes df_\beta=g,
+\]
+the kernel $W_{jk}=\sum_\beta|\inner{f_\beta\phi_j}{\phi_k}|^2$ is symmetric,
+irreducible and recurrent on a closed surface. Its bounded harmonic
+sequences are constant. These graph facts use no hyperbolicity.
+
+Let $\mathcal E$ delete off-diagonal entries in the chosen eigenbasis,
+$\Phi(B)=\sum_\beta f_\beta Bf_\beta$, and
+$d_j=\inner{a\phi_j}{\phi_j}$ for a real base function $a$.
+The exact identity is
+\begin{equation}\label{eq:graph-source}
+ (I-W)d=\diag\bigl(\mathcal E\Phi(I-\mathcal E)M_a\bigr).
+\end{equation}
+The source need not vanish. A bound in a specified source norm and a
+quantitative potential-theoretic conversion to individual period decay
+are missing. Recurrence alone does not control approximately harmonic
+sequences. Moreover $\mathcal E$ retains chosen diagonal entries, while
+quantum time averaging retains entire repeated-eigenvalue blocks.
+
+\subsection{Global regularity and critical-time propagation}
+
+Two recorded sufficient criteria for a geodesic-invariant probability are
+\begin{equation}\label{eq:regularity}
+ U_{\rm e}\mu\in H^{-1}(Y)\ \Longrightarrow\ \mu=L,
+ \qquad
+ \mu\in\bigcap_{\epsilon>0}H^{-\epsilon}(Y)
+ \ \Longrightarrow\ \mu=L,
+\end{equation}
+where $U_{\rm e}$ is an expanding horocycle vector field with
+$dG_t(U_{\rm e})=e^tU_{\rm e}$. These are global isotropic Sobolev
+conditions, not separate estimates in irreducible representations with
+uncontrolled summation constants. No exact-eigenfunction estimate forcing
+either hypothesis is available. The local $K$-type recurrence and
+positivity give only a borderline logarithmic amplifier; the needed
+strict little-oh improvement is unproved and cannot be inferred from
+solving the same local recurrence again.
+
+Han's external critical-time formulation \cite{Han2026} uses
+$\Delta u_h=(h^{-2}+1/4)u_h$, $T_E=\tfrac12|\log h|$, and his hyperbolic
+Zelditch quantization. Its diagonal functional, with $\norm{u_h}_{L^2(dV)}=1$,
+is
+\[
+ W_{u_h}(f)=\inner{\Op_h^\Gamma(f)u_h}{u_h},\qquad W_{u_h}(1)=1,
+ \qquad f\in C^\infty(Y).
+\]
+It is a distribution on $Y$. Only its action on the exact eigenfunction
+is needed; no bounded extension of the critically propagated operator to
+all of $L^2(M)$ is assumed. Base symbols act by multiplication, so
+$W_{u_h}(f\circ\pi)=\int_M f|u_h|^2dV$ exactly.
+Let $U_+$ be the stable horocycle field in
+the convention
+\[
+ U_+(f\circ G_t)=e^{-t}(U_+f)\circ G_t,
+ \qquad S_\sigma=\exp(-\iu\sigma U_+^2/4).
+\]
+The group $S_\sigma$ acts on symbols, preserves smooth functions and the
+Liouville integral, and is not asserted to be positive or smoothing.
+The relevant external input is the renormalized estimate
+\[
+ \left|W_{u_h}(f\circ G_t)-W_{u_h}(S_{\sigma_h(t)}f)\right|
+ \le C_Mh(1+\sigma_h(t))^{13}\norm{f}_{H^{20}},\qquad
+ \sigma_h(t)=h(e^{2|t|}-1),\quad t\le0.
+\]
+Consequently, along a subsequence with quantum limit $\mu$, for each
+fixed $T\in\R$,
+\[
+ \lim_h\bigl[W_{u_h}(f\circ G_{-T_E-T})-W_{u_h}(f)\bigr]
+ =\mu((S_{e^{2T}}-\Id)f).
+\]
+These are Han's Theorems 6.3 and 1.2 in the stated normalization.
+A deduction from that external formulation gives the
+following equivalent, still unproved quantum target:
+\begin{equation}\label{eq:Han-target}
+ \sup_{\substack{\Delta u=(h^{-2}+1/4)u\\\norm{u}_2=1}}
+ \left|\operatorname{Im}W_u(f\circ G_{-T_E})\right|\longrightarrow0
+ \quad\text{for every fixed real }f\in C^\infty(Y).
+\end{equation}
+The supremum includes complex vectors; the tests are phase-space tests,
+not only base tests. This is a supplementary route specific to that
+quantization, not a quantization-independent positivity assertion. Its
+unconditional estimate for $W_u(f\circ G_t)-W_u(f)$ on
+$-T_E\le t\le0$ is $O_f(he^{2|t|})$, only $O_f(1)$ at the endpoint.
+Fixed-symbol comparisons with positive quantizations lose
+smallness after critical propagation. The invariant-measure scalar
+interface is
+\[
+ \mu\bigl(U_+^2(f\circ\pi)\bigr)
+ =-\mu\bigl((\Delta f)\circ\pi\bigr),
+\]
+in the same stable-horocycle convention. This identifies a base
+horocycle defect with the same missing scalar period; it supplies no
+decay by itself. The scalar route in Sections~\ref{sec:scalar}--\ref{sec:gaps}
+does not require choosing this quantization.
+
+Two recorded calculations block shortcuts to \eqref{eq:Han-target}.
+First, the analytic family
+\[
+ F_h(t)=\frac1{1+h^{-1}e^{2t}}
+\]
+is uniformly bounded and holomorphic on fixed closed substrips of
+$|\operatorname{Im}t|<\pi/2$, and is small at every fixed subcritical
+logarithmic time, but equals $1/2$ at $t=-T_E$. Fixed-strip analyticity
+does not remove a moving boundary layer. Second, in the principal-series
+weight normalization with large parameter $r_{\rm ps}$, conjugation has
+\[
+ q_m(r_{\rm ps})=\prod_{j=0}^{m-1}
+ \frac{j+\tfrac12+\iu r_{\rm ps}}{j+\tfrac12-\iu r_{\rm ps}},
+\]
+and the recorded expansion is
+\[
+ q_m(r_{\rm ps})=(-1)^m e^{-\iu m^2/r_{\rm ps}}
+ (1+O_C(r_{\rm ps}^{-1})),\qquad 0\le m\le C\sqrt{r_{\rm ps}}.
+\]
+The order-one Fresnel phase at critical weights cannot be discarded.
+These are obstructions, not proposed closing estimates.
+
+\subsection{Why magnetic ascension has not recovered the scalar period}
+
+For this paragraph use the hyperbolic frame convention
+$[X,H]=V_{\rm vert}$, $[X,V_{\rm vert}]=H$, $[V_{\rm vert},H]=X$,
+with geometric fibre period $2\pi$. Put $\mathcal L_\pm=X\pm\iu H$
+and $dY=dV\,d\theta/(2\pi)$, of total mass $V$.
+Starting from a real unit base eigenfunction $u_0=u$, $\Delta u=Eu$,
+$E>1/4$, choose unit fibre-weight vectors $u_m\in L^2(Y,dY)$ in its
+principal-series copy, with
+\[
+ V_{\rm vert}u_m=\iu m u_m,\qquad
+ \mathcal L_+u_m=\sqrt{E+m(m+1)}\,u_{m+1},\qquad
+ \mathcal L_-u_m=-\sqrt{E+m(m-1)}\,u_{m-1}.
+\]
+For a real base eigenfunction $\Delta f=\nu f$, set
+$I_m=\int_Y(f\circ\pi)|u_m|^2dY$. The recorded recurrence is
+\begin{equation}\label{eq:raising}
+ \begin{split}
+ &(E+m(m+1))I_{m+1}+(E+m(m-1))I_{m-1}\\
+ &\hspace{4em}-(2E+2m^2-\nu)I_m=0.
+ \end{split}
+\end{equation}
+For real starting $u$, $I_{-m}=I_m$, so $I_m=p_m(E,\nu)I_0$.
+The response is defined independently of $I_0$ by this recurrence and
+$p_0=1$, $p_1=1-\nu/(2E)$, including when $I_0=0$.
+At fixed $C=m/\sqrt E$, the controlled limiting response satisfies
+\[
+ ((1+C^2)p_\nu')'+\nu p_\nu=0,\quad
+ p_\nu(0)=1,\quad p_\nu'(0)=0,
+ \quad |p_\nu(C)|\le1.
+\]
+For $\nu>0$ it tends to zero as $C\to\infty$. This suppresses the
+unknown initial coefficient rather than determining it. Finite ascension
+is invertible, but infinite ascension forgets the initial invariant
+measure; qualitative magnetic QUE therefore cannot be inverted.
+The joint-asymptotic recurrence gap is closed by a uniform
+all-height approximation: with
+$r_{\rm ps}=\sqrt{E-1/4}$ and $t_m=\operatorname{arsinh}(m/r_{\rm ps})$,
+\[
+ |p_m(E,\nu)-p_\nu(m/r_{\rm ps})|
+ \le C_\nu r_{\rm ps}^{-1}e^{-\beta_\nu t_m},\qquad m\ge0,
+\]
+where $\beta_\nu=1/2-\sqrt{1/4-\nu}$ for $0<\nu<1/4$ and
+$\beta_\nu=1/2$ for $\nu>1/4$. At $\nu=1/4$ the right side has
+the additional factor $1+t_m$. The theorem also controls the normalized
+flux. It is relative in the complementary and threshold cases; in the
+principal series scalar response zeros still prevent unrestricted
+division. The proof uses a summable transfer-matrix error in logarithmic
+height. The known quantitative magnetic rate nevertheless does not
+beat the descent loss \cite{CharlesLefeuvre2026}; the unfavorable
+exponent comparison, rather than the all-height approximation, is now
+the obstruction. The evenness of this individual recurrence is not
+assumed for arbitrary complex starting states.
+
+\section{Countermodels and nonclosing information to retain}
+\label{sec:obstructions}
+
+\subsection{Full support, entropy, and continuous gap mass leave a zero atom}
+
+For a periodic geodesic probability $\nu_\gamma$, the invariant mixture
+\begin{equation}\label{eq:mixture}
+ \mu_\alpha=\alpha L+(1-\alpha)\nu_\gamma,
+ \qquad \tfrac12\le\alpha<1,
+\end{equation}
+has full support and entropy at least $1/2$ in curvature $-1$
+normalization. It is compatible with the established full-support and
+averaged entropy restrictions \cite{DyatlovJin2018,AN2007}.
+It is a classical candidate, not an asserted exact-eigenfunction limit.
+The Gibbs family in \href{run:../research/models-and-obstructions/17-subcritical-sobolev-marginals.tex}{Note~17} strengthens this
+obstruction: it is ergodic, reversible, and fully supported, with
+nonconstant marginals at every prescribed fixed Sobolev exponent below
+$1/2$ and entropy arbitrarily close to one. Each nontrivial member is
+singular to $L$. Thus high entropy, ergodicity, and subcritical marginal
+regularity do not supply the hypothesis of Theorem~\ref{thm:ep-rigidity}.
+
+The newer recorded component-entropy estimate is
+\begin{equation}\label{eq:entropy-tail}
+ p_\delta\ge\frac{14-27\delta}{64},\qquad
+ \frac25\le\delta<\frac{14}{27},
+\end{equation}
+where $p_\delta$ is the mass of flow-ergodic components with entropy
+greater than $\delta$. It is derived using the regular-set nonlinear
+uncertainty estimate \cite[Theorem 1.4]{CD2026FUP} and the anisotropic
+calculus and hyperbolic normal form of \cite{DyatlovJin2018}.
+The companion nonlinear-uncertainty paper \cite{CD2026NUP} is background,
+not an additional required input to this deduction.
+A flow-ergodic quantum limit consequently has entropy at least $14/27$.
+For general limits this is not an averaged entropy bound $14/27$, a bound
+on every component, or a positive endpoint-mass assertion. Mixtures
+\eqref{eq:mixture} remain compatible.
+
+For every nonconstant real analytic $f:Y\to\R$, another recorded theorem
+says the complete observation factor
+\[
+ y\longmapsto\bigl(t\mapsto f(G_ty)\bigr)
+\]
+preserves the entropy of every flow-invariant probability. If
+$h_\mu(G_1)\ge h_0>0$, then
+\[
+ \norm{f-\mathbb E_\mu(f\mid\mathcal P_\mu)}_2^2
+ \ge c(M,f,h_0)>0,
+\]
+where $\mathcal P_\mu$ is the Pinsker sigma-algebra of $G_1$.
+The classical Koopman spectral measure of $f$ has an absolutely continuous
+part of mass at least $c$. The proof uses analytic zero sets, entropy
+conditionals, a joining argument, and the entropy spectral theorem
+\cite{LY1985II,Rokhlin1967}.
+
+For quantum limits this strengthens spreading: for every fixed number
+$N$ of sufficiently narrow spectral windows, some gap mass stays outside
+their union, and the retained positive mass can be chosen independently
+of $N$. The widths and energy thresholds still depend on $N$. A continuous
+part of the classical limiting law can coexist with the zero atom in
+\eqref{eq:zero-atom}. Every finite-energy quantum law remains discrete.
+Neither analytic observability nor spreading proves a participation upper
+bound, signed-loop decay, or the central-window estimate.
+
+Analytic gap tails also do not select $L$. For every analytic observable
+$f$ on $Y$, uniform analytic derivative bounds imply an exponential
+Koopman spectral moment for \emph{every} invariant probability, including
+periodic-orbit measures. Leading multiplication associativity and flow
+covariance likewise hold in the positive classical representation
+$L^2(\mu)$ for every invariant $\mu$. Strict positivity of every fixed
+Gram matrix does not remove an additional zero atom.
+
+\subsection{Exact Ward identities and base positivity are still insufficient}
+
+Use the separate hyperbolic frame convention
+\[
+ [X,H_{\rm W}]=V_{\rm W},\quad [X,V_{\rm W}]=H_{\rm W},\quad
+ [H_{\rm W},V_{\rm W}]=-X,\qquad U_{\rm W}=H_{\rm W}+V_{\rm W}.
+\]
+Thus $[X,U_{\rm W}]=U_{\rm W}$. This convention is local to the Ward
+formulas and is not silently identified with $H_{\rm rig}$ or
+$U_{\rm e}$ used elsewhere. The exact Ward equation is
+\begin{equation}\label{eq:Ward}
+ W_h(Xa)=\frac{\iu h}{2}W_h((X^2+U_{\rm W}^2)a).
+\end{equation}
+It is Han's identity in these conventions \cite[(3.3)]{Han2026}.
+
+The existing construction, using the Anantharaman--Zelditch horocycle
+kernel \cite{AZ2007,AZ2012}, gives for \emph{every} invariant probability
+$\mu$ normalized distributions $\mathcal W_h^\mu$ and
+$\widehat{\mathcal W}_h^\mu$ satisfying \eqref{eq:Ward} exactly, with
+fixed finite-order bounds uniform over $\mu$, and
+\[
+ |W_h(a)-\mu(a)|\le Ch\norm{a}_{H^s(Y)}.
+\]
+A bounded central multiplier further ensures, for every base test $f$,
+\begin{equation}\label{eq:Ward-positive-base}
+ \widehat{\mathcal W}_h^\mu(f)=\mu(e^{-h\Delta}f).
+\end{equation}
+This restriction is exactly positive on nonnegative base functions.
+The models are not asserted to be eigenfunction Wigner distributions or
+positive states on the full quantum observable algebra. Exact Ward
+identities, finite-order control, and positive base restrictions therefore
+do not force $\mu=L$.
+
+An optional shrinking-tube test produces a negative term for one model,
+but a recorded invariant correction of order $h^2$ reverses that sign.
+Weak convergence alone does not identify shrinking-tube values of a model
+with those of actual eigenstates. The missing information is full quantum
+positivity and exact spectral realizability, not another fixed-order Ward
+expansion.
+
+Positive heat regularizations of any invariant probability also have
+polynomial smoothness bounds and an $O(h)$ invariance defect on fixed
+tests. Fixed strictly positive Gram matrices remain positive
+under sufficiently small finite-order perturbations. These facts rule
+out weak stationarity or any one fixed strictly positive Gram test as
+substitutes for the strong angular or logarithmic total-variation
+estimates above.
+
+\subsection{Logarithmic quasimodes, stationary states, and locality}
+
+Logarithmic-width quasimodes can have non-Liouville limits
+\cite{Brooks2013,EN2017,EswarathasanSilberman}.
+In frequency normalization, the relevant residual is of order
+$1/\log r$. Arbitrary invariant probabilities can be realized with a
+sufficiently large measure-dependent width constant; arbitrarily small
+positive width constants can still support positive scars. Those
+quantifiers must not be conflated.
+
+Positive rank-one superpositions of Liouville eigenstates and scarred
+quasimodes can have full support, entropy close to one, analytic gap tails,
+and fixed-time approximate eigenphase identities while failing QUE. Local
+cubic estimates also survive fixed-width spectral projection of such
+quasimodes. An argument using only those properties cannot distinguish
+them from exact eigenstates.
+
+For every invariant probability, abstract positive stationary states of
+the order-zero observable algebra modulo compacts are given by
+$\omega_\mu(A)=\int\sigma_0(A)\,d\mu$. The existing work also constructs
+arbitrarily small selfadjoint compact perturbations of $P$, lying in
+every Schatten class, with scarred exact eigenstates and unchanged
+fixed-time dynamics modulo compacts. These perturbations are not shown
+to be smoothing and do not preserve the differential locality of the
+Laplacian. Exactness for such a perturbed operator is not a counterexample
+to the goal in Section~\ref{sec:goal}.
+
+Long quantum averaging does not extract a prescribed classical ergodic
+component while retaining the required exact spectral localization.
+For example, excess mass in gaps at
+$\omega_h=(\log(1/h))^{-1/2}\to0$ contributes to a limiting zero atom
+while logarithmic-time averaging can suppress those gaps. Weak spectral
+convergence gives no control of that moving scale. One-equidistributed-
+input off-diagonal decay and bounded-rank consequences do not control a
+growing coherent sum.
+
+\section{Open estimates for exact eigenspaces}\label{sec:next}
+
+All the targets below require uniformity over the choice of unit
+vector in each exact eigenspace, including complex vectors.
+The bound in a limiting regularity criterion may depend on the
+quantum limit.
+
+\begin{enumerate}
+\item \textbf{Obtain all-subcritical regularity of each limiting marginal.}
+Use \eqref{eq:subcritical-quantum-low-output}, or the stronger endpoint
+target \eqref{eq:ep-quantum-low-output}. First fix
+the output cutoff and pass to high energy along a quantum-limit
+subsequence; then seek a finite bound for the weighted limiting
+coefficients as the cutoff grows. The bound may depend on that limit.
+No prior identification of the density as $1$ is needed:
+membership of the same density in every $H^s$, $s<1/2$, triggers
+the component-entropy argument in
+the \href{run:../research/scalar-methods/almost-half-derivative-marginal-rigidity.tex}{marginal-rigidity article}. If the stronger
+$H^{1/2}$ bound is obtained instead, the separate variance/cosine
+argument in \href{run:../research/scalar-methods/16-half-derivative-rigidity.tex}{Note~16} applies.
+Exact multiplication and mixed-row constraints in
+Section~\ref{sec:algebra} give the available quantum constraints.
+
+Alternatively, establish the positive zeroth-row target
+\eqref{eq:boundary-quantum-low-output}, or either row family in
+\eqref{eq:fixed-boundary-row-target}. For the zeroth row, apply the
+positive-row energy argument; for the finite nonzero-row family,
+apply its separate entropy criterion. Each identifies every quantum
+limit with $L$. Uniform integrability,
+or \eqref{eq:boundary-LlogL-target}, would also suffice, with a
+stronger hypothesis. Bounded boundary $L^2$ mass and exact
+intertwiner reality alone have the atomic-energy obstruction already
+described in Section~\ref{sec:quantum-endpoint}.
+
+The Gibbs projection estimate alone does not supply all these exponents
+for one nontrivial measure:
+its energy argument gives only strict subcritical exponents, and
+\href{run:../research/models-and-obstructions/17-subcritical-sobolev-marginals.tex}{Note~17} constructs biased measures realizing that
+loss. If the classical averaging argument is instead applied before
+taking a quantum limit, its invariance and commutator errors must be
+controlled in the norms and time ranges actually used. The separate
+finite-energy scalar-to-phase estimate in Section~\ref{sec:recorded-Nov11}
+controls those errors for its own finite inverse argument; it does not
+supply this quantum marginal-regularity hypothesis. Do not replace this
+target by a full uniform $H^{1/2}$ norm bound on $V|u|^2$.
+
+\item \textbf{Use coupled signed rows to exclude a fixed scalar bias.}
+Start with the finite witness supplied by \eqref{eq:D-tail}. Couple
+the products $fu$ using associativity, the signed density equations,
+mixed Bochner constraints, localized Hessian Gram positivity, and the
+cross-row TT Gram matrix. Preserve the weighted signed cubic constraints.
+The desired output is a new inequality such as
+\begin{equation}\label{eq:closing}
+ D(u)\le\theta D(u)+o(1),\quad 0\le\theta<1,
+ \qquad\text{or}\qquad
+ D(u)\le\varepsilon+o_\varepsilon(1)
+ \quad\text{for every fixed }\varepsilon>0.
+\end{equation}
+Neither is available. The two-shell construction in
+Section~\ref{subsec:relaxation} explains why merely adding more consequences
+of the same scalar moment relaxation is insufficient. Any finite
+truncation requires bounds for all discarded tails with constants uniform
+in high energy.
+
+\item \textbf{Separate concentration from signed coherence.}
+Use the precise loop identity \eqref{eq:loop} and estimate its two
+unknowns in \eqref{eq:loop-master}. A sufficient pair is
+\eqref{eq:loop-target}; full eigenspace uniformity and exact resonances
+must remain. Alternatively, prove the positive base-multiplier resolvent
+estimate in Target~\ref{target:resolvent}. Neither rewriting the identity
+nor replacing individual correlations by classical mixing is progress on
+the missing estimate.
+
+\item \textbf{Find genuinely quantum global regularity or critical
+reality.}
+Obtain an exact-eigenfunction input forcing one hypothesis of
+\eqref{eq:regularity}, a strict improvement on the logarithmic amplifier,
+or the specified-quantization estimate \eqref{eq:Han-target}. The local
+representation recurrence and positivity alone have already reached
+their classical borderline. Uniformity across the full spectral
+decomposition is essential.
+
+\item \textbf{Transfer the signed cubic hole to fixed low outputs.}
+The useful available estimate is \eqref{eq:cluster-hole}; the missing
+piece is a controlled recoupling retaining signs and exact-eigenspace
+information. Permuting frequency labels or using fixed-representation
+constants outside their regime does not supply that inverse step.
+\end{enumerate}
+
+Absolute positive-lift overlap \eqref{eq:overlap} and control of the graph
+source \eqref{eq:graph-source} are additional existing alternatives.
+Effective certificate costs would transfer any obtained scalar rate to
+a phase rate, but no rate is needed for the qualitative goal. The real
+Liouville fourth-moment lower bound $3/V$ is now established; using the
+universal law to control scalar bias would need an additional input.
+Quantitative magnetic descent remains open despite the proved all-height
+comparison. The marginal criteria in
+Theorems~\ref{cl:all-subcritical-target} and~\ref{thm:ep-rigidity},
+the angular criterion \eqref{eq:angular-stationarity}, and the little-oh
+density stationarity or block square-function targets above isolate
+other precise missing quantum estimates.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{HurderKatok1990}
+S.~Hurder and A.~Katok,
+\emph{Differentiability, rigidity and Godbillon--Vey classes for Anosov flows},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{72} (1990), 5--61,
+Theorems~2.1--2.2, printed p.~11.
+\url{https://numdam.org/item/PMIHES_1990__72__5_0.pdf}.
+
+\bibitem{PSU2014}
+G.~P.~Paternain, M.~Salo, and G.~Uhlmann,
+\emph{Spectral rigidity and invariant distributions on Anosov surfaces},
+arXiv:1208.4943v3 (2014), Section~2, equation~(1).
+\url{https://arxiv.org/abs/1208.4943v3}.
+
+\bibitem{RudnickSarnak1994}
+Z.~Rudnick and P.~Sarnak,
+\emph{The behaviour of eigenstates of arithmetic hyperbolic manifolds},
+Comm. Math. Phys. \textbf{161} (1994), 195--213.
+\url{https://doi.org/10.1007/BF02099418}.
+
+\bibitem{Zworski}
+M.~Zworski, \emph{Semiclassical Analysis}, Graduate Studies in Mathematics
+\textbf{138}, American Mathematical Society, 2012, Chapter~5.
+\url{https://doi.org/10.1090/gsm/138}.
+
+\bibitem{Sogge2015}
+C.~D.~Sogge, \emph{Localized $L^p$-estimates of eigenfunctions:
+A note on an article of Hezari and Rivi\`ere},
+arXiv:1503.07238v3 (2015), equation (1.11).
+\url{https://arxiv.org/abs/1503.07238}.
+
+\bibitem{Bonifacio2021}
+J.~Bonifacio, \emph{Bootstrap Bounds on Closed Hyperbolic Manifolds},
+J. High Energy Phys. \textbf{02} (2022), 025;
+arXiv:2107.09674, equations (4.2)--(4.3).
+\url{https://arxiv.org/abs/2107.09674}.
+
+\bibitem{GS2026}
+J.~Greilhuber and R.~Speciel,
+\emph{Inferring geometric structure from eigenfunction triple products},
+arXiv:2611.03619v1 (2026).
+\url{https://arxiv.org/abs/2611.03619}.
+
+\bibitem{WangZhang2026}
+X.~Wang and C.~Zhang, \emph{Cubic moments of eigenfunctions on surfaces},
+arXiv:2610.16157v1 (2026), Theorem~1.1, Section~2.1, and Lemma~3.4.
+\url{https://arxiv.org/abs/2610.16157}.
+
+\bibitem{Adve2025}
+A.~Adve, \emph{A converse theorem for hyperbolic surface spectra and
+the conformal bootstrap}, arXiv:2509.17935 (2025).
+\url{https://arxiv.org/abs/2509.17935}.
+
+\bibitem{DyatlovJin2018}
+S.~Dyatlov and L.~Jin, \emph{Semiclassical measures on hyperbolic surfaces
+have full support}, Acta Math. \textbf{220} (2018), 297--339.
+\url{https://arxiv.org/abs/1705.05019}.
+
+\bibitem{Furstenberg1973}
+H.~Furstenberg, \emph{The unique ergodicity of the horocycle flow},
+in \emph{Recent Advances in Topological Dynamics}, Lecture Notes in
+Mathematics \textbf{318}, Springer, 1973, 95--115.
+
+\bibitem{Han2026}
+X.~Han, \emph{Schr\"odinger group along the horocycles and Egorov's
+theorem on compact hyperbolic surfaces}, arXiv:2611.04131v1 (2026).
+\url{https://arxiv.org/abs/2611.04131v1}.
+
+\bibitem{CharlesLefeuvre2026}
+L.~Charles and T.~Lefeuvre, \emph{Semiclassical defect measures of magnetic
+Laplacians on hyperbolic surfaces}, J. \'Ec. polytech. Math.
+\textbf{13} (2026), 593--627.
+\url{https://doi.org/10.5802/jep.333};
+\url{https://arxiv.org/abs/2505.08584}.
+
+\bibitem{AN2007}
+N.~Anantharaman and S.~Nonnenmacher,
+\emph{Half-delocalization of eigenfunctions for the Laplacian on an
+Anosov manifold}, arXiv:math-ph/0610019v2 (2007).
+\url{https://arxiv.org/abs/math-ph/0610019}.
+
+\bibitem{CD2026FUP}
+A.~Cohen and S.~Dyatlov,
+\emph{A $1/64$ spectral gap for surfaces with $\delta=1/2$},
+arXiv:2609.30261v1 (2026), Theorem~1.4.
+\url{https://arxiv.org/abs/2609.30261}.
+
+\bibitem{CD2026NUP}
+A.~Cohen and S.~Dyatlov, \emph{Nonlinear uncertainty principle},
+arXiv:2610.37549v1 (2026).
+\url{https://arxiv.org/abs/2610.37549}.
+
+\bibitem{LY1985II}
+F.~Ledrappier and L.-S.~Young,
+\emph{The metric entropy of diffeomorphisms. Part II: Relations between
+entropy, exponents and dimension}, Ann. of Math. (2) \textbf{122}
+(1985), 540--574.
+
+\bibitem{Rokhlin1967}
+V.~A.~Rokhlin, \emph{Lectures on the entropy theory of measure-preserving
+transformations}, Russian Math. Surveys \textbf{22} (1967), no.~5,
+1--52, Theorem~14.3.
+\url{https://www.mathnet.ru/eng/rm5788}.
+
+\bibitem{AZ2007}
+N.~Anantharaman and S.~Zelditch,
+\emph{Patterson--Sullivan distributions and quantum ergodicity},
+Ann. Henri Poincar\'e \textbf{8} (2007), 361--426.
+\url{https://arxiv.org/abs/math/0601776}.
+
+\bibitem{AZ2012}
+N.~Anantharaman and S.~Zelditch,
+\emph{Intertwining the geodesic flow and the Schr\"odinger group on
+hyperbolic surfaces}, Math. Ann. \textbf{353} (2012), 1103--1156.
+\url{https://arxiv.org/abs/1010.0867}.
+
+\bibitem{Brooks2013}
+S.~Brooks, \emph{Logarithmic-scale quasimodes that do not equidistribute},
+arXiv:1303.2484 (2013), Theorem~1.
+\url{https://arxiv.org/abs/1303.2484}.
+
+\bibitem{EN2017}
+S.~Eswarathasan and S.~Nonnenmacher,
+\emph{Strong scarring of logarithmic quasimodes},
+Ann. Inst. Fourier \textbf{67} (2017), no.~6, 2307--2347.
+\url{https://arxiv.org/abs/1507.08371}.
+
+\bibitem{EswarathasanSilberman}
+S.~Eswarathasan and L.~Silberman,
+\emph{Scarring of quasimodes on hyperbolic manifolds},
+arXiv:1609.04912v2 (2017), Corollary~1.10.
+\url{https://arxiv.org/abs/1609.04912}.
+\end{thebibliography}
+\end{document}

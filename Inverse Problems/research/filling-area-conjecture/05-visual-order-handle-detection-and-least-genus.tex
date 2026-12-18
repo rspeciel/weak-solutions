@@ -1,0 +1,461 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Sone}{\mathbb S^1}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Length}{\operatorname{Length}}
+\newcommand{\sysns}{\operatorname{sys}_{\mathrm{ns}}}
+\newcommand{\AlgArea}{\operatorname{AlgArea}}
+\newcommand{\dd}{\,d}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\Rinv}{R_{\mathrm{inv}}}
+
+\title{Visual Order, Handle Detection,\\
+and the Least-Genus Obstruction}
+\author{}
+\date{July 2026}
+
+\hypersetup{
+  pdftitle={Visual Order, Handle Detection, and the Least-Genus Obstruction},
+  pdfauthor={},
+  pdfsubject={Circular order of minimizing fans and the least-genus filling obstruction},
+  pdfkeywords={filling area, visual map, circular order, nonseparating curve, least genus}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note gives the topological part of the visual-map approach to the filling
+area problem.  Regular minimizing fans are injective.  Failure of local
+circular order creates a ribbon neighborhood of genus one and hence a short
+nonseparating curve.  Conversely, absence of an essential local inversion
+forces weak cyclic monotonicity and bounds every Abel-smoothed visual area by
+one.  These facts prove the disk case and yield a quantitative inversion-depth
+obstruction for a least-genus counterexample.  The concluding signed excess
+and depth conditions are both proved, but no theorem presently contradicts
+them; the arbitrary-genus conjecture remains open.
+\end{abstract}
+
+\section{Standing setup and prerequisite results}
+
+Put
+\[
+ C=\mathbb R/2\pi\mathbb Z,
+ \qquad
+ d_C(s,t)=\min_{k\in\mathbb Z}|s-t+2\pi k|.
+\]
+Let \((M,g)\) be a compact connected oriented smooth Riemannian surface with
+one boundary component and an orientation-preserving parametrization
+\(\iota:C\to\partial M\).  An \emph{exactly normalized filling} satisfies
+\begin{equation}\label{eq:exact-boundary}
+ d_g(\iota(s),\iota(t))=d_C(s,t)
+ \qquad(s,t\in C).
+\end{equation}
+For \(\alpha\in C\), put
+\[
+ u_\alpha(p)=d_g(p,\iota(\alpha)).
+\]
+Call an interior point \(p\) \emph{regular} if \(u_\alpha\) is differentiable
+at \(p\) for almost every \(\alpha\) and weak Fourier differentiation is
+represented by integration of \(du_\alpha\).  Fubini, Rademacher's theorem,
+and weak differentiation under the integral show that regular points form a
+full-area subset of \(M\).  At a regular point choose an oriented orthonormal
+frame and define
+\begin{equation}\label{eq:visual-map}
+ q_p(\alpha)=du_\alpha(e_1)+i\,du_\alpha(e_2)\in\Sone
+\end{equation}
+for almost every \(\alpha\).  Its Poisson smoothing at radius \(0<r<1\) is
+denoted by \(q_{p,r}\), and
+\begin{equation}\label{eq:W}
+ \calW_r(p)=\frac1\pi\AlgArea(q_{p,r}),
+ \qquad
+ \AlgArea(c)=\frac12\int_0^{2\pi}\det(c,c')\dd\alpha.
+\end{equation}
+Finally, set
+\begin{equation}\label{eq:B}
+ B(r)=\frac{16}{\pi}
+ \sum_{\substack{n\geq1\\n\ {\rm odd}}}\frac{r^{2n}}{n^2}.
+\end{equation}
+The function \(B\) is continuous and strictly increasing on \((0,1)\), with
+\(B(r)\uparrow2\pi\) as \(r\uparrow1\).
+
+The arguments below use three previously proved results as prerequisites.
+They are stated precisely here but are not reproved.
+
+\paragraph{Normalization input.}
+The sharp area infimum among metrics whose boundary distances dominate
+\(d_C\) is unchanged if one imposes exact normalization
+\eqref{eq:exact-boundary}.  An exactly normalized filling can, with
+arbitrarily small area cost, be arranged to have a flat product collar
+\([0,\eta)\times C\) with metric \(dr^2+ds^2\).
+
+\paragraph{Sharp Abel identity.}
+For every exactly normalized filling and every \(0<r<1\),
+\begin{equation}\label{eq:Abel-input}
+ \int_M\calW_r\dd A=B(r).
+\end{equation}
+
+\paragraph{Cut-and-cap input.}
+If \(\gamma\) is a nonseparating smooth simple closed curve of length
+\(\ell\) in an exactly normalized filling, then for every
+\(\varepsilon>0\) there is an exactly normalized filling of genus one lower,
+with the same distinguished boundary, and area at most
+\begin{equation}\label{eq:cut-cap-input}
+ \Area(M)+\frac{\ell^2}{\pi}+\varepsilon.
+\end{equation}
+
+\section{Regular minimizing fans}
+
+\begin{lemma}[Regular minimizing fans]\label{lem:minimizing-fans}
+Assume that a neighborhood of the boundary is the flat product
+\([0,\eta)\times C\) with metric \(dr^2+ds^2\).  Fix a regular interior point
+\(p\) and finitely many parameters \(\alpha_i\) for which \(u_{\alpha_i}\) is
+differentiable at \(p\), with distinct covectors
+\(du_{\alpha_i}(p)\).  One can choose minimizing arcs from \(p\) to
+\(\iota(\alpha_i)\) which are embedded, have interiors in
+\(\operatorname{int}M\), and are pairwise disjoint away from \(p\).  Their
+tangent germs at \(p\), oriented from \(p\) toward the boundary, are the
+negatives of the corresponding gradients.  In particular, on the
+full-measure set of regular parameters the visual map \(q_p\) is injective.
+\end{lemma}
+
+\begin{proof}
+A minimizing path from the product boundary to an interior point cannot meet
+the boundary except at its boundary endpoint.  Indeed, in a sufficiently
+small Euclidean half-disk in the collar, a subarc around an intermediate
+boundary contact is either a nonstraight broken segment, which can be
+shortened by its straight chord, or a boundary-tangent straight segment.  In
+the latter case uniqueness for the Euclidean geodesic keeps the path on the
+boundary, so it cannot later reach an interior point.  A minimizer is
+embedded, since a self-intersection would allow a loop to be removed.
+
+Orient a minimizer \(\gamma\) from \(\iota(\alpha)\) to \(p\).  On its final
+interior segment,
+\[
+ u_\alpha(\gamma(L-h))=L-h.
+\]
+Differentiability and the eikonal equality imply
+\(\dot\gamma(L)=\nabla u_\alpha(p)\).  Thus all minimizers to the same
+endpoint have the same terminal germ.
+
+Suppose two selected arcs with distinct germs meet at \(z\ne p\).  Each
+subarc from \(p\) to \(z\) has length \(d(p,z)\).  Splicing the
+\(p\)-to-\(z\) part of one to the \(z\)-to-boundary part of the other gives a
+second minimizer to the latter boundary endpoint, with a different germ at
+\(p\), a contradiction.  Hence the arcs are otherwise disjoint.
+
+Finally, if \(q_p(\alpha)=q_p(\beta)\), minimizing geodesics from the two
+endpoints have the same terminal germ and therefore lie, after reversal, on
+the same geodesic ray from \(p\).  If their lengths differed, the longer one
+would encounter the endpoint of the shorter one as an intermediate boundary
+contact.  Thus their lengths and endpoints agree, so \(\alpha=\beta\).
+\end{proof}
+
+For later use, define
+\begin{equation}\label{eq:sysns}
+ \sysns(M)=
+ \inf\{\Length(\gamma):
+ \gamma\subset\operatorname{int}M
+ \text{ is a nonseparating smooth simple closed curve}\},
+\end{equation}
+with the infimum of the empty set equal to \(+\infty\).
+
+\section{Essential inversions and local circular order}
+
+\begin{definition}[Essential local inversion]\label{def:essential-inversion}
+Let \(A\subset C\) have full measure and let \(q:A\to\Sone\) be injective.
+An \emph{inverted triple} is a triple with distinct images whose cyclic order
+in the domain disagrees with the cyclic order of its images.  A parameter
+\(a\in C\) is an \emph{essential local inversion} if there are inverted
+triples \((\alpha_j,\beta_j,\gamma_j)\) such that, after cyclic relabeling,
+\(\alpha_j\) and \(\beta_j\) are adjacent among the three cyclically ordered
+parameters, with \(\beta_j\) immediately following \(\alpha_j\) in the
+positive direction, and
+\[
+ \alpha_j,\beta_j\longrightarrow a,
+ \qquad
+ d_C(\alpha_j,\beta_j)\longrightarrow0.
+\]
+For a regular visual fan, let \(\calI(p)\) be the set of such \(a\) and set
+\begin{equation}\label{eq:Rinv}
+ \Rinv(p)=\inf_{a\in\calI(p)}u_a(p),
+\end{equation}
+with value \(+\infty\) if \(\calI(p)=\varnothing\).
+\end{definition}
+
+A circle map is called \emph{weakly cyclically monotone of degree one} if it
+has a nondecreasing angular lift \(\vartheta:\mathbb R\to\mathbb R\) satisfying
+\(\vartheta(t+2\pi)=\vartheta(t)+2\pi\).
+
+\begin{lemma}[Local circular-order alternative]\label{lem:local-order}
+Let \(A\subset C\) have full measure and let \(q:A\to\Sone\) be measurable
+and injective.  If \(q\) has no essential local inversion, then it agrees
+almost everywhere with a weakly cyclically monotone map of degree one.
+\end{lemma}
+
+\begin{proof}
+If inverted triples had one of their three cyclic domain gaps tending to
+zero, compactness of \(C\) and cyclic relabeling would produce an essential
+local inversion.  Hence there is \(\varepsilon\in(0,\pi)\) such that every
+triple containing a cyclic gap smaller than \(\varepsilon\) preserves cyclic
+order.
+
+Choose \(x,y\in A\) so that the positive interval \(I=(x,y)\) has length
+less than \(\varepsilon\), and let \(K=(y,x)\) be its complementary interval.
+Put \(J=(q(x),q(y))\) in positive target order.  Testing \((x,z,y)\) for
+\(z\in A\cap I\) and \((x,y,z)\) for \(z\in A\cap K\) gives
+\begin{equation}\label{eq:order-arcs}
+ q(A\cap I)\subset J,
+ \qquad
+ q(A\cap K)\subset(q(y),q(x)).
+\end{equation}
+Choose angular lifts taking the first target arc to \((0,L)\) and the second
+to \((L,2\pi)\).  If \(s<t\) belong to a lift of \(A\cap I\), choose
+\(z\in A\cap K\); order preservation for \((s,t,z)\) gives
+\(\vartheta(s)<\vartheta(t)\).  The same argument works for points of
+\(A\cap K\) whose gap is below \(\varepsilon\), using a point of \(A\cap I\)
+as the third anchor.  For arbitrary points of \(A\cap K\), insert a finite
+chain from the dense set \(A\) with consecutive gaps below
+\(\varepsilon\).  Thus the lift is strictly increasing on
+\(A\cap[x,x+2\pi]\).
+
+On the whole lifted interval set
+\begin{equation}\label{eq:supremum-extension}
+ \overline\vartheta(t)
+ =\sup\{\vartheta(s):s\in A\cap[x,t]\}.
+\end{equation}
+This nondecreasing extension agrees with \(\vartheta\) on \(A\).
+Extending it by
+\[
+ \overline\vartheta(t+2\pi)=\overline\vartheta(t)+2\pi
+\]
+gives the required degree-one nondecreasing lift.
+\end{proof}
+
+\begin{lemma}[Abel area of a weakly monotone fan]\label{lem:monotone-area}
+If \(q:C\to\Sone\) agrees almost everywhere with a weakly cyclically monotone
+map of degree one, then, for every \(0<r<1\),
+\begin{equation}\label{eq:monotone-W}
+ 0\leq\frac1\pi\AlgArea(q_r)\leq1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Approximate a nondecreasing degree-one angular lift almost everywhere by
+strictly increasing degree-one lifts.  Their circle maps are
+orientation-preserving homeomorphisms.  By the Rad\'o--Kneser--Choquet
+theorem, their Poisson extensions are orientation-preserving harmonic
+diffeomorphisms of the disk onto itself.  The image of every concentric
+subdisk lies in the unit disk, so the algebraic area of its boundary lies
+between \(0\) and \(\pi\).  For fixed \(r<1\), dominated convergence for the
+Poisson kernel and its angular derivative passes this inequality to \(q_r\).
+\end{proof}
+
+\section{The ribbon topology of an order inversion}
+
+\begin{lemma}[Order inversion detects a handle]\label{lem:ribbon}
+Let three embedded arcs join a common interior point \(p\) to three distinct
+points of the boundary, with pairwise-disjoint interiors and distinct tangent
+germs at \(p\).  If the cyclic order of the germs differs from the cyclic
+order of the endpoints, then each cycle made from two adjacent spokes and the
+intervening boundary interval can be pushed into the interior and rounded to
+a nonseparating simple closed curve.  Its length can be made arbitrarily close
+to the sum of the two spoke lengths and that boundary interval.
+\end{lemma}
+
+\begin{proof}
+Push the boundary and the three endpoints slightly into the product collar.
+Let \(G\) be the resulting graph: a circle with three marked vertices, a
+central vertex \(p\), and three spokes.  A small closed regular neighborhood
+\(N\) of \(G\) has
+\[
+ \chi(N)=4-6=-2.
+\]
+Label the endpoints in positive boundary order, let \(b_i\) be the three
+circle edges, and let \(a_i\) be the corresponding spokes.  At the central
+vertex the two possible ribbon orders are, after cyclic relabeling,
+\((a_1,a_2,a_3)\) and \((a_1,a_3,a_2)\).  Tracing the boundary permutation of
+the ribbon gives four boundary components in the first case and two in the
+second.  Since
+\[
+ 2-2g(N)-b(N)=-2,
+\]
+the agreeing-order case is planar and the inverted-order case has genus one
+and two boundary components.
+
+In the inverted case, the graph cycles
+\[
+ C_1=a_1\cup a_2\cup b_1,\qquad
+ C_2=a_2\cup a_3\cup b_2,\qquad
+ C_3=a_3\cup a_1\cup b_3
+\]
+form a basis of \(H_1(N;\mathbb Z_2)\): the cycle space has dimension three
+and \(C_i\) is the only one containing \(b_i\).  The radical of the mod-\(2\)
+intersection form is the one-dimensional boundary subspace, generated by the
+pushed original boundary, whose class is
+\([C_1]+[C_2]+[C_3]\).  No individual \([C_i]\) is this sum.  Hence each
+\(C_i\) has nonzero intersection with some closed curve in \(N\).  The same
+intersection is nonzero in \(M\), whereas a separating simple closed curve
+has zero mod-\(2\) intersection with every closed curve.  Thus each rounded
+\(C_i\) is nonseparating.  Pushing through an arbitrarily thin collar and
+rounding finitely many corners changes length by an arbitrarily small amount.
+\end{proof}
+
+\section{Handle detection and the disk theorem}
+
+\begin{theorem}[Overrotation produces a radially controlled handle]
+\label{thm:handle}
+For every regular point \(p\) in an exactly normalized filling with product
+collar,
+\begin{equation}\label{eq:sys-R}
+ \sysns(M)\leq2\Rinv(p).
+\end{equation}
+Moreover, if \(\calW_r(p)>1\) for some \(r\), then
+\(\calI(p)\ne\varnothing\).
+\end{theorem}
+
+\begin{proof}
+Take \(a\in\calI(p)\) and inverted triples
+\((\alpha_j,\beta_j,\gamma_j)\) realizing it.
+Lemma~\ref{lem:minimizing-fans} supplies proper pairwise-disjoint minimizing
+spokes.  Multiplication of all germ vectors by \(-1\) does not change their
+cyclic order, so Lemma~\ref{lem:ribbon} makes the cycle formed by the spokes
+to \(\alpha_j,\beta_j\) and their short boundary interval nonseparating.
+Therefore
+\[
+ \sysns(M)\leq
+ u_{\alpha_j}(p)+u_{\beta_j}(p)+d_C(\alpha_j,\beta_j).
+\]
+The function \(\alpha\mapsto u_\alpha(p)\) is \(1\)-Lipschitz, so the
+right-hand side tends to \(2u_a(p)\).  Taking the infimum over
+\(a\in\calI(p)\) proves \eqref{eq:sys-R}.
+
+If \(\calI(p)\) were empty, Lemma~\ref{lem:local-order} and
+Lemma~\ref{lem:monotone-area} would imply \(\calW_r(p)\leq1\).
+Contraposition proves the last assertion.
+\end{proof}
+
+\begin{theorem}[Disk theorem]\label{thm:disk}
+Let \(M\) be a compact oriented Riemannian disk whose boundary distances,
+under an orientation-preserving parametrization by \(C\), dominate
+\(d_C\).  Then
+\[
+ \Area(M)\geq2\pi.
+\]
+\end{theorem}
+
+\begin{proof}
+If the conclusion failed, the normalization input would produce an exactly
+normalized counterexample with a product collar and still with area below
+\(2\pi\).  A disk contains no nonseparating simple closed curve.  Therefore
+Theorem~\ref{thm:handle} forces
+\(\calW_r(p)\leq1\) at almost every regular point.  Integrating and applying
+the sharp Abel identity \eqref{eq:Abel-input} gives
+\[
+ B(r)\leq\Area(M)
+\]
+for every \(r<1\).  Letting \(r\uparrow1\) yields
+\(\Area(M)\geq2\pi\), a contradiction.
+\end{proof}
+
+\section{The least-genus obstruction and canonical excess}
+
+A \emph{counterexample} below means a filling whose boundary distances
+dominate \(d_C\) and whose area is strictly less than \(2\pi\).
+
+\begin{proposition}[Least-genus systolic obstruction]\label{prop:least-genus}
+If an arbitrary-genus counterexample exists, there is an exactly normalized
+counterexample of least genus with a product boundary collar.  Write
+\begin{equation}\label{eq:deficit}
+ \Area(M)=2\pi-\delta,
+ \qquad \delta>0.
+\end{equation}
+Then
+\begin{equation}\label{eq:systolic-lower}
+ \Length(\gamma)^2\geq\pi\delta
+\end{equation}
+for every nonseparating smooth simple closed curve \(\gamma\).
+Consequently every regular point satisfies
+\begin{equation}\label{eq:depth-lower}
+ \Rinv(p)\geq
+ \rho_\delta:=\frac12\sqrt{\pi\delta}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose a counterexample of least genus.  The normalization input, with area
+cost smaller than its deficit, produces an exactly normalized
+least-genus counterexample with a product collar; relabel its positive
+deficit as \(\delta\).
+
+If a nonseparating curve \(\gamma\) violated
+\eqref{eq:systolic-lower}, choose
+\[
+ 0<\varepsilon<
+ \delta-\frac{\Length(\gamma)^2}{\pi}.
+\]
+The cut-and-cap input would then produce a lower-genus filling with area at
+most
+\[
+ 2\pi-\delta+\frac{\Length(\gamma)^2}{\pi}+\varepsilon<2\pi,
+\]
+contradicting least genus.  This proves \eqref{eq:systolic-lower}.
+
+If \(\calI(p)=\varnothing\), then \(\Rinv(p)=+\infty\) and
+\eqref{eq:depth-lower} is automatic.  Otherwise
+Theorem~\ref{thm:handle} and \eqref{eq:systolic-lower} give
+\[
+ 4\Rinv(p)^2\geq\sysns(M)^2\geq\pi\delta,
+\]
+which is \eqref{eq:depth-lower}.
+\end{proof}
+
+Because \(B\) is continuous and strictly increasing from \(0\) to \(2\pi\),
+there is a unique \(r_\delta\in(0,1)\) such that
+\begin{equation}\label{eq:canonical-r}
+ 2\pi-B(r_\delta)=\frac\delta2.
+\end{equation}
+The sharp Abel identity and \eqref{eq:deficit} then give the
+\emph{canonical excess identity}
+\begin{equation}\label{eq:net-excess}
+ \int_M(\calW_{r_\delta}-1)\dd A
+ =B(r_\delta)-(2\pi-\delta)
+ =\frac\delta2.
+\end{equation}
+Hence some regular point overrotates.  At every such point
+Theorem~\ref{thm:handle} produces an essential inversion, while
+Proposition~\ref{prop:least-genus} forces every essential inversion at every
+regular point to occur at radial depth at least
+\(\rho_\delta\).
+
+\begin{remark}[Pointwise frontier before topology replacement]
+Equations~\eqref{eq:depth-lower} and \eqref{eq:net-excess} are simultaneous
+necessary conditions for a least-genus counterexample.  What is missing is a
+proved estimate converting the positive global signed overrotation in
+\eqref{eq:net-excess} into either sufficient area or an essential inversion
+shallower than \(\rho_\delta\).  Nothing in this note supplies that
+contradiction, so the arbitrary-genus filling area conjecture is not proved.
+
+The separate topology-replacement note strengthens the one-loop systolic
+bound to an inequality for every admissible topology-carrying interior
+domain.  The open-routes note records the resulting handle-domain extraction
+problem.  Those later developments use the two identities above but do not
+alter their proof or status.
+\end{remark}
+
+\end{document}

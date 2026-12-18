@@ -1,0 +1,445 @@
+% Created: 2026-12-12
+% Edited: 2026-12-15, 2026-12-16
+% Origin: Planar-Polya-TeX-and-Python/13-transverse-diameter.tex (December series). Filed with local references and a handoff.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.12in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{16,71,89}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+% Research note 13
+\author{}\date{}
+\title[Transverse diameter]{The planar Dirichlet P\'olya bound\\
+under a transverse diameter condition}
+\DeclareMathOperator{\adj}{adj}
+\newcommand{\Id}{\mathrm{Id}}
+\begin{document}
+\begin{abstract}
+A rank-two cosine kernel gives the sharp planar Dirichlet counting
+bound at energy $E$ when almost every transverse section has diameter
+at most $3\pi/\sqrt E$. The sections may be disconnected, and their
+locations may vary freely. The proof uses the sweep of Note~01,
+recalled below, and a finite rational verification of three elementary
+inequalities. This is a research draft.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Let $\Omega\subset\R^2$ be a bounded open set. Write $N_\Omega^\le(E)$
+for the number of eigenvalues of the Friedrichs Dirichlet Laplacian
+through $E$, including multiplicities. Choose orthonormal coordinates
+$(x,y)$ and put $I_x=\{y:(x,y)\in\Omega\}$, assigning the empty
+section diameter zero.
+
+\begin{theorem}\label{main}
+If $E>0$ and $\sqrt E\,\operatorname{diam} I_x\le3\pi$ for almost
+every $x$ in some choice of coordinates, then
+\[
+                  N_\Omega^\le(E)\le\frac{E|\Omega|}{4\pi}.
+\]
+\end{theorem}
+
+In particular the conclusion holds for any open subset of a strip
+of width $3\pi/\sqrt E$. A common strip is unnecessary. For a square
+of side $L$ with arbitrary closed holes removed, the theorem applies
+for $\sqrt E L\le3\pi$, independently of the separation of the holes.
+The proof does not handle arbitrarily large transverse diameters.
+
+Dilation reduces to $E=1$. Our main step is a one-dimensional
+inequality for the integral operator
+\begin{equation}\label{cos}
+ B_I u(y)=\frac14\int_I\cos((y-z)/3)u(z)\dd z .
+\end{equation}
+It is positive semidefinite with trace $|I|/4$, and the compressions
+to a common subspace agree for different $I$. These properties make
+the sharp coefficient accessible to the argument of \cite{n1}.
+
+\begin{theorem}\label{cone}
+For every bounded open $I\subset\R$ of diameter at most $3\pi$,
+\[
+     q_I(u):=\|u\|_2^2-\|u'\|_2^2\le\|B_Iu\|_2^2
+                      \qquad(u\in H^1_0(I)).
+\]
+\end{theorem}
+
+\section{The two-dimensional matrix comparison}
+
+For Theorem~\ref{cone}, it suffices first to treat a nonempty finite
+union of disjoint open intervals with no length a multiple of $\pi$.
+Indeed exhaust any $I$ by such unions from inside. Each compactly
+supported smooth function is eventually supported on the exhaustion,
+where its output under \eqref{cos} is the restriction of $B_Iu$.
+Density proves the general assertion. We may translate $I$ into
+$(0,3\pi)$, since the kernel depends only on $y-z$.
+
+Write $a=|I|$ and define $V:\C^2\to L^2(I)$ by
+\[
+           (Vc)(y)=\tfrac12(c_1\cos(y/3)+c_2\sin(y/3)).
+\]
+Thus $B_I=VV^*$. The matrix $G=V^*V$ has eigenvalues
+$(a\pm|\int_I\exp(2iy/3)\dd y|)/8$. Put
+\[
+                g_\pm(l)=\frac{l\pm3\sin(l/3)}8 .
+\]
+These are nondecreasing on $[0,3\pi]$. The modulus of the integral is
+at most $3\sin(a/3)$, by projecting onto its own argument and retaining
+the arc on which the cosine is largest. Consequently
+\begin{equation}\label{gram}
+          G\ge g_-(a)\Id,\qquad \det G\ge g_+(a)g_-(a)>0 .
+\end{equation}
+
+If $a\ge7.7$, use the antiperiodic Fourier series on $(0,3\pi)$ of the
+zero extension of $u$. Its traces at the endpoints are zero, so the
+antiperiodic form applies. The only frequencies contributing positively
+to $q_I$ are $\pm1/3$. With $P$ the orthogonal projection onto these
+two modes,
+\[
+ q_I(u)\le\tfrac89\|Pu\|^2,\qquad
+ \|B_Iu\|^2\ge g_-(a)\|V^*u\|^2
+             =g_-(a)\tfrac{3\pi}{8}\|Pu\|^2.
+\]
+The coefficient at $a=7.7$ exceeds $8/9$.
+
+Now assume $a\le7.7$. Let $Q$ denote $1+\partial_y^2$ with Dirichlet
+conditions on $I$. It is invertible under our length convention.
+Its positive index is
+\[
+                  k=\sum_{J}\lfloor |J|/\pi\rfloor\le2 ,
+\]
+where $J$ runs over the component intervals. We may assume $k>0$.
+Set $M=V^*Q^{-1}V$. By taking the two Schur complements of
+\[
+                 \begin{pmatrix} Q&V\\ V^*&G^{-1}\end{pmatrix}
+\]
+we obtain
+\[
+ k=n_+(Q-VGV^*)+n_+(M-G^{-1})+n_0(M-G^{-1}).
+\]
+Indeed eliminating $Q$ gives $k+n_+(G^{-1}-M)$, whereas eliminating
+$G^{-1}$ gives $2+n_+(Q-VGV^*)$. The triangular changes of variables
+act on $H^1_0(I)\oplus\C^2$, since $Q^{-1}V$ takes values in the
+operator domain. It suffices to exhibit $k$ positive directions for
+\begin{equation}\label{test}
+ M-\alpha\adj G,\qquad \alpha=\big(g_+(a)g_-(a)\big)^{-1},
+\end{equation}
+which is at most $M-G^{-1}$ by \eqref{gram}. Here $\adj G=(\tr G)\Id-G$
+is linear on matrices of size two. Both terms in \eqref{test} therefore
+add over intervals for fixed $\alpha$.
+
+\subsection*{One interval}
+For an interval of length $l$ centered at $c$, the matrices $G,M$
+are diagonal in the basis obtained by rotating the standard basis
+through $c/3$. Their respective entries are $g_\pm(l),m_\pm(l)$, where,
+with $s=l/6$,
+\begin{align*}
+ m_+(l)&=\frac98\left(g_+(l)+
+          \frac{3\sin s\cos^3s}{2(3-4\cos^2s)}\right),\\
+ m_-(l)&=\frac98\left(g_-(l)+
+          \frac{3\sin^3s\cos s}{2(4\sin^2s-3)}\right).
+\end{align*}
+For example, on the centered interval the inverse applied to
+$\cos(y/3)$ gives
+$\frac98(\cos(y/3)-\cos(s)\cos(y)/\cos(3s))$.
+The sine formula is obtained by replacing each cosine by sine.
+Integration gives the stated entries. The contribution to \eqref{test}
+in this basis is $\diag(F_+(l),F_-(l))$, with
+\[
+                     F_\pm(l)=m_\pm(l)-\alpha g_\mp(l).
+\]
+For $\pi<l<2\pi$ one has $m_+(l)>0$ by the formula, and $m_-(l)\le0$
+by the odd Dirichlet Poincar\'e inequality. Hence $F_+(l)>F_-(l)$.
+
+\subsection*{Monotonicity}
+When two adjacent intervals are joined by removing their internal
+Dirichlet condition, $M$ decreases in the semidefinite order if the
+positive index stays unchanged and both forms are invertible.
+Indeed the larger form space splits into the old space and its
+$q$-orthogonal complement. The complement is negative definite, so
+its contribution to the inverse pairing on the columns of $V$ is
+nonpositive. The same argument applies to enlarging a centered
+interval within either parity class. More explicitly, the old form
+on $H^1_0$ is a negative isomorphism plus a compact perturbation,
+and its invertibility gives the bounded projection for this splitting.
+The even index changes only at odd multiples of $\pi$, and the odd
+index changes only at even multiples. Thus $m_+$ is nonincreasing
+on $(\pi,3\pi)$ and $m_-$ is nonincreasing on each of $(0,2\pi)$ and
+$(2\pi,3\pi)$. At a resonance of the opposite parity the displayed
+entry is read by continuity.
+
+\section{Reduction to three scalar bounds}\label{sec:cases}
+
+For an interval of length $b<\pi$, the inverse satisfies
+$Q^{-1}\ge-\beta(b)\Id$, with $\beta(b)=b^2/(\pi^2-b^2)$.
+Thus its contribution to \eqref{test} is bounded below by
+$-(\alpha+\beta(b))b\,\Id/4$, by the trace bound on $G$.
+In particular, any collection of such intervals of total length
+$v<\pi$ contributes at least
+\[
+                 -H(v)\Id,\qquad H(v)=(\alpha+\beta(v))v/4 .
+\]
+For two component intervals of lengths $l,b$, the angle $\phi$ between
+their first basis vectors, taken in $[0,\pi]$, lies between
+$(l+b)/6$ and $\pi-(l+b)/6$, by disjointness in $(0,3\pi)$.
+
+\subsection*{Case 1. Two positive directions}
+Write $w$ for the sum of the lengths exceeding $\pi$, and $v=a-w$.
+Here $w>2\pi$ and $v<\pi$. If two intervals have length exceeding
+$\pi$, each has length below $2\pi$. Write $d_i=F_+(l_i)-F_-(l_i)>0$.
+The smaller eigenvalue of their combined contribution is half its
+trace minus
+\[
+          \tfrac12\sqrt{(d_1-d_2)^2+4d_1d_2\cos^2\phi}.
+\]
+It is smallest at adjacency by the angle bound above. Now join the
+adjacent intervals. Their positive index remains two, so $M$ decreases
+and $G$ stays fixed. This reduces both configurations to the sufficient
+inequality
+\begin{equation}\label{ineq1}
+               \min(F_+(w),F_-(w))-H(v)>0.
+\end{equation}
+
+\subsection*{Case 2. One positive direction, all short lengths at most 2.7}
+Let $w>\pi$ be the unique long length and $v=a-w$. Test \eqref{test}
+on the first basis vector of the long interval. A short interval of
+length $b$ contributes at least $-b(\alpha/4+R(w,b))$ on this vector,
+where
+\[
+ R(w,b)=\frac{b}{\pi^2-b^2}
+  \left[g_-(b)+(g_+(b)-g_-(b))\cos^2((w+b)/6)\right].
+\]
+Indeed $M_b\ge-\beta(b)G_b$, and the angle bound controls the
+quadratic form of $G_b$ on the test vector. The adjugate term costs
+at most $\alpha b/4$. It suffices to show
+\begin{equation}\label{ineq2}
+ F_+(w)-v\left(\alpha/4+
+      \sup_{0\le b\le\min(2.7,v)}R(w,b)\right)>0.
+\end{equation}
+
+\subsection*{Case 3. One positive direction, a short length above 2.7}
+There is only one such short interval since $\pi+2(2.7)>7.7$.
+Denote its length by $g$, write $w$ for the long length and
+$v=a-w-g<\pi$. Test on the second basis vector of the interval
+of length $g$. Its squared projection on the first basis vector
+of the long interval is at least $y=\sin^2((w+g)/6)$. Since
+$F_+(w)>F_-(w)$, the required inequality follows from
+\begin{equation}\label{ineq3}
+      yF_+(w)+(1-y)F_-(w)+F_-(g)-H(v)>0 .
+\end{equation}
+
+\section{Finite verification}
+
+All terminating decimals are exact. The companion
+\texttt{verify\_transverse.py} checks \eqref{ineq1}--\eqref{ineq3} by
+integer and rational operations. Run it with ordinary Python 3.10 or
+later and assertions enabled. Only the final decimal display uses
+floating point. Here are full details of the finite reduction.
+
+An index $i$ denotes the entire closed interval $[i,i+1]/50$.
+Use the following boxes, with inclusive integer bounds. The listed
+numbers are lower bounds for the margins on all boxes.
+\[
+\begin{array}{c|c|c|c|r|c}
+ & w & g & v & \text{boxes} & \text{margin exceeds}\\ \hline
+ 1&i=314,\ldots,385&-&0,\ldots,385-i&2628&.13767\\
+ 2&i=157,\ldots,314&-&0,\ldots,385-i&23779&.02206\\
+ 3&i=157,\ldots,250&j=135,\ldots,157&0,\ldots,385-i-j&80684&.02381
+\end{array}
+\]
+An upper endpoint below a lower one gives an empty range.
+These boxes cover the required sets since the sum of the indices
+is at most $50a\le385$. They may include extra points. Use the
+monotonicity estimates only for the actual parameters in each box.
+
+For each box take an upper bound on $\alpha$ using the lower endpoint
+of the sum $a$. Lower bound every $m_\pm$ by evaluating it at the
+upper endpoint of its argument. This stays in the same relevant
+parity range, including on the first box above a pole. Upper bound
+$g_\pm$ and $H$ at upper endpoints. In \eqref{ineq3} lower bound
+$y$ at the lower endpoints, using $F_+(w)\ge F_-(w)$ and the
+corresponding order of their computed lower bounds, which is checked.
+In \eqref{ineq2} for $v$-index $j$ use the $b$-indices
+$0,\ldots,\min(134,j)$. Upper bound $b/(\pi^2-b^2)$ and both
+$g_\pm(b)$ at the upper endpoint, then upper bound
+$\cos^2((w+b)/6)$ at the lower endpoints. This is valid since
+the square of the cosine weights $g_+$ in a convex combination
+and all relevant arguments lie in $[0,\pi/2]$. The running maximum
+in the code remembers all earlier $b$-indices.
+
+Use the lower bound $3.1415926535897<\pi$, obtainable for example
+by Machin's identity and the alternating arctangent series. For sines
+and cosines of $z=i/300\le1.3$ the first fifteen terms at zero have
+error below $10^{-20}$ by the alternating remainder bound.
+The code brackets them by adding or subtracting $10^{-20}$ before
+rounding outward to ten decimal places. It evaluates $\sin(2z)$ as
+$2\sin z\cos z$ and uses the displayed formulas with signed rational
+bounds, checking the signs of the trigonometric denominators.
+The same arithmetic checks the comparison at $a=7.7$. This proves
+the three inequalities, hence Theorem~\ref{cone}.
+
+\section{From sections to the planar count}
+
+For completeness we recall the finite-dimensional sweep argument
+of \cite[Sections~3--5]{n1}. On successive longitudinal slabs of
+lengths $t_j>0$ let $V_j$ be finite-dimensional transverse spaces in a
+common Hilbert space. Use curves with values in $V_j$ on each slab,
+piecewise $H^1$, continuous at interfaces and zero at the outer ends.
+Let $A_j$ be Hermitian, and let $B_j>0$ satisfy $A_j\le B_j^2$ and
+agree as forms on adjacent intersections. The negative index of
+\[
+       \sum_j\int_{\text{slab }j}
+       (\|u'\|^2-\langle A_j u,u\rangle)\dd x
+\]
+is at most $\sum_j t_j\tr B_j/\pi$.
+
+\begin{proof}[Proof of the sweep bound]
+For one slab write $A,B$ for its matrices. The preceding part with
+prescribed terminal value supplies an initial quadratic form $R_0$
+on a subspace $W$ of allowed initial values, by taking the stationary
+extension. Its zero-endpoint negative index is added separately by
+orthogonal splitting for the form. First suppose all zero-endpoint
+problems ending at interfaces or the final endpoint are nonsingular.
+
+For a partial slab of length $t$, let $P$ project onto $W$ and extend
+$R_0$ by zero on $W^\perp$. The solution
+\[
+             Y''+AY=0,\qquad Y(0)=P,\qquad
+             Y'(0)=R_0+\Id-P
+\]
+parametrizes the stationary functions as $Y(x)c$. At regular lengths
+the terminal form is $R=Y'Y^{-1}$, Hermitian by the Wronskian, with
+$R'=-A-R^2$. Set $S=B^{-1/2}RB^{-1/2}$ and
+$\Phi_B(R)=\tr(\Id/2-\arctan(S)/\pi)$. Differentiation gives
+\[
+ \pi\Phi_B'(R(t))=
+ \tr(\Id+S^2)^{-1}(B^{-1/2}AB^{-1/2}+SBS)\le\tr B ,
+\]
+where the prime means total derivative along the path. At $0+$,
+$R=t^{-1}(\Id-P)+R_0+O(t)$, so the phase tends to
+$\Phi_{B_W}(R_0)$ by eliminating the diverging block.
+Here $B_W$ is the compression to $W$. The zero-terminal index of
+the slab with its initial form is zero for small $t$ by Poincar\'e.
+
+At a singular length $t_0$, $Y'(t_0)$ maps $\ker Y(t_0)$ isomorphically
+onto $(\ran Y(t_0))^\perp$ by uniqueness and the Wronskian.
+Block inversion therefore gives a simple pole of $R$ with residue
+the orthogonal projection onto this latter space. The corresponding
+eigenvalues of $S$ pass from $-\infty$ to $+\infty$ and the bounded
+ones have equal one-sided limits by block elimination. The phase drops
+by the dimension of the kernel. The index rises by that number.
+Indeed rescaling the interval to length one gives derivative
+$-|u'(t_0)|^2$ on any zero mode $u$, by constancy of
+$\|u'\|^2+\langle Au,u\rangle$ along solutions. This crossing form
+is negative definite. The index statement follows by eliminating
+the invertible complement of the kernel in the rescaled form, a
+compact perturbation of a positive isomorphism. Singular times are
+isolated by analyticity. Thus the sum of index and phase grows by
+at most $t\tr B/\pi$.
+
+Across an interface the terminal form is compressed to the common
+trace space, which can only decrease the phase by generalized
+eigenvalue interlacing and positivity of the decreasing function
+$1/2-\arctan(s)/\pi$. The metrics agree there. The starting trace is
+zero and the final phase is nonnegative, giving the bound by addition.
+Empty spaces contribute zero. Finally replace $A_j$ by
+$A_j-\delta\Id$ for $\delta\downarrow0$ avoiding the finitely many
+discrete exceptional spectra of the initial portions. Every fixed
+strictly negative finite-dimensional space persists, which removes
+the nonsingularity assumption.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take a finite-dimensional space of smooth compactly supported functions
+in $\Omega$ on which the form at energy one is strictly negative.
+It remains so at an energy $E'<1$ sufficiently close to one. Cover
+its common compact support by a finite union of open rectangles with
+closures in $\Omega$. Between consecutive vertical sides there are
+constant sections $I_j$ of this union. They have diameter at most
+$3\pi$ by the almost-everywhere hypothesis. Their areas weighted by
+slab lengths satisfy $\sum_jt_j|I_j|\le|\Omega|$.
+
+On a common transverse mesh containing every endpoint use the
+continuous piecewise linear functions $V_j$ in $H^1_0(I_j)$, extended
+by zero. Interpolate the trial functions in $y$. The interpolants fit
+continuously across interfaces because the mesh is common and the
+functions are supported in the rectangle union. They converge in
+$H^1$ as the maximal step tends to zero, since interpolation commutes
+with longitudinal differentiation. The dimension and strict negativity
+at $E'$ thus persist for a sufficiently fine mesh.
+
+With $P_j$ the transverse $L^2$ projection onto $V_j$, let $A_j$ be
+the form $E'\|v\|^2-\|v'\|^2$ there and put
+$B_j=P_jB_{I_j}|_{V_j}+\varepsilon\Id$ for $\varepsilon>0$.
+The forms of the $B_j$ agree on intersections. Strong convergence of
+$P_j$ to the identity on $L^2(I_j)$ and the finite rank of $B_{I_j}$
+give $\|(\Id-P_j)B_{I_j}\|^2<1-E'$ for sufficiently fine meshes.
+By orthogonal splitting of the squared norm in Theorem~\ref{cone}
+this gives $A_j\le B_j^2$. Apply the sweep bound and let $\varepsilon$
+decrease to zero on the fixed mesh. The dimension is at most
+$\sum_j t_j |I_j|/(4\pi)$ by the trace of \eqref{cos}. By density
+this proves the strict count bound.
+
+For the inclusive endpoint stretch $x$ by $1+\delta$, $\delta>0$.
+The diameter hypothesis is unchanged. Every nonzero function in
+$H^1_0(\Omega)$ has positive longitudinal derivative energy by zero
+extension, so the inclusive spectral space at one becomes strictly
+negative on the stretched domain. Its area is $(1+\delta)|\Omega|$.
+Let $\delta$ decrease to zero and undo the dilation.
+\end{proof}
+
+\section*{Status and open questions}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\raggedright
+\begin{description}
+\item[Question.] Show $N_\Omega^\le(E)\le E|\Omega|/(4\pi)$ for Friedrichs
+Dirichlet eigenvalues counted with multiplicity.
+\item[Status.] Supplied research draft. The analytic argument awaits independent audit.
+\item[Hypotheses.] At the tested $E>0$, one choice of orthonormal coordinates must give
+$\sqrt E\,\operatorname{diam} I_x\le3\pi$ for almost every $x$.
+Disconnected sections are allowed.
+\item[Inputs.] December series Note~13 uses the sweep in \cite{n1}, recalled here.
+The unrestricted translation multiplier is not an input.
+\item[Conclusion.] The rank-two cosine kernel reduces the section estimate to three
+scalar tests. The final longitudinal stretch preserves the diameter
+hypothesis and treats equality at the spectral threshold.
+\item[Obstructions.] Extra positive directions cannot be controlled by a rank-two kernel.
+An interval longer than $3\pi$ already has at least three at unit energy.
+\item[Code and data.] \nolinkurl{research/all-domains/2026-12-12-transverse-diameter.tex} and \nolinkurl{research/all-domains/2026-12-12-transverse-diameter/verify_transverse.py}.
+\item[Numerical evidence.] Section~4 lists the rational boxes for
+\eqref{ineq1}--\eqref{ineq3}. Floats only display the final margins.
+\item[Checks and limitations.] On 15 December 2026 the supplied script ran successfully with Python
+3.14.2 and assertions enabled. This checks the programmed inequalities
+only. The analytic reduction and external inputs remain unaudited.
+\item[Next step.] Check the reduction to boxes across the parity poles and the
+interface and crossing argument for the sweep.
+\end{description}
+
+\begin{thebibliography}{1}
+\bibitem{n1} \emph{A transverse Fourier estimate and a Riccati proof
+of a planar Dirichlet bound}, \href{2026-12-11-transverse-riccati-bound.tex}{December Note~01},
+Sections~3--5.
+\end{thebibliography}
+\end{document}
+

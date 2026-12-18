@@ -1,0 +1,281 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{problem}[equation]{Problem}
+
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+
+\DeclareMathOperator{\cof}{cof}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{B^3}
+\newcommand{\Sph}{S^2}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+
+\title{A Hodge-Theoretic Reduction for Exact DN Rigidity of the Three-Ball}
+\author{}
+\date{August 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $g$ be a smooth metric on the unit ball $B^3$ which is Euclidean in a neighborhood of the boundary, and assume that its static Dirichlet-to-Neumann map equals that of the Euclidean ball.  The unrestricted conclusion that $g$ is boundary-fixing isometric to the Euclidean metric is a special case of the smooth anisotropic Calder\'on problem and is not presently proved.  This note records a new three-dimensional Hodge reduction.  The harmonic coordinate differentials $du_i$ have exact Euclidean energy, while the cofactor fields $* (du_j\wedge du_k)$ differ from them by compactly supported co-closed one-forms.  Their squared norms split orthogonally.  Vanishing of these three coexact defects gives a complete proof of rigidity.  We also show that a natural positive harmonic-polynomial calibration cannot prove this vanishing: linearized scalar curvature gives a pointwise obstruction.  No unconditional proof is claimed.
+\end{abstract}
+
+\maketitle
+
+\section{Status and conductivity formulation}
+
+Let $e$ denote the Euclidean metric on $\B$.  The target statement is
+\[
+  \Lambda_g=\Lambda_e,
+  \qquad g=e\text{ near }\Sph
+  \quad\Longrightarrow\quad
+  (\B,g)\cong(\B,e).
+\]
+In dimension three, set
+\begin{equation}\label{eq:conductivity}
+  \sigma^{ij}=|g|^{1/2}g^{ij}.
+\end{equation}
+Then $\Delta_gu=0$ is equivalent in the fixed Euclidean coordinates to
+\[
+  \partial_i(\sigma^{ij}\partial_j u)=0,
+\]
+and $\sigma=I$ near the boundary.  Conversely,
+\begin{equation}\label{eq:metric-from-sigma}
+  g=(\det\sigma)\sigma^{-1}.
+\end{equation}
+Thus the target is exactly uniqueness against the identity conductivity, modulo the boundary-fixing diffeomorphism gauge, for a smooth anisotropic conductivity with $\sigma-I$ compactly supported in the interior.
+
+\section{Collar continuation and harmonic coordinates}
+
+Let $H_gf$ and $H_ef$ denote the $g$-harmonic and Euclidean harmonic extensions of $f\in C^\infty(\Sph)$.  Since $g=e$ in a collar and the two DN maps agree, the difference $H_gf-H_ef$ has zero Cauchy data on $\Sph$ and is Euclidean harmonic in the collar.  Hence
+\begin{equation}\label{eq:collar-equality}
+  H_gf=H_ef\qquad\text{in a possibly smaller boundary collar.}
+\end{equation}
+
+Let
+\[
+  u_i=H_g(x_i|_{\Sph}),\qquad U=(u_1,u_2,u_3),
+\]
+and define the Gram matrix
+\begin{equation}\label{eq:gram}
+  G_{ij}=\ip{du_i}{du_j}_g.
+\end{equation}
+By \eqref{eq:collar-equality}, $U=x$ near $\Sph$.  Since $\Lambda_ex_i=x_i$ on the unit sphere,
+\begin{equation}\label{eq:coordinate-energy}
+  \int_{\B}|du_i|_g^2\,dV_g
+  =\int_{\Sph}x_i\Lambda_gx_i\,dS
+  =\int_{\Sph}x_i^2\,dS
+  =\frac{4\pi}{3}.
+\end{equation}
+
+For every Euclidean harmonic polynomial $P$, let $h_P=H_g(P|_{\Sph})$.  If $P$ is homogeneous, then $P(U)-h_P$ vanishes in the collar and
+\begin{equation}\label{eq:polynomial-source}
+  \Delta_g(P(U)-h_P)
+  =\sum_{i,j}P_{ij}(U)G_{ij}.
+\end{equation}
+Consequently, for every $g$-harmonic $v$,
+\begin{equation}\label{eq:polynomial-moment}
+  \int_{\B}v\sum_{i,j}P_{ij}(U)G_{ij}\,dV_g=0.
+\end{equation}
+The unresolved step in the harmonic-polynomial program is to deduce from these identities that $G$ is scalar.
+
+\section{The Hodge cofactor defect}
+
+Fix the orientation induced by the standard coordinates.  For each cyclic permutation $(i,j,k)$ of $(1,2,3)$, define
+\begin{equation}\label{eq:defect}
+  \beta_i=*_{g}(du_j\wedge du_k)-du_i.
+\end{equation}
+Because $U=x$ and $g=e$ in the collar, $\beta_i$ is compactly supported in the interior.
+
+\begin{proposition}[Exact cofactor-energy splitting]\label{prop:hodge-splitting}
+For each cyclic $(i,j,k)$,
+\begin{equation}\label{eq:hodge-splitting}
+  \int_{\B}|du_j\wedge du_k|_g^2\,dV_g
+  =\frac{4\pi}{3}+\int_{\B}|\beta_i|_g^2\,dV_g.
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:cofactor-sum}
+  \int_{\B}\tr(\cof G)\,dV_g
+  =4\pi+\sum_{i=1}^3\norm{\beta_i}_{L^2(g)}^2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The one-form $*_{g}(du_j\wedge du_k)$ is co-closed, since
+\[
+  \delta_g*_{g}(du_j\wedge du_k)=0
+\]
+after using $d(du_j\wedge du_k)=0$.  The one-form $du_i$ is also co-closed because $u_i$ is harmonic.  Hence $\delta_g\beta_i=0$.  Since $\beta_i$ vanishes near the boundary, integration by parts gives
+\[
+  \int_{\B}\ip{du_i}{\beta_i}_g\,dV_g=0.
+\]
+Therefore
+\[
+  \norm{*_{g}(du_j\wedge du_k)}_{L^2(g)}^2
+  =\norm{du_i}_{L^2(g)}^2+\norm{\beta_i}_{L^2(g)}^2.
+\]
+The Hodge star is an isometry, and \eqref{eq:coordinate-energy} gives \eqref{eq:hodge-splitting}.  Summing over $i$ gives \eqref{eq:cofactor-sum}, because
+\[
+  \tr(\cof G)=\sum_{1\leq j<k\leq3}|du_j\wedge du_k|_g^2.
+\]
+\end{proof}
+
+The proposition has a variational interpretation.  The vector field dual to $du_i$ is the minimum-energy divergence-free field with its prescribed normal flux.  The vector field dual to $*_{g}(du_j\wedge du_k)$ is another divergence-free field with the same boundary flux.  The defect $\beta_i$ is exactly its coexact excess.
+
+\begin{theorem}[Hodge closure implies ball rigidity]\label{thm:hodge-closure}
+Under the hypotheses above, suppose in addition that
+\begin{equation}\label{eq:cofactor-upper}
+  \int_{\B}\tr(\cof G)\,dV_g\leq4\pi.
+\end{equation}
+Then $(\B,g)$ is isometric to the Euclidean unit ball by an isometry equal to the identity in the boundary collar.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:hodge-splitting} and \eqref{eq:cofactor-upper} imply $\beta_i=0$ for all $i$.  Thus
+\begin{equation}\label{eq:cross-relations}
+  *_{g}(du_2\wedge du_3)=du_1,
+  \qquad
+  *_{g}(du_3\wedge du_1)=du_2,
+  \qquad
+  *_{g}(du_1\wedge du_2)=du_3.
+\end{equation}
+At a point, choose an oriented $g$-orthonormal basis and let $A$ be the matrix whose $i$th row consists of the components of $du_i$.  Equations \eqref{eq:cross-relations} say
+\[
+  \cof A=A.
+\]
+Taking determinants gives $(\det A)^2=\det A$.  Near the boundary $A=I$, so continuity and connectedness imply $\det A=1$ everywhere.  Hence
+\[
+  A=\cof A=A^{-T},
+\]
+so $A$ is orthogonal.  Therefore
+\begin{equation}\label{eq:local-isometry}
+  \sum_{i=1}^3du_i\otimes du_i=g,
+\end{equation}
+that is, $U^*e=g$.
+
+Thus $U$ is a local isometry.  Moreover,
+\[
+  \Delta_g|U|^2=2\sum_i|du_i|_g^2=6,
+  \qquad |U|^2=1\text{ on }\Sph,
+\]
+so the strong maximum principle gives $|U|<1$ in the interior.  The map $U:(B^3)^\circ\to B^3$ is a proper local diffeomorphism, hence a covering map.  Since $B^3$ is simply connected and $(B^3)^\circ$ is connected, $U$ is one-sheeted.  It extends by the identity on the collar and is the desired global isometry.
+\end{proof}
+
+\begin{remark}
+The missing inequality \eqref{eq:cofactor-upper} is the reverse of the automatic Hodge inequality.  Scalar DN data determine the minimum exact energy $\norm{du_i}_{L^2}^2$, but do not directly determine the coexact excess $\norm{\beta_i}_{L^2}^2$.  Thus Theorem~\ref{thm:hodge-closure} is a precise reduction, not an unconditional proof.
+\end{remark}
+
+\section{A no-go result for positive first-order calibrations}
+
+A tempting approach to \eqref{eq:polynomial-moment} is to choose Euclidean harmonic polynomials $P_a$ and positive weights $c_a$ so that the total energy of the maps $P_a(U)$ is a boundary null Lagrangian.  The following observation rules out the simplest version of this strategy.
+
+\begin{lemma}[Linearized-curvature obstruction]\label{lem:no-go}
+Let $P_1,\dots,P_N$ be Euclidean harmonic functions on an open set in $\R^3$, and let $c_a>0$.  Set
+\[
+  K=\sum_{a=1}^Nc_a\,dP_a\otimes dP_a.
+\]
+If $K$ is a symmetric gradient,
+\[
+  K_{ij}=\frac12(\partial_iV_j+\partial_jV_i),
+\]
+then every $P_a$ is affine.
+\end{lemma}
+
+\begin{proof}
+The linearization of scalar curvature at the Euclidean metric is
+\[
+  DR_e(K)=\partial_i\partial_jK_{ij}-\Delta\tr K.
+\]
+It vanishes on symmetric gradients.  If $P$ is harmonic, then
+\[
+  \partial_i\partial_j(P_iP_j)=|\nabla^2P|^2,
+  \qquad
+  \Delta|\nabla P|^2=2|\nabla^2P|^2.
+\]
+Consequently,
+\[
+  DR_e(dP\otimes dP)=-|\nabla^2P|^2.
+\]
+Applying this to $K$ gives
+\[
+  0=DR_e(K)=-\sum_{a=1}^Nc_a|\nabla^2P_a|^2.
+\]
+All weights are positive, so every Hessian vanishes.
+\end{proof}
+
+Indeed, if $K=\operatorname{sym}DV$, then
+\[
+  K_{ij}(U)G_{ij}
+  =\operatorname{div}_g\bigl(V_i(U)\nabla u_i\bigr),
+\]
+so its integral is determined by boundary Cauchy data.  Lemma~\ref{lem:no-go} says that no positive sum built from genuinely nonlinear harmonic polynomials can have this first-order null-Lagrangian form.  Thus a successful positivity argument must be nonlinear in the Gram tensor; the Hodge cofactor energy is of exactly that type.
+
+\section{The three-dimensional harmonic conformal orbit}
+
+There is a second exact structure that may interact with the Hodge defect.  Let $b>0$ on $\Sph$ and let $a=H_gb>0$.  Set
+\[
+  \widehat g=a^4g.
+\]
+By the harmonic conformal change of Note~04, its flux response
+relative to $dS_g$ is
+\begin{equation}\label{eq:virtual-dn}
+  \mathcal N_a f
+  =b\Lambda_g(bf)-bf\Lambda_gb.
+\end{equation}
+Therefore the original scalar DN map determines the DN responses of every metric in this harmonic conformal orbit.
+
+If $\Phi$ is a conformal automorphism of the Euclidean ball and
+\[
+  \Phi^*e=a_0^4e,
+\]
+then $a_0$ is Euclidean harmonic.  Taking $b=a_0|_{\Sph}$, equality $\Lambda_g=\Lambda_e$ implies that the virtual metric $a^4g$ has the same boundary response as the pullback ball metric $a_0^4e$.  Hence every ball M\"obius transformation generates another exact-ball comparison and another triple of Hodge defects.
+
+\begin{problem}[M\"obius--Hodge closure]\label{prob:mobius-hodge}
+Use the full family \eqref{eq:virtual-dn}, with $b$ ranging over M\"obius conformal factors, to prove the reverse cofactor estimate \eqref{eq:cofactor-upper}, either for the original harmonic coordinate map or after averaging the corresponding transformed Hodge defects.
+\end{problem}
+
+The point is that this family mixes the exact and coexact parts of the harmonic coordinate frame while preserving exact ball data.  At present, however, no identity extracted from \eqref{eq:virtual-dn} is known to compute the cofactor energy.  Problem~\ref{prob:mobius-hodge} is therefore a proposed breakthrough mechanism, not a completed step.
+
+\section{Conclusion}
+
+The exact DN hypothesis yields Euclidean harmonic fields in the collar, Euclidean coordinate energies, all harmonic-polynomial moment identities, and a virtual M\"obius orbit of exact-ball comparisons.  In dimension three, the remaining distortion admits the positive Hodge decomposition
+\[
+  *_{g}(du_j\wedge du_k)=du_i+\beta_i,
+  \qquad \delta_g\beta_i=0,
+  \qquad \operatorname{supp}\beta_i\Subset(B^3)^\circ.
+\]
+The three defects vanish exactly when the harmonic coordinate map gives a boundary-fixing isometry to the Euclidean ball.  A single reverse cofactor-energy inequality gives the full theorem, while Lemma~\ref{lem:no-go} shows that this inequality cannot come from a positive first-order harmonic-polynomial calibration.  Establishing M\"obius--Hodge closure, or finding a different way to control the coexact energy from scalar boundary measurements, is the unresolved step.
+
+\begin{thebibliography}{9}
+
+\bibitem{LassasUhlmann2001}
+M.~Lassas and G.~Uhlmann,
+\emph{On determining a Riemannian manifold from the Dirichlet-to-Neumann map},
+Ann. Sci. \`Ecole Norm. Sup. (4) \textbf{34} (2001), 771--787.
+
+\bibitem{LassasLiimatainenSalo2020}
+M.~Lassas, T.~Liimatainen, and M.~Salo,
+\emph{The Poisson embedding approach to the Calder\'on problem},
+Math. Ann. \textbf{377} (2020), 19--67.
+
+\end{thebibliography}
+
+\end{document}

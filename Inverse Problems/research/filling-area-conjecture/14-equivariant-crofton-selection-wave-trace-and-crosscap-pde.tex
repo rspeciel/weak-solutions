@@ -1,0 +1,1225 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Equivariant Crofton Selection, Wave-Trace Separation, and the Crosscap PDE},
+  pdfauthor={},
+  pdfsubject={A second independent proof attempt for Gromov's filling area conjecture},
+  pdfkeywords={minimal filling, filling area, relative Pu, Crofton formula, extremal length, microlocal analysis, wave trace, harmonic maps}
+}
+
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Length}{\operatorname{Length}}
+\newcommand{\sys}{\operatorname{sys}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,d}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\RP}{\mathbb {RP}}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+
+\title{Equivariant Crofton Selection, Wave-Trace Separation,\\
+and the Crosscap PDE\\[4pt]
+\large A Second Independent Attempt at Gromov's Filling Area Conjecture}
+\author{}
+\date{July 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note develops a proof program independent of the first-harmonic moment,
+exact-correction, antipodal-slack, and topology-core constructions in the
+preceding manuscript.  The starting point is the orientable double of the
+antipodal quotient.  We recast the sharp relative Pu inequality as an
+$L^2$-traffic problem for probability measures on paths from $x$ to the deck
+translate $\tau x$.  Given an equivariant degree-one map to the round sphere,
+random projective lines have pullbacks containing one-sided components; a
+measurable selection of such a component produces a deck-displacing curve
+plan.  A coarea calculation gives its exact Crofton density and reduces the
+conjecture to a nonlinear component-selection estimate.
+
+The unselected construction is
+controlled by a conformally invariant elliptic-perimeter energy.  It has the
+round lower bound $4\pi$, with an explicit anisotropy remainder.  Assuming the
+standard bubble-tree compactness package in the closed equivariant class, a
+parity argument gives a strict gap in every fixed positive-genus equivariant
+conformal class: concentration points occur in deck-paired orbits.  This
+blocks the crude full-pullback estimate from reaching the sharp constant, but
+does not rule out combining harmonic maps with a genuine selected-component
+gain.  Allowing fractional choices among the one-sided components gives a
+convex optimization problem.  Note~17 proves weak compactness of the
+measurable barycenter set, exact duality and the KKT rule for each fixed
+smooth map.  We prove that a sharp bound after choosing the map would
+imply the filling conjecture.
+
+The note also derives an exact one-dimensional auxiliary crosscap defect
+problem, a finite-propagation identity for the equivariant wave trace, the
+conditional pseudodifferential/Fourier-integral structure of a fixed selected
+incidence operator on the deck-even sector, and a Hardy-space projectivization
+whose Berry holonomy has absolute value $\pi$.  The latter proves that this bare
+Calder\'on/Hardy polarization supplies only the lower bound
+$\Area\geq\pi/4$.  These calculations isolate
+why positivity and global branch selection, rather than local microlocal
+ellipticity, are the remaining obstacle.
+
+The sharp crosscap selection conjecture remains open.
+\end{abstract}
+
+\tableofcontents
+
+\section{The conjecture, normalization, and scope}
+
+Put
+\[
+ C=\mathbb R/2\pi\mathbb Z,
+ \qquad
+ d_C(s,t)=\min_{k\in\mathbb Z}|s-t+2\pi k|.
+\]
+The normalized filling-area conjecture is the following.
+
+\begin{conjecture}[Gromov's filling area conjecture for the circle]
+\label{conj:FAC}
+Let $(M,g)$ be a compact, connected, oriented, smooth Riemannian surface with
+one boundary component, and let $\iota:C\to\partial M$ be an
+orientation-preserving parametrization.  Assume
+\begin{equation}\label{eq:boundary-domination}
+ d_g\bigl(\iota(s),\iota(t)\bigr)\geq d_C(s,t)
+ \qquad (s,t\in C).
+\end{equation}
+Then
+\[
+ \Area(M,g)\geq 2\pi.
+\]
+Equality should force the round hemisphere after the usual exact-boundary
+normalization and rigidity hypotheses are imposed.
+\end{conjecture}
+
+The arbitrary-topology statement remains open; the classical conjecture and
+known special cases are discussed in \cite{Gromov,BCIK,BriggsWells}.
+
+The project notes establish that one may, at arbitrarily small area cost,
+replace boundary domination by exact boundary distance and arrange a flat
+product collar.  We use that reduction only to pass to a smooth quotient; no
+moment map, Abel identity, slack functional, or topology-replacement theorem
+from the preceding manuscript is used here.
+
+\medskip
+\noindent
+Theorem~\ref{thm:conditional-proof} gives the implication from the
+crosscap Crofton selection conjecture, Conjecture~\ref{conj:selection}, to
+Conjecture~\ref{conj:FAC}.
+
+\section{The orientable double and the exact target inequality}
+\label{sec:double}
+
+We recall the quotient reduction of Note~02.  Suppose
+first that the boundary has been exactly normalized,
+\[
+ d_g\bigl(\iota(s),\iota(t)\bigr)=d_C(s,t),
+\]
+and that the metric is a product near the boundary.  Identify antipodal
+boundary points:
+\[
+ S=M/\bigl(\iota(s)\sim\iota(s+\pi)\bigr).
+\]
+The result is a smooth closed nonorientable surface.  The image of the
+boundary is one-sided, area is unchanged, and the orientation character
+\(w_1(S)\in H^1(S;\mathbb Z_2)\) is induced by a map of absolute degree one
+\(S\to\RP^2\).  Moreover,
+\begin{equation}\label{eq:relative-sys-data}
+ \sys_{w_1}(S)
+ :=\inf\{\Length(c):\langle w_1(S),[c]\rangle=1\}
+ =\pi,
+ \qquad
+ \Area(S)=\Area(M).
+\end{equation}
+
+Let
+\[
+ \pi_X:(X,h)\longrightarrow(S,g)
+\]
+be the orientation double and let $\tau$ be its nontrivial deck
+transformation.  Then $X$ is oriented, $\tau$ is a fixed-point-free
+orientation-reversing isometry, and
+\begin{equation}\label{eq:double-exact}
+ \Area(X,h)=2\Area(M,g),
+ \qquad
+ \ell_\tau(h):=\inf_{x\in X}d_h(x,\tau x)=\pi.
+\end{equation}
+A path from $x$ to $\tau x$ projects to an orientation-reversing loop on $S$,
+and every such loop lifts in this fashion.  Therefore the desired estimate is
+exactly
+\begin{equation}\label{eq:relative-pu-double}
+ \ell_\tau(h)^2\leq \frac{\pi}{4}\Area(X,h).
+\end{equation}
+The quotient $S$ has odd nonorientable genus and the orientable double has
+even genus.  In genus zero, \eqref{eq:relative-pu-double} is Pu's inequality
+\cite{Pu}.
+The issue is to prove the same constant for every even-genus orientation
+double equipped with its fixed-point-free antiholomorphic involution.
+
+\section{\texorpdfstring{$L^2$}{L2} traffic, extremal length, and a sharp plan criterion}
+\label{sec:traffic}
+
+Let $\cG_\tau$ denote the Borel space of rectifiable paths
+$\gamma:[0,1]\to X$ satisfying
+\(\gamma(1)=\tau\gamma(0)\), parametrized with constant speed.  If $\Pi$ is a
+Borel probability measure on $\cG_\tau$, define its unweighted occupation
+measure by
+\begin{equation}\label{eq:occupation}
+ \int_X\psi\dd\eta_\Pi
+ :=\int_{\cG_\tau}\left(\int_\gamma\psi\dd s_h\right)\dd\Pi(\gamma)
+\end{equation}
+for nonnegative Borel $\psi$.  When
+\(\eta_\Pi=g_\Pi\,A_h\), call $g_\Pi$ the traffic density.
+
+\begin{proposition}[$L^2$ traffic criterion]
+\label{prop:L2-traffic}
+For every probability plan $\Pi$ with traffic density $g_\Pi\in L^2(X)$,
+\begin{equation}\label{eq:traffic-bound}
+ \frac{\ell_\tau(h)^2}{\Area(X,h)}
+ \leq \|g_\Pi\|_{L^2(X,h)}^2.
+\end{equation}
+In particular, a plan satisfying
+\(\|g_\Pi\|_2^2\leq\pi/4\) proves
+\eqref{eq:relative-pu-double}.
+\end{proposition}
+
+\begin{proof}
+Every path in the support of $\Pi$ has length at least $\ell_\tau(h)$.
+Consequently,
+\[
+ \ell_\tau(h)
+ \leq\int_{\cG_\tau}\Length_h(\gamma)\dd\Pi(\gamma)
+ =\int_Xg_\Pi\dd A_h
+ \leq \Area(X,h)^{1/2}\|g_\Pi\|_2.
+\]
+Squaring gives \eqref{eq:traffic-bound}.
+\end{proof}
+
+The preceding elementary estimate is the primal side of an exact modulus
+duality.  For completeness, define the $2$-modulus of $\cG_\tau$ by
+\begin{equation}\label{eq:modulus}
+ \Mod_2(\cG_\tau)
+ =\inf\left\{\int_X\rho^2\dd A_h:
+ \rho\geq0,\quad \int_\gamma\rho\dd s_h\geq1
+ \text{ for every }\gamma\in\cG_\tau\right\}.
+\end{equation}
+Its reciprocal is the extremal length
+\(\Ext(\cG_\tau)=\Mod_2(\cG_\tau)^{-1}\).
+
+\begin{proposition}[Plan--modulus duality]
+\label{prop:modulus-duality}
+With the usual convention of ignoring a modulus-zero exceptional family of
+curves,
+\begin{equation}\label{eq:plan-duality}
+ \Ext(\cG_\tau)
+ =\inf_{\Pi}\|g_\Pi\|_2^2,
+\end{equation}
+where the infimum runs over probability plans whose occupation measure has an
+$L^2$ density.  Moreover,
+\begin{equation}\label{eq:metric-below-ext}
+ \frac{\ell_\tau(h)^2}{\Area(X,h)}\leq\Ext(\cG_\tau).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If $\rho$ is admissible and $\Pi$ has density $g_\Pi$, then
+\[
+ 1\leq\int_{\cG_\tau}\int_\gamma\rho\dd s_h\dd\Pi
+ =\int_X\rho g_\Pi\dd A_h
+ \leq\|\rho\|_2\|g_\Pi\|_2.
+\]
+Taking infima gives
+\[
+ \inf_\Pi\|g_\Pi\|_2^2\geq\Mod_2(\cG_\tau)^{-1}.
+\]
+For the reverse inequality, send a path to its finite arclength measure.
+Length is lower semicontinuous on the uniform path space, the endpoint
+condition is closed, and integration of a continuous test function against
+the arclength measure is Borel on each bounded-length stratum.  The resulting
+family of finite measures is therefore analytic (Suslin).  The
+$p$-modulus/content duality theorem, with $p=q=2$, applies to this family and
+gives the reverse inequality \cite[Theorem~5.1]{ADMS}.  A universally
+measurable section of the path-to-arclength-measure map lifts the resulting
+probability measure back to a path plan after completion.  Finally, the constant density
+$\rho\equiv\ell_\tau(h)^{-1}$ is admissible, so
+\[
+ \Mod_2(\cG_\tau)\leq\frac{\Area(X,h)}{\ell_\tau(h)^2},
+\]
+which is \eqref{eq:metric-below-ext}.
+\end{proof}
+
+Thus the sharp relative Pu program of Croke--Katz \cite{CrokeKatz} is a
+conformal traffic statement: one
+must spread one unit of probability among deck-displacing paths so that the
+$L^2$ congestion is at most $\pi/4$.
+
+\section{Equivariant projective-line pullback}
+\label{sec:crofton}
+
+Equip $\Sph^2$ with its unit round metric and let $A(y)=-y$ be the antipodal
+map.  A smooth map
+\[
+ F:X\longrightarrow\Sph^2
+\]
+is called equivariant if $F\circ\tau=A\circ F$.  It then descends to
+\(\bar F:S\to\RP^2\).  A degree-one equivariant map exists: pinch the
+orientable handles of $S$ away from a M\"obius neighborhood representing
+$w_1(S)$, map the resulting $\RP^2$ with absolute degree one, lift, and smooth
+equivariantly.  We choose orientations so that $\deg F=1$.
+
+Let $\cL\simeq\RP^2$ be the space of unoriented projective lines in
+$\RP^2$, equipped with its rotation-invariant probability measure $\nu$.
+For $\ell\in\cL$, let $C_\ell\subset\Sph^2$ denote the corresponding great
+circle.
+
+\subsection{The forced one-sided component}
+
+\begin{lemma}[Odd one-sided pullback]
+\label{lem:one-sided}
+For $\nu$-almost every $\ell$, the inverse image
+\(Z_\ell=\bar F^{-1}(\ell)\) is a smooth compact $1$-submanifold of $S$ and
+contains an odd number of one-sided connected components.  In particular it
+contains at least one.  The lift of each one-sided component is a connected
+$\tau$-invariant circle in $X$.
+\end{lemma}
+
+\begin{proof}
+Transversality holds for almost every projective line.  Let
+$a\in H^1(\RP^2;\mathbb Z_2)$ be the generator.  The line $\ell$ is Poincar\'e
+dual to $a$, hence
+\[
+ [Z_\ell]=\operatorname{PD}(\bar F^*a)
+ =\operatorname{PD}(w_1(S))
+ \quad\text{in }H_1(S;\mathbb Z_2).
+\]
+A component $c$ is one-sided precisely when
+\(\langle w_1(S),[c]\rangle=1\).  Therefore the parity of the number of
+one-sided components is
+\[
+ \left\langle w_1(S),[Z_\ell]\right\rangle
+ =\left\langle w_1(S)^2,[S]\right\rangle
+ =\left\langle \bar F^*(a^2),[S]\right\rangle=1,
+\]
+the last equality being the absolute degree-one condition.  A loop lifts
+connectedly to the orientation double exactly when it pairs nontrivially with
+$w_1(S)$.  Its lift is consequently a connected circle invariant under the
+deck transformation.
+\end{proof}
+
+\begin{lemma}[Measurable one-sided component selection]
+\label{lem:measurable-selection}
+On the full-measure Borel set of regular projective lines, one may choose a
+one-sided component $c_\ell\subset Z_\ell$ so that
+$\ell\mapsto c_\ell$ is Borel as a map to the hyperspace of compact subsets
+of $S$.  Its connected lift $\widetilde c_\ell\subset X$ is Borel in the same
+sense, and the random-half-circle construction below defines a Borel Markov
+kernel from lines to $\cG_\tau$.
+\end{lemma}
+
+\begin{proof}
+Let $\cL_{\rm reg}$ be the set of lines transverse to $\bar F$.  It is open,
+and its complement has $\nu$-measure zero by parametric transversality.  Over
+$\cL_{\rm reg}$ the incidence manifold
+\[
+ \{(x,\ell)\in S\times\cL_{\rm reg}:\bar F(x)\in\ell\}
+ \longrightarrow\cL_{\rm reg}
+\]
+is a proper submersion.  Ehresmann local triviality makes its connected
+components a finite-sheeted Borel covering locally on every connected
+component of $\cL_{\rm reg}$.  The one-sided components form a nonempty union
+of sheets by Lemma~\ref{lem:one-sided}.  A countable trivializing cover,
+refined into a Borel partition, therefore gives a Borel choice of one sheet.
+Equivalently, this is the standard measurable-selection theorem applied to
+the resulting finite-valued Borel multifunction in the compact hyperspace.
+
+Lifting a one-sided component to the orientation double is a Borel operation
+in these local trivializations.  Arclength, normalized arclength measure, and
+the two orientations vary Borel measurably there as well.  Choosing normalized
+arclength as the basepoint law and the two orientations with weights $1/2$
+therefore gives the claimed path kernel.  The local definitions agree as
+probability kernels under changes of trivialization.
+\end{proof}
+
+Fix this selection and denote its lifted circle by
+$\widetilde c_\ell\subset X$.  On the null set of singular lines use any
+fixed path from some $x_0$ to $\tau x_0$; this does not change the resulting
+occupation measure.
+
+Since $\tau$ is a fixed-point-free isometry of
+$\widetilde c_\ell$, it acts as the half-period translation in arclength.
+Choose a basepoint uniformly on $\widetilde c_\ell$ and one of the two
+orientations with equal probability; follow the circle for half its length.
+This gives a path from $x$ to $\tau x$.  Averaging first over the basepoint
+shows that for every nonnegative $\psi$,
+\begin{equation}\label{eq:half-circle-average}
+ \mathbb E\left[\int_\gamma\psi\dd s_h\,\middle|\,\ell\right]
+ =\frac12\int_{\widetilde c_\ell}\psi\dd s_h.
+\end{equation}
+Averaging over $\ell$ defines a probability plan $\Pi_{F,\sigma}$ on
+$\cG_\tau$.
+
+\subsection{The exact coarea density}
+
+For a linear map $B:\mathbb R^2\to\mathbb R^2$ with singular values
+$a,b\geq0$, define its mean elliptic radius
+\begin{equation}\label{eq:mean-radius}
+ m(B)=m(a,b)
+ :=\frac1{2\pi}\int_0^{2\pi}
+ \sqrt{a^2\cos^2\theta+b^2\sin^2\theta}\dd\theta.
+\end{equation}
+This is one over $2\pi$ times the perimeter of the ellipse $B(\Sph^1)$.
+
+\begin{proposition}[Projective Crofton--coarea formula]
+\label{prop:crofton-coarea}
+For every nonnegative Borel function $\psi$ on $X$,
+\begin{equation}\label{eq:crofton-coarea}
+ \int_{\cL}\int_{F^{-1}(C_\ell)}\psi\dd s_h\dd\nu(\ell)
+ =\frac12\int_X\psi\,m(dF)\dd A_h.
+\end{equation}
+Consequently, if $s_{F,\sigma}$ is the density of the selected-circle
+incidence measure
+\[
+ \int_X\psi s_{F,\sigma}\dd A_h
+ =\int_{\cL}\int_{\widetilde c_\ell}\psi\dd s_h\dd\nu(\ell),
+\]
+then
+\begin{equation}\label{eq:selected-density}
+ 0\leq s_{F,\sigma}\leq\frac12m(dF)
+ \quad\text{a.e.},
+ \qquad
+ g_{F,\sigma}=\frac12s_{F,\sigma}
+ \leq\frac14m(dF).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Represent a projective line by a unit normal $n\in\Sph^2$, modulo
+$n\sim-n$, and write
+\(C_n=\{y:n\cdot y=0\}\).  The rotation-invariant area of $\RP^2$ is
+$2\pi$, so $\nu$ is round area divided by $2\pi$.  Applying the coarea
+formula to $(x,n)\mapsto n\cdot F(x)$ gives, at a fixed point
+$y=F(x)$,
+\[
+ \frac1{2\pi}\int_{\{n\perp y\}/\{\pm1\}}
+ |dF_x^*n|\dd s(n).
+\]
+The projective circle $\{n\perp y\}/\{\pm1\}$ has length $\pi$.
+Parametrizing it by $0\leq\theta<\pi$ shows that the preceding expression is
+\(m(dF_x)/2\).  This proves \eqref{eq:crofton-coarea}.  The selected lift is
+a subset of the full inverse image, hence its incidence measure is bounded by
+the left side of \eqref{eq:crofton-coarea}.  Finally,
+\eqref{eq:half-circle-average} gives
+$g_{F,\sigma}=s_{F,\sigma}/2$.
+\end{proof}
+
+Define the conformally invariant Crofton energy
+\begin{equation}\label{eq:Crofton-energy}
+ \cC(F;h)=\int_Xm(dF)^2\dd A_h.
+\end{equation}
+If $h$ is replaced by $e^{2u}h$, the singular values of $dF$ are multiplied
+by $e^{-u}$ and area by $e^{2u}$, so \eqref{eq:Crofton-energy} is unchanged.
+
+\begin{theorem}[Unselected Crofton traffic bound]
+\label{thm:unselected}
+For every smooth equivariant degree-one map $F$ and every measurable
+one-sided component selection,
+\begin{equation}\label{eq:unselected-bound}
+ \frac{\ell_\tau(h)^2}{\Area(X,h)}
+ \leq\|g_{F,\sigma}\|_2^2
+ \leq\frac1{16}\cC(F;h).
+\end{equation}
+Thus a sequence of such maps and selections with
+\(\cC(F_j)\to4\pi\) would prove the relative Pu inequality.
+\end{theorem}
+
+\begin{proof}
+The first inequality is Proposition~\ref{prop:L2-traffic}.  The second follows
+from \eqref{eq:selected-density}:
+\[
+ \|g_{F,\sigma}\|_2^2
+ \leq\frac1{16}\int_Xm(dF)^2\dd A_h.
+\]
+\end{proof}
+
+The estimate deliberately ignores the gain from discarding all unselected
+components.  The next section shows that this loss is analytically essential.
+
+\section{Elliptic perimeter, anisotropy, and a conditional equivariant bubble gap}
+\label{sec:energy-gap}
+
+Let $a,b$ be the singular values of $dF$ at a point.  The following elementary
+inequalities are the local engine of the energy audit.
+
+\begin{lemma}[Mean-radius inequalities]
+\label{lem:mean-radius}
+For all $a,b\geq0$,
+\begin{equation}\label{eq:mean-radius-bounds}
+ ab+\frac14(a-b)^2
+ =\frac14(a+b)^2
+ \leq m(a,b)^2
+ \leq\frac12(a^2+b^2).
+\end{equation}
+Equality in the lower bound holds, apart from the zero map, exactly when
+$a=b$.
+\end{lemma}
+
+\begin{proof}
+For the upper bound, apply Cauchy--Schwarz to the average in
+\eqref{eq:mean-radius}:
+\[
+ m(a,b)^2\leq\frac1{2\pi}\int_0^{2\pi}
+ (a^2\cos^2\theta+b^2\sin^2\theta)\dd\theta
+ =\frac12(a^2+b^2).
+\]
+For the lower bound, pair the integrands at $\theta$ and
+$\pi/2-\theta$.  If
+\[
+ u=\sqrt{a^2\cos^2\theta+b^2\sin^2\theta},
+ \quad
+ v=\sqrt{a^2\sin^2\theta+b^2\cos^2\theta},
+\]
+then
+\[
+ u^2+v^2=a^2+b^2,
+ \qquad
+ uv\geq ab,
+\]
+so $u+v\geq a+b$.  Averaging over a quadrant gives
+$m(a,b)\geq(a+b)/2$.  Strictness away from $a=b$ follows from the strictness
+of $uv\geq ab$ on a set of positive measure.
+\end{proof}
+
+The weaker inequality $m^2\geq ab$ is also the Euclidean isoperimetric
+inequality applied to the ellipse with semiaxes $a,b$; the strengthened form
+records a quantitative conformal defect.
+
+\begin{proposition}[Degree and anisotropy lower bound]
+\label{prop:anisotropy}
+For every smooth degree-one map $F:X\to\Sph^2$,
+\begin{equation}\label{eq:C-lower}
+ \cC(F)
+ \geq 4\pi
+ +2\int_{\{\Jac F<0\}}|\Jac F|\dd A_h
+ +\frac14\int_X(a-b)^2\dd A_h.
+\end{equation}
+In particular, $\cC(F)\geq4\pi$.  Equality forces $F$ to be weakly
+conformal and orientation preserving; a smooth equality map has degree one
+only when $X$ is a sphere.
+\end{proposition}
+
+\begin{proof}
+Pointwise, Lemma~\ref{lem:mean-radius} gives
+\(m^2\geq |\Jac F|+(a-b)^2/4\).  Since
+\[
+ \int_X|\Jac F|\dd A_h
+ =\int_X\Jac F\dd A_h
+  +2\int_{\{\Jac F<0\}}|\Jac F|\dd A_h
+ =4\pi+2\int_{\{\Jac F<0\}}|\Jac F|\dd A_h,
+\]
+we obtain \eqref{eq:C-lower}.  Equality implies $a=b$ almost everywhere and
+nonnegative Jacobian.  A nonconstant weakly conformal smooth map between
+Riemann surfaces is a branched holomorphic map.  Degree one makes it a
+conformal equivalence, so the domain has genus zero.
+\end{proof}
+
+The absence of an equality map does not by itself exclude a sequence with
+energy tending to $4\pi$.  The following implication explains how
+equivariance would exclude such a sequence in a fixed positive-genus
+conformal class.  We state the equivariant compactness input explicitly,
+because its verification inside the constrained class is not supplied here.
+
+\begin{proposition}[Strict gap from equivariant bubble compactness]
+\label{thm:bubble-gap}
+Assume that Sacks--Uhlenbeck $\alpha$-energy minimizers in the closed class of
+equivariant degree-one maps admit the standard bubble-tree compactness
+conclusion, with concentration energy bounded below by the energies of the
+resulting harmonic sphere bubbles and strong convergence when there is no
+concentration.  Then the following holds.
+
+Fix a closed Riemann surface $X$ of positive genus and a fixed-point-free
+antiholomorphic involution $\tau$.  Let the antipodal map on $\Sph^2$ be
+antiholomorphic in the standard complex structure.  Then there exists
+\(\delta(X,\tau)>0\) such that every smooth equivariant degree-one map
+$F:X\to\Sph^2$ satisfies
+\begin{equation}\label{eq:strict-gap}
+ \cC(F)\geq4\pi+\delta(X,\tau).
+\end{equation}
+The constant may tend to zero when the equivariant conformal structure
+degenerates.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+ E(F)=\frac12\int_X|dF|^2\dd A_h
+ =\frac12\int_X(a^2+b^2)\dd A_h
+\]
+be the Dirichlet energy.  If $J$ denotes the signed Jacobian density, then a
+pointwise check in the orientation-preserving and orientation-reversing
+regions gives
+\begin{equation}\label{eq:E-C-comparison}
+ \frac12(a^2+b^2)-J\leq2\bigl(m(a,b)^2-J\bigr).
+\end{equation}
+Indeed, in the positive region the two sides are respectively
+$(a-b)^2/2$ and at least $(a-b)^2/2$; in the negative region the lower bound
+$m^2\geq(a+b)^2/4$ gives the same conclusion.  Integration and
+\(\int_XJ\dd A_h=4\pi\) yield
+\begin{equation}\label{eq:E-C-integrated}
+ E(F)-4\pi\leq2\bigl(\cC(F)-4\pi\bigr).
+\end{equation}
+
+Suppose that no positive gap exists.  Then there are equivariant degree-one
+maps $F_j$ with $\cC(F_j)\to4\pi$, hence $E(F_j)\to4\pi$ by
+\eqref{eq:E-C-integrated}.  Thus the infimum of the Dirichlet energy over the
+entire equivariant degree-one class is $4\pi$.  Apply the
+Sacks--Uhlenbeck procedure within that closed symmetry class
+\cite{SacksUhlenbeck,Parker}: for
+$\alpha_k\downarrow1$, minimize the $\alpha_k$-energy among equivariant
+degree-one maps.  Comparison with the preceding near-minimizers shows that
+the ordinary energies of these minimizers tend to $4\pi$.  Because the deck
+action is free, an arbitrary local variation can be paired with its translate;
+the constrained minimizers therefore satisfy the usual local
+$\alpha_k$-harmonic equation.  The assumed equivariant
+bubble-tree compactness then produces a harmonic base map
+\(F_\infty:X\to\Sph^2\), possibly constant, and finitely many harmonic
+sphere bubbles.
+
+Because $\tau$ has no fixed points, concentration points occur in disjoint
+pairs $\{p,\tau p\}$.  Equivariance pairs the bubble at $p$ with the bubble
+at $\tau p$.  Every nonconstant harmonic sphere has energy at least $4\pi$,
+so any bubbling would consume at least $8\pi$, contradicting the total
+limiting energy $4\pi$.  Hence there are no bubbles.  Strong convergence
+preserves degree, and the base map has degree one and energy $4\pi$.
+Equality in the energy--degree inequality makes it weakly conformal and
+orientation preserving.  It is therefore a degree-one holomorphic map
+$X\to\Sph^2$, hence a biholomorphism, contradicting the positive genus of
+$X$.  This contradiction proves \eqref{eq:strict-gap}.
+\end{proof}
+
+\begin{remark}[What the gap means]
+Proposition~\ref{thm:bubble-gap}, conditional on its stated compactness input,
+is not a negative result for the Crofton idea.  It says precisely that the inequality
+$g\leq m(dF)/4$, which counts the whole inverse image of every great circle,
+is too crude in positive genus.  The surplus consists of topologically
+inessential sheets, folds, and paired bubbles.  The selected one-sided
+component must discard that surplus.  Thus the crude full-pullback estimate
+needs a branch-selection gain; a harmonic map combined with such a gain is
+not excluded.
+\end{remark}
+
+\section{Fractional component selection and its convex dual}
+\label{sec:selection}
+
+For a regular line $\ell$, let $\mathcal O_\ell$ be the finite set of
+one-sided components of $\bar F^{-1}(\ell)$, and let
+$\widetilde c\subset X$ denote the connected lift of
+$c\in\mathcal O_\ell$.  Instead of selecting one component deterministically,
+allow a probability vector
+\[
+ w_{\ell,c}\geq0,
+ \qquad
+ \sum_{c\in\mathcal O_\ell}w_{\ell,c}=1.
+\]
+Assume the weights are measurable in $\ell$.  Define the fractional selected
+incidence density $s_w$ by
+\begin{equation}\label{eq:fractional-incidence}
+ \int_Xu s_w\dd A_h
+ =\int_{\cL}\sum_{c\in\mathcal O_\ell}w_{\ell,c}
+ \left(\int_{\widetilde c}u\dd s_h\right)\dd\nu(\ell).
+\end{equation}
+Randomizing the component according to $w_{\ell,\cdot}$ and then taking a
+random half-circle produces a path plan with density
+\begin{equation}\label{eq:fractional-path-density}
+ g_w=\frac12s_w.
+\end{equation}
+
+Define the selected traffic energy of $F$ by
+\begin{equation}\label{eq:selected-functional}
+ \mathfrak T(F)
+ :=\frac14\inf_w\|s_w\|_{L^2(X)}^2
+ =\inf_w\|g_w\|_{L^2(X)}^2.
+\end{equation}
+The infimum is unchanged by conformal rescaling of $h$.
+
+\begin{proposition}[Fixed-map duality, Note~17]
+\label{prop:convex-dual}
+For fixed smooth equivariant $F$ of degree one the minimum is attained,
+and the exact dual formula is
+\begin{equation}\label{eq:convex-dual}
+ \frac12\inf_w\|s_w\|_2^2
+ =\sup_{u\in L^2(X)}
+ \left\{
+ \int_{\cL}\min_{c\in\mathcal O_\ell}
+       \left(\int_{\widetilde c}u\dd s_h\right)\dd\nu(\ell)
+ -\frac12\|u\|_2^2
+ \right\}.
+\end{equation}
+For a minimizer $w_*$ with $s_*=s_{w_*}$, for almost every
+$\ell$, the weight $w_{*,\ell,c}$ is supported on components minimizing
+\begin{equation}\label{eq:KKT}
+ c\longmapsto\int_{\widetilde c}s_*\dd s_h.
+\end{equation}
+\end{proposition}
+
+For the proof see Note~17.  Domination by the full Crofton incidence
+measure gives $0\leq s_w\leq m(dF)/2$ and makes the component integrals of
+$L^2$ functions independent of the area-a.e.\ representative for almost
+every line.  The KKT rule selects components of least length for the
+self-consistent density $s_*$.
+
+The exact missing statement is now concise.
+
+\begin{conjecture}[Crosscap Crofton selection]
+\label{conj:selection}
+Let $(X,h)$ be a closed oriented Riemannian surface carrying a
+fixed-point-free orientation-reversing isometry $\tau$, and suppose the
+quotient orientation character is induced by a degree-one map to $\RP^2$.
+Then there exist a smooth equivariant degree-one map
+$F:X\to\Sph^2$ and measurable fractional weights on the one-sided components
+of generic projective-line pullbacks such that
+\begin{equation}\label{eq:selection-target}
+ \|s_w\|_2^2\leq\pi,
+ \qquad\text{equivalently}\qquad
+ \mathfrak T(F)\leq\frac\pi4.
+\end{equation}
+\end{conjecture}
+
+\begin{theorem}[Conditional proof of the filling area conjecture]
+\label{thm:conditional-proof}
+If Conjecture~\ref{conj:selection} holds for every orientable double arising
+from the antipodal quotient of an exactly normalized filling, then
+Conjecture~\ref{conj:FAC} holds in arbitrary orientable genus.
+\end{theorem}
+
+\begin{proof}
+Start with a filling satisfying \eqref{eq:boundary-domination}.  Apply the
+standard dominating smoothing and product-collar normalization to obtain an
+exactly normalized filling $(M_\eps,g_\eps)$ satisfying
+\[
+ \Area(M_\eps,g_\eps)\leq\Area(M,g)+\eps.
+\]
+Form its antipodal quotient and
+orientation double $(X_\eps,h_\eps,\tau)$.  By \eqref{eq:double-exact},
+\[
+ \ell_\tau(h_\eps)=\pi,
+ \qquad
+ \Area(X_\eps,h_\eps)=2\Area(M_\eps,g_\eps)
+ \leq2\Area(M,g)+2\eps.
+\]
+Conjecture~\ref{conj:selection} gives a fractional selected curve plan whose
+traffic density is $g_w=s_w/2$ and satisfies
+\(\|g_w\|_2^2\leq\pi/4\).  Proposition~\ref{prop:L2-traffic} therefore gives
+\[
+ \pi^2=\ell_\tau(h_\eps)^2
+ \leq\frac\pi4\Area(X_\eps,h_\eps)
+ \leq\frac\pi2\Area(M,g)+\frac\pi2\eps.
+\]
+Letting $\eps\downarrow0$ yields $\Area(M,g)\geq2\pi$.
+\end{proof}
+
+\begin{remark}[The dual form of the missing estimate]
+By Proposition~\ref{prop:convex-dual}, existence of weights with
+$\|s_w\|_2^2\leq\pi$ for a fixed $F$ is equivalent to
+\begin{equation}\label{eq:dual-target}
+ \int_{\cL}\min_{c\in\mathcal O_\ell}
+ \int_{\widetilde c}u\dd s_h\dd\nu(\ell)
+ \leq \sqrt\pi\,\|u\|_2
+ \qquad (u\in L^2(X)).
+\end{equation}
+Indeed, \eqref{eq:dual-target} bounds the supremum in
+\eqref{eq:convex-dual} by $\pi/2$.  Conversely, use $tu$ in the dual
+formula and optimize over $t\geq0$ to obtain \eqref{eq:dual-target}.  Thus
+for every test conformal density $u$, one must choose the inexpensive
+one-sided sheet of almost every projective line, with all choices coupled by
+a single map $F$.
+\end{remark}
+
+\section{An auxiliary crosscap defect equation}
+\label{sec:crosscap-pde}
+
+A rotational model gives an exact Euler--Lagrange equation for an auxiliary
+lower bound on the full Crofton energy.  It is not the Euler--Lagrange
+equation of $\cC$ itself.  Let
+\[
+ Z_L=[-L,L]\times(\mathbb R/2\pi\mathbb Z),
+ \qquad
+ \tau(r,\theta)=(-r,\theta+\pi),
+\]
+with the flat metric.  The quotient is a M\"obius band.  Consider equivariant
+maps
+\begin{equation}\label{eq:rotational-map}
+ F_\phi(r,\theta)
+ =\bigl(\sin\phi(r)\cos\theta,
+        \sin\phi(r)\sin\theta,
+        \cos\phi(r)\bigr),
+\end{equation}
+where
+\begin{equation}\label{eq:phi-boundary}
+ \phi(-r)=\pi-\phi(r),
+ \qquad
+ \phi(-L)=0,
+ \qquad
+ \phi(L)=\pi.
+\end{equation}
+The singular values are
+\begin{equation}\label{eq:rotational-singular}
+ a=|\phi'|,
+ \qquad
+ b=\sin\phi.
+\end{equation}
+Hence
+\begin{equation}\label{eq:rotational-C}
+ \cC(F_\phi)=2\pi\int_{-L}^L
+ m\bigl(|\phi'|,\sin\phi\bigr)^2\dd r.
+\end{equation}
+
+\begin{proposition}[Auxiliary one-dimensional defect problem]
+\label{prop:crosscap-ode}
+Among nondecreasing functions satisfying \eqref{eq:phi-boundary},
+\begin{equation}\label{eq:rotational-gap}
+ \cC(F_\phi)
+ \geq4\pi+\frac\pi2
+ \int_{-L}^L(\phi'-\sin\phi)^2\dd r.
+\end{equation}
+On the class of $C^1$ profiles with $\phi'>0$ and
+\eqref{eq:phi-boundary}, the minimum
+\begin{equation}\label{eq:J-L}
+ J_L:=\inf_\phi\int_{-L}^L(\phi'-\sin\phi)^2\dd r
+\end{equation}
+is positive for every finite $L$.  Its unique symmetric minimizer satisfies
+\begin{equation}\label{eq:crosscap-EL}
+ \phi''=\sin\phi\cos\phi,
+ \qquad
+ \phi'^2-\sin^2\phi=c_L^2,
+\end{equation}
+where $c_L>0$ is uniquely determined by
+\begin{equation}\label{eq:c-L}
+ 2L=\int_0^\pi\frac{\dd t}{\sqrt{\sin^2t+c_L^2}}.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:J-explicit}
+ J_L=\int_0^\pi
+ \frac{\bigl(\sqrt{\sin^2t+c_L^2}-\sin t\bigr)^2}
+      {\sqrt{\sin^2t+c_L^2}}\dd t>0,
+\end{equation}
+and $J_L\downarrow0$ as $L\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:mean-radius} and monotonicity give
+\[
+ m(\phi',\sin\phi)^2
+ \geq \phi'\sin\phi
+ +\frac14(\phi'-\sin\phi)^2.
+\]
+Since
+\[
+ \int_{-L}^L\phi'\sin\phi\dd r
+ =\int_0^\pi\sin t\dd t=2,
+\]
+integration yields \eqref{eq:rotational-gap}.
+
+For the minimization statement, use $t=\phi(r)$ and write
+$x(t)=\dd r/\dd t>0$.  Then $\int_0^\pi x(t)\dd t=2L$ and
+\[
+ \int_{-L}^L(\phi'-\sin\phi)^2\dd r
+ =\int_0^\pi\left(\frac1{x(t)}-2\sin t+x(t)\sin^2t\right)\dd t.
+\]
+The $x$-dependent integrand is strictly convex.  Lagrange minimization under
+the single linear constraint gives
+\[
+ x(t)=\frac1{\sqrt{\sin^2t+c_L^2}}.
+\]
+The multiplier satisfies $c_L>0$: the choice $c_L=0$ has infinite total
+length, while a negative squared multiplier is impossible near the
+endpoints.  The constraint is exactly \eqref{eq:c-L}; its right-hand side
+decreases continuously from infinity to zero, proving existence and
+uniqueness.  Inverting $r(t)$ gives a smooth strictly increasing symmetric
+profile and yields \eqref{eq:crosscap-EL}.  Changing variables gives
+\eqref{eq:J-explicit}.  Positivity is immediate.  Finally,
+$c_L\downarrow0$ as $L\to\infty$, and dominated convergence away from the
+endpoints, followed by a direct endpoint estimate, yields $J_L\to0$.
+\end{proof}
+
+The equation $\phi'=\sin\phi$ is the conformal sphere profile
+\(\phi(r)=2\arctan e^{r-r_0}\).  It requires an infinite cylinder to reach
+the poles.  Finite conformal modulus forces a positive defect.  In a general
+surface, the analogous defect is concentrated along the crosscap and the
+handle-carrying sheets.  Conjecture~\ref{conj:selection} asks the selected
+Crofton current to ignore exactly those sheets rather than pay their full
+elliptic-perimeter energy.
+
+\section{Microlocal avatars: wave separation and selected X-rays}
+\label{sec:microlocal}
+
+There are two distinct microlocal structures.  The first is intrinsic and
+uses only the displacement $\ell_\tau$; the second describes a fixed smooth
+branch of the Crofton incidence relation.
+
+\subsection{Finite propagation and the equivariant wave trace}
+
+Let $\Delta_h\geq0$ be the scalar Laplacian on $X$, and let
+\[
+ U(t)=\cos(t\sqrt{\Delta_h}).
+\]
+Because $\tau$ is an isometry, each eigenspace splits into even and odd
+parts.  If $\epsilon_j\in\{1,-1\}$ is the action of $\tau$ on an orthonormal
+eigenfunction with eigenvalue $\lambda_j$, define the equivariant wave trace
+as the distribution
+\begin{equation}\label{eq:equivariant-wave-trace}
+ W_\tau(t)=\Tr\bigl(\tau^*U(t)\bigr)
+ =\sum_j\epsilon_j\cos(t\sqrt{\lambda_j}).
+\end{equation}
+
+\begin{proposition}[Spectral separation identity]
+\label{prop:wave-gap}
+The distribution $W_\tau$ vanishes on
+\((-\ell_\tau(h),\ell_\tau(h))\).  Equivalently, for every even
+$\varphi\in C_c^\infty((-\ell_\tau,\ell_\tau))$,
+\begin{equation}\label{eq:wave-test-identity}
+ \sum_j\epsilon_j
+ \int_{\mathbb R}\varphi(t)\cos(t\sqrt{\lambda_j})\dd t=0.
+\end{equation}
+Thus the even and odd spectral measures have identical cosine transforms on
+the whole time interval before the first deck-displacing geodesic.
+\end{proposition}
+
+\begin{proof}
+The Schwartz kernel of $U(t)$ is supported in
+\(\{(x,y):d_h(x,y)\leq|t|\}\) by finite propagation speed.  The trace in
+\eqref{eq:equivariant-wave-trace} restricts this kernel to the graph
+\(y=\tau x\).  That graph is disjoint from the propagation relation when
+$|t|<\inf_xd_h(x,\tau x)=\ell_\tau(h)$.  Hence the restricted kernel, and
+therefore its trace, vanishes there.  Pairing with $\varphi$ gives
+\eqref{eq:wave-test-identity}.
+\end{proof}
+
+At $t=\ell_\tau$, minimizing geodesics from $x$ to $\tau x$ can generate the
+first singularity.  A clean trace expansion requires a clean-intersection
+hypothesis, and cancellation can remove the corresponding coefficient.
+Under cleanliness and noncancellation, the usual trace calculus describes
+that first contribution.  A proof of \eqref{eq:relative-pu-double} from
+Proposition~\ref{prop:wave-gap} would require a sharp positivity principle
+converting the absence interval of an oscillatory trace into its Weyl
+coefficient $\Area(X)/(4\pi)$.  No such curvature-free Tauberian inequality
+is presently available; arbitrary handle degeneration can move low spectral
+mass without changing the local Weyl coefficient.
+
+\subsection{The selected incidence operator}
+
+Assume, on an open set of lines, that the selected component varies smoothly.
+Define the selected X-ray transform
+\begin{equation}\label{eq:selected-Xray}
+ I_\sigma u(\ell)=\int_{\widetilde c_\ell}u\dd s_h.
+\end{equation}
+It is a Fourier integral operator associated with the conormal bundle of the
+incidence hypersurface
+\[
+ \{(x,\ell):x\in\widetilde c_\ell\}\subset X\times\cL.
+\]
+There is an essential symmetry qualification.  Every selected lifted circle
+is $\tau$-invariant, so
+\[
+ I_\sigma u=0\qquad\text{whenever }u\circ\tau=-u.
+\]
+Thus $I_\sigma^*I_\sigma$ is not elliptic on $X$, and the global Bolker
+condition fails through the pairing of $x$ with $\tau x$.  Instead descend to
+the quotient $S$ (equivalently, restrict to the deck-even sector).  If the
+descended selected incidence relation satisfies the Bolker condition and a
+visibility/nonvanishing-weight condition, then its normal operator is an
+elliptic pseudodifferential operator of order $-1$ \cite{SaloUhlmann}.  In
+local coordinates its principal symbol has the form
+\begin{equation}\label{eq:normal-symbol}
+ \sigma_{-1}(I_\sigma^*I_\sigma)(x,\xi)
+ =\frac{c}{|\xi|_h}
+ \sum_{v\perp\xi}\omega(x,v)^2,
+\end{equation}
+where $\omega$ is the incidence weight and the sum is over the visible
+selected-curve directions normal to $\xi$.  Under the standard clean fold
+hypotheses, fold caustics add a Fourier-integral component to the normal
+operator rather than destroying its pseudodifferential part
+\cite{StefanovUhlmann}.
+
+On the quotient/even sector this gives a local analytic strategy: solve a signed equation
+\begin{equation}\label{eq:signed-flattening}
+ I_\sigma^*q=\text{constant}
+\end{equation}
+by an elliptic parametrix, thereby flattening the selected traffic density.
+The obstruction is global.  A curve plan requires $q\geq0$, unit mass on
+each line, and compatibility through branch switches where the minimizing
+one-sided component changes.  The pseudodifferential inverse is not
+positivity preserving, while projection back to the positive simplex changes
+$I_\sigma^*q$ at leading order.  Thus, under the stated branch, Bolker, and
+visibility hypotheses, microlocal ellipticity solves the signed even-sector
+flattening problem but not the nonlinear positive selection problem in
+Conjecture~\ref{conj:selection}.
+
+\section{A Hardy-space stress test for complex polarization}
+\label{sec:Hardy}
+
+We finally test a different complex-analytic idea: project the exponentials of
+antipodally balanced distance profiles to Hardy space and use the
+Fubini--Study form as a calibration.  The construction is canonical and
+globally defined and Lipschitz, but its boundary action can be computed
+exactly and the resulting area bound is too small by a factor eight relative
+to $2\pi$.
+
+For $p\in M$, define the balanced profile
+\begin{equation}\label{eq:balanced-profile}
+ f_p(\alpha)
+ =\frac12\left(\pi+d_g(p,\iota(\alpha))
+                  -d_g(p,\iota(\alpha+\pi))\right).
+\end{equation}
+Exact boundary distance gives $0\leq f_p\leq\pi$ and
+\begin{equation}\label{eq:balanced-symmetry}
+ f_p(\alpha+\pi)=\pi-f_p(\alpha).
+\end{equation}
+Moreover, variation in $p$ satisfies
+\begin{equation}\label{eq:profile-Lipschitz}
+ \|D_pf_p(V)\|_{L^\infty(C)}\leq|V|_g
+\end{equation}
+where differentiable, and hence almost everywhere.
+
+Let $q_p=e^{if_p}\in L^2(C)$, with normalized measure
+$\dd\alpha/(2\pi)$, and let $P_+$ be the Hardy projection onto nonnegative
+Fourier modes.  From \eqref{eq:balanced-symmetry},
+\[
+ q_p(\alpha+\pi)=-\overline{q_p(\alpha)}.
+\]
+If $q_p=\sum_{n\in\mathbb Z}c_ne^{in\alpha}$, then
+\begin{equation}\label{eq:fourier-symmetry}
+ (-1)^nc_n=-\overline{c_{-n}},
+ \qquad
+ \|P_+q_p\|_2^2=\frac{1+|c_0|^2}{2}\geq\frac12.
+\end{equation}
+Thus
+\begin{equation}\label{eq:Hardy-map}
+ \Psi(p)=[P_+q_p]\in\mathbb P(H^2(C))
+\end{equation}
+is globally defined.
+
+Equip projective Hilbert space with the Fubini--Study metric for which
+\[
+ \|D[v](\dot v)\|_{FS}^2
+ =\frac{\|\dot v\|^2}{\|v\|^2}
+  -\frac{|\langle v,\dot v\rangle|^2}{\|v\|^4},
+\]
+and let $\omega_{FS}$ be its K\"ahler form.
+
+\begin{proposition}[Hardy differential and exact boundary action]
+\label{prop:Hardy}
+The map \eqref{eq:Hardy-map} satisfies
+\begin{equation}\label{eq:Hardy-Lipschitz}
+ \|D\Psi_p(V)\|_{FS}\leq\sqrt2\,|V|_g
+\end{equation}
+almost everywhere.  On the normalized boundary, its Berry connection has
+holonomy
+\begin{equation}\label{eq:Berry-pi}
+ \left|\int_{\partial M}\mathcal A\right|=\pi,
+ \qquad
+ \left|\int_M\Psi^*\Omega\right|=\pi,
+ \qquad \Omega:=d\mathcal A=-2\omega_{FS}
+\end{equation}
+Consequently this calibration yields only
+\begin{equation}\label{eq:Hardy-area}
+ \Area(M,g)\geq\frac\pi4.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $u=D_pf_p(V)$.  Then
+\(Dq_p(V)=iq_pu\), so the contraction property of $P_+$,
+\eqref{eq:profile-Lipschitz}, and \eqref{eq:fourier-symmetry} give
+\[
+ \|D(P_+q_p)(V)\|_2\leq\|u\|_2\leq|V|_g,
+ \qquad
+ \|P_+q_p\|_2\geq2^{-1/2}.
+\]
+Projectivization can only decrease the horizontal norm, proving
+\eqref{eq:Hardy-Lipschitz}.
+
+For a boundary point $p=\iota(s)$, the profile is the translated tent
+$f_s(\alpha)=d_C(s,\alpha)$.  At $s=0$, put
+$q_0(\alpha)=e^{i|\alpha|}$ on $[-\pi,\pi]$.  Its Fourier coefficients are
+\begin{equation}\label{eq:tent-coefficients}
+ c_0=\frac{2i}{\pi},
+ \qquad
+ c_{\pm1}=\frac12,
+ \qquad
+ c_{\pm2k}=-\frac{2i}{\pi(4k^2-1)}\quad(k\geq1),
+\end{equation}
+with all remaining coefficients zero.  Translation gives
+$c_n(s)=c_ne^{-ins}$.  Let
+\[
+ N=\sum_{n\geq0}|c_n|^2,
+ \qquad
+ Q=\sum_{n\geq0}n|c_n|^2.
+\]
+The symmetry in \eqref{eq:fourier-symmetry} gives
+\[
+ N=\frac12\left(1+\frac4{\pi^2}\right).
+\]
+Using \eqref{eq:tent-coefficients} and the telescoping identity
+\[
+ \frac{k}{(4k^2-1)^2}
+ =\frac18\left(\frac1{(2k-1)^2}-\frac1{(2k+1)^2}\right)
+\]
+gives
+\[
+ Q=\frac14+\frac8{\pi^2}
+ \sum_{k\geq1}\frac{k}{(4k^2-1)^2}
+ =\frac14+\frac1{\pi^2}=\frac N2.
+\]
+For the global nonvanishing lift $v_s=P_+q_s$, the Berry connection is
+\(\mathcal A=-\operatorname{Im}\langle v,dv\rangle/\|v\|^2\), up to the
+harmless global sign convention.  Therefore the absolute value of the
+boundary integral is $2\pi Q/N=\pi$; its sign depends on the orientation and
+connection conventions.  The same global lift exists over all of $M$ and is
+Lipschitz as a map into the nonzero part of $H^2(C)$.  With the metric
+normalization displayed above, the curvature of the Berry connection is
+$\Omega=d\mathcal A=-2\omega_{FS}$.  The weak Stokes theorem for Lipschitz
+maps and smooth forms (equivalently, smooth approximation of the nonvanishing
+lift) therefore gives
+\eqref{eq:Berry-pi}.  Since $\omega_{FS}$ has comass one and
+\eqref{eq:Hardy-Lipschitz} bounds each differential by $\sqrt2$,
+\[
+ |\Psi^*\Omega|=2|\Psi^*\omega_{FS}|\leq4\dd A_g.
+\]
+Consequently
+\[
+ \pi=\left|\int_M\Psi^*\Omega\right|
+ \leq4\Area(M,g),
+\]
+which is \eqref{eq:Hardy-area}.
+\end{proof}
+
+\begin{remark}[Interpretation]
+The Hardy projector is a genuine microlocal polarization: on the circle it is
+the Calder\'on projector for holomorphic functions on the disk.  The exact
+calculation above shows that a single linear polarization retains only half
+the relevant frequency moment; after the exact Berry-curvature normalization,
+its curvature/comass ratio is only one eighth of what is needed for the sharp
+$2\pi$ area bound.  Thus this particular fixed projector does not replace
+nonlinear selection among topological sheets.
+\end{remark}
+
+\section{The open selection problem}
+\label{sec:conclusion}
+
+One concrete next step within this route is a nonlinear free-boundary
+construction of the selection weights.  One should minimize $\|s_w\|_2^2$
+jointly over $F$ and $w$.  Note~17 gives existence for fixed $F$ only.
+If a joint optimizer exists, \eqref{eq:KKT} suggests a coupled system:
+\begin{itemize}
+\item a Hopf-harmonic or almost-conformal map away from a critical graph;
+\item a positive transport measure supported on one-sided projective-line
+components;
+\item complementary slackness forcing unselected two-sided sheets and paired
+bubbles to carry all of the conformal defect;
+\item an elliptic equation $I_\sigma^*q=s$ on each smooth quotient/even
+branch, with
+free-boundary transmission conditions where the minimizing component
+switches.
+\end{itemize}
+A proof would have to show that this nonlinear system has a solution whose
+traffic density has squared $L^2$ norm at most $\pi$.  The local
+pseudodifferential and fixed Hardy calculations above do not supply the
+required positivity and branch-switching estimate.
+
+\begin{thebibliography}{99}
+
+\bibitem{ADMS}
+L.~Ambrosio, S.~Di Marino, and G.~Savar\'e,
+``On the duality between $p$-modulus and probability measures,''
+\emph{J. Eur. Math. Soc.} \textbf{17} (2015), 1817--1853.
+
+\bibitem{BCIK}
+V.~Bangert, C.~Croke, S.~Ivanov, and M.~Katz,
+``Filling area conjecture and ovalless real hyperelliptic surfaces,''
+\emph{Geom. Funct. Anal.} \textbf{15} (2005), 577--597.
+
+\bibitem{BriggsWells}
+J.~Briggs and C.~Wells,
+``A discrete view of Gromov's filling area conjecture,''
+preprint, arXiv:2602.17859 (2026).
+
+\bibitem{CrokeKatz}
+C.~Croke and M.~Katz,
+``Universal volume bounds in Riemannian manifolds,''
+\emph{Surveys in Differential Geometry} \textbf{8} (2003), 109--137.
+
+\bibitem{Gromov}
+M.~Gromov,
+``Filling Riemannian manifolds,''
+\emph{J. Differential Geom.} \textbf{18} (1983), 1--147.
+
+\bibitem{IkonenMartiVikman}
+T.~Ikonen, D.~Marti, and N.~Vikman,
+``Systolic inequalities for metric surfaces via filling minimality,''
+preprint, arXiv:2607.22290 (2026).
+
+\bibitem{Ivanov}
+S.~Ivanov,
+``On two-dimensional minimal fillings,''
+\emph{St. Petersburg Math. J.} \textbf{13} (2002), 17--25.
+
+\bibitem{Parker}
+T.~Parker,
+``Bubble tree convergence for harmonic maps,''
+\emph{J. Differential Geom.} \textbf{44} (1996), 595--633.
+
+\bibitem{Pu}
+P.~M. Pu,
+``Some inequalities in certain nonorientable Riemannian manifolds,''
+\emph{Pacific J. Math.} \textbf{2} (1952), 55--71.
+
+\bibitem{SacksUhlenbeck}
+J.~Sacks and K.~Uhlenbeck,
+``The existence of minimal immersions of $2$-spheres,''
+\emph{Ann. of Math.} \textbf{113} (1981), 1--24.
+
+\bibitem{SaloUhlmann}
+M.~Salo and G.~Uhlmann,
+``The attenuated ray transform on simple surfaces,''
+\emph{J. Differential Geom.} \textbf{88} (2011), 161--187.
+
+\bibitem{StefanovUhlmann}
+P.~Stefanov and G.~Uhlmann,
+``The geodesic X-ray transform with fold caustics,''
+\emph{Anal. PDE} \textbf{5} (2012), 219--260.
+
+\end{thebibliography}
+
+\end{document}

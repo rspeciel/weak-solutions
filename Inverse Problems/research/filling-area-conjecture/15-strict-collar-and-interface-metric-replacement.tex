@@ -1,0 +1,968 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.02in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  pdftitle={Strict Collar Perturbations and Interface-Metric Replacement},
+  pdfauthor={},
+  pdfsubject={A strict-collar reduction and a full boundary-distance replacement functional for the filling area conjecture},
+  pdfkeywords={filling area, boundary distance, topology replacement, injective hull, tight span}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Length}{\operatorname{Length}}
+\newcommand{\Fillge}{\operatorname{Fill}_{\geq}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,d}
+\newcommand{\gmin}{\mathfrak g}
+\newcommand{\Sdist}{\mathcal S_{\mathrm{dist}}}
+\newcommand{\Shem}{\mathcal S_{\mathrm{hem}}}
+\newcommand{\eps}{\varepsilon}
+
+\title{Strict Collar Perturbations and Full Interface-Metric Replacement\\
+for the Filling Area Conjecture}
+\author{}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note develops two geometric steps in the arbitrary-topology filling
+area program.  First, an arbitrarily small conformal enlargement supported
+away from a thinner product boundary collar eliminates the chordal branch of
+the minimum-slack dichotomy: in the perturbed counterexample every minimizing
+antipodal curve is a boundary semicircle, so the minimum antipodal slack is
+strictly positive at every interior point.  This also gives a smooth
+topology-preserving minorant of the slack, resolving the qualitative
+regularization issue left conditional in the preceding note.  The depth of
+that minorant has no uniform lower bound, so this reduction is not a proof of
+the conjecture.
+
+Second, we define the Riemannian disk filling cost of the complete intrinsic
+distance function on the interface of a topology core.  Least genus gives an
+exact lower bound for this stronger cost, and the hemispherical
+perimeter-square inequality is its coarse corollary.  The stronger profile is
+still saturated by product-collar cores.  Tight spans and network thickenings
+are then audited carefully.  The injective hull is a canonical target for
+every admissible replacement, but passing from a low-area map or current in
+that target to a smooth Riemannian disk has a genuine factor-one obstruction.
+Cossarini's exact square-celled theorem gives a further warning: a tight disk
+can already minimize area among all distance-dominating disk replacements.
+
+The conjecture is not proved.  The first remaining implication is an upper
+bound for the full interface filling cost, derived from Abel/slack data, which
+is strictly smaller than the least-genus lower bound.
+\end{abstract}
+
+\tableofcontents
+
+\section{Standing assumptions and inputs}
+
+\begin{description}
+\item[Documents \texttt{01} and \texttt{10}.]
+Exact normalization, dominating seam smoothing, excursion replacement,
+genus bookkeeping, and the least-genus replacement inequality.
+\item[Documents \texttt{05} and \texttt{06}.]
+The least-genus systolic obstruction and the exact antipodal slack splitting.
+\item[Documents \texttt{08} and \texttt{13}.]
+The failed Plateau/network shortcuts, the canonical minimum slack, its
+connected sublevels, and the conditional smooth-minorant problem.
+\end{description}
+
+Put
+\[
+ C=\mathbb R/2\pi\mathbb Z,
+ \qquad
+ d_C(s,t)=\min_{k\in\mathbb Z}|s-t+2\pi k|.
+\]
+Assume for contradiction that the filling area conjecture fails.  As in the
+preceding notes, choose an exactly normalized counterexample $(M,g)$ of least
+orientable genus, with a flat product collar
+\begin{equation}\label{eq:product-collar}
+ [0,\eta)\times C,
+ \qquad
+ g=dr^2+ds^2,
+\end{equation}
+whose distinguished boundary is $\{r=0\}$.  Write
+\begin{equation}\label{eq:deficit}
+ \Area_g(M)=2\pi-\delta,
+ \qquad \delta>0.
+\end{equation}
+The genus is positive.  For $\alpha\in C$, put
+\[
+ u_\alpha(p)=d_g(p,\iota(\alpha)),
+ \qquad
+ G_\alpha(p)=\frac{u_\alpha(p)+u_{\alpha+\pi}(p)-\pi}{2},
+\]
+and define the minimum antipodal slack
+\begin{equation}\label{eq:min-slack}
+ \gmin(p)=\min_{\alpha\in C}G_\alpha(p).
+\end{equation}
+The established slack theorem says that $\gmin$ is $1$-Lipschitz and that
+$\{\gmin=0\}$ is exactly the union of all minimizing curves between
+antipodal boundary points.
+
+\section{A strict-collar perturbation}
+
+The first result removes the topologically essential zero-slack alternative
+after an arbitrarily small, one-sided perturbation.  The perturbation does
+not manufacture a new favorable hypothesis: it preserves exact boundary
+distances and the least possible counterexample genus.
+
+\begin{lemma}[A smooth strict interior weight]\label{lem:strict-weight}
+For every $0<b<\eta$ there is a smooth function
+$\chi:M\to[0,1]$ such that
+\begin{equation}\label{eq:chi-zero-set}
+ \chi^{-1}(0)=[0,b]\times C,
+ \qquad
+ \chi>0\quad\hbox{on }M\setminus([0,b]\times C).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the product collar take a smooth function which is zero on $[0,b]$ and
+positive for $r>b$, flat to infinite order at $r=b$.  Extend it positively
+over the compact complement of a slightly longer collar and combine the two
+functions with a partition of unity.  Composing with a bounded increasing
+function gives values in $[0,1]$ without changing the zero set.
+\end{proof}
+
+\begin{theorem}[Strict-collar reduction]\label{thm:strict-collar}
+Fix $0<b<\eta$ and let $\chi$ be as in
+Lemma~\ref{lem:strict-weight}.  For every $\eps\in(0,\delta)$ there is
+$\tau>0$ such that
+\begin{equation}\label{eq:perturbed-metric}
+ g_\tau=e^{2\tau\chi}g
+\end{equation}
+has all of the following properties.
+\begin{enumerate}
+\item $g_\tau=g$ on $[0,b]\times C$ and $g_\tau>g$ as quadratic forms
+on its complement.
+\item $(M,g_\tau)$ is exactly normalized, has the same genus as $M$, and
+\begin{equation}\label{eq:small-area-cost}
+ 0<\Area_{g_\tau}(M)-\Area_g(M)<\eps.
+\end{equation}
+In particular, it is again a least-genus counterexample.
+\item Every $g_\tau$-minimizing curve joining antipodal boundary points is
+one of the two boundary semicircles.
+\item If $\gmin_\tau$ denotes the minimum slack for $g_\tau$, then
+\begin{equation}\label{eq:strict-zero-set}
+ \{\gmin_\tau=0\}=\partial M,
+ \qquad
+ \gmin_\tau>0\quad\hbox{on }\operatorname{int}M.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The area form is
+\[
+ dA_{g_\tau}=e^{2\tau\chi}dA_g.
+\]
+Thus the area increase is positive and tends to zero with $\tau$.  Choose
+$\tau$ so that it is below $\eps$.  The metric is unchanged on the
+distinguished boundary and dominates $g$.  Hence, for boundary points,
+\[
+ d_{g_\tau}\ge d_g=d_C,
+\]
+while the unchanged shorter boundary arc gives the opposite inequality.
+This proves exact normalization.  Since the area increase is smaller than
+$\delta$, the area remains below $2\pi$.  The genus is unchanged, and the
+original choice of genus was minimal among all counterexamples.
+
+Let $\gamma$ be a $g_\tau$-minimizer between antipodal boundary points.
+Exact normalization gives $L_{g_\tau}(\gamma)=\pi$.  Quadratic-form
+domination and the original exact normalization give
+\[
+ \pi\le L_g(\gamma)\le L_{g_\tau}(\gamma)=\pi.
+\]
+Consequently equality holds in
+\[
+ L_{g_\tau}(\gamma)
+ =\int e^{\tau\chi(\gamma)}|\dot\gamma|_g.
+\]
+After arclength parametrization, a nonempty visit to the open set
+$\{\chi>0\}$ would contain a parameter interval of positive length and make
+the last integral strictly larger than $L_g(\gamma)$.  Therefore $\gamma$
+is contained in the flat cylinder $[0,b]\times C$.
+
+Lift this cylinder to $[0,b]\times\mathbb R$.  The two endpoints of a lift
+of $\gamma$ have radial coordinate zero and horizontal separation
+$|\pi+2k\pi|\ge\pi$.  Euclidean length is at least this separation.  Equality
+at $\pi$ forces zero radial velocity and a straight horizontal segment at
+$r=0$.  Thus $\gamma$ is a boundary semicircle.  The established
+characterization of the zero-slack set as the union of antipodal minimizers
+now gives \eqref{eq:strict-zero-set}.
+\end{proof}
+
+\begin{remark}[What changed]
+The theorem eliminates the chordal alternative in the slack-core dichotomy
+for a new counterexample arbitrarily close to the old one.  It does not show
+that the original metric had a planar chordal locus, nor does it preserve the
+numerical value of the deficit.  In all later applications the new positive
+deficit must be relabeled.
+\end{remark}
+
+\subsection{A quantitative lower bound inside a bumped region}
+
+The qualitative strictness has a simple quantitative refinement.  It also
+shows exactly which geometric quantity would have to be controlled in order
+to turn the perturbation into a contradiction.
+
+\begin{proposition}[Slack purchased by weighted path occupation]
+\label{prop:bump-slack}
+Let $K\Subset\operatorname{int}\{\chi\ge c\}$ for some $c>0$, and put
+\begin{equation}\label{eq:bump-width}
+ w=\dist_g\bigl(K,M\setminus\{\chi\ge c\}\bigr)>0.
+\end{equation}
+Then for every $p\in K$,
+\begin{equation}\label{eq:quantitative-bump-slack}
+ \gmin_\tau(p)\ge w\bigl(e^{\tau c}-1\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The distinguished boundary lies in $\{\chi=0\}$.  Every curve from
+$p\in K$ to the boundary therefore has a first segment of $g$-length at
+least $w$ contained in $\{\chi\ge c\}$.  For every boundary point $x$ and
+every such curve $\gamma$,
+\[
+ L_{g_\tau}(\gamma)
+ \ge L_g(\gamma)+\bigl(e^{\tau c}-1\bigr)w.
+\]
+Taking infima gives
+\[
+ d_{g_\tau}(p,x)
+ \ge d_g(p,x)+\bigl(e^{\tau c}-1\bigr)w.
+\]
+Apply this to an antipodal pair, add, use the original antipodal triangle
+inequality, divide by two, and minimize over the pair.
+\end{proof}
+
+The area paid for the same perturbation is exactly
+\begin{equation}\label{eq:bump-area-cost}
+ \Delta A(\tau,\chi)
+ =\int_M\bigl(e^{2\tau\chi}-1\bigr)\dd A_g.
+\end{equation}
+A useful perturbative breakthrough would therefore be a topology-sensitive
+maximin inequality comparing the broken-antipodal path occupation in
+Proposition~\ref{prop:bump-slack} with the two-dimensional cost
+\eqref{eq:bump-area-cost}.  Topology alone does not presently give such an
+inequality: a family of relevant chords can graze a bumped set for
+arbitrarily short length.
+
+\subsection{The smooth slack minorant is now available}
+
+The strict zero set resolves the qualitative regularization issue in the
+conditional slack-depth estimate of Note~13.
+
+\begin{lemma}[Smooth topology-preserving slack minorant]
+\label{lem:smooth-minorant}
+Assume that an exactly normalized positive-genus filling has a product collar
+\eqref{eq:product-collar} and that its minimum slack $z$ satisfies
+\begin{equation}\label{eq:z-positive}
+ z^{-1}(0)=\partial M.
+\end{equation}
+Then there are a number $T\in(0,\pi]$ and a smooth function
+$f:M\to[0,T]$ such that
+\begin{equation}\label{eq:minorant-properties}
+ f|_{\partial M}=0,
+ \qquad 0\le f\le\min\{z,\pi\},
+ \qquad |\nabla f|\le1,
+\end{equation}
+and, for every regular $s\in(0,T)$,
+\begin{equation}\label{eq:minorant-levels}
+ H_s=\{f\ge s\}
+\end{equation}
+is a connected compact smooth subsurface of full genus, with one boundary
+component and connected planar complement.
+\end{lemma}
+
+\begin{proof}
+Fix $0<b<\eta$.  For $0<r\le b$, define
+\[
+ m(r)=\min\left\{z(p):
+ p\in M\setminus\bigl([0,r)\times C\bigr)\right\}.
+\]
+The set in braces is compact and disjoint from $\partial M$, so
+$m(r)>0$.  The function $m$ is nondecreasing.  A standard one-dimensional
+smooth-minorant construction gives a smooth nondecreasing function
+$\phi:[0,b]\to[0,\pi]$ such that
+\begin{equation}\label{eq:phi-properties}
+ \phi(0)=0,
+ \quad
+ 0<\phi(r)<m(r)\ (r>0),
+ \quad
+ 0\le\phi'\le1,
+\end{equation}
+and $\phi$ is a positive constant $T$ near $b$.  For completeness, one may
+choose successively smaller positive slopes on dyadic intervals approaching
+zero, each small enough that the accumulated integral stays below half the
+minimum of $m$ on that interval, and then smooth the slope from below.  A
+final constant rescaling enforces $\phi'\le1$ and $\phi\le\pi$.
+
+Set $f(r,s)=\phi(r)$ on the collar and $f=T$ on the remaining core.  The
+constancy near $b$ makes $f$ smooth across the interface.  By the definition
+of $m$, one has $f\le z$ everywhere.  At every regular value $s\in(0,T)$,
+monotonicity of $\phi$ gives
+\[
+ H_s=M\setminus\bigl([0,r_s)\times C\bigr)
+\]
+for a regular collar level $r_s$.  This is a full-genus one-boundary core,
+and its complement is a product annulus attached to the distinguished
+boundary.
+\end{proof}
+
+\begin{corollary}[Unconditional qualitative slack persistence after perturbation]
+\label{cor:slack-persistence}
+Apply Theorem~\ref{thm:strict-collar} and write
+\begin{equation}\label{eq:new-deficit}
+ \Area_{g_\tau}(M)=2\pi-\delta_\tau.
+\end{equation}
+There is a number $T>0$ for which
+\begin{align}
+ \int_M\min\{\gmin_\tau,\pi\}\dd A_{g_\tau}
+ &\ge \frac{T^2}{2}\sqrt{2\pi\delta_\tau},
+ \label{eq:slack-depth-lower}\\
+ T^2
+ &\le
+ \frac{2\pi(\eps_0-\delta_\tau)}
+      {\sqrt{2\pi\delta_\tau}},
+ \qquad
+ \eps_0=2\pi-\frac{14\zeta(3)}\pi.
+ \label{eq:slack-depth-upper}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:smooth-minorant} supplies the function required by
+the conditional slack-depth bound of Note~13.  Its regular superlevels
+are connected and carry full genus, hence positive topology charge.
+Apply that bound to the perturbed metric with deficit $\delta_\tau$.
+\end{proof}
+
+\begin{remark}[Exact limitation]
+The new point is the existence of some $T>0$ without a conditional
+regularization hypothesis.  Nothing above gives a lower bound for $T$ in
+terms of $\delta_\tau$ alone.  The perturbation may be arbitrarily small,
+and the positive minimum of $\gmin_\tau$ on the topology core may tend to
+zero with it.  Thus \eqref{eq:slack-depth-upper} does not contradict
+anything.
+\end{remark}
+
+\section{The complete interface-distance filling cost}
+
+The hemispherical surgery theorem uses only the lengths of interface
+components.  We now retain the complete intrinsic boundary distance function.
+
+\subsection{One interface circle}
+
+Let $\Gamma$ be a smooth metric circle of length $L$, with arclength metric
+$d_\Gamma$.  Let $d$ be a metric on its underlying set satisfying
+\begin{equation}\label{eq:datum-compatibility}
+ d(x,y)\le d_\Gamma(x,y).
+\end{equation}
+The case of interest is $d=d_H|_{\partial H\times\partial H}$ for a
+Riemannian surface $H$ with $\partial H=\Gamma$.
+
+\begin{definition}[Riemannian dominating disk filling cost]
+\label{def:Fillge}
+Let $\mathcal D_{\ge}(\Gamma,d)$ be the class of triples $(D,h,\varphi)$
+such that $(D,h)$ is a compact smooth Riemannian disk and
+$\varphi:\Gamma\to\partial D$ is an arclength isometry satisfying
+\begin{equation}\label{eq:disk-domination}
+ d_D(\varphi(x),\varphi(y))\ge d(x,y)
+ \qquad(x,y\in\Gamma).
+\end{equation}
+Define
+\begin{equation}\label{eq:Fillge-def}
+ \Fillge(\Gamma,d)
+ =\inf_{(D,h,\varphi)\in\mathcal D_{\ge}(\Gamma,d)}\Area(D,h).
+\end{equation}
+\end{definition}
+
+The marking and its arclength parametrization are part of the datum.  This
+prevents a replacement from changing which boundary pairs are constrained.
+
+\begin{proposition}[Elementary properties of $\Fillge$]
+\label{prop:Fill-properties}
+The functional has the following properties.
+\begin{enumerate}
+\item The class in Definition~\ref{def:Fillge} is nonempty and
+\begin{equation}\label{eq:hemisphere-upper}
+ 0\le\Fillge(\Gamma,d)\le\frac{L^2}{2\pi}.
+\end{equation}
+\item If $d_1\le d_2\le d_\Gamma$, then
+\begin{equation}\label{eq:Fill-monotone}
+ \Fillge(\Gamma,d_1)\le\Fillge(\Gamma,d_2).
+\end{equation}
+\item Under simultaneous scaling of arclength and distance by $\lambda>0$,
+\begin{equation}\label{eq:Fill-scaling}
+ \Fillge(\lambda\Gamma,\lambda d)
+ =\lambda^2\Fillge(\Gamma,d).
+\end{equation}
+\item For the intrinsic circle metric,
+\begin{equation}\label{eq:Fill-circle}
+ \Fillge(\Gamma,d_\Gamma)=\frac{L^2}{2\pi}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+A round hemisphere with equator length $L$ has area $L^2/(2\pi)$, and the
+distance between two equatorial points is their shorter equatorial arc.
+Thus it dominates every $d$ satisfying \eqref{eq:datum-compatibility},
+proving (1).  Assertion (2) is inclusion of admissible classes.  Rescaling a
+candidate metric by $\lambda^2$, and then rescaling back, proves (3).
+
+For $d=d_\Gamma$, every admissible disk has boundary distances at least
+$d_\Gamma$, while its boundary arcs give the reverse inequality.  It is
+therefore an exactly normalized disk.  The established disk filling theorem,
+rescaled from circumference $2\pi$ to $L$, gives the lower bound in (4), and
+the hemisphere gives equality.
+\end{proof}
+
+\subsection{Partitioned replacements for several interface circles}
+
+The all-pairs datum can also be retained when a connected topology region
+has several boundary components.  A partition specifies which components
+are connected through the replacement.
+
+\begin{definition}[Partitioned planar filling cost]
+\label{def:partitioned-fill}
+Let $H\Subset\operatorname{int}M$ be connected, of genus $h$, with boundary
+components $\Gamma_1,\ldots,\Gamma_k$.  Let $\mathcal P$ be a partition of
+$\{1,\ldots,k\}$.  A $\mathcal P$-replacement is a disjoint union
+\[
+ R=\bigsqcup_{B\in\mathcal P}R_B,
+\]
+where $R_B$ is a connected genus-zero smooth Riemannian surface whose
+marked boundary is $\bigsqcup_{i\in B}\Gamma_i$.  It is dominating if
+\begin{equation}\label{eq:partition-domination}
+ d_{R_B}(x,y)\ge d_H(x,y)
+\end{equation}
+for every pair $x,y$ on boundary components indexed by the same block $B$.
+Let $\Fillge^{\mathcal P}(\partial H,d_H)$ be the infimum of $\Area(R)$ over
+these replacements, with value $+\infty$ if the class is empty.
+\end{definition}
+
+\begin{theorem}[Full interface-metric replacement inequality]
+\label{thm:full-interface-lower}
+Let $(M,g)$ be the least-genus counterexample in
+\eqref{eq:deficit}.  Let $H\Subset\operatorname{int}M$ be connected, with
+connected complement, genus $h$, and $k$ boundary components.  If
+$b=|\mathcal P|$ and
+\begin{equation}\label{eq:genus-drop-condition}
+ h+b-1\ge1,
+\end{equation}
+then
+\begin{equation}\label{eq:partitioned-lower}
+ \boxed{
+ \Fillge^{\mathcal P}(\partial H,d_H)
+ \ge\Area(H)+\delta.}
+\end{equation}
+In particular, if $H$ has positive genus and one boundary component
+$\Gamma$, then
+\begin{equation}\label{eq:one-boundary-lower}
+ \boxed{
+ \Fillge(\Gamma,d_H)\ge\Area(H)+\delta.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $N=\overline{M\setminus H}$ and let its genus be $n$.  Since $N$ has
+$k+1$ boundary components, Euler characteristic gives
+\[
+ \operatorname{genus}(M)=n+h+k-1.
+\]
+Each planar component $R_B$ has Euler characteristic $2-|B|$, so after
+gluing $R$ to $N$ the resulting connected surface has genus
+\[
+ n+k-b.
+\]
+The genus drop is therefore $h+b-1$, positive by
+\eqref{eq:genus-drop-condition}.
+
+Consider a path in $N\cup R$ with endpoints on the distinguished boundary.
+Every maximal excursion through a component $R_B$, with interface endpoints
+$x,y$, has length at least
+\[
+ d_{R_B}(x,y)\ge d_H(x,y).
+\]
+Replace it by an arbitrarily close-to-minimizing path in $H$.  Countably many
+excursions are handled by summable approximation errors, exactly as in the
+general excursion-replacement lemma.  Thus the glued surface creates no new
+distinguished-boundary shortcut.
+
+If a particular $R$ had area below $\Area(H)+\delta$, then the glued
+piecewise-smooth metric would have area below $2\pi$.  Matching induced
+arclength metrics make it continuous across the seams.  Dominating seam
+smoothing, with error smaller than the strict area margin, would produce a
+smooth lower-genus counterexample.  This contradicts least genus.  The
+inequality holds for every $R$ and hence for the infimum.
+\end{proof}
+
+\begin{remark}[Why partitions matter]
+For the discrete partition into $k$ singleton blocks, one may use independent
+hemispheres and recover the boundary-square estimate.  For the one-block
+partition, every cross-component distance is retained, but a genus drop is
+available only when $h>0$.  Connecting independently chosen hemispheres by
+thin tubes is not a valid proof of a one-block upper bound: the tubes can
+create new cross-component shortcuts.
+\end{remark}
+
+\subsection{The distance surplus and its exact collar profile}
+
+For a connected positive-genus one-boundary core $H$, define
+\begin{equation}\label{eq:distance-surplus}
+ \Sdist(H)
+ =\Fillge(\partial H,d_H)-\Area(H)
+\end{equation}
+and the hemispherical surplus
+\begin{equation}\label{eq:hemisphere-surplus}
+ \Shem(H)
+ =\frac{\Length(\partial H)^2}{2\pi}-\Area(H).
+\end{equation}
+
+\begin{corollary}[The full-distance inequality is stronger]
+\label{cor:surplus-sandwich}
+Every such $H$ with connected complement satisfies
+\begin{equation}\label{eq:surplus-sandwich}
+ \boxed{
+ \delta\le\Sdist(H)\le\Shem(H).}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The lower bound is Theorem~\ref{thm:full-interface-lower}.  The upper bound
+uses the round hemisphere in Proposition~\ref{prop:Fill-properties}.
+\end{proof}
+
+Thus the complete interface metric can improve the perimeter-square upper
+bound for a particular core.  It does not, by itself, remove boundary escape.
+
+\begin{theorem}[Exact full-distance surgery profile]
+\label{thm:distance-profile}
+For $0<t<\eta$, put
+\begin{equation}\label{eq:collar-core}
+ H_t=M\setminus\bigl([0,t)\times C\bigr)
+\end{equation}
+and identify $\partial H_t$ with $C$ by the product coordinate.  Then
+\begin{align}
+ d_C(s,s')-2t
+ &\le d_{H_t}(s,s')\le d_C(s,s'),
+ \label{eq:interface-sandwich}\\
+ 2\pi-2\pi t
+ &\le\Fillge(C,d_{H_t})\le2\pi,
+ \label{eq:Fill-collar-sandwich}\\
+ \delta
+ &\le\Sdist(H_t)\le\delta+2\pi t.
+ \label{eq:distance-profile-sandwich}
+\end{align}
+Consequently
+\begin{equation}\label{eq:distance-profile-exact}
+ \inf_H\Sdist(H)=\delta,
+\end{equation}
+where the infimum is over connected positive-genus one-boundary cores with
+connected complement.
+\end{theorem}
+
+\begin{proof}
+The interface circle itself gives
+$d_{H_t}(s,s')\le d_C(s,s')$.  Conversely, a path in $H_t$ between the
+interface points, preceded and followed by the two radial segments of total
+length $2t$, gives a path in $M$ between the corresponding distinguished
+boundary points.  Exact normalization gives the first inequality in
+\eqref{eq:interface-sandwich}.
+
+The area of $H_t$ is
+\[
+ \Area(H_t)=2\pi-\delta-2\pi t.
+\]
+Theorem~\ref{thm:full-interface-lower} therefore gives the lower bound in
+\eqref{eq:Fill-collar-sandwich}; the standard hemisphere gives the upper
+bound.  Subtracting $\Area(H_t)$ proves
+\eqref{eq:distance-profile-sandwich}.  The general lower bound and the limit
+$t\downarrow0$ prove \eqref{eq:distance-profile-exact}.
+\end{proof}
+
+\begin{remark}[A precise negative conclusion]
+Replacing the perimeter-square cap cost by the optimal full-distance disk
+cost is a genuine strengthening for each fixed core, but it does not create
+an automatic numerical gap.  Its global profile is saturated by exactly the
+same collar escape.  Any use of $\Sdist$ must therefore localize to a core
+selected by additional Abel, slack, or visual-current data.
+\end{remark}
+
+\section{Interaction with the strict perturbation}
+
+There is an exact cancellation which prevents the strict-collar theorem from
+creating an artificial replacement margin.
+
+\begin{proposition}[Area-threshold invariance and metric hardening]
+\label{prop:threshold-invariance}
+Let $H_b=M\setminus([0,b)\times C)$ and apply the perturbation
+\eqref{eq:perturbed-metric} with zero set $[0,b]\times C$.  Put
+\[
+ \delta_\tau=2\pi-\Area_{g_\tau}(M).
+\]
+Then
+\begin{equation}\label{eq:threshold-invariance}
+ \Area_{g_\tau}(H_b)+\delta_\tau
+ =\Area_g(H_b)+\delta
+ =2\pi-2\pi b.
+\end{equation}
+Moreover, the induced arclength on $\partial H_b$ is unchanged,
+\begin{equation}\label{eq:interface-hardening}
+ d_{H_b,g_\tau}\ge d_{H_b,g},
+ \qquad
+ \Fillge(\partial H_b,d_{H_b,g_\tau})
+ \ge\Fillge(\partial H_b,d_{H_b,g}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The metric changes only in $H_b$ up to its measure-zero boundary.  Therefore
+the increase in $\Area(M)$ equals the increase in $\Area(H_b)$, which proves
+\eqref{eq:threshold-invariance}.  Quadratic-form domination on $H_b$ gives
+the first inequality in \eqref{eq:interface-hardening}; monotonicity of
+$\Fillge$ gives the second.
+\end{proof}
+
+The perturbation therefore simplifies the topology of the zero-slack set but
+makes the interface datum weakly harder to fill, while the forbidden area
+threshold remains exactly fixed.  Since the perturbation can be chosen
+arbitrarily small, this tradeoff does not invalidate the reduction; it does
+show that strictness alone supplies no area gain.
+
+\section{Injective hulls: what they give and what they do not give}
+
+Let $E(\Gamma,d)$ be the injective hull, or tight span, of the metric space
+$(\Gamma,d)$, and let
+\begin{equation}\label{eq:canonical-embedding}
+ j:(\Gamma,d)\longrightarrow E(\Gamma,d)
+\end{equation}
+be its canonical isometric embedding.  The following observation fixes the
+direction in which injectivity operates.
+
+\begin{proposition}[Every admissible replacement maps to the tight span]
+\label{prop:tight-span-extension}
+If $(D,h,\varphi)\in\mathcal D_{\ge}(\Gamma,d)$, then there is a
+$1$-Lipschitz map
+\begin{equation}\label{eq:tight-span-map}
+ \Phi:(D,d_D)\longrightarrow E(\Gamma,d)
+\end{equation}
+such that $\Phi\circ\varphi=j$ on $\Gamma$.
+\end{proposition}
+
+\begin{proof}
+On the boundary subset $\partial D$, the map
+$j\circ\varphi^{-1}$ is $1$-Lipschitz because
+\[
+ d\bigl(j(x),j(y)\bigr)=d(x,y)
+ \le d_D\bigl(\varphi(x),\varphi(y)\bigr).
+\]
+The defining extension property of the injective hull extends this map to
+all of $D$ without increasing its Lipschitz constant
+\cite{Isbell}.
+\end{proof}
+
+Thus the tight span is a common target for all competitors.  This is
+particularly natural for calibrations and lower bounds.  It is not yet an
+upper construction for $\Fillge$: a spanning map or current in the tight span
+must still be converted into a nondegenerate smooth Riemannian disk with the
+marked boundary arclength and factor-one area control.
+
+\subsection{The literal tree model is impossible}
+
+\begin{lemma}[The tight span of an intrinsic interface circle is not a tree]
+\label{lem:not-tree}
+Let $H$ be a compact Riemannian surface and let $\Gamma$ be one component of
+$\partial H$.  For $d=d_H|_{\Gamma\times\Gamma}$, the injective hull
+$E(\Gamma,d)$ is not a metric tree.
+\end{lemma}
+
+\begin{proof}
+The restricted intrinsic metric $d_H$ induces the original topology on the
+embedded compact boundary circle.  Hence the canonical isometric embedding
+$j$ is a topological embedding of a circle into $E(\Gamma,d)$.  A metric
+tree contains no subset homeomorphic to a circle.
+\end{proof}
+
+The same obstruction survives approximate tree collapse in the following
+precise sense.
+
+\begin{lemma}[Boundary domination obstructs a tree-collapse model]
+\label{lem:tree-collapse}
+Let $(D_n,h_n,\varphi_n)\in\mathcal D_{\ge}(\Gamma,d)$.  Suppose there is a
+metric tree $T$, maps $q_n:D_n\to T$, and numbers $\eps_n\downarrow0$ such
+that
+\begin{equation}\label{eq:tree-distortion}
+ \left|d_{D_n}(x,y)-d_T(q_nx,q_ny)\right|\le\eps_n
+ \qquad(x,y\in D_n),
+\end{equation}
+and $q_n\circ\varphi_n$ converges uniformly to a continuous map
+$c:\Gamma\to T$.  Then $c$ is injective, which is impossible.
+\end{lemma}
+
+\begin{proof}
+For $x,y\in\Gamma$, domination and \eqref{eq:tree-distortion} give
+\[
+ d(x,y)
+ \le d_{D_n}(\varphi_nx,\varphi_ny)
+ \le d_T(q_n\varphi_nx,q_n\varphi_ny)+\eps_n.
+\]
+Passing to the limit shows
+$d(x,y)\le d_T(c(x),c(y))$.  Thus $c(x)=c(y)$ implies $x=y$.
+But a continuous injection of the compact circle into a tree would embed a
+circle in the tree.
+\end{proof}
+
+This identifies the defect in a naive ``thicken the tight-span tree''
+argument.  The boundary of a thin regular neighborhood follows a contour
+which visits the two sides of tree edges.  Distinct contour points become
+transversely close.  Exact domination forbids those distances from
+collapsing.
+
+\subsection{A factor-one Riemannianization obstruction}
+
+Even a two-dimensional Lipschitz disk in an injective Banach space naturally
+carries a Finsler seminorm, not a Riemannian metric.  A pointwise quadratic
+majorant can have an unavoidable area cost.
+
+\begin{proposition}[The $\ell_\infty^2$ obstruction]
+\label{prop:linfty-obstruction}
+Let $F(v)=\|v\|_\infty$ on $\mathbb R^2$.  If an inner product $g$ satisfies
+\begin{equation}\label{eq:quadratic-majorant}
+ |v|_g\ge F(v)
+ \qquad(v\in\mathbb R^2),
+\end{equation}
+then, in the standard coordinates,
+\begin{equation}\label{eq:det-majorant}
+ \sqrt{\det g}\ge1.
+\end{equation}
+By contrast, the Busemann--Hausdorff density of $F$ is $\pi/4$ and its
+Holmes--Thompson density is $2/\pi$.  Thus no general pointwise
+Riemannian-majorant procedure preserves either natural Finsler area with
+factor one.
+\end{proposition}
+
+\begin{proof}
+Write the matrix of $g$ as
+\[
+ G=\begin{pmatrix}a&c\\c&b\end{pmatrix}.
+\]
+Condition \eqref{eq:quadratic-majorant} implies both
+$v^TGv\ge v_1^2$ and $v^TGv\ge v_2^2$.  Hence
+$G-\operatorname{diag}(1,0)$ and
+$G-\operatorname{diag}(0,1)$ are positive semidefinite.  In particular,
+\[
+ a\ge1,\qquad b\ge1,\qquad c^2\le(a-1)b.
+\]
+Therefore
+\[
+ \det G=ab-c^2\ge b\ge1.
+\]
+The $F$-unit ball is the square of Euclidean area $4$, giving
+Busemann--Hausdorff density $\pi/4$.  Its dual unit ball is the diamond of
+area $2$, giving Holmes--Thompson density $2/\pi$.
+\end{proof}
+
+This does not prove that every tight-span disk incurs such a loss.  It proves
+that the missing Riemannianization lemma cannot be a formal fact about
+arbitrary normed tangent planes.  A successful construction must exploit
+special Euclidean structure in the realized interface datum, or produce a
+Riemannian disk directly.
+
+\section{An exact discrete obstruction to cheap network replacement}
+
+There is a primary-source warning stronger than the preceding local model.
+Cossarini calls a square-celled disk tight when its dual wallsystem is a
+pseudoline arrangement.  His Theorem~10.6 states:
+
+\begin{theorem}[Cossarini; external theorem in the square-celled category]
+\label{thm:Cossarini-tight}
+A tight square-celled disk has minimum square area among all square-celled
+disks with the same marked boundary and non-smaller boundary distances
+\cite[Theorem~10.6]{Cossarini}.
+\end{theorem}
+
+The proof completes the dual pseudoline arrangement to a square-celled
+hemisphere, replaces the original disk inside that hemisphere, and applies
+the discrete disk filling theorem.  In the notation of this note, it is an
+exact discrete identity
+\[
+ \Fillge^{\square}(\partial D,d_D)=\Area_{\square}(D)
+\]
+for every tight square-celled disk.
+
+This theorem does not say that a positive-genus Riemannian core admits no
+cheaper disk replacement.  It does refute the universal intuition that the
+full boundary metric should be cheap merely because it has a tight-span or
+network description.  In an exact model, the interface metric can remember
+enough crossing data to force every cell of a disk.
+
+\subsection{A refined wall/split program}
+
+The discrete theorem suggests a more precise, but open, use of networks.  In
+a walled surface, each boundary-to-boundary wall defines a circular split of
+the marked boundary, the boundary distance is a positive sum of the
+corresponding split semimetrics, and area counts wall intersections.  In a
+disk, walls whose endpoint pairs alternate must cross.  A handle can allow
+such walls to avoid one another.
+
+This points to the following three-stage program.
+\begin{enumerate}
+\item Extract from $d_H$ a positive circular split measure which represents
+or one-sidedly dominates the full boundary distance function, with an error
+strictly smaller than the final area margin.
+\item Construct a measurable pseudoline completion in the disk.  Its
+alternating-pair intersection energy should give an explicit upper bound for
+the planar filling cost.
+\item Realize the completed wall object by a smooth Riemannian disk from
+above, preserving the marked boundary arclength, all interface distances,
+and the area bound with factor one.
+\end{enumerate}
+
+None of these steps is presently proved for an arbitrary Riemannian
+interface metric.  In particular, a general finite metric need not be a
+positive cut metric, and the exact self-reverse Finsler discretization does
+not automatically give a sharp Riemannian replacement.  Cossarini's theorem
+also shows that, when the split data are already tight, completion produces
+rigidity rather than a discount.  What must be detected is a quantified
+\emph{non-tightness} of $d_H$ forced by the particular way the core carries
+genus and Abel overrotation.
+
+\section{Failed constructions and the surviving target}
+
+The following failures were checked in developing the interface route.
+
+\begin{description}
+\item[Independent hemispheres.]
+They prove the perimeter-square upper bound but discard cross-interface
+distances and exactly reproduce the already saturated surgery profile.
+
+\item[Plateau minimization.]
+A least-area disk spanning the same boundary curve need not dominate the old
+boundary distances.  Minimal area is not a no-shortcut theorem.
+
+\item[The injective hull by itself.]
+Injectivity extends maps \emph{from} competitors into the hull.  A small
+spanning current in the hull is not yet a smooth Riemannian replacement.
+Degeneracy, boundary arclength, intrinsic distance domination, and the
+$\ell_\infty^2$ area loss all have to be controlled.
+
+\item[Thin tree or network thickening.]
+The boundary contour creates transversely close pairs, and a genuine
+interface circle cannot collapse to a tree while retaining all its positive
+pair distances.  Cossarini's tight disks show exact network rigidity in the
+square-celled category.
+
+\item[Strict perturbation alone.]
+It removes interior zero slack and supplies smooth topology-carrying levels,
+but the replacement threshold is invariant and the interface metric becomes
+harder.  No quantitative lower bound for the new slack depth is available.
+
+\item[Finite pairwise corridors.]
+Controlling a selected finite list of interface pairs does not control all
+concatenations.  Diagonal and cross-corridor shortcuts reappear after
+thickening or smoothing.
+\end{description}
+
+After the strict-collar reduction, choose a one-boundary core $H_b$ carrying
+the full genus and lying in positive slack.  The proved lower bound is
+\begin{equation}\label{eq:proved-final-lower}
+ \Fillge(\partial H_b,d_{H_b})
+ \ge\Area(H_b)+\delta.
+\end{equation}
+The exact closing target is the reverse strict inequality constructed from
+independent geometric information:
+\begin{problem}[Slack/Abel-to-interface compression]
+\label{prob:interface-compression}
+Use the signed Abel excess, minimizing-geodesic incidence, and positive-slack
+core to construct a smooth marked Riemannian disk $R$ satisfying
+\begin{align}
+ d_R(x,y)&\ge d_{H_b}(x,y)
+ &&(x,y\in\partial H_b),
+ \label{eq:closing-domination}\\
+ \Area(R)&<\Area(H_b)+\delta.
+ \label{eq:closing-area}
+\end{align}
+\end{problem}
+
+The first unjustified implication in the present interface program is:
+\begin{quote}
+\emph{positive signed Abel/slack information forces an upper bound for the
+optimal full-distance disk filling cost.}
+\end{quote}
+Neither the scalar slack integral, the existence of a positive-slack core,
+nor the tight span supplies this implication.  A plausible breakthrough
+would be either a cancellation-aware circular-split completion theorem or a
+special Riemannian disk construction in the injective hull whose area is
+controlled by the same signed current.  Until one of these is proved,
+\eqref{eq:closing-area} is precisely the open step and the filling area
+conjecture remains unresolved.
+
+\section{Proof-status ledger}
+
+\begin{description}
+\item[Proved in this note.]
+The strict-collar perturbation; elimination of all interior zero slack;
+quantitative slack on compact regions crossed with positive bump width; a
+smooth topology-preserving minorant of the slack; the partitioned
+interface-metric replacement inequality; comparison with hemispherical
+surgery; exact saturation of the full-distance profile by collar cores;
+perturbation-threshold invariance; the tight-span extension direction; the
+tree-collapse obstruction; and the local $\ell_\infty^2$
+Riemannianization obstruction.
+
+\item[Imported proved inputs.]
+Exact normalization, least-genus choice, dominating seam smoothing, the disk
+theorem, topology replacement, the minimum-slack characterization, and the
+Fourier/slack area budget.  Cossarini's Theorem~10.6 is used only in its
+stated square-celled category.
+
+\item[Open.]
+A deficit-scale lower bound for the strict slack depth; a positive circular
+split representation of an arbitrary Riemannian interface metric; measurable
+pseudoline completion with sharp area; factor-one Riemannian realization; and
+Problem~\ref{prob:interface-compression}.
+
+\item[First missing implication.]
+There is no proved conversion from Abel or slack occupation to a strict upper
+bound on $\Fillge(\partial H,d_H)$.  This is the first gap, not seam smoothing
+or qualitative topology preservation.
+\end{description}
+
+\begin{thebibliography}{9}
+
+\bibitem{Cossarini}
+M.~Cossarini,
+``Discrete surfaces with length and area and minimal fillings of the
+circle,''
+arXiv:2009.02415 (2020), especially Theorem~10.6.
+
+\bibitem{Isbell}
+J.~R.~Isbell,
+``Six theorems about injective metric spaces,''
+\emph{Comment. Math. Helv.} \textbf{39} (1964), 65--76.
+
+\end{thebibliography}
+
+\end{document}

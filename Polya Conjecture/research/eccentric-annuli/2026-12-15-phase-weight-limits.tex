@@ -1,0 +1,2090 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15, 2026-12-17
+% Merged from: 2026-10-15-eccentric-signed-phase-audit.tex, 2026-10-15-eccentric-convolution-optimization.tex, 2026-10-15-eccentric-full-commutant.tex, 2026-10-15-eccentric-short-proof-mobius.tex, 2026-10-15-eccentric-short-proof-phase.tex, 2026-10-15-eccentric-short-proof-transport.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\begin{document}
+\section*{Limits of phase weights and transport}
+Check the obstruction for the proposed weight, commutant or transport before trying to extend the one-hole theorem. An obstruction to one comparison is compatible with the all-rank result.
+
+For the all-rank conclusion use the \href{2026-10-18-eccentric-proof-simplification.tex}{proof} with the
+\href{2026-10-19-eccentric-verification.tex}{corrected verification}.
+Earlier open ranges and search instructions below are historical.
+\textbf{Reading guide.} Each part uses its own notation and numbering. Status and checks belong to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{Signed degree-three phase averaging: audit, improvement, and obstruction}
+\item \hyperlink{part-2}{Optimizing convolution thresholds: a rank-65 witness and a structural ceiling}
+\item \hyperlink{part-3}{The full translation commutant and the exact form-domain travel distance}
+\item \hyperlink{part-4}{A sharp Hardy-sector metric and an obstruction to coupling it}
+\item \hyperlink{part-5}{Exact-rank common phases: averaging obstruction and diagnostic search}
+\item \hyperlink{part-6}{Eccentric annuli: the angular generator is isospectral but not boundedly diagonalizable}
+\end{enumerate}
+
+% ==== Part 1: 2026-10-15-eccentric-signed-phase-audit.tex ====
+% Merged from: RESULT.md; DEGREE_SIX.md
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-1}{}
+\section*{1\quad Signed degree-three phase averaging: audit, improvement, and obstruction}
+{\small\textit{2026-10-15}\quad\href{2026-10-15-eccentric-signed-phase-audit/}{Scripts and evidence}}\par
+
+\section{Signed degree-three phase averaging: audit, improvement, and obstruction}
+15 October 2026.
+
+\textbf{Results.} The finite-harmonic asymptotic proof in \href{2026-12-15-one-hole-phase-estimates.tex}{Part~5, the large-rank phase report} passes this bounded analytic audit, including the factor in the third harmonic. An explicit positive degree-three weight improves its sufficient shell factor from \(4\) to \(17/5\). More decisively, actual exact-rank Bessel shells exist near \((k-\mu)/\sqrt{k}=3/4\) on which \textbf{every} nonnegative normalized degree-three phase weight has positive excess. Thus allowing the degree-three weight to depend on the shell cannot make this method overlap the elementary window \(h^2k\le1/2\).
+
+The obstruction concerns degree at most three. It does not refute the full common-phase criterion, a method using higher harmonics, or Pólya. The new sufficient factor still requires sufficiently large \(k\), with an unevaluated universal threshold.
+
+\textbf{Later bounded extension.} \protect\hyperlink{p1-f-degree-six-md}{degree-six calculation} extends the actual-shell obstruction through degree six while retaining all repeated orbit relations. Its audit status is separate from the independently reviewed Sections 1--5 below.
+
+\subsection{1. Audit and comparison with the earlier phase average}
+The complete large-rank report and \href{2026-12-15-one-hole-phase-estimates.tex}{Part~6 on phase averaging} were read. The external phase bound was checked against the primary \href{https://arxiv.org/html/2402.06956v2}{FLPS Theorem 1.4}, including its conditions \(x>\nu\ge0\) and the branch \(\theta_\nu(0+)=-\pi/2\). Its proof remains an external input.
+
+Use the large-rank report's conventions \[
+b_m(t)=\theta_m(t)/\pi+1/2,\qquad
+C_\eta(t)=\sum_{m\in\mathbb Z}\lfloor b_{|m|}(t)+\eta\rfloor,
+\quad 0<\eta<1.
+\] The earlier note uses \(\alpha=1-\eta\); its upper-quarter \(\alpha\) average is a lower-quarter \(\eta\) average. The two signs of the boundary saving are therefore consistent.
+
+For a nonnegative degree-three trigonometric polynomial of mean one, \[
+w(\eta)=1+\sum_{n=1}^3(q_ne^{2\pi in\eta}+\overline q_ne^{-2\pi in\eta}),
+\] the exact identity is \[
+F_w(t)=B(t)+\sum_{n=1}^3
+  \frac{\operatorname{Im}(\overline q_nS_n(t))}{\pi n},
+\qquad
+B(t)=\sum_m b_{|m|}(t),\quad
+S_n(t)=\sum_m(e^{2\pi inb_{|m|}(t)}-1).
+\tag{1}
+\] This follows by integrating one floor function, subtracting its value at \(b=0\), and summing the absolutely convergent angular tails. Inclusive endpoint values do not affect the phase integral.
+
+The audited asymptotics are \[
+\begin{aligned}
+B(t)&=t^2/4+t/2+O(t^{2/5}),\\
+S_1(t)&=-2t+O(t^{2/5}),\\
+S_2(t)&=-2t-B_2\sqrt t\,e^{i(4t+\pi/4)}+O(t^{2/5}),\\
+S_3(t)&=-2t+B_3\sqrt t\,e^{i(3\sqrt3t-\pi/4)}+O(t^{2/5}),
+\end{aligned}
+\qquad
+B_2=\sqrt{\pi/2},\quad B_3=\sqrt{2\pi/\sqrt3}.
+\tag{2}
+\] The remainder constants are absolute for these three fixed harmonics.
+
+Here is the normalization check. For \[
+A_t(u)=\sqrt{t^2-u^2}-u\arccos(u/t),
+\] the phase of the propagating sum is \(\phi_n(u)=2nA_t(u)+n\pi/2\). After adding the harmless lattice phase \(2\pi\ell u\), an interior stationary point is \(u_*=t\cos(\pi\ell/n)\), with phase value \(2nt\sin(\pi\ell/n)+n\pi/2\) and quadratic coefficient \(n/[t\sin(\pi\ell/n)]\). Its full Gaussian amplitude is \[
+e^{i\pi/4}\sqrt{\pi t\sin(\pi\ell/n)/n}.
+\] For \(n=2\), the point is the endpoint \(u=0\): the half Gaussian and angular multiplicity two cancel, giving \(B_2\sqrt t\); the phase shift \(n\pi/2\) gives the minus sign in (2). For \(n=3\), the point is \(u=t/2\), with full multiplicity two: \[
+2\sqrt{\frac{\pi t\sin(\pi/3)}{3}}
+=2\sqrt{\frac{\pi t\sqrt3}{6}}
+=\sqrt{\frac{2\pi t}{\sqrt3}}.
+\] Its net phase shift is \(3\pi/2+\pi/4=-\pi/4\) modulo \(2\pi\). There is no missing third-harmonic factor.
+
+The remaining audited estimates have the needed sizes and directions:
+
+\begin{itemize}
+\tightlist
+\item
+  Summing the FLPS phase error costs \(O(t^{1/3})\), after a turning strip of width \(t^{1/3}\) is removed.
+\item
+  In the evanescent tail, the adjacent-order Wronskian and the negative preceding \(Y/J\) ratio imply \(b_m(t)\le(t/2)J_{m-1}(t)J_m(t)\). The generating-function bound \(|J_m(t)|\le e^{-I_t(m)}\), with \(I_t(t+s)\ge4s^{3/2}/(3\sqrt{3t})\) for \(s\le t\), gives total tail \(O(t^{1/3}(\log t)^{2/3})=O(t^{2/5})\).
+\item
+  The stationary window radius \(t^{3/5}\) gives cubic Taylor error \(O(t^{2/5})\), sum-to-integral error \(O(t^{1/5})\), and Fresnel-tail error \(O(t^{2/5})\). The complementary discrete first-derivative estimate also costs \(O(t^{2/5})\).
+\item
+  The action trapezoid error is \(O(1)\). Together with the \(1/4\) phase shift on approximately \(2t\) modes, this gives the \(+t/2\) coefficient of \(B\).
+\end{itemize}
+
+Thus this finite-harmonic method isolates explicit signed oscillations and a smaller remainder. The earlier quarter average instead sums an infinite absolutely convergent Fourier series and obtains an unspecified \(O(\sqrt t)\) coefficient. Neither proof contradicts the other.
+
+\subsection{2. A certified sufficient shell factor \texorpdfstring{\(17/5\)}{17/5}}
+Take \[
+p(z)=\frac{373+(289-527i)z+(-330-502i)z^2+(-372+30i)z^3}
+{\sqrt{1000567}},\qquad w(\eta)=|p(e^{2\pi i\eta})|^2.
+\tag{3}
+\] Its normalization and nonnegativity are exact. The Fourier coefficients are \[
+(q_1,q_2,q_3)=\frac1{1000567}
+(384681-712203i,\,-246408-374620i,\,-138756+11190i),
+\] where the displayed division applies to the entire vector. Define \[
+c=-\frac12-\frac2\pi\sum_{n=1}^3\frac{\operatorname{Im}q_n}{n},
+\qquad
+P=\frac{B_2|q_2|}{2\pi}+\frac{B_3|q_3|}{3\pi}.
+\tag{4}
+\] The exact formulas, checked with 192-bit Arb intervals, give \[
+\begin{aligned}
+0.06995000789627&<c<0.06995000789628,\\
+0.11750683375935&<P<0.11750683375936,\\
+\frac{17}{5}c-2P&>0.00281635932861.
+\end{aligned}
+\tag{5}
+\] The retained checker computes these from the integer coefficients in (3), not from the rounded decimal bounds in (5).
+
+By (1)--(2), \[
+F_w(t)=t^2/4-ct+\sqrt t\,\Phi(t)+O(1+t^{2/5}),
+\qquad |\Phi(t)|\le P.
+\] Consequently, for \(0<\mu<k\), \[
+F_w(k)-F_w(\mu)
+\le\frac{k^2-\mu^2}{4}-c(k-\mu)+2P\sqrt k
+   +C(1+k^{2/5}).
+\tag{6}
+\] The strict positive margin in (5) proves that there is a universal \(K_0\) such that \[
+k\ge K_0,\qquad k-\mu\ge\frac{17}{5}\sqrt k
+\quad\Longrightarrow\quad
+F_w(k)-F_w(\mu)<\frac{k^2-\mu^2}{4}.
+\tag{7}
+\] At an integer area threshold \(j=(k^2-\mu^2)/4\), some common phase therefore has shell count at most \(j-1\).
+
+The averaging comparison also gives strict physical Pólya directly from (7), without assuming the area term is an integer. Put \(\mu=(1-h)k\). For sufficiently small universal \(h\), the condition \[
+h^2k\ge \left(\frac{17}{5}\right)^2=\frac{289}{25}
+\tag{8}
+\] implies both hypotheses of (7). Thus, together with the elementary thin-window theorem, the range not covered by these elementary phase and rectangle methods can be specified as \[
+\frac12<h^2k<\frac{289}{25},
+\tag{9}
+\] uniformly over strictly interior offsets. The required smallness threshold for \(h\), like \(K_0\), is existential. This is a limitation of these methods, not the current project's unresolved thin range: the separate \href{2026-12-15-thin-annulus-geometry.tex}{Part~3, curved-block theorem} covers all frequencies for sufficiently thin annuli with strictly interior offsets. That theorem is not used in the present argument.
+
+\subsection{3. The exact signed degree-three optimization problem}
+Write \(\delta=k-\mu\) and \(\rho=\delta/\sqrt k\). At \(\rho\) of order one, divide the first four Fourier coefficients of \(C_\eta(k)-C_\eta(\mu)-(k^2-\mu^2)/4\) by \(\sqrt k\). Their limits have the form \[
+c_0=\rho/2,\quad c_1=i\rho/\pi,\quad
+c_2=i\rho/(2\pi)+u_2,\quad
+c_3=i\rho/(3\pi)+u_3,
+\tag{10}
+\] where \[
+|u_2|\le R_2:=\frac{B_2}{2\pi},\qquad
+|u_3|\le R_3:=\frac{B_3}{3\pi}.
+\tag{11}
+\] These are coefficients of the real shell excess, rather than the coefficients of \(S_n\) itself; the factor \(2\pi in\) is essential.
+
+For \(w=|\sum_{j=0}^3p_jz^j|^2\), \(\sum|p_j|^2=1\), its average excess is \(p^*T(c)p\), where \(T(c)\) is the \(4\)-by-\(4\) Hermitian Toeplitz matrix with first column \((c_0,c_1,c_2,c_3)\). Thus the signed degree-three worst-case problem is \[
+\max_{|u_2|\le R_2,\ |u_3|\le R_3}\lambda_{\min}T(c).
+\tag{12}
+\] This permits the phase weight to adapt to the shell.
+
+A bounded constrained optimization of (12), followed by scalar root finding, gave a critical value approximately \[
+\rho_{\mathrm{crit}}=3.35972555852.
+\] This numerical optimality is \textbf{diagnostic only}. Its eigenvector led to the exact rounded polynomial (3), whose strict sufficient bound \(17/5\) was separately certified. No Bessel spectra were scanned in this computation. The report does not rely on numerical optimality.
+
+\subsection{4. An exact positive completion beyond the thin-window endpoint}
+Fix \(\rho=3/4\). Complete (10) by the Poisson coefficients \[
+c_n^*=\frac{\rho}{2}\left(\frac{2i}{\pi}\right)^n,\qquad n\ge0.
+\tag{13}
+\] The required corrections are \[
+u_2^*=-\frac{2\rho}{\pi^2}-\frac{i\rho}{2\pi},
+\qquad
+u_3^*=-i\rho\left(\frac4{\pi^3}+\frac1{3\pi}\right).
+\tag{14}
+\] They lie strictly inside both disks in (11). For example, the exact inequalities reduce after squaring to \[
+2\rho^2(16+\pi^2)<\pi^3,\qquad
+\rho^2(12+\pi^2)^2<\frac{2\pi^5}{\sqrt3}.
+\tag{15}
+\] They also have independent Arb checks in the receipt: \[
+R_2-|u_2^*|>0.00621806384035,\qquad
+R_3-|u_3^*|>0.02575497926394.
+\]
+
+The full coefficient sequence (13) belongs to the strictly positive Poisson density \[
+P_\rho(\eta)=\frac{\rho}{2}
+\frac{1-(2/\pi)^2}
+ {1-2(2/\pi)\cos(2\pi\eta+\pi/2)+(2/\pi)^2}.
+\tag{16}
+\] Its minimum is \[
+m_\rho=\frac{\rho}{2}\frac{\pi-2}{\pi+2}
+>0.08326160276374.
+\tag{17}
+\] Consequently every nonnegative degree-three density of mean one, including densities chosen separately for different shells, pairs with these four coefficients to give at least \(m_\rho\). This conclusion does not require a particular polynomial factorization of the density.
+
+The disk-feasibility threshold for this particular completion is approximately \(0.7741318170\); its precise optimum is unnecessary. The rational choice \(3/4>1/\sqrt2\) already lies beyond the endpoint needed to overlap the elementary thin window.
+
+\subsection{5. The bad degree-three coefficients occur along actual exact-rank shells}
+The preceding completion is not merely an arbitrary moment model. There are actual Bessel shells with these limiting four coefficients. Here is a direct existence argument.
+
+For each \(n=2,3\), a difference of two unit complex numbers ranges over the closed disk of radius two. Since (14) lies strictly inside the correction disks, choose unit numbers \(z_{2,+},z_{2,-},z_{3,+},z_{3,-}\) so that \[
+u_2^*=-\frac{B_2}{4\pi i}(z_{2,+}-z_{2,-}),\qquad
+u_3^*=\frac{B_3}{6\pi i}(z_{3,+}-z_{3,-}).
+\tag{18}
+\] Because \(3\sqrt3/4\) is irrational, the flow \[
+t\longmapsto(e^{i(4t+\pi/4)},e^{i(3\sqrt3t-\pi/4)})
+\tag{19}
+\] is dense in the two-torus. More precisely, for each accuracy \(\epsilon>0\), there is a length \(L_\epsilon\) such that every interval of that length contains a point within \(\epsilon\) of any prescribed pair. To see this, impose the first phase exactly, leaving an irrational rotation of the second phase. A finite initial orbit segment is an \(\epsilon\)-net, and its translates remain such a net.
+
+Take \(\epsilon_\ell\downarrow0\) and choose \(T_\ell\to\infty\) so fast that \(L_{\epsilon_\ell}=o(\sqrt{T_\ell})\). Choose \[
+k_\ell\in[T_\ell,T_\ell+L_{\epsilon_\ell}]
+\] so the phases in (19) approach \((z_{2,+},z_{3,+})\). Independently choose \(\widetilde\mu_\ell\) within \(L_{\epsilon_\ell}\) of \(k_\ell-\rho\sqrt{k_\ell}\) so its phases approach \((z_{2,-},z_{3,-})\). Then \[
+\frac{k_\ell-\widetilde\mu_\ell}{\sqrt{k_\ell}}\longrightarrow\rho,
+\qquad
+\frac{\sqrt{\widetilde\mu_\ell}}{\sqrt{k_\ell}}\longrightarrow1.
+\] To impose the rank relation, choose an integer \(j_\ell\) nearest to \((k_\ell^2-\widetilde\mu_\ell^2)/4\) and set \[
+\mu_\ell=\sqrt{k_\ell^2-4j_\ell}.
+\] For sufficiently large \(\ell\), this is positive and less than \(k_\ell\), and \(\mu_\ell-\widetilde\mu_\ell=O(1/k_\ell)\). The perturbation changes neither the limiting phases nor the limiting ratio \(\rho\), while imposing the exact integer area threshold.
+
+Apply (2) to these actual frequencies. The normalized first four Fourier coefficients of the shell excess converge to (13). Since every nonnegative normalized density has \(|q_n|\le1\), this convergence is uniform when paired with all degree-three densities. Hence \[
+\liminf_{\ell\to\infty}\ 
+\inf_{\substack{w\ge0,\ \int_0^1w=1\\ \deg w\le3}}
+\frac{\int_0^1w(\eta)
+ [C_\eta(k_\ell)-C_\eta(\mu_\ell)-j_\ell]\,d\eta}
+ {\sqrt{k_\ell}}
+\ \ge m_\rho>0.
+\tag{20}
+\] Thus all such weighted means lie strictly above the required rank threshold on this sequence, despite using the actual Bessel phases. With \(h_\ell=1-\mu_\ell/k_\ell\), it has \[
+h_\ell\to0,\qquad h_\ell^2k_\ell\to\rho^2=9/16>1/2.
+\] This rules out a uniform degree-three weighted-average proof that overlaps the elementary thin window. It does not assert \(\inf_\eta[C_\eta(k_\ell)-C_\eta(\mu_\ell)]>j_\ell\): higher Fourier harmonics may still produce a favorable common phase.
+
+\subsection{Reproduction and evidence}
+The retained files are \href{2026-10-15-eccentric-signed-phase-audit/computations/optimize_degree_three.py}{optimize\_degree\_three.py} and \href{2026-10-15-eccentric-signed-phase-audit/computations/optimization_receipt.json}{optimization\_receipt.json}. Run the script with Python containing NumPy, SciPy, and python-flint. It performs a bounded matrix optimization and checks the rounded weight and Poisson-disk inequalities with Arb at 192 bits. It does not numerically compute the sequence in Section 5.
+
+The matrix optimization is exploratory. The strict inequalities for the explicit weight and completion are interval-certified. The Bessel asymptotics and sequence construction are analytic arguments with the named external phase theorem; they are not formal proof certificates. No earlier report or shared status file was edited.
+
+\par\smallskip\begingroup\small\raggedright
+\textbf{Status at the time.} the bounded analytic audit passed; the explicit \(17/5\) sufficient factor and actual-shell obstruction (20) are proved with the stated analytic inputs. Numerical global optimality near \(3.35972556\) is unproved. Full eccentric Pólya remains open.
+\par \textbf{Limit.} arbitrary signed adaptation within degree three still admits a uniformly positive Poisson moment limit realized by actual exact-rank Bessel shells.
+\par \textbf{Evidence.} one bounded matrix optimization; no spectrum scan, no explicit universal \(K_0\), and no numerical realization of the existence sequence.
+\par \textbf{Evidence.} stationary amplitudes, phase shifts, tail and stationary-window remainders, exact weight coefficients, 192-bit interval inequalities, and analytic phase realization and rank adjustment. No formal verification or human audit.
+\par\endgroup
+
+\protect\hypertarget{p1-f-degree-six-md}{}{}
+
+\emph{Originally \texttt{DEGREE\_SIX.md} in the run folder.}
+
+\subsection{A positive degree-six shell completion with the actual orbit relations}
+15 October 2026.
+
+\textbf{Result.} The degree-three obstruction above persists through degree six, including all repetitions of the diameter and triangle orbits. There are actual Bessel shells at exact integer area thresholds \(j_\ell\), with \[
+k_\ell\to\infty,\qquad
+\frac{k_\ell-\mu_\ell}{\sqrt{k_\ell}}\to\frac34,
+\] for which \[
+\liminf_{\ell\to\infty}
+\inf_{\substack{w\ge0,\ \int_0^1w=1\\\deg w\le6}}
+\frac{\int_0^1w(\eta)
+[C_\eta(k_\ell)-C_\eta(\mu_\ell)-j_\ell]\,d\eta}
+{\sqrt{k_\ell}}
+>\frac{26}{1000}.
+\tag{1}
+\] The infimum includes weights selected separately for each shell. The proof supplies an exact radical specification of the limiting moments and an interval certificate for its strict positive margin. It does not numerically construct a sequence of shell frequencies.
+
+This is an obstruction to low-degree phase averaging, not to Pólya or the full common-phase minimum. In particular it does not contradict the separate \href{2026-12-15-thin-annulus-geometry.tex}{Part~3, curved-block all-thin theorem}. This extension was written after the bounded independent review of Sections 1--5 of the degree-three argument; that earlier review does not cover it. The primary model separately read this complete extension and its checker sources, rederived the fourth-, fifth-, and sixth-harmonic amplitudes and phases, checked the Toeplitz corner perturbation, algebraic independence, five-torus recurrence, and exact-rank adjustment, and replayed both new certificates in isolated temporary directories with exact receipt matches. No gap was identified in that bounded internal analytic review. This is not formal verification or an independent human audit.
+
+\subsubsection{1. Fixed-harmonic formula through degree six}
+Use \(B,S_n,C_\eta\) and Fourier conventions from the degree-three argument. The same stationary-window proof applies to each fixed \(n\le6\): \[
+S_n(t)=-2t+\sqrt t\,T_n(t)+O(t^{2/5}),
+\tag{2}
+\] where \[
+T_n(t)=e^{i(n\pi/2+\pi/4)}
+\left[
+\sum_{1\le l<n/2}2\sqrt{\frac{\pi\sin(\pi l/n)}n}
+e^{2int\sin(\pi l/n)}
+\;+\;\mathbf1_{2\mid n}\sqrt{\frac\pi n}\,e^{2int}
+\right].
+\tag{3}
+\] There are finitely many stationary points; the constants may be maximized over \(n=1,\dots,6\). The phase replacement and evanescent tail estimates remain unchanged. The last term has the endpoint half-Gaussian factor, already combined with angular multiplicity two.
+
+Introduce the primitive phase variables \[
+Q=e^{2it},\quad Y=e^{3\sqrt3it},\quad X=e^{4\sqrt2it},
+\quad U=e^{iL_1t},\quad V=e^{iL_2t},
+\qquad L_l=10\sin(\pi l/5).
+\tag{4}
+\] Then \[
+\begin{aligned}
+T_2&=-e^{i\pi/4}\sqrt{\pi/2}\,Q^2,\\
+T_3&=e^{-i\pi/4}\sqrt{2\pi/\sqrt3}\,Y,\\
+T_4&=e^{i\pi/4}\left[
+  \sqrt{\pi/\sqrt2}\,X+\frac{\sqrt\pi}{2}Q^4\right],\\
+T_5&=e^{3i\pi/4}\left[
+  2\sqrt{\frac{\pi\sin(\pi/5)}5}\,U+
+  2\sqrt{\frac{\pi\sin(2\pi/5)}5}\,V\right],\\
+T_6&=-e^{i\pi/4}\left[
+  \sqrt{\pi/3}\,Q^3+
+  \sqrt{\pi/\sqrt3}\,Y^2+
+  \sqrt{\pi/6}\,Q^6\right].
+\end{aligned}
+\tag{5}
+\] In particular, the new sixth-harmonic lengths \(6,6\sqrt3,12\) are already constrained by \(Q,Y\). They are not independent phases. The fourth-harmonic diameter is constrained by the second harmonic: if \(z_2=e^{i(4t+\pi/4)}\), its phase is \[
+e^{i(8t+\pi/4)}=e^{-i\pi/4}z_2^2.
+\tag{6}
+\]
+
+At \(\rho=(k-\mu)/\sqrt k\to3/4\), the normalized shell moments are \[
+c_0=\rho/2,\qquad
+c_n=\frac{i\rho}{\pi n}
+ +\frac{T_n(k)-T_n(\mu)}{2\pi in}+o(1),\quad 1\le n\le6.
+\tag{7}
+\] Here \(T_n\) in the limiting expression is evaluated at the endpoint phase vectors; the factor \(\sqrt\mu/\sqrt k\) tends to one.
+
+\subsubsection{2. Exact endpoint phases fixing the first three moments}
+Set \(\rho=3/4\), and denote the Poisson target moments by \[
+p_n=\frac{\rho}{2}\left(\frac{2i}{\pi}\right)^n.
+\] Write \[
+B_2=\sqrt{\pi/2},\quad B_3=\sqrt{2\pi/\sqrt3},
+\quad u_n=p_n-\frac{i\rho}{\pi n}\quad(n\ge2).
+\] Define \[
+D_2=-\frac{4\pi i\,u_2}{B_2},\qquad
+D_3=\frac{6\pi i\,u_3}{B_3},
+\] \[
+H_2=-i\frac{D_2}{|D_2|}\sqrt{4-|D_2|^2},\qquad
+H_3=+i\frac{D_3}{|D_3|}\sqrt{4-|D_3|^2},
+\qquad z_{n,\pm}=\frac{H_n\pm D_n}{2}\quad(n=2,3).
+\tag{8}
+\] Both \(|D_n|<2\), and the constructed \(z_{n,\pm}\) have modulus one.
+
+Choose the square roots with positive real part in \[
+Q_\pm=\sqrt{e^{-i\pi/4}z_{2,\pm}},\qquad
+Y_\pm=e^{i\pi/4}z_{3,\pm}.
+\tag{9}
+\] These choices fix the primitive diameter lifts that are invisible in \(n=2\) but matter in the \(Q^3\) term of \(n=6\). Numerically, only to identify the exact choices in (8)--(9), \[
+\begin{aligned}
+Q_+&\approx0.8251018143+0.5649840671i,\\
+Q_-&\approx0.7517804369-0.6594135082i,\\
+Y_+&\approx0.2715567131+0.9624224393i,\\
+Y_-&\approx-0.9624224393-0.2715567131i.
+\end{aligned}
+\] Equations (5), (7), and (8) imply \(c_n=p_n\) for \(n=0,1,2,3\).
+
+\subsubsection{3. Degree four remains feasible with the repeated diameter fixed}
+The forced diameter part of the fourth correction is \[
+d_4=\frac{(\sqrt\pi/2)e^{i\pi/4}(Q_+^4-Q_-^4)}{8\pi i}.
+\] The remaining square-orbit term can realize every point of the disk of radius \[
+R_{4,\square}=\frac{\sqrt{\pi/\sqrt2}}{4\pi}.
+\] The exact expressions in (8)--(9) satisfy \[
+R_{4,\square}-|u_4-d_4|>0.03471783712498.
+\tag{10}
+\] Thus choose unit phases \(X_\pm\) so that this remaining correction is exactly \(u_4-d_4\). This gives \(c_4=p_4\).
+
+The check retains the relation (6). It does not allow the fourth diameter phase to vary independently of the second harmonic. The separate \href{2026-10-15-eccentric-signed-phase-audit/computations/degree_four_receipt.json}{degree-four receipt} certifies (10) from the exact radicals.
+
+\subsubsection{4. Degree five can also match the Poisson target}
+The two fifth-harmonic lengths \(L_1,L_2\) add independent frequencies. Set \(U_+=U_-\), so the first orbit contributes zero to the shell correction. The second orbit has available correction radius \[
+R_{5,2}=\frac{2}{5\pi}\sqrt{\frac{\pi\sin(2\pi/5)}5}.
+\] The required correction is particularly small: \[
+u_5=i\rho\left(\frac{16}{\pi^5}-\frac1{5\pi}\right)
+\approx-0.00853331921093i,
+\] and \[
+R_{5,2}-|u_5|>0.08989118041492.
+\tag{11}
+\] Hence unit phases \(V_\pm\) can realize the complete correction, including the fixed \(e^{3i\pi/4}\) factor in (5), and \(c_5=p_5\).
+
+\subsubsection{5. The fully constrained sixth moment preserves positivity}
+There is no remaining free orbit at degree six. Substituting the exact \(Q_\pm,Y_\pm\) from (9) into (5) gives \[
+c_6=\frac{i\rho}{6\pi}
+-\frac{e^{i\pi/4}}{12\pi i}
+\left[
+\sqrt{\pi/3}(Q_+^3-Q_-^3)
++\sqrt{\pi/\sqrt3}(Y_+^2-Y_-^2)
++\sqrt{\pi/6}(Q_+^6-Q_-^6)
+\right].
+\tag{12}
+\] All three repeated-orbit relations are present in this expression. The exact sixth moment need not equal the Poisson target. Its certified value is \[
+c_6\approx0.02769069347634-0.02003189754430i,
+\qquad
+p_6=-\frac{32\rho}{\pi^6}
+\approx-0.02496387535910.
+\] Writing \(e_6=c_6-p_6\), the interval check gives \[
+|e_6|<0.05633631633744.
+\tag{13}
+\]
+
+The positive Poisson density with moments \(p_n\) has minimum \[
+m_\rho=\frac{\rho}{2}\frac{\pi-2}{\pi+2}
+>0.08326160276374.
+\] The two \(7\)-by-\(7\) Toeplitz matrices differ only in the two opposite corner entries \(e_6,\overline e_6\); their difference has operator norm \(|e_6|\). Therefore the realized moment matrix is positive definite, with a certified lower bound \[
+m_\rho-|e_6|>0.02692528642630>\frac{26}{1000}.
+\tag{14}
+\]
+
+The same conclusion can be stated directly for all nonnegative degree-six weights without invoking spectral factorization. If \(w=1+\sum_{n=1}^6(q_ne^{2\pi in\eta}+\mathrm{c.c.})\ge0\), averaging its six translates by \(j/6\) gives \(1+2\operatorname{Re}(q_6e^{12\pi i\eta})\ge0\), hence \(|q_6|\le1/2\). Relative to the positive Poisson density, the weighted mean changes by at most \(2|q_6e_6|\le|e_6|\). This proves the uniform lower bound (14) for all such weights.
+
+The construction was selected by checking the sixteen exact sign choices in the second- and third-harmonic endpoint sums and primitive diameter lifts. This was a finite algebraic choice, not a frequency scan. The proof uses the specified branch (8)--(9) and its certificate, not the floating comparison of branches.
+
+\subsubsection{6. Simultaneous realization by actual Bessel shell endpoints}
+It remains to justify that the five primitive endpoint phases in (4) can be chosen independently while keeping all displayed repetitions. The five real frequencies \[
+2,\quad 3\sqrt3,\quad4\sqrt2,\quad L_1,\quad L_2
+\tag{15}
+\] are linearly independent over \(\mathbb Q\).
+
+For completeness, put \(F=\mathbb Q(\sqrt2,\sqrt3)\) and \(K=\mathbb Q(L_1)\). One has \[
+L_1^2=\frac{125-25\sqrt5}{2},\quad
+L_2^2=\frac{125+25\sqrt5}{2},\quad
+L_2=\frac{1+\sqrt5}{2}L_1.
+\] The polynomial \(x^4-125x^2+3125\) is irreducible: \(L_1^2\) has degree two, and its norm \(3125\) is not a rational square, so it is not a square in \(\mathbb Q(\sqrt5)\). Its four roots \(\pm L_1,\pm L_2\) lie in \(K\), and the map \(L_1\mapsto L_2\mapsto-L_1\) generates a cyclic order-four Galois group. Thus \(K\)'s unique quadratic subfield is \(\mathbb Q(\sqrt5)\). The quadratic subfields of \(F\) are \(\mathbb Q(\sqrt2),\mathbb Q(\sqrt3),\mathbb Q(\sqrt6)\); hence \(F\cap K=\mathbb Q\). The involution of \(K\) changing both \(L_1,L_2\) to their negatives extends while fixing \(F\). Applying it to a proposed rational relation in (15) separates the last two terms from the first three. Their ratio is irrational, and \(1,\sqrt2,\sqrt3\) are rationally independent. All coefficients therefore vanish.
+
+It follows that the continuous five-frequency flow (4) is dense in the five-torus. One elementary justification is that every nontrivial integer character has nonzero frequency by (15), so its time average tends to zero; finite trigonometric approximation gives density. For each prescribed accuracy, a finite orbit segment is a net of the torus, and its translates are nets too. Thus there is a finite length \(L_\epsilon\) for which every interval of that length approximates any target phase vector.
+
+Now use exactly the endpoint construction of Section 5 above, with this five-torus flow. Choose \(k_\ell\) near a rapidly increasing \(T_\ell\) and \(\widetilde\mu_\ell\) within \(L_{\epsilon_\ell}=o(\sqrt{T_\ell})\) of \(k_\ell-(3/4)\sqrt{k_\ell}\), approximating respectively the selected plus and minus endpoint phase vectors. Round the area count to its nearest integer and replace \(\widetilde\mu_\ell\) by \(\mu_\ell=\sqrt{k_\ell^2-4j_\ell}\). This changes the inner frequency by \(O(k_\ell^{-1})\), preserving all limiting phases and the limiting shell ratio.
+
+The trace estimates (2) imply convergence of the actual normalized shell coefficients to \(p_0,\dots,p_5,c_6\). Since \(|q_n|\le1\) for every probability density, this convergence is uniform when paired with all degree-six weights. The strict moment margin (14) therefore proves (1).
+
+\subsubsection{Evidence and handoff}
+The exact checks are retained in \href{2026-10-15-eccentric-signed-phase-audit/computations/certify_degree_four.py}{certify\_degree\_four.py}, \href{2026-10-15-eccentric-signed-phase-audit/computations/degree_four_receipt.json}{degree\_four\_receipt.json}, \href{2026-10-15-eccentric-signed-phase-audit/computations/certify_degree_six.py}{certify\_degree\_six.py}, and \href{2026-10-15-eccentric-signed-phase-audit/computations/degree_six_receipt.json}{degree\_six\_receipt.json}. The certificate scripts require python-flint and run at 192-bit Arb precision. They evaluate the stated exact radical formulas.
+
+\begin{itemize}
+\tightlist
+\item
+  Objective and exact claim: determine whether the fourth and then sixth harmonic destroy the positive shell-moment obstruction when all actual orbit repetitions are retained.
+\item
+  Status: the degree-six obstruction (1) is proved by the displayed analytic argument and exact interval inequalities; the primary model's limited analytic review passed. Full common-phase selection and full eccentric Pólya are not decided here.
+\item
+  Hypotheses and regime: exact integer area thresholds, inclusive Bessel counts, all angular multiplicities, shell ratio tending to \(3/4\), nonnegative normalized weights of degree at most six.
+\item
+  Dependencies: Sections 1 and 5 of the degree-three argument, the named external FLPS phase bound, and the stationary-window proof extended to the three additional fixed harmonics. No physical curved-block theorem is an input.
+\item
+  Established result or first unresolved implication: the repeated diameter and triangle constraints still permit a positive \(7\)-by-\(7\) moment matrix. Higher harmonics remain unresolved.
+\item
+  Attempts ruled out: treating low-degree phase weights adaptively or adding all harmonics through six cannot uniformly bridge the elementary \(h^2k\le1/2\) window.
+\item
+  Computation: sixteen finite branch choices guided the construction; only the chosen exact branch and certified margin enter the proof. No frequency scan or spectral discretization was performed.
+\item
+  Checks completed and limits: orbit amplitudes, repetitions, primitive phase lifts, disk slack, Toeplitz perturbation margin, algebraic frequency independence, and exact-rank adjustment. No formal proof assistant or independent human audit was used. The primary model independently checked the complete argument, including the field-independence and actual-shell realization steps, and replayed both certificates with exact receipt matches.
+\item
+  Next decisive question: whether the full infinite common-phase staircase admits a favorable phase despite positive low-order moments. No generic higher-degree scan is proposed here.
+\end{itemize}
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-10-15-eccentric-convolution-optimization.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-2}{}
+\section*{2\quad Optimizing convolution thresholds: a rank-65 witness and a structural ceiling}
+{\small\textit{2026-10-15}\quad\href{2026-10-15-eccentric-convolution-optimization/}{Scripts and evidence}}\par
+
+\section{Optimizing convolution thresholds: a rank-65 witness and a structural ceiling}
+Prepared 15 October 2026.
+
+The all-rank eccentric-annulus Pólya problem remains \textbf{open}. This investigation proves an upper bound on every convolution-threshold index gain and gives a certified example at the exact rank-65 Pólya energy. At that example the optimized scalar gain is two, a first-harmonic convolution gains three, and every convolution gains at most eighteen. The concentric interface deficit is twenty-five. Thus the convolution method is strictly stronger than scalar thresholds, but cannot always recover the exact concentric count.
+
+The disk difference alone is already \(64<65\), so this example adds \textbf{no new Pólya parameter coverage}, even before a scalar correction is used. It is an obstruction to exact concentric-count recovery, \textbf{not} an obstruction to proving eccentric Pólya by convolution thresholds. No sharp formula for the optimized convolution gain is established.
+
+\subsection{1. Definitions and inputs}
+The complete \href{2026-12-15-one-hole-phase-estimates.tex}{Part~3, translation-index argument and exact example} and the complete \href{2026-12-15-one-hole-phase-estimates.tex}{Part~4, uniform eventual-rank audit} were read before this investigation. The former supplies the boundary comparison
+
+\[
+ N_\Omega(k^2)=D(k)-D(\mu)-n_-(S),\qquad
+ n_-(S)\ge n_+(Q(\mu)-C)-n_+(Q(k)-C),
+ \tag{1}
+\]
+
+where \(\mu=rk\), \(q_m(t)=Y_m(t)/J_m(t)\), \(Q(t)=\operatorname{diag}(q_{|m|}(t))\) on \(\ell^2(\mathbb Z)\), and \(C\) is any bounded self-adjoint convolution. Frequencies are nonresonant: no denominator vanishes. Counts include physical spectral endpoints, whereas the indices in this report are strictly positive or negative. The comparison is uniform over \(0\le d<1-r\).
+
+Put
+
+\[
+ \Gamma(k,\mu)=\sup_C\{n_+(Q(\mu)-C)-n_+(Q(k)-C)\}.
+ \tag{2}
+\]
+
+Both indices are finite because \(q_m(t)\to-\infty\). A sufficiently large constant threshold gives gain zero, so \(\Gamma\ge0\). At \(k^2-\mu^2=4j\), the required gain for strict Pólya is
+
+\[
+ g_{\rm req}=D(k)-D(\mu)-j+1.
+ \tag{3}
+\]
+
+The existing global remainder is a finite but non-effective rank range, with radii away from the already proved small-hole and sufficiently thin regimes. It is not merely a thin-window asymptotic problem.
+
+\subsection{2. An upper bound valid for every convolution}
+Let \(Ue_m=e_{m+1}\). Since every convolution commutes with every \(U^s\),
+
+\[
+ \boxed{\quad
+ \Gamma(k,\mu)\le
+ \inf_{s\in\mathbb Z}
+ \#\{m\in\mathbb Z:q_{|m|}(\mu)>q_{|m+s|}(k)\}.
+ \quad}
+ \tag{4}
+\]
+
+\textbf{Proof.} Fix \(C,s\), and denote the two positive indices by \(p_{\rm in},p_{\rm out}\). Approximate the inner positive spectral subspace in form norm by finite sequences, preserving strict positivity. This gives a finite-support positive subspace \(V\) of dimension \(p_{\rm in}\). If \(P_{\rm out}\) is the outer positive spectral projector, then
+
+\[
+ L=\{v\in V:P_{\rm out}U^sv=0\}
+\]
+
+has dimension at least \(p_{\rm in}-p_{\rm out}\). On \(L\setminus\{0\}\),
+
+\[
+ \langle(Q(\mu)-C)v,v\rangle>0,
+ \qquad
+ \langle(Q(k)-C)U^sv,U^sv\rangle\le0.
+\]
+
+The two \(C\)-terms agree. Their cancellation makes \(Q(\mu)-U^{-s}Q(k)U^s\) strictly positive on \(L\). This diagonal form has precisely the positive index on the right side of (4). Both \(v\) and \(U^sv\) have finite support, so no unproved inclusion between unbounded form domains is involved. Taking the supremum proves (4). ∎
+
+The case \(s=0\) is the concentric interface deficit. For each fixed shift the count is finite by the large-order Bessel asymptotics \href{https://dlmf.nist.gov/10.19\#i}{DLMF 10.19.1--2}:
+
+\[
+ R_n(t):=-Y_n(t)/J_n(t)
+ \sim\frac{\Gamma(n)\Gamma(n+1)}\pi(2/t)^{2n},\qquad
+ \frac{R_n(\mu)}{R_{n+s}(k)}
+ \sim(k/\mu)^{2n}(k/(2n))^{2s}\longrightarrow\infty.
+\]
+
+Apply this for shifts \(s\) and \(-s\) to the two tails. The certified example below instead completes its entire tail by explicit recurrences. Reflection identifies the counts for \(s\) and \(-s\).
+
+Since the case \(s=0\) gives a finite integer upper bound, the supremum in (2) is an attained integer maximum. This observation does not identify its value.
+
+\subsubsection{Finite Laurent polynomials suffice, without a uniform degree bound}
+The maximum in (2) is attained by a finite Laurent polynomial. To see this, start with a maximizing bounded real multiplication symbol \(c(\theta)\), and add a sufficiently small positive constant \(\varepsilon\). Both positive indices are unchanged and neither shifted operator has zero in its spectrum. Fejér sums \(c_N\) converge strongly as multiplication operators to \(c+\varepsilon\), with uniformly bounded norms. If \(R=(Q-c-\varepsilon-z)^{-1}\), then \(R\) is compact, so
+
+\[
+ \|(c_N-c-\varepsilon)R\|\longrightarrow0.
+\]
+
+The resolvent identity gives norm-resolvent convergence for both frequencies. Their spectra have a uniform upper bound, and zero lies in a spectral gap. Thus both positive indices eventually agree with those of the maximizing threshold. A sufficiently large Fejér sum is the claimed finite polynomial.
+
+This removes no unknown quantitative difficulty: the necessary degree, coefficient size, and spectral margins may depend on the two frequencies, and no uniform estimate for them is proved.
+
+\subsection{3. One certified rank-65 example}
+Set
+
+\[
+ j=65,\qquad r=\frac{98}{125},\qquad
+ k^2=\frac{4j}{1-r^2}=\frac{4062500}{6021},\qquad \mu=rk.
+ \tag{5}
+\]
+
+The frequencies obey \(25<k<26\), \(20<\mu<21\). Fresh validated Bessel signs and Sturm counting give
+
+\[
+ D(k)=158,\qquad D(\mu)=94,\qquad D(k)-D(\mu)=64.
+ \tag{6}
+\]
+
+The resulting rigorously different index statements are
+
+\[
+ \max_{a\in\mathbb R}\{n_+(Q(\mu)-a)-n_+(Q(k)-a)\}=2,
+ \tag{7}
+\]
+
+\[
+ C=\frac{19}{8}I+\frac97(U+U^*):\qquad
+ n_+(Q(k)-C)=6,\quad n_+(Q(\mu)-C)=9,
+ \tag{8}
+\]
+
+\[
+ 3\le\Gamma(k,\mu)\le18<25
+ =\#\{m:q_{|m|}(\mu)>q_{|m|}(k)\}.
+ \tag{9}
+\]
+
+Consequently (8) gives \(N_\Omega(k^2)\le61\) for every allowed displacement. The optimized scalar comparison gives only \(N_\Omega(k^2)\le62\). Already the uncorrected disk difference gives \(N_\Omega(k^2)\le64\), so no extra index direction is needed for rank 65 here: \(g_{\rm req}=0\). The concentric count itself is \(64-25=39\), whereas (9) prevents convolution thresholds from supplying a uniform count below \(64-18=46\) at this energy. This comparison establishes a genuine limitation of the method without suggesting a physical Pólya counterexample or adding a newly covered parameter regime.
+
+\subsubsection{Infinite-tail completion of the two matrix indices}
+Let \(P\) project onto \(|m|\le32\), write \(a=19/8\), \(b=9/7\), and put \(A_t=Q(t)-C\). The certificate gives \(q_{33}(k)<-1801\), and the same inequality at \(\mu\). For \(n\ge33>k\), adjacent-order monotonicity follows from
+
+\[
+ q_n(t)-q_{n+1}(t)
+ =\frac{2}{\pi tJ_n(t)J_{n+1}(t)}>0.
+\]
+
+Thus each tail block of \(A_t\) is bounded above by
+
+\[
+ (-1801-a+2b)I<-1800I.
+\]
+
+The squared cross-block Hilbert--Schmidt norm is \(2b^2\). Its negative-tail Schur correction is positive and at most
+
+\[
+ \frac{2b^2}{1800}I=\frac9{4900}I<\frac1{500}I.
+\]
+
+Compression and the Schur complement therefore give
+
+\[
+ n_+(PA_tP)\le n_+(A_t)
+ \le n_+\!\left(PA_tP+\frac1{500}I\right).
+ \tag{10}
+\]
+
+At each frequency, both finite tridiagonal matrices in (10) have the same validated inertia: six positive pivots at \(k\), nine at \(\mu\). The unpivoted tridiagonal \(LDL^*\) recursion uses only enclosing arithmetic and every pivot excludes zero. This proves the exact full indices in (8).
+
+\subsubsection{Exact scalar maximum}
+The certificate strictly orders all distinct ratios from the two frequencies for \(0\le m\le32\), assigning multiplicity one at zero and two otherwise. Sweeping this sorted list gives maximum gain two, attained at the rational scalar threshold \(a=1\). For all \(m\ge33>k\), no Bessel pole lies in \([\mu,k]\), so the frequency Wronskian gives \(q_m(\mu)<q_m(k)\). Each omitted paired order contributes a nonpositive scalar gain, and both tails lie below the attaining threshold one. This proves (7) for every real scalar threshold, including thresholds that equal a ratio.
+
+\subsection{4. Completing the shifted upper bound without an omitted angular tail}
+The certificate checks all signs for \(-60\le m\le60\). For shift \(s=1\), the positive orders are exactly
+
+\[
+ -21,-17,-16,-14,-13,-12,-11,-10,-4,-2,
+ 0,2,4,9,12,17,18,19.
+ \tag{11}
+\]
+
+There are eighteen. The unshifted positive set has twenty-five elements; all lie in \([-20,20]\).
+
+For the negative shifted tail, write \(m=-n\), \(n\ge60\). Pole-free frequency monotonicity and evanescent order monotonicity give
+
+\[
+ q_n(\mu)<q_n(k)<q_{n-1}(k),
+\]
+
+so this tail contributes nothing. The unshifted tails are immediate from the first inequality.
+
+The positive shifted tail needs a separate argument. Put
+
+\[
+ R_n(t)=-Y_n(t)/J_n(t),\quad
+ j_n(t)=J_{n+1}(t)/J_n(t),\quad
+ y_n(t)=Y_{n+1}(t)/Y_n(t).
+\]
+
+For \(t<n\), \(0<j_n(t)<1\). Positivity follows from \(j_{n,1}>n\); the upper bound follows from the Riccati equation
+
+\[
+ j_n'=1-\frac{2n+1}{t}j_n+j_n^2,
+\]
+
+because a first crossing of one at \(t<n\) would have negative derivative. The adjacent-order recurrence consequently gives
+
+\[
+ \frac{t}{2(n+1)}<j_n(t)<\frac{t}{2(n+1)-t}.
+ \tag{12}
+\]
+
+At both frequencies the certificate gives \(Y_{59},Y_{60}<0\) and \(y_{59}>1\). From \(y_n=2n/t-1/y_{n-1}\), induction gives, for every \(n\ge60\),
+
+\[
+ 1<y_n(t),\qquad \frac{2n}{t}-1<y_n(t)<\frac{2n}{t},
+\]
+
+and all these \(Y_n\) remain negative. Hence
+
+\[
+ \frac{R_{n+1}(\mu)}{R_n(\mu)}
+ >\frac{(2n-\mu)(2n+2-\mu)}{\mu^2},\qquad
+ \frac{R_{n+2}(k)}{R_{n+1}(k)}
+ <\frac{4(n+1)(n+2)}{k^2}.
+ \tag{13}
+\]
+
+Since \(\mu<21\) and \(n\ge60\),
+
+\[
+ \frac{(2n-\mu)(2n+2-\mu)}{4(n+1)(n+2)}
+ >\frac{(2n-21)(2n-19)}{(2n+2)(2n+4)}
+ \ge\frac{9999}{15128}>\left(\frac{98}{125}\right)^2.
+ \tag{14}
+\]
+
+The two factors in the middle expression are increasing in \(n\). The certificate also gives \(R_{60}(\mu)>R_{61}(k)\). Equations (13)--(14) propagate this inequality to all \(n\ge60\). Equivalently \(q_n(\mu)<q_{n+1}(k)\), completing the positive shifted tail and proving the global count eighteen.
+
+\subsection{5. A finite-dimensional exact dual formulation}
+This section records a precise optimization alternative, not a solution of the all-rank problem. Let \(A,B\) be finite Hermitian angular truncations. For an integer gain \(p\), a Hermitian Toeplitz threshold has gain at least \(p\) exactly when, for some \(\ell\), there are isometries \(F,V\) with respectively \(N-\ell\) and \(\ell+p\) columns and a Toeplitz \(C\) such that
+
+\[
+ F^*(C-A)F>0,\qquad V^*(B-C)V>0.
+ \tag{15}
+\]
+
+Strict negativity in the outer subspace costs nothing: a sufficiently small scalar increase of an initially admissible threshold removes zero outer eigenvalues while retaining all strictly positive inner directions.
+
+For fixed \(F,V\), the strict feasibility problem (15) has the following exact dual. Write \(\mathcal T(X)\) for all diagonal sums of \(X\), equivalently its pairing against every Hermitian Toeplitz matrix. Then (15) holds if and only if
+
+\[
+ \operatorname{tr}(BVYV^*)>\operatorname{tr}(AFX F^*)
+ \tag{16}
+\]
+
+for every nonzero positive-semidefinite pair \(X,Y\) satisfying
+
+\[
+ \mathcal T(FXF^*)=\mathcal T(VYV^*).
+ \tag{17}
+\]
+
+Necessity follows by multiplying (15) by \(X,Y\) and adding: (17) cancels the threshold. Sufficiency follows by separating the affine image of the Toeplitz space in (15) from the open product cone of positive-definite matrices. A separating functional consists of a nonzero positive-semidefinite pair, annihilates the variable Toeplitz part, and would make the difference in (16) nonpositive. This contradicts the stated condition. The trace component of (17) gives \(\operatorname{tr}X=\operatorname{tr}Y\), so nonzero pairs can be normalized to compact unit-trace sets.
+
+On the angular circle, (17) says that the two matrix-valued ensembles have the same pointwise angular density, namely the same trigonometric polynomial \(\sum X_{mn}e^{i(m-n)\theta}\) after the indicated embeddings. The dual therefore retains coherent angular information absent from independent scalar phase thresholds. Turning this criterion into a useful uniform Bessel inequality remains unresolved. Infinite-dimensional claims still require a tail completion such as (10).
+
+\subsection{6. The larger translation commutant is not ruled out}
+The ceiling (4) concerns convolutions. The actual Bessel translation commutes with more operators. In particular
+
+\[
+ Re_m=(-1)^m e_{-m},\qquad RK=KR,
+ \quad K=(U-U^*)/2,
+\]
+
+because \(RU=-U^*R\). Every \(Q(t)\) also commutes with \(R\). Thus self-adjoint members of the class \(f(U)+g(U)R\) are translation-compatible thresholds, and need not commute with \(U\). The shift ceiling does not apply to this larger class.
+
+However, just allowing different constants on the two \(R\)-sectors gives exactly the same optimum as one common scalar. Put
+
+\[
+ F(a)=\sum_{m\ge1}(\mathbf1_{q_m(\mu)>a}-\mathbf1_{q_m(k)>a}),
+ \quad z(a)=\mathbf1_{q_0(\mu)>a}-\mathbf1_{q_0(k)>a}.
+\]
+
+The sector gains are \(F\) and \(F+z\); the common scalar gain is \(2F+z\). The integer function \(z\) takes only the values \(0,1\), or only \(0,-1\), depending on the order of its two ratios. If \(M=\max F\), integrality then gives
+
+\[
+ \max F+\max(F+z)=\max(2F+z).
+ \tag{18}
+\]
+
+For example, when \(z\ge0\), \(\max(F+z)\) is either \(M\) or \(M+1\); in the latter case both \(F=M\) and \(z=1\) occur at the maximizing threshold. The case \(z\le0\) is identical with the signs reversed. Therefore thresholds \(C=aI+bR\) yield no improvement over the optimized common scalar threshold. General nonconstant \(f(U)+g(U)R\) remain a materially different, unresolved option.
+
+\subsection{7. Certificate, diagnostics, and limitations}
+The executed checker is \href{2026-10-15-eccentric-convolution-optimization/computations/certify_rank65_witness.py}{certify\_rank65\_witness.py}, with retained \href{2026-10-15-eccentric-convolution-optimization/computations/rank65_witness_certificate.json}{rank65\_witness\_certificate.json}. It uses \texttt{python-flint} at 256-bit precision and no floating-point sign or inertia decision. It freshly checked all denominator exclusions, strict ratio orders, four 65-by-65 matrix inertias, every shifted sign through order sixty, the ratio-growth starting conditions and exact rational margins. The receipt retains the actual balls, pivots, sorting events, and disk Sturm meshes.
+
+The primary model read the full checker and independently replayed it in an isolated temporary output tree at 256 bits. The new receipt matched the saved receipt exactly, and all replay files were removed. A separate, limited model review checked the unbounded-form intersection argument, both angular tails, the ratio indices, and the Schur safety; it also checked the cited DLMF asymptotics. These independent checks do not constitute formal verification.
+
+The disk counts do not reuse a root table. For order zero, \(J_0\) is positive through two, and the conjugated ODE has coefficient at most \(17/16\) thereafter; its zero spacing exceeds one. For positive orders, the first zero exceeds the order and successive zeros are farther apart than \(\pi\). A mesh of step at most one, with all signs freshly enclosed, therefore counts every zero up to each frequency. Orders \(m\ge26>k\) contribute none.
+
+Reproduction uses the existing scientific interpreter:
+
+\begingroup\small\raggedright
+\par \texttt{python3} \nolinkurl{-B} \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-convolution-optimization/computations/certify_rank65_witness.py}
+\par\endgroup
+
+The initial \href{2026-10-15-eccentric-convolution-optimization/computations/scan_convolution.py}{scan\_convolution.py} and \href{2026-10-15-eccentric-convolution-optimization/computations/convolution_scan.json}{convolution\_scan.json} are retained floating diagnostics. They sampled 81 radii at ranks 65, 66, 70, 80, 100, and 200 and tried 80 random degree-one through degree-four polynomials at ten selected points. The eigensolver search capped very negative diagonals for conditioning; those matrices were only coefficient proposals. The final rational witness uses neither capped diagonals nor a floating eigensolver.
+
+The separate \href{2026-10-15-eccentric-convolution-optimization/computations/search_shift_obstruction.py}{search\_shift\_obstruction.py} tested whether the shift upper bound can fall below the Pólya-required gain, rather than merely below the concentric deficit. The completed \href{2026-10-15-eccentric-convolution-optimization/computations/shift_obstruction_search.json}{shift\_obstruction\_search.json} records 16,335 samples: ranks 1--128 together with 160, 192, 256, 384, 512, 768, and 1024, each at 121 equally spaced radii from .005 to .995, using shifts zero through eight. The required gain was nonpositive at 14,882 samples and positive at 1,453. \textbf{No candidate obstruction was found.} This run used ordinary floating Bessel values and unwrapped phases; overflowing far-tail phases were assigned their limiting value. Its finite shifted counts have no validated tail completion. It is diagnostic evidence only. Neither finite sampling nor absence of a candidate proves a global inequality.
+
+\par\smallskip\begingroup\small\raggedright
+\textbf{Status at the time.} shift upper bound, finite-polynomial sufficiency, finite-dimensional dual, and the rank-65 comparison proved internally; numerical Bessel and finite-matrix ingredients validated at 256 bits. The sharp maximum and the full eccentric theorem remain open.
+\par \textbf{Limit.} exact recovery of the concentric interface deficit by arbitrary convolution thresholds fails at the certified rank-65 point because every convolution also commutes with the angular shift. Independent constants on the true reflection sectors give exactly the scalar optimum. Neither statement rules out the weaker Pólya target or the larger nonconstant class \(f(U)+g(U)R\).
+\par \textbf{Evidence.} the completed 16,335-point shift search found no Pólya-method obstruction, including 1,453 points with a positive required gain. This and the exploratory polynomial scan are floating diagnostics only. The displayed rank-65 conclusions have retained rigorous finite arithmetic and explicit infinite-tail arguments. No numerical value for the existing eventual-rank cutoff is supplied.
+\par \textbf{Evidence.} source-level derivations, validated special-function signs and inertias, fresh Sturm disk counts, and complete two-sided angular tails. No full eccentric spectral computation, formal verification, or general optimization theorem identifying \(\Gamma\).
+\par\endgroup
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-10-15-eccentric-full-commutant.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-3}{}
+\section*{3\quad The full translation commutant and the exact form-domain travel distance}
+{\small\textit{2026-10-15}}\par
+
+\section{The full translation commutant and the exact form-domain travel distance}
+Prepared 15 October 2026.
+
+The full eccentric-annulus Pólya theorem remains \textbf{open}. This investigation proves a structural distinction between convolution thresholds and the full algebra commuting with Bessel translation. For the full algebra, the universal commuting unitaries that map the \textbf{whole inner form domain} into the outer form domain are exactly the geometric translations through distances at most the available radial gap. Oversized translations, when defined on finite sequences, give infinite positive comparison index and therefore no finite ceiling.
+
+This eliminates the previous artificial angular-shift ceiling for the unpenalized whole-core comparison argument. It does \textbf{not} establish a lower bound for the optimized threshold gain, a minimax equality, or the desired Pólya inequality. Rational central multipliers can act on finite-codimension subcores even when they fail the whole-core condition; those variants are explicitly outside the classification.
+
+\subsection{1. Setting and the larger algebra}
+The complete \hyperlink{part-2}{Part~2, convolution optimization report} was read, including its certified example, angular tails, finite-dimensional dual, and restrictions on its conclusion. The current effective-strip and phase-critical reports were also inspected for the relevance of their obstructions; neither is an input to the proof below.
+
+For nonresonant \(t>0\), let
+
+\[
+ Q(t)e_m=q_{|m|}(t)e_m,\qquad q_n(t)=Y_n(t)/J_n(t),
+ \qquad Ue_m=e_{m+1},\qquad K=(U-U^*)/2,
+\]
+
+and \(T_x=e^{xK}\). Write \(\mathcal D\) for the finite sequences. Choose \(c_t>\sup_m q_{|m|}(t)\), and give the form domain
+
+\[
+ \mathcal H_t=\operatorname{Dom}(c_t-Q(t))^{1/2}
+\]
+
+its positive graph norm. The choice of \(c_t\) does not affect the domain or its norm equivalence class. Finite sequences are dense in this norm.
+
+On the angular circle, \(U\) is multiplication by \(z=e^{i\theta}\), and \(K\) is multiplication by \(i\sin\theta\). The involution
+
+\[
+ (Rf)(\theta)=f(\pi-\theta),\qquad Re_m=(-1)^m e_{-m}
+\]
+
+commutes with \(K\). The full common commutant is
+
+\[
+ \mathcal A=\{T_x:x\in\mathbb R\}'=\{K\}'
+ =\{f(U)+g(U)R:f,g\in L^\infty(\mathbb S^1)\}.
+ \tag{1}
+\]
+
+Indeed, the map \(\theta\mapsto\sin\theta\) has two inverse branches away from its endpoints. The corresponding unitary direct-integral representation identifies \(\mathcal A\) with all bounded measurable two-by-two matrix multipliers. Their diagonal entries give \(f\) on the two branches, and their off-diagonal entries give \(g\). The self-adjoint members satisfy
+
+\[
+ f(\theta)\in\mathbb R,
+ \qquad g(\pi-\theta)=\overline{g(\theta)}.
+\]
+
+The operators commuting with every member of \(\mathcal A\) form its center:
+
+\[
+ \mathcal A'=\{\psi(\sin\theta):\psi\in L^\infty([-1,1])\}.
+ \tag{2}
+\]
+
+The earlier finite-core intersection proof applies to every bounded self-adjoint \(C\in\mathcal A\), giving the displacement-uniform correction
+
+\[
+ \Gamma_{\mathcal A}(k,\mu)
+ :=\max_{C=C^*\in\mathcal A}
+ \{n_+(Q(\mu)-C)-n_+(Q(k)-C)\}.
+ \tag{3}
+\]
+
+It is a finite attained integer: the identity unitary gives the concentric positive-index upper bound, and large constant thresholds give zero. As in the previous report, adding a small constant removes zero eigenvalues; bounded strong approximation of \(f,g\) by their Fejér sums then gives norm-resolvent convergence of both bounded perturbations of \(Q(t)\). Consequently the maximum is attained by finite Laurent \(f,g\), with no asserted bound on degrees or coefficients.
+
+\subsection{2. The factorial form norm}
+The fixed-argument large-order asymptotics \href{https://dlmf.nist.gov/10.19\#i}{DLMF 10.19.1--2}, freshly read for this investigation, give
+
+\[
+ -q_n(t)\sim\frac{(n!)^2}{\pi n}\left(\frac2t\right)^{2n}
+ \qquad(n\to\infty).
+\]
+
+Thus \(\mathcal H_t\) is exactly the weighted sequence space with an equivalent norm
+
+\[
+ \|v\|_t^2\asymp |v_0|^2+
+ \sum_{n\ne0}\frac{(|n|!)^2}{|n|}
+                 \left(\frac2t\right)^{2|n|}|v_n|^2.
+ \tag{4}
+\]
+
+In particular,
+
+\[
+                  T_xe_0\in\mathcal H_t
+                  \quad\Longleftrightarrow\quad |x|<t.
+ \tag{5}
+\]
+
+For \(x\ne0\), the weighted summands are asymptotic to a positive constant times \((|x|/t)^{2n}/n\). Equality \(|x|=t\) diverges harmonically; \(x=0\) gives a finite sequence.
+
+\subsection{3. Rigidity of a central unitary on the whole finite core}
+\textbf{Theorem 1.} Suppose \(W\in\mathcal A'\) is unitary and \(We_0\in\mathcal H_k\). Then
+
+\[
+                   W=e^{i\gamma}T_x,
+                   \qquad \gamma,x\in\mathbb R,
+                   \qquad |x|<k.
+ \tag{6}
+\]
+
+Conversely, every operator in (6) sends the whole finite core \(\mathcal D\) into \(\mathcal H_k\).
+
+\textbf{Proof.} Let \(u\) be the unimodular multiplication symbol of \(W\), with Laurent coefficients \(u_n\). From (4), for some constant \(C\),
+
+\[
+ |u_{\pm n}|\le C\frac{\sqrt n}{n!}(k/2)^n
+ \qquad(n\ge1).
+\]
+
+The Laurent series defines a holomorphic function \(F\) on \(\mathbb C^*\). With \(r=|z|\), elementary exponential-series bounds give
+
+\[
+ |F(z)|\le C'(1+r+r^{-1})
+                   \exp\{(k/2)(r+r^{-1})\}.
+ \tag{7}
+\]
+
+Its reflected conjugate \(F^\sharp(z)=\overline{F(1/\bar z)}\) has the same bound. Since \(|u|=1\) almost everywhere on the unit circle and the series converges there continuously, the identity theorem gives \(FF^\sharp=1\). Hence \(F\) has no zero on \(\mathbb C^*\), and both \(F\) and \(F^{-1}\) satisfy (7).
+
+The harmonic function \(h=\log|F|\) consequently has growth
+
+\[
+ |h(re^{i\theta})|\le (k/2)(r+r^{-1})
+                     +O(\log(2+r+r^{-1})).
+\]
+
+For completeness, its angular Fourier coefficients solve the radial harmonic equation: the zeroth coefficient is \(a_0+b_0\log r\), and the coefficients of order \(n\ge1\) are linear combinations of \(r^n,r^{-n}\). The displayed growth forces both coefficients to vanish for every \(n\ge2\). The condition \(h=0\) on the unit circle therefore gives
+
+\[
+ h(z)=m\log|z|+\operatorname{Re}(az-\bar a/z).
+\]
+
+The coefficient \(m\) is an integer: it equals the winding number \((2\pi i)^{-1}\int_{|z|=1}F'/F\,dz\). Dividing by \(z^m\exp(az-\bar a/z)\) leaves a holomorphic function of constant modulus one. Thus
+
+\[
+                   F(z)=e^{i\gamma}z^m\exp(az-\bar a/z).
+ \tag{8}
+\]
+
+Centrality means \(F(-1/z)=F(z)\). Differentiating the logarithm of this identity forces \(m=0\) and \(a=\bar a\). Consequently \(F(z)=e^{i\gamma}\exp[(x/2)(z-z^{-1})]\), with \(x=2a\in\mathbb R\), which is the generating function of \(T_x\). Equation (5) gives \(|x|<k\). Multiplication of its Laurent series by any fixed monomial changes the factorial estimates only by a polynomial factor, so \(|x|<k\) sends every finite sequence into \(\mathcal H_k\). ∎
+
+The condition \(|x|<k\) alone is \textbf{not} the allowed eccentric displacement condition. The exact available travel distance appears when the entire inner form space is retained.
+
+\subsection{4. Exact mapping criterion, including the boundary}
+\textbf{Theorem 2.} For \(0<\mu<k\) and real \(x\),
+
+\[
+ T_x:\mathcal H_\mu\longrightarrow\mathcal H_k
+ \text{ is a bounded map}
+ \quad\Longleftrightarrow\quad |x|+\mu\le k.
+ \tag{9}
+\]
+
+The endpoint is included. Merely mapping every vector into the target space is equivalent to boundedness, by the closed graph theorem and the embeddings into \(\ell^2\).
+
+\textbf{Necessity.} If \(|x|+\mu>k\), choose \(y\) with the same sign as \(x\), with \(|y|<\mu\) and \(|x+y|\ge k\). Then \(T_ye_0\in\mathcal H_\mu\), but
+
+\[
+ T_xT_ye_0=T_{x+y}e_0\notin\mathcal H_k
+\]
+
+by (5).
+
+\textbf{Sufficiency.} Normalize the coefficients by
+
+\[
+ b_n=|n|!(2/t)^{|n|}v_n,
+\]
+
+so the model norm in (4) becomes \(|b_0|^2+\sum_{n\ne0}|b_n|^2/|n|\). Put
+
+\[
+ p=\mu/k,\qquad q=|x|/k,\qquad A=\mu|x|/4.
+\]
+
+Here \(p+q\le1\) and \(q<1\). The elementary real-argument bound
+
+\[
+ |J_j(x)|\le(|x|/2)^j/j!\qquad(j\ge0)
+ \tag{10}
+\]
+
+follows directly from \href{https://dlmf.nist.gov/10.9.E4}{Poisson's integral, DLMF 10.9.4}: \(J_j\) is \((x/2)^j/j!\) times the average of \(e^{ixt}\) for the normalized weight \((1-t^2)^{j-1/2}\) on \([-1,1]\).
+
+For the same-sign forward block \(n\ge m\ge1\), the normalized absolute matrix is bounded by
+
+\[
+ F_{nm}=\binom nm p^m q^{n-m}.
+\]
+
+Its row sums are at most one. Its weighted column sums satisfy the exact identity
+
+\[
+ \sum_{n=m}^\infty\frac{F_{nm}}n
+ =\frac1m\left(\frac p{1-q}\right)^m\le\frac1m.
+\]
+
+Jensen's inequality followed by summation proves that this block is a contraction on \(\ell^2(1/n)\). This includes \(p+q=1\).
+
+For the backward block \(m=n+j>n\ge1\), the entries are bounded by
+
+\[
+ p^n\frac{n!}{(n+j)!}\frac{A^j}{j!}.
+\]
+
+The shift \(b_n\mapsto b_{n+j}\) has norm at most \(\sqrt{j+1}\) on \(\ell^2(1/n)\), while \(n!/(n+j)!\le1/(j+1)!\). Thus the block norm is bounded by the convergent series
+
+\[
+ \sum_{j\ge1}\frac{A^j\sqrt{j+1}}{j!(j+1)!}.
+\]
+
+For opposite signs, \(n\ge1,m\le-1\), writing \(M=|m|\) gives the rank-one majorant
+
+\[
+ q^n\frac{n!}{(n+M)!}\frac{A^M}{M!}
+ \le q^n\frac{A^M}{(M!)^2}.
+\]
+
+The vector \((q^n)\) belongs to \(\ell^2(1/n)\); the corresponding functional is bounded because \(\sum_{M\ge1}M A^{2M}/(M!)^4<\infty\). The other cross block is identical. The zero column is bounded by \(q^{|n|}\), and the zero row by \(A^{|m|}/(|m|!)^2\), so they are bounded as well. This proves (9) on the dense finite core and then on the whole form space. ∎
+
+Combining Theorems 1--2 gives the exact classification
+
+\[
+ \boxed{\ W\in\mathcal A'\text{ unitary},\quad
+ W\mathcal H_\mu\subset\mathcal H_k
+ \quad\Longleftrightarrow\quad
+ W=e^{i\gamma}T_x,\quad |x|\le k-\mu.\ }
+ \tag{11}
+\]
+
+Thus the algebra and the factorial form norms together recover the geometric travel distance. The equality case corresponds to the limiting tangent geometry; strictly contained holes have \(|x|<k-\mu\).
+
+\subsection{5. Oversized translations give infinite comparison index}
+For \(|x|<k\), the form
+
+\[
+ D_x[v]=\langle Q(\mu)v,v\rangle
+               -\langle Q(k)T_xv,T_xv\rangle
+ \tag{12}
+\]
+
+is defined on every finite sequence. If
+
+\[
+                       k-\mu<|x|<k,
+\]
+
+then
+
+\[
+                         n_+(D_x|_{\mathcal D})=\infty.
+ \tag{13}
+\]
+
+\textbf{Proof.} Regard \(T_x\) on \(\mathcal D\) as an operator from \(\mathcal H_\mu\) to \(\mathcal H_k\), using the positive norms \(c_t-Q(t)\). It is closable: convergence in either form norm implies convergence in \(\ell^2\), where \(T_x\) is bounded. Its closure is unbounded, since a bounded extension would contradict Theorem 2. The positive self-adjoint operator \(T_x^*T_x\), now formed between these two Hilbert spaces, therefore has an infinite-dimensional spectral subspace above every fixed finite bound. Otherwise its high spectral part would act on a finite-dimensional space and be bounded.
+
+It follows that \(\|T_xv\|_{\mathcal H_k}^2-M\|v\|_{\mathcal H_\mu}^2\) has infinite positive index for every \(M\). The finite sequences are a graph core for the closure, so every finite-dimensional strictly positive subspace can be approximated by finite sequences with positivity preserved. Finally,
+
+\[
+ D_x[v]=\|T_xv\|_{\mathcal H_k}^2
+        -\|v\|_{\mathcal H_\mu}^2
+        +(c_\mu-c_k)\|v\|_{\ell^2}^2.
+\]
+
+The last term is bounded relative to the source form norm. Choosing \(M\) large enough proves (13). ∎
+
+Consequently, within the whole-core unitary intersection argument, the only finite common-unitary ceilings for \(\Gamma_{\mathcal A}\) come from translations with \(|x|\le k-\mu\), precisely the geometric range. The earlier convolution ceiling from the angular shifts \(U^s\) is unavailable because \(U^s\) does not commute with the full algebra.
+
+\subsection{6. Full matrix-density dual and its caveat}
+The finite-dimensional strict-separation argument in the preceding report extends without change when its Toeplitz threshold space is replaced by compressions of \(\mathcal A\). In Fourier indices the annihilation constraints become \textbf{both}
+
+\[
+ \sum_m X_{m,m+j}=\sum_m Y_{m,m+j},
+ \qquad
+ \sum_m(-1)^mX_{m,j-m}
+       =\sum_m(-1)^mY_{m,j-m}
+ \quad\text{for every }j,
+ \tag{14}
+\]
+
+with the two positive-semidefinite matrices embedded in their proposed outer and inner subspaces as in that argument. These are the Toeplitz diagonal sums and the twisted Hankel anti-diagonal sums. Equivalently, the two ensembles have equal two-by-two pointwise density matrices on the two branches of \(\sin\theta\). Their trace inequality is the same one from the previous report, with this stronger matching condition.
+
+The first set of constraints alone matched scalar angular densities. The second set additionally matches the coherence between the two reflected branches. This is the precise dual information retained by the larger algebra. No uniform Bessel trace inequality under these conditions is established here.
+
+There is an essential scope restriction. For rank-one fibre densities, equality can mean \(w(\theta)=u(\sin\theta)v(\theta)\), with unimodular \(u\). The multiplier need not map the whole core or the whole form space. For instance,
+
+\[
+ u(s)=\frac{s-ia}{s+ia},\qquad a>0,
+\]
+
+is a nonconstant rational central unitary. Its complex poles prevent \(ue_0\) from satisfying the factorial coefficient condition, but they cancel when it multiplies \(v(\theta)=(\sin\theta+ia)h(\theta)\) with a finite Laurent polynomial \(h\). Such finite-codimension subcore comparisons may incur a dimension penalty and are not covered or ruled out by Theorem 1. Therefore the classification is not an exhaustion of every possible dual obstruction or every meromorphic comparison argument.
+
+\subsection{7. Result and limits}
+The new structural results are (11), the sharp inclusive form-domain mapping criterion, and (13), the infinite index of oversized translations. They show why passing from convolutions to the full translation commutant is a material change: the artificial unpenalized whole-core shift obstruction disappears, and the genuine distance constraint reappears automatically in the form norms.
+
+They do not supply a construction of a threshold attaining the Pólya-required gain. The exact finite-dimensional dual (14) identifies a concrete remaining problem involving matched two-component densities. A minimax equality between the optimized gain and the worst physical translation index has not been proved and is not assumed.
+
+No numerical experiment or certificate is claimed in this investigation. The only external special-function inputs are the fixed-argument large-order asymptotics and integral representation used above; the classification, weighted matrix bounds, and index argument are written out. The primary model independently supplied and checked key portions of the inclusive mapping and closure arguments during development. A second model checked the weighted Schur bounds as stated in the discussion. No full independent review of the source is claimed here.
+
+\par\smallskip\begingroup\small\raggedright
+\textbf{Status at the time.} full-commutant description, whole-core central-unitary rigidity, sharp form-map criterion (11), oversized-translation infinite index (13), and finite matrix-density dual constraints (14) proved internally. Uniform threshold construction and full eccentric Pólya remain open.
+\par \textbf{Limit.} the angular-shift ceiling does not extend to the larger algebra; oversized translations cannot furnish a finite whole-core index ceiling. Finite-codimension rational multipliers are explicitly not ruled out.
+\par \textbf{Evidence.} none. No effective rank cutoff or uniformly successful threshold formula is supplied.
+\par \textbf{Evidence.} Laurent growth and zero-free factorization, harmonic Fourier classification, exact weighted row/column sums, backward and cross-sector bounds, endpoint necessity, closability and infinite positive index, and Fourier dual constraints. No formal verification, full independent source audit, or proof of a minimax equality.
+\par\endgroup
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-10-15-eccentric-short-proof-mobius.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-4}{}
+\section*{4\quad A sharp Hardy-sector metric and an obstruction to coupling it}
+{\small\textit{2026-10-15}\quad\href{2026-10-15-eccentric-short-proof-mobius/}{Scripts and evidence}}\par
+
+\section{A sharp Hardy-sector metric and an obstruction to coupling it}
+Prepared 15 October 2026.
+
+The all-parameter Dirichlet Pólya inequality for eccentric circular annuli remains \textbf{open in this investigation}. This report tests a different extension of the short scalar ODE proof: recover its exact half-unit shift by changing the angular Hilbert norm in the rigid homothetic-circle Dirac system. One sector admits an explicit positive metric with exactly that shift, commuting with its mass multiplier. The same metric cannot control the adjoint sector, and no replacement time-independent block-diagonal metric can do both while conserving the mass coupling. These are operator identities and a complete obstruction for the stated class of metrics, not a Pólya counterexample.
+
+\subsection{1. Exact input and notation}
+Consider
+
+\[
+\Omega=B(0,1)\setminus\overline{B(d,r)},\qquad
+0<r<1,\quad 0<d<1-r,\qquad p=\frac d{1-r}\in(0,1).
+\]
+
+The complete homothetic-circle derivation is in the geometric investigation. With
+
+\[
+x(t,\phi)=p+e^t(e^{i\phi}-p),\qquad \log r<t<0,
+\qquad J(\phi)=1-p\cos\phi,
+\]
+
+the antiperiodic Helmholtz spinor satisfies
+
+\[
+\partial_t\binom fg=
+\begin{pmatrix}
+D-pA_{e^{-i\phi}}&ik e^tM_J\\
+ik e^tM_J&-D+pA_{e^{i\phi}}
+\end{pmatrix}\binom fg,
+\quad D=-i\partial_\phi,\quad A_b=(bD+Db)/2.
+\]
+
+The physical condition is \(f=0\) at both radial endpoints. The system is an elliptic boundary formulation; no arbitrary-data evolution on the full angular space is assumed. Its diagonal blocks preserve the positive and negative half-integer Hardy sectors. Multiplication by \(J\) couples the sectors through an angular rank-one block, which has infinite rank after including the radial variable. That coupling is retained as an unresolved issue throughout this report.
+
+Identify the positive sector with \(\ell^2(\mathbb N_0)\), using \(e_n=e^{i(n+1/2)\phi}/\sqrt{2\pi}\). Let \(Se_n=e_{n+1}\) and \(Ne_n=ne_n\). The positive-sector compressions are
+
+\[
+A=N+\frac12-pS^*N,
+\qquad B=I-\frac p2(S+S^*).
+\tag{1}
+\]
+
+The corresponding two spinor diagonal blocks are \(A\) and \(-A^*\). In particular, the opposite signs do not turn them into two copies of the same nonnormal operator. The formulas below concern this exact pair. They do not justify dropping the cross-Hardy coupling from the physical problem.
+
+\subsection{2. The sharp half-unit is recoverable in one sector}
+Define
+
+\[
+T=(1+p^2)I-p(S+S^*)=(I-pS^*)(I-pS),
+\qquad Q=T^{-1}.
+\tag{2}
+\]
+
+Since \((1-p)^2I\le T\le(1+p)^2I\), the operator \(Q\) is bounded, strictly positive and boundedly invertible. Moreover,
+
+\[
+T=2B-(1-p^2)I,
+\]
+
+so \(Q\) commutes with \(B\). Its entries are explicit:
+
+\[
+Q_{nm}=\sum_{\ell=0}^{\min(n,m)}p^{n+m-2\ell}
+=\frac{p^{|n-m|}-p^{n+m+2}}{1-p^2}.
+\tag{3}
+\]
+
+Write \(A_0=A-1/2=(I-pS^*)N\). Then, initially on finite sequences,
+
+\[
+QA_0+A_0^*Q
+=(I-pS)^{-1}N+N(I-pS^*)^{-1}.
+\tag{4}
+\]
+
+The matrix on the right has entries
+
+\[
+K_{nm}=\min(n,m)p^{|n-m|}+n\delta_{nm}.
+\tag{5}
+\]
+
+It is positive semidefinite. Indeed, \(\min(n,m)\) is a Gram matrix, \(p^{|n-m|}\) is the Gram matrix of the Fourier monomials for the positive Poisson measure, and their entrywise product is positive semidefinite; the extra diagonal term is positive. Equivalently, one may apply the Gram representation to each finite principal submatrix. Exponential decay in (3) shows that \(Q\) preserves \(\operatorname{Dom}N\), so the form identity extends there.
+
+Consequently,
+
+\[
+QA+A^*Q\ge Q.
+\tag{6}
+\]
+
+Thus the sharp half-unit lower bound for the numerical range of \(A\) is restored in the \(Q\)-norm, without altering the self-adjointness of \(B\) in that norm. The bound is sharp because \(Ae_0=e_0/2\). This differs from the earlier scalar-growth and drift-removal attempts: the metric is a nonlocal angular operator using the exact Hardy shift relation.
+
+\subsection{3. No positive metric gives the same shift to both adjoint sectors}
+The following obstruction does not depend on the particular choice (2).
+
+\textbf{Proposition.} For \(0<p<1\), there is no bounded strictly positive operator \(Q\) with bounded inverse such that both
+
+\[
+QA+A^*Q\ge Q,
+\qquad QA^*+AQ\ge Q
+\tag{7}
+\]
+
+hold as quadratic forms on \(\operatorname{Dom}N\).
+
+\textbf{Proof.} The threshold eigenspaces are
+
+\[
+\ker A_0=\operatorname{span}\{e_0\},
+\qquad
+\ker A_0^*=\operatorname{span}\{v\},
+\qquad v=(1,p,p^2,\ldots).
+\tag{8}
+\]
+
+The first identity follows from invertibility of \(I-pS^*\). For the second, \(N(I-pS)v=Ne_0=0\), and the same recurrence proves uniqueness. Both vectors lie in the operator domains.
+
+If the first form in (7) is nonnegative after subtracting \(Q\), its value at \(e_0\) is zero. Polarizing its value at \(e_0+\varepsilon u\) forces \(Qe_0\) into \(\ker A_0^*\). The second inequality similarly forces \(Qv\) into \(\ker A_0\). Hence
+
+\[
+Qe_0=cv,\qquad Qv=de_0
+\]
+
+with \(c,d>0\). Self-adjointness gives
+
+\[
+d=c\|v\|^2=\frac c{1-p^2}>c.
+\]
+
+Cauchy--Schwarz for the positive inner product induced by \(Q\), however, gives
+
+\[
+d^2=|\langle Qv,e_0\rangle|^2
+\le\langle Qv,v\rangle\langle Qe_0,e_0\rangle=dc,
+\]
+
+and hence \(d\le c\), a contradiction. The polarization argument also supplies the needed adjoint-domain membership; it does not presume that an arbitrary candidate \(Q\) preserves \(\operatorname{Dom}N\). ∎
+
+The obstruction comes from the nonorthogonal right and left threshold eigenvectors. It vanishes at \(p=0\), when \(A=N+1/2=A^*\).
+
+\subsection{4. Allowing separate component metrics does not repair this class}
+Let \(Q_f,Q_g\) be bounded positive invertible angular metrics, and consider the block-diagonal spinor metric \(G=\operatorname{diag}(Q_f,Q_g)\). Require the real-frequency mass term
+
+\[
+ik e^t C,\qquad C=\begin{pmatrix}0&B\\B&0\end{pmatrix},
+\]
+
+to be skew-adjoint in this metric. Equivalently \(GC=CG\), which gives
+
+\[
+Q_fB=BQ_g,\qquad Q_gB=BQ_f.
+\]
+
+Thus \(Q_fB^2=B^2Q_f\). Since \(B\ge(1-p)I>0\), functional calculus gives commutation with \(B\), and therefore \(Q_f=Q_g\). Restoring the half-unit to both the growing angular block and the adjoint decaying block then requires (7), which is impossible.
+
+This is a no-go theorem only for time-independent block-diagonal positive angular metrics that conserve the mass coupling and impose the separate sharp half-unit bounds. It does not exclude a metric coupling spinor components or Hardy sectors, a time-dependent metric with a controlled derivative, or a different characteristic family that never asks for (7). No contractive determinant with the required area coefficient has been constructed here.
+
+\subsection{5. Off-diagonal metrics and the actual rank-one coupling}
+There is a stronger obstruction for a precisely specified full-space threshold condition. It retains the angular rank-one coupling rather than treating its angular rank as a bound on the radial spectral shift.
+
+Identify the negative Hardy sector with another copy of \(\ell^2(\mathbb N_0)\), with modes \(e^{-i(n+1/2)\phi}\). Group the growing and decaying components as \(x=(f_+,g_-)\), \(y=(g_+,f_-)\). The exact equations are
+
+\[
+x'=(A\otimes I+ihC\otimes\sigma_x)x+ihB\otimes I\,y,
+\qquad
+y'=ihB\otimes I\,x+(-A^*\otimes I+ihC\otimes\sigma_x)y,
+\]
+
+where \(h=ke^t\) and \(C=-pP_0/2\), with \(P_0\) the projection onto \(e_0\). Diagonalizing the internal \(\sigma_x\) gives two systems whose mass operators on the growing/decaying pair are
+
+\[
+M_\varepsilon=\begin{pmatrix}\varepsilon C&B\\B&\varepsilon C\end{pmatrix},
+\qquad\varepsilon\in\{1,-1\}.
+\]
+
+The original Dirichlet endpoints can couple these two systems, so their decoupling is not being used for physical eigenvalue counting.
+
+Put \(\mathcal D_0=\operatorname{diag}(A_0,A_0^*)\). This is the \textbf{unsigned} pair of angular generators: its positivity would recover the separate half-unit thresholds in a coupled angular norm. It is not the actual signed generator \(\operatorname{diag}(A,-A^*)\).
+
+\textbf{Proposition.} There is no bounded positive invertible metric \(G\), including off-diagonal component blocks, satisfying both
+
+\[
+[G,M_\varepsilon]=0,
+\qquad G\mathcal D_0+\mathcal D_0^*G\ge0.
+\tag{9}
+\]
+
+\textbf{Proof.} Write \(J=\begin{psmallmatrix}0&I\\I&0\end{psmallmatrix}\). The operators \(B+C\) and \(B-C\) are strictly positive. For example,
+
+\[
+2I-S-S^*-P_0=(I-S)(I-S^*)\ge0,
+\]
+
+so \(B+C\ge(1-p)I\); the same lower bound for \(B-C\) follows from \(S+S^*\le2I\). Consequently \(J=\operatorname{sign}(M_\varepsilon)\). Commutation in (9) implies \([G,J]=0\).
+
+The threshold kernel is
+
+\[
+\mathcal K=\ker\mathcal D_0
+=\operatorname{span}\{(e_0,0),(0,v)\},
+\qquad\ker\mathcal D_0^*=J\mathcal K.
+\]
+
+Positivity in (9), polarized at vectors in \(\mathcal K\), implies \(G\mathcal K\subset J\mathcal K\). Thus \(T=JG\) is self-adjoint, commutes with \(M_\varepsilon\) and \(J\), and preserves \(\mathcal K\). Write
+
+\[
+T=\begin{pmatrix}Q&R\\R&Q\end{pmatrix},\qquad Q=Q^*,\quad R=R^*.
+\]
+
+Kernel invariance gives
+
+\[
+Qe_0=ae_0,\quad Qv=dv,\quad Re_0=bv,\quad Rv=ce_0.
+\]
+
+Since \(\langle e_0,v\rangle=1\), self-adjointness of \(Q\) gives \(d=a\). Also \([Q,P_0]=0\), and hence \([Q,C]=0\). The diagonal block of \([T,M_\varepsilon]=0\) therefore gives \([R,B]=0\).
+
+The vector \(e_0\) is cyclic for the Jacobi operator \(B\). The explicit operator \(Q_*=[2B-(1-p^2)I]^{-1}\) from (2) commutes with \(B\) and satisfies \(Q_*e_0=v\). Thus \(Re_0=bv\) and commutation force \(R=bQ_*\). But every entry of \(Q_*\) is positive by (3), so the first nonzero-index component of \(Q_*v\) is positive. The condition \(Rv=ce_0\) therefore forces \(b=0\), hence \(R=0\). The other commutation block now gives \([Q,B]=0\); cyclicity and \(Qe_0=ae_0\) force \(Q=aI\). It follows that \(G=aJ\), which is never positive invertible. ∎
+
+The conclusion is broader than Section 4 but still has a specific scope: static positive metrics conserving the full mass coupling cannot make the unsigned angular pair accretive at the exact half-unit threshold. A successful coupled energy need not require that unsigned accretivity condition. The proposition therefore does not exclude all static metrics, all characteristic functions, or the physical Pólya theorem.
+
+\subsection{6. Next test}
+The explicit one-sector metric (2) is useful enough to retain. A genuinely different next test must avoid the unsigned-angular accretivity requirement (9), for example through a characteristic family built from the signed elliptic boundary problem with a controlled time-dependent metric. The test must produce a finite area normalization and a valid two-ended Dirichlet resonance comparison; positivity of an unrenormalized scattering generator is already known to have infinite trace. Merely reusing the one-sector estimate twice, including in an off-diagonal static metric satisfying (9), is now ruled out.
+
+\subsection{7. Phase-density tests for the thin transition regime}
+This separate bounded test concerns a nonnegative probability density \(w\) on the common phase circle \([0,1]\), with mean \(\mu=\int_0^1\alpha w(\alpha)\,d\alpha\). The nonoscillatory linear coefficient in its averaged common-phase count is \(3/2-2\mu\). A negative coefficient therefore requires \(\mu>3/4\). These optimization statements are exact and do not assume a Bessel asymptotic expansion.
+
+\subsubsection{Low Fourier degree cannot supply the desired coefficient}
+For degree one, write \(w=1+a\cos(2\pi\alpha)+b\sin(2\pi\alpha)\). Nonnegativity is equivalent to \(a^2+b^2\le1\), and
+
+\[
+\mu=\frac12-\frac b{2\pi}\le\frac12+\frac1{2\pi}<\frac34.
+\]
+
+For degree at most two, Fejér--Riesz factorization writes \(w=|a_0+a_1e^{2\pi i\alpha}+a_2e^{4\pi i\alpha}|^2\), with \(\sum|a_j|^2=1\). The mean is the Rayleigh quotient of the Hermitian Toeplitz matrix with diagonal \(1/2\) and off-diagonal entries \(1/(2\pi i(j-k))\), up to the harmless transpose determined by the Fourier convention. Its eigenvalues are
+
+\[
+\frac12,\qquad \frac12\pm\frac3{4\pi}.
+\]
+
+Thus even without a cancellation constraint,
+
+\[
+\mu\le\frac12+\frac3{4\pi}<\frac34.
+\tag{10}
+\]
+
+For degree at most three with Fourier coefficient \(\widehat w(2)=0\), there is a stronger exact bound:
+
+\[
+\mu\le\frac12+\frac{\sqrt6}{4\pi}<\frac34.
+\tag{11}
+\]
+
+Indeed, only the first and third harmonics remain. Averaging under \(\alpha\mapsto1/2-\alpha\pmod1\) removes their cosine terms, preserves nonnegativity and preserves the mean. Write the resulting density as \(1-a\sin\theta-c\sin3\theta\), \(\theta=2\pi\alpha\). Half-period antisymmetry implies \(|a\sin\theta+c\sin3\theta|\le1\). Choosing \(\sin\theta=\sqrt{2/3}\) gives \(\sin3\theta=(1/3)\sin\theta\), and hence \(a+c/3\le\sqrt{3/2}\). This proves (11). Equality is attained by
+
+\[
+w(\alpha)=1-\left(\frac{3\sqrt6}{4}\sin\theta
+-\frac{3\sqrt6}{8}\sin^3\theta\right).
+\]
+
+The polynomial in parentheses has absolute value at most one: its interior extrema occur at \(\sin^2\theta=2/3\), where its value is \(\pm1\), and its endpoint values have smaller absolute value.
+
+More generally, if every nonconstant even harmonic vanishes, then \(w(\alpha)+w(\alpha+1/2)=2\). Direct integration gives
+
+\[
+\mu=\frac34-\frac12\int_0^{1/2}w(\alpha)\,d\alpha\le\frac34.
+\tag{12}
+\]
+
+For a nonzero finite trigonometric polynomial the inequality is strict. Thus eliminating all even harmonics cannot produce the required negative coefficient.
+
+\subsubsection{Conditional obstruction to eliminating every leading stationary term}
+Here the scope changes: the following is an algebraic consequence \textbf{conditional on} a justified leading stationary-phase expansion, not a new proof of that expansion. In the Debye/Poisson picture, harmonic \(n\ge2\) has nonzero regular-polygon contributions with frequencies
+
+\[
+\omega_{n,j}=2n\sin(\pi j/n),\qquad
+1\le j\le\lfloor n/2\rfloor.
+\]
+
+For even \(n\), the maximal frequency \(2n\) is the diameter endpoint contribution. For odd \(n\), it is \(2n\cos(\pi/(2n))\). The maximum for harmonic \(n\) exceeds every frequency in the smaller harmonics: in the odd case \(2n\cos(\pi/(2n))>2(n-1)\), and the even case is immediate.
+
+Therefore the largest nonzero harmonic of a fixed finite Fourier density has a unique highest oscillatory frequency. Its nonzero square-root term cannot cancel against lower harmonics. Descending induction shows that eliminating all such leading terms forces every coefficient with \(|n|\ge2\) to vanish. The remaining degree-one density cannot have \(\mu>3/4\). Linear independence here is only that of finitely many distinct exponential frequencies; no infinite Fourier or stationary-phase remainder is hidden in the deduction.
+
+This does not exclude a phase density depending on the two radii, infinitely many harmonics with controlled remainders, or useful cancellation in a particular difference of counts. No uniform Bessel expansion is asserted in this subsection.
+
+\subsubsection{A positive construction killing the first two stationary harmonics}
+Cancellation of only the diameter and triangle terms is compatible with a negative linear coefficient once higher harmonics are allowed. Let
+
+\[
+a=\frac{5-\sqrt5}{10},\qquad b=\frac1{\sqrt5},\qquad
+\nu=a\delta_{3/5}+b\delta_{4/5}+a\delta_1.
+\]
+
+Then \(2a+b=1\), \(\int\alpha\,d\nu=4/5\), and direct fifth-root arithmetic gives
+
+\[
+\widehat\nu(2)=\widehat\nu(3)=0.
+\tag{13}
+\]
+
+For example, for the convention with positive exponent, the second coefficient is \(a e^{2\pi i/5}+b e^{6\pi i/5}+a=0\), and the third is its conjugate. Shift all three atoms left by \(\varepsilon\in(0,1/20)\), then convolve with a symmetric smooth probability bump supported in \((-\eta,\eta)\), where \(0<\eta<\varepsilon\). The support stays away from the phase endpoints, so the mean is exactly \(4/5-\varepsilon>3/4\). Both cancellations in (13) survive translation and convolution. This supplies a smooth nonnegative density with negative linear coefficient and zero second and third harmonics.
+
+Higher harmonics survive, so this construction does not reduce the whole remainder below square-root order or close the thin transition window. Its possible value is a smaller rigorously estimated oscillatory constant. No such constant estimate is proved here.
+
+\subsection{8. Bounded review of the new restricted-phase theorem}
+The complete source \nolinkurl{research/eccentric-annuli/2026-12-15-one-hole-phase-estimates.tex} (part~6) was read. No correction was identified in its proof of
+
+\[
+F(x)=4\int_{3/4}^1\mathcal C_\alpha(x)\,d\alpha
+=\frac{x^2}{4}-\frac{x}{4}+O(\sqrt x),
+\]
+
+or its consequence \(N_\Omega(k^2)\le(1-r^2)k^2/4-(1-r)k/4+C(\sqrt k+\sqrt{rk})\).
+
+The checks covered the averaged staircase and Fourier coefficient, the turning-strip constant \(2/(3\sqrt2)<1/2\), the uniform \(O(x^{1/3})\) phase replacement, the trapezoid factor \(1/8\), dyadic second-derivative summation including \(n>x\), the small-\(rk\) endpoint, and the threshold arithmetic \(K=(16C)^2\). The precise Bessel enclosure was checked against \href{https://arxiv.org/html/2402.06956v2}{FLPS Theorem 1.4 and its definitions}; the second-derivative estimate was checked against \href{https://perso.univ-st-etienne.fr/rool6510/robert-2015-indag.pdf}{Robert's primary manuscript}. This was a bounded internal review of the new proof, not a complete audit of the imported common-phase comparison or thin-window theorem. The reviewed source was not edited or compiled by this investigation.
+
+\subsection{9. Certified obstruction to the absolute-amplitude overlap strategy}
+The following result is stronger than an unsuccessful numerical search. It rules out the proposed overlap criterion for every positive phase density when the leading oscillations are bounded by the sum of their absolute amplitudes. It is not an obstruction to signed cancellation between the two radii.
+
+\subsubsection{The exact functional being tested}
+For \(n\ge2\), define
+
+\[
+a_n=\frac{2}{\sqrt\pi\,n^{3/2}}
+\left(\sum_{1\le j<n/2}\sqrt{\sin(\pi j/n)}
++\frac12\mathbf1_{2\mid n}\right).
+\tag{14}
+\]
+
+For a probability measure \(w\) on \([0,1]\), put
+
+\[
+C_{\rm abs}(w)=\sum_{n\ge2}a_n|\widehat w(n)|\in[0,\infty],
+\qquad b(w)=2\int_0^1\alpha\,dw(\alpha)-\frac32.
+\tag{15}
+\]
+
+The stationary-phase motivation for (14) can be derived directly from the action \(G_x\). For positive harmonic \(n\), the interior Poisson stationary point indexed by \(j<n/2\) has frequency \(2n\sin(\pi j/n)\) and magnitude \(2\sqrt{\pi x\sin(\pi j/n)/n}\). For even \(n\), the endpoint diameter has half that stationary-phase magnitude, namely \(\sqrt{\pi x/n}\). The staircase primitive multiplies harmonic \(n\) by \(\widehat w(n)/(2\pi i n)\), and including its conjugate gives exactly (14). The first harmonic has no nondegenerate stationary point and is not included in this leading square-root budget.
+
+These are the proposed leading amplitudes; this report does not prove a uniform Bessel expansion permitting an infinite sum of them. The inequality below is an unconditional statement about the explicitly defined functional (15), so that asymptotic gap does not affect the no-go calculation.
+
+\subsubsection{Universal lower bound}
+\textbf{Computer-assisted proposition.} Every probability measure \(w\) on \([0,1]\) satisfies
+
+\[
+C_{\rm abs}(w)>\frac12b(w)+\frac1{100}.
+\tag{16}
+\]
+
+Here is the complete reduction to the retained finite certificate. Let
+
+\[
+f(\alpha)=10^{-6}\sum_{n=2}^{10}
+\bigl(c_n\cos(2\pi n\alpha)+s_n\sin(2\pi n\alpha)\bigr),
+\]
+
+where the exact integer coefficients are
+
+\begin{longtable}{@{}rrr@{}}
+\toprule
+\(n\) & \(c_n\) & \(s_n\)\tabularnewline
+\midrule
+\endhead
+2 & -91875 & -176940\tabularnewline
+3 & 5143 & -164608\tabularnewline
+4 & 124185 & -142514\tabularnewline
+5 & 121529 & 11173\tabularnewline
+6 & 39542 & 61134\tabularnewline
+7 & -83535 & -11029\tabularnewline
+8 & 68559 & -128390\tabularnewline
+9 & 101773 & 60355\tabularnewline
+10 & -19606 & 33940\tabularnewline
+\bottomrule
+\end{longtable}
+
+The certificate verifies both
+
+\[
+10^{-6}\sqrt{c_n^2+s_n^2}<a_n\quad(2\le n\le10)
+\]
+
+and
+
+\[
+f(\alpha)-\frac12(2\alpha-3/2)>\frac1{100}
+\qquad(0\le\alpha\le1).
+\tag{17}
+\]
+
+Integrating (17) and using the nine amplitude bounds gives
+
+\[
+\frac12b(w)+\frac1{100}
+<\int f\,dw
+\le\sum_{n=2}^{10}a_n|\widehat w(n)|
+\le C_{\rm abs}(w),
+\]
+
+which proves (16). There is no discretization assumption on \(w\).
+
+The checker uses Arb at 128-bit precision and evaluates the trigonometric polynomial on all 4096 closed subintervals of \([0,1]\), using rational centers and radii with outward rounding. The smallest certified residual lower endpoint is greater than \(0.01156685\), so the rational margin \(1/100\) is comfortably retained. All nine amplitude inequalities also pass with strictly positive interval margins. This is rigorous finite numerical evidence conditional on the standard Arb arithmetic implementation, not an ordinary floating-point grid test.
+
+The primary model separately read the complete checker and analytic reduction, then replayed the certificate in an isolated temporary output tree. All 4096 interval checks and nine amplitude checks passed again; the fresh receipt matched the saved JSON exactly. That replay left the original receipt unchanged and its temporary files were removed. This checks reproducibility of the finite certificate, not the unproved uniform Bessel expansion discussed above.
+
+\subsubsection{Consequence for the proposed overlap}
+If \(b(w)>0\), then \(b(w)\le1/2\), and (16) gives
+
+\[
+\frac{2C_{\rm abs}(w)}{b(w)}
+>1+\frac{1}{50b(w)}\ge\frac{26}{25}.
+\tag{18}
+\]
+
+For a difference between two nearby large radii, bounding the two leading oscillations separately by \(C_{\rm abs}\sqrt{x}\) leads to the proposed overlap requirement \(2C_{\rm abs}/b<\sqrt{A_0}\), where \(A_0\) is the upper endpoint of the thin-window theorem. Equation (18) rules this out both for \(A_0=1/2\) and for \(A_0=8/9\). In fact this absolute-amplitude strategy cannot reach any \(A_0\le(26/25)^2\).
+
+This does \textbf{not} show that the actual oscillatory difference attains its absolute-amplitude bound. It excludes choosing a better fixed positive phase density while retaining that triangle-inequality estimate. An argument using signs, frequency correlations, a density depending on the radii, or a different thin-window comparison is outside its scope. Full eccentric-annulus Pólya remains open.
+
+\subsubsection{Diagnostic optimization and reproduction}
+Before producing the certificate, a convex optimization represented a nonnegative trigonometric polynomial \(q\) by a positive semidefinite Gram matrix, normalized \(b(q)=1\), and minimized \(C_{\rm abs}(q)\). Its approximate optima for degrees \(3,4,6,10,16\) were respectively
+
+\[
+1.679863,\quad1.396566,\quad1.266732,\quad1.211467,\quad1.196277.
+\]
+
+These floating-point results are diagnostics, not global certificates. The separate dual search produced the rational polynomial above. The certificate, rather than the optimization status or its sampled constraints, proves (16).
+
+Retained files are \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-short-proof-mobius/computations/optimize_phase_weight.py}, \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-short-proof-mobius/computations/phase_weight_optimization.json}, \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-short-proof-mobius/computations/certify_phase_budget_obstruction.py}, and \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-short-proof-mobius/computations/phase_budget_obstruction_certificate.json}. The receipt includes the exact rational candidate, every amplitude enclosure, interval count, precision, and hashes. Reproduction from the project root requires Python with \texttt{python-flint==0.6.0} and assertions enabled:
+
+\begingroup\small\raggedright
+\par \nolinkurl{python3} \nolinkurl{-B} \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-short-proof-mobius/computations/certify_phase_budget_obstruction.py}
+\par\endgroup
+
+The optimizer additionally requires NumPy, SciPy, CVXPY and CLARABEL. The receipt records the exact versions. The certificate uses a separate environment and does not depend on these optimization packages.
+
+\par\smallskip\begingroup\small\raggedright
+\textbf{Status at the time.} all-parameter Pólya target \textbf{open}; one-sector metric identity and the stated metric/low-degree phase obstructions \textbf{proved internally}; universal absolute-amplitude inequality (16) \textbf{proved with a completed finite Arb certificate}.
+\par \textbf{Limit.} simultaneous threshold accretivity for \(A,A^*\) would force a positive metric to exchange their nonorthogonal threshold eigenvectors, contradicting Cauchy--Schwarz; separate component metrics collapse to a common one when the positive mass multiplier remains skew in the evolution. The positive-average absolute-amplitude overlap criterion requires \(2C_{\rm abs}/b<\sqrt{A_0}\), whereas the certified inequality gives \(2C_{\rm abs}/b>26/25\), excluding \(A_0=1/2\) and \(8/9\).
+\par \textbf{Evidence.} retained floating-point convex diagnostics and a completed Arb certificate for the universal absolute-amplitude obstruction (16). No eccentric eigenvalue computation is used. The stationary-phase interpretation of (14) still needs its own uniform asymptotic justification; (16) itself does not.
+\par \textbf{Evidence.} matrix-element derivation, positivity factorization, domains for the threshold vectors, adjoint-kernel computation, metric compatibility algebra, exact low-degree phase-density optimization, bounded review of the restricted-phase theorem, and the 4096-interval/nine-amplitude certificate. No complete Pólya proof, formal verification, or independent human audit.
+\par\endgroup
+\par\clearpage\endgroup
+
+% ==== Part 5: 2026-10-15-eccentric-short-proof-phase.tex ====
+% Merged from: RESULT.md; STATIONARY_PHASE.md; THIN_BLOCKS.md
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-5}{}
+\section*{5\quad Exact-rank common phases: averaging obstruction and diagnostic search}
+{\small\textit{2026-10-15}\quad\href{2026-10-15-eccentric-short-proof-phase/}{Scripts and evidence}}\par
+
+\section{Exact-rank common phases: averaging obstruction and diagnostic search}
+Prepared 15 October 2026.
+
+The all-rank common-phase criterion and eccentric-annulus Pólya remain \textbf{open}. This investigation did not prove or refute that criterion. Its main structural result is an explicit non-Bessel countermodel: the shifted moment of the real angular roots, even together with monotonicity in radius and angular order, does not imply the common-phase criterion. A separate small Bessel certificate rules out uniform phase averaging, and a diagnostic search examines the remaining rank thresholds.
+
+\subsection{The precise target}
+Use the notation and proved boundary comparison of \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-phase-comparison.tex}. For each integer \(j\ge4\), put \[
+ k^2-\mu^2=4j,\qquad r=\mu/k,
+ \qquad 2\sqrt j<k<2(j+1)\sqrt{j/(2j+1)}.
+\] The missing sufficient inequality is \[
+ \inf_{a\in\mathbb R}\{\mathcal C_a(k)-\mathcal C_a(\mu)\}\le j-1.
+ \tag{1}
+\] The upper frequency restriction is the existing radial exclusion \(r<j/(j+1)\). A counterexample to (1) would refute this sufficient route, not give a counterexample eccentric domain.
+
+The complete comparison and its finite-support justification were read, along with the spectral and creative-synthesis reports and the independent phase-comparison audit. In particular, no invertible infinite-dimensional Bessel congruence is used here.
+
+\subsection{The shifted root moment alone does not control common-phase selection}
+Here is a completely explicit \textbf{abstract non-Bessel model}. Let \(z\ge0\) denote continuous angular order. Define \(A(z)\) by affine interpolation through \[
+ (z,A(z))=(0,2),(1,5/4),(2,3/4),(3,1/4),
+\] and set \(A(z)=4^{-(z-3)}/4\) for \(z\ge3\). Define \(L(z)\) by affine interpolation through \[
+ (z,L(z))=(0,5/4),(1,11/10),(5/4,1),(2,3/4),(3,3/5),
+\] and set \(L(z)=(3/5)4^{-(z-3)}\) for \(z\ge3\). Both functions are continuous, positive, strictly decreasing, and tend to zero. Take \[
+ \beta_z(t)=
+ \begin{cases}
+ tA(z),&0\le t\le1,\\
+ A(z)+(t-1)L(z),&t\ge1.
+ \end{cases}
+\] For every \(z\), the phase increases strictly from zero with the radial variable. For every \(t>0\), it decreases strictly with \(z\). Inner and outer endpoints are \(t=1,2\), and their phase difference is \(L(z)\). Corner smoothing, preserving the specified nodal values and monotonicities, is possible but unnecessary for the argument.
+
+The quantization equations \(L(\kappa)=n\), with \(\kappa>0\) and positive integer \(n\), have precisely one solution: \[
+ \kappa=5/4,\qquad n=1.
+\] Consequently the shifted root budget at rank four is strictly satisfied: \[
+ 2\sum_\kappa(\kappa+1/2)=7/2<4.
+ \tag{3}
+\] The corresponding separated angular count is three: \[
+ \sum_{m\in\mathbb Z}\lfloor L(|m|)\rfloor=1+2=3.
+\]
+
+Nevertheless the optimized common-phase count is \textbf{five}. Indeed put \[
+ H(\eta)=\sum_{m\in\mathbb Z}
+ \{\lfloor A(|m|)+L(|m|)+\eta\rfloor
+       -\lfloor A(|m|)+\eta\rfloor\},
+ \qquad 0<\eta<1.
+\] The sum is finite for every such \(\eta\), by geometric decay. Modes \(m=0,\pm1\) contribute at least three. The contribution of the single positive order \(m=2\) equals one on \[
+ (0,1/4)\cup[1/2,1),
+\] and that of positive order \(m=3\) equals one on \[
+ [3/20,3/4).
+\] These two sets cover \((0,1)\), including the intervening endpoints. Multiplicity two therefore forces at least two additional counts: \(H(\eta)\ge5\) for every \(\eta\). At \(\eta=1/3\), orders \(0,\pm1,\pm3\) contribute exactly five, order \(\pm2\) contributes zero, and every order \(|m|\ge4\) contributes zero. Hence \[
+ \boxed{\inf_{0<\eta<1}H(\eta)=5>4,\qquad
+        2\sum_\kappa(\kappa+1/2)=7/2<4.}
+ \tag{4}
+\] This proves that even the weaker area bound for the common-phase minimum cannot follow from the scalar shifted root budget and these monotonicities alone. The phase differences, angular multiplicities, positive geometric tails, and a nonempty set of real angular roots are all retained.
+
+This model is not asserted to arise from the Bessel equation, an exponential-potential Schrödinger equation, or any Euclidean domain. It does not refute eccentric Pólya or the actual Bessel criterion (1). It identifies the missing structure in that proposed deduction: the shifted moment constrains where the phase difference crosses integer levels, but does not constrain the starting phases of the fractional intervals which must be covered by one common choice of \(\eta\).
+
+\subsection{A proved obstruction to ordinary phase averaging}
+Choose continuous phases \[
+ J_m(t)+iY_m(t)=|J_m(t)+iY_m(t)|e^{i\theta_m(t)},\qquad
+ \theta_m(0+)=-\pi/2,
+\] and put \(b_m(t)=\theta_{|m|}(t)/\pi+1/2\). The established identity is \[
+ \mathcal C_a(t)=\sum_{m\in\mathbb Z}\lfloor b_m(t)+\eta\rfloor,
+ \qquad \eta=\tfrac12-\pi^{-1}\arctan a.
+\] Every summand in the difference at \(k>\mu\) is nonnegative. Tonelli's theorem and the elementary identity \(\int_0^1\lfloor s+\eta\rfloor\,d\eta=s\) give \[
+ \int_0^1\sum_m
+ [\lfloor b_m(k)+\eta\rfloor-\lfloor b_m(\mu)+\eta\rfloor]\,d\eta
+ =\sum_m[b_m(k)-b_m(\mu)].
+ \tag{2}
+\] Tonelli justifies the identity with extended real values; the standard fixed-argument large-order Bessel estimates additionally give convergence.
+
+At the exact admissible rank threshold \[
+ j=4,\quad r=63/100<4/5,\quad
+ k^2=160000/6031,\quad \mu^2=63504/6031,
+\] the finite partial sum through \(|m|\le8\) is certified to lie in \[
+ \begin{gathered}(4.95297842803819715319218674663844051490199057195731656,\\4.95297842803819715319218674663844051490199057195731658).\end{gathered}
+\] All omitted differences are strictly positive: for integer \(m\ge9>k\), the first \(J_m\)-zero is greater than \(m\), while \[
+ \theta'_m(t)=\frac{2}{\pi t(J_m(t)^2+Y_m(t)^2)}>0.
+\] Thus the full average in (2) is strictly greater than \(4.95297>j\). The assertion that the common-phase average is bounded by the Weyl term already fails at a higher-rank threshold in the permitted radius range.
+
+This does \textbf{not} refute (1). At the same parameters the exact threshold \(a=1\) gives \[
+ D(k)=5,\quad D(\mu)=1,\quad Q_k(1)=1,\quad Q_\mu(1)=2,
+ \qquad \mathcal C_1(k)-\mathcal C_1(\mu)=3.
+\] The boundary comparison therefore proves the desired rank-four inequality for this example. The distinction is concrete: a suitable common phase works, whereas its uniform average exceeds the area budget.
+
+\nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-short-proof-phase/computations/certify_average_obstruction.py} performs the phase and threshold enclosures at 192-bit Arb precision. Its receipt is \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-short-proof-phase/computations/average_obstruction.json}. Disk counts are imported from the previously audited root-bracket receipt, identified by SHA-256; the present script does not rerun that root certificate. The phase evaluations, signs, and tail cutoff were checked afresh. In particular all finite threshold comparisons are strict, and the adjacent-order Wronskian identity controls the complete omitted tail for \(a=1\).
+
+\subsection{Search at exact rank thresholds}
+\texttt{computations/threshold\_search.py\ -\/-jmax\ 100\ -\/-nk\ 600} examined 391,670 locations at ranks 4 through 100. At each rank it combined 600 evenly spaced frequencies with points on both sides of every outer-disk pole and every inner-disk pole along \(k^2-\mu^2=4j\). Ordinary disk subtraction left 156,523 locations for a phase test. None produced a candidate obstruction to (1).
+
+The diagnostic maximizes the finite phase gain after sorting the ratios \(Y_m/J_m\), retaining angular multiplicities. For orders \(m>k\), \(q_m(\mu)<q_m(k)\), so paired omitted orders contribute a nonpositive amount to \(Q_\mu(a)-Q_k(a)\). Consequently the finite maximum gain is an upper bound on the full maximum gain. A detected failure would therefore be a useful candidate for rigorous finite-order certification. Conversely, absence of such failures proves nothing: this run does not certify all special-function signs, test a continuum, establish the maximizing threshold's tail in every successful case, or cover unbounded ranks.
+
+The script, parameters, total per-rank sample counts, and the first tight examples are retained in \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-short-proof-phase/computations/threshold_search.json}. SciPy's floating-point values and floating-point versions of imported root brackets were used only in this diagnostic.
+
+\subsection{Thin-scale geometric narrowing}
+The complete analytic derivation is in \protect\hyperlink{p5-f-thin-blocks-md}{thin blocks}. For \(T_0h^{-2}\le k\le T_1h^{-2}\), the portion whose hole-centered radial width is at most \(\varepsilon=h^{7/4}\) can be separated by Neumann cuts at a uniform \(o(k)\) spectral cost, even as the hole approaches contact. In fact its angular length is \(O(\sqrt{\varepsilon/h})\), and the exact mixed-rectangle comparison gives \[
+ N_{\rm narrow}(k^2)
+ \le C\varepsilon^{3/2}h^{-1/2}k^2+C\varepsilon k
+ =O(kh^{1/8})=o(k).
+\] Its area Weyl term is also \(o(k)\). On the complement, width is at least \(h^{7/4}\gg k^{-1}\), and physical Dirichlet boundary length is \(4\pi+o(1)\). This removes the vanishing-separation obstacle but does not prove a uniform signed Weyl estimate on that complement.
+
+The same note checks the local block budget. A curved block comparison with total area error \(O(h\ell^2)\) would permit \(h\ll\ell\ll\sqrt h\), making both its area error and the Neumann interface cost \(O(kh/\ell)\) equal \(o(k)\). Ordinary straight-edge envelopes instead cost \(O(\ell^2)\) in area and force \(\ell\ll h\), an incompatible requirement. Crude pointwise curvature metric loss is \(O(h)\) relative and costs order \(k\), not \(o(k)\). The common curvature must therefore be retained in the local spectral estimate.
+
+\par\smallskip\begingroup\small\raggedright
+\textbf{Status at the time.} full theorem and (1) \textbf{open}; deduction from the shifted root moment and monotonicities alone \textbf{refuted} by an explicit non-Bessel model; replacement by uniform phase averaging \textbf{refuted}, including at an admissible Bessel rank-four threshold.
+\par \textbf{Limit.} the abstract model (4) has shifted root cost \(7/2<4\) but common-phase minimum five. Uniform averaging at \(j=4,r=63/100\) gives a value greater than 4.95297 although the required bound is 3 and a suitable individual phase attains 3. The preexisting unrestricted all-energy obstruction remains distinct from this one.
+\par \textbf{Evidence.} no obstruction in the stated finite diagnostic; a fresh Arb certificate for the averaging failure and its contrasting successful phase. No all-rank or continuum certificate was attempted.
+\par \textbf{Evidence.} the abstract model is checked by exact piecewise-affine formulas and phase-interval coverage; fresh interval phase/sign calculations and exact energy/radius arithmetic; imported disk counts checked against the named brackets without rebuilding the catalog; analytic positive-tail and threshold-tail arguments; no Lean build.
+\par\endgroup
+
+\protect\hypertarget{p5-f-stationary-phase-md}{}{}
+
+\emph{Originally \texttt{STATIONARY\_PHASE.md} in the run folder.}
+
+\subsection{The explicit oscillatory coefficient for a weighted common phase}
+15 October 2026.
+
+This is the coefficient calculation for the proposed smoothed common-phase high-frequency estimate. The phase approximation and uniform exponential-sum bounds are stated dependencies; a bound on the coefficient relative to the linear saving is not proved here.
+
+Let \(w\ge0\) be a fixed smooth probability density on \([0,1]\), and use \[
+ \widehat w(n)=\int_0^1w(\alpha)e^{-2\pi in\alpha}\,d\alpha.
+\] If \[
+ f_w(s)=\int_0^1w(\alpha)\lceil s-\alpha\rceil\,d\alpha,
+\] then, writing \(s=N+u\), \(0\le u<1\), \[
+ f_w(s)=N+\int_0^u w(\alpha)\,d\alpha=s+g_w(s).
+\] The periodic continuous function \(g_w\) satisfies \[
+ \widehat g_w(0)=\frac12-\int_0^1\alpha w(\alpha)\,d\alpha,\qquad
+ \widehat g_w(n)=\frac{\widehat w(n)}{2\pi in}\quad(n\ne0).
+ \tag{1}
+\] Its derivative is \(w-1\) almost everywhere.
+
+Put \[
+ G_x(m)=\frac{\sqrt{x^2-m^2}-m\arccos(m/x)}{\pi},
+ \quad 0\le m\le x,
+\] and zero outside this interval. For integer \(n\ge1\), write \[
+ S_n(x)=\sum_{m\in\mathbb Z,\ |m|\le x}
+             e^{2\pi inG_x(|m|)}.
+\] Only this finite action sum is used; extending its exponential summand as one to all angular orders would be incorrect.
+
+\subsubsection{The stationary points}
+On the positive half-axis, the \(l\)-th Poisson phase is \[
+ \Phi_{n,l}(m)=2\pi nG_x(m)+2\pi lm.
+\] It has a stationary point precisely when \[
+ \arccos(m/x)=\pi l/n.
+\] For \(1\le l<n/2\), this point is interior: \[
+ m_l=x\cos(\pi l/n),\qquad
+ \Phi_{n,l}(m_l)=2nx\sin(\pi l/n),\qquad
+ \Phi_{n,l}''(m_l)=\frac{2n}{x\sin(\pi l/n)}.
+\] The Gaussian stationary-phase amplitude is therefore \[
+ e^{i\pi/4}
+ \sqrt{\frac{\pi x}{n}}\sqrt{\sin(\pi l/n)}.
+\] When \(n\) is even, \(l=n/2\) gives an endpoint stationary point at \(m=0\). Its amplitude is one half of the corresponding Gaussian. The endpoint \(m=x\), corresponding to \(l=0\), has the different \((x-m)^{3/2}\) phase scale and contributes \(O_n(x^{1/3})\), not an order-\(\sqrt x\) term.
+
+Consequently the fixed-\(n\) expansion, doubling positive angular orders, is \[
+ \begin{aligned}
+ S_n(x)=2e^{i\pi/4}\sqrt{\frac{\pi x}{n}}\biggl[
+ &\sum_{1\le l<n/2}\sqrt{\sin(\pi l/n)}
+       e^{2inx\sin(\pi l/n)}\\
+ &+\frac12{\bf1}_{2\mid n}e^{2inx}\biggr]+o_n(\sqrt x).
+ \end{aligned}
+ \tag{2}
+\] The special treatment of the \(m=0\) summand in the full angular sum changes only an \(O(1)\) term. In particular, \(n=1\) has no order-\(\sqrt x\) contribution.
+
+\subsubsection{Coefficient after smoothing}
+Suppose the already identified Bessel-phase replacement is established: \[
+ \sum_m f_w(\beta_m(x))
+ =\sum_{|m|\le x} f_w(G_x(|m|)+1/4)+O_w(x^{1/3}).
+ \tag{3}
+\] The phase tail vanishes because \(\beta_m(x)<1/4\) for \(m\ge x\) when the density is supported in \([1/4,1]\); more generally this tail must be separately bounded or \(w\) must have that support. All intended densities concentrated near the upper endpoint should retain this support condition. Formula (3) is not asserted here for an arbitrary smooth density with mass near zero.
+
+Convex trapezoidal quadrature gives \[
+ 0\le\sum_{m\in\mathbb Z}G_x(|m|)-x^2/4\le1/8.
+\] Combining this with the constant Fourier coefficient in (1) yields the linear saving \[
+ c_w=2\int_0^1\alpha w(\alpha)\,d\alpha-\frac32.
+ \tag{4}
+\] Let \[
+ A_n=\sum_{1\le l<n/2}\sqrt{\sin(\pi l/n)}
+       +\frac12{\bf1}_{2\mid n}.
+\] Using (1)-\/-(2), pairing positive and negative Fourier frequencies, and taking termwise absolute values gives \[
+ \left|F_w(x)-\frac{x^2}{4}+c_wx\right|
+ \le C_w\sqrt x+o_w(\sqrt x),
+ \qquad
+ C_w=\frac2{\sqrt\pi}\sum_{n\ge1}
+       \frac{|\widehat w(n)|A_n}{n^{3/2}}.
+ \tag{5}
+\] Here \(F_w=\sum_m f_w(\beta_m)\), subject to (3). The coefficients multiplying \(|\widehat w(n)|\) at \(n=1,2,3,4\) are respectively \[
+ 0,\qquad \frac1{2\sqrt{2\pi}},\qquad
+ \frac2{\sqrt\pi}\frac{\sqrt{\sin(\pi/3)}}{3^{3/2}},\qquad
+ \frac2{\sqrt\pi}\frac{\sqrt{\sin(\pi/4)}+1/2}{8}.
+\]
+
+For the infinite Fourier sum, a uniform bound \[
+ |S_n(x)|\le C(\sqrt{nx}+\sqrt{x/n}+1)
+\] supplies dominated tail control after multiplication by \(|\widehat w(n)|/n\). For a fixed smooth density on the interval, \(\widehat w(n)=O_w(1/n)\) already makes the required tail summable; periodic smoothness gives still faster decay. One first uses (2) for finitely many \(n\), then takes the Fourier cutoff to infinity. This justifies the \(o_w(\sqrt x)\) term without asserting a fixed-\(n\) remainder uniform in \(n\).
+
+Finally, at \(k=A/h^2\), \(r=1-h\), two endpoint triangle estimates give \[
+ F_w(k)-F_w(rk)
+ \le\frac{(1-r^2)k^2}{4}
+   +\frac{-c_w A+2C_w\sqrt A+o_w(1)}h.
+ \tag{6}
+\] Thus this specific coefficient bound suffices above \[
+ A>(2C_w/c_w)^2,\qquad c_w>0.
+\] To overlap a low-frequency window ending at \(A=1/2\), it would suffice to exhibit an admissible density with \(C_w/c_w<1/(2\sqrt2)\). No such density or impossibility proof is provided here. Formula (5) is a termwise absolute-value bound, so failure to optimize it below that level would not refute an improvement retaining oscillatory cancellations.
+
+\protect\hypertarget{p5-f-thin-blocks-md}{}{}
+
+\emph{Originally \texttt{THIN\_BLOCKS.md} in the run folder.}
+
+\subsection{Thin blocks at the scale \texorpdfstring{\(k\asymp h^{-2}\)}{k comparable to h to the power -2}}
+15 October 2026.
+
+The uniform signed Weyl upper bound has \textbf{not} been proved. There is, however, a rigorous uniform removal of the near-contact region at \(o(k)\) counting cost. This leaves a separated mixed-boundary problem, with separation large compared with the wavelength but tending to zero. The second result below identifies precisely the errors that an admissible local block model must improve.
+
+\subsubsection{1. Uniform removal of the near-contact region}
+Let \(r=1-h\), \(d=ph\), \(0\le p<1\), and \(0<h\le1/4\). In polar coordinates about the inner-circle center, the outer boundary and width are \[
+ R_d(\theta)=-d\cos\theta+\sqrt{1-d^2\sin^2\theta},\qquad
+ w(\theta)=R_d(\theta)-r.
+\] Fix constants \(0<T_0<T_1<\infty\) and suppose \[
+ T_0h^{-2}\le k\le T_1h^{-2}.
+\] Put \(\varepsilon=h^{7/4}\), taking \(h\) small enough that \(\varepsilon<h/2\).
+
+The function \(w\) is even and strictly increasing on \((0,\pi)\) when \(d>0\), as follows directly by differentiation. If \(p<1/2\), then \(w\ge h-d>h/2\), so the region \(w\le\varepsilon\) is empty. If \(p\ge1/2\), use \(\sqrt{1-x}\ge1-x\) and \(\sin^2\theta\le2(1-\cos\theta)\) to obtain \[
+ \begin{aligned}
+ w(\theta)
+ &\ge h-d+d(1-\cos\theta)-d^2\sin^2\theta\\
+ &\ge h(1-p)+d(1-2d)(1-\cos\theta)\\
+ &\ge h(1-p)+\frac h4(1-\cos\theta)\\
+ &\ge h(1-p)+\frac{h\theta^2}{2\pi^2},
+ \qquad |\theta|\le\pi.
+ \end{aligned}
+\] Thus the sublevel set \(I=\{\theta:w(\theta)\le\varepsilon\}\), if nonempty, is an interval with length \[
+ |I|\le2\sqrt2\,\pi\sqrt{\varepsilon/h}.
+ \tag{1}
+\]
+
+Insert Neumann conditions along its two radial ends. On this piece the two actual circular boundaries remain Dirichlet. The zero-extension and metric comparison from the roadmap's complete sector argument place its count below that of a rectangle of width \(\varepsilon\), length \(|I|\), Dirichlet transverse ends and Neumann longitudinal ends, at frequency \[
+ K=k/\sqrt{c_h},\qquad c_h=(1-h)/(1+h).
+\] Counting the rectangle modes and comparing the decreasing transverse summand with its integral gives \[
+ \begin{aligned}
+ N_{\rm narrow}(k^2)
+ &\le \frac{|I|}{\pi}
+   \sum_{n\ge1}\left(K^2-\frac{\pi^2n^2}{\varepsilon^2}\right)_+^{1/2}
+   +\left\lfloor\frac{\varepsilon K}{\pi}\right\rfloor\\
+ &\le \frac{|I|\varepsilon K^2}{4\pi}
+       +\frac{\varepsilon K}{\pi}\\
+ &\le C\varepsilon^{3/2}h^{-1/2}k^2+C\varepsilon k.
+ \end{aligned}
+ \tag{2}
+\] The last summand includes transverse threshold modes, so this is an inclusive counting bound. Constants are independent of \(p\). Since \(\varepsilon=h^{7/4}\), \[
+ \frac{N_{\rm narrow}(k^2)}k
+ \le C T_1 h^{1/8}+C h^{7/4}\longrightarrow0
+ \tag{3}
+\] uniformly in the stated \(k,p\) range.
+
+The area of the removed piece is at most \[
+ (1+h)|I|\varepsilon=O(h^{17/8}),
+\] so its area Weyl term is also \(O(kh^{1/8})=o(k)\). The two removed physical boundary arcs have total length \(O(|I|)=O(h^{3/8})\), while the two added Neumann cuts have total length \(2\varepsilon\).
+
+Consequently one may work on the complementary mixed-boundary region, paying \(o(k)\) in the global upper count. Its width is at least \[
+ h^{7/4},\qquad kh^{7/4}\ge T_0h^{-1/4}\longrightarrow\infty,
+\] and it retains physical Dirichlet boundary length \(4\pi+o(1)\). This is a proved reduction, not a uniform Weyl theorem for that remaining region.
+
+More generally any exponent \(\alpha\in(5/3,2)\), with \(\varepsilon=h^\alpha\), works: the count divided by \(k\) is \(O(h^{(3\alpha-5)/2})\), while \(k\varepsilon\to\infty\).
+
+\subsubsection{2. The local block error budget}
+Let \(\ell\) be the physical longitudinal size of a block. The total Neumann interface length for blocks of width \(O(h)\) is \(O(h/\ell)\). A mixed-boundary count with the usual one-sided endpoint cost would therefore pay \(O(kh/\ell)\). For this to be \(o(k)\), one needs \(\ell\gg h\).
+
+If a geometry-preserving curved block model enlarged the total area by only \(O(h\ell^2)\), its leading counting error at \(k\asymp h^{-2}\) would be \[
+ O(k^2h\ell^2)=O\!\left(k\,\frac{\ell^2}{h}\right).
+\] Thus the simultaneous choices \[
+ h\ll\ell\ll\sqrt h
+\] would work; for example \(\ell=h^{3/4}\) makes both costs \(o(k)\).
+
+Ordinary tangent-line or chord trapezoids do not supply this area estimate. Each physical circle has curvature of order one. Replacing the two curves independently by straight enclosing edges incurs transverse enlargement \(O(\ell^2)\), total area enlargement \(O(\ell^2)\), and counting error \(O(k\ell^2/h^2)\). Making that \(o(k)\) requires \(\ell\ll h\), inconsistent with the interface requirement.
+
+Likewise, the crude pointwise metric comparison after straightening the common curvature has relative error \(O(h)\). Acting on an area of order \(h\), it produces a leading loss \(O(h^2k^2)=O(k)\) at the present scale, with coefficient depending on \(h^2k\). It cannot be absorbed as an \(o(k)\) remainder. An area-preserving principal matrix has determinant one, but that alone does not justify replacing it by a constant matrix: the relevant pointwise domination generally changes the determinant.
+
+The missing local input is therefore a count for curved, variable-width blocks that keeps the actual area and the negative physical-boundary term. Linearizing the width without controlling the common curvature does not produce such an input.
+
+\par\smallskip\begingroup\small\raggedright
+\textbf{Status at the time.} signed remainder \textbf{open}; narrow-region removal \textbf{proved}.
+\par \textbf{Limit.} independent straight-edge envelopes force incompatible mesh scales; crude \(O(h)\) pointwise metric loss remains order \(k\).
+\par \textbf{Evidence.} none; all estimates above are analytic inequalities.
+\par \textbf{Evidence.} exact width derivative and lower bound; complete mixed rectangle count including thresholds; scaling of every discarded area, boundary, and interface contribution.
+\par\endgroup
+\par\clearpage\endgroup
+
+% ==== Part 6: 2026-10-15-eccentric-short-proof-transport.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-6}{}
+\section*{6\quad Eccentric annuli: the angular generator is isospectral but not boundedly diagonalizable}
+{\small\textit{2026-10-15}}\par
+
+\section{Eccentric annuli: the angular generator is isospectral but not boundedly diagonalizable}
+15 October 2026.
+
+The constant-angular homothetic-circle system has an exact semigroup whose eigenvalues and trace do not depend on eccentricity. This is a useful simplification, but it does \textbf{not} transfer the scalar shifted-moment proof to eccentric annuli: its spectral projections grow exponentially with angular order. In particular, the angular generator cannot be made self-adjoint by a bounded invertible change of Hilbert-space coordinates. The calculation below identifies this obstruction explicitly, rather than inferring it from a loss in an energy estimate.
+
+The full eccentric-annulus Pólya inequality remains \textbf{open} in this investigation. No eigenvalue or count comparison for the coupled radial problem is claimed.
+
+\subsection{1. Input and exact Hardy-space realization}
+Normalize the eccentric annulus as
+
+\[
+\Omega=B(0,1)\setminus\overline{B(d,r)},\qquad
+0<r<1,\quad 0\le d<1-r,
+\qquad p=\frac d{1-r}\in[0,1).
+\]
+
+The earlier geometric investigation derives the following system on the homothetic circles \(z(t,\phi)=p+e^t(e^{i\phi}-p)\), \(\log r<t<0\):
+
+\[
+\partial_t\binom f g=
+\begin{pmatrix}
+D-pA_{e^{-i\phi}}&ik e^tM_J\\
+ik e^tM_J&-D+pA_{e^{i\phi}}
+\end{pmatrix}\binom f g,
+\quad
+J=1-p\cos\phi,\quad D=-i\partial_\phi,
+\quad A_b=\frac{bD+Db}{2}.
+\tag{1}
+\]
+
+The components are antiperiodic, and the physical boundary condition is \(f=0\) at both radial endpoints. This is a boundary-solution reformulation, not a claim that (1) has an arbitrary-data evolution on the full angular \(L^2\) space.
+
+On the positive angular sector, use the unitary identification
+
+\[
+e^{i\phi/2}F(e^{i\phi})\longleftrightarrow F\in H^2(\mathbb D),
+\qquad N F=zF'(z).
+\]
+
+If \(S\) denotes multiplication by \(z\) on \(H^2\), then
+
+\[
+L_p:=\left.(D-pA_{e^{-i\phi}})\right|_+
+=N+\frac12-pS^*N,
+\qquad
+(L_pF)(z)=(z-p)F'(z)+\frac12F(z).
+\tag{2}
+\]
+
+The domain is \(\mathcal D(N)\). Indeed, the perturbation \(-pS^*N\) has relative bound \(p<1\), and the coefficient \(z-p\) is bounded above and below in modulus on the boundary circle. Formula (2) also follows directly on monomials from \(A_{e^{-i\phi}}e_{n+1/2}=n e_{n-1/2}\).
+
+\subsection{2. Exact semigroup and its trace}
+For \(s\ge0\), define
+
+\[
+(T_sF)(z)=e^{-s/2}F\bigl(p+e^{-s}(z-p)\bigr).
+\tag{3}
+\]
+
+The affine map in (3) maps the disk into itself. The composition operators are bounded on \(H^2\), uniformly after the factor \(e^{-s/2}\) is removed: the usual subharmonic/Poisson estimate gives
+
+\[
+\|F\circ\varphi_s\|_{H^2}
+\le \sqrt{\frac{1+|\varphi_s(0)|}{1-|\varphi_s(0)|}}\,\|F\|_{H^2}
+\le \sqrt{\frac{1+p}{1-p}}\,\|F\|_{H^2},
+\quad
+\varphi_s(z)=p+e^{-s}(z-p).
+\]
+
+For completeness, the first estimate follows by majorizing \(|F|^2\) with the Poisson integral of its boundary values, composing that harmonic majorant with \(\varphi_s\), taking its angular mean, and bounding the Poisson kernel at \(\varphi_s(0)\). Thus no assertion about arbitrary two-component evolution is involved.
+
+The composition law is \(T_sT_t=T_{s+t}\), and differentiation on polynomials gives the generator \(-L_p\). Strong continuity follows by polynomial approximation and the displayed uniform bound. Therefore \(T_s=e^{-sL_p}\).
+
+For every \(s>0\),
+
+\[
+\rho_s:=\sup_{|z|<1}|\varphi_s(z)|
+=p+(1-p)e^{-s}<1.
+\]
+
+Writing \(\varphi_s=\rho_s\psi_s\), composition factors as \(C_{\psi_s}C_{\rho_s z}\). The second factor is diagonal with summable diagonal \(\rho_s^n\); the first is bounded by the preceding estimate. Hence \(T_s\) is trace class. In the ordinary monomial orthonormal basis, its diagonal entries are \(e^{-s(n+1/2)}\). Consequently
+
+\[
+\boxed{\operatorname{Tr}(e^{-sL_p})
+=\sum_{n=0}^{\infty}e^{-s(n+1/2)}
+=\frac1{2\sinh(s/2)},\qquad s>0.}
+\tag{4}
+\]
+
+In particular, the nonself-adjoint angular semigroup has exactly the same trace as the concentric one. This is a trace statement, not a singular-value comparison.
+
+\subsection{3. Exponentially large spectral projections}
+Equation (2) gives eigenfunctions
+
+\[
+F_n(z)=(z-p)^n,
+\qquad L_pF_n=(n+\tfrac12)F_n.
+\tag{5}
+\]
+
+These are all the eigenvalues: a nonzero analytic solution of \((z-p)F'=(\lambda-1/2)F\) near the interior point \(p\) requires \(\lambda-1/2\) to be a nonnegative integer. There are no generalized eigenvectors at these eigenvalues, as the coefficient of \((z-p)^n\) in \((L_p-n-1/2)F\) is always zero.
+
+The resolvent is compact. One justification is its Laplace representation using (3): for parameters to the left of the spectrum, the integral over \(s\ge\varepsilon\) is compact, while the integral over \(0<s<\varepsilon\) tends to zero in operator norm. Thus the listed eigenvalues are isolated and exhaust the spectrum.
+
+The spectral projection at \(n+1/2\) is
+
+\[
+P_nF=\frac{F^{(n)}(p)}{n!}(z-p)^n.
+\tag{6}
+\]
+
+The coefficient functional is bounded for each fixed \(n\), since \(p\) lies inside the disk. Formula (6) can also be obtained by taking the corresponding Laurent coefficient in the local Taylor expansion of the resolvent equation.
+
+Apply (6) to the unit vector \(F(z)=z^n\). Then
+
+\[
+\begin{aligned}
+\|P_n\|^2
+&\ge\|(z-p)^n\|_{H^2}^2
+=\sum_{j=0}^n\binom nj^2p^{2(n-j)}\\
+&\ge\frac1{n+1}
+\left(\sum_{j=0}^n\binom njp^{n-j}\right)^2
+=\frac{(1+p)^{2n}}{n+1}.
+\end{aligned}
+\tag{7}
+\]
+
+The last inequality is Cauchy--Schwarz. For every \(p>0\), the projection norms therefore grow exponentially.
+
+If a bounded invertible operator conjugated \(L_p\) to a self-adjoint operator, its spectral projections would be bounded by the fixed condition number of that conjugating operator. Equation (7) contradicts this. In particular, the tempting substitution of the eigenvalues \(n+1/2\) for an orthogonal angular lattice cannot justify the contraction or min--max steps of the concentric proof. No equivalent Hilbert norm makes this angular generator self-adjoint.
+
+\subsection{4. The geometric coupling does not become scalar in this eigenbasis}
+The positive-sector compression of \(M_J\) is the positive Toeplitz operator
+
+\[
+\mathcal J_p=I-\frac p2(S+S^*).
+\tag{8}
+\]
+
+Its action on the eigenpolynomials (5) is explicit. Writing \(h_n=(z-p)^n\), one has
+
+\[
+Sh_n=h_{n+1}+ph_n,
+\qquad
+S^*h_n=\sum_{j=0}^{n-1}(-p)^j h_{n-1-j}
+\quad(n\ge1),\qquad S^*h_0=0.
+\]
+
+Thus
+
+\[
+\mathcal J_ph_n
+=\left(1-\frac{p^2}{2}\right)h_n
+-\frac p2h_{n+1}
+-\frac p2\sum_{j=0}^{n-1}(-p)^j h_{n-1-j}.
+\tag{9}
+\]
+
+Diagonalizing the angular differential expression therefore produces a coupling with arbitrarily many lower angular orders. This is an algebraic identity on polynomials; it does not assert that the unbounded change of eigenbasis defines an operator similarity on all of \(H^2\). It also does not replace the separate rank-one cross-sector coefficient of the full system.
+
+The elementary commutator is bounded and can be retained in a future coupled calculation:
+
+\[
+[L_p,\mathcal J_p]
+=-\frac p2(S-S^*)+\frac{p^2}{2}\bigl(I-(S^*)^2\bigr).
+\tag{10}
+\]
+
+Indeed, \([N,S]=S\), \([N,S^*]=-S^*\), \([S^*N,S]=I\), and \([S^*N,S^*]=-(S^*)^2\). The boundedness of (10) does not by itself control the coupled radial spectrum; an estimate using it must retain the boundary conditions and both angular sign sectors.
+
+\subsection{5. The actual rank-one coupling makes a class of moving metrics rigid}
+This calculation tests a specific possible repair: a positive, differentiable metric that is block diagonal between the growing and decaying angular groups, leaves the entire energy-dependent mass coefficient skew-adjoint, and restores the concentric growth/decay thresholds \(\pm1/2\). Such a metric does not exist when \(p>0\), even if it depends on the radial variable. Fully off-diagonal metrics and metrics that allow a non-skew mass term are outside this conclusion.
+
+Identify the negative angular sector with a second copy of \(H^2\), reversing the Fourier indices. Group the components as
+
+\[
+x=(f_+,g_-),\qquad y=(g_+,f_-),
+\qquad h=ke^t,
+\quad C=-\frac p2P_0,
+\quad P_0=|1\rangle\langle1|.
+\]
+
+Then (1) is exactly
+
+\[
+\begin{aligned}
+x'&=(A\otimes I+i h C\otimes\sigma_x)x
+       +i h(B\otimes I)y,\\
+y'&=i h(B\otimes I)x
+       +(-A^*\otimes I+i h C\otimes\sigma_x)y,
+\end{aligned}
+\tag{11}
+\]
+
+where \(A=L_p\), \(B=\mathcal J_p\), and \(\sigma_x=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\). The signs follow from the identities: the original upper diagonal block is \(A\) on positive modes and \(-A^*\) on negative modes; the original lower diagonal block is \(-A^*\) on positive modes and \(A\) on negative modes. The exceptional angular coefficient is \(-pP_0/2\) in both directions.
+
+Let the proposed metric be \(\operatorname{diag}(Q_x(t),Q_y(t))\), with bounded uniformly positive angular operators. Skew-adjointness of the entire \(ih\)-coefficient in (11) is equivalent to
+
+\[
+Q_x(B\otimes I)=(B\otimes I)Q_y,
+\qquad [Q_x,C\otimes\sigma_x]=[Q_y,C\otimes\sigma_x]=0.
+\tag{12}
+\]
+
+Taking the adjoint of the first equality and composing shows that \(Q_x\) commutes with \(B^2\otimes I\). Since \(B\ge(1-p)I>0\), it commutes with \(B\otimes I\), and then \(Q_y=Q_x=:Q\).
+
+The joint commutant of \(B\otimes I\) and \(P_0\otimes\sigma_x\) is
+
+\[
+Q=I\otimes(q_+P_++q_-P_-),
+\tag{13}
+\]
+
+where here \(P_\pm\) denote the two eigenspace projections of the finite matrix \(\sigma_x\), not the angular Hardy projections. To check (13), work in the \(\sigma_x\)-eigenbasis. A diagonal matrix entry commutes with \(B\) and \(P_0\); it maps \(1\) to a scalar multiple of \(1\), and therefore is scalar because \(1\) is cyclic for the Jacobi operator \(B\). An off-diagonal entry \(T\) commutes with \(B\) and satisfies \(P_0T=-TP_0\). Applied to \(1\), this equality first forces its constant coefficient to vanish, then \(T1=0\). Cyclicity again gives \(T=0\). Cyclicity is elementary: the nonzero off-diagonal coefficient \(-p/2\) lets \(B^n1\) generate every monomial inductively.
+
+For a moving metric, the desired threshold inequalities on the uncoupled growing and decaying blocks would be
+
+\[
+Q(A\otimes I)+(A^*\otimes I)Q+Q'\ge Q,
+\qquad
+Q(A^*\otimes I)+(A\otimes I)Q-Q'\ge Q.
+\tag{14}
+\]
+
+They express respectively growth at least \(e^{t/2}\) and decay at least \(e^{-t/2}\) in the changing norm. Substituting (13), each positive scalar weight \(q=q_\pm(t)\) would require
+
+\[
+A+A^*\ge\left(1-\frac{q'}q\right)I,
+\qquad
+A+A^*\ge\left(1+\frac{q'}q\right)I,
+\]
+
+and hence \(A+A^*\ge I\). This fails for every \(p>0\). For the two-mode test vector \(F=1+\varepsilon z\),
+
+\[
+\frac{\langle(A+A^*)F,F\rangle}{\|F\|^2}
+=1+\frac{2\varepsilon^2-2p\varepsilon}{1+\varepsilon^2}<1
+\qquad(0<\varepsilon<p).
+\tag{15}
+\]
+
+Thus radial dependence of a block-diagonal metric cannot repair the half-unit threshold while keeping the actual mass coefficient skew. The rank-one cross-sector term is essential to this rigidity proof: dropping it removes the commutation with \(P_0\), and admits additional one-sided metrics.
+
+\par\smallskip\begingroup\small\raggedright
+\textbf{Status at the time.} \textbf{proved internally} the exact semigroup, eccentricity-independent trace, exponential projection lower bound, coupling formulas, and the restricted moving-metric impossibility result; the full eccentric-annulus Pólya target remains \textbf{open}.
+\par \textbf{Limit.} bounded similarity of the constant angular generator to the concentric diagonal generator; use of its eigenvalues or semigroup trace as if they were a singular-value or quadratic-form comparison. The explicit obstruction is exponential growth of the spectral projections. A positive moving metric block diagonal between growing/decaying groups cannot both preserve skewness of the full mass coefficient and restore the concentric half-unit thresholds: the rank-one coefficient forces angular scalar metrics, contradicted by (15).
+\par \textbf{Evidence.} none; all calculations are exact. No numerical evidence is used to infer a spectral lower bound.
+\par \textbf{Evidence.} direct semigroup differentiation, trace-class factorization, local Taylor/resolvent calculation, projection-norm lower bound, polynomial coupling and commutator identities, full four-component grouping, joint-commutant argument and exact two-mode test. No proof of the coupled resonance count, external human review, Lean build, or numerical experiment.
+\par\endgroup
+\par\clearpage\endgroup
+\end{document}

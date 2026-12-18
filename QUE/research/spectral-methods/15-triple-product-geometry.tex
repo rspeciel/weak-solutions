@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.3em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\one}{\mathbf1}
+\newcommand{\A}{\mathcal A}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\TT}{TT}
+\DeclareMathOperator{\Op}{Op}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\status}[1]{\par\noindent\textbf{Status.} #1\par}
+\title{Geometry encoded by eigenfunction triple products}
+\author{}
+\date{4 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The geometric inputs are the analyticity and sparse-product characterizations,
+the sharp holonomy constant for flat manifolds, and a common-eigenbasis family
+on $\mathbb S^7$. Their statements, recorded proof mechanisms, and associated
+open algebra questions are collected here. These are inputs from the
+Greilhuber--Speciel manuscript, not new proofs verified in this organizational
+pass. The QUE criteria and remaining estimates are treated in Notes 02, 06,
+and 09.
+\end{abstract}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\section{Setting and multiplication data}\label{sec:setting}
+For the manuscript results, $(M,g)$ is a smooth closed connected
+Riemannian manifold of dimension $n\ge2$. Set
+\[
+ \Delta=-\operatorname{div}\nabla\ge0,\qquad P=\sqrt\Delta,
+ \qquad \Delta\phi_j=E_j\phi_j=\mu_j^2\phi_j,
+ \qquad 0=\mu_0<\mu_1\le\cdots .
+\]
+The eigenbasis is orthonormal in $L^2(M,dV)$, $V=\vol(M)$, and
+$\phi_0=V^{-1/2}$. The inner product is linear in its first argument.
+The complex-basis convention is
+\begin{equation}\label{eq:triples}
+ c_{ijk}=\ip{\phi_i\phi_j}{\phi_k}
+ =\int_M\phi_i\phi_j\overline{\phi_k}\dd V,
+ \qquad \phi_i\phi_j=\sum_kc_{ijk}\phi_k.
+\end{equation}
+In a real basis the constants are fully symmetric. Basis changes within
+multiple eigenspaces change the individual constants. Statements about
+the existence of a sparse basis are different from bounds uniform over
+all unit vectors in an eigenspace. Nor does the expansion in
+\eqref{eq:triples} imply that the algebraic span
+$\A(M,g)=\operatorname{span}_{\rm finite}\{\phi_j\}$ is an algebra.
+
+The eigenvalues together with the multiplication tensor determine the
+manifold up to isometry; this is an external reconstruction input
+\cite[Theorem 1]{Schaefer}, with a related formulation in
+\cite[Theorem 1.2]{SchildkrautSpeciel}.
+
+\section{The manuscript: geometry encoded by triple products}\label{sec:manuscript}
+\status{Theorems with proofs in the Greilhuber--Speciel manuscript
+\cite{GS}; accepted inputs for continuation.}
+
+\subsection{Real analyticity and sharp exponential tails}
+Calling $g$ real analytic means that there exists a compatible real-analytic
+atlas in which its coefficients are analytic.
+
+\begin{theorem}[Equivalent analytic conditions]\label{thm:analytic}
+Fix any orthonormal complex eigenbasis. The following are equivalent:
+\begin{enumerate}
+\item $g$ is real analytic.
+\item For every $j$ there are $a_j,C_j>0$ and $b_j\ge0$ such that
+\begin{equation}\label{eq:gap}
+ |c_{jk\ell}|\le C_j(1+\mu_j+\mu_k)^{b_j}
+                  e^{-a_j|\mu_k-\mu_\ell|}\quad(k,\ell\ge0).
+\end{equation}
+\item There are $a,C>0$, $b\ge0$, independent of all three indices, with
+\begin{equation}\label{eq:triangle}
+ |c_{jk\ell}|\le C(1+\mu_j+\mu_k+\mu_\ell)^b e^{-aR_{jk\ell}},
+ \quad R_{jk\ell}=\max\{0,2\max(\mu_j,\mu_k,\mu_\ell)
+                           -\mu_j-\mu_k-\mu_\ell\}.
+\end{equation}
+\item There are $a,C>0$, $b\ge0$ such that
+\begin{equation}\label{eq:producttail}
+ \left(\sum_{\mu_\ell>\mu_j+\mu_k+R}|c_{jk\ell}|^2\right)^{1/2}
+ \le C(1+\mu_j+\mu_k)^b e^{-aR}
+ \qquad(j,k\ge0,\ R\ge0).
+\end{equation}
+\end{enumerate}
+When these hold, \eqref{eq:gap} holds with a common $a_j=a>0$ and
+$b_j=0$ for all $j$, while $C_j$ may depend on $j$. In particular, the
+existence of one basis satisfying the fixed-input exponential-gap
+condition characterizes analyticity; in the analytic case every basis
+satisfies the stated conditions.
+\end{theorem}
+
+An especially useful operator form, for every normalized eigenfunction
+$f$ of frequency $\mu_f$ and fixed sufficiently small $\varepsilon>0$, is
+\begin{equation}\label{eq:analyticmult}
+ \norm{e^{\varepsilon P}M_fe^{-\varepsilon P}}_{2\to2}
+ \le C(1+\mu_f)^A e^{\varepsilon\mu_f}.
+\end{equation}
+This estimate is uniform over normalized vectors in eigenspaces.
+It gives the product tail at the exact sum of input frequencies, up to
+a polynomial prefactor. In particular, if $Pu=ru$, $\norm{u}_2=1$,
+\begin{equation}\label{eq:squareanalytic}
+ \norm{e^{\varepsilon P}(u^2)}_2
+ \le C(1+r)^A e^{2\varepsilon r}.
+\end{equation}
+Thus, for any prescribed fixed polynomial weight, a sufficiently large
+$B$ makes the corresponding weighted tail beyond
+$\mu_m>2r+B\log(2+r)$ smaller than any prescribed negative power of $r$.
+This logarithmic control at the edge, rather than just decay beyond
+$(2+\epsilon)r$, is used in the fourth-moment arguments.
+
+\paragraph{Existing proof mechanism.}
+Set $A_f(t)=e^{itP}M_fe^{-itP}$. Its matrix entries are
+$e^{it(\mu_k-\mu_j)}\ip{f\phi_j}{\phi_k}$ and Egorov gives
+\begin{equation}\label{eq:egorov}
+ \sigma_0(A_f(t))=f\circ\pi\circ G_t.
+\end{equation}
+For each fixed $f\in C^\infty(M)$, the manuscript proves two reusable bridges:
+\begin{enumerate}
+\item If $|\ip{f\phi_j}{\phi_k}|\le
+C(1+\mu_j+\mu_k)^b e^{-a|\mu_j-\mu_k|}$, then $f\circ\gamma$
+extends holomorphically to a common strip $|\operatorname{Im}t|<r_f$,
+bounded independently of the unit-speed geodesic $\gamma$.
+\item If for every input $j$ the product $f\phi_j$ meets at most $N$
+distinct eigenspaces, then $f\circ\gamma$ is a sum of at most $N$
+complex exponentials $e^{i\omega t}$, $\omega\in\R$, on every complete
+unit-speed geodesic.
+\end{enumerate}
+The first bridge uses holomorphic operator families with Sobolev losses,
+quantitative oscillatory tests for the principal symbol, and a
+complex interpolation argument to pass analyticity to the symbol.
+For the second bridge, the $N+1$ vectors $A_f(t_k)\phi_j$ have singular
+Gram matrix. Egorov and the local Weyl law transfer this to singularity
+of every translate matrix of $f\circ\gamma$. Its translation span has
+dimension at most $N$; boundedness forces the translation generator to
+be diagonalizable with purely imaginary eigenvalues.
+
+When all eigenfunctions are analytic along geodesics, the manuscript
+uses the Bochnak--Siciak line-analyticity principle: a smooth function
+on a ball about a point, real analytic on every entire line segment
+through that point within the ball, is analytic in a neighborhood of
+the point \cite{Bochnak,Siciak}. No uniform complex extension is required. Applied in normal
+coordinates, this makes every eigenfunction analytic. A finite
+eigenfunction map with full-rank differential supplies coordinates;
+the eigenfunction equations and further eigenfunctions with independent
+second-order data recover analytic metric coefficients. Conversely,
+holomorphic continuation to a Grauert tube and the Poisson/Hardy-space
+description of its boundary \cite[Theorem 7.1]{ZelditchTube} give \eqref{eq:analyticmult}, hence the
+three exponential conditions. In a complex basis, conjugation must be
+retained when permuting the factors in the triangle estimate.
+
+\subsection{Flatness, bounded spectral support, and holonomy}
+\begin{theorem}[Sharp sparse-product characterization]\label{thm:flat}
+The following are equivalent:
+\begin{enumerate}
+\item $g$ is flat.
+\item Some orthonormal complex eigenbasis and one integer $N$ satisfy
+$\#\{\ell:c_{jk\ell}\ne0\}\le N$ for every $j,k$.
+\item Some orthonormal complex eigenbasis and one integer $N$ satisfy
+$\#\{\mu_\ell:c_{jk\ell}\ne0\}\le N$ for every $j,k$.
+\end{enumerate}
+For a flat manifold the least possible $N$, over all bases, is the
+order $|H|$ of the holonomy group, in either formulation. A basis
+satisfying (iii) obeys
+\begin{equation}\label{eq:Linftyflat}
+ \norm{\phi_j}_\infty\le\sqrt{N/V}\qquad\text{for every }j.
+\end{equation}
+\end{theorem}
+The distinction between numbers of terms and numbers of eigenspaces is
+essential; neither hypothesis quantifies over arbitrary superpositions
+in high-multiplicity eigenspaces. The optimal bound here allows complex
+bases. The existence of a uniformly bounded eigenbasis alone is not
+proved to imply flatness.
+
+\paragraph{Existing proof mechanism.}
+The sparse-to-geodesic bridge gives finite exponential geodesic
+restrictions, with a uniform bound on the number of frequencies.
+Line analyticity first makes the metric analytic. The finite geodesic
+spectra then give a torus action on a nonempty open subset of $SM$,
+with commuting generators $Y_a$ and $X$ in their pointwise span.
+This intermediate torus construction allows the frequency bound $N_j$
+to depend on the basis function; the following descent requires a
+single uniform $N$.
+For each generator, the pullbacks of eigenfunctions satisfy differential
+annihilators of uniformly bounded degree. A principal-symbol
+Vandermonde argument shows that $d\pi Y_a$ is independent of the fibre
+variable: if its pairing with a covector took $N+1$ distinct values,
+the determinant of the associated annihilator system would be nonzero.
+Connectedness of a local fibre patch gives projectability.
+The projected fields commute and are Killing, since their lifts commute
+with the unit-speed geodesic flow. They span the tangent space, so a
+commuting Killing frame has constant inner products and is parallel.
+The metric is flat on that patch, and analyticity extends flatness to $M$.
+
+For the sharp constant, represent a flat manifold as a quotient of a
+flat torus by its finite affine holonomy group $H$. Fourier orbit sums
+give an eigenbasis; the product of two orbit sums splits into at most
+$|H|$ orbit sums. Conversely, for a basis with at most $N$ output
+eigenspaces, the geodesic bridge bounds the Fourier support of each
+lifted basis element by $N$. Generic dual-lattice vectors have free
+$H$-orbits, of cardinality $|H|$; completeness forces some basis
+element to meet such an orbit. Hence $N\ge|H|$. The same support bound
+and Cauchy--Schwarz give \eqref{eq:Linftyflat}.
+
+\subsection{Identical multiplication tensors without local homogeneity}
+\begin{theorem}[A common-eigenbasis family on $\mathbb S^7$]
+There is a real-analytic family $g_t$, for $t$ near $1$, such that $g_1$
+is round, every $g_t$ has the same volume form and a common orthonormal
+eigenbasis, and $g_t$ is not locally homogeneous for $t\ne1$. The triple
+product constants in that basis are identical for all $t$.
+\end{theorem}
+Here is the explicit construction. Identify
+$\mathbb S^7=\{(u,v)\in\mathbb H^2:|u|^2+|v|^2=1\}$ and let
+$q_1,q_2,q_3$ be the quaternionic imaginary units. The round Killing
+fields
+\[
+ X_j(u,v)=(q_ju,-q_jv),\qquad j=1,2,3,
+\]
+are pointwise orthonormal. Let $\mathcal V$ be their rank-three span
+and $\mathcal V^\perp$ its round orthogonal complement. Define
+\begin{equation}\label{eq:S7}
+ g_t=t^{4/7}g_1|_{\mathcal V}\oplus t^{-3/7}g_1|_{\mathcal V^\perp}.
+\end{equation}
+The determinant factors cancel. With $\Delta_{\mathcal V}=-\sum_jX_j^2$,
+\begin{equation}\label{eq:S7Lap}
+ \Delta_t=t^{3/7}\bigl(\Delta_1+(t^{-1}-1)\Delta_{\mathcal V}\bigr),
+ \qquad[\Delta_1,\Delta_{\mathcal V}]=0.
+\end{equation}
+Diagonalizing $\Delta_{\mathcal V}$ on each finite-dimensional round
+eigenspace gives the common basis. The degree-two round eigenspace has
+\[
+ E_2^{\rm round}\cap\ker\Delta_{\mathcal V}
+ =\R F,\qquad F(u,v)=|u|^2-|v|^2,
+ \qquad\Delta_tF=16t^{3/7}F.
+\]
+For $t\ne1$ sufficiently near $1$, this nonconstant eigenvalue is simple.
+Indeed, $0\le\Delta_{\mathcal V}\le\Delta_1$, and the spectrum of
+$t^{-3/7}\Delta_t$ on the degree-$d$ round harmonic space lies between
+$\min(1,t^{-1})d(d+6)$ and $\max(1,t^{-1})d(d+6)$.
+Near $1$, no degree other than $2$ can contribute the value $16$;
+within degree $2$ the kernel identity gives simplicity when $t\ne1$.
+Every isometry must send $F$ to $\pm F$, and thus preserves the
+nonconstant function $F^2$; the isometry group cannot be transitive.
+The recorded Nomizu extension result \cite[Section 4, p.~49]{Nomizu}
+applies to this complete,
+connected, simply connected analytic setting, so local homogeneity
+would imply homogeneity. This proves the asserted obstruction.
+
+The common eigenfunction algebra consists of restrictions of polynomials
+on $\R^8$ and is finitely generated. The eigenvalues change with $t$;
+this example does not contradict reconstruction from eigenvalues
+\emph{and} triples. It rules out detecting local homogeneity, even
+locally near the round metric, from the multiplication tensor alone.
+
+\subsection{Open geometric questions retained from the manuscript}
+The existing questions are whether multiplicative closure of $\A(M,g)$
+forces finite generation; whether closure together with no
+conjugate points forces flatness; and whether closure excludes ergodic
+geodesic flow. Compact homogeneous spaces and their compact quotients
+give closure, but the $\mathbb S^7$ family disproves a general
+local-homogeneity converse. No implication from mere closure to a
+uniform support bound is available.
+
+
+\begin{thebibliography}{99}
+\bibitem{GS}
+Josef Greilhuber and Romain Speciel,
+\emph{Inferring geometric structure from eigenfunction triple products},
+working draft, 25 October 2026; public version
+arXiv:2611.03619v1 (2026).
+\url{https://arxiv.org/abs/2611.03619v1}.
+
+\bibitem{Schaefer}
+Joe Schaefer, \emph{Triple products of eigenfunctions and spectral geometry},
+arXiv:2406.12868 (2024; revised 2026).
+\url{https://arxiv.org/abs/2406.12868}.
+
+\bibitem{SchildkrautSpeciel}
+Carl Schildkraut and Romain Speciel,
+\emph{An inverse problem on eigenfunction triple products},
+arXiv:2609.16399 (2026).
+\url{https://arxiv.org/abs/2609.16399}.
+
+\bibitem{Bochnak}
+Jacek Bochnak, \emph{Analytic functions in Banach spaces},
+Studia Math. \textbf{35} (1970), 273--292.
+\url{https://doi.org/10.4064/sm-35-3-273-292}.
+
+\bibitem{Siciak}
+J. Siciak, \emph{A characterization of analytic functions of $n$ real variables},
+Studia Math. \textbf{35} (1970), 293--297.
+\url{https://doi.org/10.4064/sm-35-3-293-297}.
+
+\bibitem{ZelditchTube}
+Steve Zelditch, \emph{Pluri-potential theory on Grauert tubes of real analytic
+Riemannian manifolds, I}, in \emph{Spectral Geometry},
+Proc. Sympos. Pure Math. \textbf{84}, AMS (2012), 299--339.
+\url{https://arxiv.org/abs/1107.0463}.
+
+\bibitem{Nomizu}
+Katsumi Nomizu, \emph{Sur les alg\`ebres de Lie de g\'en\'erateurs de
+Killing et l'homog\'en\'eit\'e d'une vari\'et\'e riemannienne},
+Osaka Math. J. \textbf{14} (1962), 45--51.
+\url{https://doi.org/10.18910/6192}.
+
+\end{thebibliography}
+\end{document}

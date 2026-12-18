@@ -1,0 +1,627 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Sone}{\mathbb S^1}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\AlgArea}{\operatorname{AlgArea}}
+\newcommand{\dd}{\,d}
+
+\title{A Radial Abel Functional Calculus for Distance Profiles}
+\author{}
+\date{July 2026}
+\hypersetup{
+  pdftitle={A Radial Abel Functional Calculus for Distance Profiles},
+  pdfauthor={}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an exactly normalized filling of the circle, this note constructs closed
+Abel--Fourier forms from arbitrary radial transformations of the boundary
+distance profiles.  Polarization recovers, in the sharp Abel limit, twice the
+full \(L^2(0,\pi)\) inner product of radial multipliers.  Hard truncations
+have covariance \(2\min\{R,S\}\), finite-rank forms realize a dense family of
+continuous symmetric radial kernels at each fixed Abel scale, and cutoff
+tails produce an explicit max-kernel.  These identities are exact.  The
+nonuniformity as the Abel scale tends to one is the principal limitation.
+\end{abstract}
+
+\section{Standing notation}
+
+Let \(C=\mathbb R/2\pi\mathbb Z\), and let \(M\) be a compact connected
+oriented Riemannian surface with exactly one boundary component, parametrized
+by an orientation-preserving map \(\iota:C\to\partial M\).  Assume the exact
+boundary normalization
+\[
+ d_M(\iota(s),\iota(t))=d_C(s,t),
+ \qquad
+ \iota^*(g|_{\partial M})=ds^2.
+\]
+For \(\alpha\in C\), define
+\[
+ u_\alpha(p)=d_M(p,\iota(\alpha)).
+\]
+At almost every pair \((p,\alpha)\), \(u_\alpha\) is differentiable in \(p\)
+and satisfies \(|du_\alpha|=1\).  At a regular point, choose an oriented
+orthonormal frame and set
+\[
+ q_p(\alpha)=du_\alpha(e_1)+i\,du_\alpha(e_2)\in\Sone.
+\]
+For a bounded complex map \(z\) on \(C\), write \(z_r\) for its Poisson
+smoothing and
+\[
+ \AlgArea(z_r)=\frac12\int_0^{2\pi}\det(z_r,(z_r)')\dd\alpha.
+\]
+Finally, put
+\[
+ D_0=\sup\{u_\alpha(p):p\in M,\ \alpha\in C\}<\infty.
+\]
+
+\section{Scalar radial transformations}
+
+For a Lipschitz function \(\Phi:[0,D_0]\to\mathbb R\), define
+\[
+ v_\alpha^\Phi(p)=\Phi(u_\alpha(p))
+\]
+and the Fourier coordinates
+\begin{equation}\label{eq:PhiXY}
+ X_n^\Phi=\frac1\pi\int_0^{2\pi}v_\alpha^\Phi\cos(n\alpha)\dd\alpha,
+ \qquad
+ Y_n^\Phi=\frac1\pi\int_0^{2\pi}v_\alpha^\Phi\sin(n\alpha)\dd\alpha.
+\end{equation}
+For fixed \(0<r<1\), set
+\begin{equation}\label{eq:PhiForms}
+ \Omega_{\Phi,r}
+ =\sum_{n\geq1}nr^{2n}\,dX_n^\Phi\wedge dY_n^\Phi,
+\end{equation}
+with primitive
+\[
+ \Lambda_{\Phi,r}
+ =\frac12\sum_{n\geq1}nr^{2n}
+ (X_n^\Phi\,dY_n^\Phi-Y_n^\Phi\,dX_n^\Phi).
+\]
+The differential series converges in \(L^\infty\) because
+\[
+ \|dX_n^\Phi\|_\infty,\|dY_n^\Phi\|_\infty
+ \leq\frac4\pi\operatorname{Lip}(\Phi).
+\]
+Since \(\Phi\) is bounded on \([0,D_0]\), the same geometric-series estimate
+also gives \(L^\infty\) convergence of the primitive.  Passing the finite
+identities to the limit gives
+\[
+ d\Lambda_{\Phi,r}=\Omega_{\Phi,r}
+\]
+distributionally, so weak Stokes applies.
+Define the boundary cosine coefficients
+\begin{equation}\label{eq:cnPhi}
+ c_n(\Phi)=\frac2\pi\int_0^\pi\Phi(s)\cos(ns)\dd s
+ \qquad(n\geq1).
+\end{equation}
+
+\begin{theorem}[Radial Abel functional calculus]
+\label{thm:functional}
+For every Lipschitz \(\Phi\) and every \(0<r<1\),
+\begin{equation}\label{eq:PhiAction}
+ \int_M\Omega_{\Phi,r}
+ =\pi\sum_{n\geq1}n^2r^{2n}c_n(\Phi)^2.
+\end{equation}
+At almost every regular \(p\), define
+\begin{equation}\label{eq:qPhi}
+ q_{\Phi,p}(\alpha)
+ =\Phi'(u_\alpha(p))q_p(\alpha).
+\end{equation}
+Then
+\begin{equation}\label{eq:PhiPointwise}
+ \Omega_{\Phi,r}(e_1,e_2)
+ =\frac1\pi\AlgArea\bigl((q_{\Phi,p})_r\bigr).
+\end{equation}
+Thus \eqref{eq:PhiAction} is an exact radially weighted visual identity.
+\end{theorem}
+
+\begin{proof}
+The Sobolev chain rule gives
+\(dv_\alpha^\Phi=\Phi'(u_\alpha)du_\alpha\) almost everywhere.  To justify
+this jointly in \((p,\alpha)\) when \(\Phi\) is merely Lipschitz, note that
+the nondifferentiability set of \(\Phi\) has one-dimensional measure zero.
+The coarea formula and \(|du_\alpha|=1\) show that its inverse image under
+\(u_\alpha\) has area zero; Fubini then proves the joint statement.
+Differentiating \eqref{eq:PhiXY} under the integral and applying Fourier
+orthogonality proves \eqref{eq:PhiPointwise}.
+
+On the boundary,
+\(v_\alpha^\Phi(\iota(t))=\Phi(d_C(t,\alpha))\).  This is the shift by \(t\)
+of the even function \(s\mapsto\Phi(d_C(0,s))\).  Hence
+\[
+ X_n^\Phi(\iota(t))=c_n(\Phi)\cos(nt),
+ \qquad
+ Y_n^\Phi(\iota(t))=c_n(\Phi)\sin(nt).
+\]
+The \(n\)-th summand of the primitive therefore contributes
+\(\pi n^2r^{2n}c_n(\Phi)^2\) to the boundary integral.  Stokes and absolute
+convergence give \eqref{eq:PhiAction}.
+\end{proof}
+
+\section{Polarization and the radial energy isometry}
+
+For bounded complex maps \(z,w\) on \(C\), define the polarized Abel area
+\[
+ \AlgArea_r(z,w)
+ =\frac14\int_0^{2\pi}
+ \bigl[\det(z_r,(w_r)')+\det(w_r,(z_r)')\bigr]\dd\alpha.
+\]
+Thus \(\AlgArea_r(z,z)=\AlgArea(z_r)\).  For two Lipschitz scalar functions
+\(\Phi,\Psi\), polarize the forms by
+\begin{equation}\label{eq:crossform}
+ \Omega_{\Phi,\Psi,r}
+ =\frac12\bigl(
+ \Omega_{\Phi+\Psi,r}-\Omega_{\Phi,r}-\Omega_{\Psi,r}\bigr).
+\end{equation}
+Equivalently,
+\[
+ \Omega_{\Phi,\Psi,r}
+ =\frac12\sum_{n\geq1}nr^{2n}
+ \bigl(dX_n^\Phi\wedge dY_n^\Psi
+      +dX_n^\Psi\wedge dY_n^\Phi\bigr).
+\]
+
+\begin{theorem}[Bilinear radial calculus and energy isometry]
+\label{thm:bilinear}
+For Lipschitz \(\Phi,\Psi:[0,D_0]\to\mathbb R\),
+\begin{equation}\label{eq:crossaction}
+ \int_M\Omega_{\Phi,\Psi,r}
+ =\pi\sum_{n\geq1}n^2r^{2n}c_n(\Phi)c_n(\Psi).
+\end{equation}
+At almost every regular \(p\),
+\begin{equation}\label{eq:crosspoint}
+ \Omega_{\Phi,\Psi,r}(e_1,e_2)
+ =\frac1\pi\AlgArea_r(q_{\Phi,p},q_{\Psi,p}).
+\end{equation}
+Most importantly,
+\begin{equation}\label{eq:energyisometry}
+ \lim_{r\uparrow1}\int_M\Omega_{\Phi,\Psi,r}
+ =2\int_0^\pi\Phi'(t)\Psi'(t)\dd t.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:scalarenergy}
+ \lim_{r\uparrow1}\int_M\Omega_{\Phi,r}
+ =2\int_0^\pi|\Phi'(t)|^2\dd t.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Equations \eqref{eq:crossaction} and \eqref{eq:crosspoint} follow by
+polarizing Theorem~\ref{thm:functional}.  Integration by parts gives
+\[
+ c_n(\Phi)
+ =-\frac{2}{\pi n}\int_0^\pi\Phi'(t)\sin(nt)\dd t.
+\]
+If
+\[
+ b_n(f)=\frac2\pi\int_0^\pi f(t)\sin(nt)\dd t,
+\]
+then \(n c_n(\Phi)=-b_n(\Phi')\).  The sine basis is complete in
+\(L^2(0,\pi)\), so Parseval gives
+\[
+ \pi\sum_{n\geq1}b_n(\Phi')b_n(\Psi')
+ =2\int_0^\pi\Phi'(t)\Psi'(t)\dd t.
+\]
+The coefficient products are absolutely summable by Cauchy--Schwarz; hence
+\(r^{2n}\to1\) may be passed through the series in
+\eqref{eq:crossaction}.  This proves \eqref{eq:energyisometry}; the diagonal
+case gives \eqref{eq:scalarenergy}.
+\end{proof}
+
+\begin{corollary}[Radial Abel forms resolve the identity]
+\label{cor:operatorresolution}
+Let \(w,v\in L^\infty(0,D_0)\) be real-valued, set
+\[
+ \Phi_w(t)=\int_0^t w(s)\dd s,
+ \qquad
+ \Phi_v(t)=\int_0^t v(s)\dd s,
+\]
+and let \(w_\pi,v_\pi\) denote their restrictions to \((0,\pi)\).  Define
+the self-adjoint contraction \(P_r:L^2(0,\pi)\to L^2(0,\pi)\) by
+\[
+ P_r\!\left(\sum_{n\geq1}b_n\sin(nt)\right)
+ =\sum_{n\geq1}r^{2n}b_n\sin(nt).
+\]
+At almost every regular point put
+\[
+ \mathfrak A_{p,r}(w,v)
+ =\frac1\pi\AlgArea_r
+ \bigl(w(u_\cdot(p))q_p,\,v(u_\cdot(p))q_p\bigr).
+\]
+Then
+\begin{equation}\label{eq:operatorresolution}
+ \int_M\mathfrak A_{p,r}(w,v)\dd A(p)
+ =2\langle P_rw_\pi,v_\pi\rangle_{L^2(0,\pi)}.
+\end{equation}
+In particular, \(P_r\to I\) strongly as \(r\uparrow1\), and hence
+\[
+ \lim_{r\uparrow1}
+ \int_M\mathfrak A_{p,r}(w,v)\dd A(p)
+ =2\langle w_\pi,v_\pi\rangle_{L^2(0,\pi)}.
+\]
+\end{corollary}
+
+\begin{proof}
+The chain rule identifies \(\mathfrak A_{p,r}(w,v)\) with
+\(\Omega_{\Phi_w,\Phi_v,r}(e_1,e_2)\).  If
+\[
+ b_n(w_\pi)=\frac2\pi\int_0^\pi w(t)\sin(nt)\dd t,
+\]
+integration by parts gives
+\(n c_n(\Phi_w)=-b_n(w_\pi)\), and similarly for \(v\).  Therefore
+Theorem~\ref{thm:bilinear} and Parseval give
+\[
+ \int_M\mathfrak A_{p,r}(w,v)\dd A
+ =\pi\sum_{n\geq1}r^{2n}b_n(w_\pi)b_n(v_\pi)
+ =2\langle P_rw_\pi,v_\pi\rangle.
+\]
+Strong convergence follows from dominated convergence of the sine
+coefficients.
+\end{proof}
+
+Corollary~\ref{cor:operatorresolution} is an exact operator statement: the
+entire radial \(L^2(0,\pi)\) inner product is recovered as the Abel parameter
+tends to one.  The scalar identities below are particular matrix elements
+of this resolution.
+
+\section{Hard truncation and the exact value \texorpdfstring{\(2R\)}{2R}}
+
+For \(0<R\leq\pi\), let
+\[
+ \Phi_R(s)=\min\{s,R\}.
+\]
+Put \(\Omega_{R,r}=\Omega_{\Phi_R,r}\) and
+\begin{equation}\label{eq:qR}
+ q_{p,R}(\alpha)
+ =\mathbf 1_{\{u_\alpha(p)<R\}}q_p(\alpha).
+\end{equation}
+The level set \(\{u_\alpha=R\}\) has area zero for every fixed \(\alpha\):
+a Lipschitz function has zero gradient almost everywhere on a level set,
+while the eikonal identity gives unit gradient.  Thus the choice on the
+level set is immaterial.
+
+\begin{corollary}[Truncated radial visual identity]
+\label{cor:truncated}
+For every \(R\in(0,\pi]\) and \(0<r<1\),
+\begin{equation}\label{eq:BR}
+ \int_M \frac1\pi\AlgArea((q_{p,R})_r)\dd A(p)
+ =B_R(r),
+\end{equation}
+where
+\begin{equation}\label{eq:BRformula}
+ B_R(r)=\frac{16}{\pi}
+ \sum_{n\geq1}\frac{r^{2n}}{n^2}
+ \sin^4\!\left(\frac{nR}{2}\right).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:2R}
+ \lim_{r\uparrow1}B_R(r)=2R.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+A direct integration gives
+\begin{align*}
+ c_n(\Phi_R)
+ &=\frac2\pi\left(
+ \int_0^R s\cos(ns)\dd s+
+ \int_R^\pi R\cos(ns)\dd s\right)\\
+ &=\frac{2}{\pi n^2}(\cos(nR)-1)
+ =-\frac4{\pi n^2}\sin^2\!\left(\frac{nR}{2}\right).
+\end{align*}
+Substitution into \eqref{eq:PhiAction} proves
+\eqref{eq:BRformula}.  For \(0\leq R\leq\pi\), use
+\[
+ \sin^4 x=\frac{3-4\cos(2x)+\cos(4x)}8
+\]
+and
+\[
+ \sum_{n\geq1}\frac{\cos(nt)}{n^2}
+ =\frac{\pi^2}{6}-\frac{\pi t}{2}+\frac{t^2}{4}
+ \qquad(0\leq t\leq2\pi)
+\]
+to obtain
+\begin{equation}\label{eq:sin4sum}
+ \sum_{n\geq1}\frac{\sin^4(nR/2)}{n^2}
+ =\frac{\pi R}{8}.
+\end{equation}
+Dominated convergence in \eqref{eq:BRformula} gives \eqref{eq:2R}.
+\end{proof}
+
+\begin{corollary}[Hard-cutoff covariance]
+\label{cor:browniancov}
+For \(R,S\in(0,\pi]\), put
+\(B_{R,S}(r)=\int_M\Omega_{\Phi_R,\Phi_S,r}\).  Then
+\begin{equation}\label{eq:BRScross}
+ B_{R,S}(r)
+ =\frac{16}{\pi}\sum_{n\geq1}\frac{r^{2n}}{n^2}
+ \sin^2\!\left(\frac{nR}{2}\right)
+ \sin^2\!\left(\frac{nS}{2}\right),
+\end{equation}
+and
+\begin{equation}\label{eq:mincov}
+ \lim_{r\uparrow1}B_{R,S}(r)=2\min\{R,S\}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The coefficient formula in the preceding proof and
+Theorem~\ref{thm:bilinear} give \eqref{eq:BRScross}.  Since
+\(\Phi_R'=\mathbf1_{(0,R)}\) and
+\(\Phi_S'=\mathbf1_{(0,S)}\) almost everywhere on \((0,\pi)\),
+\eqref{eq:energyisometry} gives \eqref{eq:mincov}.
+\end{proof}
+
+The kernel \(2\min\{R,S\}\) is twice the covariance kernel of Brownian
+motion.  Equivalently, for every finite linear combination
+\(\Phi=\sum_j a_j\Phi_{R_j}\), the limiting boundary action is
+\[
+ 2\sum_{i,j}a_i a_j\min\{R_i,R_j\}
+ =2\int_0^\pi\left|\sum_{j:R_j>t}a_j\right|^2\dd t.
+\]
+This identifies the cutoff calculus with radial \(L^2\) energy rather than
+with a collection of unrelated identities.
+
+\begin{remark}
+At the level of boundary action, the original sharp identity is recovered
+at \(R=\pi\): then \(\sin^4(n\pi/2)\) equals one for odd \(n\) and zero for
+even \(n\).  The interior densities need not coincide when some
+\(u_\alpha(p)>\pi\), because the truncated form then discards those
+directions.  Corollary~\ref{cor:truncated} nevertheless resolves the same
+total boundary action into a one-parameter radial family.  Each radius
+interval contributes exactly at rate two in the Abel limit.
+\end{remark}
+
+\section{Finite-rank radial kernels}
+
+Let
+\begin{equation}\label{eq:Kr}
+ K_r(\theta)=\sum_{n\geq1}nr^{2n}\sin(n\theta)
+ =\frac{r^2(1-r^4)\sin\theta}
+ {(1-2r^2\cos\theta+r^4)^2}.
+\end{equation}
+Choose Lipschitz functions
+\(\Phi_1,\ldots,\Phi_m\) on \([0,D_0]\) and a real symmetric matrix
+\(A=(a_{ij})\).  Write
+\[
+ w(s)=(\Phi_1'(s),\ldots,\Phi_m'(s))^{\mathsf T},
+ \qquad
+ L_A(s,t)=w(s)^{\mathsf T}A w(t),
+\]
+and define
+\[
+ \Omega_{A,r}=\sum_{i,j=1}^m a_{ij}\Omega_{\Phi_i,\Phi_j,r}.
+\]
+Let
+\[
+ c_n=(c_n(\Phi_1),\ldots,c_n(\Phi_m))^{\mathsf T}.
+\]
+
+\begin{proposition}[Finite-rank radial kernel formula]
+\label{prop:finiterank}
+At almost every regular point,
+\begin{equation}\label{eq:finiterankkernel}
+ \Omega_{A,r}(e_1,e_2)
+ =\frac1{2\pi^2}\iint_{C\times C}
+ K_r(\beta-\alpha)L_A(u_\alpha,u_\beta)
+ \det(q_p(\alpha),q_p(\beta))\dd\alpha\dd\beta.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:finiterankaction}
+ \int_M\Omega_{A,r}
+ =\pi\sum_{n\geq1}n^2r^{2n}c_n^{\mathsf T}A c_n,
+\end{equation}
+and
+\begin{equation}\label{eq:finiteranklimit}
+ \lim_{r\uparrow1}\int_M\Omega_{A,r}
+ =2\int_0^\pi w(t)^{\mathsf T}A w(t)\dd t.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For bounded complex maps \(z,v\) on the circle, Fourier orthogonality gives
+the polarized kernel identity
+\[
+ \frac1\pi\AlgArea_r(z,v)
+ =\frac1{4\pi^2}\iint K_r(\beta-\alpha)
+ \bigl[\det(z(\alpha),v(\beta))
+      +\det(v(\alpha),z(\beta))\bigr]
+ \dd\alpha\dd\beta.
+\]
+Apply this with
+\(z(\alpha)=\Phi_i'(u_\alpha)q_p(\alpha)\) and
+\(v(\alpha)=\Phi_j'(u_\alpha)q_p(\alpha)\), sum against \(a_{ij}\), and use
+the symmetry of \(A\).  The two polarized terms coincide after summation and
+give \eqref{eq:finiterankkernel}.  Equations
+\eqref{eq:finiterankaction} and \eqref{eq:finiteranklimit} follow by summing
+\eqref{eq:crossaction} and \eqref{eq:energyisometry}.
+\end{proof}
+
+This is an explicit family of cancellation-aware radial kernels.  The matrix
+\(A\) need not be positive semidefinite; only the desired pointwise upper
+bound for the resulting form matters in a dual certificate.
+
+\begin{proposition}[Density of finite-rank radial kernels]
+\label{prop:kerneldensity}
+Let \(L\in C([0,D_0]^2)\) be symmetric.  For every \(\varepsilon>0\) there
+are \(C^1\) functions \(\Phi_1,\ldots,\Phi_m\) and a real symmetric matrix
+\(A\) such that
+\begin{equation}\label{eq:kerneldensity}
+ \sup_{s,t\in[0,D_0]}|L(s,t)-L_A(s,t)|<\varepsilon.
+\end{equation}
+For fixed \(r<1\), define at a regular point
+\[
+ \mathcal T_{L,r}(p)
+ =\frac1{2\pi^2}\iint_{C\times C}
+ K_r(\beta-\alpha)L(u_\alpha,u_\beta)
+ \det(q_p(\alpha),q_p(\beta))\dd\alpha\dd\beta.
+\]
+The approximation can be chosen so that
+\begin{equation}\label{eq:kernelerror}
+ |\mathcal T_{L,r}(p)-\Omega_{A,r}(e_1,e_2)|
+ \leq \frac{4r^2}{\pi(1-r^4)}\,\varepsilon
+\end{equation}
+for every regular \(p\).
+\end{proposition}
+
+\begin{proof}
+Finite sums of products \(f(s)g(t)\) form a unital point-separating algebra
+on the square, so Stone--Weierstrass makes them uniformly dense in
+\(C([0,D_0]^2)\).  Symmetrizing an approximant to \(L\) and approximating
+its one-variable factors by \(C^1\) functions gives a symmetric finite-rank
+kernel.  Every such kernel can be written
+\(w(s)^{\mathsf T}Aw(t)\) for one vector of \(C^1\) functions
+\(w=(w_1,\ldots,w_m)\) and a symmetric matrix \(A\).  Taking
+\(\Phi_i(t)=\int_0^t w_i(s)\dd s\) gives \eqref{eq:kerneldensity}.
+
+Since \(|\det(q_p(\alpha),q_p(\beta))|\leq1\), the error in the two kernel
+integrals is at most
+\[
+ \frac{\varepsilon}{2\pi^2}
+ \iint_{C\times C}|K_r(\beta-\alpha)|\dd\alpha\dd\beta
+ =\frac{\varepsilon}{\pi}\int_0^{2\pi}|K_r(\theta)|\dd\theta.
+\]
+The closed formula for \(K_r\) and the substitution \(x=\cos\theta\) give
+\[
+ \int_0^{2\pi}|K_r(\theta)|\dd\theta
+ =\frac{4r^2}{1-r^4},
+\]
+which proves \eqref{eq:kernelerror}.
+\end{proof}
+
+Thus, at each fixed Abel scale and on every bounded radial range, the closed
+finite-rank forms are pointwise dense among all continuous symmetric radial
+kernels.  The estimate deteriorates as \(r\uparrow1\), so this observation
+does not permit arbitrary passage between the pointwise and sharp-boundary
+limits.  That nonuniformity is part of the remaining problem.
+
+\section{Cutoff tails and the radial max-kernel}
+
+Let \(\mu\) be a finite signed Borel measure on \((0,\pi]\) and define
+\[
+ \Omega_{\mu,r}=\int_{(0,\pi]}\Omega_{R,r}\dd\mu(R),
+ \qquad
+ B_\mu(r)=\int_{(0,\pi]}B_R(r)\dd\mu(R).
+\]
+Let
+\begin{equation}\label{eq:Hmu}
+ H_\mu(t)=\mu((t,\pi])
+ \qquad(t\geq0).
+\end{equation}
+Finite atomic measures are diagonal instances of
+Proposition~\ref{prop:finiterank}; allowing a general finite measure is a
+convenient closure of that subclass.
+
+\begin{proposition}[Radial max-kernel formula]
+\label{prop:maxkernel}
+At almost every regular \(p\),
+\begin{align}
+ \Omega_{\mu,r}(e_1,e_2)
+ =\frac1{2\pi^2}\int_0^{2\pi}\!\int_0^{2\pi}
+ &K_r(\beta-\alpha)\,
+ H_\mu\!\left(\max\{u_\alpha(p),u_\beta(p)\}\right)
+ \notag\\[-2mm]
+ &\hspace{28mm}\cdot
+ \det(q_p(\alpha),q_p(\beta))
+ \dd\alpha\dd\beta.
+ \label{eq:maxkernel}
+\end{align}
+Its global action is \(B_\mu(r)\), and
+\begin{equation}\label{eq:mulimit}
+ \lim_{r\uparrow1}B_\mu(r)
+ =2\int_{(0,\pi]}R\dd\mu(R)
+ =2\int_0^\pi H_\mu(t)\dd t.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a bounded complex map \(z\) on \(C\), Fourier orthogonality gives
+\begin{equation}\label{eq:kernelarea}
+ \frac1\pi\AlgArea(z_r)
+ =\frac1{2\pi^2}\iint
+ K_r(\beta-\alpha)\det(z(\alpha),z(\beta))
+ \dd\alpha\dd\beta.
+\end{equation}
+Apply this with
+\(z=q_{p,R}=\mathbf1_{\{u_\alpha<R\}}q_p\).  Fubini's theorem, applied to
+the total variation of \(\mu\), gives
+\[
+ \int\mathbf1_{\{u_\alpha<R\}}
+       \mathbf1_{\{u_\beta<R\}}\dd\mu(R)
+ =H_\mu(\max\{u_\alpha,u_\beta\}),
+\]
+which proves \eqref{eq:maxkernel}.  Stokes and
+Corollary~\ref{cor:truncated} give the global action.  Finally, apply
+\eqref{eq:2R} and dominated convergence with respect to \(|\mu|\); the second
+equality in \eqref{eq:mulimit} follows from Fubini.  For a positive measure,
+\(H_\mu\) is nonnegative and nonincreasing, giving the most direct
+radial-discount interpretation.
+\end{proof}
+
+Unlike the unweighted Abel form, the max-kernel discounts a pair of visual
+directions according to the larger radial distance needed to see both of
+them.  This is the type of information required by the least-genus
+obstruction, but no sharp pointwise estimate is presently known.
+
+\section{A universal occupancy estimate and its limitation}
+
+Let
+\begin{equation}\label{eq:mr}
+ m(r)=\max_{n\geq1}nr^{2n}.
+\end{equation}
+For a measurable \(z:C\to\overline{\mathbb D}\) with complex Fourier
+coefficients \(\widehat z(k)\),
+\begin{equation}\label{eq:complexarea}
+ \frac1\pi\AlgArea(z_r)
+ =\sum_{k\in\mathbb Z}k r^{2|k|}|\widehat z(k)|^2.
+\end{equation}
+
+\begin{proposition}[Radial occupancy inequality]
+\label{prop:occupancy}
+For every exact filling, every \(R\in(0,\pi]\), and every \(r\in(0,1)\),
+\begin{equation}\label{eq:occupancy}
+ B_R(r)
+ \leq \frac{m(r)}{2\pi}
+ \int_M
+ \bigl|\{\alpha\in C:u_\alpha(p)<R\}\bigr|
+ \dd A(p),
+\end{equation}
+where vertical bars denote one-dimensional Lebesgue measure on \(C\).
+\end{proposition}
+
+\begin{proof}
+Dropping the nonpositive frequencies in \eqref{eq:complexarea}, using the
+definition of \(m(r)\), and then Parseval gives
+\[
+ \frac1\pi\AlgArea(z_r)
+ \leq m(r)\sum_{k\in\mathbb Z}|\widehat z(k)|^2
+ =\frac{m(r)}{2\pi}\int_C|z(\alpha)|^2\dd\alpha.
+\]
+Apply this to \(z=q_{p,R}\).  Since \(|q_p|=1\) almost everywhere, the last
+integral is the measure of the displayed sublevel set.  Integrate over \(M\)
+and use Corollary~\ref{cor:truncated}.
+\end{proof}
+
+This estimate is useful as a consistency condition on a proposed
+counterexample, but it cannot prove the filling conjecture: it uses only the
+operator norm of the Abel quadratic form and discards cyclic-order
+information.  Near \(r=1\), \(m(r)\) diverges at order
+\((1-r)^{-1}\), precisely where the sharp boundary action approaches
+\(2\pi\).
+
+\end{document}

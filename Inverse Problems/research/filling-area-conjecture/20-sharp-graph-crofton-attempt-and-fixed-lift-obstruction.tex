@@ -1,0 +1,3056 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Sharp-Graph Crofton Attempt and the Fixed-Lift Obstruction},
+  pdfauthor={},
+  pdfsubject={A proof attempt for the filling area conjecture through calibrated Crofton traffic},
+  pdfkeywords={filling area, Crofton traffic, first moment, hemisphere, Zuest form, graph lift}
+}
+
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{conditional}[theorem]{Conditional theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Length}{\operatorname{Length}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\,d}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\Sph}{\mathbb S}
+
+\title{Sharp-Graph Crofton Attempt and the Fixed-Lift Obstruction\\[3pt]
+\large A Failed Completion, an Equality-Model Correction, and the Surviving Gate}
+\author{}
+\date{August 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note records an attempt to complete the arbitrary-topology filling area
+conjecture by combining the canonical first-moment Crofton construction of
+Document \texttt{17} with the exact Z\"ust action of Document \texttt{16}.
+The attempted calibrated cycle-payment inequality is false.  The failure is
+already visible on the unit round hemisphere: the fixed smooth radial lift
+used in Document \texttt{17} introduces a strictly positive anisotropy
+energy, although the projected profile is exactly hemispherical, all moment
+defects vanish, and there are no closed pullback cycles.  We prove that this
+obstruction persists for every smoothing sequence allowed in that document.
+
+We then prove a rigidity statement: the unique boundary-fixing radial lift
+which is sharp on the round model is the orthogonal square-root graph
+\[
+ z\longmapsto (z,\sqrt{1-|z|^2}).
+\]
+No fixed Lipschitz disk-to-hemisphere parametrization can have the required
+sharpness.  The apparent regularity obstruction can nevertheless be removed
+at the level of the composite map: we construct smooth neat first-moment
+approximants with quadratic boundary contact, so that composition with the
+square-root graph doubles smoothly across the seam and is exactly normalized
+on the round hemisphere.  For the strict flat-collar counterexample we prove
+more: the raw graph is globally Lipschitz, its singular Hardy quotient has
+the universal boundary limit \(\operatorname{Si}(2\pi)/\pi\), and it admits
+strong Sobolev approximants after composition.  Thus graph regularity is not
+the surviving obstruction.
+
+For these corrected approximants we formulate an exact sufficient
+calibrated Crofton inequality.  It would prove the conjecture.  The proof
+attempt then derives an exact Beltrami level-flux reduction, a topological
+capacity inequality, a strict fixed-scale Abel concentration theorem, and a
+componentwise current-to-cut selection lemma.  The scalar level system has
+an exact equality-profile escape, while unrestricted graph maps have a
+Douglas-energy gauge obstruction.  We also give a rigorous formal
+counterexample to the pointwise Z\"ust upper bound even when the unit
+direction fan is essentially injective and cyclically ordered.  The
+net-sized positive charge and a qualitative positive-rank symplectic hull
+are automatic.  The committed remaining target is therefore a genuinely
+Riemannian, cancellation-preserving Maxwell-wall merger theorem whose single
+final hull satisfies the exact area-tracking boundary-cap budget.  No result
+in the present corpus proves that quantitative merger.  Consequently this
+document does not complete the filling area conjecture; it records the
+rigorous advances, the sharp saturation models, and the first genuinely new
+incidence theorem still required.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope and status}
+
+Let $(M,g)$ be a compact connected oriented smooth Riemannian surface with
+one boundary component parametrized by
+$C=\mathbb R/2\pi\mathbb Z$.  The exact normalization is
+\begin{equation}\label{eq:normalization}
+ d_M(\iota(s),\iota(t))=d_C(s,t).
+\end{equation}
+The desired conclusion is
+\begin{equation}\label{eq:FAC}
+ \Area(M,g)\geq 2\pi.
+\end{equation}
+
+For $\alpha\in C$, put
+\begin{equation}\label{eq:projected-profile}
+ \cF_\alpha(p)
+ =\frac{\pi+d(p,\iota(\alpha))-d(p,\iota(\alpha+\pi))}{2}
+\end{equation}
+and define the canonical first moment
+\begin{equation}\label{eq:first-moment}
+ \cX(p)
+ =\frac1\pi\int_C e^{i\alpha}\cos\cF_\alpha(p)\dd\alpha
+ \in\overline{\mathbb D}.
+\end{equation}
+The results of Document \texttt{13} give
+$\cX(\iota(s))=e^{is}$ and relative degree one.
+
+The status of the assertions below is as follows.
+\begin{enumerate}
+\item The round-hemisphere obstruction to the fixed lift of Document
+\texttt{17}, including stability under all its canonical approximants, is
+proved.
+\item The rigidity and non-Lipschitz conclusions for an equality-compatible
+lift are proved.
+\item The smooth sharp-graph approximation theorem is proved.
+\item The strict-collar Hardy regularity, level-flux identity, topological
+capacity estimate, and scalar escape profile are proved.
+\item Strict fixed-scale Abel concentration, exact net-charge extraction,
+qualitative symplectic-hull construction, and componentwise annular
+current-to-cut selection are proved; only the quantitative merger/collar
+budget is conditional.
+\item The monotone, unit-eikonal formal Z\"ust upper bound is rigorously
+refuted; only a theorem using actual Riemannian fan compatibility can survive.
+\item The final sharp-graph calibrated Crofton statement and the
+active-stress route are conditional.  Their exact unsupported implications
+are displayed in Sections~\ref{sec:abel-current-cut} and
+\ref{sec:surviving-gap}.
+\end{enumerate}
+
+Thus no statement in this note should be read as an unconditional proof of
+\eqref{eq:FAC}.
+
+\section{The attempted calibrated Crofton closure}
+\label{sec:attempt}
+
+Let $Y_j:M\to\Sph^2_+$ be a smooth neat degree-one map with the standard
+equatorial boundary trace.  For a generic projective line $\ell$, let
+$A_{j,\ell}$ be the unique boundary-to-boundary component of the inverse
+image of the northern semicircle.  Define its averaged incidence density
+$a_j$ by
+\begin{equation}\label{eq:aj}
+ \int_M u a_j\dd A_g
+ =\int_{\cL}\int_{A_{j,\ell}}u\dd s_g\dd\nu(\ell).
+\end{equation}
+With $m(dY_j)$ denoting the mean elliptic radius of the differential, put
+\begin{equation}\label{eq:br}
+ b_j=\frac12m(dY_j),
+ \qquad r_j=b_j-a_j.
+\end{equation}
+The full Crofton formula gives $0\leq a_j\leq b_j$; the density $r_j$ is the
+averaged incidence of the discarded closed pullback components.  Therefore
+\begin{align}
+ \|a_j\|_2^2
+ &=\|b_j\|_2^2-\cD_j,\label{eq:cycle-identity}\\
+ \cD_j
+ &:=\int_Mr_j(2b_j-r_j)\dd A_g,\label{eq:Dj}\\
+ 4\|a_j\|_2^2
+ &=\int_Mm(dY_j)^2\dd A_g-4\cD_j.\label{eq:four-identity}
+\end{align}
+
+Let $\zeta_\lambda$ be the density obtained by pulling back the normalized
+Z\"ust form by the centrally contracted projected profile map.  Document
+\texttt{16} proves the exact boundary-action identity
+\begin{equation}\label{eq:Z-action}
+ \int_M\zeta_\lambda\dd A_g=B_Z(\lambda),
+ \qquad B_Z(\lambda)\longrightarrow2\pi
+ \quad(\lambda\uparrow1).
+\end{equation}
+The proposed bridge was an asymptotic estimate of the form
+\begin{equation}\label{eq:old-CD}
+ 4\cD_j
+ \geq
+ \int_M\bigl(m(dY_j)^2-\zeta_{\lambda_j}\bigr)\dd A_g-o(1),
+ \qquad \lambda_j\uparrow1.
+\end{equation}
+Equations \eqref{eq:four-identity}--\eqref{eq:Z-action} would then give
+\[
+ \limsup_j4\|a_j\|_2^2\leq2\pi,
+\]
+which is the sharp traffic estimate needed for the relative Pu argument.
+The next section proves that \eqref{eq:old-CD} is false for the fixed lift
+used in Document \texttt{17}.
+
+\section{The round hemisphere refutes the fixed-lift gate}
+\label{sec:round-obstruction}
+
+Let
+\begin{equation}\label{eq:round-param}
+ M=\Sph^2_+,
+ \qquad
+ p(\theta,s)
+ =(\sin\theta\cos s,\sin\theta\sin s,\cos\theta),
+ \quad0\leq\theta\leq\frac\pi2,
+\end{equation}
+with metric $\dd\theta^2+\sin^2\theta\dd s^2$.  This is an exactly
+normalized filling.
+
+\begin{theorem}[Fixed-lift obstruction on the equality model]
+\label{thm:fixed-obstruction}
+For the first moment \eqref{eq:first-moment} on the round hemisphere,
+\begin{equation}\label{eq:X-round}
+ \cX(\theta,s)=\sin\theta\,e^{is}.
+\end{equation}
+Let $\Phi$ be the fixed smooth radial parametrization of Document
+\texttt{17},
+\begin{equation}\label{eq:Phi-old}
+ \Phi(re^{is})
+ =\left(\sin\frac{\pi r}{2}\cos s,
+         \sin\frac{\pi r}{2}\sin s,
+         \cos\frac{\pi r}{2}\right),
+\end{equation}
+and put $Y=\Phi\circ\cX$.  Then $Y$ is an orientation-preserving
+boundary-fixing homeomorphism of the hemisphere, but
+\begin{equation}\label{eq:strict-energy}
+ \int_Mm(dY)^2\dd A_g
+ \geq
+ 2\pi+\frac\pi4\left(1-\frac\pi4\right)^2
+ >2\pi.
+\end{equation}
+There are no closed pullback cycles.  Hence the raw essential-arc density is
+$a=m(dY)/2$ and
+\begin{equation}\label{eq:strict-a}
+ \|a\|_2^2
+ \geq
+ \frac\pi2+\frac\pi{16}\left(1-\frac\pi4\right)^2
+ >\frac\pi2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For the equatorial point $q_\alpha=(\cos\alpha,\sin\alpha,0)$,
+\begin{equation}\label{eq:round-distance}
+ u_\alpha(p)
+ =\arccos\bigl(\sin\theta\cos(s-\alpha)\bigr),
+ \qquad u_{\alpha+\pi}=\pi-u_\alpha.
+\end{equation}
+Thus $\cF_\alpha=u_\alpha$ and
+\[
+ \cos\cF_\alpha(p)=\sin\theta\cos(s-\alpha).
+\]
+Substitution in \eqref{eq:first-moment} gives \eqref{eq:X-round}.
+
+The target polar angle of $Y$ is
+\begin{equation}\label{eq:T}
+ T(\theta)=\frac\pi2\sin\theta.
+\end{equation}
+Its radial and angular singular values are
+\begin{equation}\label{eq:AB}
+ A(\theta)=T'(\theta)=\frac\pi2\cos\theta,
+ \qquad
+ B(\theta)=\frac{\sin T(\theta)}{\sin\theta}
+ =\frac{\sin((\pi/2)\sin\theta)}{\sin\theta}.
+\end{equation}
+The signed Jacobian is $AB$.  Since $Y$ has relative degree one,
+\begin{align}
+ \int_MAB\dd A_g
+ &=2\pi\int_0^{\pi/2}T'(\theta)\sin T(\theta)\dd\theta
+ =2\pi.\label{eq:degree-half}
+\end{align}
+
+The mean-radius inequality from Document \texttt{14} is
+\begin{equation}\label{eq:mean-radius}
+ m(A,B)^2\geq AB+\frac14(A-B)^2.
+\end{equation}
+Concavity of $x\mapsto\sin(\pi x/2)$ on $[0,1]$ gives $B\geq1$.
+On $[\pi/3,\pi/2]$ one has $A\leq\pi/4$.  Therefore
+\begin{align*}
+ \int_Mm(dY)^2\dd A_g-2\pi
+ &\geq\frac14\int_M(A-B)^2\dd A_g\\
+ &\geq\frac\pi2\left(1-\frac\pi4\right)^2
+       \int_{\pi/3}^{\pi/2}\sin\theta\dd\theta\\
+ &=\frac\pi4\left(1-\frac\pi4\right)^2.
+\end{align*}
+This proves \eqref{eq:strict-energy}.
+
+The map $Y$ is a homeomorphism.  The inverse image of every generic northern
+great semicircle is therefore one boundary-to-boundary arc and has no closed
+component.  Thus $r=0$, $a=b=m(dY)/2$, and
+\eqref{eq:strict-a} follows from \eqref{eq:strict-energy}.
+\end{proof}
+
+The obstruction is not removed by choosing a more complicated smoothing
+sequence.
+
+\begin{theorem}[Stability of the obstruction under canonical smoothing]
+\label{thm:smoothing-obstruction}
+Let $Y_j=\Phi\circ\cX_j$ be any neat smooth sequence allowed by
+Proposition~17 of Document \texttt{17}, so that
+\begin{equation}\label{eq:strong-convergence}
+ Y_j\longrightarrow Y
+ \quad\text{uniformly and strongly in }W^{1,p}(M)
+\end{equation}
+for some $p>2$.  Let $a_j,b_j,r_j$ be defined by
+\eqref{eq:aj}--\eqref{eq:br}.  Then
+\begin{equation}\label{eq:r-to-zero}
+ r_j\longrightarrow0\quad\text{strongly in }L^2(M),
+ \qquad
+ a_j\longrightarrow\frac12m(dY)\quad\text{strongly in }L^2(M).
+\end{equation}
+In particular,
+\begin{align}
+ \cD_j&\longrightarrow0,\label{eq:D-zero}\\
+ \lim_j\|a_j\|_2^2
+ &\geq
+ \frac\pi2+\frac\pi{16}\left(1-\frac\pi4\right)^2.
+ \label{eq:aj-gap}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Take the countable intersection of the full-measure regular line sets for
+$Y$ and all $Y_j$.  Fix a line $\ell$ in this common set, let
+$\beta_\ell\subset\Sph^2_+$ be its northern semicircle, and put
+\[
+ A_\ell=Y^{-1}(\beta_\ell).
+\]
+This is one embedded interval with fixed boundary endpoints.  Orient the
+essential arc $A_{j,\ell}$ between the same endpoints and regard it as an
+integral one-current $T_{j,\ell}$.
+
+Uniform convergence and uniform continuity of $Y^{-1}$ imply
+\begin{equation}\label{eq:tube}
+ \supp T_{j,\ell}
+ \subset N_{\varepsilon_j}(A_\ell),
+ \qquad \varepsilon_j\downarrow0.
+\end{equation}
+If the lower limit of the masses is infinite, then
+\begin{equation}\label{eq:slice-liminf}
+ \liminf_j\Length(A_{j,\ell})\geq\Length(A_\ell)
+\end{equation}
+is immediate.  Otherwise take a subsequence realizing a finite lower limit.
+Compactness of integral one-currents gives a further subsequence converging
+to an integral current $T_\ell$.  Its boundary is the fixed difference of
+the two endpoints, and \eqref{eq:tube} gives
+$\supp T_\ell\subset A_\ell$.  The constancy theorem on an interval forces
+$T_\ell=[\![A_\ell]\!]$.  Lower semicontinuity of mass proves
+\eqref{eq:slice-liminf}.
+
+Fatou's lemma and the Crofton formula now give
+\begin{equation}\label{eq:mass-liminf}
+ \liminf_j\int_Ma_j\dd A_g
+ \geq\int_{\cL}\Length(A_\ell)\dd\nu(\ell)
+ =\frac12\int_Mm(dY)\dd A_g.
+\end{equation}
+The last equality uses the fact that $Y$ is a homeomorphism, so its full
+pullback has no additional cycles.
+
+The function $m$ is Lipschitz as a function of a linear map.  Strong
+$W^{1,p}$ convergence therefore gives
+\begin{equation}\label{eq:b-strong}
+ b_j=\frac12m(dY_j)\longrightarrow
+ b=\frac12m(dY)
+ \quad\text{strongly in }L^p(M).
+\end{equation}
+Since $0\leq a_j\leq b_j$, equations
+\eqref{eq:mass-liminf}--\eqref{eq:b-strong} imply
+\begin{equation}\label{eq:r-L1}
+ \|r_j\|_1=\int_M(b_j-a_j)\dd A_g\longrightarrow0.
+\end{equation}
+Using, for example, the available $p=4$ convergence and $0\leq r_j\leq b_j$,
+\[
+ \|r_j\|_2
+ \leq\|r_j\|_1^{1/3}\|r_j\|_4^{2/3}
+ \leq\|r_j\|_1^{1/3}\|b_j\|_4^{2/3}
+ \longrightarrow0.
+\]
+Together with \eqref{eq:b-strong}, this proves
+\eqref{eq:r-to-zero}.  Finally,
+\[
+ 0\leq\cD_j
+ \leq2\|r_j\|_2\|b_j\|_2\longrightarrow0,
+\]
+and Theorem~\ref{thm:fixed-obstruction} gives \eqref{eq:aj-gap}.
+\end{proof}
+
+\begin{corollary}[Failure of the proposed calibrated inequality]
+\label{cor:CD-false}
+For the fixed lift \eqref{eq:Phi-old}, the calibrated inequality
+\eqref{eq:old-CD} and Gate B of Documents \texttt{17} and \texttt{19} are
+false, even on the round equality model and for every permitted canonical
+smoothing sequence.
+\end{corollary}
+
+\begin{proof}
+Strong convergence gives
+\[
+ \int_Mm(dY_j)^2\dd A_g
+ \longrightarrow\int_Mm(dY)^2\dd A_g.
+\]
+By \eqref{eq:Z-action} and \eqref{eq:strict-energy}, the right side of
+\eqref{eq:old-CD} has a strictly positive lower limit.  Its left side tends
+to zero by \eqref{eq:D-zero}.  This contradicts \eqref{eq:old-CD}.
+
+On the double, the Crofton energy is twice the half energy.  Hence the right
+side of the cycle-payment gate in Document \texttt{17} also has a strictly
+positive lower limit, while its cycle-payment term tends to zero.
+\end{proof}
+
+\begin{remark}[Why moment corrections cannot repair this failure]
+On the round model the projected profiles are exactly the hemisphere
+profiles $h_z$.  Every moment defect
+$E_n=Z_n-Z_1^n$ and its differential vanish on this locus, and the Z\"ust
+form is calibrated.  The surplus in \eqref{eq:strict-energy} is created only
+by the auxiliary map $\Phi$.  Therefore no correction which vanishes on the
+hemisphere-profile locus can pay it.
+\end{remark}
+
+\section{Rigidity of an equality-compatible lift}
+\label{sec:lift-rigidity}
+
+The preceding failure is not specific to the trigonometric choice
+\eqref{eq:Phi-old}.
+
+\begin{proposition}[Unique sharp radial lift]
+\label{prop:radial-rigidity}
+Let
+\begin{equation}\label{eq:general-radial}
+ \Psi_T(re^{is})
+ =\bigl(\sin T(r)\cos s,\sin T(r)\sin s,\cos T(r)\bigr),
+ \quad T(0)=0,\quad T(1)=\frac\pi2,
+\end{equation}
+be an orientation-preserving radial boundary-fixing homeomorphism, smooth in
+the open disk.  Compose it on the round hemisphere with its canonical first
+moment $r=\sin\theta$.  If the resulting no-cycle map has
+\begin{equation}\label{eq:sharp-radial-energy}
+ \int_{\Sph^2_+}m(d(\Psi_T\circ\cX))^2\dd A\leq2\pi,
+\end{equation}
+then
+\begin{equation}\label{eq:arcsin}
+ T(r)=\arcsin r.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $S(\theta)=T(\sin\theta)$.  The two singular values are
+\[
+ S'(\theta),
+ \qquad \frac{\sin S(\theta)}{\sin\theta}.
+\]
+Degree and \eqref{eq:mean-radius} give a lower bound $2\pi$ in
+\eqref{eq:sharp-radial-energy}.  Equality therefore forces the two singular
+values to agree almost everywhere:
+\begin{equation}\label{eq:conformal-ODE}
+ S'(\theta)=\frac{\sin S(\theta)}{\sin\theta}.
+\end{equation}
+Integration gives
+\[
+ \log\tan\frac{S(\theta)}2
+ =\log\tan\frac\theta2+C.
+\]
+The boundary condition $S(\pi/2)=\pi/2$ forces $C=0$, so
+$S(\theta)=\theta$ and \eqref{eq:arcsin} follows.
+\end{proof}
+
+Thus the unique sharp radial lift is
+\begin{equation}\label{eq:Gamma}
+ \Gamma:\overline{\mathbb D}\longrightarrow\Sph^2_+,
+ \qquad
+ \Gamma(z)=\bigl(\Re z,\Im z,\sqrt{1-|z|^2}\bigr).
+\end{equation}
+
+\begin{proposition}[No fixed Lipschitz lift is sharp]
+\label{prop:no-lipschitz-lift}
+Let $\Psi:\overline{\mathbb D}\to\Sph^2_+$ be a boundary-fixing Lipschitz
+homeomorphism.  Its composition with the round orthographic projection
+$\cX:\Sph^2_+\to\overline{\mathbb D}$ cannot have no-cycle Crofton energy
+at most $2\pi$.
+\end{proposition}
+
+\begin{proof}
+If the energy were at most $2\pi$, degree and
+\eqref{eq:mean-radius} would force the boundary-fixing hemisphere
+homeomorphism $Y=\Psi\circ\cX$ to be weakly conformal and orientation
+preserving.  It is therefore a conformal self-homeomorphism of the disk.
+Since its boundary trace fixes every boundary point, $Y$ is the identity.
+Consequently $\Psi=\Gamma$.  But
+\[
+ \partial_r\sqrt{1-r^2}=-\frac r{\sqrt{1-r^2}},
+\]
+so $\Gamma$ is not Lipschitz on the closed Euclidean disk, a contradiction.
+\end{proof}
+
+\begin{remark}[Correction to the previous regularity decision]
+The square-root graph is indeed not Lipschitz as a standalone map on the
+closed Euclidean disk.  What fails is the inference that it therefore cannot
+be used.  The composite can be smooth if the disk map has the correct
+quadratic contact with the unit circle.  The next section makes this
+precise.
+\end{remark}
+
+\section{Smooth approximants for the sharp graph}
+\label{sec:sharp-approximation}
+
+\begin{proposition}[Quadratic-contact first-moment approximation]
+\label{prop:quadratic-contact}
+Let $\cX:M\to\overline{\mathbb D}$ be the Lipschitz map
+\eqref{eq:first-moment}, with boundary trace $e^{is}$.  In an inward collar
+coordinate $(t,s)$, there are smooth maps of pairs
+\begin{equation}\label{eq:Xj-sharp}
+ \cX_j^\sharp:(M,\partial M)\longrightarrow
+ (\overline{\mathbb D},\Sph^1)
+\end{equation}
+such that, for every finite $p$,
+\begin{equation}\label{eq:Xj-convergence}
+ \cX_j^\sharp\longrightarrow\cX
+ \quad\text{uniformly and strongly in }W^{1,p}(M),
+\end{equation}
+and
+\begin{align}
+ |\cX_j^\sharp|&<1
+ &&\text{on }\operatorname{int}M,\label{eq:neat-sharp}\\
+ \cX_j^\sharp(t,s)&=\cos t\,e^{is}
+ &&\text{for }0\leq t\leq\varepsilon_j,
+ \qquad\varepsilon_j\downarrow0.\label{eq:quadratic-collar}
+\end{align}
+Consequently
+\begin{equation}\label{eq:Yj-sharp}
+ Y_j^\sharp=\Gamma\circ\cX_j^\sharp
+\end{equation}
+is smooth on $M$, neat, and has collar normal form
+\begin{equation}\label{eq:sharp-normal-form}
+ Y_j^\sharp(t,s)
+ =(\cos t\cos s,\cos t\sin s,\sin t).
+\end{equation}
+Its antipodal double is a smooth equivariant degree-one map to $\Sph^2$.
+Moreover,
+\begin{equation}\label{eq:Y-uniform-only}
+ Y_j^\sharp\longrightarrow\Gamma\circ\cX
+ \quad\text{uniformly}.
+\end{equation}
+No Sobolev convergence is asserted in \eqref{eq:Y-uniform-only}.
+\end{proposition}
+
+\begin{proof}
+The trace and Lipschitz regularity of $\cX$ give
+\[
+ \cX(t,s)=e^{is}+O(t)
+\]
+uniformly in a collar.  Replace $\cX$ on a collar of width comparable to
+$\varepsilon_j$ by \eqref{eq:quadratic-collar}, and interpolate in the disk
+on the adjacent collar.  The function error is $O(\varepsilon_j)$ and the
+derivative error is uniformly bounded on a set of area
+$O(\varepsilon_j)$.  Hence this replacement tends to zero in every finite
+$W^{1,p}$ norm.  Standard relative smoothing treats the remaining interior.
+Finally apply an arbitrarily small radial contraction supported away from
+the displayed collar.  Convexity of the disk preserves the target and the
+contraction gives \eqref{eq:neat-sharp}.  Choosing the contraction after the
+transition profile preserves \eqref{eq:Xj-convergence}.
+
+The graph $\Gamma$ is smooth on the open disk.  On the collar,
+\[
+ \Gamma(\cos t\,e^{is})
+ =(\cos t\cos s,\cos t\sin s,\sin t),
+\]
+so the apparent square-root singularity is removed and the composite is
+smooth up to the boundary.  In a signed collar coordinate on the double,
+the horizontal coordinates are even and the vertical coordinate is odd;
+this proves smoothness across the seam.  Neatness and degree one follow from
+\eqref{eq:neat-sharp} and the boundary degree.  Finally, $\Gamma$ is
+uniformly continuous on the compact closed disk, so uniform convergence in
+\eqref{eq:Xj-convergence} gives \eqref{eq:Y-uniform-only}.
+\end{proof}
+
+\begin{proposition}[The raw first moment is neat in a product collar]
+\label{prop:raw-neat}
+Assume that the exactly normalized filling has a flat product boundary
+collar, as in the least-genus reduction.  Then
+\begin{equation}\label{eq:raw-neat}
+ \cX^{-1}(\Sph^1)=\partial M.
+\end{equation}
+Equivalently, the sharp graph height
+\begin{equation}\label{eq:graph-height}
+ h=\sqrt{1-|\cX|^2}
+\end{equation}
+is continuous, vanishes precisely on $\partial M$, and is strictly positive
+in the interior.
+\end{proposition}
+
+\begin{proof}
+The boundary inclusion in \eqref{eq:raw-neat} is already known.  Suppose
+$p\in\operatorname{int}M$ and $|\cX(p)|=1$.  Rigidity in the first-moment
+disk theorem of Document \texttt{13} gives an $s\in C$ such that
+\[
+ \cF_\alpha(p)=d_C(s,\alpha)
+ \qquad(\alpha\in C).
+\]
+At $\alpha=s$ this says
+\[
+ 0=\cF_s(p)
+ =\frac{\pi+u_s(p)-u_{s+\pi}(p)}2,
+\]
+and hence
+\begin{equation}\label{eq:triangle-equality-boundary}
+ u_{s+\pi}(p)=u_s(p)+\pi.
+\end{equation}
+Choose a minimizing path from $p$ to $\iota(s)$ and append either boundary
+semicircle from $\iota(s)$ to $\iota(s+\pi)$.  By
+\eqref{eq:triangle-equality-boundary}, the concatenated curve realizes the
+distance from $p$ to $\iota(s+\pi)$.
+
+This is impossible in a flat product collar.  Indeed, take the final short
+segment of the incoming minimizing path after it enters the collar.  The
+path cannot meet the boundary before its endpoint and then run along it:
+at its first boundary contact the same Euclidean corner-shortening argument
+would reduce its length.  Hence, in the Euclidean product coordinates, the
+final segment is a straight segment ending at $(0,s)$ from the interior.
+It cannot be tangent to the boundary there: a straight segment with zero
+normal velocity and endpoint on the boundary lies in the boundary.  It
+therefore meets the appended boundary semicircle with a nonzero corner.
+Replacing the two sufficiently short pieces adjacent to that corner by
+their Euclidean chord strictly decreases length while remaining in the
+collar.  The concatenation cannot be minimizing, contradicting
+\eqref{eq:triangle-equality-boundary}.
+Thus $|\cX|<1$ in the interior.
+\end{proof}
+
+The strict-collar perturbation gives considerably more than
+Proposition~\ref{prop:raw-neat}: it supplies the exact second-order boundary
+contact needed by the square-root graph.
+
+\begin{proposition}[Universal Hardy collar for the sharp graph]
+\label{prop:strict-collar-hardy}
+Assume that $(M,g)$ is exactly normalized and has a flat product collar
+\[
+ [0,b]\times C,
+ \qquad g=dt^2+ds^2,
+\]
+with boundary $\{t=0\}$.  Assume moreover that every minimizing curve
+between two boundary points is contained in the boundary.  Then there is
+\(b_0\in(0,b)\) such that, for \(0\leq t<b_0\),
+\begin{equation}\label{eq:exact-collar-distance}
+ u_\alpha(t,s)=\sqrt{t^2+d_C(s,\alpha)^2}.
+\end{equation}
+Consequently the canonical first moment has the form
+\begin{equation}\label{eq:radial-X-collar}
+ \cX(t,s)=R(t)e^{is},
+\end{equation}
+where, for \(x\in[0,\pi]\),
+\begin{align}
+ F_t(x)
+ &=\frac{\pi+\sqrt{t^2+x^2}
+                 -\sqrt{t^2+(\pi-x)^2}}2,
+ \label{eq:Ft-collar}\\
+ R(t)
+ &=\frac2\pi\int_0^\pi\cos x\cos F_t(x)\,\dd x.
+ \label{eq:R-collar}
+\end{align}
+Put
+\begin{equation}\label{eq:kappa-zero}
+ \kappa_0=\frac{\operatorname{Si}(2\pi)}\pi,
+ \qquad
+ \operatorname{Si}(2\pi)=\int_0^{2\pi}\frac{\sin u}{u}\,\dd u.
+\end{equation}
+Then \(\kappa_0>0\) and
+\begin{equation}\label{eq:R-asymptotic}
+ R(t)=1-\frac{\kappa_0}{2}t^2+o(t^2),
+ \qquad
+ R'(t)=-\kappa_0t+o(t).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:Hardy-collar-limit}
+ \lim_{t\downarrow0}
+ \frac{|R'(t)|^2}{1-R(t)^2}
+ =\kappa_0
+ =\frac{\operatorname{Si}(2\pi)}\pi
+ =0.45141166\ldots .
+\end{equation}
+Thus \(\Gamma\circ\cX\) is Lipschitz on a smaller closed collar.  No
+smoothness at the seam is asserted.
+\end{proposition}
+
+\begin{proof}
+Let \(K=\{b\}\times C\).  For \(y=(b,\beta)\), define
+\[
+ E(s,\alpha,y)
+ =d_{\mathrm{flat}}((0,s),y)+d_g(y,\iota(\alpha))-d_C(s,\alpha).
+\]
+This continuous function is nonnegative.  Equality would concatenate a
+flat minimizing segment from \((0,s)\) to \(y\) with a minimizing path from
+\(y\) to \(\iota(\alpha)\), producing a boundary-to-boundary minimizer
+which meets \(K\), contrary to the hypothesis.  Compactness gives
+\(E\geq\gamma>0\).  Any path from \((t,s)\) to \(\iota(\alpha)\) which
+exits the collar has length at least
+\[
+ d_C(s,\alpha)+\gamma-t.
+\]
+The straight collar segment has length
+\[
+ \sqrt{t^2+d_C(s,\alpha)^2}\leq d_C(s,\alpha)+t.
+\]
+Hence an exit is impossible when \(2t<\gamma\), and Euclidean geometry in
+the lifted cylinder proves \eqref{eq:exact-collar-distance}.
+
+Rotational covariance and reflection symmetry in the integral defining
+\(\cX\) give \eqref{eq:radial-X-collar}--\eqref{eq:R-collar}.  For \(t>0\),
+differentiation under the integral gives
+\begin{multline}\label{eq:R-prime-integral}
+ \frac{R'(t)}t
+ =-\frac1\pi\int_0^\pi\cos x\sin F_t(x)\\
+ {}\cdot\left(
+ \frac1{\sqrt{x^2+t^2}}
+ -\frac1{\sqrt{(\pi-x)^2+t^2}}
+ \right)\dd x.
+\end{multline}
+Near either endpoint, the factor \(\sin F_t(x)\) cancels the apparent
+reciprocal singularity, so dominated convergence applies.  Since
+\(F_0(x)=x\),
+\begin{align*}
+ \lim_{t\downarrow0}\frac{R'(t)}t
+ &=-\frac1\pi\int_0^\pi\sin x\cos x
+       \left(\frac1x-\frac1{\pi-x}\right)\dd x\\
+ &=-\frac2\pi\int_0^\pi\frac{\sin x\cos x}{x}\,\dd x
+ =-\frac{\operatorname{Si}(2\pi)}\pi.
+\end{align*}
+Integration proves \eqref{eq:R-asymptotic}.  Positivity follows from
+\[
+ \operatorname{Si}(2\pi)
+ =\int_0^\pi\sin u\left(\frac1u-\frac1{u+\pi}\right)\dd u>0.
+\]
+Finally, the squared radial stretch of the graph is
+\(R'(t)^2/(1-R(t)^2)\), while its angular stretch is \(R(t)\).
+Equation \eqref{eq:Hardy-collar-limit} therefore proves the Lipschitz
+claim.
+\end{proof}
+
+\begin{corollary}[Global regularity after the strict perturbation]
+\label{cor:strict-graph-global}
+After the strict-collar perturbation of Document \texttt{15}, every
+boundary-to-boundary minimizer is a shorter boundary arc.  For that fixed
+counterexample the raw sharp graph
+\begin{equation}\label{eq:raw-sharp-graph}
+ Y^\sharp=\Gamma\circ\cX
+\end{equation}
+is globally Lipschitz and
+\begin{equation}\label{eq:global-Hardy-finite}
+ \int_M\frac{|d|\cX||^2}{1-|\cX|^2}\,\dd A_g<\infty.
+\end{equation}
+Moreover it admits smooth neat degree-one approximants, standard on a
+shrinking collar, which converge to \(Y^\sharp\) strongly in \(W^{1,p}\)
+for every finite \(p\).
+\end{corollary}
+
+\begin{proof}
+Although Document \texttt{15} states the minimizing-curve conclusion for
+antipodal endpoints, its proof gives the asserted strengthening.  If a
+minimizer between arbitrary boundary points for the perturbed metric has
+length \(d_C\), domination of the original metric and its exact
+normalization force equality in both length comparisons.  It therefore
+never enters the region where the conformal factor was increased, and
+Euclidean equality in the flat collar makes it the shorter horizontal
+boundary arc.
+
+Proposition~\ref{prop:strict-collar-hardy} controls the graph differential
+on a boundary collar.  Proposition~\ref{prop:raw-neat} and compactness give
+\(|\cX|\leq1-\eta\) on the complement of a smaller collar, for some
+metric-dependent \(\eta>0\).  There \(\Gamma\) is Lipschitz.  This proves
+global Lipschitz regularity and \eqref{eq:global-Hardy-finite}.
+
+For the last assertion, replace the map on a shrinking collar by
+\((\cos t\,e^{is},\sin t)\), interpolate across an adjacent shrinking
+band, and smooth relatively on the compact interior.  The expansion
+\eqref{eq:R-asymptotic} gives uniformly bounded derivatives throughout the
+replacement, while its support has area tending to zero.  Ordinary
+Lipschitz approximation on the remaining compact set then gives strong
+\(W^{1,p}\) convergence for every finite \(p\), preserving the boundary
+trace, neatness, and degree.
+\end{proof}
+
+\begin{corollary}[Exact normalization on the round model]
+\label{cor:round-sharp}
+On the round hemisphere, the canonical map already satisfies
+\[
+ \cX(t,s)=\cos t\,e^{is}
+\]
+in inward distance $t$ from the equator.  Hence
+$\Gamma\circ\cX$ is the identity, its full half-Crofton density is
+$b\equiv1/2$, it has no discarded cycles, and
+\begin{equation}\label{eq:round-sharp-energy}
+ \int_Mm(d(\Gamma\circ\cX))^2\dd A=2\pi,
+ \qquad \|a\|_2^2=\frac\pi2.
+\end{equation}
+\end{corollary}
+
+\section{The corrected conditional closure}
+\label{sec:corrected-gate}
+
+For the maps $Y_j^\sharp$ of Proposition~\ref{prop:quadratic-contact}, let
+$a_j^\sharp,b_j^\sharp,r_j^\sharp$ and $\cD_j^\sharp$ be defined as in
+\eqref{eq:aj}--\eqref{eq:Dj}.  Hemisphere factorization and neatness give a
+unique essential arc for almost every projective line exactly as in
+Document \texttt{17}.
+
+\begin{conditional}[Sharp-graph calibrated Crofton gate]
+\label{cond:sharp-gate}
+Suppose that for every exactly normalized filling with
+$\Area(M,g)<2\pi$ one can choose the
+approximants of Proposition~\ref{prop:quadratic-contact} and numbers
+$\lambda_j\uparrow1$ such that
+\begin{equation}\label{eq:sharp-CD}
+ 4\cD_j^\sharp
+ \geq
+ \int_Mm(dY_j^\sharp)^2\dd A_g-B_Z(\lambda_j)-o(1).
+\end{equation}
+Then the filling area conjecture \eqref{eq:FAC} holds.
+\end{conditional}
+
+\begin{proof}
+The exact algebraic identity \eqref{eq:four-identity} and
+\eqref{eq:sharp-CD} give
+\[
+ 4\|a_j^\sharp\|_2^2\leq B_Z(\lambda_j)+o(1)\longrightarrow2\pi.
+\]
+The traffic compactness theorem of Document \texttt{17} uses only the
+uniform $L^2$ bound for the selected incidence densities; it does not
+require Sobolev convergence of $Y_j^\sharp$.  It therefore produces a
+deck-displacing probability plan on the orientation double with squared
+$L^2$ traffic at most $\pi/4$.  The established traffic criterion gives the
+relative Pu inequality, which is equivalent to \eqref{eq:FAC}.
+\end{proof}
+
+The pointwise-looking version of \eqref{eq:sharp-CD} is
+\begin{equation}\label{eq:sharp-CD-localized}
+ 4\int_Mr_j^\sharp(2b_j^\sharp-r_j^\sharp)\dd A_g
+ \geq
+ \int_M\bigl(m(dY_j^\sharp)^2-\zeta_{\lambda_j}\bigr)\dd A_g-o(1).
+\end{equation}
+Only its integrated form is needed.  Corollary~\ref{cor:round-sharp} shows
+that the corrected gate has the right limiting equality model: both sides
+tend to zero on the round hemisphere.
+
+\begin{remark}[The deficit restriction is substantive]
+The sharp essential-arc estimate is not expected to hold for every
+area-enlarged exactly normalized filling.  A successful proof may use the
+hypothesis $\Area(M)<2\pi$ before constructing or estimating the traffic.
+Thus the repaired program is a contradiction argument for a least-genus
+positive-deficit filling, not a universal energy theorem for the canonical
+map on all normalized metrics.
+\end{remark}
+
+\section{A capacity bridge from the sharp graph to topology replacement}
+\label{sec:capacity-bridge}
+
+The graph singularity in \eqref{eq:graph-differential} is not merely a
+regularity nuisance.  If level sets of the graph height retain a handle, the
+least-genus replacement theorem forces a quantitative amount of precisely
+that singular energy.  The following condenser estimate is independent of
+the Crofton construction.
+
+There is also an exact flux identity which keeps track of the angular
+degree of the first-moment map.  This turns the two-dimensional conformality
+defect of the sharp graph into a one-dimensional level-set functional.
+
+\begin{proposition}[Level flux and Beltrami defect for the sharp graph]
+\label{prop:level-flux-beltrami}
+Assume that the first-moment map
+\(
+ \cX:M\longrightarrow\overline{\mathbb D}
+\)
+is smooth, proper over \(\mathbb D\), and has relative degree one.  Put
+\[
+ h=\sqrt{1-|\cX|^2},
+ \qquad
+ \rho=|\cX|=\sqrt{1-h^2},
+ \qquad
+ Y=(\cX,h):M\longrightarrow\Sph^2_+.
+\]
+On the set where \(0<\rho<1\), write locally
+\(\cX=\rho e^{i\theta}\) and define
+\begin{equation}\label{eq:beltrami-one-form}
+ \alpha=d(\arcsin\rho)=-\frac{dh}{\rho},
+ \qquad
+ \beta=\rho\,d\theta,
+ \qquad
+ \mathfrak b=\alpha+*\beta.
+\end{equation}
+If \(e_Y=\frac12|dY|^2\) and \(j_Y\) is the signed Jacobian, then
+\begin{equation}\label{eq:beltrami-energy}
+ e_Y-j_Y=\frac12|\mathfrak b|^2
+\end{equation}
+and, pointwise,
+\begin{equation}\label{eq:mean-beltrami-comparison}
+ \frac14|\mathfrak b|^2
+ \leq m(dY)^2-j_Y
+ \leq\frac12|\mathfrak b|^2.
+\end{equation}
+
+For almost every regular value \(t\in(0,1)\), let
+\begin{equation}\label{eq:height-core-flux}
+ H_t=\{h\geq t\},
+ \qquad
+ F(t)=\int_{\{h=t\}}|\nabla h|\,\dd s,
+ \qquad
+ \rho_t=\sqrt{1-t^2}.
+\end{equation}
+Then
+\begin{equation}\label{eq:exact-level-flux}
+ F(t)-2\pi\rho_t^2
+ =\rho_t\int_{\{h=t\}}\mathfrak b(\nu)\,\dd s,
+\end{equation}
+where \(\nu\) is the outward unit conormal of \(H_t\).  Consequently, for
+every interval \(I\Subset(0,1)\) consisting almost everywhere of regular
+values,
+\begin{equation}\label{eq:coarea-beltrami-lower}
+ \int_{\{h\in I\}}|\mathfrak b|^2\dd A_g
+ \geq
+ \int_I
+ \frac{\bigl(F(t)-2\pi(1-t^2)\bigr)^2}
+ {(1-t^2)F(t)}\,\dd t,
+\end{equation}
+and hence
+\begin{equation}\label{eq:coarea-mean-defect-lower}
+ \int_{\{h\in I\}}\bigl(m(dY)^2-j_Y\bigr)\dd A_g
+ \geq\frac14\int_I
+ \frac{\bigl(F(t)-2\pi(1-t^2)\bigr)^2}
+ {(1-t^2)F(t)}\,\dd t.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The polar expression for the round metric is
+\[
+ Y^*g_{\Sph^2}=\alpha^2+\beta^2.
+\]
+With the convention \(*e^1=e^2\), \(*e^2=-e^1\) in a positively
+oriented orthonormal coframe, direct expansion gives
+\[
+ \frac12|\alpha+*\beta|^2
+ =\frac12\bigl(|\alpha|^2+|\beta|^2\bigr)-*(\alpha\wedge\beta)
+ =e_Y-j_Y,
+\]
+which proves \eqref{eq:beltrami-energy}.  If \(a,b\geq0\) are the singular
+values of \(dY\), the lower mean-radius inequality and the root-mean-square
+upper bound are
+\begin{equation}\label{eq:mean-radius-two-sided}
+ ab+\frac14(a-b)^2
+ \leq m(dY)^2
+ \leq\frac12(a^2+b^2).
+\end{equation}
+When \(j_Y=ab\), subtracting \(ab\) in
+\eqref{eq:mean-radius-two-sided} bounds \(m(dY)^2-j_Y\) between
+\((a-b)^2/4\) and \((a-b)^2/2\).  When \(j_Y=-ab\), adding \(ab\), using
+the lower bound \(m(dY)^2\geq(a+b)^2/4\), and using the upper bound in
+\eqref{eq:mean-radius-two-sided} bound \(m(dY)^2-j_Y\) between
+\((a+b)^2/4\) and \((a+b)^2/2\).  Since
+\(|\mathfrak b|^2=(a-b)^2\) in the first case and
+\(|\mathfrak b|^2=(a+b)^2\) in the second, this proves
+\eqref{eq:mean-beltrami-comparison}.
+
+The relative degree assumption gives the oriented winding identity
+\begin{equation}\label{eq:circle-winding-one}
+ \int_{\{h=t\}}d\theta=2\pi.
+\end{equation}
+Indeed, \(H_t=\cX^{-1}(\{|z|\leq\rho_t\})\), and the restriction to its
+oriented boundary has total degree one over the target circle.  If \(T\)
+is the positively oriented unit tangent to \(\partial H_t\), then
+\(T=J\nu\), while \(\nu\) points toward decreasing \(h\).  Formula
+\eqref{eq:beltrami-one-form} therefore gives
+\[
+ \rho_t\mathfrak b(\nu)
+ =|\nabla h|-\rho_t^2d\theta(T).
+\]
+Integration and \eqref{eq:circle-winding-one} prove
+\eqref{eq:exact-level-flux}.  Cauchy--Schwarz on the regular level yields
+\[
+ \int_{\{h=t\}}\frac{|\mathfrak b|^2}{|\nabla h|}\,\dd s
+ \geq
+ \frac{\bigl(\int_{\{h=t\}}\mathfrak b(\nu)\,\dd s\bigr)^2}
+ {\int_{\{h=t\}}|\nabla h|\,\dd s}.
+\]
+Substitution of \eqref{eq:exact-level-flux} and coarea prove
+\eqref{eq:coarea-beltrami-lower}; then
+\eqref{eq:mean-beltrami-comparison} proves
+\eqref{eq:coarea-mean-defect-lower}.
+\end{proof}
+
+The proposition is stated for a smooth map.  For the canonical raw first
+moment, which is only known to be Lipschitz, it may be applied directly to
+the smooth sharp approximants.  Passing the flux identities to the raw map
+would require a separate weak coarea and degree argument; no such passage
+is used below.
+
+\begin{corollary}[One-dimensional relaxation on topology-bearing levels]
+\label{cor:one-dimensional-relaxation}
+Suppose, in addition, that for almost every \(t\) in an interval
+\(I\Subset(0,1)\), the core \(H_t\) is connected, has connected complement,
+and satisfies \(q(H_t)\geq1\).  Set
+\begin{equation}\label{eq:x-flux-ratio}
+ A(t)=\Area(H_t),
+ \qquad
+ x(t)=\frac{F(t)}{2\pi(1-t^2)}.
+\end{equation}
+Then
+\begin{align}
+ -\frac{A'(t)}{A(t)+\delta}
+ &\geq\frac{1}{(1-t^2)x(t)},
+ \label{eq:area-flux-ode}\\
+ \int_{\{h\in I\}}\bigl(m(dY)^2-j_Y\bigr)\dd A_g
+ &\geq\frac\pi2\int_I
+ \left(x(t)+\frac1{x(t)}-2\right)\dd t.
+ \label{eq:scalar-beltrami-cost}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+The topology-replacement inequality gives
+\[
+ \sum_{\gamma\subset\partial H_t}\Length(\gamma)^2
+ \geq2\pi(A(t)+\delta).
+\]
+Since the square of the total level length dominates the sum of component
+squares, coarea and Cauchy--Schwarz give
+\[
+ 2\pi(A(t)+\delta)
+ \leq\Length(\partial H_t)^2
+ \leq F(t)(-A'(t)).
+\]
+This is \eqref{eq:area-flux-ode}.  Substituting
+\(F=2\pi(1-t^2)x\) into
+\eqref{eq:coarea-mean-defect-lower} gives
+\eqref{eq:scalar-beltrami-cost}.
+\end{proof}
+
+\begin{remark}[Exact scalar escape]
+\label{rem:scalar-escape}
+The system \eqref{eq:area-flux-ode}--\eqref{eq:scalar-beltrami-cost} alone
+cannot close the proof.  Indeed, the formal choice
+\begin{equation}\label{eq:scalar-escape}
+ x(t)\equiv1,
+ \qquad
+ A(t)+\delta
+ =2\pi\exp(-\operatorname{arctanh}t)
+ =2\pi\sqrt{\frac{1-t}{1+t}}
+\end{equation}
+has \(A(0)=2\pi-\delta\), saturates \eqref{eq:area-flux-ode}, and makes
+the right-hand side of \eqref{eq:scalar-beltrami-cost} vanish.  It remains
+nonnegative until
+\begin{equation}\label{eq:scalar-death-height}
+ T_\delta=\tanh\!\left(\log\frac{2\pi}{\delta}\right).
+\end{equation}
+Thus a scalar level-area argument can force a positive defect only if it
+proves that topology survives beyond the model death height
+\(T_\delta\), or if it supplies an additional constraint excluding
+\eqref{eq:scalar-escape}.  The formula is not a realized counterexample;
+it identifies the missing input.  Such an input must remember more than
+area and total flux---for example signed cycle incidence, cyclic order of
+the raw distance fan, or a quantitative lower bound for the height at which
+the first-moment cores can lose their handle.
+\end{remark}
+
+\begin{theorem}[Topological condenser lower bound]
+\label{thm:topological-capacity}
+Let $M$ be a least-genus counterexample with deficit $\delta$.  Let
+$H_1\Subset\operatorname{int}H_0\Subset\operatorname{int}M$ be connected
+compact smooth subsurfaces such that
+\begin{enumerate}
+\item $M\setminus H_i$ is connected for $i=0,1$;
+\item $q(H_1)\geq1$;
+\item $\Omega=H_0\setminus\operatorname{int}H_1$ is connected.
+\end{enumerate}
+Let $u$ be the harmonic condenser potential
+\begin{equation}\label{eq:condenser-u}
+ \Delta u=0\quad\text{on }\Omega,
+ \qquad
+ u|_{\partial H_0}=0,
+ \qquad
+ u|_{\partial H_1}=1,
+\end{equation}
+and put
+\begin{equation}\label{eq:capacity}
+ \operatorname{Cap}(H_1,H_0)
+ =\int_\Omega|\nabla u|^2\dd A_g.
+\end{equation}
+Then
+\begin{equation}\label{eq:capacity-lower}
+ \boxed{
+ \operatorname{Cap}(H_1,H_0)
+ \geq
+ \frac{2\pi}
+ {\displaystyle
+  \log\frac{\Area(H_0)+\delta}{\Area(H_1)+\delta}}.
+ }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For a regular value $t\in(0,1)$, let
+\[
+ K_t
+ =H_1\cup\{x\in\Omega:u(x)\geq t\},
+ \qquad
+ A(t)=\Area(K_t).
+\]
+Every component of $\{u<t\}$ touches $\partial H_0$: otherwise the maximum
+principle applied to such a component, whose boundary is a level set, would
+force $u\equiv t$.  Since $M\setminus H_0$ is connected, it follows that
+$M\setminus K_t$ is connected.  Similarly every component of
+$\{u>t\}$ touches $\partial H_1$, so $K_t$ is connected.
+
+The subsurface $H_1$ contains a curve carrying nonzero topology in $M$ by
+the genus-drop bookkeeping of Document \texttt{10}.  This curve remains in
+$K_t$.  Since the complement of $K_t$ is connected, $q(K_t)\geq1$.
+Thus every regular $K_t$ is admissible for the multi-domain replacement
+inequality, which gives
+\begin{equation}\label{eq:Kt-topology}
+ \sum_{\gamma\subset\partial K_t}\Length(\gamma)^2
+ \geq2\pi\bigl(A(t)+\delta\bigr).
+\end{equation}
+
+Let
+\[
+ P(t)=\sum_{\gamma\subset\partial K_t}\Length(\gamma).
+\]
+The coarea formula gives
+\begin{equation}\label{eq:A-prime-cap}
+ -A'(t)=\int_{u=t}\frac1{|\nabla u|}\dd s
+\end{equation}
+for almost every regular $t$.  Harmonicity and the divergence theorem show
+that the total flux
+\begin{equation}\label{eq:constant-flux}
+ \Phi=\int_{u=t}|\nabla u|\dd s
+\end{equation}
+is independent of $t$.  Green's identity, or coarea followed by integration
+in $t$, gives
+\begin{equation}\label{eq:flux-capacity}
+ \Phi=\operatorname{Cap}(H_1,H_0).
+\end{equation}
+By Cauchy--Schwarz on the full regular level,
+\begin{equation}\label{eq:level-CS}
+ P(t)^2
+ \leq
+ \left(\int_{u=t}|\nabla u|\dd s\right)
+ \left(\int_{u=t}\frac1{|\nabla u|}\dd s\right)
+ =\operatorname{Cap}(H_1,H_0)(-A'(t)).
+\end{equation}
+Since $P(t)^2$ is at least the sum of the squared component lengths,
+\eqref{eq:Kt-topology} and \eqref{eq:level-CS} yield
+\[
+ -\frac{A'(t)}{A(t)+\delta}
+ \geq\frac{2\pi}{\operatorname{Cap}(H_1,H_0)}
+\]
+for almost every $t$.  Integrating from $0$ to $1$ and using
+\[
+ A(0)=\Area(H_0),
+ \qquad
+ A(1)=\Area(H_1)
+\]
+proves \eqref{eq:capacity-lower}.
+\end{proof}
+
+\begin{corollary}[Topological Hardy cost for the graph height]
+\label{cor:graph-Hardy}
+Let $h=\sqrt{1-|\cX|^2}$, put \(H_t=\{h\geq t\}\), and suppose
+$0<a<b$ are regular values such that the full superlevel sets
+$H_a\supset H_b$ satisfy the hypotheses of
+Theorem~\ref{thm:topological-capacity}.  Then, with the
+left-hand side interpreted as $+\infty$ if $h\notin W^{1,2}$ on the band,
+\begin{equation}\label{eq:graph-Hardy}
+ \boxed{
+ \int_{\{a<h<b\}}|\nabla h|^2\dd A_g
+ \geq
+ \frac{2\pi(b-a)^2}
+ {\displaystyle
+  \log\frac{\Area(H_a)+\delta}{\Area(H_b)+\delta}}.
+ }
+\end{equation}
+Where $0<h<1$,
+\begin{equation}\label{eq:h-gradient}
+ |\nabla h|^2
+ =\frac{|\operatorname{Re}(\overline{\cX}\,d\cX)|^2}
+ {1-|\cX|^2},
+\end{equation}
+so \eqref{eq:graph-Hardy} controls exactly the singular radial term in the
+sharp-graph differential.
+\end{corollary}
+
+\begin{proof}
+On \(H_a\setminus\operatorname{int}H_b=\{a\leq h<b\}\), the function
+\[
+ v=\frac{h-a}{b-a}
+\]
+is an admissible competitor for the condenser capacity.  The Dirichlet
+principle and Theorem~\ref{thm:topological-capacity} give
+\[
+ \frac1{(b-a)^2}\int_{\{a<h<b\}}|\nabla h|^2\dd A_g
+ \geq\operatorname{Cap}(H_b,H_a)
+ \geq
+ \frac{2\pi}
+ {\log\frac{\Area(H_a)+\delta}{\Area(H_b)+\delta}}.
+\]
+This is \eqref{eq:graph-Hardy}.  Differentiating
+$h=(1-|\cX|^2)^{1/2}$ gives \eqref{eq:h-gradient}.
+\end{proof}
+
+\begin{remark}[What the capacity bridge achieves]
+Proposition~\ref{prop:raw-neat} implies that graph-height superlevels are
+compactly contained in the interior.  It does not by itself prove that a
+nested interval of the full superlevels satisfies all the
+connected-complement and topology-persistence hypotheses in
+Corollary~\ref{cor:graph-Hardy}; selecting such an interval is a separate
+topological level-set step.  Whenever it is available,
+\eqref{eq:graph-Hardy} converts topology persistence into a sharp lower
+bound for the previously uncontrolled square-root derivative.
+
+The estimate still does not control the Crofton anisotropy $Q$: a large
+radial graph energy can be conformally matched by the angular direction and
+need not itself create closed pullback cycles.  The missing step is now
+narrower---compare the condenser flux, with its oriented minimizing-fan
+realization, to essential-sheet Beltrami mass or to a handle-domain boundary
+saving.
+\end{remark}
+
+\section{A fixed-scale Abel current-to-cut scaffold}
+\label{sec:abel-current-cut}
+
+The canonical Abel radius from Document \texttt{05} is the unique
+\(r_\delta\in(0,1)\) for which
+\begin{equation}\label{eq:canonical-Abel-radius}
+ 2\pi-B(r_\delta)=\frac\delta2,
+ \qquad
+ B(r)=\frac{16}{\pi}
+ \sum_{\substack{n\geq1\\n\ {\rm odd}}}\frac{r^{2n}}{n^2}.
+\end{equation}
+At a regular point let
+\(q_p:C\to\Sph^1\) be the raw visual fan, write
+\[
+ q_p(\alpha)=\sum_{n\in\mathbb Z}\widehat q_p(n)e^{in\alpha},
+\]
+and put
+\begin{equation}\label{eq:Abel-W-fourier}
+ W(p)=\mathcal W_{r_\delta}(p)
+ =\sum_{n\in\mathbb Z}n r_\delta^{2|n|}
+       |\widehat q_p(n)|^2,
+ \qquad
+ E_\delta=\int_M(W-1)\dd A_g=\frac\delta2.
+\end{equation}
+Define
+\begin{equation}\label{eq:m-delta}
+ m_\delta=\max_{n\geq1}n r_\delta^{2n},
+ \qquad P_\delta=\{p:W(p)>1\}.
+\end{equation}
+
+\begin{proposition}[Strict fixed-scale concentration]
+\label{prop:strict-Abel-concentration}
+One has \(m_\delta>1\), \(W<m_\delta\) at almost every regular point, and
+\begin{equation}\label{eq:strict-Abel-area}
+ \boxed{
+ \Area(P_\delta)>
+ \frac{E_\delta}{m_\delta-1}.
+ }
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Parseval and \(|q_p|=1\) give
+\begin{equation}\label{eq:W-max}
+ W(p)\leq m_\delta
+       \sum_{n\in\mathbb Z}|\widehat q_p(n)|^2
+ =m_\delta.
+\end{equation}
+If equality held at a regular point, every negative and zero Fourier mode
+would vanish and every positive mode would be supported on the finite set
+\[
+ \{n\geq1:nr_\delta^{2n}=m_\delta\}.
+\]
+Thus \(q_p\) would be a finite analytic polynomial with unit modulus on the
+circle.  A polynomial inner function is a monomial, so
+\(q_p(\alpha)=ce^{in\alpha}\).  The regular minimizing-fan theorem gives
+almost-everywhere injectivity of \(q_p\); hence \(n=1\).  But the
+corresponding weight is \(r_\delta^2<1\).  Since
+\(E_\delta>0\), some points have \(W>1\), so \(m_\delta>1\).  Equality in
+\eqref{eq:W-max} is therefore impossible almost everywhere.
+
+On \(M\setminus P_\delta\), \(W-1\leq0\).  Hence
+\[
+ E_\delta
+ \leq\int_{P_\delta}(W-1)\dd A_g
+ <(m_\delta-1)\Area(P_\delta),
+\]
+which is \eqref{eq:strict-Abel-area}.
+\end{proof}
+
+\begin{remark}[There is no uniform injectivity gap]
+\label{rem:no-uniform-Abel-gap}
+The strict inequality \(W<m_\delta\) has no modulus depending only on
+\(r_\delta\).  Fix \(n\geq2\).  Partition the target circle into \(N\)
+equal arcs.  Each target arc has \(n\) inverse intervals under
+\(e^{i\alpha}\mapsto e^{in\alpha}\); map those intervals increasingly onto
+the \(n\) equal subarcs of the target arc.  The resulting perfect-shuffle
+map \(q_{n,N}:C\to\Sph^1\) is an almost-everywhere bijective, branchwise
+orientation-preserving interval exchange and satisfies
+\[
+ \|q_{n,N}-e^{in\alpha}\|_{L^\infty}\longrightarrow0.
+\]
+Therefore
+\[
+ \mathcal W_r(q_{n,N})\longrightarrow nr^{2n}.
+\]
+Taking \(n\) which maximizes \(nr^{2n}\) shows that even injectivity and
+branchwise positive order allow values arbitrarily close to \(m(r)\).
+These shuffles are not asserted to be realized distance fans.  They prove
+that any quantitative strictness must use more of the minimizing-geodesic
+incidence than those two properties.
+\end{remark}
+
+For a smooth interior subsurface \(H\), set
+\begin{equation}\label{eq:topological-cap}
+ \operatorname{cap}(H)
+ =\frac1{2\pi}
+   \sum_{\gamma\subset\partial H}\Length(\gamma)^2,
+ \qquad
+ S(H)=\operatorname{cap}(H)-\Area(H).
+\end{equation}
+The least-genus topology-replacement theorem says \(S(H)\geq\delta\) for
+every admissible topology-carrying \(H\).
+
+\begin{conditional}[Fixed-scale Abel carrier enclosure]
+\label{cond:Abel-carrier}
+Suppose there exist \(0<e\leq E_\delta\), a measurable set
+\(K\subset P_\delta\), and an admissible topology-carrying smooth
+subsurface \(H\supset K\) such that
+\begin{align}
+ \int_K(W-1)\dd A_g&\geq e,
+ \label{eq:carrier-charge}\\
+ \operatorname{cap}(H)
+ &\leq\left(2+\frac1{m_\delta-1}\right)e.
+ \label{eq:carrier-cap}
+\end{align}
+Then the supposed least-genus counterexample cannot exist; hence this
+carrier-enclosure assertion would prove the filling area conjecture.
+\end{conditional}
+
+\begin{proof}
+The strict pointwise inequality in
+Proposition~\ref{prop:strict-Abel-concentration} gives
+\[
+ \Area(K)>\frac{e}{m_\delta-1}.
+\]
+Therefore
+\[
+ S(H)
+ =\operatorname{cap}(H)-\Area(H)
+ <\left(2+\frac1{m_\delta-1}\right)e
+   -\frac{e}{m_\delta-1}
+ =2e\leq2E_\delta=\delta,
+\]
+contradicting topology replacement.
+\end{proof}
+
+\begin{remark}[The carrier must contain all of the net charge]
+\label{rem:all-net-carrier}
+The apparent freedom to choose \(e<E_\delta\) is illusory at the stated
+constant.  Put \(c=(m_\delta-1)^{-1}\).  If one only uses
+\(W-1\leq m_\delta-1\), then \(\Area(H)\geq ce\).  Topology replacement
+together with a relaxed cap bound
+\[
+ \operatorname{cap}(H)\leq(2+c)e+\tau
+\]
+forces
+\[
+ 2E_\delta=\delta
+ \leq\operatorname{cap}(H)-\Area(H)
+ \leq2e+\tau,
+ \qquad
+ e\geq E_\delta-\frac\tau2.
+\]
+For the actual strict inequality \(W<m_\delta\), both of the last two
+inequalities are strict and hence \(e>E_\delta-\tau/2\).  Thus at
+\(\tau=0\) no carrier with \(e\leq E_\delta\) can satisfy the asserted cap
+bound.  Numerically, the carrier must therefore account for at least the
+entire net excess.  This conclusion alone does \emph{not} say that the
+carrier contains the whole signed current or that its construction respects
+cancellation: those are additional geometric requirements in the proposed
+current-to-carrier theorem.  Nor is an unspecified \(o(1)\) cap error
+enough.  By
+Remark~\ref{rem:no-uniform-Abel-gap}, the strict area credit has no uniform
+margin capable of absorbing it.
+\end{remark}
+
+The carrier statement isolates a useful strictness mechanism: its cap bound
+need not itself be strict.  Strictness comes from Fourier rigidity of an
+actual injective minimizing fan.  Charge selection and qualitative topology
+will be supplied below.  What remains is to manufacture the quantitative
+single-hull boundary budget while respecting cancellation in the signed
+quantity \(W-1\).
+
+\begin{lemma}[Componentwise current-to-cut selection]
+\label{lem:componentwise-current-cut}
+Let \(K\) be a compact topology core of area \(A_*\).  Suppose its
+prospective boundary components move independently through pairwise
+disjoint annular transition regions \(U_i\).  Let
+\(f_i:U_i\to(0,T_i)\) be smooth proper level coordinates whose regular
+levels \(\gamma_i(t)\) are embedded circles.  Assume that every independent
+regular choice \(\mathbf t=(t_i)\) bounds an admissible topology-carrying
+subsurface \(H_{\mathbf t}\supset K\), and that its complete boundary is
+exactly the disjoint union
+\[
+ \partial H_{\mathbf t}=\bigsqcup_i\gamma_i(t_i).
+\]
+Put
+\begin{equation}\label{eq:annular-DV}
+ D_i=\int_{U_i}|\nabla f_i|^2\dd A_g,
+ \qquad V_i=\Area(U_i).
+\end{equation}
+Then some independent regular choice satisfies
+\begin{equation}\label{eq:componentwise-surplus}
+ S(H_{\mathbf t})
+ \leq\frac1{2\pi}\sum_i\frac{D_iV_i}{T_i^2}-A_*.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Coarea followed by Cauchy--Schwarz gives
+\[
+ \int_0^{T_i}\Length(\gamma_i(t))\dd t
+ \leq\sqrt{D_iV_i}.
+\]
+Thus one can choose each regular \(t_i\) independently so that
+\[
+ \Length(\gamma_i(t_i))^2\leq\frac{D_iV_i}{T_i^2}.
+\]
+Summing the component squares and using \(\Area(H_{\mathbf t})\geq A_*\)
+proves \eqref{eq:componentwise-surplus}.
+\end{proof}
+
+\begin{lemma}[Net-sized positive charge is automatic]
+\label{lem:automatic-net-charge}
+There is a measurable set \(K\subset P_\delta\), contained away from the
+boundary collar, such that
+\begin{equation}\label{eq:automatic-net-charge}
+ \int_K(W-1)\dd A_g=E_\delta.
+\end{equation}
+At almost every point of \(K\), the established visual-order theorem
+produces an essential inversion and hence a nonseparating ribbon.
+\end{lemma}
+
+\begin{proof}
+With \(f=W-1\),
+\[
+ \int_M f_+\dd A_g\geq\int_Mf\dd A_g=E_\delta.
+\]
+The measure \(f_+\dd A_g\) is finite and nonatomic.  If its total mass is
+strictly larger than \(E_\delta\), split off a measurable subset of exactly
+that mass; if equality holds, take all of \(\{f>0\}\).  The nonregular set
+has area zero, so removing it does not alter the charge.  We hence choose
+\(K\) inside the regular set up to a null set.
+
+In the strict product collar, formula
+\eqref{eq:exact-collar-distance} makes the regular visual fan weakly
+cyclically monotone: the straight minimizing rays occur in boundary order.
+The monotone-fan Abel estimate of Document \texttt{05} gives \(W\leq1\)
+there.  Thus \(P_\delta\), and hence \(K\), stays a positive distance from
+the boundary after shrinking the collar.  Finally, \(W>1\) implies an
+essential local order inversion by the handle theorem of that document,
+and its ribbon lemma gives the nonseparating cycle.
+\end{proof}
+
+\begin{proposition}[The qualitative symplectic hull is automatic]
+\label{prop:qualitative-symplectic-hull}
+The set \(K\) in Lemma~\ref{lem:automatic-net-charge} can be enclosed in a
+connected smooth compact subsurface
+\(K_0\Subset\operatorname{int}M\) such that \(M\setminus K_0\) is
+connected and \(K_0\) contains two pushed visual-ribbon cycles with nonzero
+mod-\(2\) intersection.  It may moreover be chosen so that
+\(\Area(K_0\setminus K)>0\).  In particular, the charge, compactness, connected
+complement, and qualitative positive symplectic rank required by a carrier
+argument are not gaps.
+\end{proposition}
+
+\begin{proof}
+Because \(K\) has positive \(f_+\dd A_g\)-measure, it contains a regular
+point \(p\) with \(W(p)>1\).  The handle theorem of Document \texttt{05}
+gives an inverted triple of minimizing spokes at \(p\).  Its ribbon
+neighborhood has genus one, and the three pushed spoke--boundary cycles
+span its mod-\(2\) cycle space; the intersection form has rank two.
+Thus two of these pushed visual-ribbon cycles have nonzero intersection.
+
+The closure of \(K\) and the ribbon neighborhood form a compact subset of
+the interior.  Cover it by finitely many relatively compact coordinate
+disks, join the components by finitely many embedded arcs, and take a smooth
+connected regular neighborhood.  Finally add every complementary component
+except the one meeting the distinguished boundary collar.  The resulting
+\(K_0\) has connected complement and still contains the two intersecting
+cycles.  Adding a small positive-area tongue in the region \(W\leq1\)
+between this neighborhood and the boundary collar ensures
+\(\Area(K_0\setminus K)>0\) without changing these properties.
+\end{proof}
+
+\begin{proposition}[A sharp partition cannot pay multiple topology tolls]
+\label{prop:single-topology-toll}
+Put
+\[
+ f=W-1,\qquad E=E_\delta=\frac\delta2,\qquad
+ c=\frac1{m_\delta-1}.
+\]
+Suppose \(H_1,\ldots,H_k\) are pairwise interior-disjoint admissible
+topology-carrying subsurfaces, and
+\(K_j\subset H_j\cap\{f>0\}\) have charges
+\[
+ e_j=\int_{K_j}f\dd A_g>0,
+ \qquad
+ \sum_{j=1}^ke_j=E.
+\]
+Then
+\begin{equation}\label{eq:multiple-topology-toll}
+ \boxed{
+ \sum_{j=1}^k\operatorname{cap}(H_j)
+ > (c+2k)E.
+ }
+\end{equation}
+Thus, if the entire charge \(E\) is partitioned among pairwise disjoint
+topology-bearing packets, then \(k\geq2\) is incompatible with the sharp
+total cap \((c+2)E\).  The committed modular construction chooses the
+cleaner design in which all local packets are neutral and topology is
+invoked only after the merger.
+\end{proposition}
+
+\begin{proof}
+The strict pointwise cap \(f<m_\delta-1\) on \(\{f>0\}\) gives
+\[
+ \Area(H_j)\geq\Area(K_j)>ce_j.
+\]
+Topology replacement charges the full deficit to each admissible \(H_j\):
+\[
+ \operatorname{cap}(H_j)\geq\Area(H_j)+\delta
+ >ce_j+2E.
+\]
+Summing and using \(\sum_j e_j=E\) proves
+\eqref{eq:multiple-topology-toll}.
+\end{proof}
+
+\begin{conditional}[Area-tracking single-hull criterion]
+\label{cond:area-tracking-hull}
+Suppose there are a measurable
+\(K\subset\{W>1\}\), a connected smooth compact topology-carrying
+subsurface \(K_0\supset K\) with connected complement and
+\(\Area(K_0\setminus K)>0\), and annular
+transition data satisfying all the hypotheses of
+Lemma~\ref{lem:componentwise-current-cut}, with \(K_0\) as the topology
+core, such that
+\begin{align}
+ \int_K(W-1)\dd A_g&\geq E_\delta,
+ \label{eq:area-tracking-charge}\\
+ \sum_i\frac{D_iV_i}{T_i^2}
+ &\leq2\pi\bigl(\Area(K)+2E_\delta\bigr).
+ \label{eq:area-tracking-budget}
+\end{align}
+Then the filling area conjecture holds.
+\end{conditional}
+
+\begin{proof}
+Lemma~\ref{lem:componentwise-current-cut} selects a single admissible hull
+\(H\) containing \(K_0\), and hence \(K\), for which
+\[
+ S(H)
+ \leq\frac1{2\pi}\sum_i\frac{D_iV_i}{T_i^2}
+     -\Area(K_0)
+ \leq\Area(K)+2E_\delta-\Area(K_0)
+ <2E_\delta=\delta.
+\]
+This contradicts topology replacement.
+\end{proof}
+
+\begin{lemma}[Shared-corridor merger algebra]
+\label{lem:shared-corridor-merger}
+Let packet domains \(H_j\) have pairwise disjoint interiors, charges
+\(e_j>0\), and
+\[
+ S(H_j)\leq2e_j.
+\]
+Suppose they are merged in a tree order.  At one merge, assume the two
+selected boundary loops consist of a common corridor arc of length \(s\)
+and complementary arcs of lengths \(a,b\); after gluing, the common arc is
+removed and the complementary arcs form one loop.  The
+separate-minus-glued cap cost is
+\begin{equation}\label{eq:shared-corridor-saving}
+ \frac{(a+s)^2+(b+s)^2-(a+b)^2}{2\pi}
+ =
+ \frac{s(a+b+s)-ab}{\pi}.
+\end{equation}
+Consequently, if
+\begin{equation}\label{eq:shared-corridor-aspect}
+ s(a+b+s)\geq ab
+\end{equation}
+at every merge, with strict inequality at least once, then the final
+connected union \(H\) satisfies
+\begin{equation}\label{eq:merged-surplus}
+ S(H)<2\sum_j e_j.
+\end{equation}
+If \(\sum_j e_j=E_\delta\) and the final hull is admissible and topology
+carrying, this contradicts topology replacement.
+\end{lemma}
+
+\begin{proof}
+The two domains have disjoint interiors, so their areas add.  All unselected
+boundary components are unchanged.  Formula
+\eqref{eq:shared-corridor-saving} is the exact change in the selected
+boundary-square contribution.  Thus a nonnegative saving preserves the sum
+of the local surplus bounds, and one strict saving makes the final bound
+strict.  Iteration over the merger tree proves
+\eqref{eq:merged-surplus}.  Corners at the ends of a shared arc may be
+rounded with arbitrarily small error.
+\end{proof}
+
+The componentwise form is essential: a common scalar threshold replaces
+\(\sum_iL_i^2\) by \((\sum_iL_i)^2\) and can lose the sharp constant.  A
+cancellation-preserving construction would first pair the signed Abel
+defect into packets of nonnegative net charges \(e_j\) with
+\(\sum_je_j=E_\delta\), in the committed design keep the local packet domains
+topologically neutral, merge them into one symplectic hull, and only then build the labelled
+boundary annuli in Lemma~\ref{lem:componentwise-current-cut}.
+Proposition~\ref{prop:single-topology-toll} shows that a partition of the
+entire charge among two or more topology-bearing packets exceeds the sharp
+budget; deferring topology to the final hull avoids the mixed alternatives
+and does not single out an exceptional packet.  Passing to the positive part \((W-1)_+\) is not allowed: its
+mass can be arbitrarily larger than the net excess.
+
+The modular target is now exact.  One needs local packet bounds
+\(S(H_j)\leq2e_j\), a Maxwell shared-spoke spanning tree satisfying
+\eqref{eq:shared-corridor-aspect}, and positive symplectic rank with
+connected complement only for the final union.  Neither the signed current
+nor its abstract intersection rank supplies the local surplus or
+aspect-ratio estimates.
+
+Exactness of the Abel two-form cannot construct these packets by itself.
+Indeed, on any compact oriented surface with connected boundary, every
+smooth signed
+density \(f\) has a primitive \(\eta\) with
+\(d\eta=f\dd A\), because \(H^2(M)=0\).  Given any prescribed boundary
+one-form with the matching total integral, the primitive can be adjusted to
+have that trace by adding an exact form.  Hence an abstract identity
+\(d\eta=(W-1)\dd A\) contains no carrier information.  The required theorem
+must use the special representation of the Abel primitive by labelled
+minimizing-fan branches through their Maxwell junctions.
+
+\begin{lemma}[Primitive polarity is wrong for the required cut]
+\label{lem:primitive-wrong-polarity}
+If \(d\eta=f\dd A_g\) and
+\(\|\eta\|_{\rm comass}\leq C\), then every smooth interior domain \(H\)
+satisfies
+\begin{equation}\label{eq:primitive-lower-perimeter}
+ \left|\int_Hf\dd A_g\right|
+ \leq C\Length(\partial H).
+\end{equation}
+Thus a bounded primitive gives a lower perimeter bound for a charged
+domain, whereas the proof requires an upper bound for the sum of squared
+boundary lengths.
+\end{lemma}
+
+\begin{proof}
+Stokes' theorem and the comass bound give
+\[
+ \left|\int_Hf\dd A_g\right|
+ =\left|\int_{\partial H}\eta\right|
+ \leq C\Length(\partial H).
+\]
+\end{proof}
+
+For completeness, the actual primitive does have a metric-independent
+comass bound, but the uncontrolled choice of an area primitive prevents it
+from becoming a cut estimate.
+
+\begin{lemma}[A metric-independent bound for the Abel primitive]
+\label{lem:Abel-primitive-bound}
+Put \(Z_n=X_n+iY_n\), with the distance Fourier coordinates of Document
+\texttt{04}, and
+\[
+ \Lambda_r
+ =\frac12\sum_{n\geq1}nr^{2n}
+   \operatorname{Im}(\overline{Z_n}\,dZ_n).
+\]
+Then
+\begin{equation}\label{eq:Abel-primitive-comass}
+ \|\Lambda_r\|_{\rm comass}\leq\frac{2r^2}{1-r^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function \(\alpha\mapsto u_\alpha(p)\) is \(1\)-Lipschitz.
+Integration by parts gives \(|Z_n(p)|\leq2/n\).  For a unit tangent vector
+\(v\), differentiation under the integral gives \(|dZ_n(v)|\leq2\).
+Therefore
+\[
+ |\Lambda_r|
+ \leq\frac12\sum_{n\geq1}nr^{2n}\frac2n\,2
+ =2\sum_{n\geq1}r^{2n}
+ =\frac{2r^2}{1-r^2}.
+\]
+\end{proof}
+
+Indeed, if \(d\lambda_0=\dd A_g\), then
+\[
+ d(\Lambda_{r_\delta}-\lambda_0)=(W-1)\dd A_g.
+\]
+But every such area primitive satisfies, for every smooth interior domain
+\(D\),
+\[
+ \Area(D)=\int_{\partial D}\lambda_0
+ \leq\|\lambda_0\|_\infty\Length(\partial D).
+\]
+Contractible balloon regions give no uniform control of the right-hand
+ratio.  Thus \eqref{eq:Abel-primitive-comass} cannot control the difference
+current without a geometrically distinguished gauge.
+
+For comparison, the pointwise Fourier cap gives the following coarser
+version of the area-tracking criterion.
+
+\begin{conditional}[Coarse Fourier-cap annular criterion]
+\label{cond:full-net-symplectic-collar}
+Let \(K\subset K_0\) be the charge carrier and qualitative symplectic hull
+given by Lemma~\ref{lem:automatic-net-charge} and
+Proposition~\ref{prop:qualitative-symplectic-hull}.  Suppose every component
+of \(\partial K_0\) has a pairwise disjoint annular
+transition region \(U_i\) with a proper coordinate
+\(f_i:U_i\to(0,T_i)\), all independent regular level choices remain
+isotopic to \(K_0\), their complete boundaries are exactly the corresponding
+selected levels, and
+\begin{equation}\label{eq:full-net-annular-budget}
+ \sum_i\frac{D_iV_i}{T_i^2}
+ \leq2\pi\left(2+\frac1{m_\delta-1}\right)E_\delta,
+ \qquad
+ D_i=\int_{U_i}|\nabla f_i|^2\dd A_g,
+ \quad V_i=\Area(U_i).
+\end{equation}
+Then the filling area conjecture holds.
+\end{conditional}
+
+\begin{proof}
+The capped-wall intersection condition makes \(K_0\), and every annularly
+isotopic enclosure, topology carrying.  The complement remains connected.
+Lemma~\ref{lem:componentwise-current-cut} gives independent regular levels
+whose enclosure \(H\supset K\) satisfies
+\[
+ \operatorname{cap}(H)
+ \leq\frac1{2\pi}\sum_i\frac{D_iV_i}{T_i^2}
+ \leq\left(2+\frac1{m_\delta-1}\right)E_\delta.
+\]
+Lemma~\ref{lem:automatic-net-charge} and
+Conditional~\ref{cond:Abel-carrier} give the contradiction.
+\end{proof}
+
+Because
+\(\Area(K)>E_\delta/(m_\delta-1)\), the coarse budget
+\eqref{eq:full-net-annular-budget} implies the sharper area-tracking budget
+\eqref{eq:area-tracking-budget}.  The committed target is the latter: a
+cancellation-preserving Maxwell-wall merger theorem which retains coherent
+labels, joins the scattered ribbons into the single hull already supplied
+qualitatively by Proposition~\ref{prop:qualitative-symplectic-hull}, and
+proves \eqref{eq:area-tracking-budget}.  The current equation, qualitative
+inversion topology, lower inversion depth, and the mere existence of shared
+spokes each fall strictly short.
+
+\begin{remark}[Sharp relaxed saturation]
+\label{rem:Abel-relaxed-saturation}
+The coefficient \(2\) cannot be beaten from the coarse scalar data alone.
+Fix \(E>0\) and \(m>1\), put
+\[
+ a=\frac E{m-1},
+ \qquad L^2=\pi(2E+a),
+\]
+and consider a flat nonseparating annulus of circumference \(L\) and width
+\(a/L\), carrying the formal constant defect \(W-1=m-1\).  It saturates
+the concentration bound and has
+\[
+ S(H)=\frac{2L^2}{2\pi}-a=2E.
+\]
+Every concentric subannulus of area \(a'\leq a\) has
+\(S=2E+a-a'\geq2E\).  This is not asserted to be a realizable distance fan;
+it proves that total signed excess, its fixed-scale pointwise cap, area
+credit, and topology do not by themselves yield a strict surgery.  The new
+input must couple signed Abel packets to transverse corridor geometry.
+
+For example, if two packet regions share an arc of length \(s\), and their
+remaining boundary lengths are \(a_0,b_0\), the separate-minus-glued
+boundary-square cost is
+\[
+ (a_0+s)^2+(b_0+s)^2-(a_0+b_0)^2
+ =2\bigl(s(a_0+b_0)+s^2-a_0b_0\bigr).
+\]
+Thus the boundary-square saving is positive precisely when
+\(s(a_0+b_0+s)>a_0b_0\).  A sufficiently long shared spoke, rather than
+mere algebraic cancellation, is a concrete mechanism capable of producing
+the required strict gain.
+\end{remark}
+
+\section{A conditional active-geodesic stress scaffold}
+\label{sec:variational-stress}
+
+There is a clean variational structure if one assumes both attainment and
+the required semi-infinite KKT constraint qualification.  Neither is
+presently available.  Even conditionally, the structure does not itself
+supply the sharp constant, but it identifies a second precise gate.
+
+\begin{conditional}[Active antipodal stress under a KKT hypothesis]
+\label{cond:active-stress}
+Assume that an exactly normalized smooth metric \(g\), with a flat product
+collar, is a local area minimizer among smooth metrics \(\widetilde g\) in
+the original domination class
+\[
+ d_{\widetilde g}(\iota(s),\iota(t))\geq d_C(s,t).
+\]
+Let \(\Gamma_*\) be the locally compact space of non-boundary unit-speed
+minimizing arcs from \(\iota(s)\) to \(\iota(s+\pi)\).  For
+\(k\in C_c^\infty(M^\circ;\operatorname{Sym}^2T^*M)\), put
+\[
+ L(k)=\frac12\int_M\operatorname{tr}_gk\dd A_g,
+ \qquad
+ Rk(\gamma)=\frac12\int_\gamma k(T,T)\dd s_g.
+\]
+Assume, as the KKT constraint qualification, that \(Rk\in C_0(\Gamma_*)\)
+and that the functional
+\[
+ \ell(Rk)=L(k)
+\]
+is well defined on the range of \(R\) and extends to a bounded positive
+linear functional on \(C_0(\Gamma_*)\).  Then there is a
+finite positive Radon measure \(\mu\) on \(\Gamma_*\) such that, for every
+continuous symmetric two-tensor \(k\),
+\begin{equation}\label{eq:KKT-stress}
+ \int_M\operatorname{tr}_gk\dd A_g
+ =\int_{\Gamma_*}\int_\gamma k(T,T)\dd s_g\dd\mu(\gamma).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:KKT-occupation}
+ \eta_\mu=2\dd A_g,
+ \qquad
+ \mu(\Gamma_*)=\frac{2\Area(M,g)}\pi,
+\end{equation}
+and the disintegrated tangent law \(\nu_p\) satisfies
+\begin{equation}\label{eq:KKT-isotropy}
+ \int_{S_pM}v\otimes v\dd\nu_p(v)=\frac12g_p^{-1}
+ \quad\text{for almost every }p.
+\end{equation}
+\end{conditional}
+
+\begin{proof}
+The assumed positive extension and the Riesz representation theorem give a
+finite positive Radon measure \(\mu\) satisfying
+\(L(k)=\int Rk\dd\mu\) for compactly supported smooth \(k\).
+
+Testing with \(k=\varphi g\), \(\varphi\in C_c(M^\circ)\), proves
+\(\eta_\mu=2\dd A_g\) in the interior.  Every curve in \(\Gamma_*\) has
+interior length \(\pi\); Tonelli and an exhaustion give
+\[
+ \pi\mu(\Gamma_*)=2\Area(M,g).
+\]
+In particular \(\mu\) is finite, the occupation of shrinking collars tends
+to zero, and approximation extends the tensor identity to every continuous
+\(k\).  Disintegration then gives \eqref{eq:KKT-isotropy}.
+\end{proof}
+
+The boundary traction identity obtained from
+\(k=\frac12\mathcal L_Xg\) gives only
+\begin{equation}\label{eq:KKT-weak-bound}
+ \mu(\Gamma_*)\geq\pi,
+ \qquad
+ \Area(M,g)\geq\frac{\pi^2}{2}.
+\end{equation}
+Indeed each length-\(\pi\) arc contributes at most two endpoint units,
+whereas the boundary has length \(2\pi\).  The desired filling inequality is
+equivalent, under \eqref{eq:KKT-occupation}, to the strictly stronger gate
+\begin{equation}\label{eq:KKT-sharp-gate}
+ \boxed{\mu(\Gamma_*)\geq4.}
+\end{equation}
+Second-moment isotropy does not imply this: two orthogonal direction fields
+already saturate its weakest angular-intersection estimate.  Reversal
+symmetrization preserves \eqref{eq:KKT-stress} but annihilates the associated
+signed one-current, so the stress measure alone carries no forced homology
+class.  Its normalized traffic energy is \(\pi^2/\Area(M)\), making the
+sharp traffic assertion circular.
+
+The first unsupported inputs in this variational route are earlier than
+\eqref{eq:KKT-sharp-gate}: simultaneous smooth attainment and local
+stationarity in the original domination class are unknown, and no
+semi-infinite KKT constraint qualification has been proved for the active
+boundary-distance constraints.  The strict collar construction preserves a
+counterexample with arbitrarily small area cost; it does not preserve or
+create stationarity.  Even conditional on the stress representation, a new
+oriented scattering or weighted-wall inequality is needed to upgrade
+\(\pi\) to \(4\).
+
+\section{Where the proof attempt stops}
+\label{sec:surviving-gap}
+
+For a smooth degree-one map $Y:M\to\Sph^2_+$, let $\sigma_1,\sigma_2$ be
+the singular values and define
+\begin{align}
+ N(Y)&=\int_{\{\Jac Y<0\}}|\Jac Y|\dd A_g,\label{eq:negative-J}\\
+ Q(Y)&=\int_M\bigl(m(dY)^2-|\Jac Y|\bigr)\dd A_g.
+ \label{eq:Q}
+\end{align}
+The mean-radius inequality gives
+\begin{equation}\label{eq:Q-lower}
+ Q(Y)\geq\frac14\int_M(\sigma_1-\sigma_2)^2\dd A_g.
+\end{equation}
+Degree one gives the exact decomposition
+\begin{equation}\label{eq:energy-decomposition}
+ \int_Mm(dY)^2\dd A_g
+ =2\pi+2N(Y)+Q(Y).
+\end{equation}
+For the strict-collar sharp graph there is also a global, equality-sharp
+Hardy estimate.  Write \(\rho=|\cX|\) and, on \(0<\rho<1\), write
+\(\cX=\rho e^{i\varphi}\).  Put
+\begin{equation}\label{eq:hardy-angular-densities}
+ \mathsf h=\frac{|d\rho|^2}{1-\rho^2},
+ \qquad
+ \mathsf a=\rho^2|d\varphi|^2,
+ \qquad
+ j=|\Jac Y|.
+\end{equation}
+Then
+\begin{equation}\label{eq:graph-stretch-algebra}
+ \sigma_1^2+\sigma_2^2=\mathsf h+\mathsf a,
+ \qquad
+ \sigma_1\sigma_2=j,
+ \qquad
+ \Delta:=(\sigma_1-\sigma_2)^2
+ =\mathsf h+\mathsf a-2j.
+\end{equation}
+If \(q=m(dY)^2-j\), the two-sided mean-radius estimate gives
+\begin{equation}\label{eq:q-Delta}
+ \frac14\Delta\leq q\leq\frac12\Delta.
+\end{equation}
+Since \(j^2\leq\mathsf h\mathsf a\),
+\[
+ \Delta\geq\frac{(\mathsf h-j)^2}{\mathsf h},
+ \qquad
+ \mathsf h
+ \leq j+2q+2\sqrt{q(q+j)}.
+\]
+Integrating, using \(\int_Mj=2\pi+2N\), and applying
+Cauchy--Schwarz yields
+\begin{equation}\label{eq:global-Hardy-NQ}
+ \boxed{
+ \int_M\frac{|d\rho|^2}{1-\rho^2}\dd A_g
+ \leq2\pi+2N+2Q
+ +2\sqrt{Q\bigl(Q+2\pi+2N\bigr)}.
+ }
+\end{equation}
+This proves finite sharp-graph energy directly from \(N,Q<\infty\), but it
+controls the Hardy term by the same conformal and multiplicity defects which
+the cycle gate still has to pay; it supplies no payment in the required
+direction.
+
+There is one useful qualitative consequence.  On a positive-genus filling,
+\begin{equation}\label{eq:NQ-positive}
+ N(Y)+Q(Y)>0.
+\end{equation}
+Indeed, equality would make the degree-one graph map orientation preserving
+and weakly conformal almost everywhere.  It would therefore be a proper
+degree-one holomorphic map of bordered Riemann surfaces, hence a conformal
+homeomorphism to the disk, which forces genus zero.  This is not
+quantitative.  Whether exact boundary normalization and canonical
+first-moment realizability force a positive lower bound for \(N+Q\) is
+itself open here; no such bound follows from proper degree-one map topology
+alone.
+
+Since $B_Z(\lambda_j)\to2\pi$, the corrected gate
+\eqref{eq:sharp-CD} is asymptotically the assertion
+\begin{equation}\label{eq:first-gap}
+ \boxed{
+ 4\cD_j^\sharp
+ \geq2N(Y_j^\sharp)+Q(Y_j^\sharp)-o(1).
+ }
+\end{equation}
+
+In fact the integrated remainder is completely explicit.  If
+\(\zeta_\lambda\) is the contracted Z\"ust density, exact boundary action
+and degree give
+\begin{equation}\label{eq:exact-defect-ledger}
+ \boxed{
+ \int_M\bigl(m(dY)^2-\zeta_\lambda\bigr)\dd A_g
+ =Q(Y)+2N(Y)+\varepsilon_\lambda,
+ \qquad
+ \varepsilon_\lambda=2\pi-B_Z(\lambda)\downarrow0.
+ }
+\end{equation}
+Thus the higher-profile remainder has no unknown total mass.  Its positive
+and negative parts may nevertheless be large, and exactness supplies no
+pointwise correlation with discarded cycles.
+
+No theorem in the present corpus proves \eqref{eq:first-gap}.  Fiber
+multiplicity and orientation reversal can create closed pullback cycles and
+therefore plausibly contribute to the term $N$.  They do not by themselves
+control $Q$, which is the anisotropy of the surviving essential sheet.  The
+fixed lift made this defect nonzero even on the equality model; the sharp
+graph removes that false baseline but does not prove that the remaining
+anisotropy is paid by cycles in a positive-genus counterexample.
+
+The qualification ``first-moment'' in the preceding sentence is essential.
+Graph form, degree, boundary marking, and even optimization by
+boundary-fixed reparametrizations do not imply any cycle payment.
+
+\begin{proposition}[Gauge obstruction on unrestricted sharp graph maps]
+\label{prop:gauge-obstruction}
+There are a smooth oriented disk \((D,g)\), a unit-speed boundary
+parametrization \(\iota:C\to\partial D\), and a smooth neat graph
+diffeomorphism
+\[
+ Y=\Gamma\circ X:(D,g)\longrightarrow\Sph^2_+,
+ \qquad X(\iota(s))=e^{is},
+\]
+such that for every orientation-preserving diffeomorphism
+\(\phi:D\to D\) fixing the boundary pointwise,
+\begin{equation}\label{eq:gauge-obstruction-values}
+ \cD(Y\circ\phi)=0,
+ \qquad N(Y\circ\phi)=0,
+ \qquad Q(Y\circ\phi)>\pi.
+\end{equation}
+This example is not a canonical first-moment map and its metric is not
+asserted to satisfy the full boundary-distance normalization.
+\end{proposition}
+
+\begin{proof}
+Let \(w:\Sph^2_+\to\overline{\mathbb D}\) be stereographic projection,
+normalized so that the equator maps to the unit circle.  Then
+\begin{equation}\label{eq:stereographic-metric}
+ g_{\Sph^2}=\frac{4|dw|^2}{(1+|w|^2)^2}\geq|dw|^2.
+\end{equation}
+Choose a smooth orientation-preserving circle diffeomorphism \(h\) whose
+Douglas energy satisfies
+\begin{equation}\label{eq:Douglas-large}
+ \mathcal E_{\rm D}(h)
+ :=\inf_{\operatorname{Tr}f=h}\frac12\int_D|df|^2\dd A
+ =\frac1{4\pi}\int_C\int_C
+ \frac{|h(e^{is})-h(e^{it})|^2}
+ {|e^{is}-e^{it}|^2}\dd s\dd t
+ >4\pi.
+\end{equation}
+Such diffeomorphisms exist.  For example, take an increasing phase which is
+nearly constant on the two sides of an interval of width \(4\varepsilon\),
+with plateau values differing by \(\pi/2\).  On opposite intervals
+\(s=-u,t=v\), \(2\varepsilon\leq u,v\leq c\), the numerator in
+\eqref{eq:Douglas-large} is bounded below while the denominator is bounded
+above by a constant times \((u+v)^2\).  The resulting lower bound contains
+\[
+ \int_{2\varepsilon}^c\int_{2\varepsilon}^c
+ \frac{\dd u\dd v}{(u+v)^2}
+ =2\log(c+2\varepsilon)-\log(8c\varepsilon),
+\]
+which diverges as \(\varepsilon\downarrow0\).
+
+Extend \(h\) to an orientation-preserving disk diffeomorphism \(f\), put
+\(Y=w^{-1}\circ f\), and take \(X\) to be the first two Euclidean
+coordinates of \(Y\).  Then \(Y=\Gamma\circ X\).  Parametrize the domain
+boundary by \(\iota(s)=h^{-1}(e^{is})\), and conformally rescale the domain
+metric so that \(\iota\) is unit speed.  All the energies in
+\eqref{eq:gauge-obstruction-values} are conformally invariant in dimension
+two.
+
+For a boundary-fixed \(\phi\), the disk map \(w\circ Y\circ\phi=f\circ\phi\)
+still has trace \(h\).  Equations \eqref{eq:stereographic-metric} and
+\eqref{eq:Douglas-large} therefore give
+\[
+ E(Y\circ\phi)=\frac12\int_D|d(Y\circ\phi)|^2\dd A_g>4\pi.
+\]
+The map is an orientation-preserving diffeomorphism onto the hemisphere,
+so \(N=0\), \(\int_D\Jac(Y\circ\phi)=2\pi\), and
+\[
+ Q(Y\circ\phi)
+ \geq\frac14\int_D(\sigma_1-\sigma_2)^2\dd A_g
+ =\frac12\bigl(E(Y\circ\phi)-2\pi\bigr)>\pi.
+\]
+Every generic projective semicircle has one inverse-image arc and no closed
+component, whence \(\cD=0\).
+\end{proof}
+
+\begin{remark}[The harmonic Beltrami residual]
+\label{rem:harmonic-Beltrami}
+Proposition~\ref{prop:gauge-obstruction} also explains why classical
+monotone--light factorization does not repair the proof: for a homeomorphism
+that factorization is trivial.  Infinitesimally, if a positively oriented
+sheet is perturbed from a conformal map of scale \(\lambda\) with Beltrami
+differential \(\varepsilon\mu+O(\varepsilon^2)\), and
+\(\phi_\varepsilon=\operatorname{id}+\varepsilon V+O(\varepsilon^2)\)
+fixes the boundary, then
+\begin{equation}\label{eq:gauge-Beltrami-expansion}
+ Q(Y_\varepsilon\circ\phi_\varepsilon)
+ =\frac32\varepsilon^2
+ \int_M\lambda^2|\mu+\bar\partial V|^2\dd A_g+o(\varepsilon^2).
+\end{equation}
+Indeed, in a conformal coordinate the singular values are
+\(\lambda(1\pm|\varepsilon\mu|)+O(\varepsilon^2)\), while the elementary
+ellipse expansion gives
+\[
+ m^2=\lambda^2\left(1+\frac12|\varepsilon\mu|^2\right)
+     +O(\varepsilon^3),
+ \qquad
+ |\Jac|=\lambda^2\left(1-|\varepsilon\mu|^2\right)
+     +O(\varepsilon^3).
+\]
+Precomposition replaces \(\mu\) to first order by
+\(\mu+\bar\partial V\), proving the coefficient \(3/2\).
+Thus gauge removes only the \(\bar\partial\)-exact part.  The orthogonal
+harmonic, or relative-Teichm\"uller, projection remains with coefficient
+\(3/2\).  A valid canonical no-cycle theorem must use distance-profile
+realizability and the least-genus deficit to make this residual vanish, pay
+it by cycles, or turn it into a surgery packet.  Raw map topology cannot do
+so.
+\end{remark}
+
+There is a further distinction between canonical covariance and auxiliary
+fixed-metric rerouting.  If \(\phi\) fixes the marked boundary and
+\(g_\phi=\phi^*g\), then
+\begin{equation}\label{eq:canonical-gauge-covariance}
+ \cX_{g_\phi}=\cX_g\circ\phi,
+ \qquad
+ Y^\sharp_{g_\phi}=Y^\sharp_g\circ\phi,
+\end{equation}
+and the isometry
+\(\phi:(M,g_\phi)\to(M,g)\) preserves \(Q,N,\cD\) exactly.  Thus a
+simultaneous pullback preserves canonicality but does not optimize anything.
+If \(g\) is held fixed, precomposition can change \(Q\) and \(\cD\), but
+the new map is generally no longer the first-moment graph of \(g\).  The
+only meaningful fixed-metric objective is therefore the coupled one
+\begin{equation}\label{eq:coupled-gauge-gate}
+ \inf_{\phi|_{\partial M}=\operatorname{id}}
+ \left[Q_g(Y^\sharp\circ\phi)-4\cD_g(Y^\sharp\circ\phi)\right]
+ \leq-2N(Y^\sharp).
+\end{equation}
+Indeed, the expression on the left, together with \(2\pi+2N\), is exactly
+the essential-arc traffic energy \(4\|a_\phi\|_2^2\).  Minimizing \(Q\)
+alone discards the wall stress which must pay it.
+
+Even the harmonic residual in \eqref{eq:gauge-Beltrami-expansion} is not a
+finite-dimensional topological object unless a new boundary-traction law is
+proved.
+
+\begin{proposition}[Boundary Bergman modes are invisible to topology]
+\label{prop:boundary-Bergman-no-go}
+On the unit disk, for \(n\geq0\), put
+\begin{equation}\label{eq:Un-boundary-mode}
+ U_n(z)=\frac12\left(z^{n+3}-\overline z^{\,n+1}\right).
+\end{equation}
+Then
+\begin{align}
+ U_n(e^{it})&=ie^{it}\sin((n+2)t),
+ \label{eq:Un-tangent}\\
+ \bar\partial U_n&=-\frac{n+1}{2}\overline z^{\,n}.
+ \label{eq:Un-dbar}
+\end{align}
+The latter is orthogonal in \(L^2(D)\) to
+\(\{\bar\partial V:V\in W^{1,2}_0(D;\mathbb C)\}\).  Its associated
+holomorphic quadratic differential
+\[
+ q_n=-\frac{n+1}{2}z^n\,dz^2
+\]
+satisfies
+\begin{equation}\label{eq:qn-norms}
+ \|q_n\|_2^2=\frac{\pi(n+1)}4,
+ \qquad
+ \|q_n\|_1=\frac{\pi(n+1)}{n+2},
+ \qquad
+ \frac{\|q_n\|_1^2}{\|q_n\|_2^2}\longrightarrow0.
+\end{equation}
+After capping the disk, every foliation wall has zero homology.  Hence these
+nonzero harmonic residuals have neither a quantitative \(L^1\) wall bound
+nor a nonzero symplectic wall matrix.
+\end{proposition}
+
+\begin{proof}
+The boundary and \(\bar\partial\) formulas are direct.  For
+\(V\in W^{1,2}_0\), complex integration by parts gives
+\[
+ \int_D\overline z^{\,n}\,
+       \overline{\bar\partial V}\dd A
+ =\int_D\overline z^{\,n}\partial\overline V\dd A=0.
+\]
+The norm formulas follow from
+\(\int_D|z|^{2n}\dd A=\pi/(n+1)\) and
+\(\int_D|z|^n\dd A=2\pi/(n+2)\).  Finally the capped disk is \(\Sph^2\),
+whose first homology vanishes.
+\end{proof}
+
+Thus a harmonic-wall continuation needs two genuinely additional facts:
+the residual after cycle payment must satisfy a real boundary condition and
+reflect to the conformal double, and its reflected foliation must be
+realized by canonical visual walls satisfying the upper cap budget
+\eqref{eq:full-net-annular-budget}.  Abstract holomorphicity, conformal
+thickness, and symplectic rank do not provide either fact.
+
+The defect can be separated more finely in coordinates common to the
+first-moment and full-profile constructions.  Put
+\begin{equation}\label{eq:X-Jacobian}
+ \rho=|\cX|,
+ \qquad
+ J_{\cX}
+ =\operatorname{Im}
+   \bigl(\overline{d\cX(e_1)}\,d\cX(e_2)\bigr).
+\end{equation}
+For $\rho>0$, define the real one-forms
+\begin{equation}\label{eq:xi-eta}
+ \xi=\frac{\operatorname{Re}(\overline{\cX}\,d\cX)}{\rho},
+ \qquad
+ \eta=\frac{\operatorname{Im}(\overline{\cX}\,d\cX)}{\rho}.
+\end{equation}
+For the square-root graph $Y^\sharp=\Gamma\circ\cX$ one has the exact
+identities
+\begin{equation}\label{eq:graph-metric-J}
+ (Y^\sharp)^*g_{\Sph^2}
+ =\frac{\xi^2}{1-\rho^2}+\eta^2,
+ \qquad
+ J_{Y^\sharp}=\frac{J_{\cX}}{\sqrt{1-\rho^2}}.
+\end{equation}
+Consequently, wherever these quantities are defined,
+\begin{equation}\label{eq:three-defects}
+ m(dY^\sharp)^2-\zeta_\lambda
+ =\underbrace{\bigl(m(dY^\sharp)^2-|J_{Y^\sharp}|\bigr)}
+              _{\text{elliptic anisotropy}}
+ +2(J_{Y^\sharp})_-
+ +\underbrace{(J_{Y^\sharp}-\zeta_\lambda)}
+              _{\text{higher-profile remainder}}.
+\end{equation}
+Only the middle term is automatically suggestive of extra sheets.  The
+first term can live entirely on the unique essential sheet.  The last term
+is signed and depends on profile information discarded by $Z_1$.
+
+There is an exact normal form for the last phenomenon at the central
+profile.  It rules out a constant diagonal moment correction as a complete
+solution.
+
+\begin{proposition}[Central higher-moment normal form]
+\label{prop:central-normal-form}
+At $f_0=\pi/2$, write a projected tangent plane as
+\begin{equation}\label{eq:q-Fourier}
+ q(\alpha)=v_\alpha+iw_\alpha
+ =\sum_{\substack{n\in\mathbb Z\\ n\text{ odd}}}
+ c_ne^{in\alpha}.
+\end{equation}
+Let
+\[
+ E_n=Z_n-Z_1^n,
+ \qquad
+ \Xi_n=d\operatorname{Re}E_n\wedge d\operatorname{Im}E_n.
+\]
+Then
+\begin{align}
+ J_{\cX}
+ &=|c_1|^2-|c_{-1}|^2,\label{eq:JX-center}\\
+ \Xi_n(v,w)
+ &=n^2\bigl(|c_n|^2-|c_{-n}|^2\bigr)
+ \qquad(n\geq3\text{ odd}),\label{eq:Xi-center}\\
+ \widetilde\omega_{f_0}(v,w)
+ &=J_{\cX}
+ +\sum_{\substack{n\geq3\\n\text{ odd}}}
+   \frac1{n^3}\Xi_n(v,w).
+ \label{eq:Zuest-moment-normal-form}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+At $f_0$, the differential of $Z_1$ extracts the first Fourier block of
+$v$ and $w$.  Directly pairing this block gives
+\eqref{eq:JX-center}.  Since $Z_1(f_0)=Z_n(f_0)=0$ for odd $n$, one has
+$dE_n=dZ_n$ at $f_0$.  Formula
+\[
+ dZ_n(v)
+ =-\frac n\pi\int_Ce^{in\alpha}
+      \sin\left(\frac{n\pi}{2}\right)v_\alpha\dd\alpha
+\]
+then gives \eqref{eq:Xi-center}; the sign
+$\sin(n\pi/2)$ disappears in the oriented quadratic pairing.  Finally, the
+inverse-frequency calculation of Document \texttt{16} gives
+\[
+ \widetilde\omega_{f_0}(v,w)
+ =\sum_{\substack{n\geq1\\n\text{ odd}}}
+   \frac{|c_n|^2-|c_{-n}|^2}{n}.
+\]
+Separating $n=1$ and using \eqref{eq:Xi-center} proves
+\eqref{eq:Zuest-moment-normal-form}.
+\end{proof}
+
+In particular, the higher-profile remainder in
+\eqref{eq:three-defects} contains infinitely many oriented modes with both
+signs.  A successful exact-form expansion must have profile-dependent mixed
+terms or a realizability remainder; a single constant multiple of
+$\Xi_3$, or any sign-blind sum of diagonal defects, cannot be the closing
+identity.
+
+\begin{proposition}[Order and eikonal data do not control the Z\"ust form]
+\label{prop:monotone-Zuest-no-go}
+For an interior profile \(f\), put
+\begin{align}
+ p_{\alpha\beta}(f)
+ &=
+ \frac{\sin^2(\beta-\alpha)-\cos^2f_\alpha-\cos^2f_\beta
+ +2\cos(\beta-\alpha)\cos f_\alpha\cos f_\beta}
+ {\sin^2(\beta-\alpha)\sin^2f_\alpha\sin^2f_\beta},
+ \label{eq:Zuest-kernel}\\
+ \mathfrak Z_f(q)
+ &=
+ \frac1\pi\int_0^\pi\int_\alpha^\pi
+ p_{\alpha\beta}(f)
+ \operatorname{Im}\bigl(\overline{q(\alpha)}q(\beta)\bigr)
+ \,\dd\beta\dd\alpha .
+ \label{eq:Zuest-complex-form}
+\end{align}
+There are an interior injective-hull profile \(f\) and a Lipschitz
+orientation-preserving circle homeomorphism
+\(q=e^{i\phi}:C\to\Sph^1\), satisfying
+\[
+ f(\alpha+\pi)=\pi-f(\alpha),
+ \qquad
+ q(\alpha+\pi)=-q(\alpha),
+ \qquad
+ |q|=1,
+\]
+such that
+\begin{equation}\label{eq:monotone-Zuest-violation}
+ \boxed{\mathfrak Z_f(q)>1.}
+\end{equation}
+Moreover, writing \(q=v+iw\), the affine family
+\[
+ U(x,y;\alpha)=f(\alpha)+xv(\alpha)+yw(\alpha)
+\]
+lies in the injective hull for all sufficiently small positive and negative
+\((x,y)\).  Thus the formal jet is two-sided, satisfies the exact unit
+eikonal and odd/even Pythagorean identities, and its raw direction fan is
+essentially injective and cyclically ordered.  It is not asserted to be the
+distance jet of a Riemannian filling.
+\end{proposition}
+
+\begin{proof}
+Put \(L=\pi/2\) and, for \(0<c<1/2\), define
+\begin{equation}\label{eq:fc-monotone-test}
+ f_c=(1-c)d_C(0,\cdot)+c\,d_C(L,\cdot).
+\end{equation}
+This is an interior injective-hull profile, and on \([0,\pi]\),
+\[
+ f_c(\alpha)=
+ \begin{cases}
+  (1-2c)\alpha+cL,&0\leq\alpha\leq L,\\
+  \alpha-cL,&L\leq\alpha\leq\pi.
+ \end{cases}
+\]
+Let
+\[
+ \phi_0(\alpha)=
+ \begin{cases}
+  \alpha,&0\leq\alpha\leq L,\\
+  L,&L\leq\alpha<\pi,
+ \end{cases}
+ \qquad
+ q_0=e^{i\phi_0},
+\]
+and extend by \(\phi_0(\alpha+\pi)=\phi_0(\alpha)+\pi\).  In particular,
+\(\phi_0(\pi)=\pi\); this endpoint value is immaterial to the integral.
+The determinants in \eqref{eq:Zuest-complex-form} are nonnegative, and the
+spherical Heron factorization gives \(p_{\alpha\beta}(f_c)\geq0\).
+
+In the corner
+\(\alpha=cx\), \(\beta=\pi-cy\), direct substitution into
+\eqref{eq:Zuest-kernel} gives, locally uniformly on
+\((0,\infty)^2\),
+\begin{equation}\label{eq:corner-Zuest-kernel}
+ c^2p_{cx,\pi-cy}(f_c)
+ \longrightarrow
+ K_L(x,y)
+ =
+ \frac{4Lxy(L+x+y)}
+ {(x+y)^2(L+x)^2(L+y)^2}.
+\end{equation}
+Also
+\[
+ \operatorname{Im}
+ \bigl(\overline{q_0(cx)}q_0(\pi-cy)\bigr)
+ =\sin(L-cx)\longrightarrow1.
+\]
+Positivity and Fatou's lemma on each fixed rescaled rectangle, followed by
+monotone exhaustion of the quadrant, therefore give
+\begin{equation}\label{eq:Zuest-liminf}
+ \liminf_{c\downarrow0}\mathfrak Z_{f_c}(q_0)
+ \geq\frac1\pi
+ \int_0^\infty\int_0^\infty K_L(x,y)\,\dd y\dd x.
+\end{equation}
+The integral is scale independent.  With \(X=x/L\), \(Y=y/L\), write it
+as \(4J\), where
+\[
+ J=\int_0^\infty\int_0^\infty
+ \frac{XY(1+X+Y)}
+ {(X+Y)^2(1+X)^2(1+Y)^2}\,\dd Y\dd X.
+\]
+The substitutions \(u=X/(1+X)\), \(v=Y/(1+Y)\), followed by
+symmetrization and \(t=1-2u\), give
+\[
+ J=\frac12\int_0^1
+ \left[
+  \frac{(1+t^2)\operatorname{arctanh}t}{t^3}
+  -\frac1{t^2}
+ \right]\dd t
+ =\frac14+\frac{\pi^2}{16}.
+\]
+For the last equality, expand \(\operatorname{arctanh}t\) in its positive
+power series; equivalently use
+\[
+ \int_0^1
+ \left(\frac{\operatorname{arctanh}t}{t^3}-\frac1{t^2}\right)\dd t
+ =\frac12,
+ \qquad
+ \int_0^1\frac{\operatorname{arctanh}t}{t}\dd t=\frac{\pi^2}{8}.
+\]
+Consequently
+\begin{equation}\label{eq:Zuest-strict-limit}
+ \liminf_{c\downarrow0}\mathfrak Z_{f_c}(q_0)
+ \geq\frac1\pi+\frac\pi4>1,
+ \qquad
+ \frac1\pi+\frac\pi4-1
+ =\frac{(\pi-2)^2}{4\pi}.
+\end{equation}
+
+Fix \(c>0\) small enough that the strict inequality persists.  Approximate
+\(\phi_0\) almost everywhere by continuous strictly increasing
+piecewise-linear phases \(\phi_{\eta,\sigma}\): keep
+\(\phi_{\eta,\sigma}(\alpha)=\alpha\) on \([0,L]\), use an arbitrarily
+small positive slope on \([L,\pi-\sigma]\), and use the final interval to
+reach \(\phi_{\eta,\sigma}(\pi)=\pi\).  Extend by
+\(\phi_{\eta,\sigma}(\alpha+\pi)
+=\phi_{\eta,\sigma}(\alpha)+\pi\).
+For fixed \(c\), the coefficient \(p_{\alpha\beta}(f_c)\) is bounded and
+integrable on the half-triangle.  Dominated convergence therefore preserves
+\(\mathfrak Z_{f_c}(e^{i\phi_{\eta,\sigma}})>1\) for sufficiently small
+\(\eta,\sigma\).
+
+Finally centrally contract the profile:
+\[
+ f_{c,\lambda}
+ =\frac\pi2+\lambda\left(f_c-\frac\pi2\right),
+ \qquad \lambda<1.
+\]
+Continuity preserves the strict Z\"ust inequality when \(\lambda\) is close
+to one, while \(\operatorname{Lip}(f_{c,\lambda})\leq\lambda<1\).  If
+\(q=e^{i\phi_{\eta,\sigma}}=v+iw\), then
+\[
+ |\partial_\alpha U|
+ \leq\lambda+\sqrt{x^2+y^2}\operatorname{Lip}(\phi_{\eta,\sigma})\leq1
+\]
+for all sufficiently small \((x,y)\); antipodal tightness is automatic.
+Hence \(U(x,y;\cdot)\) lies in the injective hull on a two-sided
+neighborhood.  The remaining assertions follow from strict monotonicity of
+\(\phi_{\eta,\sigma}\), anti-periodicity, and \(|q|=1\).
+\end{proof}
+
+\begin{lemma}[Exact odd projection and failure of a monotone-kernel closure]
+\label{lem:Zuest-odd-projection}
+Fix an interior profile \(f\), let
+\(q_{\rm raw}:C\to\mathbb C\) be bounded and measurable, and put
+\[
+ q^{\rm o}(\alpha)
+ =\frac{q_{\rm raw}(\alpha)-q_{\rm raw}(\alpha+\pi)}2.
+\]
+Define the raw full-circle extension
+\[
+ \mathfrak Z_f^{\rm full}(q)
+ =\frac1{4\pi}\int_0^{2\pi}\int_\alpha^{\alpha+\pi}
+ p_{\alpha\beta}(f)
+ \operatorname{Im}\bigl(\overline{q(\alpha)}q(\beta)\bigr)
+ \,\dd\beta\dd\alpha .
+\]
+For anti-periodic \(q\), this agrees with
+\eqref{eq:Zuest-complex-form}.  For arbitrary \(q_{\rm raw}\), it satisfies
+\begin{equation}\label{eq:Zuest-annihilates-even}
+ \mathfrak Z_f^{\rm full}(q_{\rm raw})
+ =\mathfrak Z_f^{\rm full}(q^{\rm o}).
+\end{equation}
+If \(q_{\rm raw}=e^{i\theta}\) for a nondecreasing degree-one lift
+\(\theta\), then
+\begin{equation}\label{eq:monotone-odd-normal-form}
+ q^{\rm o}=r e^{i\psi},
+ \qquad
+ r=\sin\frac{\theta(\alpha+\pi)-\theta(\alpha)}2,
+ \qquad
+ \psi=\frac{\theta(\alpha)+\theta(\alpha+\pi)-\pi}{2},
+\end{equation}
+where \(r\) is \(\pi\)-periodic and \(\psi\) is nondecreasing with
+\(\psi(\alpha+\pi)=\psi(\alpha)+\pi\), so \(e^{i\psi}\) is
+anti-periodic.  Nevertheless,
+Proposition~\ref{prop:monotone-Zuest-no-go} shows that no upper bound by one
+follows from this monotone normal form and the formal injective-hull
+constraints.
+\end{lemma}
+
+\begin{proof}
+In the base-point-independent full-circle representation, the alternating
+kernel
+\[
+ p_{\alpha\beta}(f)\,
+ \operatorname{sgn}\bigl(\sin(\beta-\alpha)\bigr)
+\]
+is anti-periodic in each variable.  Integrating against a
+\(\pi\)-periodic component in either variable therefore gives zero, proving
+\eqref{eq:Zuest-annihilates-even}.  Formula
+\eqref{eq:monotone-odd-normal-form} is the identity
+\[
+ \frac{e^{i\theta(\alpha)}-e^{i\theta(\alpha+\pi)}}2
+ =
+ \sin\frac{\theta(\alpha+\pi)-\theta(\alpha)}2\,
+ e^{\,i(\theta(\alpha)+\theta(\alpha+\pi)-\pi)/2}.
+\]
+Monotonicity and degree one give the stated properties of \(r\) and
+\(\psi\).
+\end{proof}
+
+\begin{proposition}[Endpoint--Jacobi compatibility and Maxwell balance]
+\label{prop:endpoint-Jacobi}
+Assume the boundary lies in the flat product collar.  Fix
+\(p\in M^\circ\), and let \(I\subset C\) be a smooth nonconjugate branch of
+the minimizing fan.  Put
+\[
+ A(\alpha)=u_\alpha(p),
+\]
+and let
+\(\gamma_\alpha:[0,A(\alpha)]\to M\) be the unit-speed minimizer from
+\(p\) to \(\iota(\alpha)\).  Write \(T=\dot\gamma_\alpha\), let
+\(\theta(\alpha)\) be the oriented angle of \(T(0)\), and let \(N\) be the
+parallel positive normal along \(\gamma_\alpha\).  Define the scalar Jacobi
+factor by
+\begin{equation}\label{eq:radial-Jacobi-factor}
+ j_\alpha''+K(\gamma_\alpha)j_\alpha=0,
+ \qquad
+ j_\alpha(0)=0,
+ \qquad
+ j_\alpha'(0)=1.
+\end{equation}
+Then
+\begin{align}
+ \iota'(\alpha)
+ &=A'(\alpha)T(A)
+   +\theta'(\alpha)j_\alpha(A)N(A),
+ \label{eq:endpoint-Jacobi-vector}\\
+ 1
+ &=A'(\alpha)^2
+   +\theta'(\alpha)^2j_\alpha(A)^2,
+ \label{eq:endpoint-Jacobi-eikonal}\\
+ A''(\alpha)
+ &=\theta'(\alpha)^2j_\alpha(A)j_\alpha'(A).
+ \label{eq:endpoint-Jacobi-Riccati}
+\end{align}
+Consequently,
+\begin{equation}\label{eq:endpoint-Riccati-ratio}
+\frac{j_\alpha'(A)}{j_\alpha(A)}
+ =\frac{A''(\alpha)}{1-A'(\alpha)^2}
+\end{equation}
+whenever \(|A'|<1\).
+If \(c_\alpha\) is the complementary Jacobi solution
+\[
+ c_\alpha''+K(\gamma_\alpha)c_\alpha=0,
+ \qquad c_\alpha(0)=1,\qquad c_\alpha'(0)=0,
+\]
+then on an orientation-preserving branch, Wronskian conservation gives
+\begin{equation}\label{eq:endpoint-Wronskian}
+ \theta'
+ =
+ c_\alpha(A)\frac{A''}{\sqrt{1-A'^2}}
+ -c_\alpha'(A)\sqrt{1-A'^2}.
+\end{equation}
+On an orientation-reversing branch, the right-hand side is multiplied by
+\(\operatorname{sgn}\theta'\).
+
+The periodic distance function \(A\) is semiconcave.  If
+\((D^2A)_{\rm s}\) denotes the singular part of its distributional second
+derivative, then the universal Maxwell balance is
+\begin{equation}\label{eq:Maxwell-balance}
+ \boxed{
+ \int_C A''_{\rm ac}\,\dd\alpha
+ =-(D^2A)_{\rm s}(C).
+ }
+\end{equation}
+On every smooth nonconjugate branch,
+\(A''_{\rm ac}=\theta'^2j_\alpha(A)j_\alpha'(A)\) almost everywhere.  If
+such branches cover \(C\) up to measure zero, then
+\begin{equation}\label{eq:Maxwell-Jacobi-balance}
+ \int_{C_{\rm reg}}
+ \theta'(\alpha)^2j_\alpha(A)j_\alpha'(A)\,\dd\alpha
+ =-(D^2A)_{\rm s}(C).
+\end{equation}
+At an ordinary Maxwell switch,
+\(A'_-\geq A'_+\); the right-hand side of
+\eqref{eq:Maxwell-balance} is the total slope-drop mass, including any
+diffuse singular cut-locus contribution.
+\end{proposition}
+
+\begin{proof}
+Let \(J=\partial_\alpha\gamma_\alpha\) be the variation field at fixed
+arclength.  Since the initial point is fixed and the initial velocity has
+angle \(\theta\), the Jacobi equation and Gauss lemma give
+\[
+ J(t)=\theta'(\alpha)j_\alpha(t)N(t).
+\]
+Differentiating
+\(\gamma_\alpha(A(\alpha))=\iota(\alpha)\) proves
+\eqref{eq:endpoint-Jacobi-vector}; taking its squared norm gives
+\eqref{eq:endpoint-Jacobi-eikonal}.
+
+The boundary curve is a unit-speed geodesic in the flat product collar.
+Differentiate
+\(A'=\langle\iota',T(A)\rangle\).  Its boundary-acceleration term vanishes,
+and the remaining term is
+\[
+ A''
+ =\left\langle
+   A'T+\theta'j_\alpha(A)N,\,
+   \theta'j_\alpha'(A)N
+  \right\rangle
+ =\theta'^2j_\alpha(A)j_\alpha'(A),
+\]
+which proves \eqref{eq:endpoint-Jacobi-Riccati} and
+\eqref{eq:endpoint-Riccati-ratio}.
+The Wronskian
+\(c_\alpha j_\alpha'-c_\alpha'j_\alpha\) equals one.  On a positive branch,
+\eqref{eq:endpoint-Jacobi-eikonal} and
+\eqref{eq:endpoint-Jacobi-Riccati} give
+\[
+ \theta'j_\alpha(A)=\sqrt{1-A'^2},
+ \qquad
+ \theta'j_\alpha'(A)=\frac{A''}{\sqrt{1-A'^2}},
+\]
+which proves \eqref{eq:endpoint-Wronskian}; the negative-branch sign follows
+in the same way.
+
+At a switch, \(A\) is the minimum of its smooth branch-length functions, so
+its derivative has a nonpositive jump.  Semiconcavity gives the same sign
+for the full singular part.  Since the total distributional second
+derivative of a periodic function has mass zero, its absolutely continuous
+and singular masses sum to zero, which proves
+\eqref{eq:Maxwell-balance}.  On every smooth nonconjugate branch,
+\eqref{eq:endpoint-Jacobi-Riccati} identifies the absolutely continuous
+density.  Under the stated almost-everywhere coverage hypothesis,
+substitution proves \eqref{eq:Maxwell-Jacobi-balance}.
+\end{proof}
+
+\begin{proposition}[Local Riemannian realization of monotone fan data]
+\label{prop:local-fan-realization}
+Let \(A:C\to(0,\infty)\) be smooth with \(|A'|<1\), and let
+\(\Theta:C\to C\) be an orientation-preserving smooth circle
+diffeomorphism.  There is a smooth Riemannian disk with center \(p\) and
+unit-speed geodesic boundary \(\iota:C\to\partial M\) such that the radial
+curve from \(p\) to \(\iota(\alpha)\) is the unique minimizer, has length
+\(A(\alpha)\), and has initial angle \(\Theta(\alpha)\).
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+ \ell(\theta)=A(\Theta^{-1}(\theta)),
+ \qquad
+ \Omega=\{(r,\theta):0\leq r\leq\ell(\theta)\}.
+\]
+Choose a positive function \(j(r,\theta)\), equal to \(r\) near the center,
+with boundary jets along
+\((r,\theta)=(A(\alpha),\Theta(\alpha))\)
+\begin{align}
+ j(A,\Theta)
+ &=\frac{\sqrt{1-A'^2}}{\Theta'},
+ \label{eq:local-realization-j}\\
+ j_r(A,\Theta)
+ &=\frac{A''}{\Theta'\sqrt{1-A'^2}}.
+ \label{eq:local-realization-jr}
+\end{align}
+Such a smooth positive \(j\) exists: write \(j=r e^h\), take \(h=0\)
+near \(r=0\), prescribe the value and radial derivative of \(h\) at the
+outer graph using \eqref{eq:local-realization-j}--%
+\eqref{eq:local-realization-jr}, and use smooth Hermite interpolation in
+the radial variable.
+
+For
+\[
+ g=dr^2+j(r,\theta)^2d\theta^2,
+\]
+the radial curves are geodesics.  They are the unique minimizers from the
+center to their endpoints because every competing curve has length at least
+its total radial variation.  Equations
+\eqref{eq:local-realization-j}--\eqref{eq:local-realization-jr} say
+respectively that
+\(\iota(\alpha)=(A(\alpha),\Theta(\alpha))\) has unit speed and that the
+radial component of its acceleration vanishes.  Differentiating the
+unit-speed identity then makes the tangential component vanish as well.
+Thus the boundary is geodesic and the claimed fan data are realized.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:local-fan-realization} does not impose the global
+normalization
+\[
+ d_M(\iota(\alpha),\iota(\beta))=d_C(\alpha,\beta).
+\]
+After centrally contracting and smoothly approximating the strict
+countermodel in Proposition~\ref{prop:monotone-Zuest-no-go}, one may take
+\(A=F+G\) with constant \(G\) and
+\(\Theta=\arg(-q)\); strict Z\"ust excess persists.  Hence a smooth formal
+monotone countermodel is realizable by one genuine Riemannian minimizing
+fan.  What it may violate is precisely the global boundary-to-boundary
+distance condition.  Therefore any pointwise exclusion must use that global
+condition, not merely the
+Hamilton--Jacobi equation, endpoint first variation, absence of conjugate
+points, or geodesicity of the boundary.
+\end{remark}
+
+\begin{remark}[What first variation still does not control]
+\label{rem:Jacobi-does-not-close}
+In the unit projected-amplitude case, write
+\[
+ A(\alpha)=F_\alpha+G_\alpha,
+ \qquad
+ A(\alpha+\pi)=\pi-F_\alpha+G_\alpha,
+ \qquad
+ \theta(\alpha+\pi)=\theta(\alpha)+\pi.
+\]
+The endpoint identities become
+\begin{align*}
+ 1&=(F'+G')^2+\theta'^2j_+^2,
+ &
+ \frac{j_+'}{j_+}
+ &=\frac{F''+G''}{1-(F'+G')^2},\\
+ 1&=(-F'+G')^2+\theta'^2j_-^2,
+ &
+ \frac{j_-'}{j_-}
+ &=\frac{-F''+G''}{1-(-F'+G')^2}.
+\end{align*}
+Thus the formal data \((F,\theta)\) leave the even slack \(G\) and the two
+curvature-controlled Jacobi factors free.  After central contraction,
+\(|F'|<1\); taking \(G'=0\) gives positive admissible endpoint values for
+\(j_\pm\).  Along an individual ray, arbitrary positive endpoint value and
+logarithmic derivative can be realized by choosing a positive scalar
+solution \(j\) and setting \(K=-j''/j\).  The identities therefore do not
+exclude Proposition~\ref{prop:monotone-Zuest-no-go}.
+
+There is a further collar-order restriction.  A ray with
+\(\eta=A'(\alpha)\) meets inward depth \(t\) at boundary coordinate
+\[
+ s_t(\alpha)
+ =\alpha-\frac{t\eta}{\sqrt{1-\eta^2}}.
+\]
+Noncrossing order gives
+\begin{equation}\label{eq:collar-Jacobi-order}
+ 1-\frac{tA''(\alpha)}{(1-A'(\alpha)^2)^{3/2}}\geq0
+\end{equation}
+for every \(t\) below the available collar width.  This still has no
+uniform force, because the normalization supplies no uniform collar width.
+
+The genuinely promising identities are instead the universal balance
+\eqref{eq:Maxwell-balance} and, under almost-everywhere regular branch
+coverage, its Jacobi form \eqref{eq:Maxwell-Jacobi-balance}: together they
+convert smooth endpoint focusing into a positive singular measure supported
+at branch changes.  A closure would need to establish the required branch
+coverage, prove that the integrated Z\"ust or Abel excess controls this
+singular slope-drop measure with the sharp radial weight, and then realize
+that measure as the labelled shared-corridor wall tree.  No such inequality
+is proved here; the factor \(j_\alpha j_\alpha'\) has no fixed sign or
+curvature-independent bound.
+\end{remark}
+
+Proposition~\ref{prop:local-fan-realization} shows why realizing a
+single minimizing fan cannot suffice.  A pointwise proof would have to
+use further constraints from the prescribed boundary-to-boundary
+distances.
+
+\begin{remark}[The repaired Bessel test still has essential anisotropy]
+\label{rem:graph-Bessel}
+For the formal local family
+\[
+ f_\varepsilon=\frac\pi2-\varepsilon\cos\alpha,
+ \qquad v=\cos\alpha,\qquad w=\sin\alpha,
+\]
+the Bessel expansions from Documents \texttt{13} and \texttt{16}, together
+with the mean-radius expansion for the sharp graph, give
+\begin{align}
+ m(d(\Gamma\circ Z_1))^2
+ &=1+\frac{13}{128}\varepsilon^4+O(\varepsilon^6),
+ \label{eq:Bessel-m}\\
+ J_{\Gamma\circ Z_1}
+ &=1+\frac5{64}\varepsilon^4+O(\varepsilon^6),
+ \label{eq:Bessel-J}\\
+ \widetilde\omega
+ &=1-\frac1{24}\varepsilon^4+O(\varepsilon^6).
+ \label{eq:Bessel-Z}
+\end{align}
+Thus
+\begin{align}
+ m^2-J_{\Gamma\circ Z_1}
+ &=\frac3{128}\varepsilon^4+O(\varepsilon^6),\\
+ J_{\Gamma\circ Z_1}-\widetilde\omega
+ &=\frac{23}{192}\varepsilon^4+O(\varepsilon^6),\\
+ m^2-\widetilde\omega
+ &=\frac{55}{384}\varepsilon^4+O(\varepsilon^6).
+\end{align}
+The $E_3$ correction matches the second difference to quartic order, but it
+does not remove the independent positive anisotropy in the first line.
+This family satisfies the universal local profile constraints but is not
+asserted to be a realized distance jet.  It is therefore a structural test,
+not a counterexample to a realizability-sensitive theorem.
+\end{remark}
+
+For a general normalized metric there is an analytic issue intrinsic to the
+sharp lift.  Where
+$|\cX|<1$,
+\begin{equation}\label{eq:graph-differential}
+ |d(\Gamma\circ\cX)|^2
+ =|d\cX|^2
+ +\frac{|\operatorname{Re}(\overline{\cX}\,d\cX)|^2}
+ {1-|\cX|^2}.
+\end{equation}
+This issue is qualitatively resolved for the fixed strict-collar
+counterexample by Corollary~\ref{cor:strict-graph-global}.  The exact
+realized-profile quotient still explains why no useful uniform quantitative
+bound follows from the injective-hull identities alone.  Put
+\[
+ G_\alpha=\frac{u_\alpha+u_{\alpha+\pi}-\pi}{2},
+ \qquad f(\alpha)=\cF_\alpha(p),
+\]
+and expand
+\[
+ \cos f=\sum_{\substack{n\geq1\\n\ \text{ odd}}}
+ (a_n\cos n\alpha+b_n\sin n\alpha).
+\]
+At a regular point, spatial Pythagoras gives
+\(|d\cF_\alpha|^2+|dG_\alpha|^2=1\).  Parseval applied to the first spatial
+Fourier coefficient gives
+\[
+ |d\cX|_{\rm HS}^2
+ \leq\frac1\pi\int_C
+ \sin^2f\,(1-|dG_\alpha|^2)\dd\alpha.
+\]
+The exact first-moment defect identity is
+\begin{align*}
+ 2(1-|\cX|^2)
+ &=D_{\rm ang}(f)+D_{\rm tail}(f),\\
+ D_{\rm ang}(f)
+ &=\frac1\pi\int_C\sin^2f(1-|\partial_\alpha f|^2)\dd\alpha,\\
+ D_{\rm tail}(f)
+ &=\sum_{\substack{n\geq3\\n\ \text{ odd}}}
+ (1+n^2)(a_n^2+b_n^2).
+\end{align*}
+Since \(|d|\cX||\leq|d\cX|_{\rm HS}\), one obtains
+\begin{equation}\label{eq:realized-Hardy-quotient}
+ \boxed{
+ \frac{|d|\cX||^2}{1-|\cX|^2}
+ \leq
+ 2\,
+ \frac{\displaystyle\frac1\pi\int_C
+       \sin^2f(1-|dG_\alpha|^2)\dd\alpha}
+ {D_{\rm ang}(f)+D_{\rm tail}(f)}.
+ }
+\end{equation}
+The denominator is an angular eikonal and higher-mode defect, whereas the
+numerator is spatial projected energy.  Pythagorean splitting supplies no
+comparison between them.  The strict collar controls the quotient at the
+boundary and compactness controls it on the interior of one fixed metric;
+neither converts it into discarded-cycle incidence or a cut budget.
+
+\subsection*{The exact first unjustified implication}
+
+The first step which cannot be justified is:
+\begin{quote}
+For the automatic net-sized carrier \(K\) and qualitative symplectic hull
+\(K_0\), the labelled inversion ribbons can be merged through their Maxwell
+junctions into one quantitative wall hull whose independent transverse
+collars satisfy
+\[
+ \sum_i\frac{D_iV_i}{T_i^2}
+ \leq2\pi\bigl(\Area(K)+\delta\bigr).
+\]
+\end{quote}
+The charge extraction and qualitative positive-rank hull are proved in
+Lemma~\ref{lem:automatic-net-charge} and
+Proposition~\ref{prop:qualitative-symplectic-hull}.  The unsupported
+implication is exactly the area-tracking budget
+\eqref{eq:area-tracking-budget}, or equivalently the local packet-surplus
+and shared-corridor estimates in
+Lemma~\ref{lem:shared-corridor-merger}.  In the corrected Crofton language,
+the alternative unsupported implication is
+\eqref{eq:first-gap}: the harmonic conformal defect of the unique essential
+sheet is paid by discarded cycles or by the same surgery packet.  Neither
+formulation is proved.
+
+\subsection*{What kind of new ideas could close the gate}
+
+A successful continuation appears to require at least one of the following.
+\begin{enumerate}
+\item \textbf{Cancellation-preserving Maxwell-wall single-hull
+compression.}
+Start with the automatic \(K\subset K_0\).  Retain signs and labels through
+every fan branch junction, construct topologically neutral local packets
+with \(S(H_j)\leq2e_j\), and merge them along a shared-spoke spanning tree
+satisfying \eqref{eq:shared-corridor-aspect}.  The committed design invokes
+topology only for the final connected hull;
+Proposition~\ref{prop:single-topology-toll} shows that partitioning the
+entire charge among two or more topology-bearing packets exceeds the sharp
+budget.  Equivalently, prove the direct
+area-tracking budget \eqref{eq:area-tracking-budget}.  An abstract exact
+current, qualitative symplectic rank, or an approximate fixed-cap inequality
+cannot suffice.
+
+\item \textbf{Canonical no-cycle rigidity modulo gauge.}
+First remove the \(\bar\partial\)-exact Beltrami component by a
+boundary-fixed rerouting.  Then prove that the harmonic residual of an
+actual first-moment graph either creates enough closed-cycle incidence or
+supports a genus-reducing surgery.  Proposition~\ref{prop:gauge-obstruction}
+shows that graph form and monotone--light factorization alone cannot provide
+this theorem.
+
+\item \textbf{A Riemannian fan-compatibility theorem for Z\"ust excess.}
+Proposition~\ref{prop:monotone-Zuest-no-go} proves that unit eikonal
+amplitude, exact odd/even splitting, essential injectivity, and even global
+cyclic order do not imply the pointwise Z\"ust bound.  A viable theorem must
+instead combine the universal Maxwell balance \eqref{eq:Maxwell-balance}
+with the almost-everywhere branchwise Jacobi identification
+\eqref{eq:Maxwell-Jacobi-balance}, control the singular slope-drop measure by
+integrated Z\"ust or Abel excess with the sharp radial weight, and then
+realize that measure as the shared-corridor tree in the first item.  The
+endpoint first-variation identities alone leave the
+curvature-dependent Jacobi factors free.
+
+\item \textbf{A sharp variational scattering inequality.}
+Conditional on smooth attainment and the KKT representation, strengthen
+the isotropic active-geodesic stress law from
+\(\mu(\Gamma_*)\geq\pi\) to
+\(\mu(\Gamma_*)\geq4\).  This requires oriented endpoint order or weighted
+wall intersections beyond second moments, since a two-web direction law
+saturates the available isotropic estimate.
+\end{enumerate}
+
+The first item is the committed route because every qualitative precursor
+has now been proved, it is normalized at the exact deficit scale, and its
+final implication is the direct contradiction in
+Conditional~\ref{cond:area-tracking-hull}.  The other three describe
+possible mechanisms for proving the same quantitative merger or bypassing
+it; none is presently a theorem.
+
+\section{Final proof-status ledger}
+
+\begin{description}
+\item[Proved.]
+The fixed smooth lift of Document \texttt{17} violates the sharp essential-
+arc estimate on the exact round hemisphere by the explicit positive amount
+in \eqref{eq:strict-a}.
+
+\item[Proved.]
+Every strong canonical smoothing sequence retains that violation and has
+vanishing cycle-payment gain.
+
+\item[Proved.]
+The unique sharp radial lift is the square-root graph, and no fixed
+Lipschitz disk-to-hemisphere lift can be sharp on the equality model.
+
+\item[Proved.]
+Quadratic-contact smooth approximants make the square-root composite smooth
+and equivariant without disturbing the first-moment map in uniform or
+$W^{1,p}$ topology before composition.
+
+\item[Proved.]
+For the strict-collar counterexample the raw square-root graph is globally
+Lipschitz, has the universal Hardy collar limit
+\(\operatorname{Si}(2\pi)/\pi\), and admits strong post-composition
+Sobolev approximants.
+
+\item[Proved.]
+The level-flux Beltrami identity, the topology-bearing condenser lower
+bound, and the resulting one-dimensional area--flux system are exact.  The
+system alone does not close: \eqref{eq:scalar-escape} is an equality-profile
+escape up to the explicit height \eqref{eq:scalar-death-height}.
+
+\item[Proved.]
+At the canonical Abel radius, actual fan injectivity makes
+\(W<m_\delta\) almost everywhere and yields the strict carrier-area credit
+\eqref{eq:strict-Abel-area}.  There is no uniform gap, even among
+branchwise-positive injective interval exchanges.
+
+\item[Proved.]
+The exact net charge can be selected in a measurable carrier away from the
+boundary, and one inversion ribbon enlarges it to a compact connected
+positive-rank symplectic hull with connected complement.  Thus charge
+selection and qualitative topology are not gaps.
+
+\item[Proved.]
+Componentwise annular coarea gives
+Lemma~\ref{lem:componentwise-current-cut}.  Topology can be charged only
+once, the exact shared-corridor saving is
+\eqref{eq:shared-corridor-saving}, and a bounded Abel primitive has the
+wrong polarity for an upper cut estimate.
+
+\item[Proved obstruction.]
+Unrestricted neat graph maps can have \(\cD=N=0\) and arbitrarily large
+non-removable marked-conformal defect.  Thus gauge fixing and
+monotone--light factorization require canonical distance-profile input.
+
+\item[Proved obstruction.]
+The normalized Z\"ust form can exceed one on a two-sided formal profile
+plane whose unit raw fan is an orientation-preserving circle homeomorphism.
+Thus eikonal amplitude, odd/even Pythagoras, essential injectivity, and
+cyclic order do not replace actual Riemannian fan compatibility.
+
+\item[Proved obstruction.]
+Endpoint first variation gives the branchwise Jacobi identities
+\eqref{eq:endpoint-Jacobi-eikonal}--\eqref{eq:endpoint-Wronskian}, while
+semiconcavity gives the universal Maxwell balance
+\eqref{eq:Maxwell-balance}; its Jacobi form
+\eqref{eq:Maxwell-Jacobi-balance} additionally requires almost-everywhere
+regular branch coverage.  The formal countermodel can still be realized by one smooth Riemannian
+minimizing fan.  Only the global boundary-distance normalization can exclude
+it; the curvature-dependent Jacobi factors have no pointwise sign control.
+
+\item[Conditional.]
+The sharp-graph inequality \eqref{eq:sharp-CD}, equivalently the asymptotic
+defect payment \eqref{eq:first-gap}, closes the conjecture.
+
+\item[Conditional.]
+The area-tracking single-hull criterion
+\ref{cond:area-tracking-hull}, and its coarser Fourier-cap version
+\ref{cond:full-net-symplectic-collar}, close the conjecture directly by
+topology replacement.  The active-stress theorem is conditional on
+unproved stationarity/attainment and a semi-infinite KKT constraint
+qualification; under those hypotheses it reduces sharpness to
+\(\mu(\Gamma_*)\geq4\).
+
+\item[Gap.]
+There is no proof that the already constructed net-sized carrier and
+qualitative wall hull can be compressed, with cancellation and branch labels
+preserved, so as to satisfy the area-tracking budget
+\eqref{eq:area-tracking-budget}.  Equivalently, there is no proof of the
+local packet-surplus and shared-spoke aspect-ratio estimates needed by
+Lemma~\ref{lem:shared-corridor-merger}, nor that closed cycles and exact
+profile slack pay \(Q+2N\) in \eqref{eq:first-gap}.  This is the first
+unsupported implication in the committed route.
+\end{description}
+
+\begin{thebibliography}{9}
+
+\bibitem{AK}
+L.~Ambrosio and B.~Kirchheim,
+``Currents in metric spaces,''
+\emph{Acta Math.} \textbf{185} (2000), 1--80.
+
+\bibitem{Zuest}
+R.~Z\"ust,
+``The Riemannian hemisphere is almost calibrated in the injective hull of
+its boundary,''
+arXiv:2104.04498, version 2 (2025).
+
+\end{thebibliography}
+
+\end{document}

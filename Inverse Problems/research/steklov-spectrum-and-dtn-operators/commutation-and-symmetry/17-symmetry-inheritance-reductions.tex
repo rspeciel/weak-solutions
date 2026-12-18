@@ -1,0 +1,375 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\newcommand{\pa}{\partial}
+\newcommand{\La}{\Lambda}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Isom}{\operatorname{Isom}}
+
+\theoremstyle{plain}
+\newtheorem{conjecture}{Conjecture}[section]
+\newtheorem{theorem}[conjecture]{Theorem}
+\newtheorem{proposition}[conjecture]{Proposition}
+\newtheorem{lemma}[conjecture]{Lemma}
+\newtheorem{corollary}[conjecture]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[conjecture]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[conjecture]{Remark}
+\newtheorem{problem}[conjecture]{Open problem}
+
+\title{Exact Symmetry Inheritance: Covariance and Property C Reductions}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note develops the exact symmetry-inheritance conjecture for a smooth
+potential on a fixed compact Riemannian manifold.  The compact-group,
+covariance, linearization, and finite-orbit reductions are proved.  They
+isolate two orbit-restricted versions of Property C: one for tangent vectors
+\(Xq\) to a connected isometry orbit, and one for finite orbit differences
+\(q-q\circ\phi\).  A torus-character expansion gives an exact
+single-scattering versus multiple-scattering identity and high-weight
+resolvent estimates, but it also exposes two unresolved steps: a weighted
+product-completeness theorem and a relative remainder estimate.  The
+finite-group Fourier transform is an exact reformulation, not a proof, of
+the finite-orbit problem.  In fact, the analogous fixed-energy statement is
+false in one dimension.  Thus the unrestricted conjecture remains open on
+general smooth manifolds in dimensions \(n\geq3\); the note records precisely
+what a complete proof would still have to establish.
+\end{abstract}
+
+\section{Statement and status}
+
+We use the nonnegative Laplacian
+\[
+  \Delta_g=-\operatorname{div}_g\nabla.
+\]
+Let \((M,g)\) be a smooth, compact, connected Riemannian manifold of
+dimension \(n\geq3\), with nonempty smooth boundary.  Let \(G\) be a Lie
+group acting smoothly on \(M\) by isometries.  We use the left-action
+convention
+\[
+  \phi_{ab}=\phi_a\circ\phi_b.
+\]
+For an isometry \(\phi\), let
+\[
+  \cU_\phi u=u\circ\phi,\qquad
+  U_\phi f=f\circ\phi|_{\pa M}
+\]
+denote interior and boundary pullback.  Notice that pullback reverses
+composition:
+\[
+  U_{\phi_{ab}}=U_{\phi_b}U_{\phi_a}.
+\]
+Thus \(a\mapsto U_{\phi_a}\) is an anti-representation.  Equivalently,
+\(a\mapsto U_{\phi_{a^{-1}}}\) is a representation.
+
+Let \(q\in C^\infty(M;\mathbb R)\) vanish in a neighborhood of \(\pa M\),
+and suppose that
+\[
+  0\notin\spec_D(\Delta_g+q).
+\]
+For \(f\in C^\infty(\pa M)\), let \(u_f^q\) solve
+\[
+  (\Delta_g+q)u_f^q=0,\qquad u_f^q|_{\pa M}=f,
+\]
+and set
+\[
+  \La_qf=\pa_\nu u_f^q|_{\pa M}.
+\]
+
+\begin{conjecture}[Exact symmetry inheritance]\label{conj:inheritance}
+If
+\[
+  [\La_q,U_{\phi_a}]=0
+  \qquad\text{on }C^\infty(\pa M)
+  \quad\text{for every }a\in G,
+\]
+then
+\[
+  q\circ\phi_a=q
+  \qquad\text{for every }a\in G.
+\]
+\end{conjecture}
+
+The general fixed-background inverse problem for a potential is still open
+on an arbitrary smooth manifold of dimension \(n\geq3\).  A standard
+sufficient route is completeness of products of two Schr\"odinger
+solutions, which is likewise open in this generality; see
+Liimatainen--Salo \cite[Question 1.1]{LS24}.  Such completeness is known on
+Euclidean domains \cite{SU87}, on arbitrary compact Riemann
+surfaces \cite{GT11}, and on transversally anisotropic geometries under
+injectivity assumptions for the transversal geodesic ray transform
+\cite{DSFKSU09,DSFKLS16}.  A June 2026 preprint proves fixed-metric
+potential uniqueness on strictly convex three-dimensional domains whose
+metrics are \(C^4\)-close to Euclidean \cite{UW26}; at the date of this note
+that result is an unrefereed first version.
+
+Consequently, Conjecture \ref{conj:inheritance} is already a theorem on
+each of these fixed-background uniqueness classes.  The purpose here is to
+ask whether the special differences produced by an isometry orbit can be
+treated on arbitrary smooth backgrounds without solving the unrestricted
+Calder\'on problem.
+
+\section{Exact covariance and compactification}
+
+\begin{proposition}[Covariance]\label{prop:covariance}
+For every isometry \(\phi\) of \((M,g)\),
+\[
+  \La_{q\circ\phi}U_\phi=U_\phi\La_q,
+  \qquad
+  \La_{q\circ\phi}=U_\phi\La_qU_\phi^{-1}.
+\]
+The statement remains valid if \(\phi\) reverses orientation or permutes
+boundary components.
+\end{proposition}
+
+\begin{proof}
+If \(u\) solves \((\Delta_g+q)u=0\), then isometric invariance of the
+Laplacian gives
+\[
+  (\Delta_g+q\circ\phi)(u\circ\phi)
+  =((\Delta_g+q)u)\circ\phi=0.
+\]
+The boundary value of \(u\circ\phi\) is \(U_\phi(u|_{\pa M})\).
+Moreover, an isometry of a manifold with boundary carries the outward unit
+normal to the outward unit normal.  Hence
+\[
+  \pa_\nu(u\circ\phi)|_{\pa M}
+  =U_\phi(\pa_\nu u|_{\pa M}),
+\]
+which proves the first identity.  The second follows because \(U_\phi\) is
+invertible.
+\end{proof}
+
+\begin{corollary}[Orbit equality of boundary data]\label{cor:orbit-dn}
+Under the hypothesis of Conjecture \ref{conj:inheritance},
+\[
+  \La_{q\circ\phi_a}=\La_q
+  \qquad(a\in G).
+\]
+Thus injectivity of \(q\mapsto\La_q\) on any isometry-invariant class of
+potentials implies symmetry inheritance on that class.
+\end{corollary}
+
+\begin{proof}
+Combine Proposition \ref{prop:covariance} with
+\(U_{\phi_a}\La_qU_{\phi_a}^{-1}=\La_q\).
+\end{proof}
+
+\begin{lemma}[Compact closure]\label{lem:closure}
+Let \(H\) be the image of \(G\) in \(\Isom(M,g)\), and let
+\[
+  K=\overline H\subset\Isom(M,g).
+\]
+Then \(K\) is a compact Lie group, \(K/K^\circ\) is finite, and the
+commutation hypothesis extends from \(H\) to \(K\).  In particular,
+\[
+  \La_{q\circ\phi}=\La_q
+  \qquad(\phi\in K).
+\]
+\end{lemma}
+
+\begin{proof}
+The isometry group of a compact Riemannian manifold, also in the presence
+of a boundary, is a compact Lie group.  Hence its closed subgroup \(K\) is
+a compact Lie group and has finitely many connected components.
+
+If \(\phi_j\to\phi\) in \(K\), then
+\[
+  U_{\phi_j}f\longrightarrow U_\phi f
+  \quad\text{in }C^\infty(\pa M)
+\]
+for each \(f\in C^\infty(\pa M)\).  Since
+\(\La_q:C^\infty(\pa M)\to C^\infty(\pa M)\) is continuous, one may pass
+to the limit in
+\(\La_qU_{\phi_j}f=U_{\phi_j}\La_qf\).  This is pointwise
+\(C^\infty\)-continuity of the pullback action; no operator-norm continuity
+on a fixed Sobolev space is being asserted.  Proposition
+\ref{prop:covariance} then gives the final equality.
+\end{proof}
+
+\begin{remark}[Uniform hypotheses along the orbit]
+The Dirichlet realizations for \(q\) and \(q\circ\phi\) are unitarily
+conjugate, so nonresonance is preserved.  Isometries preserve
+\(d_g(x,\pa M)\).  Hence, if \(q=0\) when
+\(d_g(x,\pa M)<\varepsilon\), the same collar works for every potential in
+the \(K\)-orbit.
+\end{remark}
+
+It is therefore enough to prove invariance under \(K^\circ\) and then under
+the finite quotient \(K/K^\circ\).  These two steps require genuinely
+different analytic inputs.
+
+\section{Linearization and the two orbit-restricted Property C problems}
+
+Let \(P_qf=u_f^q\) be the Poisson operator, let
+\[
+  R_q=(\Delta_g+q)^{-1}_D
+\]
+be the Dirichlet resolvent, and let \(\gamma_1=\pa_\nu|_{\pa M}\) be the
+normal trace.
+
+\begin{proposition}[Linearization]\label{prop:linearization}
+On the open set of nonresonant real \(L^\infty\) potentials, the map
+\(q\mapsto\La_q\) is real analytic in the usual Sobolev operator
+topologies.  On smooth data,
+\[
+  D\La_q[h]f=-\gamma_1R_q(hP_qf).
+\]
+With the complex-bilinear boundary duality,
+\[
+  \big\langle D\La_q[h]f,g\big\rangle_{\pa M}
+  =
+  \int_M h\,u_f^q u_g^q\,dV_g.
+  \tag{3.1}\label{eq:linearized-alessandrini}
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(u_t=P_{q+th}f\).  Differentiating at \(t=0\) gives
+\[
+  (\Delta_g+q)\dot u_0=-hu_0,\qquad
+  \dot u_0|_{\pa M}=0.
+\]
+Thus \(\dot u_0=-R_q(hu_0)\), and taking the normal trace proves the
+operator identity.  Green's identity against \(P_qg\) gives
+\eqref{eq:linearized-alessandrini}.  Real analyticity follows locally from
+the resolvent Neumann formula while \(0\) remains outside the Dirichlet
+spectrum.
+\end{proof}
+
+\begin{proposition}[Infinitesimal covariance]\label{prop:inf-covariance}
+Let \(X\in\mathfrak k\), let \(\phi_t=\exp(tX)\), and define
+\[
+  A_Xf=\left.\frac{d}{dt}\right|_{t=0}U_{\phi_t}f.
+\]
+Then
+\[
+  D\La_q[Xq]=[A_X,\La_q].
+  \tag{3.2}\label{eq:inf-covariance}
+\]
+Consequently, if \(\La_q\) commutes with \(K\), then
+\[
+  \int_M(Xq)u_f^q u_g^q\,dV_g=0
+  \tag{3.3}\label{eq:tangent-identity}
+\]
+Here \(f,g\in C^\infty(\pa M)\) are arbitrary.
+\end{proposition}
+
+\begin{proof}
+Differentiate
+\[
+  \La_{q\circ\phi_t}
+  =U_{\phi_t}\La_qU_{\phi_t}^{-1}
+\]
+at \(t=0\).  The derivatives of the potential and the two boundary
+pullbacks are \(Xq\), \(A_X\), and \(-A_X\), respectively.  This proves
+\eqref{eq:inf-covariance}.  The commutation hypothesis makes its right
+side zero, and Proposition \ref{prop:linearization} gives
+\eqref{eq:tangent-identity}.
+\end{proof}
+
+Write
+\[
+  \cS_q
+  =
+  \{u\in C^\infty(M):(\Delta_g+q)u=0\}
+\]
+and define the linearized annihilator
+\[
+  \cN_q
+  =
+  \left\{
+    h\in C_c^\infty(M^\circ):
+    \int_M huv\,dV_g=0
+    \ \text{for every }u,v\in\cS_q
+  \right\}.
+\]
+
+\begin{problem}[Orbit-tangent Property C]\label{prob:tangent-C}
+Prove, under exactly the hypotheses of Conjecture
+\ref{conj:inheritance}, that
+\[
+  Xq\in\cN_q\quad\Longrightarrow\quad Xq=0
+  \qquad(X\in\mathfrak k).
+  \tag{OT-C}\label{eq:otc}
+\]
+\end{problem}
+
+This is narrower than injectivity of \(D\La_q\) on all compactly supported
+directions, but it is still a genuine linearized Calder\'on problem.
+Ordinary Runge approximation gives density of individual solutions on
+suitable subdomains; it does not by itself give completeness of their
+products.
+
+For two nonresonant potentials \(q_1,q_2\), Green's identity gives
+\[
+  \big\langle(\La_{q_1}-\La_{q_2})f,g\big\rangle_{\pa M}
+  =
+  \int_M(q_1-q_2)u_f^{q_1}u_g^{q_2}\,dV_g.
+  \tag{3.4}\label{eq:alessandrini}
+\]
+Define the cross-annihilator
+\[
+  \cN(q_1,q_2)
+  =
+  \left\{
+    h\in C_c^\infty(M^\circ):
+    \int_M h u_1u_2\,dV_g=0
+    \ \text{for all }u_j\in\cS_{q_j}
+  \right\}.
+\]
+
+\begin{problem}[Finite-orbit Property C]\label{prob:finite-C}
+Suppose \(q\) is \(K^\circ\)-invariant and \(\phi\in K\).  Prove that
+\[
+  q-q\circ\phi\in\cN(q,q\circ\phi)
+  \quad\Longrightarrow\quad
+  q=q\circ\phi.
+  \tag{FO-C}\label{eq:foc}
+\]
+\end{problem}
+
+\begin{theorem}[Exact conditional reduction]\label{thm:conditional}
+If \eqref{eq:otc} holds for every \(X\in\mathfrak k\), and
+\eqref{eq:foc} holds for representatives of every component of
+\(K/K^\circ\), then Conjecture \ref{conj:inheritance} holds.
+\end{theorem}
+
+\begin{proof}
+Proposition \ref{prop:inf-covariance} and \eqref{eq:otc} give \(Xq=0\)
+for every \(X\in\mathfrak k\), hence \(q\) is \(K^\circ\)-invariant.
+For any component representative \(\phi\), Corollary
+\ref{cor:orbit-dn} and \eqref{eq:alessandrini} imply
+\[
+  q-q\circ\phi\in\cN(q,q\circ\phi).
+\]
+Property \eqref{eq:foc} gives invariance under \(\phi\).  Since
+\(K/K^\circ\) is finite, these conclusions give \(K\)-invariance and
+therefore \(G\)-invariance.
+\end{proof}
+\bibliographystyle{plain}
+\bibliography{bib}
+
+\end{document}

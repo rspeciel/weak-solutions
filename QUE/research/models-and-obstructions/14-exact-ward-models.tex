@@ -1,0 +1,965 @@
+\documentclass[11pt]{article}
+\input{../../support/que_preamble}
+\title{Exact Ward models and the limits of base positivity}
+\author{}
+\date{10 November 2026}
+\begin{document}
+\maketitle
+
+\notecontext
+
+\begin{abstract}
+We construct, from every geodesic-invariant probability measure on a
+closed hyperbolic surface's unit tangent bundle, normalized distributions
+which satisfy the exact Ward identity used in the horocycle approach to
+QUE and converge to that measure with a uniform finite-order bound.
+A bounded central multiplier then makes their restriction to the base
+exactly a positive heat regularization, without changing the Ward
+identity or the limiting measure.  Thus these identities and base
+positivity do not, by themselves, characterize quantum limits.
+We also record the formal Ward expansion, its Bessel resummation, and
+a shrinking-tube calculation whose negative sign can be reversed by an
+explicit invariant correction of order \(h^2\).
+The horocycle kernel is the Anantharaman--Zelditch kernel; no novelty
+claim is made for it or its intertwining interpretation.
+\end{abstract}
+
+\section{Conventions and the main statement}
+
+Let \(M=\Gamma\backslash\mathbb H^2\) be a closed, connected, oriented
+surface of curvature \(-1\), and put
+\[
+Y=S^*M\simeq \Gamma\backslash\operatorname{PSL}_2(\R).
+\]
+We identify the unit tangent and cotangent bundles using the metric.
+The Laplacian on \(M\) is positive.  Haar probability measure on \(Y\)
+is denoted by \(\ellLiou\); its projection is
+\(\Vol(M)^{-1}d\Vol_M\).
+
+Choose the real vector fields \(X,H,V\), respectively the geodesic,
+horizontal perpendicular, and rotation generators, with
+\begin{equation}\label{eq:brackets}
+ [X,H]=V,\qquad [X,V]=H,\qquad [H,V]=-X.
+\end{equation}
+Set
+\begin{equation}\label{eq:operators}
+ U=H+V,\qquad
+ \Omega=-X^2-H^2+V^2,\qquad D=X^2+U^2.
+\end{equation}
+Thus \([X,U]=U\), \(\Omega\) is central, and
+\(\Omega f=\Delta f\) for a base function \(f\), characterized by \(Vf=0\).
+All these vector fields are divergence-free for \(\ellLiou\).
+Write \(a_t\) and \(n_s\) for the right geodesic and horocycle flows.
+In particular, \(f\circ n_s\) means \(y\mapsto f(yn_s)\).
+
+The exact identity to be imposed is
+\begin{equation}\label{eq:ward}
+ W_h(Xf)=\frac{ih}{2}W_h(Df).
+\end{equation}
+This is Han's identity, with the conventions above
+\cite[Eq.~(3.3)]{Han2026}.  It is an identity for a distribution acting
+on smooth observables; it is not a positivity assertion.
+
+\begin{theorem}[Exact Ward models with positive base restrictions]
+\label{thm:main}
+There are an integer \(s\) and a constant \(C\), depending only on \(M\),
+with the following property.  For every \(X\)-invariant probability
+measure \(\mu\) on \(Y\) and \(0<h\leq1\), there are distributions
+\(\mathscr W_h^\mu,\widehat{\mathscr W}_h^\mu\) such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Both are normalized by \(W_h(1)=1\) and satisfy
+      \eqref{eq:ward} exactly.
+\item Both have uniform finite order and converge to \(\mu\):
+      \[
+      |W_h(f)|\leq C\|f\|_{H^s(Y)},\qquad
+      |W_h(f)-\mu(f)|\leq Ch\|f\|_{H^s(Y)}.
+      \]
+      The constants are uniform over all such \(\mu\).
+\item For every \(f\in C^\infty(M)\),
+      \begin{equation}\label{eq:heat-base}
+      \widehat{\mathscr W}_h^\mu(f)=\mu(e^{-h\Delta}f).
+      \end{equation}
+      Consequently this restriction is nonnegative on every
+      nonnegative base function.
+\end{enumerate}
+No realization of these distributions as eigenfunction Wigner
+distributions is asserted.
+\end{theorem}
+
+The theorem concerns arbitrary invariant probability measures, including
+closed-orbit measures.  It therefore identifies a logical limitation of
+the listed conditions, rather than producing new quantum limits.
+The kernel used below already occurs in the exact
+Patterson--Sullivan/Wigner relations of Anantharaman--Zelditch
+\cite{AZ2007,AZ2012}.  Here it is applied to an arbitrary invariant
+measure and normalized after subtracting its Haar component.
+
+\section{Decay along horocycles from geodesic invariance}
+
+We use the following established input: for some integer \(m\),
+\(\beta>0\), and \(C_M\), horocycle averages satisfy
+\begin{equation}\label{eq:effective-unique}
+ \sup_{y\in Y}\left|
+ \frac1T\int_0^T f(yn_v)\,dv-\ellLiou(f)\right|
+ \leq C_M T^{-\beta}\|f\|_{C^m(Y)},\qquad T\geq1.
+\end{equation}
+A smaller positive exponent absorbs logarithmic factors if necessary.
+This form follows from effective unique ergodicity of the horocycle
+flow; see the input recalled in \cite[Sec.~8]{Han2026}.
+Only some positive exponent is needed here.
+
+For an invariant probability measure \(\mu\), let
+\[
+ F_f(s)=\mu(f\circ n_s),\qquad
+ H_f(s)=F_f(s)-\ellLiou(f).
+\]
+The sign in the next identity is useful for checking every later
+calculation.
+
+\begin{lemma}\label{lem:symbol}
+For all \(s\in\R\),
+\begin{equation}\label{eq:F-X}
+ F_{Xf}(s)=-sF_f'(s).
+\end{equation}
+There is \(\kappa>0\), independent of \(\mu\), such that, for every
+integer \(j\geq0\),
+\begin{equation}\label{eq:symbol-decay}
+ |\partial_s^jH_f(s)|
+ \leq C_j\|f\|_{C^{m+j}(Y)}|s|^{-\kappa-j},
+ \qquad |s|\geq2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Differentiating the right action and using \([X,U]=U\) gives
+\[
+ X(f\circ n_s)=(Xf)\circ n_s+s(Uf)\circ n_s.
+\]
+Apply \(\mu(Xg)=0\) to obtain \eqref{eq:F-X}.  In particular,
+\[
+ |F_f'(s)|\leq |s|^{-1}\|Xf\|_\infty,\qquad s\ne0.
+\]
+If \(1\leq T\leq |s|/2\), comparison with a short average gives
+\[
+ \left|F_f(s)-\frac1T\int_0^T F_f(s+v)\,dv\right|
+ \leq \frac{2T}{|s|}\|Xf\|_\infty.
+\]
+On the other hand, \eqref{eq:effective-unique}, integrated against the
+probability measure \(\mu\), bounds the difference between the average
+and \(\ellLiou(f)\) by \(C_MT^{-\beta}\|f\|_{C^m}\).
+Choose \(T=|s|^{1/(1+\beta)}\) for sufficiently large \(|s|\).
+After enlarging the constant on a compact interval, this gives
+\eqref{eq:symbol-decay} for \(j=0\), with
+\(\kappa=\beta/(1+\beta)\).
+
+Iteration of \eqref{eq:F-X} gives
+\[
+ (s\partial_s)^jH_f(s)=(-1)^jH_{X^jf}(s).
+\]
+Here \(\ellLiou(X^jf)=0\) for \(j\geq1\).
+Since \(s^j\partial_s^j\) is a polynomial in \(s\partial_s\),
+the higher derivative estimates follow.
+\end{proof}
+
+\begin{remark}
+The conclusion is uniform over all invariant probabilities, although
+such measures need not have densities or decay of correlations.
+The mechanism is specific: geodesic invariance makes \(F_f(s)\)
+vary slowly when \(|s|\) is large, while a short horocycle average
+is uniformly close to Haar.
+\end{remark}
+
+\section{The normalized kernel and its exact identity}
+
+Put \(r=h^{-1}\) and define
+\begin{equation}\label{eq:kernel-normalization}
+ k_r(s)=(1+s^2)^{-1/2-ir},\qquad
+ I_r=\sqrt{\pi}\frac{\Gamma(ir)}{\Gamma(ir+1/2)}.
+\end{equation}
+The complex power uses the real logarithm of \(1+s^2\).
+The number \(I_r\) is nonzero.
+It is the Abel-regularized integral of \(k_r\):
+\[
+ I_r=\lim_{\epsilon\downarrow0}
+ \int_\R(1+s^2)^{-1/2-\epsilon-ir}\,ds.
+ \]
+An ordinary improper integral of \(k_r\) at infinity is not being used.
+
+Define
+\begin{equation}\label{eq:model}
+ \mathscr W_h^\mu(f)=\ellLiou(f)+
+ I_r^{-1}\int_\R k_r(s)H_f(s)\,ds.
+\end{equation}
+The integral in \eqref{eq:model} is an ordinary absolutely convergent
+integral: its integrand is \(O(|s|^{-1-\kappa})\) by
+\cref{lem:symbol}.  Normalization follows immediately:
+\(\mathscr W_h^\mu(1)=1\).
+
+\begin{proposition}\label{prop:exact-ward}
+The distribution \(\mathscr W_h^\mu\) satisfies \eqref{eq:ward}.
+\end{proposition}
+
+\begin{proof}
+Using \eqref{eq:F-X} twice gives
+\begin{equation}\label{eq:orbit-identities}
+ F_{X^2f}=sF_f'+s^2F_f'',\qquad
+ F_{U^2f}=F_f'',\qquad
+ F_{Df}=sF_f'+(1+s^2)F_f''.
+\end{equation}
+The kernel satisfies
+\begin{equation}\label{eq:kernel-first}
+ (1+s^2)k_r'(s)+(1+2ir)s k_r(s)=0.
+\end{equation}
+Consequently
+\[
+ \frac{d}{ds}\bigl((1+s^2)k_r(s)F_f'(s)\bigr)
+ =k_r(s)\bigl(F_{Df}(s)+2irF_{Xf}(s)\bigr).
+\]
+The expression in parentheses on the left tends to zero at both
+ends, since its modulus is \(O(|s|^{-\kappa})\).
+Integrating and using
+\(\ellLiou(Xf)=\ellLiou(Df)=0\), we obtain
+\[
+ \mathscr W_h^\mu(Df)+2ir\mathscr W_h^\mu(Xf)=0.
+\]
+This is exactly \eqref{eq:ward}.
+\end{proof}
+
+For comparison with an adjoint differential equation, differentiating
+\eqref{eq:kernel-first} gives
+\begin{equation}\label{eq:kernel-second}
+ (1+s^2)k_r''+(3+2ir)s k_r'+(1+2ir)k_r=0.
+\end{equation}
+The first-order flux proof above avoids unnecessary integrations by
+parts and fixes the sign of \(ih/2\).
+
+\section{Uniform stationary phase and the classical limit}
+
+\begin{proposition}\label{prop:stationary}
+For some fixed integer \(N\), uniformly over invariant probability
+measures \(\mu\),
+\begin{equation}\label{eq:first-expansion}
+ \mathscr W_h^\mu(f)
+ =\mu(f)-\frac{ih}{4}\mu(U^2f)
+   +O\!\left(h^2\|f\|_{C^N(Y)}\right).
+\end{equation}
+In particular, \(\mathscr W_h^\mu\) has uniform finite order and
+converges to \(\mu\) at rate \(O(h)\) in a fixed distribution norm.
+\end{proposition}
+
+\begin{proof}
+Write the integral in \eqref{eq:model} as
+\[
+ J_r(f)=\int_\R e^{-ir\psi(s)}a_f(s)\,ds,\qquad
+ \psi(s)=\log(1+s^2),\quad
+ a_f(s)=(1+s^2)^{-1/2}H_f(s).
+\]
+The only critical point is \(s=0\), and \(\psi''(0)=2\).
+Choose a fixed cutoff equal to one near zero.
+Away from zero,
+\[
+ \frac{a_f(s)}{\psi'(s)}
+ =\frac{\sqrt{1+s^2}}{2s}H_f(s).
+\]
+This tends to zero at infinity.  Its derivative is integrable,
+with bounds supplied by \cref{lem:symbol}.  Repeated integration by
+parts gives, for each fixed \(L\), a tail bound
+\[
+ O_L\!\left(r^{-L}\|f\|_{C^{N_L}(Y)}\right).
+\]
+At each step the new amplitude has order \(-1-\kappa\) at infinity,
+so the procedure introduces no boundary contribution.
+
+Near zero use the signed coordinate
+\[
+ y=\operatorname{sgn}(s)\sqrt{\log(1+s^2)}.
+\]
+Then
+\[
+ s=y+\frac14y^3+O(y^5),\qquad
+ (1+s^2)^{-1/2}\frac{ds}{dy}
+ =1+\frac14y^2+O(y^4).
+\]
+One-dimensional stationary phase therefore gives
+\[
+ J_r(f)=
+ \sqrt{\pi}\,e^{-i\pi/4}r^{-1/2}
+ \left[
+ H_f(0)-\frac{i}{r}
+ \left(\frac{H_f''(0)}4+\frac{H_f(0)}8\right)
+ +O\!\left(r^{-2}\|f\|_{C^N}\right)
+ \right].
+\]
+Here \(N\) can be chosen once, using three tail integrations and
+the required local amplitude derivatives.  All constants are uniform
+in \(\mu\).
+Stirling's formula in \eqref{eq:kernel-normalization} gives
+\[
+ I_r=\sqrt{\pi}\,e^{-i\pi/4}r^{-1/2}
+       \left(1-\frac{i}{8r}+O(r^{-2})\right).
+\]
+Dividing cancels the term involving \(H_f(0)/8\).
+Since \(H_f(0)=\mu(f)-\ellLiou(f)\) and
+\(H_f''(0)=\mu(U^2f)\), this proves
+\eqref{eq:first-expansion}.
+\end{proof}
+
+In particular, for a fixed nonnegative phase-space function \(f\),
+\(\mathscr W_h^\mu(f)=\mu(f)+O_f(h)\).
+This weak asymptotic positivity holds for every \(\mu\).
+It is much weaker than positivity of a quantum state on operators
+of the form \(A^*A\).
+
+\section{The exact Casimir multiplier on base functions}
+
+\begin{proposition}\label{prop:gamma}
+Suppose \(f\in C^\infty(M)\) and \(\Delta f=\Lambda f\).
+Then
+\begin{equation}\label{eq:B}
+ \mathscr W_h^\mu(f)=B_\Lambda(r)\mu(f),\qquad
+ B_\Lambda(r)=
+ \frac{\Gamma(ir+a)\Gamma(ir+b)}
+      {\Gamma(ir)\Gamma(ir+1/2)},
+ \quad a+b=\frac12,\quad ab=\frac{\Lambda}{4}.
+\end{equation}
+The formula is independent of the ordering of \(a,b\).
+It includes \(B_0(r)=1\).
+\end{proposition}
+
+\begin{proof}
+Since \(Vf=0\), the commutators in \eqref{eq:brackets} give
+\[
+ U^2f=H^2f+Xf,\qquad
+ \Omega f=-X^2f-U^2f+Xf.
+\]
+Combining this with \eqref{eq:orbit-identities} yields
+\begin{equation}\label{eq:spherical-ode}
+ (1+s^2)F_f''(s)+2sF_f'(s)+\Lambda F_f(s)=0.
+\end{equation}
+Its even solution with value \(1\) at zero is
+\[
+ E_\Lambda(s)
+ ={}_2F_1\!\left(a,b;\frac12;-s^2\right).
+\]
+Thus the even part of \(F_f\) is \(\mu(f)E_\Lambda\).
+Its odd part integrates to zero against \(k_r\).
+When \(\Lambda>0\), \(\ellLiou(f)=0\), and the integral is
+absolutely convergent.
+
+For \(\Lambda>0\), the parameters may be chosen with
+\(\operatorname{Re}a,\operatorname{Re}b>0\).  The substitutions
+\(t=s^2\), \(u=t/(1+t)\), followed by Pfaff's transformation, give
+\begin{align*}
+ \int_\R k_r(s)E_\Lambda(s)\,ds
+ &=\int_0^1
+ u^{-1/2}(1-u)^{ir+a-1}
+ {}_2F_1\!\left(a,a;\frac12;u\right)\,du\\
+ &=\frac{\sqrt{\pi}\,\Gamma(ir+a)\Gamma(ir+b)}
+         {\Gamma(ir+1/2)^2}.
+\end{align*}
+The last step is Euler's beta integral followed by Gauss's evaluation
+of \({}_2F_1(1)\).  Division by \(I_r\) proves \eqref{eq:B}.
+For \(\Lambda=0\), connectedness makes \(f\) constant, and both sides
+equal \(\mu(f)\).
+\end{proof}
+
+For later use, the fixed-\(\Lambda\) expansion is
+\begin{equation}\label{eq:B-expansion}
+ B_\Lambda(h^{-1})
+ =1+\frac{ih\Lambda}{4}
+   +\frac{h^2(2\Lambda-\Lambda^2)}{32}
+   +O_\Lambda(h^3).
+\end{equation}
+One can obtain this either from Stirling's formula or from
+\eqref{eq:spherical-ode} and the stationary-phase expansion.
+In particular,
+\begin{equation}\label{eq:Bmod-expansion}
+ |B_\Lambda(h^{-1})|
+ =1+\frac{h^2\Lambda}{16}+O_\Lambda(h^4).
+\end{equation}
+The positive sign in \eqref{eq:Bmod-expansion} is responsible for
+the tube calculation below.
+
+\section{A bounded central repair of all base positivity tests}
+
+For real \(\Lambda\geq0\), the numerator and denominator of
+\eqref{eq:B} are finite and nonzero when \(r\geq1\).
+Define
+\begin{equation}\label{eq:R-definition}
+ R_h(\Lambda)=
+ \begin{cases}
+ e^{-h\Lambda}/B_\Lambda(h^{-1}),&\Lambda\geq0,\\
+ 1,&\Lambda<0.
+ \end{cases}
+\end{equation}
+The extension to negative Casimir eigenvalues is needed because
+\(\Omega\), unlike \(\Delta\), is not positive on all of \(Y\).
+It does not affect a base observable.
+
+\begin{lemma}\label{lem:R-bounds}
+Uniformly for \(0<h\leq1\),
+\[
+ \sup_{\Lambda\in\R}|R_h(\Lambda)|\leq C.
+ \]
+Moreover,
+\begin{equation}\label{eq:R-difference}
+ |R_h(\Lambda)-1|\leq Ch\Lambda\quad(\Lambda\geq0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put \(r=h^{-1}\).  On \(0\leq\Lambda\leq1/4\), standard uniform
+gamma-ratio estimates give upper and lower bounds for \(B_\Lambda(r)\).
+For \(\Lambda=1/4+\tau^2\), \(\tau\geq0\), take
+\(a=1/4+i\tau/2\), \(b=1/4-i\tau/2\).
+Two-sided Stirling bounds yield
+\begin{equation}\label{eq:B-global}
+ |B_\Lambda(r)|\asymp
+ \frac{r^{1/2}}
+ {[(1+r+\tau/2)(1+|r-\tau/2|)]^{1/4}}
+ \exp\!\left(
+ \pi r-\frac{\pi}{2}(r+\tau/2+|r-\tau/2|)
+ \right).
+\end{equation}
+The constants are absolute for \(r\geq1\).
+For \(0\leq\tau\leq2r\), the exponential equals one and
+\(|B_\Lambda(r)|\geq c>0\).
+For \(\tau\geq2r\),
+\[
+ |B_\Lambda(r)|^{-1}
+ \leq Cr^{-1/2}(1+\tau)^{1/2}e^{\pi(\tau/2-r)}.
+\]
+After multiplication by \(e^{-\Lambda/r}\), the exponential is
+bounded by
+\[
+ \exp\left(-\frac{\tau^2}{r}+\frac{\pi\tau}{2}-\pi r\right).
+\]
+Its exponent is at most \(-4r\) at \(\tau=2r\), and decreases
+thereafter with derivative at most \(-4+\pi/2<0\).
+It absorbs the polynomial factor and proves boundedness.
+
+For \eqref{eq:R-difference}, first take \(0\leq\Lambda\leq r\).
+Differentiating \eqref{eq:B}, including by continuity at \(a=b\), gives
+\[
+ \partial_\Lambda\log B_\Lambda(r)
+ =-\frac14\int_0^1
+ \psi'\bigl(ir+b+t(a-b)\bigr)\,dt,
+\]
+where \(\psi=\Gamma'/\Gamma\).
+On this segment the imaginary part is at least
+\(r-\sqrt r/2\geq r/2\); the standard trigamma estimate gives
+\(|\partial_\Lambda\log B_\Lambda(r)|\leq C/r\).
+Choose the continuous logarithm which is zero at \(\Lambda=0\).
+Integration, followed by multiplication by \(e^{-\Lambda/r}\),
+proves \eqref{eq:R-difference} on this interval.
+For \(\Lambda\geq r\), the boundedness already proved implies it
+directly.
+\end{proof}
+
+To implement this multiplier globally, consider the positive elliptic
+operator
+\begin{equation}\label{eq:E}
+ E=1-X^2-H^2-V^2=1+\Omega-2V^2.
+\end{equation}
+The joint decomposition for \(\Omega\) and \(V\) on the compact
+quotient defines their spectral calculus.  Equivalently, one can use
+the discrete decomposition into irreducible unitary representations.
+A bounded function of \(\Omega\) is bounded, with the same scalar
+bound, on every Sobolev space defined by \(E\).
+These are the usual Sobolev spaces because \(E\) is positive elliptic.
+Centrality implies commutation with the right group action and hence
+with \(X,U\) on smooth functions.
+
+In particular,
+\begin{equation}\label{eq:R-Sobolev}
+ \|R_h(\Omega)\|_{H^s\to H^s}\leq C,\qquad
+ \|R_h(\Omega)-\Id\|_{H^{s+2}\to H^s}\leq C_s h.
+\end{equation}
+For the second inequality, use \eqref{eq:R-difference} on
+\(\Lambda\geq0\), where the corresponding eigenvalue of \(E\) is at
+least \(1+\Lambda\).  On the negative Casimir spectrum the difference
+vanishes.  No smoothness of the piecewise function at zero is needed
+for these Sobolev statements.
+
+Define
+\begin{equation}\label{eq:repaired}
+ \widehat{\mathscr W}_h^\mu(f)
+ =\mathscr W_h^\mu(R_h(\Omega)f).
+\end{equation}
+Normalization follows from \(R_h(0)=1\).  Commutation with \(X,U\)
+proves the exact Ward identity.  The Sobolev estimates
+\eqref{eq:R-Sobolev}, together with \cref{prop:stationary}, give
+the uniform finite-order bound and \(O(h)\) convergence in
+\cref{thm:main}, after increasing \(s\).
+
+For a base eigenfunction, \cref{prop:gamma} gives exactly
+\[
+ \widehat{\mathscr W}_h^\mu(f)
+ =R_h(\Lambda)B_\Lambda(h^{-1})\mu(f)
+ =e^{-h\Lambda}\mu(f).
+\]
+Finite eigenfunction sums are dense in \(C^\infty(M)\), and all
+operators here act continuously on that space.  Thus
+\eqref{eq:heat-base} holds for every smooth base function.
+The heat semigroup preserves nonnegativity, proving
+\cref{thm:main}.
+
+\begin{remark}[What the repair does and does not impose]
+The invariant input can equivalently be modified by the transpose
+of a central multiplier.  It remains an invariant distribution and
+converges to \(\mu\), but need not remain a positive measure on \(Y\).
+The output in \eqref{eq:repaired} is exactly positive on base
+multiplication observables.  Neither positivity on the full quantum
+observable algebra nor membership in an exact eigenspace follows.
+\end{remark}
+
+\section{Formal Ward expansions and their resummation}
+
+The exact construction can be compared with a purely algebraic
+expansion.  Put \(M_n(f)=\mu(U^{2n}f)\).  The commutator
+\([X,U]=U\) and invariance give
+\[
+ M_n(Xf)=-2nM_n(f),\qquad
+ M_n(X^2f)=4n^2M_n(f).
+\]
+Consider
+\[
+ W_h^{(N)}(f)=\sum_{n=0}^N a_n(h)M_n(f),\qquad a_0=1.
+\]
+Cancellation of all terms except the last requires
+\[
+ a_n(h)=\frac{-ih}{4n(1+ihn)}\,a_{n-1}(h).
+\]
+Consequently
+\begin{equation}\label{eq:formal-coefficients}
+ a_n(h)
+ =\frac{(-ih/4)^n}{n!\prod_{j=1}^n(1+ihj)}
+ =\frac{(-1/4)^n}{n!(1-i/h)_n},
+\end{equation}
+where \((z)_n=z(z+1)\cdots(z+n-1)\).
+The residual is exactly
+\begin{equation}\label{eq:formal-residual}
+ W_h^{(N)}(Xf)-\frac{ih}{2}W_h^{(N)}(Df)
+ =-\frac{ih}{2}a_N(h)\mu(U^{2N+2}f).
+\end{equation}
+For each fixed \(N\), this is \(O(h^{N+1})\) in a fixed distribution
+norm, for every invariant measure \(\mu\).
+Thus arbitrarily many finite-order Ward identities do not select Haar.
+
+There is a subtlety in passing from this formal expansion to an exact
+operator.  Write \(\eta\) for the spectral variable of the
+self-adjoint generator \(-iU\).  Since \(U^{2n}\) has multiplier
+\((-\eta^2)^n\), the analytic-at-zero sum of
+\eqref{eq:formal-coefficients} is
+\begin{equation}\label{eq:I-Bessel}
+ {}_0F_1\!\left(;1-ir;\frac{\eta^2}{4}\right)
+ =\Gamma(1-ir)(|\eta|/2)^{ir}I_{-ir}(|\eta|).
+\end{equation}
+For fixed \(r\), this grows exponentially as \(|\eta|\to\infty\).
+It does not define a Sobolev-bounded resummation.
+
+This growth is not an obstruction to the exact Ward model:
+the Fourier transform of the actual kernel takes the other Bessel
+form.  With Fourier convention
+\(\widehat k(\eta)=\int e^{-i\eta s}k(s)\,ds\), its distributional
+transform, for \(\eta\ne0\), is
+\begin{equation}\label{eq:K-Bessel}
+ \frac{\widehat k_r(\eta)}{I_r}
+ =\frac{2}{\Gamma(ir)}(|\eta|/2)^{ir}K_{ir}(|\eta|).
+\end{equation}
+One obtains this by inserting the gamma-integral representation of
+\((1+s^2)^{-\nu}\), evaluating the Gaussian Fourier transform, and
+continuing to \(\nu=1/2+ir\).
+The \(K\)-Bessel function decays exponentially at infinity.
+At \(\eta=0\), its two power-law branches do not have an ordinary
+continuous limit; the Haar term in \eqref{eq:model} specifies the
+normalization separately.
+
+The point is not that the formal \(I\)-branch converges to the exact
+kernel.  It does not.  Rather, the formal recurrence alone does not
+determine the globally tempered completion.  The convergent
+construction \eqref{eq:model} supplies such a completion, retaining
+every invariant measure as its classical limit.
+
+\section{A phase correction and a shrinking-tube calculation}
+
+This section records a different attempt to impose positivity.
+Its negative sign is valid, but the following section shows why it is
+not a QUE argument.
+
+\subsection{Removing the scalar phase}
+
+Formula \eqref{eq:B} defines a nonzero number for every real
+\(\Lambda\), not only for the nonnegative base spectrum:
+when \(\Lambda<0\), \(a,b\) are real and the gamma arguments still
+have imaginary part \(r\ne0\).
+Define the central unitary multiplier
+\[
+ \eta_h(\Lambda)=
+ \frac{|B_\Lambda(h^{-1})|}{B_\Lambda(h^{-1})},
+ \qquad
+ \widetilde{\mathscr W}_h^\mu(f)
+ =\mathscr W_h^\mu(\eta_h(\Omega)f).
+\]
+It preserves normalization and the exact Ward identity.
+It is bounded on every Sobolev space, and
+\(\eta_h(\Lambda)\to1\) for each fixed real \(\Lambda\).
+Dominated convergence in the joint spectral decomposition therefore
+gives
+\(\widetilde{\mathscr W}_h^\mu\to\mu\).
+On base observables its exact action is
+\begin{equation}\label{eq:modulus-base}
+ \widetilde{\mathscr W}_h^\mu(f)
+ =\mu\bigl(A_h(h^2\Delta)f\bigr),\qquad
+ A_h(\sigma)=|B_{\sigma/h^2}(h^{-1})|,\quad \sigma\geq0.
+\end{equation}
+Only this central phase correction and its scalar base action are
+needed below.  A full identity involving the quantum adjoint or all
+\(K\)-types is not asserted or used in this argument.
+
+\subsection{Uniform amplitude estimates}
+
+The fixed-\(\Lambda\) expansion \eqref{eq:Bmod-expansion} is insufficient
+for shrinking tubes.  The following uniform version is needed.
+
+\begin{lemma}\label{lem:amplitude}
+For every \(0<c<4\) and integer \(j\geq0\),
+\[
+ A_h(\sigma)
+ =(1-\sigma/4)^{-1/4}+O_{C^j([0,c])}(h^2).
+\]
+More precisely, on \([0,c]\),
+\begin{equation}\label{eq:A-factor}
+ A_h(\sigma)
+ =1+\frac{\sigma}{16}
+   +h^2\sigma q_h(\sigma)+\sigma^2 r_h(\sigma),
+\end{equation}
+where \(q_h,r_h\) are uniformly bounded in each \(C^j\) norm.
+Globally,
+\begin{equation}\label{eq:A-global}
+ \sup_{\sigma\geq0}A_h(\sigma)\leq Ch^{-1/4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put \(r=h^{-1}\) and
+\(\theta^2=\sigma/4-h^2/16\).  For
+\(G(z)=\Gamma(1/4+iz)\Gamma(1/4-iz)\), paired Stirling expansions give
+\[
+ G(z)=2\pi e^{-\pi z}z^{-1/2}
+       \left(1+\frac{1}{64z^2}+O(z^{-4})\right).
+\]
+This holds holomorphically and uniformly in every closed sector
+strictly inside \(\operatorname{Re}z>0\).
+The numerator of
+\[
+ A_h(\sigma)^2
+ =B_{\sigma/h^2}(r)B_{\sigma/h^2}(-r)
+\]
+is \(G(r(1+\theta))G(r(1-\theta))\); its denominator is exactly
+\(2\pi^2/(r\sinh(2\pi r))\).
+For sufficiently small \(h\), choose a fixed \(\rho<1\) with
+\(\sqrt c/2<\rho\).
+For \(|\theta|\leq\rho\), the displayed Stirling expansions are
+uniform and holomorphic, and their product is even in \(\theta\).
+The apparent square-root branch is therefore removable.
+Cancellation of the exponential factors, followed by a square root,
+gives, in particular,
+\[
+ A_h(\sigma)
+ =(1-\sigma/4)^{-1/4}
+ +\frac{h^2\sigma}{128}(1-\sigma/4)^{-9/4}
+ +O(h^4).
+\]
+The error is holomorphic and uniform in a fixed neighborhood of
+\([0,c]\).  Cauchy estimates give the asserted derivative bounds;
+a compact range of \(h\) away from zero is absorbed into the constants.
+Since \(A_h(0)=1\) exactly, the difference between \(A_h\) and its
+leading term vanishes at zero.  Factoring this difference by
+\(\sigma\), and Taylor-expanding the leading term, proves
+\eqref{eq:A-factor}.
+
+For \eqref{eq:A-global}, use \eqref{eq:B-global}.
+For \(\tau\leq2r\), the denominator there is at least a constant
+times \(r^{1/4}\), giving \(Cr^{1/4}\).
+For \(\tau\geq2r\), the same bound follows with an additional decaying
+exponential.  The complementary interval is uniformly bounded.
+\end{proof}
+
+\subsection{The tube test}
+
+Let \(\gamma\) be a simple closed geodesic and let \(\mu_\gamma\)
+be its invariant probability measure, averaged over the two
+orientations if flip invariance is desired.
+In a fixed embedded Fermi collar write \((t,\rho)\), where \(t\) is
+arclength on \(\gamma\), and
+\[
+ g=d\rho^2+\cosh^2\rho\,dt^2.
+\]
+Choose a fixed nonnegative even
+\(\chi\in C_c^\infty((-1,1))\), equal to one near zero, and put
+\[
+ f_w(t,\rho)=\rho^2\chi(\rho/w),
+\]
+extended by zero outside the collar.
+Then \(f_w\geq0\) and, with the positive Laplacian,
+\begin{equation}\label{eq:tube-data}
+ f_w|_\gamma=0,\qquad
+ \Delta f_w|_\gamma=-2,\qquad
+ \|\Delta^2f_w\|_\infty=O(w^{-2}).
+\end{equation}
+For every fixed integer \(k\geq0\),
+\[
+ \|f_w\|_{H^k(M)}=O_k(w^{5/2-k}).
+\]
+
+\begin{lemma}\label{lem:tube-expansion}
+Fix \(0<a<1\) and set \(w=h^a\).
+For every \(K>0\),
+\begin{equation}\label{eq:tube-uniform}
+ A_h(h^2\Delta)f_w
+ =f_w+\frac{h^2}{16}\Delta f_w
+  +O_{L^\infty}(h^4w^{-2})+O_{L^\infty,K}(h^K).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take a smooth spectral cutoff supported in \(0\leq\sigma<c<4\),
+equal to one near zero.  A smooth compactly supported multiplier
+of \(h^2\Delta\), with uniformly bounded symbol seminorms, has a kernel
+bounded by
+\[
+ C_Nh^{-2}(1+\dist(x,y)/h)^{-N}
+\]
+up to an \(O(h^\infty)\) smooth remainder.  This is the local
+semiclassical functional calculus; integration in \(y\) gives a
+uniform \(L^\infty\) operator bound.
+Apply this bound to the cutoff terms in \eqref{eq:A-factor}.
+The last two terms are bounded by
+\[
+ C h^4\|\Delta f_w\|_\infty+
+ C h^4\|\Delta^2 f_w\|_\infty
+ =O(h^4w^{-2}).
+\]
+
+For the complementary spectrum, \eqref{eq:A-global} and the embedding
+\(H^2(M)\hookrightarrow L^\infty(M)\) give, for every sufficiently
+large integer \(N\),
+\[
+ \|A_h(h^2\Delta)(1-\chi_0(h^2\Delta))f_w\|_\infty
+ \leq C_Nh^{N-1/4}\|f_w\|_{H^{N+2}}
+ \leq C_Nh^{N-1/4}w^{1/2-N}.
+\]
+Here \(\chi_0\) denotes the spectral cutoff, not the collar cutoff.
+The analogous tails of \(f_w\) and \(h^2\Delta f_w\) satisfy the
+same bound after adjusting \(N\).
+Since \(w=h^a\) and \(a<1\), the exponent
+\(N(1-a)+a/2-1/4\) can exceed any prescribed \(K\).
+\end{proof}
+
+Take
+\[
+ \mu=\alpha\ellLiou+(1-\alpha)\mu_\gamma,\qquad 0\leq\alpha<1.
+\]
+The Haar integral is
+\[
+ \ellLiou(f_w)=c_{\gamma,\chi}w^3+O(w^5),\qquad
+ c_{\gamma,\chi}
+ =\frac{\operatorname{length}(\gamma)}{\Vol(M)}
+   \int_\R u^2\chi(u)\,du>0.
+\]
+Also \(\ellLiou(\Delta f_w)=0\).
+Therefore \eqref{eq:modulus-base} and \cref{lem:tube-expansion} give
+\begin{equation}\label{eq:tube-negative}
+ \widetilde{\mathscr W}_h^\mu(f_w)
+ =\alpha c_{\gamma,\chi}w^3
+  -\frac{1-\alpha}{8}h^2
+  +O(w^5+h^4w^{-2}+h^K).
+\end{equation}
+For \(2/3<a<1\), the right side is negative for all sufficiently small
+\(h\).  Thus this particular phase-corrected model fails base
+positivity, including when \(\alpha>0\) and the limiting measure has
+full support.
+
+\section{Why the negative tube sign does not exclude a quantum limit}
+
+There are two explicit repairs.
+First, even an invariant correction of order \(h^2\) reverses the sign.
+Define
+\begin{equation}\label{eq:invariant-counterterm}
+ \mu_h=\mu-\frac{h^2}{8}\Omega^*\mu,
+ \qquad
+ \langle\Omega^*\mu,f\rangle=\mu(\Omega f).
+\end{equation}
+This distribution remains \(X\)-invariant and normalized; if \(\mu\)
+is real and flip-invariant, so is \(\mu_h\).
+Moreover,
+\[
+ |\langle\mu_h-\mu,f\rangle|\leq Ch^2\|f\|_{C^2(Y)}.
+\]
+Equivalently, define the corrected model directly by
+\[
+ \mathscr W_h^{\mathrm{corr}}(f)
+ =\widetilde{\mathscr W}_h^\mu
+       \bigl((\Id-h^2\Omega/8)f\bigr).
+\]
+Centrality preserves the exact Ward identity, normalization, and
+the limiting measure.  On the base its multiplier is
+\[
+ (1-\sigma/8)A_h(\sigma)
+ =1-\frac{\sigma}{16}
+   +\sigma^2\widetilde r_h(\sigma)
+   +h^2\sigma\widetilde q_h(\sigma)
+ \qquad(0\leq\sigma<c<4).
+\]
+The two new coefficient functions have uniformly bounded smooth
+seminorms on this interval.
+The proof of \cref{lem:tube-expansion}, allowing two more derivatives
+in its high-frequency tail, now gives
+\begin{equation}\label{eq:tube-positive}
+ \mathscr W_h^{\mathrm{corr}}(f_w)
+ =\alpha c_{\gamma,\chi}w^3
+  +\frac{1-\alpha}{8}h^2
+  +O(w^5+h^4w^{-2}+h^K).
+\end{equation}
+This repairs the sign of the specific tube tests; it is not claimed
+to repair every nonnegative base function.
+
+Second, every base test can be repaired at once.  On the
+phase-corrected model, use the real central multiplier
+\[
+ C_h(\Lambda)=
+ \begin{cases}
+ e^{-h\Lambda}/|B_\Lambda(h^{-1})|,&\Lambda\geq0,\\
+ 1,&\Lambda<0.
+ \end{cases}
+\]
+The proof of \cref{lem:R-bounds} gives its uniform bound, and it
+converges pointwise to one.
+Then
+\[
+ \widetilde{\mathscr W}_h^\mu(C_h(\Omega)f)
+ =\mu(e^{-h\Delta}f),\qquad f\in C^\infty(M).
+\]
+This is the real-amplitude version of the repair in
+\cref{thm:main}.  No full \(K\)-type conjugation theorem is needed
+for this conclusion.
+
+The failed inference is now precise.  A negative \(h^2\) term computed
+from the limiting measure cannot be transferred to an actual family
+of invariant distributions using weak convergence alone.
+Even an \(O(h^2)\) error in \((C^2)^*\) is enough to reverse its sign,
+as \eqref{eq:invariant-counterterm} shows.  One would need a suitable
+\(o(h^2)\) estimate on the relevant \(h\)-dependent tests, or a
+different constraint which forbids these invariant corrections.
+No such estimate is supplied by the construction or by weak
+Patterson--Sullivan convergence.
+
+\section{The moving Green test: an exact identity and a false target}
+\label{ward:moving-Green}
+
+\paragraph{Status.}
+The following deduction was checked on 11 November 2026.
+It concerns the forward, generally nonselfadjoint functional satisfying
+\eqref{eq:ward}. It must not be transferred to a real selfadjoint Wigner
+functional without changing the operator identity.
+
+Use probability area $dA=d\Vol_M/\Vol(M)$ and a real orthonormal scalar
+basis $\psi_0=1$, $\Delta\psi_m=E_m\psi_m$. For a real exact eigenfunction
+$u$ normalized in $L^2(dA)$, put $\lambda=\sqrt{E-1/4}=h^{-1}$ and
+\[
+ A_m=\int_Mu^2\psi_m\,dA,\qquad
+ f_u=(\Delta+2)^{-1}(u^2-1).
+\]
+Suppose $\mathcal W_u$ is the actual forward functional, so its base
+restriction is $u^2dA$. On a base function, the conventions
+\eqref{eq:brackets}--\eqref{eq:operators} give $Df=-\Delta f+Xf$.
+The exact Ward equation consequently yields
+\begin{equation}\label{ward:Green-exact}
+ (1+2i\lambda)\mathcal W_u(Xf_u)
+ =\mathcal W_u(\Delta f_u)
+ =\sum_{m>0}\frac{E_m}{E_m+2}A_m^2=:\mathcal R(u).
+\end{equation}
+In particular,
+\[
+ \mathcal R(u)\ge\frac{E_1}{E_1+2}(\|u\|_4^4-1),\qquad
+ \lambda|\operatorname{Im}\mathcal W_u(Xf_u)|
+ =\frac{2\lambda^2}{1+4\lambda^2}\mathcal R(u).
+\]
+The universal real fourth-moment lower bound from Note~07 gives
+\begin{equation}\label{ward:Green-obstruction}
+ \liminf_{E\to\infty}
+ \lambda|\operatorname{Im}\mathcal W_u(Xf_u)|
+ \ge\frac{E_1}{4(E_1+2)}>0.
+\end{equation}
+Thus the proposed full moving-test estimate
+$\mathcal W_u(Xf_u)=o(h)$ is false, even if QUE holds.
+High output frequencies in $u^2$ cannot be discarded in this test.
+
+There is a different statement at fixed scalar cutoff. Set
+\[
+ f_{u,\Lambda}=\sum_{0<E_m\le\Lambda}\frac{A_m}{E_m+2}\psi_m.
+\]
+Then the right side of \eqref{ward:Green-exact} becomes the finite
+nonnegative sum over $0<E_m\le\Lambda$. Its tending to zero is
+equivalent to decay of all the coefficients in that fixed cutoff.
+Requiring the little-oh estimate for every fixed $\Lambda$ is therefore
+a reformulation of the scalar task, with energy tending to infinity
+before the cutoff is increased. It is not the false full moving-test
+estimate \eqref{ward:Green-obstruction}.
+
+\paragraph{Self-consistency does not repair the Ward route.}
+For the heat-positive model in \eqref{eq:heat-base}, let
+$\sigma_h=e^{-h\Delta}\pi_*\mu$ be its smooth base probability density
+and take $f_h=(\Delta+2)^{-1}(\sigma_h-1)$. The same exact calculation
+gives
+\[
+ (1+2i/h)\widehat{\mathscr W}_h^\mu(Xf_h)
+ =\sum_{m>0}\frac{E_m}{E_m+2}
+       e^{-2hE_m}|\mu(\psi_m)|^2.
+\]
+Its Green defect satisfies
+\[
+ \sum_{m>0}\frac{e^{-2hE_m}|\mu(\psi_m)|^2}{E_m+2}
+ \longrightarrow D(\mu).
+\]
+The limit follows from the uniform base ball estimate and its Green
+tail bound, or from monotone convergence together with that finiteness.
+Choosing an invariant probability with nonuniform base marginal leaves
+$D(\mu)>0$. Hence exact Ward identities, positive base restrictions,
+and this moving-test self-consistency still do not select Liouville.
+The missing condition remains realization as an exact positive quantum
+state; this construction supplies none.
+
+\section{The remaining quantum condition}
+
+The models satisfy the exact Ward equation, normalization, uniform
+finite order, a positive classical limit, and exact base positivity.
+They have not been realized as positive quantum states at an exact
+eigenvalue. For a genuine normalized eigenfunction \(u_h\), one has
+\[
+ \langle A_h^*A_hu_h,u_h\rangle\geq0
+\]
+for all relevant quantum operators, together with the eigenvalue
+equation. In a symbol calculus, this positivity involves its full
+product and adjoint; base positivity alone does not impose it.
+
+The Casimir's principal quadratic form on \(T^*Y\) is
+\(\xi_X^2+\xi_H^2-\xi_V^2\). Its sign explains why the base heat
+repair gives no automatic extension to full quantum positivity.
+An explicit failed quantum Gram test would require a compatible
+exact or sufficiently precise subprincipal product calculation;
+none is asserted here.
+
+Finally, the Patterson--Sullivan distributions of real eigenfunctions
+are generally complex at finite spectral parameter: geodesic and flip
+invariance do not make them real. A scalar phase correction must
+therefore be identified before using a reality argument. The gap
+between invariant distributions and exact positive quantum states is
+what the construction leaves unresolved.
+
+\begingroup\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\endgroup
+\end{document}

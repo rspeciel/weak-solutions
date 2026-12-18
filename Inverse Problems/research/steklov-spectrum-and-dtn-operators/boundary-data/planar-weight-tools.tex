@@ -1,0 +1,454 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\title{Planar conformal-weight tools}
+\author{}
+\date{3 September 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+For a bounded simply connected planar domain with smooth boundary, this note
+gives a complete reduction of the Steklov problem to the spectrum of
+\(
+  A_a=a^{1/2}|D|a^{1/2}
+\)
+on the unit circle.  It records the precise Hilbert spaces, the unitary
+self-adjoint conjugation, the disk-automorphism and reflection gauges, the
+perimeter and scaling formulas, and reconstruction of the domain from a
+\emph{geometric} weight.  Every step after the classical boundary regularity
+of the Riemann map is proved here.  Hu--Shi--Tang's counterexamples show that
+spectral injectivity of \(a\mapsto\operatorname{Spec}(A_a)\) modulo the stated
+gauge is false on the geometric locus, even in every \(C^\infty\)
+neighborhood of a constant weight \cite{HuShiTang2026}.
+\end{abstract}
+
+\section{Scope, conventions, and status}
+
+Let \(\Omega\subset\mathbb{C}\) be a bounded simply connected domain whose boundary
+is a \(C^\infty\) Jordan curve.  Write
+\[
+  \mathbb{D}=\{z\in\mathbb{C}:|z|<1\},\qquad
+  \mathbb{S}^1=\partial\mathbb{D}=\{e^{i\theta}:\theta\in\mathbb{R}/2\pi\mathbb Z\}.
+\]
+The Laplacian is \(\Delta=\partial_x^2+\partial_y^2\), the normal is outward,
+and the Dirichlet-to-Neumann operator is
+\[
+  \Lambda_\Omega h=\partial_{\nu_\Omega}H_\Omega h\big|_{\partial\Omega},
+\]
+where \(H_\Omega h\) is the harmonic extension of \(h\).  With this
+convention \(\Lambda_\Omega\) is nonnegative.  On \(\mathbb{S}^1\), put
+\[
+  D=-i\frac{d}{d\theta},\qquad
+  \Lambda_{\mathbb{D}}=|D|,
+  \qquad |D|e^{in\theta}=|n|e^{in\theta}.
+\]
+
+The \(C^\infty\) assumption is maintained throughout because the later zeta
+invariants and pseudodifferential arguments in the research program use it.
+The conformal covariance and reconstruction arguments below need less
+regularity, but weakening the hypothesis would require restating the boundary
+trace and operator domains.  We do not make such a weakening silently.
+
+We use the following status labels.
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.18\textwidth}
+                >{\raggedright\arraybackslash}p{0.72\textwidth}}
+\toprule
+\textsc{Cited input} & Classical boundary regularity of the Riemann map and,
+when invoked, the Steklov Weyl law.\\
+\textsc{Proved here} & Conformal covariance, unitary conjugation, all gauge
+formulas, the perimeter and scaling identities, and reconstruction from a
+geometric weight.\\
+\textsc{Refuted} & Injectivity of the ordinary spectrum on
+geometric weights modulo the gauge and reflection
+\cite{HuShiTang2026}.\\
+\textsc{Open} & A useful intrinsic characterization of all geometric
+weights.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Boundary-regular Riemann maps}
+
+\begin{proposition}[Cited input: Kellogg--Warschawski boundary regularity]
+\label{prop:KW}
+There is a conformal bijection \(f:\mathbb{D}\to\Omega\).  Every such \(f\) extends
+to a \(C^\infty\) orientation-preserving diffeomorphism
+\(\overline{\mathbb{D}}\to\overline{\Omega}\), and
+\[
+  f'(z)\ne0\qquad (z\in\overline{\mathbb{D}}).
+\]
+In particular, the boundary conformal factor \(|f'|\) and its reciprocal are
+positive \(C^\infty\) functions on \(\mathbb{S}^1\).
+\end{proposition}
+
+This is the only complex-analytic boundary regularity theorem used without
+proof; see, for example, the Kellogg--Warschawski theory as presented in
+\cite{Pommerenke1992}.  Define the associated weight by
+\begin{equation}\label{eq:def-a}
+  a_f(e^{i\theta})=|f'(e^{i\theta})|^{-1}.
+\end{equation}
+
+\begin{definition}[Geometric weight]
+A positive \(a\in C^\infty(\mathbb{S}^1)\) is called \emph{geometric} if there is a
+bounded simply connected \(C^\infty\) planar domain \(\Omega\) and a conformal
+diffeomorphism \(f:\mathbb{D}\to\Omega\), smooth on the closures, for which
+\(a=a_f\).
+\end{definition}
+
+The adjective is essential: a positive smooth function determines a
+zero-free holomorphic derivative, but its primitive need not be globally
+univalent; see Section~\ref{sec:reconstruction}.
+
+\section{Conformal covariance and the weighted problem}
+
+\begin{lemma}[Normal derivative under a conformal map]
+\label{lem:normal}
+Let \(U\in C^\infty(\overline\Omega)\) and \(V=U\circ f\).  On \(\mathbb{S}^1\),
+\begin{equation}\label{eq:normal-transform}
+  \partial_{\nu_{\mathbb{D}}}V
+  =|f'|\,\bigl(\partial_{\nu_\Omega}U\bigr)\circ f.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At a boundary point \(z\in\mathbb{S}^1\), the real differential of the holomorphic map
+\(f\) is \(|f'(z)|Q_z\), where \(Q_z\in SO(2)\).  Since the boundary map is
+orientation preserving, \(Q_z\nu_{\mathbb{D}}(z)=\nu_\Omega(f(z))\).  The chain rule
+therefore gives
+\[
+  \partial_{\nu_{\mathbb{D}}}(U\circ f)(z)
+  =\nabla U(f(z))\cdot df_z\nu_{\mathbb{D}}(z)
+  =|f'(z)|\partial_{\nu_\Omega}U(f(z)).
+\]
+\end{proof}
+
+\begin{proposition}[Weighted disk equation]
+\label{prop:weighted-equation}
+If \(u\) is harmonic in \(\Omega\) and \(v=u\circ f\), then \(v\) is harmonic
+in \(\mathbb{D}\).  Moreover,
+\[
+  \partial_{\nu_\Omega}u=\sigma u\quad\text{on }\partial\Omega
+\]
+is equivalent to
+\begin{equation}\label{eq:weighted-equation}
+  a_f|D|v=\sigma v\quad\text{on }\mathbb{S}^1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Conformal invariance of the planar Laplacian gives
+\(
+  \Delta(v)=|f'|^2(\Delta u)\circ f
+\),
+so harmonicity is preserved.  Lemma~\ref{lem:normal} gives
+\[
+  |D|v=\Lambda_{\mathbb{D}}v
+  =|f'|\,(\Lambda_\Omega(u|_{\partial\Omega}))\circ f.
+\]
+Multiplication by \(a_f=|f'|^{-1}\) proves the asserted equivalence.
+\end{proof}
+
+The preceding differential equation becomes an exact unitary equivalence once
+the boundary measures are included.  Let
+\[
+  \mathcal H_a=L^2(\mathbb{S}^1,a^{-1}d\theta),
+  \qquad T_a=a|D|\quad\text{on }\mathcal H_a.
+\]
+
+\begin{theorem}[Unitary reduction and self-adjoint conjugation]
+\label{thm:unitary-reduction}
+The pullback
+\[
+  U_f:L^2(\partial\Omega,ds)\longrightarrow\mathcal H_{a_f},
+  \qquad U_fh=h\circ f,
+\]
+is unitary and satisfies
+\begin{equation}\label{eq:weighted-unitary}
+  U_f\Lambda_\Omega U_f^{-1}=T_{a_f}.
+\end{equation}
+The map
+\[
+  J_a:\mathcal H_a\longrightarrow L^2(\mathbb{S}^1,d\theta),
+  \qquad J_av=a^{-1/2}v,
+\]
+is unitary for every positive \(a\in C^\infty(\mathbb{S}^1)\), and
+\begin{equation}\label{eq:selfadjoint-conjugation}
+  J_aT_aJ_a^{-1}=A_a,
+  \qquad A_a=a^{1/2}|D|a^{1/2}.
+\end{equation}
+For every such \(a\), the operator \(A_a\), with operator domain
+\(H^1(\mathbb{S}^1)\), is nonnegative and self-adjoint and has compact resolvent.  For
+the geometric weight \(a=a_f\),
+\begin{equation}\label{eq:spectral-equivalence}
+  \operatorname{Spec}(\Lambda_\Omega)=\operatorname{Spec}(A_{a_f})
+\end{equation}
+with multiplicities, including the zero eigenvalue.
+\end{theorem}
+
+\begin{proof}
+Along the boundary, \(ds=|f'(e^{i\theta})|d\theta=a_f^{-1}d\theta\).
+This proves that \(U_f\) is unitary.  Proposition
+\ref{prop:weighted-equation}, first on smooth boundary data and then by
+closure, proves \eqref{eq:weighted-unitary}.  Since multiplication by a
+positive smooth function preserves \(H^1(\mathbb{S}^1)\), the operator domain of
+\(T_{a_f}\) transported from \(\Lambda_\Omega\) is \(H^1(\mathbb{S}^1)\).
+
+The norm identity
+\[
+  \|J_av\|_{L^2(d\theta)}^2
+  =\int_\mathbb{S}^1 |v|^2a^{-1}\,d\theta
+\]
+shows that \(J_a\) is unitary.  For \(h\in H^1(\mathbb{S}^1)\),
+\[
+  J_aT_aJ_a^{-1}h
+  =a^{-1/2}a|D|(a^{1/2}h)
+  =a^{1/2}|D|a^{1/2}h.
+\]
+For arbitrary positive smooth \(a\), consider the quadratic form
+\[
+  \mathfrak q_a[h]
+  =\bigl\||D|^{1/2}(a^{1/2}h)\bigr\|_{L^2}^2,
+  \qquad \mathcal D(\mathfrak q_a)=H^{1/2}(\mathbb{S}^1).
+\]
+Multiplication by \(a^{1/2}\) is an isomorphism of \(H^{1/2}(\mathbb{S}^1)\), so this
+form is closed and nonnegative.  Its associated operator is
+\(a^{1/2}|D|a^{1/2}\); because the multiplier is also an isomorphism of
+\(H^1(\mathbb{S}^1)\), its operator domain is \(H^1(\mathbb{S}^1)\).  The compact embedding
+\(H^{1/2}(\mathbb{S}^1)\hookrightarrow L^2(\mathbb{S}^1)\) gives compact resolvent.  Finally,
+\(\ker A_a=\operatorname{span}\{a^{-1/2}\}\).  When \(a=a_f\), the two
+unitary conjugations already proved give \eqref{eq:spectral-equivalence}.
+\end{proof}
+
+\begin{remark}
+On unweighted \(L^2(\mathbb{S}^1,d\theta)\), the expression \(a|D|\) is generally not
+self-adjoint.  It is similar to \(A_a\), but the two unitary statements above
+are the correct way to retain the natural boundary measure.
+\end{remark}
+
+\section{Gauge transformations}
+
+\subsection{Holomorphic disk automorphisms}
+
+For \(\varphi\in\operatorname{Aut}(\mathbb{D})\), define
+\begin{equation}\label{eq:aut-action}
+  (\varphi\cdot a)(\zeta)
+  =\frac{a(\varphi(\zeta))}{|\varphi'(\zeta)|},
+  \qquad \zeta\in\mathbb{S}^1.
+\end{equation}
+
+\begin{proposition}[Change of Riemann map]
+\label{prop:aut-gauge}
+If \(\widetilde f=f\circ\varphi\), then
+\begin{equation}\label{eq:weight-aut}
+  a_{\widetilde f}=\varphi\cdot a_f.
+\end{equation}
+In particular, \(A_{a_f}\) and \(A_{\varphi\cdot a_f}\) have the same
+spectrum with multiplicities.
+\end{proposition}
+
+\begin{proof}
+The chain rule gives
+\[
+  |\widetilde f'(\zeta)|
+  =|f'(\varphi(\zeta))|\,|\varphi'(\zeta)|.
+\]
+Taking reciprocals proves \eqref{eq:weight-aut}.  Both weights reduce the
+same operator \(\Lambda_\Omega\), so Theorem~\ref{thm:unitary-reduction} proves
+the spectral assertion.
+\end{proof}
+
+Thus a weight is not an intrinsic coordinate on the domain; its
+\(\operatorname{Aut}(\mathbb{D})\)-orbit is the orientation-preserving conformal datum relevant to
+this reduction.
+
+\subsection{Reflection}
+
+Let \(\kappa(z)=\overline z\).  For an orientation-reversing Euclidean
+isometry
+\[
+  R_{\gamma,b}(w)=e^{i\gamma}\overline w+b,
+\]
+the map
+\[
+  f^\#(z)=R_{\gamma,b}(f(\overline z))
+  =e^{i\gamma}\overline{f(\overline z)}+b
+\]
+is holomorphic and maps \(\mathbb{D}\) conformally onto \(R_{\gamma,b}(\Omega)\).
+Its weight is
+\begin{equation}\label{eq:reflection-weight}
+  a_{f^\#}(e^{i\theta})=a_f(e^{-i\theta}).
+\end{equation}
+More generally, if \(\tau:\mathbb{D}\to\mathbb{D}\) is an anticonformal automorphism and
+\(|d\tau|\) denotes its scalar conformal dilation on \(\mathbb{S}^1\), then composing
+\(f\circ\tau\) with a Euclidean reflection produces the gauge action
+\begin{equation}\label{eq:anti-action}
+  (\tau\cdot a)(\zeta)
+  =\frac{a(\tau(\zeta))}{|d\tau(\zeta)|}.
+\end{equation}
+Equations \eqref{eq:aut-action} and \eqref{eq:anti-action} describe the full
+holomorphic/antiholomorphic disk gauge when reflections of planar domains are
+allowed.
+
+\section{Perimeter, scaling, and spectral scale}
+
+\begin{proposition}[Perimeter and scaling]
+\label{prop:perimeter}
+For the geometric weight \(a_f\),
+\begin{equation}\label{eq:perimeter}
+  \operatorname{Length}(\partial\Omega)
+  =\int_0^{2\pi}|f'(e^{i\theta})|\,d\theta
+  =\int_0^{2\pi}a_f(e^{i\theta})^{-1}\,d\theta.
+\end{equation}
+If \(s>0\), \(\gamma\in\mathbb{R}\), and \(b\in\mathbb{C}\), then
+\[
+  \widetilde f=se^{i\gamma}f+b
+  \quad\Longrightarrow\quad
+  a_{\widetilde f}=s^{-1}a_f,
+  \qquad A_{a_{\widetilde f}}=s^{-1}A_{a_f}.
+\]
+Thus exact Steklov isospectrality fixes scale, whereas a spectrum considered
+only up to a common factor can at most fix similarity class.
+\end{proposition}
+
+\begin{proof}
+The first identity is the change-of-variables formula for arclength.  The
+second follows from \(|\widetilde f'|=s|f'|\) and the definition of \(A_a\).
+The usual scaling law \(\sigma_j(s\Omega)=s^{-1}\sigma_j(\Omega)\) follows as
+well.
+\end{proof}
+
+The Steklov Weyl law
+\[
+  N_\Omega(\sigma)
+  =\frac{\operatorname{Length}(\partial\Omega)}{\pi}\sigma+o(\sigma)
+\]
+shows directly that the ordinary spectrum determines the number in
+\eqref{eq:perimeter}; see \cite{GPPS2014} for a much sharper result on smooth
+surfaces.  This is a cited spectral input, not needed for the elementary
+identity itself.
+
+\section{Reconstruction from a geometric weight}
+\label{sec:reconstruction}
+
+\begin{lemma}[Boundary modulus determines a zero-free derivative]
+\label{lem:modulus}
+Let \(g_1,g_2\) be holomorphic on \(\mathbb{D}\), smooth and nonvanishing on
+\(\overline{\mathbb{D}}\).  If \(|g_1|=|g_2|\) on \(\mathbb{S}^1\), then
+\[
+  g_2=e^{i\gamma}g_1
+\]
+for some \(\gamma\in\mathbb{R}\).
+\end{lemma}
+
+\begin{proof}
+The quotient \(q=g_2/g_1\) and its reciprocal are holomorphic on \(\mathbb{D}\) and
+continuous on \(\overline{\mathbb{D}}\).  Since \(|q|=1\) on \(\mathbb{S}^1\), the maximum
+principle applied to \(q\) and \(1/q\) gives \(|q|=1\) in \(\mathbb{D}\).  The open
+mapping theorem makes \(q\) constant.
+\end{proof}
+
+\begin{theorem}[Geometric weight orbit determines the domain]
+\label{thm:reconstruction}
+Let \(f_j:\mathbb{D}\to\Omega_j\), \(j=1,2\), be conformal diffeomorphisms as above,
+with weights \(a_j\).
+\begin{enumerate}
+  \item If for some \(\varphi\in\operatorname{Aut}(\mathbb{D})\)
+  \begin{equation}\label{eq:gauge-equality}
+    a_2=\frac{a_1\circ\varphi}{|\varphi'|}
+    \quad\text{on }\mathbb{S}^1,
+  \end{equation}
+  then there are \(\gamma\in\mathbb{R}\) and \(b\in\mathbb{C}\) such that
+  \[
+    f_2=e^{i\gamma}f_1\circ\varphi+b,
+    \qquad \Omega_2=e^{i\gamma}\Omega_1+b.
+  \]
+  \item If the corresponding equality holds for an anticonformal disk
+  automorphism as in \eqref{eq:anti-action}, then \(\Omega_1\) and
+  \(\Omega_2\) differ by an orientation-reversing Euclidean isometry.
+\end{enumerate}
+Conversely, an orientation-preserving or orientation-reversing Euclidean
+congruence of domains produces the respective gauge relation after suitable
+choices of Riemann maps.  Hence the full holomorphic/antiholomorphic gauge
+orbit of a geometric weight determines exactly the Euclidean congruence class
+of its domain.
+\end{theorem}
+
+\begin{proof}
+Set \(h=f_1\circ\varphi\).  Equation \eqref{eq:gauge-equality} gives
+\[
+  |h'|
+  =|f_1'\circ\varphi|\,|\varphi'|
+  =\frac{|\varphi'|}{a_1\circ\varphi}
+  =a_2^{-1}
+  =|f_2'|
+  \qquad\text{on }\mathbb{S}^1.
+\]
+Both derivatives are holomorphic, smooth, and nonzero on \(\overline{\mathbb{D}}\).
+Lemma~\ref{lem:modulus} gives \(f_2'=e^{i\gamma}h'\); integration gives the
+first conclusion.  For an anticonformal disk map, compose one side with a
+Euclidean reflection as in \eqref{eq:reflection-weight}; this reduces the
+argument to the holomorphic case.  The converse follows by reading the same
+calculations backwards.
+\end{proof}
+
+There is also an explicit reconstruction formula.  For a positive
+\(a\in C^\infty(\mathbb{S}^1)\), set \(\rho=a^{-1}\) and define the normalized outer
+function
+\begin{equation}\label{eq:outer}
+  G_a(z)=
+  \exp\!\left[
+    \frac{1}{2\pi}\int_0^{2\pi}
+    \frac{e^{it}+z}{e^{it}-z}\log\rho(e^{it})\,dt
+  \right].
+\end{equation}
+It is zero-free and holomorphic in \(\mathbb{D}\), is smooth on \(\overline{\mathbb{D}}\), and
+has boundary modulus \(|G_a|=\rho\).  Consequently every conformal map that
+realizes the weight \(a\) has the form
+\begin{equation}\label{eq:primitive}
+  f(z)=b+e^{i\gamma}\int_0^zG_a(\zeta)\,d\zeta.
+\end{equation}
+This follows from Lemma~\ref{lem:modulus}.  Formula \eqref{eq:primitive}
+determines a locally conformal map for every positive smooth \(a\), but it does
+not by itself prove that the primitive is one-to-one.
+
+\begin{warning}[What the reduction does and does not prove]
+Theorem~\ref{thm:reconstruction} proves
+\[
+  \text{weight modulo gauge}\quad\Longrightarrow\quad
+  \text{domain modulo Euclidean congruence}.
+\]
+It does \emph{not} prove
+\[
+  \operatorname{Spec}(A_a)\quad\Longrightarrow\quad\text{weight modulo gauge}.
+\]
+The latter implication is false.  Hu--Shi--Tang construct two geometric
+weights with the same ordinary spectrum which are not related by disk gauge
+or reflection; their normalized weights converge in \(C^\infty\) to the
+constant weight \cite{HuShiTang2026}.  The reduction remains exact and useful
+for describing the fibers, but it cannot be completed by a global or
+neighborhood injectivity theorem.  Pointwise isolation of the disk's own
+spectral fiber is a different statement and is not contradicted by those
+pairs.
+\end{warning}
+
+\sloppy
+\raggedright
+\bibliographystyle{plain}
+\bibliography{../steklov-references}
+
+\end{document}

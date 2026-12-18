@@ -1,0 +1,1317 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{14}
+\setlength{\emergencystretch}{3em}
+
+\title{14. Quantum ergodicity and product complexity}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Core results depend on:} notes 1, 2 and 4.\qquad
+\textbf{Geometric consequences use:} notes 5, 8 and 9.\qquad
+\textbf{Status:} proved bridges, then an explicitly marked research
+programme; not used in the flatness proof.
+\end{center}
+
+\medskip
+
+The preceding notes study an extreme algebraic hypothesis: every product
+\(\varphi_i\varphi_j\) occupies a uniformly bounded number of basis slots.  In
+the chaotic regime one expects the opposite behaviour.  The product should
+spread over more and more spectral channels, and the distribution of its
+coefficients should approach a classical power spectrum.
+
+There is a precise bridge.  For fixed \(i\), the squared triple products
+\[
+    \abs{c_{ijk}}^2
+    =\abs*{\int_M\varphi_i\varphi_j\varphi_k\dd V_g}^2
+\]
+form a measure in the frequency gap
+\(\sqrt{\lambda_k}-\sqrt{\lambda_j}\).  Along a semiclassically convergent
+sequence this measure tends to the Koopman spectral measure of
+\(\varphi_i\circ\pi\) for the limiting classical state.  Quantum ergodicity
+therefore forces product spreading on a density-one subsequence whenever the
+classical spectrum is continuous; quantum unique ergodicity forces the same
+conclusion along the whole sequence.
+
+This does \emph{not} prove QUE.  In fact, the full collection of short-time
+\emph{cross}-transition laws is already equivalent to QUE.  The useful
+perspective is instead a hierarchy:
+\[
+ \begin{gathered}
+ \text{uniformly bounded product complexity}
+ \ \Longrightarrow\ \text{toral dynamics and zero entropy},\\
+ \text{Anosov dynamics}
+ \ \Longrightarrow\ \text{some product complexity must grow},\\
+ \text{all Liouville cross-transition laws at one short time}
+ \ \Longleftrightarrow\ \text{QUE}.
+ \end{gathered}
+\]
+The first line is the content of notes 1--8, and specifically of note~5
+(Corollaries 5.7 and 5.8); the second is proved below from entropy of
+semiclassical measures; the third is an algebraic reformulation of QUE.  The
+open problem is to find robust algebraic estimates between the second and
+third lines --- and \S\ref{sec:barriers} explains why the obvious inputs
+provably cannot bridge them.
+
+\begin{caution}[There is no sparsity hypothesis in this note]
+Notes 1--13 all assume that \((M,g)\) admits an \(N\)-product basis.  Almost
+nothing here does: the manifolds of real interest below are Anosov, and by
+note~5, Corollary~5.8 those admit no \(N\)-product basis at all.  The one
+import from note~4 is Lemma~4.1, whose proof uses only \(C^1\) convergence of
+eigenfunction expansions and is therefore valid for an arbitrary orthonormal
+eigenbasis of an arbitrary closed manifold.  Sparsity is assumed only in
+Proposition~\ref{prop:anti-liouville}, where it is the hypothesis under study.
+\end{caution}
+
+\section{Transition measures}
+
+Keep the conventions of note~1:
+\[
+    P=\sqrt\Delta,\qquad U(t)=e^{-itP},\qquad
+    \Delta\varphi_j=\lambda_j\varphi_j,\qquad
+    P\varphi_j=R_j\varphi_j,\quad R_j=\sqrt{\lambda_j}.
+\]
+Let \(L_0=L/\vol(S^*M)\) be normalized Liouville measure.  All eigenfunctions
+below are \(L^2\)-normalized.  We work with real functions, as in the rest of
+the project; the formulas for complex functions have the evident
+conjugations.
+
+\begin{definition}[Shifted transition measures]\label{def:transition}
+Let \(Pu=Ru\), let \(f,g\in C^\infty(M;\R)\), and let \(\Pi_\rho\) be the
+orthogonal projector onto the \(P\)-eigenspace of eigenvalue \(\rho\).  Define
+the finite signed measure
+\[
+    \nu^u_{f,g}
+    =\sum_{\rho\in\Spec P}
+       \ip{\Pi_\rho(fu)}{\Pi_\rho(gu)}\,\delta_{\rho-R}.
+\]
+Write \(\nu^u_f=\nu^u_{f,f}\), which is a positive measure of total mass
+\(\norm{fu}_{L^2}^2\).
+\end{definition}
+
+Grouping by the spectral projector makes this definition invariant under
+rotations inside repeated eigenspaces.  In any real orthonormal eigenbasis
+\(\{\varphi_k\}\),
+\begin{equation}\label{eq:transition-basis}
+    \nu^u_{f,g}
+    =\sum_k
+      \ip{fu}{\varphi_k}\,
+      \overline{\ip{gu}{\varphi_k}}\,
+      \delta_{R_k-R}.
+\end{equation}
+In particular, for \(u=\varphi_j\), \(f=\varphi_i\),
+\[
+    \nu^{\varphi_j}_{\varphi_i}
+    =\sum_k\abs{c_{ijk}}^2\delta_{R_k-R_j}.
+\]
+Thus this is precisely the gap-resolved row of the multiplication matrix
+studied in Proposition~2.2, with the sparsity hypothesis of that proposition
+dropped.  This transition-amplitude viewpoint goes back to
+\cite{ZelditchTransition}.
+
+For an invariant probability measure \(\mu\) on \(S^*M\), let
+\(\sigma^\mu_{f,g}\) denote the classical cross-spectral measure characterized
+by the Fourier convention
+\begin{equation}\label{eq:classical-spectrum}
+    \widehat{\sigma^\mu_{f,g}}(t)
+    :=\int_\R e^{-it\tau}\dd\sigma^\mu_{f,g}(\tau)
+    =\int_{S^*M}
+       g(\pi z)\,f(\pi G^{-t}z)\dd\mu(z).
+\end{equation}
+When \(f=g\), this is the positive scalar spectral measure of
+\(f\circ\pi\) for the Koopman representation on \(L^2(S^*M,\mu)\).
+
+\begin{proposition}[Quantum transitions become classical power spectra]
+\label{prop:transition-limit}
+Let \(u_\ell\) be normalized eigenfunctions with
+\(Pu_\ell=R_\ell u_\ell\), \(R_\ell\to\infty\), and semiclassical measure
+\(\mu\).  For every fixed \(f,g\in C^\infty(M;\R)\),
+\[
+    \nu^{u_\ell}_{f,g}
+    \overset{*}{\rightharpoonup}
+    \sigma^\mu_{f,g}.
+\]
+Moreover, for every integer \(m\ge0\),
+\begin{equation}\label{eq:moment-bound}
+    \int_\R\abs{\tau}^{2m}\dd\nu^{u_\ell}_f(\tau)
+    \le C_{f,m}
+\end{equation}
+uniformly in \(\ell\).
+\end{proposition}
+
+\begin{proof}
+Since \(\Pi_\rho\) is a self-adjoint idempotent,
+\[
+    \widehat{\nu^u_{f,g}}(t)
+    =\sum_\rho e^{-it(\rho-R)}\ip{\Pi_\rho(fu)}{\Pi_\rho(gu)}
+    =\ip{e^{-it(P-R)}fu}{gu}.
+\]
+Now \(e^{-it(P-R)}=e^{itR}U(t)\) and \(e^{itR}u=U(-t)u\), and multiplication by
+the real function \(g\) is self-adjoint, so
+\begin{equation}\label{eq:hat-nu-operator}
+    \widehat{\nu^u_{f,g}}(t)
+    =\ip{g\,U(t)fU(-t)\,u}{u}.
+\end{equation}
+By Egorov's theorem the operator \(U(t)fU(-t)=U(-s)fU(s)\big|_{s=-t}\) is
+pseudodifferential of order zero with principal symbol
+\(z\mapsto f(\pi G^{-t}z)\); multiplying by \(g\) gives the order-zero symbol
+\[
+    g(\pi z)\,f(\pi G^{-t}z).
+\]
+Its matrix element along \(u_\ell\) therefore converges to the right side of
+\eqref{eq:classical-spectrum}.
+
+Pointwise convergence of Fourier transforms must be supplemented by
+tightness.  Writing
+\(\operatorname{ad}_P^m(f)=[P,[P,\ldots,[P,f]\ldots]]\), the identity
+\((P-R)Au=[P,A]u\), valid for any operator \(A\) when \(Pu=Ru\), iterates to
+\[
+    (P-R)^mfu=\operatorname{ad}_P^m(f)\,u.
+\]
+Every iterated commutator is a pseudodifferential operator of order zero, so
+it is uniformly bounded on \(L^2\).  Consequently
+\[
+    \int_\R\abs{\tau}^{2m}\dd\nu^u_f(\tau)
+    =\norm{\operatorname{ad}_P^m(f)u}_{L^2}^2
+    =O_{f,m}(1),
+\]
+which proves \eqref{eq:moment-bound}.  The case \(m=1\) already gives uniform
+tightness, so every subsequence of \(\nu^{u_\ell}_f\) has a weakly convergent
+sub-subsequence; uniqueness of Fourier transforms of finite measures
+identifies every such limit with \(\sigma^\mu_f\).  Polarization,
+\(\nu^u_{f,g}=\tfrac14(\nu^u_{f+g}-\nu^u_{f-g})\) and likewise for
+\(\sigma^\mu\), gives the cross-measure statement.
+\end{proof}
+
+The definition of \(\nu^u_{f,g}\) is visibly \emph{symmetric} in \(f\) and
+\(g\) for real data, whereas the right side of \eqref{eq:classical-spectrum}
+is not symmetric for a general invariant \(\mu\).  The two facts are
+reconciled by time reversal, which is worth isolating because it is used again
+in \S\ref{sec:que-criterion}.
+
+\begin{lemma}[Time reversal]\label{lem:flip}
+Let \(\iota:S^*M\to S^*M\) be the fibrewise flip \(\iota(x,v)=(x,-v)\).
+\begin{enumroman}
+\item \(\pi\circ\iota=\pi\), \(\ \iota G^t\iota=G^{-t}\), and
+      \(\iota_*L_0=L_0\).
+\item If \(\mu\) is the semiclassical measure of a sequence of \emph{real}
+      normalized eigenfunctions, then \(\iota_*\mu=\mu\).
+\item If \(\iota_*\mu=\mu\) then, for all \(f,g\in C^\infty(M;\R)\), the
+      measure \(\sigma^\mu_{f,g}\) is real, is invariant under
+      \(\tau\mapsto-\tau\), and satisfies
+      \(\sigma^\mu_{f,g}=\sigma^\mu_{g,f}\).
+\end{enumroman}
+\end{lemma}
+
+\begin{proof}
+(i) Reversing the initial direction reverses the geodesic, and \(\iota\) is an
+isometry of the metric contact structure, so it preserves Liouville measure.
+
+(ii) In any chart, the standard quantization obeys
+\(\overline{\mathrm{Op}_h(a)v}=\mathrm{Op}_h(\bar a\circ\iota)\bar v+O(h)\), by
+the substitution \(\xi\mapsto-\xi\) in the oscillatory integral.  Hence for
+real \(u\) and real \(a\),
+\[
+    \ip{\mathrm{Op}_h(a)u}{u}
+    =\overline{\ip{\mathrm{Op}_h(a)u}{u}}+O(h)
+    =\ip{\mathrm{Op}_h(a\circ\iota)u}{u}+O(h).
+\]
+Letting \(h\to0\) gives \(\int a\dd\mu=\int a\circ\iota\dd\mu\).
+
+(iii) The integral in \eqref{eq:classical-spectrum} is real, so
+\(\sigma^\mu_{f,g}\) is a real measure.  Substituting \(z=\iota w\) and using
+(i),
+\[
+    \widehat{\sigma^\mu_{f,g}}(-t)
+    =\int g(\pi z)f(\pi G^{t}z)\dd\mu(z)
+    =\int g(\pi w)f(\pi G^{-t}w)\dd\mu(w)
+    =\widehat{\sigma^\mu_{f,g}}(t),
+\]
+which is the claimed reflection invariance.  Finally, invariance of \(\mu\)
+gives \(\widehat{\sigma^\mu_{g,f}}(t)=\widehat{\sigma^\mu_{f,g}}(-t)\), which
+now equals \(\widehat{\sigma^\mu_{f,g}}(t)\).
+\end{proof}
+
+\begin{idea}
+Part (ii) is the only place where realness of the basis does genuine work, and
+it is what makes the symmetric object \(\nu^u_{f,g}\) converge to a symmetric
+limit.  For a \emph{complex} eigenfunction, such as a plane wave
+\(e^{i\ip{k}{x}}\) on a flat torus, \(\mu\) is supported on a single fibre
+direction, \(\iota_*\mu\ne\mu\), and \eqref{eq:transition-basis} is no longer
+symmetric either --- the two sides fail together, as they must.
+\end{idea}
+
+\begin{caution}[Fixed times only]
+Proposition~\ref{prop:transition-limit} uses Egorov for each fixed \(t\).
+It makes no claim for \(t\) growing like \(\log R_\ell\).  The long-time
+regime relevant to entropy requires an Ehrenfest-time Egorov theorem and
+hyperbolic dispersion estimates; it cannot be obtained from this proof by
+allowing \(t\) to vary.
+\end{caution}
+
+\section{Effective product complexity}
+
+Exact support is fragile: a coefficient of size \(10^{-100}\) counts just as
+much as a coefficient of size \(1\).  The following quantities retain the
+weights and remain invariant under basis changes inside eigenspaces.
+
+\begin{definition}[Exact and effective transition ranks]
+\label{def:effective-rank}
+For \(f\not\equiv0\) and \(Pu=Ru\), put
+\[
+    w_\rho(f,u)=\norm{\Pi_\rho(fu)}_{L^2}^2,\qquad
+    p_\rho(f,u)=\frac{w_\rho(f,u)}{\norm{fu}_{L^2}^2}.
+\]
+Define the exact transition rank
+\[
+    q_f(u)=\#\{\rho:w_\rho(f,u)>0\},
+\]
+and, for \(0<\varepsilon<1\), the effective transition rank
+\[
+    K_\varepsilon(f,u)
+    =\min\left\{\#F:
+       F\subset\Spec P,\
+       \sum_{\rho\in F}p_\rho(f,u)\ge1-\varepsilon\right\}.
+\]
+The participation number is
+\[
+    \operatorname{PN}(f,u)
+    =\left(\sum_\rho p_\rho(f,u)^2\right)^{-1},
+\]
+the reciprocal of the inverse participation ratio \(\sum_\rho p_\rho^2\).
+\end{definition}
+
+Unique continuation ensures \(\norm{fu}>0\) for nonzero smooth \(f\): if
+\(fu\equiv0\) then \(u\) vanishes on the nonempty open set \(\{f\ne0\}\), hence
+everywhere.  If \(f\varphi_j\) uses at most \(N\) members of a chosen
+eigenbasis, then \(q_f(\varphi_j)\le N\), and hence
+\(K_\varepsilon(f,\varphi_j)\le N\).
+The converse can fail when several basis elements have the same eigenvalue or
+when different terms produce the same gap.
+
+\begin{corollary}[Continuous classical spectrum forces spreading]
+\label{cor:continuous-spreading}
+Suppose \(u_\ell\) has semiclassical measure \(\mu\), and suppose the positive
+measure \(\sigma^\mu_f\) is nonzero and non-atomic.  Then
+\[
+    \max_\rho p_\rho(f,u_\ell)\longrightarrow0,
+\]
+and consequently, for every \(0<\varepsilon<1\),
+\[
+    K_\varepsilon(f,u_\ell)\longrightarrow\infty,
+    \qquad
+    \operatorname{PN}(f,u_\ell)\longrightarrow\infty.
+\]
+\end{corollary}
+
+\begin{proof}
+The total mass \(\norm{fu_\ell}^2=\ip{f^2u_\ell}{u_\ell}\) tends to
+\(\int(f\circ\pi)^2\dd\mu=\sigma^\mu_f(\R)>0\), so normalizing changes
+nothing.  Suppose some atom of \(\nu^{u_\ell}_f\) retained mass at least
+\(\delta>0\) along a subsequence.  Its location \(\tau_\ell\) stays bounded,
+because \eqref{eq:moment-bound} with \(m=1\) and Chebyshev give
+\(\delta\tau_\ell^2\le C_{f,1}\).  Passing to a further subsequence,
+\(\tau_\ell\to\tau_*\), and for every \(\eta>0\) the portmanteau theorem gives
+\[
+    \sigma^\mu_f\bigl(\overline{B(\tau_*,\eta)}\bigr)
+    \ \ge\ \limsup_\ell\ \nu^{u_\ell}_f\bigl(\overline{B(\tau_*,\eta)}\bigr)
+    \ \ge\ \delta .
+\]
+Letting \(\eta\to0\) produces an atom of \(\sigma^\mu_f\) of mass at least
+\(\delta\), a contradiction.  Finally,
+\[
+    K_\varepsilon(f,u_\ell)
+       \ge\frac{1-\varepsilon}{\max_\rho p_\rho(f,u_\ell)},
+    \qquad
+    \operatorname{PN}(f,u_\ell)
+       \ge\frac1{\max_\rho p_\rho(f,u_\ell)},
+\]
+the second because \(\sum_\rho p_\rho^2\le\max_\rho p_\rho\).
+\end{proof}
+
+Recall the distinctions forced by multiplicities.  A specified eigenbasis is
+\emph{quantum ergodic} if it has a density-one subsequence converging
+microlocally to \(L_0\), and it is \emph{QUE} if the whole basis does.  We say
+the manifold is QUE in the basis-free sense if every sequence of normalized
+eigenfunctions with frequency tending to infinity converges to \(L_0\).
+The quantum ergodicity theorem gives the first conclusion for every
+eigenbasis when the Liouville geodesic flow is ergodic
+\cite{Shnirelman,ColinDeVerdiere,Zelditch87}.
+The negative-curvature QUE conjecture asks for the basis-free conclusion in
+that geometric setting \cite{RudnickSarnak}.
+
+\begin{corollary}[QE and QUE force effective product spreading]
+\label{cor:qe-spreading}
+Assume the Liouville geodesic flow is weakly mixing, and let
+\(0\ne f\in C^\infty(M;\R)\) satisfy
+\(\int_{S^*M}f\circ\pi\dd L_0=0\).
+\begin{enumroman}
+\item Along the density-one quantum-ergodic subsequence of every eigenbasis,
+      \(K_\varepsilon(f,\varphi_j)\to\infty\) for every
+      \(0<\varepsilon<1\).
+\item If a specified basis is QUE, the same conclusion holds along the whole
+      basis.
+\item If \(M\) is QUE in the basis-free sense, it holds along every sequence
+      of normalized eigenfunctions.
+\end{enumroman}
+In particular one may take \(f=\varphi_i\) for any fixed nonconstant basis
+eigenfunction, since such an \(f\) is \(L^2(M)\)-orthogonal to the constants.
+\end{corollary}
+
+\begin{proof}
+Weak mixing says that the scalar Liouville spectral measure of every
+mean-zero observable is non-atomic, and \(\sigma^{L_0}_f(\R)=
+\vol(M)^{-1}\int_Mf^2\dd V_g>0\).  Weak mixing implies ergodicity, so the
+quantum ergodicity theorem applies in case~(i).  Now use
+Corollary~\ref{cor:continuous-spreading} along the quantum-ergodic, basis-QUE,
+or basis-free QUE sequence, respectively.
+\end{proof}
+
+\begin{idea}
+The uniform-\(N\) and weakly mixing QUE pictures sit at opposite endpoints:
+\[
+    K_\varepsilon(\varphi_i,\varphi_j)\le N
+    \quad\hbox{versus}\quad
+    K_\varepsilon(\varphi_i,\varphi_j)\longrightarrow\infty.
+\]
+The first statement remembers only a bounded number of spectral channels.
+The second says that no bounded number of channels carries a fixed fraction
+of the product mass.
+\end{idea}
+
+\section{Fixed rank is exceptional}
+
+The preceding statement is qualitative but not merely subsequential.  A
+finite determinant converts quantum ergodicity into a density-zero theorem
+for every fixed rank.
+
+\begin{proposition}[A finite correlation witness for fixed rank]
+\label{prop:finite-witness}
+Suppose the Liouville scalar spectral measure
+\(\sigma^{L_0}_f\) has at least \(K+1\) points in its support.  There are
+times \(t_0,\ldots,t_K\) and a number \(\delta>0\) such that every
+eigenfunction \(u\) satisfying \(q_f(u)\le K\) obeys
+\[
+    \max_{0\le a,b\le K}
+    \abs*{
+      \widehat{\nu^u_f}(t_a-t_b)
+      -\widehat{\sigma^{L_0}_f}(t_a-t_b)}
+    \ \ge\ \delta.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose \(K+1\) distinct points \(\tau_0,\ldots,\tau_K\) in
+\(\supp\sigma^{L_0}_f\).  Being finitely many, they satisfy
+\(\epsilon\abs{\tau_b-\tau_{b'}}<2\pi\) for all \(b,b'\) once \(\epsilon>0\) is
+small, so the numbers \(e^{-i\epsilon\tau_b}\) are distinct; with
+\(t_a=a\epsilon\) the
+Vandermonde matrix \((e^{-it_a\tau_b})_{a,b}\) is invertible.  Hence no
+nontrivial combination \(\sum_ac_ae^{-it_a\tau}\) vanishes at all the
+\(\tau_b\); being continuous in \(\tau\), such a combination therefore cannot
+vanish \(\sigma^{L_0}_f\)-almost everywhere.  So the \(K+1\) functions
+\(\tau\mapsto e^{-it_a\tau}\) are linearly independent in
+\(L^2(\sigma^{L_0}_f)\), and their Gram matrix
+\[
+    G^0_{ab}
+    =\int_\R e^{-i(t_a-t_b)\tau}\dd\sigma^{L_0}_f(\tau)
+    =\widehat{\sigma^{L_0}_f}(t_a-t_b)
+\]
+is positive definite.  (Conversely, if \(\supp\sigma^{L_0}_f\) had at most
+\(K\) points then \(\dim L^2(\sigma^{L_0}_f)\le K\) and no such choice would
+exist, so the hypothesis is exactly what is needed.)
+
+For any positive measure \(\nu\) supported on at most \(K\) points, the matrix
+\(\bigl(\widehat\nu(t_a-t_b)\bigr)_{a,b=0}^K\) is the Gram matrix of \(K+1\)
+vectors in the \(K\)-dimensional space \(L^2(\nu)\), hence has rank at most
+\(K\) and is singular.  The invertible matrix \(G^0\) has positive distance
+\(\delta\), in the entrywise maximum norm, from the closed set of singular
+matrices.  Apply this with \(\nu=\nu^u_f\), which has at most
+\(q_f(u)\le K\) atoms.
+\end{proof}
+
+\begin{corollary}[Fixed product rank has density zero]
+\label{cor:density-zero}
+Assume the Liouville geodesic flow is ergodic and
+\(\#\supp\sigma^{L_0}_f>K\).  Then every orthonormal eigenbasis satisfies
+\[
+ \frac{\#\{j:R_j\le R,\ q_f(\varphi_j)\le K\}}
+      {\#\{j:R_j\le R\}}
+ \longrightarrow0
+ \qquad (R\to\infty).
+\]
+In particular the indices for which \(f\varphi_j\) uses at most \(K\) basis
+elements have density zero.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:hat-nu-operator}, \(\widehat{\nu^{\varphi_j}_f}(t_a-t_b)\) is the
+diagonal matrix element of the order-zero operator
+\begin{equation}\label{eq:correlation-ops}
+    A_{ab}=f\,U(t_a-t_b)\,f\,U(t_b-t_a),
+    \qquad
+    \sigma_{A_{ab}}(z)=f(\pi z)f\bigl(\pi G^{-(t_a-t_b)}z\bigr),
+\end{equation}
+whose Liouville average is exactly \(\widehat{\sigma^{L_0}_f}(t_a-t_b)\).
+Quantum ergodicity applies to each of these finitely many operators, and the
+intersection of finitely many density-one sets has density one.  On that
+common subsequence every entry in Proposition~\ref{prop:finite-witness}
+converges to its Liouville value, so no element of the subsequence with large
+enough index can have \(q_f(\varphi_j)\le K\).  The exceptional set is
+therefore contained, up to finitely many indices, in a density-zero set.
+\end{proof}
+
+The determinant argument uses only ordinary quantum ergodicity, so a
+\emph{rate} of quantum ergodicity immediately becomes a rate here.
+
+\begin{proposition}[Fixed rank disappears at the quantum-variance rate]
+\label{prop:variance-rate}
+In the situation of Corollary~\ref{cor:density-zero}, suppose the quantum
+variance bound
+\[
+    \frac1{\#\{j:R_j\le R\}}
+    \sum_{R_j\le R}
+    \abs*{\ip{A\varphi_j}{\varphi_j}-\int_{S^*M}\sigma_A\dd L_0}^2
+    \ \le\ V(R)
+\]
+holds for each of the \((K+1)^2\) operators \(A_{ab}\) of
+\eqref{eq:correlation-ops}.  Then
+\[
+    \frac{\#\{j:R_j\le R,\ q_f(\varphi_j)\le K\}}{\#\{j:R_j\le R\}}
+    \ \le\ \frac{(K+1)^2}{\delta^2}\,V(R),
+\]
+with \(\delta\) as in Proposition~\ref{prop:finite-witness}.
+\end{proposition}
+
+\begin{proof}
+If \(q_f(\varphi_j)\le K\) then, by Proposition~\ref{prop:finite-witness},
+some pair \((a,b)\) has
+\(\abs{\ip{A_{ab}\varphi_j}{\varphi_j}-\int\sigma_{A_{ab}}\dd L_0}\ge\delta\).
+Apply Chebyshev's inequality for each pair and sum over the \((K+1)^2\) pairs.
+\end{proof}
+
+\begin{remark}[What the rate is worth]\label{rem:rate}
+For Anosov geodesic flows the unconditional quantum-variance bounds available
+are logarithmic, \(V(R)=O(1/\log R)\) \cite{Schubert}, which yields an
+exceptional proportion \(O_{K,f}(1/\log R)\).  Sharp power-saving variances
+are known in arithmetic settings \cite{LuoSarnak}, but there QUE itself is a
+theorem \cite{Lindenstrauss,Soundararajan}, so the conclusion is not new.
+Note also what the proposition does \emph{not} give: a lower bound on
+\(K_\varepsilon(f,\varphi_j)\) growing with \(R_j\).  It controls how many
+eigenfunctions can have small rank, never how large the rank of a given
+eigenfunction must be.
+\end{remark}
+
+\section{The sparse endpoint is anti-Liouville}
+
+The classification theorem makes the contrast sharper than non-ergodicity
+alone suggests.  Note~5, Corollary~5.5 already says that a manifold admitting
+an \(N\)-product basis has non-ergodic geodesic flow.  The following says
+more: not only is \(L_0\) not an ergodic invariant measure, it is not even a
+quantum limit.
+
+\begin{proposition}[No Liouville basis quantum limit]\label{prop:anti-liouville}
+Let \(\dim M\ge2\), and suppose \(M\) admits an \(N\)-product basis
+\(\calB\).  No basis quantum limit of \(\calB\) is normalized Liouville
+measure.
+\end{proposition}
+
+\begin{proof}
+By Proposition~2.2 it is enough to exhibit one nonconstant
+\(\varphi_i\in\calB\) whose Liouville scalar spectral measure
+\(\sigma^{L_0}_{\varphi_i}\) is not supported on finitely many points: that
+proposition says every basis quantum limit \(\mu\) has \(\sigma^{\mu}_{\varphi_i}\)
+supported on at most \(\kappa_i\le N\) points.
+
+By note~8, \(M\) is flat, so by note~9, Theorem~9.1 it has a flat torus cover
+\(T=\R^n/\Lambda\), finite and Riemannian; normalized Liouville measure and
+the geodesic flow both lift, so the correlation function of \(\varphi_i\) may
+be computed upstairs.  Pick any nonconstant \(\varphi_i\in\calB\).  Its lift
+is a finite Fourier sum
+\[
+    \widetilde\varphi_i(x)
+    =\sum_{\xi\in F}a_\xi e^{2\pi i\ip{\xi}{x}},
+    \qquad 0\notin F,\quad a_{-\xi}=\overline{a_\xi},
+\]
+all \(\xi\in F\) having the same length.  On \(T\) one has
+\(\pi G^{-t}(x,v)=x-tv\), and normalized Liouville measure is the product of
+normalized Lebesgue measure \(\dd x\) on \(T\) with normalized spherical
+measure \(\dd\sigma(v)\).  Integrating first in the base variable, only the
+pairs \((\xi,-\xi)\) survive, and \(a_{-\xi}=\overline{a_\xi}\) gives
+\[
+    \widehat{\sigma^{L_0}_{\varphi_i}}(t)
+    =\int_{S^{n-1}}\!\!\int_{T}
+       \widetilde\varphi_i(x)\,\widetilde\varphi_i(x-tv)\dd x\dd\sigma(v)
+    =\sum_{\xi\in F}\abs{a_\xi}^2
+     \int_{S^{n-1}}e^{2\pi it\ip{\xi}{v}}\dd\sigma(v).
+\]
+So \(\sigma^{L_0}_{\varphi_i}\) is a positive combination of the pushforwards
+of spherical measure under \(v\mapsto-2\pi\ip{\xi}{v}\), \(\xi\ne0\).  For
+\(n\ge2\) each such pushforward is absolutely continuous on
+\([-2\pi\norm\xi,2\pi\norm\xi]\), hence non-atomic, and a sum of non-atomic
+measures is non-atomic.
+\end{proof}
+
+\begin{caution}[Dimension one and choice of basis]
+In dimension one the unit sphere in each fibre has only two points, so the
+last power spectrum is atomic and the argument fails --- correctly, since the
+circle does admit a \(2\)-product basis.  The statement also concerns the
+\emph{distinguished sparse basis}.  On a flat manifold with large
+multiplicities, rotating the eigenbasis can radically alter individual
+triple-product rows.  This is why Definitions~\ref{def:transition} and
+\ref{def:effective-rank} group coefficients by spectral projectors whenever a
+basis-free statement is intended.
+\end{caution}
+
+\section{A short-time algebraic criterion for QUE}
+\label{sec:que-criterion}
+
+We now record exactly how much triple-product information would suffice for
+QUE.  Fix
+\[
+    0<t_*<\inj(M,g)
+\]
+and define
+\[
+    E_{t_*}:S^*M\longrightarrow M\times M,\qquad
+    E_{t_*}(z)=\bigl(\pi z,\pi G^{-t_*}z\bigr).
+\]
+The map \(E_{t_*}\) is an injective immersion, hence an embedding of the
+compact \(S^*M\): the two endpoints determine the unique geodesic segment of
+length \(t_*\) joining them, including its initial unit direction.
+
+\begin{theorem}[Short-time transition criterion for QUE]
+\label{thm:que-criterion}
+Let \(\calB=\{\varphi_j\}\) be a real orthonormal eigenbasis.  The following
+are equivalent.
+\begin{enumroman}
+\item The basis is QUE.
+\item For every fixed pair \(p,q\),
+\begin{equation}\label{eq:que-criterion}
+    \sum_k c_{pjk}c_{qjk}\,
+       e^{-it_*(R_k-R_j)}
+    \longrightarrow
+    \int_{S^*M}
+       \varphi_q(\pi z)\,
+       \varphi_p(\pi G^{-t_*}z)\dd L_0(z)
+\end{equation}
+as \(R_j\to\infty\).
+\end{enumroman}
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:transition-basis}, the left side of \eqref{eq:que-criterion} is
+\(\widehat{\nu^{\varphi_j}_{\varphi_p,\varphi_q}}(t_*)\) and the right side is
+\(\widehat{\sigma^{L_0}_{\varphi_p,\varphi_q}}(t_*)\).  If the basis is QUE,
+Proposition~\ref{prop:transition-limit} with \(f=\varphi_p\), \(g=\varphi_q\)
+gives \eqref{eq:que-criterion} --- weak convergence plus uniform tightness
+gives convergence of Fourier transforms at each fixed time.
+
+Conversely, take any semiclassically convergent subsequence of the basis and
+call its limit \(\mu\).  The same proposition and the assumed identities give
+\begin{equation}\label{eq:pushforward-equal}
+    \int_{S^*M}
+       g(\pi z)f(\pi G^{-t_*}z)\dd\mu(z)
+    =
+    \int_{S^*M}
+       g(\pi z)f(\pi G^{-t_*}z)\dd L_0(z)
+\end{equation}
+for \(f,g\) basis eigenfunctions, hence for all \(f,g\in C(M)\): both sides
+are bilinear and bounded by \(\norm f_\infty\norm g_\infty\), and finite
+linear combinations of eigenfunctions are uniformly dense in \(C(M)\), because
+the eigenfunction expansion of a smooth function converges in every Sobolev
+norm and \(C^\infty(M)\) is dense in \(C(M)\).  Since finite sums of tensor
+products \((x,y)\mapsto g(x)f(y)\) are dense in \(C(M\times M)\) by
+Stone--Weierstrass, \eqref{eq:pushforward-equal} says exactly
+\[
+    (E_{t_*})_*\mu=(E_{t_*})_*L_0.
+\]
+As \(E_{t_*}\) is injective, \(\mu=L_0\).  Every quantum limit of the basis is
+therefore Liouville, which is QUE.
+\end{proof}
+
+\begin{remark}[A consistency check]
+The left side of \eqref{eq:que-criterion} is symmetric in \(p\) and \(q\).  So
+is the right side --- but only because \(L_0\) is flip-invariant, by
+Lemma~\ref{lem:flip}(i) and (iii).  For a general invariant \(\mu\) the right
+side of \eqref{eq:pushforward-equal} would not be symmetric, and the criterion
+as stated would be inconsistent; realness of the basis, through
+Lemma~\ref{lem:flip}(ii), is what keeps it honest.
+\end{remark}
+
+The role of the time \(t_*\) is now completely transparent: the criterion
+tests the pushforward \((E_{t_*})_*\mu\), and \(E_{t_*}\) is injective exactly
+when \(t_*\ne0\).  At \(t_*=0\) the map \(E_0(z)=(\pi z,\pi z)\) forgets the
+fibre, and the criterion degenerates to a purely configuration-space
+statement.
+
+\begin{proposition}[The criterion at time zero sees only position]
+\label{prop:time-zero}
+Let \(\calB\) be a real orthonormal eigenbasis.  The following are equivalent.
+\begin{enumroman}
+\item \(\abs{\varphi_j}^2\dd V_g\rightharpoonup\vol(M)^{-1}\dd V_g\) weakly as
+      \(R_j\to\infty\).
+\item Identity \eqref{eq:que-criterion} holds with \(t_*=0\), that is
+      \[
+        \sum_kc_{pjk}c_{qjk}
+        =\int_M\varphi_p\varphi_q\varphi_j^2\dd V_g
+        \longrightarrow\frac{\delta_{pq}}{\vol(M)}
+        \qquad\text{for every fixed }p,q .
+      \]
+\end{enumroman}
+Statement \textup{(i)} is strictly weaker than QUE.
+\end{proposition}
+
+\begin{proof}
+The displayed identity in (ii) is Parseval, and its right side is
+\(\vol(M)^{-1}\int_M\varphi_p\varphi_q\dd V_g\).  So (ii) says that
+\(\varphi_j^2\dd V_g\) tests correctly against every product
+\(\varphi_p\varphi_q\).  Taking \(q=0\), where \(\varphi_0\) is the constant
+basis function, these products include every \(\varphi_p\); their finite
+linear combinations are uniformly dense in \(C(M)\), as in the proof of
+Theorem~\ref{thm:que-criterion}.  Since the measures \(\varphi_j^2\dd V_g\)
+all have mass \(1\), testing against a uniformly dense family is the same as
+weak convergence, giving (i)\(\iff\)(ii).  Strictness is
+Remark~\ref{rem:diagonal}.
+\end{proof}
+
+\begin{remark}[Diagonal triple products see only position]
+\label{rem:diagonal}
+For a fixed nonconstant \(\varphi_i\),
+\[
+    c_{ijj}=\int_M\varphi_i\abs{\varphi_j}^2\dd V_g,
+\]
+and decay \(c_{ijj}\to0\) for every fixed \(i>0\) is precisely
+Proposition~\ref{prop:time-zero}(i).  It is strictly weaker than microlocal
+QUE: complex flat plane waves have constant position density while their
+momentum is concentrated in one direction.  Cross terms and a nonzero time are
+what recover the missing direction.  QUE also has near-diagonal off-diagonal
+consequences for fixed observables \cite{ZelditchQUE}, but these still keep
+\(i\) fixed; they do not control \(c_{ijk}\) when all three indices vary.
+\end{remark}
+
+\begin{checkpoint}
+Theorem~\ref{thm:que-criterion} is an \emph{algebraic reformulation} of QUE,
+not an intermediate result toward it.  The data in
+\eqref{eq:que-criterion} use eigenvalues, triple products, and the phases of
+the spectral gaps; Proposition~\ref{prop:time-zero} isolates the part of them
+that is only about \(\abs{\varphi_j}^2\).  The real problem is to find
+curvature-driven estimates that force these identities without already
+smuggling in equidistribution.
+\end{checkpoint}
+
+\section{What curvature already forces}
+
+The previous theorem identifies an algebraic endpoint.  Entropy gives a
+weaker conclusion that is nevertheless genuine and applies to every
+eigenfunction sequence.
+
+Choose finitely many eigenfunctions \(q_1,\ldots,q_m\) whose map
+\[
+    Q=(q_1,\ldots,q_m):M\longrightarrow\R^m
+\]
+is an embedding; note~4, Lemma~4.1 supplies such a \emph{sensor family} for
+any closed \(M\) and any orthonormal eigenbasis, since its proof uses only
+\(C^1\) convergence of eigenfunction expansions.  Let
+\(\calH_{\mathrm{pp}}(\mu)\) be the pure-point subspace of the Koopman
+representation on \(L^2(S^*M,\mu)\).
+
+\begin{proposition}[A generating family cannot all have pure-point spectrum]
+\label{prop:pure-point}
+Let \(\mu\) be a \(G^t\)-invariant probability measure.  If
+\(q_s\circ\pi\in\calH_{\mathrm{pp}}(\mu)\) for every \(s\), then the geodesic
+flow has pure-point spectrum on \(L^2(S^*M,\mu)\).  In particular
+\[
+    h_{\mathrm{KS}}(\mu)=0.
+\]
+\end{proposition}
+
+\begin{proof}
+Decompose \(\mu=\int\mu_\omega\dd\eta(\omega)\) into ergodic measures, so that
+\(\sigma^\mu_{q_s}=\int\sigma^{\mu_\omega}_{q_s}\dd\eta(\omega)\).  Split each
+component measure into its atomic and continuous parts,
+\(\sigma^{\mu_\omega}_{q_s}=a_\omega+c_\omega\).  By hypothesis
+\(\sigma^\mu_{q_s}\) is purely atomic, so it is carried by a countable set
+\(D\); hence \(\int c_\omega(\R\setminus D)\dd\eta=0\), so
+\(c_\omega(\R\setminus D)=0\) for \(\eta\)-a.e.\ \(\omega\), while
+\(c_\omega(D)=0\) because \(c_\omega\) has no atoms.  Thus \(c_\omega=0\)
+almost surely: every \(q_s\circ\pi\) is pure point on almost every component.
+On such a component the system is ergodic, so its eigenfunctions have constant
+modulus and form a group under multiplication; the bounded elements of
+\(\calH_{\mathrm{pp}}\) therefore form an algebra, the Kronecker-factor
+algebra, and it is flow-invariant, so it contains
+\[
+    q_s\circ\pi,\qquad q_s\circ\pi\circ G^{-t_*},
+    \qquad 1\le s\le m.
+\]
+These functions separate points of \(S^*M\), because
+\[
+    z\longmapsto
+    \bigl(Q(\pi z),Q(\pi G^{-t_*}z)\bigr)
+\]
+is the composition of the embedding \(E_{t_*}\) with the injective map
+\(Q\times Q\).  A separating family of continuous functions generates the
+Borel \(\sigma\)-algebra of the compact metric space \(S^*M\), so the
+Kronecker factor of \(\mu_\omega\) is everything: the component has pure-point
+spectrum and hence zero entropy.  Entropy is affine under the ergodic
+decomposition, so \(h_{\mathrm{KS}}(\mu)=0\).
+\end{proof}
+
+\begin{corollary}[Anosov dynamics forces algebraic complexity]
+\label{cor:anosov-complexity}
+Suppose the geodesic flow is Anosov.  For every sequence of normalized
+eigenfunctions \(u_\ell\) with frequencies tending to infinity,
+\[
+    \max_{1\le s\le m}q_{q_s}(u_\ell)\longrightarrow\infty.
+\]
+Consequently, in every eigenbasis the products in this fixed finite family
+cannot all have uniformly bounded basis support.  The maximizing sensor may
+depend on \(\ell\); a fixed sensor has unbounded rank along some subsequence,
+but need not diverge along the whole sequence.
+\end{corollary}
+
+\begin{proof}
+Otherwise a subsequence would satisfy
+\(q_{q_s}(u_\ell)\le K\) for all \(s\) and some fixed \(K\).  Pass to a
+further subsequence with semiclassical measure \(\mu\).  By
+Proposition~\ref{prop:transition-limit}, each scalar spectral measure
+\(\sigma^\mu_{q_s}\) would be supported on at most \(K\) points --- the class
+of positive measures with at most \(K\) atoms is closed under weakly
+convergent, uniformly tight limits.  Hence every
+\(q_s\circ\pi\) would lie in \(\calH_{\mathrm{pp}}(\mu)\), and
+Proposition~\ref{prop:pure-point} would give \(h_{\mathrm{KS}}(\mu)=0\).
+Anantharaman's theorem gives positive entropy for every semiclassical measure
+of an Anosov geodesic flow \cite{Anantharaman}, a contradiction.
+\end{proof}
+
+\begin{idea}
+This is a first instance of the proposed direction
+\[
+    \text{curvature/hyperbolicity}
+    \ \Longrightarrow\ \text{algebraic complexity of eigenfunctions}.
+\]
+It is weak but unconditional: strict negative curvature gives an Anosov
+geodesic flow, and some member of a fixed finite eigenfunction sensor family
+must acquire unbounded transition rank along every eigenfunction sequence.
+What is missing is a lower bound on the \emph{weighted} rank
+\(K_\varepsilon\), uniform in the sequence.
+\end{idea}
+
+\subsection*{A weighted version, at the cost of a quantifier}
+
+The exact rank \(q_f\) counts channels carrying arbitrarily little mass, and
+Corollary~\ref{cor:anosov-complexity} is correspondingly soft.  Aggregating
+the sensors repairs both the weighting and the missing-mass problem.
+
+\begin{definition}[Aggregate transition rank]\label{def:aggregate}
+For a sensor family \(Q=(q_1,\ldots,q_m)\) and \(Pu=Ru\) put
+\[
+    w_\rho(Q,u)=\sum_{s=1}^m\norm{\Pi_\rho(q_su)}_{L^2}^2,
+    \qquad
+    p_\rho(Q,u)=\frac{w_\rho(Q,u)}{\sum_{s}\norm{q_su}_{L^2}^2},
+\]
+and let \(K_\varepsilon(Q,u)\) be the least \(\#F\) over subsets
+\(F\subset\Spec P\) with \(\sum_{\rho\in F}p_\rho(Q,u)\ge1-\varepsilon\).
+\end{definition}
+
+\begin{lemma}[The aggregate carries definite mass]\label{lem:aggregate-mass}
+Let \(Q\) be a sensor family.  Then
+\[
+    c_0:=\min\Bigl\{\int_{S^*M}\abs{Q(\pi z)}^2\dd\mu(z)
+        \ :\ \mu\ \text{a }G^t\text{-invariant probability measure}\Bigr\}>0,
+\]
+and \(\sum_s\norm{q_su}_{L^2}^2\ge c_0/2\) for every normalized eigenfunction
+\(u\) of sufficiently large frequency.
+\end{lemma}
+
+\begin{proof}
+The set of invariant probability measures is weak-\(*\) compact and
+\(\mu\mapsto\int\abs{Q\circ\pi}^2\dd\mu\) is continuous, so the minimum is
+attained.  It is positive: if it vanished for some invariant \(\mu\) then
+\(\pi_*\mu\) would be carried by \(Q^{-1}(0)\), which is at most one point
+\(x_0\) since \(Q\) is injective, so \(\mu\) would be carried by the fibre
+\(S^*_{x_0}M\); but unit-speed geodesics leave \(x_0\) immediately, so that
+fibre carries no invariant measure.  For the second claim, if it failed there
+would be normalized eigenfunctions \(u_\ell\) with frequency tending to
+infinity and \(\sum_s\norm{q_su_\ell}^2<c_0/2\); passing to a subsequence with
+semiclassical measure \(\mu\) and using
+\(\sum_s\norm{q_su_\ell}^2=\ip{\abs Q^2u_\ell}{u_\ell}\to
+\int\abs{Q\circ\pi}^2\dd\mu\ge c_0\) gives a contradiction.
+\end{proof}
+
+\begin{proposition}[Quantitative aggregate spreading]\label{prop:quantitative}
+Suppose the geodesic flow of \((M,g)\) is Anosov, and let \(Q\) be a sensor
+family.  For every \(K\in\N\) there are \(\varepsilon_K>0\) and
+\(R_K<\infty\) such that every normalized eigenfunction \(u\) with \(Pu=Ru\)
+and \(R\ge R_K\) satisfies
+\[
+    K_{\varepsilon_K}(Q,u)>K
+    \qquad\text{and}\qquad
+    \sum_{s=1}^m\norm{q_su}_{L^2}^2\ \ge\ c_0/2 .
+\]
+\end{proposition}
+
+\begin{proof}
+The mass statement is Lemma~\ref{lem:aggregate-mass}.  Suppose the first
+statement fails for some \(K\).  Then for every \(\ell\) there is a normalized
+eigenfunction \(u_\ell\) with frequency \(R_\ell\ge\ell\) and
+\(K_{1/\ell}(Q,u_\ell)\le K\).  Write \(\nu_\ell=\sum_s\nu^{u_\ell}_{q_s}\),
+a positive measure with weights \(w_\rho(Q,u_\ell)\), and split
+\(\nu_\ell=\alpha_\ell+\beta_\ell\), where \(\alpha_\ell\) is the restriction
+to the at most \(K\) gaps realising \(K_{1/\ell}(Q,u_\ell)\).  Then
+\(\alpha_\ell\) has at most \(K\) atoms and
+\(\norm{\beta_\ell}\le\ell^{-1}\norm{\nu_\ell}\to0\).
+
+Pass to a subsequence with semiclassical measure \(\mu\).  By
+Proposition~\ref{prop:transition-limit},
+\(\nu_\ell\to\sigma^\mu_Q:=\sum_s\sigma^\mu_{q_s}\) weakly, and
+\eqref{eq:moment-bound} makes the family \(\{\nu_\ell\}\), hence
+\(\{\alpha_\ell\}\), uniformly tight.  Writing
+\(\alpha_\ell=\sum_{a=1}^Kw_{a,\ell}\delta_{\tau_{a,\ell}}\) with zero padding
+and passing to a further subsequence, each \(w_{a,\ell}\to w_a\); tightness
+keeps \(\tau_{a,\ell}\) bounded whenever \(w_a>0\), so those locations
+converge too, and \(\alpha_\ell\to\sum_{a:w_a>0}w_a\delta_{\tau_a}\).
+Therefore \(\sigma^\mu_Q\) is supported on at most \(K\) points, and so is
+each \(\sigma^\mu_{q_s}\le\sigma^\mu_Q\).  Every \(q_s\circ\pi\) then lies in
+\(\calH_{\mathrm{pp}}(\mu)\), so \(h_{\mathrm{KS}}(\mu)=0\) by
+Proposition~\ref{prop:pure-point}, contradicting \cite{Anantharaman}.
+\end{proof}
+
+\begin{conjecture}[Uniform effective spreading]\label{conj:effective}
+Suppose the geodesic flow is Anosov.  There is a sensor family \(Q\) and a
+single \(\varepsilon_0\in(0,1)\) such that
+\[
+    K_{\varepsilon_0}(Q,u_\ell)\longrightarrow\infty
+\]
+for every sequence of normalized eigenfunctions \(u_\ell\) with frequency
+tending to infinity.
+\end{conjecture}
+
+Proposition~\ref{prop:quantitative} is exactly
+Conjecture~\ref{conj:effective} with the quantifiers reversed: it delivers,
+for each \(K\), \emph{some} \(\varepsilon_K\); the conjecture asks for
+\emph{one} \(\varepsilon_0\) that works for all \(K\).  Under basis-free QUE,
+mixing of the Liouville flow and Corollary~\ref{cor:qe-spreading} give a
+stronger statement still, for every mean-zero fixed observable rather than for
+an aggregate of finitely many sensors.
+
+\begin{caution}[Compactness cannot reverse the quantifiers]
+\label{caution:quantifiers}
+The proof above is a compactness argument, and compactness genuinely cannot
+give a \(K\)-free \(\varepsilon_0\).  The reason is that atomic mass is not
+lower semicontinuous: a sequence of purely atomic measures with \(\ell\) atoms
+at spacing \(1/\ell\) converges weakly to Lebesgue measure, which has no atoms
+at all.  Equivalently, in the geodesic-flow picture, the normalized measure on
+a single closed geodesic has pure-point Koopman spectrum and zero entropy,
+yet suitably chosen sequences of longer and longer closed geodesics
+equidistribute towards the Bowen--Margulis measure.  So
+``distance to the \(K\)-atomic measures'' degenerates as \(K\to\infty\), and
+Conjecture~\ref{conj:effective} needs a quantitative semiclassical input, not
+a soft ergodic-theoretic one.
+\end{caution}
+
+\begin{idea}
+The clean ergodic-theoretic problem hiding inside
+Conjecture~\ref{conj:effective} is a \emph{stability} version of
+Proposition~\ref{prop:pure-point}: if every member of a fixed separating
+family has all but an \(\varepsilon\)-fraction of its spectral mass in
+\(\calH_{\mathrm{pp}}(\mu)\), must \(h_{\mathrm{KS}}(\mu)\le\eta(\varepsilon)\)
+with \(\eta(0^+)=0\), \emph{uniformly in the number of atoms used}?  The
+mixtures \((1-\delta)\mu_{\text{closed geodesic}}+\delta\mu_{\text{BM}}\) show
+that any such \(\eta\) must be at least linear in \(\varepsilon\); whether an
+upper bound of that shape holds is, as far as this project is concerned, open,
+and it is a question about flows, not about eigenfunctions.
+\end{idea}
+
+\section{Why the obvious inputs cannot reach QUE}
+\label{sec:barriers}
+
+It is worth being explicit about the ceiling, because it is not a matter of
+technical difficulty.
+
+\begin{enumB}
+\item\label{item:B1} \emph{The criterion is exact, so it is free of content
+      by itself.}  The symbols \(g(\pi z)f(\pi G^{-t_*}z)\) appearing in
+      Theorem~\ref{thm:que-criterion} span a dense subspace of
+      \(C(S^*M)\) --- that is precisely what the embedding \(E_{t_*}\)
+      encodes.  So condition (ii) is QUE tested on a dense family: nothing is
+      lost, and nothing is gained.  Its value is organisational: it says which
+      \emph{algebraic} data of the eigenbasis would have to be estimated, and
+      Proposition~\ref{prop:time-zero} says which part of them is only about
+      position.
+\item\label{item:B2} \emph{Entropy alone provably cannot suffice.}  For
+      quantized hyperbolic automorphisms of \(\T^2\) --- the closest exactly
+      solvable Anosov model, and one with an \emph{exact} Egorov theorem, so
+      \emph{more} favourable to soft arguments than a geodesic flow ---
+      Faure, Nonnenmacher and De~Bi\`evre construct eigenstates whose
+      semiclassical measure is \(\tfrac12 L_0+\tfrac12\delta_\gamma\) for a
+      prescribed periodic orbit \(\gamma\) \cite{FNDB}, and \(\tfrac12\) is
+      the sharp bound on the atomic part \cite{FaureNonnenmacher}.  The
+      general entropy lower bound of Anantharaman and Nonnenmacher
+      \cite{AnantharamanNonnenmacher} is half the maximal entropy in constant
+      curvature, so it is \emph{exactly saturated} by those non-QUE states.
+      Any argument that uses only positive entropy, half-delocalization, or
+      full support \cite{DyatlovJin} must therefore either fail or use some
+      feature separating geodesic flows from quantum cat maps.
+\item\label{item:B3} \emph{Ergodicity alone certainly does not suffice.}
+      Hassell's partially rectangular billiards are ergodic and not QUE
+      \cite{Hassell}.
+\item\label{item:B4} \emph{What the successful proofs actually use is a second
+      symmetry, not a better estimate.}  On compact arithmetic quotients,
+      Hecke recurrence, positive entropy and measure rigidity identify the
+      limit \cite{Lindenstrauss}; in the noncompact case one also needs a
+      no-escape-of-mass input \cite{Soundararajan}.  Watson's triple-product
+      formulas translate certain periods into central \(L\)-values
+      \cite{Watson}, and appropriate subconvexity for those values yields
+      equidistribution \cite{HolowinskySoundararajan}.  The Hecke algebra is
+      nonlocal and arithmetic, not the pointwise eigenfunction product algebra
+      of this project.  See \cite{SarnakSurvey} for the overall picture.
+\end{enumB}
+
+\begin{checkpoint}
+Read together, \ref{item:B1}--\ref{item:B4} say that the present framework's
+honest ceiling is \emph{complexity} statements --- how spread out, how many
+channels, how much entropy --- and that QUE is an \emph{identification}
+statement.  Every known route from the first kind to the second passes through
+extra structure that curvature does not supply.  Nothing below claims
+otherwise; the programme is about making the complexity statements sharp.
+\end{checkpoint}
+
+\section{A quantitative research programme}
+
+The exact zero pattern used in notes 1--8 is too brittle for the chaotic
+regime.  Curvature does not prevent parity, isometries, or other symmetries
+from forcing many triple products to vanish.  The plausible substitutes are
+weighted expansion and the growth of coherent words.
+
+There is a natural higher-order object.  Let \(M_q\) denote
+multiplication by \(q\), and form the dynamical eigenalgebra
+\[
+    \calD
+    =\operatorname{alg}
+      \{M_{q_s}(t):1\le s\le m,\ t\in\R\},
+    \qquad
+    M_q(t)=U(t)M_qU(-t),
+\]
+whose generators have principal symbols \(q_s(\pi G^{-t}z)\), matching the
+convention of \eqref{eq:hat-nu-operator}.  Its one-step matrix entries are
+\[
+    \ip{M_{q_s}(t)\varphi_j}{\varphi_k}
+    =e^{-it(R_k-R_j)}c_{sjk}.
+\]
+A word
+\[
+    M_{q_{\alpha_\ell}}(t_\ell)\cdots
+    M_{q_{\alpha_1}}(t_1)\varphi_j
+\]
+expands as a coherent sum over paths in the eigenfunction index set: edge
+amplitudes are triple products and edge phases are spectral gaps.  Entropy
+should be compared with the growth and delocalization of these path
+amplitudes, not with the number of nonzero entries in a single multiplication
+matrix.  Theorem~\ref{thm:que-criterion} is the statement that length-two
+words at a single short time already decide everything.
+
+\begin{caution}[One-step complexity is not entropy]
+A continuous scalar power spectrum or a large transition rank need not imply
+entropy, mixing, QE, or QUE.  Squared coefficients \(\abs{c_{ijk}}^2\) record
+only two-point correlations and discard phases; higher correlations require
+coherent products of the \(c_{ijk}\) and the gap phases over long words.
+\end{caution}
+
+Curvature-only results currently stop well short of QUE.  On Anosov
+manifolds, every semiclassical measure has positive entropy
+\cite{Anantharaman}; on compact hyperbolic surfaces it also has full support
+\cite{DyatlovJin}.  Neither property singles out Liouville measure.  In
+constant curvature \(-1\), maximal entropy would single it out, but by
+\ref{item:B2} the known entropy bounds are not maximal and cannot be improved
+to maximal by the same methods.  In variable curvature, the unique
+maximal-entropy measure is generally the Bowen--Margulis measure rather than
+Liouville, so even the correct extremal principle must be formulated with
+care.
+
+\begin{caution}[Avoid a tautological endpoint]
+The full data \((\lambda_j,c_{ijk})\) determine the metric, as explained in
+note~1, Proposition~1.5.  Therefore a criterion allowed to use the entire
+tensor with no uniformity or coarse estimate risks merely restating the
+geometry in spectral coordinates.  A useful theorem should control a stable
+statistic: effective transition rank, a variance, a spectral gap for a
+truncated multiplication graph, or the entropy of bounded-length words.
+\end{caution}
+
+\begin{checkpoint}
+The practical questions left by this note are:
+\begin{enumarabic}
+\item Can Proposition~\ref{prop:quantitative} be improved to
+      Conjecture~\ref{conj:effective}, that is, can the quantifiers be
+      reversed?  By Caution~\ref{caution:quantifiers} this needs a genuinely
+      quantitative input.  The clean special case is the ergodic-theoretic
+      stability question stated after the conjecture.
+\item Proposition~\ref{prop:variance-rate} converts any quantum-variance bound
+      into a density estimate for fixed-rank products.  What is the true rate?
+      Logarithmic bounds are what curvature currently gives
+      (Remark~\ref{rem:rate}); power savings are known only arithmetically.
+\item Is there a word-complexity statistic in the dynamical eigenalgebra
+      \(\calD\) whose semiclassical limit is Kolmogorov--Sinai entropy?  This
+      is the only one of these questions that would plausibly \emph{improve}
+      the entropy bound rather than repackage it.
+\item Can curvature force the short-time cross-transition laws of
+      Theorem~\ref{thm:que-criterion}, rather than only the one-step spreading
+      of Corollary~\ref{cor:anosov-complexity}?  This is a genuine algebraic
+      form of the QUE conjecture --- and \S\ref{sec:barriers} is the reason to
+      expect that answering it requires an ingredient not present anywhere in
+      this project.
+\end{enumarabic}
+\end{checkpoint}
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{Shnirelman}
+A.~I.~Shnirelman, \emph{Ergodic properties of eigenfunctions},
+Uspekhi Mat. Nauk \textbf{29} (1974), no.~6, 181--182.
+
+\bibitem{ColinDeVerdiere}
+Y.~Colin de Verdi\`ere, \emph{Ergodicit\'e et fonctions propres du
+laplacien}, Comm. Math. Phys. \textbf{102} (1985), no.~3, 497--502.
+
+\bibitem{Zelditch87}
+S.~Zelditch, \emph{Uniform distribution of eigenfunctions on compact
+hyperbolic surfaces}, Duke Math. J. \textbf{55} (1987), no.~4, 919--941.
+
+\bibitem{ZelditchTransition}
+S.~Zelditch, \emph{Quantum transition amplitudes for ergodic and for
+completely integrable systems}, J. Funct. Anal. \textbf{94} (1990), no.~2,
+415--436.
+
+\bibitem{ZelditchQUE}
+S.~Zelditch, \emph{Note on quantum unique ergodicity},
+Proc. Amer. Math. Soc. \textbf{132} (2004), no.~6, 1869--1872.
+
+\bibitem{RudnickSarnak}
+Z.~Rudnick and P.~Sarnak, \emph{The behaviour of eigenstates of arithmetic
+hyperbolic manifolds}, Comm. Math. Phys. \textbf{161} (1994), no.~1, 195--213.
+
+\bibitem{Anantharaman}
+N.~Anantharaman, \emph{Entropy and the localization of eigenfunctions},
+Ann. of Math. (2) \textbf{168} (2008), no.~2, 435--475.
+
+\bibitem{AnantharamanNonnenmacher}
+N.~Anantharaman and S.~Nonnenmacher, \emph{Half-delocalization of
+eigenfunctions for the Laplacian on an Anosov manifold},
+Ann. Inst. Fourier (Grenoble) \textbf{57} (2007), no.~7, 2465--2523.
+
+\bibitem{DyatlovJin}
+S.~Dyatlov and L.~Jin, \emph{Semiclassical measures on hyperbolic surfaces
+have full support}, Acta Math. \textbf{220} (2018), no.~2, 297--339.
+
+\bibitem{FNDB}
+F.~Faure, S.~Nonnenmacher and S.~De~Bi\`evre, \emph{Scarred eigenstates for
+quantum cat maps of minimal periods}, Comm. Math. Phys. \textbf{239} (2003),
+no.~3, 449--492.
+
+\bibitem{FaureNonnenmacher}
+F.~Faure and S.~Nonnenmacher, \emph{On the maximal scarring for quantum cat
+map eigenstates}, Comm. Math. Phys. \textbf{245} (2004), no.~1, 201--214.
+
+\bibitem{Hassell}
+A.~Hassell, \emph{Ergodic billiards that are not quantum unique ergodic}
+(with an appendix by A.~Hassell and L.~Hillairet),
+Ann. of Math. (2) \textbf{171} (2010), no.~1, 605--619.
+
+\bibitem{Schubert}
+R.~Schubert, \emph{Upper bounds on the rate of quantum ergodicity},
+Ann. Henri Poincar\'e \textbf{7} (2006), no.~6, 1085--1098.
+
+\bibitem{LuoSarnak}
+W.~Luo and P.~Sarnak, \emph{Quantum variance for Hecke eigenforms},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{37} (2004), no.~5, 769--799.
+
+\bibitem{Lindenstrauss}
+E.~Lindenstrauss, \emph{Invariant measures and arithmetic quantum unique
+ergodicity}, Ann. of Math. (2) \textbf{163} (2006), no.~1, 165--219.
+
+\bibitem{Soundararajan}
+K.~Soundararajan, \emph{Quantum unique ergodicity for
+$\mathrm{SL}_2(\Z)\backslash\mathbb{H}$},
+Ann. of Math. (2) \textbf{172} (2010), no.~2, 1529--1538.
+
+\bibitem{HolowinskySoundararajan}
+R.~Holowinsky and K.~Soundararajan, \emph{Mass equidistribution for Hecke
+eigenforms}, Ann. of Math. (2) \textbf{172} (2010), no.~2, 1517--1528.
+
+\bibitem{Watson}
+T.~C.~Watson, \emph{Rankin triple products and quantum chaos},
+Ph.D. thesis, Princeton University, 2002; revised version, 2008.
+
+\bibitem{SarnakSurvey}
+P.~Sarnak, \emph{Recent progress on the quantum unique ergodicity
+conjecture}, Bull. Amer. Math. Soc. (N.S.) \textbf{48} (2011), no.~2,
+211--228.
+\end{thebibliography}
+
+\end{document}

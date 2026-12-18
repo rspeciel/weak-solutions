@@ -1,0 +1,565 @@
+\documentclass[11pt]{article}
+\input{../support/research_preamble.tex}
+
+\hypersetup{pdftitle={Research program and dependency map},pdfauthor={}}
+\setcounter{tocdepth}{2}
+\title{Research program and dependency map\\[0.6em]\large Triple products and quantum unique ergodicity}
+\author{}
+\date{28 October 2026; incorporating notes dated 4, 10, and 11 November 2026}
+\begin{document}
+\nocite{DyatlovSurvey,Han2026,Adve2025,WangZhang2026}
+\maketitle
+\researchnotice
+\tableofcontents
+\clearpage
+\section{The common endpoint}\label{road:target}
+
+Fix a closed oriented hyperbolic surface $M$ of area $V$, with probability
+Liouville measure $L$. This map states the missing estimates and their
+logical dependencies. Definitions and the article inventory are maintained
+in \href{run:00-scope-and-reading-guide.tex}{Guide~00}; detailed proofs
+remain in the numbered notes. QUE remains open in this collection.
+
+Let $\Delta\phi_m=E_m\phi_m$ be a real $L^2(dV)$-orthonormal basis,
+$\phi_0=V^{-1/2}$, and let $u$ be a real unit eigenfunction of eigenvalue
+$E$. Set
+\[
+ A_m(u)=\int_M\phi_m u^2\dd V,\qquad
+ D(u)=\sum_{m>0}\frac{A_m(u)^2}{E_m+2}.
+\]
+The main unresolved target is
+\begin{equation}\label{road:target-equation}
+ \boxed{\quad
+ \sup_{\substack{\Delta u=Eu\\u\text{ real},\ \norm u_2=1}}
+ D(u)\longrightarrow0\qquad(E\to\infty).
+ \quad}
+\end{equation}
+\href{run:../research/scalar-methods/06-scalar-to-phase-and-certificates.tex}{Note~06,
+``The positive scalar resolvent defect''} proves its equivalence to
+intrinsic QUE, using the uniform tail
+\[
+ \sup_u\sum_{E_m>\Lambda}\frac{A_m(u)^2}{E_m+2}
+ \le C_M(1+\Lambda)^{-1/2}.
+\]
+Thus one may instead prove decay for every fixed nonconstant scalar test,
+uniformly over the high eigenspace. A failure has a witness in finitely
+many fixed low modes, depending on the size of the failure, not on $E$.
+Quantum ergodicity already gives density-one decay; the unresolved issue
+is a possible density-zero exceptional sequence \cite[Section~3]{DyatlovSurvey}.
+
+All suprema here include every unit vector in the full exact eigenspace.
+A preferred-basis diagonal does not suffice when eigenvalues repeat.
+Real and complex vectors have the same uniform scalar criterion, since a
+complex density is a convex combination of normalized real densities.
+The distinction between energy $E$ and frequency $\sqrt E$ is retained.
+
+\subsection{What is already closed}\label{road:dependencies}
+
+The dependency is
+\[
+ \text{new quantum estimate}
+ \ \Longrightarrow\ D(u)\to0
+ \ \Longrightarrow\ \pi_*\mu=dV/V
+ \ \Longrightarrow\ \mu=L.
+\]
+The last arrow is uniform-projection rigidity. The
+\href{run:../research/scalar-methods/uniform-projection-rigidity.tex}{proof}
+uses a finite reciprocal identity.
+No independent angular estimate is needed after scalar equidistribution.
+The surface assumption is essential: the singular invariant lift in
+\href{run:../research/models-and-obstructions/23-invariant-lifts-in-dimension-three.tex}{Note~23}
+lives on a three-dimensional metric with Bernoulli Liouville flow, flat
+regions, and a nonergodic graph measure. It is not a quantum example.
+
+For each fixed selfadjoint $A\in\Psi^0(M)$ with principal symbol $a$,
+Note~06's finite scalar-plus-coboundary certificates give
+\begin{equation}\label{road:D-controls-phase}
+ |\inner{Au}{u}-L(a)|
+ \le\varepsilon+C_{A,\varepsilon}D(u)^{1/2}
+                 +C'_{A,\varepsilon}E^{-1/2}
+ \qquad(\varepsilon>0).
+\end{equation}
+The same finite-dimensional argument controls normalized TT stress.
+These are stability statements, not a contraction of $D$; the certificate
+constants themselves are not effectively bounded. Quantitative versions are described below.
+
+\subsection{Quantitative conversion}
+For each fixed $a\in C^\infty(SM)$, Note~06's finite inverse argument
+gives an explicit logarithmic modulus $\omega_{a,M}(t)\to0$ with
+\begin{equation}\label{road:effective-projection}
+ |\nu(a)-L(a)|\le\omega_{a,M}\!\left(
+       \|\pi_*\nu-dV/V\|_{H^{-2}(M)}\right)
+\end{equation}
+for all invariant probabilities $\nu$, using interpolation for the
+$H^{-2}$ form. The modulus is logarithmic for reversal-even measures
+and double-logarithmic in general. The finite-energy version is likewise
+logarithmic for real exact states and double-logarithmic for complex
+states, with controlled quantization and positivity errors. Effective costs for the separate pointwise certificate
+construction remain open. None of these conversion estimates proves
+scalar quantum decay.
+
+\paragraph{Reading this map.}\label{road:record-Nov11}
+Start with the direct scalar and spectral targets in
+Section~\ref{road:directions}. Sections~\ref{road:continued-attempt} and
+\ref{road:continuation-Nov11} give sufficient regularity, overlap, trace,
+and information estimates. Section~\ref{road:restrictions} collects
+restrictions which still permit a scalar bias; the exact construction
+problem is in Section~\ref{road:counterexamples}.
+The numbered notes contain the proofs and models. The
+\href{run:que-from-uniform-projection-handoff.tex}{quantum estimates}
+specify the order of limits. The
+\href{run:que-counterexample-search-brief.tex}{counterexample search}
+examines how to obtain an exceptional exact eigenfunction.
+
+\section{Direct scalar and spectral targets}\label{road:directions}
+
+\subsection{One test and coupled scalar rows}\label{road:priorities}
+
+A direct benchmark is one prescribed nonconstant real eigenfunction
+$\psi$:
+\begin{equation}\label{road:one-test}
+ \|\Pi_E M_\psi\Pi_E\|_{2\to2}\longrightarrow0.
+\end{equation}
+Any little-oh rate suffices, but this remains unproved along the full
+spectrum. Imposing it for every fixed test gives the common endpoint;
+one prescribed test is a smaller problem. Note~04's single-multiplier
+compression retains exactly the original scalar amplitude, so raising
+alone offers no amplification.
+
+The proposed coupled system in
+\href{run:../research/scalar-methods/01-scalar-tensor-and-stress.tex}{Note~01}
+uses rows for $u^2$ and $\psi u$, mixed Bochner inequalities, localized
+Hessian Gram matrices, and the scalar expression for the TT Gram matrix.
+A useful compatibility estimate would imply, uniformly in $u$, either
+\[
+ D(u)\le\theta D(u)+o(1),\quad0\le\theta<1,
+ \qquad\text{or}\qquad
+ D(u)\le\varepsilon+o_\varepsilon(1)\quad(\varepsilon>0).
+\]
+The existing biased finite relaxation shows why a few moments and TT rank
+alone do not suffice. Complete bootstrap consistency \cite{Adve2025}
+cannot be replaced by a finite relaxation without analytic bounds for
+every discarded variable, uniform as $E\to\infty$.
+
+\subsection{Signed loops, cubic transfer, and the graph source}
+
+\paragraph{Multiplication loops (Note 02).}
+The exact loop identity and Schur localization reduce the issue to two
+estimates: concentration on locally exceptional diagonal outputs, and
+signed summation of near-resonant loops. The proposed participation scale
+is $r^{-1}$, $r=\sqrt E$. Spreading past a fixed number of windows does
+not give this rate, and averaged variance can miss one exceptional row.
+Taking absolute values discards the required cancellation. Han's diagonal
+comparison does not control multiplied inputs, superpositions, or coherent
+equal-eigenvalue output blocks; an extension needs its own uniform error.
+The exact definitions are in Note~02, ``The concentration--coherence dichotomy''.
+
+\paragraph{Cubic transfer (Note 08).}
+\href{run:../research/scalar-methods/08-cubic-estimates-and-bootstrap.tex}{Note~08}
+derives from the local Wang--Zhang theorem \cite{WangZhang2026} a vanishing
+hole near the input frequency for windows $R=o(r^{1/9})$.
+QUE concerns fixed low outputs. Transferring the hole needs signed
+recoupling identities, not scalar moments or TT norms containing only
+coefficient squares. Logarithmic quasimodes also satisfy the local
+cancellation, so exact spectral information must enter the transfer.
+
+\paragraph{The multiplication graph (Note 11).}
+\href{run:../research/spectral-methods/11-spectral-multiplication-graph.tex}{Note~11,
+``The exact obstruction to applying graph rigidity to QUE''} identifies
+a nonzero off-diagonal source for the actual diagonal periods. The graph
+is recurrent and has bounded harmonic rigidity, but these do not control
+bounded approximately harmonic sequences with that source. A source norm
+estimate and a potential-theoretic passage to individual period decay are
+missing. The construction uses no hyperbolicity. Its chosen-basis diagonal
+expectation also differs from whole-energy time averaging at multiplicities.
+
+\subsection{Central windows and positive resolvents}\label{road:central-window}
+
+For every fixed $A\in\Psi^0(M)$ with $L(a)=0$, the equivalent criterion is
+\begin{equation}\label{road:central-criterion}
+ \lim_{\epsilon\downarrow0}\limsup_{\lambda\to\infty}
+ \sup_{\substack{u\in\ker(P-\lambda)\\\|u\|_2=1}}
+ \|\mathbf1_{[\lambda-\epsilon,\lambda+\epsilon]}(P)Au\|_2^2=0,
+ \qquad P=\sqrt\Delta.
+\end{equation}
+The input is exact, the output retains whole eigenspace blocks, and the
+high-frequency limit comes first. The complete proof and the equivalent
+positive-resolvent formulation are in
+\href{run:../research/spectral-methods/02-spectral-spreading-and-loops.tex}{Note~02,
+``QUE is equivalent to absence of central gap concentration''} and
+``A positive resolvent formulation and an unproved target''.
+For a fixed real mean-zero base multiplier $\psi$, an upper bound
+$C_\psi\eta^\alpha$, $\alpha>0$, on the limiting positive resolvent
+mass would suffice, with constants independent of $\eta$ and
+$\eta\downarrow0$ taken last. No such bound is proved.
+
+Spreading beyond every fixed number of narrow windows does not exclude a
+persistent central atom. A two-sided logarithmic-window norm bound is a
+different, stronger assertion obstructed by scarred quasimodes; it cannot
+replace \eqref{road:central-criterion}.
+
+\subsection{Han's backward critical time}\label{road:han}
+
+In Zelditch's quantization put
+\[
+ \Delta u=(h^{-2}+1/4)u,\qquad T_E=\tfrac12|\log h|,
+ \qquad W_u(f)=\inner{\Op_h^\Gamma(f)u}{u}.
+\]
+Han's critical-time theorem \cite[Theorem~1.2]{Han2026} identifies QUE
+with vanishing of $W_u(f\circ G_{-T_E})-W_u(f)$ for every fixed smooth
+phase-space test. The derived reality criterion is the equivalent target
+\begin{equation}\label{road:han-reality}
+ \sup_{\substack{\Delta u=(h^{-2}+1/4)u\\\norm u_2=1}}
+ |\Ima W_u(f\circ G_{-T_E})|\longrightarrow0
+ \quad\text{for every fixed real }f\in C^\infty(SM).
+\end{equation}
+The supremum includes complex vectors and $h$ tends to zero through
+spectral parameters. The proof, conventions, and polynomial-rate losses
+are in \href{run:../research/representation-and-horocycles/03-representation-and-regularity.tex}{Note~03,
+``Critical-time Egorov and an asymptotic reality criterion''}.
+Note~06, ``Han's critical-time criterion and the scalar defect'', identifies
+fixed scalar periods with infinitesimal horocycle defects on base tests.
+This does not justify restricting \eqref{road:han-reality} to base tests.
+
+The unconditional backward error is only $O_f(1)$ at $-T_E$.
+Longer forward propagation does not repair it. Comparison with a positive
+quantization loses smallness for the critically transported symbol;
+conjugation has an order-one Fresnel phase. Uniform strip analyticity
+also permits a moving boundary layer. These explicit obstructions are
+kept in Note~03. Only diagonal expectations on exact eigenfunctions are
+involved; a global operator norm is neither assumed nor obtained.
+
+\section{Classical criteria with missing quantum hypotheses}
+\label{road:continued-attempt}
+
+The rigidity criteria below would identify every quantum limit with $L$
+if their regularity or overlap hypotheses were established. Those quantum
+inputs remain open.
+
+\paragraph{Global or marginal regularity.}
+\href{run:../research/representation-and-horocycles/03-representation-and-regularity.tex}{Note~03}
+proves rigidity from either $U\mu\in H^{-1}(SM)$, for its expanding
+horocycle convention, or $\mu\in\bigcap_{\epsilon>0}H^{-\epsilon}(SM)$.
+The Sobolev spaces are global isotropic spaces. Fixed-representation
+bounds with unsummed constants do not imply either condition.
+\href{run:../research/scalar-methods/16-half-derivative-rigidity.tex}{Note~16}
+gives the direct $H^{1/2}$ marginal criterion and constancy of signed
+invariant marginals; it does not classify signed measures themselves.
+\href{run:../research/scalar-methods/18-classical-regularity-and-pressure.tex}{Note~18,
+``Entropy bound and boundary-row criteria''} proves
+\[
+ \pi_*\mu=\rho\,dV/V,\quad\rho\in H^s(M),\quad0<s<1/2
+ \quad\Longrightarrow\quad h_{\mu_\omega}(G_1)\ge2s
+\]
+for almost every ergodic component. Consequently all-subcritical
+marginal regularity forces $L$.
+\href{run:../research/models-and-obstructions/17-subcritical-sobolev-marginals.tex}{Note~17}
+shows why one fixed $s<1/2$ is insufficient: a non-Liouville Gibbs
+measure can have a nonconstant $H^s$ marginal and entropy arbitrarily
+close to one. The measure depends on $s$.
+
+The global current and positive domination in Note~18 avoid transferring
+Sobolev regularity to ergodic components. Fixed smooth phase-space
+weights preserve the recorded marginal regularity, but their constants
+do not stay uniform under measurable component extraction. The smooth
+variable-negative-curvature theorem and weighted angular-stationarity
+identity in Note~06 have separate scope; neither supplies a quantum bound.
+
+Note~18 also bounds the scalar Green defect by entropy deficit:
+\[
+ D(\mu):=\sum_{m>0}\frac{|\mu(\phi_m\circ\pi)|^2}{E_m+2}
+ \le C_M(1-h_\mu(G_1)).
+\]
+Note~21's sparse boundary Fourier-growth criteria give componentwise
+entropy and then Green bounds. Its weaker sublinear Fourier-square
+sum excludes periodic components, not every non-Liouville limit.
+These quantum targets take high energy before the Fourier cutoff.
+
+\paragraph{A strict logarithmic saving.}
+Note~03's invariant $K$-type recurrence yields a Fej\'er amplifier with
+$O(\log N)$ limiting mass. A strict $o(\log N)$ bound for every fixed
+nontrivial copy and branch would eliminate all invariant coefficients;
+the high-energy limit is taken at fixed $N$, then $N\to\infty$.
+The order $\log N$ is attained by classical biased invariant measures.
+Solving the recurrence again, or optimizing a single local trilinear
+model, retains the same unknown global coefficient.
+
+\paragraph{Positive-lift density or overlap.}
+For correct positive lifts $\rho_rL$ with polynomial Sobolev growth,
+Note~03 proves that
+\[
+ \|X(\rho_rL)\|_{\mathrm{TV}}=o(1/\log r)
+\]
+would suffice by mixing over a sufficiently large multiple of $\log r$.
+The logarithmic profile attains only $O(1/\log r)$.
+Its \emph{wavefunction} residual cannot improve to little-oh under
+polynomial $K$-localization; there is no reverse inequality transferring
+that obstruction to the density defect.
+
+\href{run:../research/representation-and-horocycles/10-horocycle-affinity.tex}{Note~10,
+``Exact measurement of the Liouville component''} identifies the Hellinger
+affinity of an invariant $\mu$ with any nonzero horocycle translate as the
+mass $\alpha$ of its Liouville component. Thus absolute-value overlap of
+correct lifts tending to one would give QUE; a fixed positive lower bound
+gives only positive Liouville mass. Oscillatory matrix-coefficient decay
+cannot replace this absolute overlap. Long-block phase randomization
+preserves fixed-test limits, but its square-function lower bound remains
+unproved and would initially give only a positive component. No argument
+makes an ergodic component of a quantum limit separately a quantum limit.
+
+\section{The boundary and long-time continuation}
+\label{road:continuation-Nov11}
+
+Notes~18--22 leave three bridges open: boundary regularity, a physical
+trace estimate, and measurement estimates on one common boundary state.
+The constructions below connect them without identifying their hypotheses.
+
+\subsection{The actual boundary state and its regularity target}
+
+For probability-area-normalized $u$ with principal parameter
+$\lambda=\sqrt{E-1/4}$, put
+\[
+ b_{\lambda,u}=\sqrt\lambda(D_\theta^2+\lambda^2)^{-1/2}T_u,
+ \qquad D_\theta=-i\partial_\theta.
+\]
+\href{run:../research/representation-and-horocycles/20-forward-quantization-and-magnetic-reconstruction.tex}{Note~20,
+``A positive boundary regularization of the exact state''} proves upper
+and positive lower $L^2$ mass bounds, an $O(A^{-1})$ frequency tail past
+$A\lambda$, and identification of its semiclassical measure with the
+weighted current $\mathcal B\mu$. Frequency tightness rules out an extra
+measure on the endpoint diagonal; all identities concern fixed tests.
+
+The principal sufficient target is that the positive zeroth Fourier row
+of $\mathcal B\mu$ belong to every $H^{-\epsilon}(\mathbb T)$.
+Its shorter proof uses reality to turn one-sided Fourier control into
+full Bessel-energy control, which excludes dominated low-entropy endpoint
+measures. The signed-row and mixed-quadrant machinery is unnecessary for
+this positive-row criterion. A surface-dependent finite number of nonzero
+rows is another sufficient family. Note~18, ``Fixed quantum tests for the row criteria'', realizes
+these rows by fixed smooth symbols and states the exact whole-eigenspace
+bounds: fix the Fourier cutoff, take the high-energy limit, and require
+bounds independent of the cutoff afterwards. No growing-cutoff estimate
+is asserted. Bounded individual matrix elements do not make the weighted
+row sum converge.
+
+Uniform integrability of $|b_{\lambda,u}|^2$, uniformly over the high
+eigenspaces, is a stronger sufficient target. In particular, the uniform
+$L\log L$ bound in Note~18, ``A stronger boundary-integrability criterion'', would suffice. It is not equivalent to QUE.
+Note~18, ``Circle averaging and two-point limits'', records the
+normalization and coherent two-point losses that ordinary circle or
+horocycle averaging leaves open.
+Boundary square sums and exact Knapp--Stein reality permit atomic energies
+in the explicit nonautomorphic model of Note~22; lattice covariance must
+enter any stronger conclusion. The infinite-mass invisible-cone current
+of Note~18 likewise shows why a purely local inverse argument is insufficient.
+
+\subsection{A trace bound sufficient for scalar QUE}
+
+For centered real $f$, let $P=\sqrt\Delta$, $Q_R=\mathbf1_{[R,2R]}(P)$,
+$N_R=\rank Q_R\asymp R^2$. With the strip logarithmic trace
+$\Phi_R(s,T)$ defined in
+\href{run:../research/spectral-methods/19-exact-spectral-amplification.tex}{Note~19,
+``Whole-eigenspace traces and sufficient pressure estimates''},
+\[
+ \sup_{\substack{Pu=ru,\ r\in[R,2R]\\\norm u_2=1}}
+       \inner{fu}{u}
+ \le\frac{\log N_R+\Phi_R(s,T)}{sT}.
+\]
+Writing $\mathcal F_f(c,s)=\limsup_{R\to\infty}
+\Phi_R(s,c\log R)/(c\log R)$, the sufficient unresolved target is
+\[
+ \limsup_{s\downarrow0}\limsup_{c\to\infty}
+       \mathcal F_f(c,s)/s\le0
+ \qquad\text{for every centered real }f\text{ and }-f.
+\]
+The high-frequency limit comes first. The unpinched target also controls
+quasimodes of width $o(1/\log r)$ and is stronger than exact QUE.
+The statewise exact-return variant has a different scope and cannot be
+replaced by a combined corrected trace without an additional argument.
+
+Strong and weak-coupling averaging retain the unknown period $\mu(f)$.
+The quadratic response is a gap variance, but all fixed response orders
+can miss one rare exact state; this is Note~19's commuting matrix model.
+The full return correction removes off-energy variance and cancels local
+harmonic Taylor terms in a simple eigenspace, while nonlocal zeros remain.
+Close-energy, bounded-filter, and exact-state-preserving-channel models
+identify distinct failed inferences; none supplies a geometric trace bound.
+The Ruelle route in Notes~05 and 19 retains the same scalar eigenspace
+block in its first variation and nearby same-band frequencies in its
+second variation. Pressure and finite-matrix models explain why averaged
+quadratic control does not bound every exact slope.
+
+\subsection{Why forward reconstruction has not supplied that bound}
+
+Note~20, ``Forward WKB at every fixed logarithmic time'', constructs a
+finite forward approximation at any prescribed multiple of $\log r$.
+Its sharp angular reconstruction bound justifies the leading
+imaginary-coupling amplitude for $t\le c\log r$, $c<2$, but the resulting
+trace bound retains a positive exponential loss. The reconstruction map
+is not closable on $L^2(SM)$; its formal differential intertwining does not
+permit Hilbert-space spectral calculus through that map.
+
+Diagonal magnetic ensembles and whole-subspace polarization do not
+control the coherent neutral cross terms. The latter needs charges
+beyond $r^2$, outside the controlled leading-amplitude regime; individual
+ascension has a different threshold. Any positive reconstruction estimate
+must exploit the amplitudes generated by one fixed base observable and
+its exact cocycle identities, keep significant finite corrections, and
+control the actual automorphic coefficient map. The local and finite-array
+counterexamples do not retain all of that structure.
+
+\href{run:../research/representation-and-horocycles/04-magnetic-ascension.tex}{Note~04,
+``Uniform approximation at every ascension height''} already closes the
+separate discrete-to-continuous comparison gap. The known magnetic QUE
+rate still fails to beat the decaying response; principal-series zeros
+also prevent unrestricted division. Finite ascension is invertible,
+whereas infinite ascension forgets every geodesic-invariant input.
+Neither magnetic limit alone proves scalar decay.
+
+\subsection{Positive boundary averages and information}
+
+\href{run:../research/representation-and-horocycles/22-positive-boundary-operators.tex}{Note~22,
+``A conditional pressure implication with all losses displayed''} gives
+a different proposed bridge to scalar QUE. Weighted rapid decay supplies
+an upper bound; the coefficient moment, eigenstate-sensitive lower trace,
+rank, and capture estimates must all hold on the same state. Frequency
+powers must contribute a loss sublinear in the logarithmic time multiple
+$c$. One-polarization traces are phase blind, and the paired-return
+selection loses its favorable normalization.
+
+Exact regularized covariance under a fixed lattice element gives the
+usual current covariance. Comparing conjugated operators uniformly costs
+$e^{\alpha L}$ for regularizer order $-\alpha$, $\alpha>1/2$;
+approaching $\alpha=1/2$ instead forces frequency escape and exponential
+cutoff growth. These obstructions leave state-specific interference
+estimates open; the successful upper bound does not imply a lower trace.
+
+For the information route,
+\href{run:../research/entropy-and-observability/21-boundary-uncertainty-and-information.tex}{Note~21,
+``Semiclassical exponents''} requires effects on one common state with
+\[
+ \sum_i p_i\alpha_i>\kappa,
+ \qquad\operatorname{TC}=o(\log(1/h)),
+\]
+where $h^{-\kappa}$ is the register dimension, $p_i$ the limiting
+successes, and $\alpha_i$ the actual averaged-effect exponents.
+Note~20 supplies a common Fourier register of dimension
+$\lambda^{1+o(1)}$ and trace-norm approximation error $o(1)$.
+It does not supply the effects, averaged contraction, simultaneous
+successes, or total-correlation estimates. Changes of parameter law must
+retain their normalization costs. Lattice and Knapp--Stein conjugations
+preserve or exchange the same two endpoint foliations; they do not create
+extra transverse foliations. Qualitative dimension gives no concentration
+rate at scale $\lambda^{-1}$. Entropy balance, small mutual information,
+and even independent equal-exponent factors need not have balanced conic
+Fourier energy; Note~21 keeps the countermodels and its separate stationary
+synchronization model.
+
+\section{Restrictions compatible with a scalar bias}\label{road:restrictions}
+
+\subsection{Entropy, spectral mass, and Ward models}
+\label{road:new-constraints}
+
+\href{run:../research/entropy-and-observability/12-entropy-distribution.tex}{Note~12,
+``What the conclusion does and does not imply''} records a component-tail
+inequality and an entropy lower bound $14/27$ for an ergodic quantum limit.
+It gives neither maximal entropy nor that bound on every component of an
+arbitrary limit, and does not exclude a Liouville-plus-scar mixture.
+\href{run:../research/entropy-and-observability/13-analytic-observability.tex}{Note~13}
+gives entropy preservation by the full analytic time signal and positive
+absolutely continuous classical Koopman spectral mass. Such mass does not
+remove a zero atom. Finite-energy quantum gap laws remain discrete, and
+their fixed-window widths and thresholds keep the stated order of limits.
+
+\href{run:../research/models-and-obstructions/14-exact-ward-models.tex}{Note~14}
+retains exact distributional Ward models for every invariant probability,
+including heat-positive base restrictions and an invariant tube correction.
+These models are not realized eigenstates or fully positive quantum states.
+Together with
+\href{run:../research/models-and-obstructions/05-dynamical-obstructions.tex}{Note~05}'s
+Gibbs, positive heat, and fixed-Gram models, they rule out completing QUE
+from weak invariance and leading positivity alone. Formal expansions,
+stationary quotient states, and fixed-time long averages likewise leave
+realization or growing coherent sums uncontrolled. Resonance and boundary
+averaging approaches still need the stated function-space membership and
+singular-pairing estimates.
+
+For the forward Ward functional, Note~14 also computes the exact
+nonnegative quartic obstruction to the full moving Green target,
+which therefore cannot be $o(h)$. Fixed scalar cutoffs retain a different, equivalent scalar-decay target;
+base positivity does not identify the two tests.
+
+\subsection{Fourth-moment restrictions}\label{road:secondary}
+
+\href{run:../research/scalar-methods/07-fourth-moments.tex}{Note~07}
+maintains the complete universal quartic law, its fixed-spin proof, the
+unconditional strict gap above $3/(2V)$, and the real Liouville lower value
+$3/V$. That proof fixes spin before taking high energy; the latter conclusion
+has a Liouville hypothesis and does not extend the real Gaussian claim to
+complex eigenfunctions. The collision penalty and the conditional
+Note-12-based numerical improvement retain their qualifications.
+Open questions are upper bounds, attainment, and stronger restrictions on
+non-Liouville collision mass. The smooth-surface saturation-to-flatness
+extension remains conditional on its weighted product-tail hypothesis.
+Neither lower bounds nor the full quartic law force the missing scalar decay.
+The subsequent critical-spin recurrence and coupled holomorphic positivity
+are also recorded in Note~07; their full-spectrum limiting use requires
+new weighted tail and seed estimates.
+
+The edge-free models in Note~07 still permit a biased diffuse marginal.
+Small beam insertions produce fixed fourth-moment excess at residual
+$o(h/|\log h|)$ without changing the quantum limit; exact projection
+removes that excess.
+
+\section{The exact counterexample problem}\label{road:counterexamples}
+
+The proposed mixtures $(1-t)L+t\nu_\gamma^{\mathrm e}$,
+$0<t\le1/2$, satisfy the stated support and entropy restrictions;
+$\nu_\gamma^{\mathrm e}$ averages both orientations of a closed geodesic.
+They are candidates, not constructed quantum limits. The precise target
+is scar retention after projecting a logarithmic quasimode onto one
+\emph{exact eigenspace} on one \emph{fixed} hyperbolic surface.
+\href{run:../research/models-and-obstructions/05-dynamical-obstructions.tex}{Note~05,
+``Projection onto one exact eigenspace''} separates sufficient norm
+closeness from merely nonzero projection mass. Simple spectrum gives no
+quantitative gap separation; repeated eigenvalues allow biased exact
+superpositions only if a scalar block norm persists. Multiplicity alone
+does not establish that persistence.
+
+Note~19 treats exact projection and its multiplicity-safe Feshbach
+formula, seed normalization, and global-return obstruction. Its conditional
+construction gives positive exact geodesic mass if some fixed-width
+frequency windows on one fixed surface contain only $O(\log R)$ distinct
+eigenfrequencies along a sequence. No such surface is exhibited. QUE
+therefore requires that distinct count divided by $\log R$ tend to
+infinity in every fixed-width window. Thin-neck and bounded-symmetry
+shortcuts retain separate obstructions.
+
+Note~22 studies the corresponding boundary defect: the supercritical
+regularized gap is comparable to squared distinct Laplace spacing,
+whereas critical-log regularization has essential zero spectrum.
+Centered resolvents recover exact-kernel compressions at fixed parameters.
+Full-group approximate orbital states disprove the proposed uniform
+positive-width vanishing estimate; they remain different from exact
+automorphic eigenstates.
+
+Scarred exact states of an arbitrarily small compact perturbation,
+even one in every Schatten class, have different operator identities:
+the construction preserves fixed-time quotient dynamics but not Laplace
+differential locality, and is not shown smoothing. No Laplace counterexample
+on a fixed compact hyperbolic surface is obtained.
+
+\paragraph{Continuing the map.}\label{road:coverage}\label{road:safeguards}
+A proposed improvement must identify which displayed missing estimate it
+proves, retain full-eigenspace quantifiers and the stated order of limits,
+and control discarded tails, distributional products, and growing-parameter
+constants. High--high--fixed degeneration differs from three comparable
+frequencies. The useful test is whether the estimate excludes a fixed
+scalar bias rather than another model already compatible with one.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

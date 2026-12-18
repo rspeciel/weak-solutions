@@ -1,0 +1,1895 @@
+\documentclass[11pt]{article}
+\input{../../support/continuation_preamble.tex}
+\title{Note 19: Exact spectral amplification and long-time averaging}
+\author{}
+\date{11 November 2026}
+\begin{document}
+% Preserve the numbering of the original bibliography.
+\nocite{Handoff2026,Zworski,Brooks2013,EN2017,Han2026,BCLS2015,
+AN2007local,Bonthonneau2017local}
+\maketitle
+
+\begin{abstract}
+Exact subharmonic strip inequalities give whole-eigenspace trace-growth
+targets sufficient for QUE, with the high-frequency limit taken first.
+The main criterion is stated before the strip proof. Strong averaging
+and exact response identities clarify what these targets require;
+rare-state and coherent-cluster models show why averaged or fixed-order
+control does not suffice. A separate exact-projection analysis gives a
+conditional counterexample criterion in terms of distinct frequencies
+and identifies the global return missing from local hyperbolic models.
+Neither the geometric trace bound nor an exceptional exact Laplace
+eigenfunction is obtained.
+\end{abstract}
+\QUEContinuationContext
+\tableofcontents
+\clearpage
+
+\section{Scope, conventions, and the status of the argument}
+\label{sp:scope}
+
+The proved statements are operator inequalities, averaging lemmas, and
+countermodels to proposed intermediate implications. The pressure estimates
+are unproved sufficient conditions for QUE. No arithmetic hypothesis, spectral simplicity, or preferred
+eigenbasis is imposed on the intended geometric conclusion.
+
+Let $M$ be a fixed closed connected surface of curvature $-1$, let
+$dA$ be probability area, and let $L$ be Liouville probability on
+$Y=SM$. Write
+\[
+ \Delta=-\operatorname{div}\nabla,\qquad P=\sqrt\Delta,\qquad
+ Pu=ru,\qquad \norm u_{L^2(dA)}=1.
+\]
+Thus $r=\sqrt E$ for $\Delta u=Eu$; it is not the shifted
+principal-series parameter $\sqrt{E-1/4}$. Inner products are linear in
+their first argument. The notation $\mathsf P_\omega$ always denotes the
+whole $\omega$-eigenspace of $P$.
+
+The multiplier $F=M_f$ is bounded and selfadjoint when
+$f\in C^\infty(M;\R)$. Several results below hold for any bounded
+selfadjoint $F$ on a Hilbert space. We write $M_F=\norm F$.
+For $T\ge0$ and $z\in\C$, set
+\begin{equation}\label{sp:Vdef}
+ V_z(T)=\exp\bigl(T(\iu P+zF)\bigr).
+\end{equation}
+This is the bounded-perturbation group on $L^2$. Its dependence on $z$ is
+entire in operator norm for fixed $T$, and
+\begin{equation}\label{sp:Vbound}
+ e^{-T|\operatorname{Re}z|M_F}\norm w
+ \le \norm{V_z(T)w}
+ \le e^{T|\operatorname{Re}z|M_F}\norm w.
+\end{equation}
+The lower bound follows from the corresponding upper bound for the
+inverse group.
+
+The semiclassical arguments use only fixed-time Egorov and the standard
+product calculus, as in \cite{Zworski}. The much longer forward
+propagation result of \cite{Han2026} motivates the trace target, but is
+not an input into the exact inequalities or the all-time averaging lemma
+proved here. In particular, no two-sided logarithmic-time Egorov
+statement is silently assumed.
+
+\section{Whole-eigenspace traces and sufficient pressure estimates}
+\label{sp:trace}
+
+Define the probability density
+\begin{equation}\label{sp:beta}
+ \beta(v)=\frac{\pi}{2(\cosh(\pi v)+1)}
+         =\frac{\pi}{4\cosh^2(\pi v/2)},\qquad
+ \int_\R\beta(v)\dd v=1.
+\end{equation}
+
+The main reduction is \eqref{sp:master}, and the sufficient geometric
+estimate is Target~\ref{sp:qualitative-target}. The strip argument and
+its quasimode error are proved in Appendix~\ref{sp:amplifier}.
+
+\subsection{Pinching only the observable}
+
+Let
+\[
+ Q_R=\one_{[R,2R]}(P),\qquad
+ N_R=\rank Q_R.
+\]
+On a closed surface, Weyl's law gives
+$N_R\asymp R^2$ and $\log N_R/\log R\to2$.
+On the finite-dimensional space $\Ran Q_R$, define
+\begin{equation}\label{sp:DR}
+ D_R=\sum_{\omega\in[R,2R]\cap\spec P}
+       \mathsf P_\omega F\mathsf P_\omega.
+\end{equation}
+Each summand is the full exact eigenspace compression.
+
+\begin{proposition}[Exponentiated pinching estimate]
+\label{sp:pinching-trace}
+For every $s,T>0$,
+\begin{equation}\label{sp:trace-ineq}
+ \log\Tr_{\Ran Q_R}e^{sTD_R}
+ \le
+ \int_\R\beta(v)
+ \log\norm{
+ V_{\frac{s}{2}(1+\iu v)}(T)Q_R
+ }_{\HS}^2\dd v.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose an orthonormal basis $u_j$ which diagonalizes each block
+$\mathsf P_\omega F\mathsf P_\omega$. Every $u_j$ remains an exact
+eigenvector of $P$. Write $b_j=\inner{Fu_j}{u_j}$.
+Proposition~\ref{sp:exact-amplifier} gives
+\[
+ sTb_j\le\int\beta(v)\log q_j(v)\dd v,\qquad
+ q_j(v)=\norm{V_{\frac{s}{2}(1+\iu v)}(T)u_j}^2.
+\]
+Convexity of $(x_j)\mapsto\log\sum_j e^{x_j}$ implies
+\[
+ \log\sum_j e^{sTb_j}
+ \le
+ \int\beta(v)\log\sum_jq_j(v)\dd v.
+\]
+The two sums are the trace and the Hilbert--Schmidt norm in
+\eqref{sp:trace-ineq}.
+\end{proof}
+
+Define the normalized trace growth
+\begin{equation}\label{sp:Phi}
+ \Phi_R(s,T)=
+ \int_\R\beta(v)\log\left[
+ \frac1{N_R}
+ \norm{V_{\frac{s}{2}(1+\iu v)}(T)Q_R}_{\HS}^2
+ \right]\dd v.
+\end{equation}
+The elementary energy estimate gives
+\begin{equation}\label{sp:Phi-domination}
+ |\Phi_R(s,T)|\le sTM_F.
+\end{equation}
+The analogous pointwise bound on the integrand is uniform in $v$;
+therefore the strip tails do not obstruct dominated convergence.
+
+Let
+\[
+ b_R(F)=\sup_{\substack{Pu=ru,\ r\in[R,2R]\\\norm u=1}}
+ \inner{Fu}{u}.
+\]
+The maximum is over every unit vector in every eigenspace. Either
+Proposition~\ref{sp:exact-amplifier} applied to a maximizing vector or
+\eqref{sp:trace-ineq} gives
+\begin{equation}\label{sp:master}
+ \boxed{
+ b_R(F)\le\frac{\log N_R+\Phi_R(s,T)}{sT}.
+ }
+\end{equation}
+
+\subsection{Three precise sufficient targets}
+
+For a fixed centered real $f\in C^\infty(M)$, write
+\[
+ {\cal F}_f(c,s)=
+ \limsup_{R\to\infty}
+ \frac{\Phi_R(s,c\log R)}{c\log R}.
+\]
+The high-frequency limit is taken with $c,s$ fixed. Define
+$b_\infty(f)=\limsup_{R\to\infty}b_R(M_f)$. Then
+\begin{equation}\label{sp:lim-master}
+ b_\infty(f)\le\frac2{sc}+\frac{{\cal F}_f(c,s)}s.
+\end{equation}
+
+\begin{target}[Pressure bound at every fixed logarithmic multiple]
+\label{sp:pressure-target}
+Prove that there exist $s_0>0$ and a function
+$\Lambda_f(s)=o(s)$ as $s\downarrow0$ such that
+\[
+ {\cal F}_f(c,s)\le\Lambda_f(s)
+ \qquad(c>0,\ 0<s<s_0).
+\]
+The same assertion is required for $-f$.
+\end{target}
+
+The classical candidate is
+\[
+ \Lambda_f(s)=\mathcal P(sf\circ\pi)-1=O_f(s^2),
+\]
+where $\mathcal P(0)=1$ and $L(f)=0$; the quadratic expansion follows
+from pressure analyticity and its first-derivative formula
+\cite[Proposition~3.9]{BCLS2015}. This expression is a candidate
+upper bound; no equality or domination by classical pressure has been
+proved for \eqref{sp:Phi}.
+
+\begin{corollary}[Consequence of the target]\label{sp:target-QUE}
+If Target~\ref{sp:pressure-target} holds for every centered real smooth
+base function and its negative, then scalar QUE holds for arbitrary
+exact eigenvectors. The uniform-projection rigidity input in the handoff
+then implies full phase-space QUE.
+\end{corollary}
+
+\begin{proof}
+First let $c\to\infty$ in \eqref{sp:lim-master}, keeping $s$ fixed, and
+then let $s\downarrow0$. This gives $b_\infty(f)\le0$.
+Apply the same argument to $-f$. Scalar convergence follows for every
+eigenfunction sequence, and the accepted projection-rigidity theorem
+identifies every invariant semiclassical limit with $L$.
+\end{proof}
+
+Two weaker formulations are useful because they display the
+quantifiers.
+
+\begin{target}[Sublinear loss in the time multiple]
+\label{sp:sublinear-target}
+Suppose $A(c)\ge1$, $A(c)=o(c)$, and
+\[
+ {\cal F}_f(c,s)\le C_fA(c)s^2
+ \qquad(0<s\le s_0(c)).
+\]
+Require, in addition, that the admissible coupling window contains
+$s_c=(cA(c))^{-1/2}$ for all sufficiently large $c$, or more generally
+contains a sequence with
+\[
+ cs_c\to\infty,\qquad A(c)s_c\to0.
+\]
+\end{target}
+
+Under this target,
+\[
+ b_\infty(f)\le
+ (2+C_f)\sqrt{\frac{A(c)}c}\longrightarrow0.
+\]
+The condition on the coupling window cannot be omitted.
+
+\begin{target}[Qualitative small-coupling target]
+\label{sp:qualitative-target}
+For $f$ and $-f$, prove
+\begin{equation}\label{sp:qualitative}
+ \limsup_{s\downarrow0}\limsup_{c\to\infty}
+       \frac{{\cal F}_f(c,s)}s\le0.
+\end{equation}
+\end{target}
+
+Equation~\eqref{sp:qualitative} alone implies the same conclusion by
+\eqref{sp:lim-master}. No polynomial magnetic QUE rate is logically
+needed if one can connect the trace growth to a qualitative
+small-coupling estimate. Such a connection remains unproved.
+
+\subsection{The target also controls narrower-than-logarithmic quasimodes}
+
+\begin{proposition}\label{sp:quasimode-target}
+Assume any of the preceding sufficient trace targets for every centered
+base function. Then scalar equidistribution also holds for normalized
+quasimodes
+\[
+ \norm{(P-r_j)u_j}=\delta_j,\qquad
+ r_j\to\infty,\qquad \delta_j\log r_j\to0.
+\]
+\end{proposition}
+
+\begin{proof}
+First assume $u_j\in\Ran Q_{R_j}$ with
+$r_j\asymp R_j$. The Hilbert--Schmidt bound and
+\eqref{sp:quasimode-amp} give
+\[
+ \inner{Fu_j}{u_j}
+ \le
+ \frac{\log N_{R_j}+\Phi_{R_j}(s,T)}{sT}
+ +M_FT\delta_j.
+\]
+For $T=c\log R_j$ and fixed $c$, the last term tends to zero. The same
+successive limits in $c,s$ finish the proof.
+
+For a general quasimode take $R_j=2r_j/3$, so $r_j$ stays a fixed
+relative distance from both boundaries of $[R_j,2R_j]$. The spectral
+theorem gives
+\[
+ \norm{(I-Q_{R_j})u_j}\le C\delta_j/r_j.
+\]
+The normalized vector
+$\widetilde u_j=Q_{R_j}u_j/\norm{Q_{R_j}u_j}$ has residual at most
+$\delta_j/\norm{Q_{R_j}u_j}$ and differs from $u_j$ by
+$O(\delta_j/r_j)$. Apply the preceding argument to $\widetilde u_j$.
+No comparison of long positively damped trajectories is used.
+\end{proof}
+
+This consequence is stronger than exact QUE. It is consistent with the
+known scarred quasimodes at a fixed nonzero logarithmic width
+\cite{Brooks2013,EN2017}: for $\delta_j\asymp1/\log r_j$, the error
+$T\delta_j$ does not disappear when $T=c\log r_j$. The present trace
+target should not be described as merely an equivalent reformulation of
+exact QUE.
+
+\subsection{Why a low-pass or thermal trace is the wrong target}
+
+\begin{proposition}[Retained low eigenvectors obstruct the same bound]
+\label{sp:lowpass}
+Let $W_R$ commute with $P$, suppose
+$N_R'=\norm{W_R}_{\HS}^2\asymp R^2$, and suppose that a fixed normalized
+eigenvector $u_*$ satisfies $W_Ru_*=w_Ru_*$ with
+$\liminf_R|w_R|>0$. If $\inner{Fu_*}{u_*}=b_*>0$, then the analogue
+of \eqref{sp:Phi} using $W_R$ satisfies
+\[
+ \liminf_{R\to\infty}\frac{\Phi_R^{\,W}(s,c\log R)}{c\log R}
+ \ge sb_*-\frac2c.
+\]
+Consequently an all-$c$ upper bound $o(s)$ is false for this family.
+\end{proposition}
+
+\begin{proof}
+Complete $u_*$ to an eigenbasis. Positivity of the Hilbert--Schmidt sum
+gives
+$\norm{V_z(T)W_R}_{\HS}^2\ge
+|w_R|^2\norm{V_z(T)u_*}^2$. Integrate its logarithm and use
+\eqref{sp:exact-amp}. Division by $T=c\log R$ proves the claim.
+\end{proof}
+
+For a concrete centered scalar $f$, choose a real nonconstant eigenvector
+$u_*$ normalized in probability area and take $f=|u_*|^2-1$.
+Then $b_*=\int|u_*|^4\,dA-1>0$. Both
+$W_R=\one_{[0,R]}(P)$ and $W_R=e^{-P^2/R^2}$ retain this eigenvector.
+Thus the obstruction occurs on the actual surface, not only in a
+matrix model. The dyadic input band in \eqref{sp:Phi} is essential.
+
+\subsection{Why elementary block stitching loses the needed scale}
+
+For a finite-dimensional operator $A$, Schatten H\"older gives
+\[
+ \norm{A^n}_{\HS}^2\le\Tr (A^*A)^n.
+\]
+If a short-block classical comparison assigns the squared singular
+values the weight $e^{sI_\tau f}$, the right side involves the stronger
+coupling $ns$. A quadratic pressure estimate on a block therefore
+produces a cost of order
+\[
+ \frac{\tau\,O((ns)^2)}{n\tau}=O(ns^2)
+\]
+per unit of total time. With blocks of one fixed admissible logarithmic
+length and total length $c\log R$, one has $n\asymp c$. This produces
+$A(c)\asymp c$, which does not meet Target~\ref{sp:sublinear-target}.
+Moreover the allowable small-coupling range contracts to $ns\lesssim1$.
+This computation identifies the loss in this elementary stitching
+argument; it is not a theorem excluding a sharper composition estimate.
+Spectral-band leakage must also be controlled in any actual application
+to $V_z(T)Q_R$.
+
+\section{Quadratic response and the exceptional-state obstruction}
+\label{sp:response}
+
+Put $\rho_R=Q_R/N_R$, $\bar b_R=\Tr(\rho_RF)$, and
+\[
+ F_t=e^{-\iu tP}Fe^{\iu tP},\qquad
+ K_T=\int_0^T F_t\dd t,\qquad
+ J_T=\int_{0<t_2<t_1<T}F_{t_1}F_{t_2}\dd t_1\dd t_2.
+\]
+The integrals are strong operator integrals of uniformly bounded
+operators. In particular $K_T^*=K_T$ and $J_T+J_T^*=K_T^2$.
+
+\begin{proposition}[Exact averaged response]\label{sp:response-identity}
+For every fixed $R,T$, the unpinched function \eqref{sp:Phi} is smooth
+in real $s$ near zero, and
+\begin{align}
+ \partial_s\Phi_R(0,T)&=T\bar b_R,\label{sp:first-response}\\
+ \partial_s^2\Phi_R(0,T)
+ &=\Tr(\rho_RK_T^2)-T^2\bar b_R^2\ge0.
+ \label{sp:second-response}
+\end{align}
+If
+\[
+ \nu_{F,\rho_R}
+ =\frac1{N_R}\sum_{j:\,r_j\in[R,2R]}\sum_\omega
+       \norm{\mathsf P_\omega Fu_j}^2\delta_{\omega-r_j},
+\]
+where $(u_j)$ is any orthonormal eigenbasis in the band, then
+\begin{equation}\label{sp:response-gaps}
+ \partial_s^2\Phi_R(0,T)
+ =T^2\left[
+ \int_\R \left(\frac{\sin(T\tau/2)}{T\tau/2}\right)^2
+                 \dd\nu_{F,\rho_R}(\tau)-\bar b_R^2\right].
+\end{equation}
+The ratio at $\tau=0$ is interpreted as one. All multiplicity blocks
+are included.
+\end{proposition}
+
+\begin{proof}
+The interaction-picture expansion is
+\[
+ e^{-\iu TP}V_z(T)=I+zK_T+z^2J_T+O_{T,F}(|z|^3).
+\]
+For $z=s(1+\iu v)/2$, let
+$q(s,v)=\Tr(\rho_RV_z(T)^*V_z(T))$. Stationarity of $\rho_R$ gives
+$q(0,v)=1$ and $q_s(0,v)=T\bar b_R$. If
+$j_T=\Tr(\rho_RJ_T)$, expansion of the squared norm gives
+\[
+ q_{ss}(0,v)=2\Re j_T-2v\Im j_T,
+ \qquad 2\Re j_T=\Tr(\rho_RK_T^2).
+\]
+The terms quadratic in $v$ cancel before integration. Evenness and
+normalization of $\beta$ prove \eqref{sp:first-response}--\eqref{sp:second-response}
+after differentiating the logarithm. The variance is nonnegative by
+Cauchy--Schwarz for the state $\rho_R$.
+
+Here differentiation under the integral is justified, not formal.
+For $|s|\le s_0$, \eqref{sp:Vbound} bounds $q$ above and away from zero
+independently of $v$. Duhamel bounds its $k$th $s$ derivative by
+$C_{k,T,F,s_0}(1+|v|)^k$. The same holds for the derivatives of
+$\log q$, and $\beta$ has exponential tails.
+Finally, on each exact input, the spectral theorem gives
+$\norm{K_Tu_j}^2=T^2\int\operatorname{sinc}^2(T\tau/2)
+\dd\nu_{F,u_j}(\tau)$. Averaging proves \eqref{sp:response-gaps}.
+\end{proof}
+
+At each fixed $T$, the local Weyl law and fixed-time Egorov identify
+the high-energy limit of \eqref{sp:second-response} with the classical
+variance of $\int_0^T f\circ G_t\dd t$. This statement does not
+justify substituting an arbitrary growing $T$.
+
+Even a short logarithmic-time bound
+$\Tr\rho_R(K_T/T-\bar b_R)^2=O(1/\log R)$, when available, is not
+enough to give the desired all-$c$ quadratic growth. Extending such a
+bound to $T=c\log R$ by contraction gives only
+$\partial_s^2\Phi_R(0,T)/T=O(c)$. For example, when $T=nL$,
+the scalar time-average multiplier satisfies
+\[
+ M_T(H)=\frac1n\sum_{k=0}^{n-1}e^{-\iu kLH}M_L(H),
+ \qquad \norm{M_T(H)w}\le\norm{M_L(H)w}.
+\]
+Thus a variance bound $O(1/L)$ at $L\asymp\log R$ yields only
+$O(T/L)$ after the normalization in \eqref{sp:second-response}.
+This is the same linear loss as elementary block stitching.
+
+\begin{proposition}[All fixed response orders can miss one exact state]
+\label{sp:rare-state-model}
+There are commuting selfadjoint matrices $P_R,F_R$ with $P_R$ simple,
+$N_R\asymp R^2$, and $\norm{F_R}\le b$, such that $\bar b_R=0$ and,
+for every fixed integer $k\ge2$ and $c>0$,
+\begin{equation}\label{sp:fixed-responses-vanish}
+ \frac{\partial_s^k\Phi_R(0,c\log R)}{c\log R}\longrightarrow0,
+\end{equation}
+whereas for every fixed $s,c>0$,
+\begin{equation}\label{sp:rare-pressure}
+ \lim_{R\to\infty}\frac{\Phi_R(s,c\log R)}{c\log R}
+ =\max\{0,sb-2/c\}.
+\end{equation}
+The effect does not require anomalously close energy spacings.
+\end{proposition}
+
+\begin{proof}
+Take $N=N_R\ge2$ equally spaced distinct frequencies in $[R,2R]$
+and, in their eigenbasis, set
+\[
+ F_R=\diag\left(b,-\frac b{N-1},\ldots,-\frac b{N-1}\right).
+\]
+Commutation makes the strip integral independent of $v$ and gives
+\begin{equation}\label{sp:rare-partition}
+ \Phi_R(s,T)=\log\left[
+  N^{-1}e^{sbT}+(1-N^{-1})e^{-sbT/(N-1)}\right].
+\end{equation}
+Every fixed centered moment of order at least two of this empirical
+distribution is $O_k(b^k/N)$. The moment--cumulant polynomial therefore
+gives $\partial_s^k\Phi_R(0,T)=O_k(T^kb^k/N)$, proving
+\eqref{sp:fixed-responses-vanish}. The logarithm of a sum of two
+positive exponentials differs from their larger exponent by at most
+$\log2$. Division by $T=c\log R$ proves \eqref{sp:rare-pressure}.
+\end{proof}
+
+This is an abstract countermodel to a proposed inference, not a
+geometric multiplication operator or a counterexample to QUE.
+Its nearest complex zeros are
+\[
+ s_k=\frac{N-1}{bTN}
+       \bigl(\log(N-1)+(2k+1)\pi\iu\bigr),\qquad k\in\Z.
+\]
+Their real parts tend to $2/(bc)$ at fixed $c$, then to zero as
+$c\to\infty$. Thus neither all fixed response orders nor a
+zero-free neighborhood whose radius shrinks with $c$ supplies the
+needed exponential-moment bound. The obstruction here is a rare
+exact state, independently of the coherent close-cluster obstruction
+in Section~\ref{sp:cluster-model}.
+
+\begin{target}[Uniform response on a coupling interval]
+\label{sp:tilted-response-target}
+For every centered real $f$, find $s_0,C_f>0$, independent of $c$, such
+that for every fixed $c>0$,
+\[
+ \limsup_{R\to\infty}\sup_{0\le s\le s_0}
+ \frac{\partial_s^2\Phi_R(s,c\log R)}{c\log R}\le C_f.
+\]
+\end{target}
+This is sufficient: Taylor's formula with integral remainder,
+\eqref{sp:first-response}, and $\bar b_R\to0$ give
+$\mathcal F_f(c,s)\le C_fs^2/2$. One then applies
+\eqref{sp:lim-master}. The target concerns the full, exponentially
+tilted response on an interval, not merely its value at zero. It is
+unproved; the calculation above identifies why the weaker target is
+insufficient.
+
+\section{Strong averaging for exact eigenvectors at arbitrary diverging times}
+\label{sp:strong-averaging}
+
+Let $u_h$ be a normalized exact eigenfunction sequence,
+$Pu_h=r_hu_h$, with semiclassical measure $\mu$. Let $A_h$ be a uniformly
+bounded order-zero family with fixed principal symbol $a$ and the usual
+fixed-time Egorov/product properties. Write
+\[
+ \overline A_{h,T}
+ =\frac1T\int_0^T e^{-\iu tP}A_he^{\iu tP}\dd t.
+\]
+Let $\mathcal I_\mu$ be the invariant sigma-algebra for geodesic flow on
+$(Y,\mu)$.
+
+\begin{theorem}[Strong averaging with no upper restriction on time]
+\label{sp:strong-theorem}
+For every $T_h\to\infty$ and every $b\in\C$,
+\begin{equation}\label{sp:strong-bound}
+ \limsup_{h\to0}
+ \norm{(\overline A_{h,T_h}-b)u_h}^2
+ \le
+ \norm{\mathbb E_\mu(a\mid\mathcal I_\mu)-b}_{L^2(\mu)}^2.
+\end{equation}
+In particular, if $\mu$ is ergodic and $b=\mu(a)$, the left side is zero.
+The same conclusion holds for averages over
+$[S_h,S_h+T_h]$, for arbitrary real shifts $S_h$.
+\end{theorem}
+
+\begin{proof}
+Set $H_h=P-r_h$ and
+\[
+ M_T(H_h)=\frac1T\int_0^T e^{-\iu tH_h}\dd t.
+\]
+Exact stationarity gives
+\[
+ (\overline A_{h,T}-b)u_h
+ =M_T(H_h)(A_h-b)u_h.
+\]
+For every unitary group and every $L,T>0$,
+\begin{equation}\label{sp:cesaro-product}
+ \norm{M_T M_L-M_T}\le\frac LT.
+\end{equation}
+Indeed, translating an interval of length $T$ by $s$ changes its
+normalized unitary integral by at most $2s/T$; averaging
+$0\le s\le L$ gives \eqref{sp:cesaro-product}.
+Since $\norm{M_T}\le1$,
+\[
+ \norm{M_{T_h}(A_h-b)u_h}
+ \le
+ \norm{M_L(A_h-b)u_h}
+ +\frac{L}{T_h}\norm{(A_h-b)u_h}.
+\]
+Now hold $L$ fixed. Fixed-time Egorov and the product calculus identify
+the limit of the squared first norm as
+\[
+ \left\|
+ \frac1L\int_0^L a\circ G_{-t}\dd t-b
+ \right\|_{L^2(\mu)}^2.
+\]
+After $h\to0$, let $L\to\infty$. The mean ergodic theorem on
+$L^2(\mu)$ proves \eqref{sp:strong-bound}.
+
+For shifted averages, the vector equals
+$e^{-\iu S_hH_h}M_{T_h}(A_h-b)u_h$. The prefactor is unitary and fixes
+$u_h$, so the norm is exactly the same.
+\end{proof}
+
+\begin{remark}[What this does not assert]
+The theorem is an operator averaging statement on the exact input
+sequence. It does not identify an arbitrarily long classical symbol
+with the quantum averaged operator. It does not establish QUE, since
+the number $\mu(a)$ remains unknown. No claim is made that ergodic
+components of a nonergodic quantum limit are themselves quantum limits.
+\end{remark}
+
+\begin{corollary}[Vanishing output in every shrinking central cluster]
+\label{sp:cluster-lemma}
+If $\mu$ is ergodic, then for every $\delta_h\downarrow0$,
+\begin{equation}\label{sp:cluster-vanish}
+ \norm{
+ \one_{\{|P-r_h|\le\delta_h\}}
+ (A_h-\mu(a))u_h}\longrightarrow0.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Take $T_h=\delta_h^{-1/2}$ when $\delta_h>0$. The scalar multiplier of
+$M_{T_h}$ is
+\[
+ m_{T_h}(\omega)
+ =e^{-\iu T_h\omega/2}
+   \frac{\sin(T_h\omega/2)}{T_h\omega/2}.
+\]
+It is bounded below in modulus by $1/2$ on
+$|\omega|\le\delta_h$ for small $h$. Hence the norm in
+\eqref{sp:cluster-vanish} is at most
+$2\norm{M_{T_h}(A_h-\mu(a))u_h}$, which tends to zero by
+Theorem~\ref{sp:strong-theorem}. Exact zero-width windows follow by
+domination by positive shrinking windows.
+\end{proof}
+
+The conclusion holds without a lower bound on the spectral gaps and
+without simplicity. It centers at $\mu(a)$, not at $L(a)$.
+
+\section{Nonlinear weak-coupling averaging}
+\label{sp:weak-coupling}
+
+\begin{theorem}[Long evolution with fixed total coupling]
+\label{sp:weak-coupling-theorem}
+Let $Pu_h=r_hu_h$, $\norm u_h=1$, and suppose the semiclassical limit
+$\mu$ is ergodic. Let $F_h$ be uniformly bounded selfadjoint order-zero
+operators with fixed real principal symbol $f$, and put $b=\mu(f)$.
+For every $T_h\to\infty$,
+\begin{equation}\label{sp:weak-coupling-limit}
+ e^{T_h[\iu(P-r_h)+(z/T_h)F_h]}u_h-e^{zb}u_h
+ \longrightarrow0
+\end{equation}
+in norm, locally uniformly for $z\in\C$.
+\end{theorem}
+
+\begin{proof}
+Write $H=P-r_h$, $T=T_h$, $F=F_h$ and
+$d=(F-b)u_h$. Duhamel's formula gives the exact error
+\begin{equation}\label{sp:weak-duhamel}
+ \frac zT\int_0^T
+ e^{(T-t)(\iu H+(z/T)F)}
+ e^{zbt/T}d\dd t.
+\end{equation}
+For $z$ in a fixed compact set, all propagators in this expression are
+bounded by a constant independent of $T,h$.
+
+Split
+\[
+ d=d_0+d_1,\qquad
+ d_0=\one_{\{|H|\le\delta_h\}}d,\qquad
+ d_1=Hv,\quad
+ v=H^{-1}\one_{\{|H|>\delta_h\}}d.
+\]
+By Corollary~\ref{sp:cluster-lemma}, $\norm{d_0}\to0$ for every
+$\delta_h\to0$, and $\norm v\le C/\delta_h$.
+The $d_0$ contribution to \eqref{sp:weak-duhamel} is
+$O_z(\norm{d_0})$.
+
+Let $B=\iu H+(z/T)F$. The identity
+\[
+ \frac{d}{dt}\left(e^{(T-t)B}e^{zbt/T}v\right)
+ =
+ e^{(T-t)B}e^{zbt/T}
+ \left(-\iu Hv+\frac zT(b-F)v\right)
+\]
+allows one integration by parts in the $d_1=Hv$ contribution.
+The two endpoint terms and the remaining integral, including the
+factor $z/T$ in \eqref{sp:weak-duhamel}, are bounded by
+$C_z\norm v/T$. Therefore
+\begin{equation}\label{sp:weak-coupling-error}
+ \norm{\text{error}}
+ \le C_z\left(
+ \norm{\one_{\{|H|\le\delta_h\}}(F-b)u_h}
+ +\frac1{T\delta_h}
+ \right).
+\end{equation}
+Choose $\delta_h=T_h^{-1/2}$. The constants are uniform on compact
+$z$-sets, proving the assertion.
+\end{proof}
+
+The result identifies the nonlinear evolution at fixed total coupling,
+but still yields $e^{z\mu(f)}$, not $e^{zL(f)}$. The exponentiation does
+not determine the unknown period. Also, fixed $z$ cannot amplify a
+single exceptional state past the dimension factor $N_R$: its logarithmic
+gain is only of order one. No assertion about $z=z_h\to\infty$ follows
+without rates in \eqref{sp:cluster-vanish}.
+
+\section{Projecting the damped evolution back to exact energies}
+\label{sp:pinched-return}
+
+\subsection{A valid strengthening for exact inputs}
+
+Define the energy pinching of the propagated operator by
+\[
+ {\cal C}_R(A)=
+ \sum_{\omega\in[R,2R]\cap\spec P}
+ \mathsf P_\omega A\mathsf P_\omega.
+\]
+It is a Hilbert--Schmidt contraction. In particular,
+$\norm{{\cal C}_R(V_z(T))}_{\HS}
+\le\norm{V_z(T)Q_R}_{\HS}$.
+
+\begin{proposition}[Exact-return trace inequality]
+\label{sp:return-trace}
+The trace inequality \eqref{sp:trace-ineq} remains valid with the
+right-hand Hilbert--Schmidt norm replaced by
+$\norm{{\cal C}_R(V_z(T))}_{\HS}$.
+\end{proposition}
+
+\begin{proof}
+For an exact input $Pu=ru$, put
+\[
+ w(z)=\mathsf P_r e^{T(\iu(P-r)+zF)}u.
+\]
+At $z=0$ this is $u$, while on the imaginary axis its norm is at most
+one. Its logarithmic norm is subharmonic, with
+$\partial_x\log\norm{w(0)}^2=2T\inner{Fu}{u}$.
+The nonpositive-boundary version of
+Lemma~\ref{sp:strip-lemma} gives the projected analogue of
+\eqref{sp:exact-amp}. Apply the same log-sum-exp argument in the basis
+diagonalizing \eqref{sp:DR}.
+\end{proof}
+
+One can therefore formulate each trace target using
+\[
+ \Phi_R^{\rm ret}(s,T)=
+ \int\beta(v)\log\left[
+ N_R^{-1}\norm{{\cal C}_R(
+ V_{\frac{s}{2}(1+\iu v)}(T))}_{\HS}^2\right]\dd v.
+\]
+This sufficient estimate is weaker than its unpinched counterpart.
+The quasimode extension proved above does not automatically apply to
+this exact-return variant.
+
+\subsection{The full boundary correction}
+
+There is more information in the strip than the preceding proof uses.
+Define
+\begin{equation}\label{sp:alpha}
+ \alpha(v)=\frac{\pi}{2(\cosh(\pi v)-1)}.
+\end{equation}
+If $g(z)=\log\norm{w(z)}^2$, then near $y=0$,
+$g(\iu y)=O(y^2)$, since $g(0)=0$ and the tangential derivative vanishes.
+Differentiating the left as well as the right harmonic measure gives
+\begin{equation}\label{sp:full-strip}
+ a\,\partial_xg(0)
+ \le
+ \int_\R\beta(v)g(a+\iu av)\dd v
+ +\int_\R\alpha(v)g(\iu av)\dd v.
+\end{equation}
+The apparent singularity of $\alpha$ at zero is canceled by the
+quadratic vanishing of the left boundary value. The assertion can be
+formulated through monotone truncation at isolated logarithmic
+singularities. In the finite-dimensional model below all relevant
+integrals are finite.
+
+The second integral is nonpositive. It cancels the off-energy quadratic
+response exactly, as shown below. It does not in general cancel the
+full positive growth introduced by coherent close clusters; the model
+in Section~\ref{sp:cluster-model} separates these assertions.
+
+\subsection{Integrability and local response despite return zeros}
+
+The projected vector can vanish away from zero. The following argument
+justifies the boundary integrals and the quadratic expansions without
+assuming a global zero-free strip.
+
+\begin{lemma}[Localization of a small-strip response]
+\label{sp:small-strip-localization}
+Suppose $w:\C\to\mathcal H$ is entire, $\norm{w(0)}=1$,
+$\norm{w(z)}\le e^{A|\Re z|}$, and $\norm{w(\iu y)}\le1$.
+Put $g=\log\norm w^2$. For every $a>0$, both integrals on the
+right of \eqref{sp:full-strip} are finite. As $a\downarrow0$,
+they have asymptotic expansions to every fixed order obtained by
+integrating the Taylor polynomial of $g$ at zero. Their portions with
+$|av|\ge\delta$, for sufficiently small fixed $\delta>0$, are
+$O_{w,\delta}(a^{-1}e^{-\pi\delta/a})$.
+This is a local asymptotic statement; its constants need not be uniform
+in a changing input state or time.
+\end{lemma}
+
+\begin{proof}
+First replace $g$ by
+\[
+ g_\epsilon(z)=\log\frac{\norm{w(z)}^2+\epsilon^2}{1+\epsilon^2}.
+\]
+This is the logarithmic norm of the holomorphic vector
+$(w,\epsilon)/\sqrt{1+\epsilon^2}$. It is bounded on each vertical
+strip, has nonpositive left boundary, and vanishes at zero.
+Its left boundary is $O_\epsilon(y^2)$ near zero. The usual bounded
+strip formula gives \eqref{sp:full-strip} for $g_\epsilon$.
+The right integral is bounded above by $2Aa$, while the left one is
+nonpositive. The inequality therefore bounds both negative integrals
+uniformly as $\epsilon\downarrow0$. Monotone convergence of their
+negative parts, and bounded convergence of the positive parts, proves
+finiteness and \eqref{sp:full-strip} for $g$.
+
+Here is a bound uniform as the narrow strip collapses. The scalar entire
+function $h(z)=\inner{w(z)}{w(0)}$ equals one at zero. Choose $d>0$
+so small that $|h(z)|\ge1/2$ for $|z|\le3d$. For $0\le x\le d$,
+the bounded analytic function
+$\zeta\mapsto e^{-A\zeta}h(x+\zeta)$ in the right half-plane has
+modulus at most $e^{Ax}$ and value at $\zeta=d$ bounded away from zero.
+Its Poisson inequality implies
+\[
+ \int_\R\frac{(\log|h(x+\iu y)|)^-}{d^2+y^2}\dd y\le C_w,
+ \qquad 0\le x\le d.
+\]
+For example, this follows by applying the Poisson inequality first to
+a logarithm truncated below and then taking the truncation to infinity;
+zeros only strengthen that inequality. Since $\norm w\ge|h|$, the
+same bound holds for $g^-$, up to a factor two. Its positive part is
+bounded by $2Ax$. After $y=av$, either boundary kernel on $|y|\ge\delta$
+is bounded by $Ca^{-1}e^{-\pi|y|/a}$. The weighted negative-part bound
+therefore proves the asserted tail estimate, with the harmless
+polynomial weight absorbed into the constant for small $a$.
+
+Near zero $w$ is nonzero, so $g$ is real analytic. Its restriction to
+the imaginary axis has zero constant and linear terms. Taylor
+remainders there are consequently integrable against
+$\alpha(v)\asymp v^{-2}$; all higher moments at infinity are finite.
+The local remainder of degree $k$ integrates to $O(a^{k+1})$, and the
+already bounded distant contribution is smaller than every fixed
+power of $a$. This proves the expansion assertion without
+differentiating through moving logarithmic zeros.
+\end{proof}
+
+\subsection{What the correction removes to second order}
+
+Set $d_{2,R}=\Tr(\rho_RD_R^2)$ and define
+\[
+ \Psi_R(s,T)=\int_\R\alpha(v)\log\left[
+  N_R^{-1}\norm{\mathcal C_R(V_{\iu sv/2}(T))}_{\HS}^2\right]\dd v.
+\]
+For each fixed $R,T$, the following are quadratic asymptotic expansions
+as $s\downarrow0$:
+\begin{align}
+ \Phi_R^{\rm ret}(s,T)
+ ={}&sT\bar b_R+\frac{s^2}{2}
+ \left[\frac13\Tr(\rho_RK_T^2)
+       +\frac23T^2d_{2,R}-T^2\bar b_R^2\right]+O_{R,T,F}(s^3),
+ \label{sp:return-response}\\
+ \Psi_R(s,T)
+ ={}&-\frac{s^2}{6}
+       \left[\Tr(\rho_RK_T^2)-T^2d_{2,R}\right]+O_{R,T,F}(s^3).
+ \label{sp:left-response}
+\end{align}
+In particular,
+\begin{equation}\label{sp:corrected-response}
+ \Phi_R^{\rm ret}(s,T)+\Psi_R(s,T)
+ =sT\bar b_R+\frac{s^2T^2}{2}
+       (d_{2,R}-\bar b_R^2)+O_{R,T,F}(s^3).
+\end{equation}
+All off-energy variance has canceled.
+
+To verify the coefficients, use the interaction expansion from
+Proposition~\ref{sp:response-identity}. Pinching changes its first
+coefficient to $TD_R$, while the trace of its second coefficient
+still has real part $\Tr(\rho_RK_T^2)/2$. The kernel moments are
+\begin{equation}\label{sp:kernel-second-moments}
+ \int\beta(v)v^2\dd v=\frac13,\qquad
+ \int\alpha(v)v^2\dd v=\frac23.
+\end{equation}
+Expansion of the squared norm, followed by the logarithm, gives
+\eqref{sp:return-response}--\eqref{sp:left-response}.
+Lemma~\ref{sp:small-strip-localization}, applied in Hilbert--Schmidt
+space to the normalized pinched propagator with its unitary phase
+removed, justifies the expansions. The phases do not change its norm.
+No uniform remainder as $R,T\to\infty$ is claimed.
+
+\subsection{A safe statewise corrected amplifier}
+
+Choose the basis $u_j$ diagonalizing each exact block of $F$, as in
+Proposition~\ref{sp:pinching-trace}, and write
+$\mathsf P_{r_j}Fu_j=b_ju_j$. Define
+\begin{align}
+ B_j(s,T)={}&\int_\R\beta(v)
+ \log\norm{\mathsf P_{r_j}V_{s(1+\iu v)/2}(T)u_j}^2\dd v\notag\\
+ &+\int_\R\alpha(v)
+ \log\norm{\mathsf P_{r_j}V_{\iu sv/2}(T)u_j}^2\dd v.
+ \label{sp:statewise-correction}
+\end{align}
+The preceding lemma ensures that these quantities are finite.
+The full strip inequality and elementary exponentiation give
+\begin{equation}\label{sp:corrected-logsum}
+ sTb_j\le B_j(s,T),\qquad
+ \log\Tr e^{sTD_R}\le\log\sum_j e^{B_j(s,T)}.
+\end{equation}
+This retains every state's correction before taking the logarithmic
+sum. It does not assert the generally unjustified replacement of the
+last expression by $\log N_R+\Phi_R^{\rm ret}+\Psi_R$.
+The probability-kernel Jensen argument used for $\beta$ cannot be
+applied without change to $\alpha$, whose total mass is infinite.
+
+For a general exact unit input $u$, the quadratic coefficient of its
+statewise corrected expression is
+\[
+ T^2\left(\norm{\mathsf P_rFu}^2-\inner{Fu}{u}^2\right).
+\]
+It vanishes in the chosen block eigenbasis. Thus
+\begin{align}
+ B_j(s,T)&=sTb_j+O_{j,T,F}(s^3),\label{sp:statewise-response}\\
+ \log\left(\frac1{N_R}\sum_j e^{B_j(s,T)}\right)
+ &=sT\bar b_R+\frac{s^2T^2}{2}
+      (d_{2,R}-\bar b_R^2)+O_{R,T,F}(s^3).
+ \label{sp:statewise-partition-response}
+\end{align}
+The correction consequently isolates exact-block variance, rather than
+supplying its decay. Controlling the response at zero still leaves the
+rare-state obstruction of Proposition~\ref{sp:rare-state-model}.
+
+\subsection{Harmonic Taylor terms and nonlocal zeros}
+
+The kernel transforms satisfy, for real $t$,
+\begin{equation}\label{sp:harmonic-generating}
+ \int_\R\beta(v)e^{t(1+\iu v)}\dd v
+ +\int_\R\alpha(v)(e^{\iu tv}-1)\dd v=1+t.
+\end{equation}
+The second integral is understood symmetrically, or with the odd term
+$\iu tv$ subtracted near zero. Indeed,
+\[
+ \int\beta(v)e^{\iu tv}\dd v=\frac t{\sinh t},\qquad
+ \int\alpha(v)(\cos(tv)-1)\dd v=1-t\coth t.
+\]
+For the latter identity one may expand
+$\alpha(v)=\pi\sum_{n\ge1}ne^{-n\pi|v|}$ and integrate the
+nonpositive summands; the usual partial-fraction expansion of
+$\coth$ gives the displayed expression. The first is the elementary
+Fourier transform of $\pi\operatorname{sech}^2(\pi v/2)/4$.
+Since $e^t/\sinh t=\coth t+1$, their sum is $1+t$.
+Differentiation at zero proves cancellation of every harmonic
+monomial of degree at least two, and also verifies
+\eqref{sp:kernel-second-moments}.
+
+If the exact eigenspace is one-dimensional, the projected vector is a
+scalar return $h(z)u$, with $h(0)=1$. Its logarithmic squared norm is
+harmonic near zero. Lemma~\ref{sp:small-strip-localization} and
+\eqref{sp:harmonic-generating} therefore give, at each fixed input and
+time, for every fixed $k$,
+\begin{equation}\label{sp:scalar-flat-response}
+ B_u(s,T)=sT\inner{Fu}{u}+O_{u,T,F,k}(s^k).
+\end{equation}
+This does not eliminate the nonnegative difference at a fixed positive
+coupling: distant return zeros can contribute, and the neighborhood
+and constants above need not be uniform in energy or time. For
+higher-dimensional eigenspaces, the regular projective Riesz density
+\eqref{sp:FS} may also contribute; scalar harmonicity is not asserted.
+
+There is a more precise first correction in a multiple eigenspace.
+For a block eigenvector $u_j$, put
+\[
+ q_j=\mathsf P_{r_j}J_Tu_j
+       -\inner{J_Tu_j}{u_j}u_j\perp u_j.
+\]
+Then, with the input and $T$ fixed,
+\begin{equation}\label{sp:quartic-return-response}
+ B_j(s,T)=sTb_j+\frac{s^4}{6}\norm{q_j}^2
+                         +O_{j,T,F}(s^5).
+\end{equation}
+Indeed, factor the local scalar component out of
+$w(z)=\mathsf P_{r_j}e^{T(\iu(P-r_j)+zF)}u_j$.
+Since $w'(0)=Tb_ju_j$, the remaining orthogonal component is
+$z^2q_j+O(z^3)$. Thus
+\[
+ \log\norm{w(z)}^2
+ =\text{a harmonic function}+|z|^4\norm{q_j}^2+O(|z|^5).
+\]
+All higher harmonic Taylor terms cancel by
+\eqref{sp:harmonic-generating}. The kernel moments
+$\int\beta v^4=7/15$ and $\int\alpha v^4=8/15$ give
+\[
+ \left(\frac s2\right)^4
+ \left[\int\beta(v)(1+v^2)^2\dd v+\int\alpha(v)v^4\dd v\right]
+ =\frac{s^4}{6}.
+\]
+Lemma~\ref{sp:small-strip-localization} controls the omitted tails.
+The first local correction therefore records two-step transitions
+which return into a direction orthogonal to $u_j$ inside its own
+exact eigenspace. It supplies no uniform bound on these transitions
+or on the separate nonlocal zero contribution.
+
+\section{A distinct-energy countermodel to an exact-return shortcut}
+\label{sp:cluster-model}
+
+\status{The following is an abstract matrix construction. It is not a
+Laplace spectrum, does not satisfy a geometric pseudodifferential
+calculus, and is not a counterexample to QUE. It disproves a proposed
+operator-theoretic implication without extra geometric input.}
+
+\begin{proposition}\label{sp:matrix-model}
+For every $b>0$, there are finite-dimensional selfadjoint matrices
+$P_R,F_R$, with simple spectrum for $P_R$ in $[R,2R]$ and dimension
+$N_R\asymp R^2$, such that:
+\begin{enumerate}
+\item $\norm{F_R}\le b$ and every normalized exact eigenvector of
+$P_R$ has $F_R$-expectation zero;
+\item for every fixed polynomial $p$, all such eigenvectors satisfy
+$\inner{p(F_R)e_j}{e_j}\to p(0)$ uniformly in $j$;
+\item for every fixed $s,c>0$, the exact-return trace growth at
+$T=c\log R$ satisfies
+\begin{equation}\label{sp:matrix-growth}
+ \liminf_{R\to\infty}
+ \frac{\Phi_R^{\rm ret}(s,c\log R)}{c\log R}
+ \ge sb-\frac2c.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Choose $n=n_R=\lceil\log R\rceil$ coordinate vectors forming a cluster,
+let $v=n^{-1/2}(1,\ldots,1)$ on this cluster, and set
+\[
+ F_R=b\left(|v\rangle\langle v|-\frac1nI_{\rm cluster}\right)
+\]
+there, with $F_R=0$ on the other $N_R-n$ coordinates.
+Choose the cluster frequencies to be
+$r_R+\epsilon_j$, where $r_R=3R/2$, the $\epsilon_j$ are distinct,
+and $|\epsilon_j|\le\delta_R=R^{-10}$.
+Choose all other frequencies distinct in $[R,2R]$ and outside this
+cluster.
+
+The diagonal entries of $F_R$ vanish. On a cluster coordinate,
+\[
+ \inner{p(F_R)e_j}{e_j}
+ =
+ \left(1-\frac1n\right)p(-b/n)
+ +\frac1n p\bigl(b(1-1/n)\bigr),
+\]
+which tends to $p(0)$; outside the cluster it equals $p(0)$ exactly.
+This proves the first two assertions.
+
+For the evolution calculation only, first replace the cluster
+frequencies by the common value $r_R$. The diagonal return amplitude,
+after removing the scalar phase $e^{\iu r_RT}$, is
+\begin{equation}\label{sp:return-h}
+ h_R(z)=e^{-zbT/n}
+ \left(1-\frac1n+\frac1n e^{zbT}\right).
+\end{equation}
+This degenerate reference evolution is not the final model: the final
+$P_R$ has the distinct frequencies just prescribed.
+
+Put $a=s/2$ and $z=a(1+\iu v')$. Since $e^{abT}/n\to\infty$,
+\[
+ |h_R(z)|\ge \frac1{2n}e^{abT(1-1/n)}
+\]
+for large $R$, uniformly in the integration variable $v'$.
+Restoring the distinct frequencies changes the cluster evolution in
+operator norm by at most
+\[
+ T\delta_R e^{abT}.
+\]
+Its ratio to the preceding lower bound is at most
+$2nT\delta_R e^{abT/n}$, which tends to zero for
+$n=\lceil\log R\rceil$ and $T=c\log R$. Thus every cluster diagonal
+return in the actual simple-spectrum model has modulus at least
+\[
+ \frac1{4n}e^{abT(1-1/n)}
+\]
+for large $R$. Summing their squares,
+\[
+ \norm{{\cal C}_R(V_z(T))}_{\HS}^2
+ \ge \frac1{16n}e^{sbT(1-1/n)}
+\]
+uniformly in $v'$. Integrating the logarithm against $\beta$ and
+dividing by $T$ proves \eqref{sp:matrix-growth}.
+\end{proof}
+
+The coherent vector $v$ has residual at most $\delta_R$ around $r_R$
+and bias $b(1-1/n)$. Its growth remains visible in each exact return
+with amplitude roughly $1/n$. The total penalty in the trace is only
+$\log n$, which is negligible relative to $T=c\log R$.
+
+One can instead take $n_R\asymp R^\gamma$, $0<\gamma<2$, with a
+sufficiently tight cluster. The same calculation yields
+$sb-(2+\gamma)/c$. Thus the phenomenon does not rely on logarithmic
+cluster cardinality. The subpolynomial choice above gives the cleanest
+exponent.
+
+\subsection{The negative boundary correction is too small in this model}
+
+For the reference amplitude \eqref{sp:return-h}, put $p=1/n$. On the
+imaginary boundary,
+\[
+ |h_R(\iu av')|^2
+ =
+ 1-4p(1-p)\sin^2(abTv'/2).
+\]
+For $p\le1/4$ this gives
+\[
+ 0\le-\log|h_R(\iu av')|^2
+ \le C p\min\{(abTv')^2,1\}.
+\]
+Since $\alpha(v')\asymp |v'|^{-2}$ near zero and decays exponentially
+at infinity,
+\begin{equation}\label{sp:left-small}
+ \frac1T\left|
+ \int_\R\alpha(v')\log|h_R(\iu av')|^2\dd v'
+ \right|
+ \le C_{a,b}p+O(p/T)\longrightarrow0.
+\end{equation}
+
+The conclusion persists when the cluster frequencies are distinct.
+On the imaginary boundary both evolutions are unitary, so their
+operator-norm difference is at most $T\delta_R$, uniformly in $v'$.
+The reference return modulus is at least $1-2p$. The actual return is
+therefore uniformly bounded away from zero when $p+T\delta_R$ is small.
+Near $v'=0$, Duhamel relative to the unperturbed exact coordinate
+eigenvector also gives a leakage bound
+$C(abTv')^2$. Combining this with the global bound
+$C(p+T\delta_R)$ yields
+\[
+ 0\le-g_R(\iu av')
+ \le C\min\{(abTv')^2,p+T\delta_R\}.
+\]
+Integration against $\alpha$ gives
+\[
+ \frac1T\left|\int\alpha(v')g_R(\iu av')\dd v'\right|
+ \le C_{a,b}\sqrt{p+T\delta_R}
+       +C\frac{p+T\delta_R}{T}\longrightarrow0.
+\]
+Thus retaining the negative term in \eqref{sp:full-strip} does not
+eliminate the positive order-$T$ return growth in this example.
+
+\subsection{Zeros and interior subharmonic mass}
+
+For the reference scalar return, the zeros are explicit:
+\begin{equation}\label{sp:zeros}
+ \operatorname{Re}z
+ =\frac{\log((1-p)/p)}{bT},
+ \qquad
+ \operatorname{Im}z
+ =\frac{(2k+1)\pi}{bT},\quad k\in\Z.
+\end{equation}
+They lie inside every fixed strip $0<\operatorname{Re}z<a$ for large
+$R$ in the logarithmic-cardinality construction. Their Green--Riesz
+contribution accounts for the gap between the boundary majorant and
+the derivative at zero, which is zero because the exact coordinate
+expectation of $F_R$ is zero.
+
+For a nonvanishing holomorphic vector $w(z)$, the regular part of the
+Riesz density is
+\begin{equation}\label{sp:FS}
+ \partial_z\partial_{\bar z}\log\norm w^2
+ =
+ \frac{\norm{w'}^2\norm w^2-|\inner{w'}{w}|^2}
+ {\norm w^4}\ge0.
+\end{equation}
+For a scalar holomorphic function, zeros add the corresponding positive
+atomic mass; with the ordinary planar Laplacian,
+$\Delta\log|h|^2=4\pi\sum_z m_z\delta_z$.
+In the exact Green representation, the inward derivative of this
+positive interior term is subtracted from the boundary derivative.
+Discarding it gives \eqref{sp:full-strip}. Merely restoring the
+left-boundary loss does not restore the interior information.
+
+\status{A geometric bound on this zero/Riesz contribution could be an
+exact-energy-sensitive input. None has been proved here. The matrix
+calculation shows why a generic subharmonic or energy-pinching argument
+cannot supply it.}
+
+\subsection{What differential locality gives for the return phase}
+\label{sp:return-locality}
+
+For the actual $P=\sqrt\Delta$ and a real smooth multiplier $F=M_f$,
+let $Pu=ru$, $r>0$, and put
+\[
+ m_1(u,f)=\inner{(P-r)fu}{fu}
+       =\sum_\omega(\omega-r)\norm{\mathsf P_\omega fu}^2.
+\]
+The product rule supplies an exact identity not present in an arbitrary
+matrix pair:
+\begin{equation}\label{sp:local-first-gap}
+ 2r\,m_1(u,f)
+ =\int_M|df|^2|u|^2\dd A-\norm{[P,F]u}^2.
+\end{equation}
+Indeed, integration by parts gives
+$\inner{(\Delta-r^2)fu}{fu}=\int|df|^2|u|^2\dd A$, and
+$\omega^2-r^2=2r(\omega-r)+(\omega-r)^2$ proves the formula.
+Since $[P,F]\in\Psi^0$, this gives $m_1(u,f)=O_f(r^{-1})$.
+It does not give a sign for the exact finite-energy expression.
+
+More generally, for each fixed $n\ge0$,
+\begin{equation}\label{sp:odd-gap-locality}
+ \sum_\omega(\omega-r)^{2n+1}
+              \norm{\mathsf P_\omega fu}^2=O_{f,n}(r^{-1}).
+\end{equation}
+To see this, put $B=\iu^n\operatorname{ad}_P^nF$, which is
+selfadjoint of order zero. On $u$, $Bu=\iu^n(P-r)^nfu$, so the
+left side equals
+\[
+ \inner{(P-r)Bu}{Bu}
+ =\frac12\inner{[B,[P,B]]u}{u}.
+\]
+The scalar principal symbols make the double commutator order $-1$.
+Its expectation on a frequency-$r$ eigenfunction is $O(r^{-1})$.
+The constants are at fixed $n$; no control at an order growing with
+$r$ is asserted.
+
+This improves the phase information at fixed times, but does not make
+the exact scalar return a positive Laplace transform. With
+\[
+ h_u(z,T)=\inner{e^{T(\iu(P-r)+zF)}u}{u},
+\]
+the interaction expansion gives
+\begin{equation}\label{sp:return-imaginary}
+ \Im\,\partial_z^2h_u(0,T)
+ =2\int_0^T(T-t)\Im\inner{e^{\iu t(P-r)}fu}{fu}\dd t
+ =\frac{T^3}{3}m_1(u,f)+O_{u,f}(T^5)
+\end{equation}
+as $T\downarrow0$. For an explicit example on the actual surface,
+take the normalized constant eigenfunction $u=1$, $r=0$, and any
+nonconstant real smooth $f$. Then $m_1=\inner{Pf}{f}>0$.
+For small positive $T$, \eqref{sp:return-imaginary} is nonzero, so
+$h_u(z,T)$ is not real for all real $z$. It cannot be
+$\int e^{zx}\dd\eta(x)$ for a positive real measure $\eta$.
+This low-energy example rules out an automatic positive-representation
+identity based solely on differential locality and the exact
+eigenrelation; it is not an obstruction to a separately proved
+high-energy approximation.
+
+At fixed times, the imaginary correlation is also a commutator:
+\[
+ \Im\inner{e^{\iu t(P-r)}fu}{fu}
+ =\frac1{2\iu}\inner{[F_t,F]u}{u}=O_{f,t}(r^{-1}).
+\]
+Fixed-time Egorov makes $[F_t,F]$ order $-1$. Its symbol bounds grow
+with $t$ under hyperbolic transport. Neither this estimate nor
+\eqref{sp:odd-gap-locality} controls the global return zeros at every
+time $c\log r$. Extending fixed-time phase cancellation to the
+required uniform zero/Riesz estimate is the unresolved step of this
+locality route.
+
+\section{A time-bandwidth obstruction to resolving close energies}
+\label{sp:time-bandwidth}
+
+\begin{proposition}[Bounded filters cannot resolve a shorter scale]
+\label{sp:filter}
+Suppose
+\[
+ m_T(\omega)=\int_{-T}^T k_T(t)e^{\iu t\omega}\dd t,
+ \qquad \norm{k_T}_{L^1}\le C.
+\]
+Then
+\begin{equation}\label{sp:filter-bound}
+ |m_T(\omega)-m_T(0)|\le CT|\omega|.
+\end{equation}
+In particular, a uniformly bounded-$L^1$ filter with $m_T(0)=1$
+cannot uniformly suppress gaps $|\omega|=o(T^{-1})$.
+\end{proposition}
+
+\begin{proof}
+Use $|e^{\iu t\omega}-1|\le |t\omega|$ under the integral.
+\end{proof}
+
+At $T\asymp\log r$, this leaves clusters of width
+$o(1/\log r)$ unresolved. The assertion concerns bounded time filters;
+it does not exclude a geometric estimate which uses more information
+than the spectral gap. It also does not furnish a lower bound on actual
+Laplace eigenvalue spacings.
+
+\section{Channels preserving every exact pure state}
+\label{sp:channels}
+
+There is an independent obstruction to adding geometric mixing by an
+auxiliary positive dynamics while keeping every exact input unchanged.
+It is convenient to state it abstractly.
+
+\begin{theorem}[Classification of an exact-state-preserving channel]
+\label{sp:channel-classification}
+Let $P$ have pure point spectrum on a separable Hilbert space
+$\mathcal H=\bigoplus_r E_r$. Let $\mathcal E$ be a completely
+positive trace-preserving map on trace-class operators whose dual is
+normal. Suppose
+\[
+ \mathcal E(|u\rangle\langle u|)
+ =|u\rangle\langle u|
+ \quad\text{for every unit }u\in E_r,\text{ for every }r.
+\]
+In any Kraus representation
+$\mathcal E(\rho)=\sum_\ell K_\ell\rho K_\ell^*$,
+each Kraus operator has the form
+\begin{equation}\label{sp:scalar-kraus}
+ K_\ell=\sum_r c_{\ell,r}\mathsf P_r,
+ \qquad
+ \sum_\ell|c_{\ell,r}|^2=1.
+\end{equation}
+Equivalently,
+\begin{equation}\label{sp:energy-schur}
+ \mathsf P_r\mathcal E(\rho)\mathsf P_s
+ =m_{rs}\mathsf P_r\rho\mathsf P_s,
+ \qquad
+ m_{rs}=\sum_\ell c_{\ell,r}\overline{c_{\ell,s}}.
+\end{equation}
+Thus $m$ is a positive semidefinite correlation kernel with
+$m_{rr}=1$.
+\end{theorem}
+
+\begin{proof}
+Fix a unit $u\in E_r$ and $w\perp u$. Positivity gives
+\[
+ 0=\inner{\mathcal E(|u\rangle\langle u|)w}{w}
+  =\sum_\ell|\inner{K_\ell u}{w}|^2.
+\]
+Hence every $K_\ell u$ belongs to the line $\C u$.
+A linear map preserving every line in a vector space is scalar on
+that space: apply it to two independent vectors and their sum.
+Therefore $K_\ell|_{E_r}=c_{\ell,r}I_{E_r}$, with no component in
+another eigenspace. The eigenspaces span $\mathcal H$; boundedness
+extends this identity to \eqref{sp:scalar-kraus}. Trace preservation
+gives its normalization. Formula~\eqref{sp:energy-schur} follows
+by substitution.
+\end{proof}
+
+Conversely, any such positive correlation kernel, represented by unit
+vectors $(c_{\ell,r})_\ell$, defines a channel with the stated property.
+The hypothesis fixes \emph{every} pure vector inside a degenerate
+eigenspace. Fixing only a chosen basis would be a different and weaker
+condition.
+
+\subsection{Energy dephasing does not add transverse dynamics}
+
+The canonical example is
+\[
+ \mathcal E_t=
+ \exp\bigl(-\kappa t\,\operatorname{ad}_P^2\bigr),
+ \qquad \operatorname{ad}_P(\rho)=P\rho-\rho P.
+\]
+On an $r,s$ energy block it acts by
+\[
+ \mathsf P_r\mathcal E_t(\rho)\mathsf P_s
+ =
+ e^{-\kappa t(r-s)^2}\mathsf P_r\rho\mathsf P_s.
+\]
+It is also a Gaussian average of unitary conjugations by $e^{\iu \tau P}$,
+so it is completely positive and trace-preserving.
+To remove coherence at gap $\delta$, one needs
+$\kappa t\delta^2\gg1$. With $t\asymp\log r$, arbitrarily small gaps
+cannot be resolved by one fixed noise strength.
+
+At the classical level this channel averages along geodesic trajectories.
+Every geodesic-flow invariant probability is fixed by such averaging.
+Thus it cannot select Liouville measure from the invariant simplex.
+Introducing genuinely transverse noise changes the problem: by
+Theorem~\ref{sp:channel-classification}, one cannot simultaneously keep
+all exact pure inputs fixed through a completely positive channel of
+that kind.
+
+\section{Sharp projection bounds and exact seed overlaps}
+\label{sp:seed-overlap}
+
+\status{Derived inequalities and a conditional counterexample criterion.
+The seed properties below come from the hyperbolic normal form in
+\cite{EN2017}; no exact scarred Laplace sequence is constructed here.}
+
+\begin{proposition}[Projection with a partial scar]
+\label{sp:partial-projection}
+Let $v_j,u_j$ be normalized states at a common semiclassical scale, with
+limits $\nu,\mu$, and suppose $|\inner{u_j}{v_j}|^2\to p$.
+For a closed set $K$, put $q=\nu(K)$. Then
+\begin{equation}\label{sp:partial-projection-bound}
+ \mu(K)\ge
+ \bigl[\sqrt{pq}-\sqrt{(1-p)(1-q)}\bigr]_+^2.
+\end{equation}
+In particular, if $u_j$ is the normalized projection of $v_j$ onto one
+exact eigenspace, $p$ is the limiting projection mass. The inequality
+holds for complex states and is sharp as an abstract Hilbert-space bound.
+\end{proposition}
+\begin{proof}
+Insert a smooth cutoff and its complementary positive square root in
+the overlap. Cauchy--Schwarz, the semiclassical product calculus, and
+then a decreasing family of neighborhoods of $K$ give, with $a=\mu(K)$,
+\[
+ \sqrt p\le\sqrt{aq}+\sqrt{(1-a)(1-q)}.
+\]
+Writing the square roots as sine and cosine gives
+\eqref{sp:partial-projection-bound}. Equality in the nonzero range is
+attained by two real unit vectors in $\R^2$ and a rank-one coordinate
+projection. In the zero range, a third coordinate realizes the required
+overlap while the first vector has no mass in that projection.
+These models assert sharpness of the inequality, not geometric realization.
+\end{proof}
+
+If every relevant exact quantum limit has $\mu(K)\le\kappa<q$, this gives
+\begin{equation}\label{sp:projection-ceiling}
+ p\le C_\kappa(q):=
+ \bigl(\sqrt{q\kappa}+\sqrt{(1-q)(1-\kappa)}\bigr)^2.
+\end{equation}
+For a finite union of periodic orbits on a hyperbolic surface one may
+take $\kappa=1/2$, by the entropy bound. If $v_j$ has residual
+$\epsilon_j=\norm{(P-r_j)v_j}$ at an exact frequency and distinct gap
+$g_j=\dist(r_j,\spec P\setminus\{r_j\})$, the spectral theorem yields
+\[
+ \liminf_j\epsilon_j/g_j\ge
+ \sqrt{q(1-\kappa)}-\sqrt{\kappa(1-q)}.
+\]
+For a full scar, $g_j\le(\sqrt2+o(1))\epsilon_j$.
+At an arbitrary central frequency $R_j$, let $d_{1,j}\le d_{2,j}$
+be the distances to the two nearest distinct frequencies. The same
+ceiling for the nearest exact projection gives
+\[
+ \norm{(P-R_j)v_j}^2\ge
+ (C_\kappa(q)+o(1))d_{1,j}^2+
+ (1-C_\kappa(q)+o(1))d_{2,j}^2,
+\]
+by placing all remaining spectral mass at the second distance.
+The same ceiling applies to projections into windows of radius
+$o(1/\log r_j)$, since their normalized vectors are sublogarithmic
+quasimodes and inherit the half-entropy bound
+\cite[Remark~1.3]{AN2007local}. None of these assertions gives a lower
+bound on an actual distinct spectral gap.
+
+\subsection{The exact normalization of a time-averaged seed}
+
+Fix a closed oriented geodesic $\gamma$. The normal-form construction
+in \cite[Section~4, Lemma~5.2 and equations~(5.5), (5.9)]{EN2017},
+applied microlocally to $hP$, supplies normalized seeds $\psi_R$,
+$h=R^{-1}$, and a sufficiently small fixed $c>0$ with the following
+properties. Put $T_R=c\log R$. Propagation for $|t|\le2T_R$ stays
+polynomially microlocalized on $\gamma$, with errors smaller than any
+prescribed power of $h$ after taking a sufficiently accurate normal
+form. Moreover,
+\begin{align}
+ &\norm{(P-R)\psi_R}\le C,\label{sp:seed-width}\\
+ &\int_{-2T_R}^{2T_R}
+ |\inner{e^{-\iu tP}\psi_R}{\psi_R}|\dd t\le C,
+ \label{sp:seed-correlation}\\
+ &\inner{e^{-\iu t(P-R)}\psi_R}{\psi_R}
+ =e^{-\iu t\delta_R}(\cosh t)^{-1/2}+o(1)
+ \quad\text{for each fixed }t,\qquad |\delta_R|\le D.
+ \label{sp:seed-fixed-time}
+\end{align}
+Here the nearest longitudinal Bohr mode gives the bounded detuning
+$\delta_R$. The Lyapunov exponent is one for the Hamiltonian $|\xi|$;
+using $|\xi|^2$ changes time constants. The integrable bound follows
+from the dilation overlap and its polynomially small normal-form
+errors, with a logarithmic time margin retained.
+
+Use the Fourier convention
+$\widehat\chi(\xi)=\int e^{-\iu t\xi}\chi(t)\dd t$, and fix
+$\chi\in C_c^\infty((-1,1))$ with $J=\widehat\chi(0)\ne0$.
+For any real center $r$, define
+\begin{equation}\label{sp:seed-filter}
+ \Psi_{R,r}=\int\chi(t/T_R)e^{-\iu t(P-r)}\psi_R\dd t
+ =T_R\widehat\chi(T_R(P-r))\psi_R.
+\end{equation}
+For an exact frequency $r$, let $q_{R,r}=\norm{\mathsf P_r\psi_R}^2$.
+Then, without an asymptotic approximation,
+\begin{equation}\label{sp:seed-projection-identity}
+ \frac{\norm{\mathsf P_r\Psi_{R,r}}^2}{\norm{\Psi_{R,r}}^2}
+ =\frac{T_R^2|J|^2q_{R,r}}{\norm{\Psi_{R,r}}^2},
+ \qquad \norm{\Psi_{R,r}}^2\le C_\chi T_R.
+\end{equation}
+The upper bound follows by writing the norm as a double time integral,
+using Cauchy--Schwarz on the two cutoff factors, and applying
+\eqref{sp:seed-correlation}; it is uniform in the center $r$.
+For bounded detuning the more precise normalization is
+$\norm{\Psi_{R,r}}^2=T_RS_1(1,r-R-\delta_R)\norm\chi_2^2+O(1)$,
+where $S_1$ is positive and is the Fourier transform of
+$(\cosh t)^{-1/2}$. Thus a positive exact packet weight requires
+\emph{saturation} of the allowed seed overlap $q_{R,r}=O(1/\log R)$.
+It does not require violating that bound.
+
+\begin{proposition}[Seed saturation gives an exact scar]
+\label{sp:seed-saturation}
+If $q_{R_j,r_j}\ge b/\log R_j$ for some $b>0$, then a subsequence of
+$\mathsf P_{r_j}\psi_{R_j}/\sqrt{q_{R_j,r_j}}$ has a quantum limit
+giving positive mass to $\gamma$.
+\end{proposition}
+\begin{proof}
+Equation~\eqref{sp:seed-width} gives
+$|r_j-R_j|\le C/\sqrt{q_{R_j,r_j}}=O(\sqrt{\log R_j})$, so the
+semiclassical scales agree. Equation~\eqref{sp:seed-projection-identity}
+gives a positive lower bound for the exact projection mass, and also
+$\norm{\Psi_{R_j,r_j}}^2\ge T_{R_j}^2|J|^2q_{R_j,r_j}\gtrsim T_{R_j}$.
+This lower bound suffices to normalize the polynomial localization
+errors in the time integral. The normalized packet therefore has full
+mass on $\gamma$. Apply Proposition~\ref{sp:partial-projection} with
+$q=1$. No lower bound for $S_1$ is needed for this argument.
+\end{proof}
+
+\subsection{A distinct-frequency criterion on one fixed surface}
+
+\begin{theorem}[Logarithmically few distinct frequencies force a scar]
+\label{sp:distinct-frequency-scar}
+Let $M$ be one fixed closed hyperbolic surface. For fixed $A>0$, set
+\[
+ N_{\rm dist}(R,A)=\#\bigl(\spec\sqrt\Delta\cap[R-A,R+A]\bigr),
+\]
+counting each exact frequency once. If
+$N_{\rm dist}(R_j,A)\le K\log R_j$ along $R_j\to\infty$, with fixed
+$K<\infty$, then for each prescribed closed geodesic there is an exact
+eigenfunction sequence with a quantum limit having positive mass on
+that geodesic. Consequently intrinsic QUE implies
+\begin{equation}\label{sp:que-distinct-count}
+ \frac{N_{\rm dist}(R,A)}{\log R}\longrightarrow\infty
+ \quad\text{as }R\to\infty,\quad\text{for every fixed }A>0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The gap spectral measure of $\psi_R$ has characteristic function
+\eqref{sp:seed-fixed-time}. Along any subsequence with
+$\delta_R\to\delta$, L\'evy's theorem gives weak convergence to
+$\rho(\xi-\delta)\dd\xi$, where
+\begin{equation}\label{sp:dilation-density}
+ \rho(\xi)=\frac{|\Gamma(1/4+\iu\xi/2)|^2}
+ {2^{3/2}\pi^{3/2}}>0,
+ \qquad \int e^{-\iu t\xi}\rho(\xi)\dd\xi=(\cosh t)^{-1/2}.
+\end{equation}
+The boundaries of $[-A,A]$ have zero limiting measure. Compactness of
+$[-D,D]$ and positivity of $\rho$ therefore give, for all large $R$,
+\[
+ \norm{\one_{[R-A,R+A]}(P)\psi_R}^2\ge c_A>0.
+\]
+Pigeonhole over the whole exact eigenspaces in this window gives
+$q_{R_j,r_j}\ge c_A/(K\log R_j)$ for some $r_j$ in the window.
+Proposition~\ref{sp:seed-saturation} applies. Failure of
+\eqref{sp:que-distinct-count} supplies just such a bounded-ratio
+subsequence, proving the contrapositive.
+\end{proof}
+
+The theorem concerns one surface and an unbounded sequence, not a
+degenerating family or a finite numerical spectrum. No surface meeting
+its hypothesis has been identified here. The logarithmic Weyl remainder
+\cite[Theorem~1]{Bonthonneau2017local} gives order $R$ eigenvalues with
+multiplicity in a fixed-width window. Thus the hypothesis entails
+average multiplicity of order at least $R/\log R$ there. A single
+large multiplicity, finite symmetry, or a small distinct gap does not
+provide this spectral compression or a lower seed overlap.
+
+\section{Complementary resolvents and a local Jacobi obstruction}
+\label{sp:feshbach-jacobi}
+
+\begin{proposition}[A residue formula including multiplicities]
+\label{sp:feshbach}
+Let $P$ be selfadjoint with compact resolvent, let
+$\psi\in\operatorname{Dom}P$ be a unit vector, and put
+\[
+ Q=I-|\psi\rangle\langle\psi|,\quad
+ \alpha=\inner{P\psi}{\psi},\quad b=QP\psi,\quad
+ B=QPQ\big|_{Q\operatorname{Dom}P}.
+\]
+Then $B$ is selfadjoint with compact resolvent on $Q\mathcal H$.
+If $q_r=\norm{\mathsf P_r\psi}^2>0$, then
+\begin{align}
+ b&\perp\ker(B-r),\qquad
+ \ker(B-r)=\ker(P-r)\cap\psi^\perp,\label{sp:complement-kernel}\\
+ \alpha-r&=\inner{(B-r)^\dagger b}{b},\qquad
+ q_r^{-1}=1+\norm{(B-r)^\dagger b}^2.\label{sp:residue}
+\end{align}
+The dagger denotes the inverse on the orthogonal complement of the
+kernel and zero on the kernel.
+\end{proposition}
+\begin{proof}
+The rank-one projection preserves $\operatorname{Dom}P$.
+Subtracting the bounded selfadjoint off-diagonal operator with entries
+$b,b^*$ leaves the block diagonal operator $\alpha\oplus B$.
+Bounded perturbation proves selfadjointness and compact resolvent.
+The vector $v=\mathsf P_r\psi/q_r$ has $\inner{v}{\psi}=1$ and
+$\norm v^2=q_r^{-1}$. Write $v=\psi+y$, $y\perp\psi$.
+The eigenvalue equation gives
+$(B-r)y=-b$ and $\alpha-r+\inner{y}{b}=0$.
+Thus $b$ is perpendicular to the complementary kernel. If
+$w\in\ker(B-r)$, then $Pw=rw+\inner{w}{b}\psi=rw$; conversely every
+exact $r$-eigenvector perpendicular to $\psi$ lies in this kernel.
+Moreover $v$ and $\psi$ are perpendicular to these vectors, hence so
+is $y$. Therefore $y=-(B-r)^\dagger b$, proving both identities.
+\end{proof}
+
+Off the relevant spectra the scalar resolvent is
+\[
+ \inner{(P-z)^{-1}\psi}{\psi}
+ =\bigl(\alpha-z-\inner{(B-z)^{-1}b}{b}\bigr)^{-1}.
+\]
+The residue formula does not require $r\notin\spec B$; the kernel in
+\eqref{sp:complement-kernel} is exactly the multiplicity contribution
+orthogonal to the seed. Excluding seed saturation would require a
+strictly superlogarithmic lower bound for
+$\norm{(B-r)^\dagger b}^2$. None is supplied by the formula itself.
+
+\subsection{An artificial truncation with the borderline residue}
+
+\status{Explicit operator model. The truncation imposes artificial
+reflection and reinjection; it is not a Laplace eigenstate construction.}
+
+On $L^2(\R)$ take
+\[
+ D=-\iu\partial_x,\quad
+ A=\tfrac12(xD+Dx)=-\iu(x\partial_x+1/2),\quad
+ g(x)=\pi^{-1/4}e^{-x^2/2}.
+\]
+Then $\inner{e^{-\iu tA}g}{g}=(\cosh t)^{-1/2}$ and the spectral
+density is exactly \eqref{sp:dilation-density}. In the even Hermite
+basis $e_n=\iu^nh_{2n}$, with $e_0=g$, the Jacobi coefficients are
+\[
+ Ae_n=a_{n+1}e_{n+1}+a_ne_{n-1},\qquad
+ a_n=\sqrt{n(n-1/2)},\quad a_0=0.
+\]
+Let $J_N$ be its compression to indices $0,\ldots,N$, where $N$ is
+even. Define $p_0(x)=1$ by the corresponding orthonormal-polynomial
+recurrence. At zero,
+\[
+ p_{2m+1}(0)=0,\qquad
+ p_{2m}(0)^2=
+ \frac{(1/2)_m(1/4)_m}{m!(3/4)_m},\qquad
+ K_N=\sum_{n=0}^N p_n(0)^2.
+\]
+The zero eigenvector has coordinates $p_n(0)$, so its seed spectral
+weight is
+\begin{equation}\label{sp:jacobi-atom}
+ q_N=K_N^{-1},\qquad
+ K_N=C_*\log N+O(1),\qquad
+ C_*=\frac{\Gamma(3/4)}{\Gamma(1/2)\Gamma(1/4)}.
+\end{equation}
+Indeed the displayed even coefficients are $C_*/m+O(m^{-2})$.
+Deleting index zero leaves an even-dimensional zero-diagonal Jacobi
+matrix $B_N$ whose determinant is a nonzero signed product of alternate
+off-diagonal coefficients. Thus $B_N$ is invertible, and
+Proposition~\ref{sp:feshbach} gives the exact complementary sum
+\begin{equation}\label{sp:jacobi-sum}
+ \norm{B_N^{-1}(a_1e_1)}^2=K_N-1.
+\end{equation}
+There is no overlooked complementary zero eigenvalue in this example.
+
+The moments of the seed spectral measures of $A$ and $J_N$ agree
+through degree $2N+1$. In a Jacobi walk starting and ending at zero,
+the first path reaching the deleted index $N+1$ has length $2N+2$;
+its positive weight shows that this is the first failing moment.
+The autocorrelations agree to $O(N^{-M})$ for every fixed $M$,
+uniformly for $|t|\le(1/2-\epsilon)\log N$, with fixed $\epsilon>0$.
+For completeness, the full evolved Gaussian has squared coefficients
+\[
+ |\inner{e^{-\iu tA}g}{e_n}|^2
+ =\frac{(2n)!}{4^n(n!)^2\cosh t}\tanh(t)^{2n}.
+\]
+On that time interval its coefficient at $N+1$ is exponentially small
+in $N^{2\epsilon}$. Duhamel's formula for the compressed evolution
+costs only the boundary coefficient $a_{N+1}=O(N)$ and a logarithmic
+time integral. This proves the asserted superpolynomial agreement.
+Local dilation moments and local decay are therefore compatible with
+an atom of size $1/\log N$ and with a complementary sum of size
+$\log N$, rather than a strictly larger order.
+
+\section{What a global return estimate would have to detect}
+\label{sp:global-returns}
+
+Let $\psi_R$ be a normalized seed and $r_R$ an exact frequency. Put
+$T=\log R$ and
+$C_R(t)=\inner{e^{-\iu t(P-r_R)}\psi_R}{\psi_R}$.
+Suppose $\int_{|t|\le c_0T}|C_R(t)|\dd t\le C_0+o(1)$.
+If $q_R=\norm{\mathsf P_{r_R}\psi_R}^2\ge a/T$, then for every
+fixed $L>c_0$,
+\begin{equation}\label{sp:fejer-reinjection}
+ \int_{c_0T<|t|\le LT}
+ (1-|t|/(LT))\operatorname{Re}C_R(t)\dd t
+ \ge aL-C_0-o(1).
+\end{equation}
+Indeed the integral over $[-LT,LT]$, divided by $LT$, is
+\[
+ \sum_s\norm{\mathsf P_s\psi_R}^2
+ \left(\frac{\sin(LT(s-r_R)/2)}{LT(s-r_R)/2}\right)^2
+ \ge q_R.
+\]
+Subtract the local contribution. Taking $L>2C_0/a$ shows that
+saturation requires coherent reinjection beyond the initial local
+window; for some such time $|C_R(t)|\ge(a/4+o(1))/T$.
+This necessity does not estimate or construct the global returns.
+
+There is also a finite-time certification with a specified distinct
+gap $g=\dist(r,\spec P\setminus\{r\})$. Set
+\[
+ F_H=\left\|\frac1H\int_0^H e^{-\iu t(P-r)}\psi\dd t\right\|^2.
+\]
+The spectral theorem gives
+\[
+ F_H\le q_r+\frac4{H^2g^2}(1-q_r),\qquad
+ q_r\ge F_H-\frac4{H^2g^2}.
+\]
+Thus a positive lower bound can be certified by a sufficiently resolved
+return average. The required time depends on the inverse distinct gap;
+logarithmic propagation by itself supplies no such resolution.
+
+The basis-independent inverse participation of the seed is
+\begin{equation}\label{sp:seed-ipr}
+ \sum_{r\in\spec P}q_{R,r}^2
+ =\lim_{H\to\infty}\frac1{2H}\int_{-H}^H
+ |\inner{e^{-\iu tP}\psi_R}{\psi_R}|^2\dd t.
+\end{equation}
+The infinite-time limit is taken at each fixed $R$, and equal
+frequencies are grouped before taking squares. A bound
+$o((\log R)^{-2})$ would exclude seed saturation for this family.
+Local correlation decay and the positive Fej\'er average give only
+$O((\log R)^{-1})$ by this argument. Neither the residue identity nor
+the local Jacobi model supplies the missing improvement.
+
+A proposed bridge through nearly glancing normal geodesic periods
+also requires a source check: the unresolved normalization discrepancy
+is recorded in
+\href{run:../scalar-methods/08-cubic-estimates-and-bootstrap.tex}{Note~08,
+Section ``An unresolved glancing-period source check''}. The stronger
+printed endpoint estimate is not used in any deduction here.
+
+\section{Persistence excludes finite and exponentially integrable scaled laws}
+\label{sp:scaled-laws}
+
+\begin{proposition}[A density obstruction for a persistent packet]
+\label{sp:persistent-density}
+Let $v_h$ be unit states, $R_h\to\infty$, $T_h\asymp\log R_h$, and
+$\norm{(P-R_h)v_h}\le C/T_h$. Suppose that, for some $c>0$, every
+finite linear combination of
+$e^{-\iu\tau T_h(P-R_h)}v_h$, $|\tau|<c$, is microlocally supported
+on a fixed finite union $K$ of periodic orbits, with errors tending
+to zero for each fixed combination. Let $\sigma_h$ be the probability
+spectral law of $T_h(P-R_h)$ in $v_h$, and suppose $\sigma_h\rightharpoonup\sigma$.
+Then
+\[
+ \overline{\operatorname{span}\{e^{-\iu\tau x}:|\tau|<c\}}^{L^2(\sigma)}
+ \ne L^2(\sigma).
+\]
+Consequently $\sigma$ has neither compact support nor a finite
+exponential moment $\int e^{\eta|x|}\dd\sigma(x)<\infty$ for any
+$\eta>0$.
+\end{proposition}
+\begin{proof}
+Suppose the span is dense. Choose $x_0\in\supp\sigma$, and intervals
+$I_j$ shrinking to $x_0$ with positive mass and endpoints of zero
+$\sigma$-mass. Approximate
+$f_j=\one_{I_j}/\sqrt{\sigma(I_j)}$ in $L^2(\sigma)$ by a finite
+exponential sum $g_j$, with error tending to zero. For each fixed $j$,
+weak convergence gives convergence of the squared norms of $g_j$
+and of its restrictions to $I_j$ and its complement: these functions
+are bounded and their discontinuity sets have zero $\sigma$-mass.
+Thus $\one_{I_j}(T_h(P-R_h))g_j(T_h(P-R_h))v_h$ is nearly normalized
+and differs little in norm from a fully localized finite propagated
+combination. Choose a slow diagonal $j=j(h)\to\infty$ so that both
+errors tend to zero. The resulting normalized states are fully
+localized on $K$ and have frequency width $o(1/T_h)$ about
+$R_h+x_0/T_h$. This contradicts the half-entropy bound for
+sublogarithmic quasimodes \cite[Remark~1.3]{AN2007local}.
+
+If the exponential moment holds and $f\in L^2(\sigma)$ is orthogonal
+to the span, the Fourier transform of the finite measure $f\sigma$
+extends holomorphically to a strip, by Cauchy--Schwarz. It vanishes
+on an interval, hence identically, and $f=0$. Compact support gives
+the same argument with an entire Fourier transform.
+\end{proof}
+
+The proof deliberately performs the final spectral cutoff after
+approximating in ordinary $L^2(\sigma)$. It does not assume weighted
+$L^2$ approximation or convergence of unbounded spectral moments.
+The slow diagonal retains the localization constants of each fixed
+finite sum. The residual bound makes the laws tight, so a packet of
+this type cannot be approximated in norm by a fixed number of distinct
+exact frequencies: a subsequential limiting law would have finite
+support. This is unconditional for persistent fully scarred packets,
+unlike the bounded-rank consequence of QUE in Note~05.
+
+This argument does not exclude atoms in an unbounded limiting law.
+It only excludes approximability of an atom indicator by these local
+exponential sums (the same spectral-cutoff proof applies). The
+periodized positive matrix model in Note~05 gives an explicit atomic
+law for which the required density fails. Polynomial moments and
+local autocorrelation agreement do not imply the needed analytic
+continuation. The EN packets meet the persistence hypothesis when a
+fixed margin is left between their averaging time and the available
+local Ehrenfest time.
+
+\section{The remaining geometric estimate}
+\label{sp:status}
+
+\begin{target}[The remaining spectral estimate]
+\label{sp:final-target}
+Establish \eqref{sp:qualitative}, or a sufficient quantitative version,
+for the actual geometric damped propagators and every fixed centered
+base observable. One must retain the exact input band, all
+eigenspace multiplicities, the correct normalization, and the coherent
+cross terms. No result in this note proves this estimate.
+\end{target}
+
+The forward quantization note records a small-coupling magnetic
+estimate for the transported amplitudes. Its unresolved step is the
+coherent reconstruction needed to estimate \eqref{sp:Phi}. The
+positive-operator note records valid weighted group estimates and
+their normalization losses. These are possible inputs to
+Target~\ref{sp:final-target}, rather than replacements for its proof.
+
+\appendix
+
+\section{An exact subharmonic amplifier}
+\label{sp:amplifier}
+
+\subsection{The strip kernel}
+
+\begin{lemma}[Boundary derivative of a strip majorant]
+\label{sp:strip-lemma}
+Let $g$ be subharmonic on the strip $0<x<a$, bounded above and below,
+continuous at its boundary, and differentiable at $0$. Suppose
+$g(\iu y)=0$ for all $y\in\R$. Then
+\begin{equation}\label{sp:strip-derivative}
+ a\,\partial_x g(0)
+ \le\int_\R\beta(v)g(a+\iu av)\dd v.
+\end{equation}
+The same conclusion holds if $g(\iu y)\le0$, $g(0)=0$, and the
+right-hand integral exists, by the usual truncation of a subharmonic
+function bounded above.
+\end{lemma}
+
+\begin{proof}
+The harmonic measure on the right boundary of the strip has density
+\[
+ P_R(x,y)=
+ \frac{\sin(\pi x/a)}
+ {2a\bigl(\cosh(\pi y/a)+\cos(\pi x/a)\bigr)}.
+\]
+The subharmonic maximum principle gives
+$g(x)\le\int P_R(x,y)g(a+\iu y)\dd y$ when the left boundary values
+vanish. Its derivative at $x=0$ is
+\[
+ \partial_xP_R(0,y)
+ =\frac{\pi}{2a^2(\cosh(\pi y/a)+1)}.
+\]
+Divide by $x$, let $x\downarrow0$, and substitute $y=av$.
+If the left boundary values are nonpositive, their harmonic extension
+only decreases the majorant. Truncation by $\max(g,-K)$ gives the stated
+extension when a projected holomorphic vector can vanish.
+\end{proof}
+
+\begin{proposition}[Exact eigenvector amplifier]
+\label{sp:exact-amplifier}
+Let $P$ be selfadjoint, $F$ bounded selfadjoint, and $Pu=ru$ with
+$\norm u=1$. For every $s>0$ and $T>0$,
+\begin{equation}\label{sp:exact-amp}
+ sT\inner{Fu}{u}
+ \le
+ \int_\R\beta(v)
+ \log\norm{
+ e^{T(\iu P+\frac{s}{2}(1+\iu v)F)}u
+ }^2\dd v.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $H=P-r$ and
+\[
+ w(z)=e^{T(\iu H+zF)}u,\qquad g(z)=\log\norm{w(z)}^2.
+\]
+The function $w$ is holomorphic and never zero, since its defining group
+is invertible. The logarithm of the squared norm of a holomorphic vector
+is subharmonic. On the imaginary axis the generator is skew-adjoint, so
+$g(\iu y)=0$. For any unit $u$, Duhamel differentiation and unitarity give
+\begin{equation}\label{sp:strip-quantum-derivative}
+ \frac12\partial_xg(0)
+ =\int_0^T\inner{F e^{t\iu H}u}{e^{t\iu H}u}\dd t.
+\end{equation}
+The exact eigenrelation $Hu=0$ makes this $T\inner{Fu}{u}$.
+Apply Lemma~\ref{sp:strip-lemma} with $a=s/2$. Replacing $H$ by $P$
+only multiplies the vector by $e^{-\iu rT}$ and does not change its norm.
+\end{proof}
+
+The spectral input is exactly the initial eigenrelation. The argument
+does not replace a quantum trajectory by a classical trajectory, and
+does not require an eigenvector of the perturbed nonselfadjoint
+generator. The imaginary part of the coupling is integrated against the
+fixed probability density \eqref{sp:beta}.
+
+\subsection{A quasimode version without exponential error}
+
+\begin{proposition}[Quasimode amplifier]
+\label{sp:quasimode-amplifier}
+Let $u\in\operatorname{Dom}P$, $\norm u=1$, and
+\[
+ \delta=\norm{(P-r)u}.
+\]
+Then
+\begin{equation}\label{sp:quasimode-amp}
+ sT\inner{Fu}{u}
+ \le
+ \int_\R\beta(v)\log\norm{
+ e^{T(\iu P+\frac{s}{2}(1+\iu v)F)}u
+ }^2\dd v
+ +sM_F T^2\delta .
+\end{equation}
+After division by $sT$, the error is $M_FT\delta$.
+\end{proposition}
+
+\begin{proof}
+Use the same strip function and \eqref{sp:strip-quantum-derivative}
+with $H=P-r$. The spectral theorem gives
+$\norm{e^{t\iu(P-r)}u-u}\le t\delta$. Since both vectors have norm one,
+\[
+ \left|
+ \inner{F e^{t\iu(P-r)}u}{e^{t\iu(P-r)}u}
+ -\inner{Fu}{u}
+ \right|\le2M_Ft\delta.
+\]
+Integrating gives an error at most $M_FT^2\delta$ in the time integral,
+and Lemma~\ref{sp:strip-lemma} proves the result.
+\end{proof}
+
+\begin{remark}[Why the error has no unstable exponential]
+The proof differentiates at zero coupling, where the evolution is
+unitary. Comparing two positively damped trajectories for the whole
+time interval would introduce avoidable exponential factors. The
+estimate \eqref{sp:quasimode-amp} is exact and does not require
+smallness of $sT$.
+\end{remark}
+
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

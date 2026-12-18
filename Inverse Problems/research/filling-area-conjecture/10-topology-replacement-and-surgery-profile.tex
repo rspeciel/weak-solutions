@@ -1,0 +1,613 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Length}{\operatorname{Length}}
+\newcommand{\dd}{\,d}
+\newcommand{\scrS}{\mathcal S}
+
+\title{Topology Replacement and the Surgery Profile\\
+for the Filling Area Conjecture}
+\author{}
+\date{July 2026}
+
+\hypersetup{
+  pdftitle={Topology Replacement and the Surgery Profile for the Filling Area Conjecture},
+  pdfauthor={},
+  pdfsubject={Topological replacement inequalities in a least-genus filling counterexample},
+  pdfkeywords={minimal filling, topology replacement, hemispherical capping, surgery profile}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note proves the general topological replacement inequality obeyed by a
+least-genus counterexample to the filling area conjecture for the circle.
+Replacing an interior region by a lower-topology region which creates no new
+boundary shortcuts costs at least the removed area plus the full area deficit.
+Hemispherical replacement yields a squared-boundary inequality for arbitrary
+topology-carrying domains, including domains with several components.  The
+associated surgery profile is not merely bounded below by the deficit: a
+product-collar exhaustion shows that it equals the deficit exactly.  We also
+record two rigorous consequences: the stationary-boundary equation conditional
+on the existence of a smooth interior local minimizer, and a coarea
+differential inequality for smooth topology-carrying core flows.  No existence,
+extraction, or nonsmooth distance-core theorem is asserted here.
+\end{abstract}
+
+\tableofcontents
+
+\section{Least-genus setup and imported inputs}
+
+Put
+\[
+ C=\mathbb R/2\pi\mathbb Z,
+ \qquad
+ d_C(s,t)=\min_{k\in\mathbb Z}|s-t+2\pi k|.
+\]
+Let \(M\) be a compact, connected, oriented, smooth Riemannian surface with
+exactly one boundary component and an orientation-preserving parametrization
+\(\iota:C\to\partial M\).  Assume that \(M\) is exactly normalized:
+\begin{equation}\label{eq:exact-normalization}
+ \iota^*(g|_{\partial M})=ds^2,
+ \qquad
+ d_M(\iota(s),\iota(t))=d_C(s,t).
+\end{equation}
+We also assume that a neighborhood of the distinguished boundary is the flat
+product collar
+\[
+ [0,\eta)\times C,
+ \qquad
+ g=dr^2+ds^2,
+\]
+with the distinguished boundary at \(r=0\).
+
+Suppose that the filling area conjecture is false, choose such a
+counterexample of least orientable genus, and write
+\begin{equation}\label{eq:deficit}
+ \Area(M)=2\pi-\delta,
+ \qquad
+ \delta>0.
+\end{equation}
+Thus no filling of lower orientable genus which satisfies the boundary-distance
+lower bounds can have area below \(2\pi\).  The disk theorem, proved in the
+visual-order note, ensures that \(M\) has positive genus.
+
+Two established facts from the normalization and surgery note will be used
+without repeating their proofs.  First, a continuous positive-definite metric
+which is smooth away from finitely many smooth seams can be smoothed from
+above, away from the distinguished boundary, with arbitrarily small area
+increase.  Second, quadratic-form domination of metrics preserves every
+length lower bound.  These inputs allow the topological arguments below to be
+carried out first for a continuous glued metric and then for a smooth metric.
+
+\section{Topology bookkeeping}
+
+Let
+\[
+ H=H_1\sqcup\cdots\sqcup H_m\Subset\operatorname{int}M
+\]
+be a finite disjoint union of compact, connected, smoothly embedded
+subsurfaces.  Write \(h_j\) for the genus of \(H_j\), \(k_j\geq1\) for its
+number of boundary components, and
+\[
+ K=\sum_{j=1}^m k_j.
+\]
+Assume that
+\[
+ N:=\overline{M\setminus H}
+\]
+is connected.  It contains the distinguished boundary and has \(K+1\)
+boundary components.  Define the topological charge
+\begin{equation}\label{eq:topological-charge}
+ q(H):=\sum_{j=1}^m(h_j+k_j-1).
+\end{equation}
+A disk contributes zero, an annulus contributes one, and every positive-genus
+component contributes at least one.
+
+\begin{lemma}[Exact genus drop]\label{lem:genus-drop}
+Let \(N^{\mathrm{cap}}\) be obtained from \(N\) by attaching a topological disk
+to every component of \(\partial H\).  Then
+\begin{equation}\label{eq:genus-drop}
+ \operatorname{genus}(M)-\operatorname{genus}(N^{\mathrm{cap}})
+ =q(H).
+\end{equation}
+In particular, capping lowers genus exactly when \(q(H)\geq1\).
+\end{lemma}
+
+\begin{proof}
+Let \(g\) be the genus of \(M\), and let \(n\) be the genus of \(N\).
+Since \(N\) has \(K+1\) boundary components,
+\[
+ \chi(N)=2-2n-(K+1)=1-2n-K.
+\]
+Moreover,
+\[
+ \sum_{j=1}^m\chi(H_j)
+ =\sum_{j=1}^m(2-2h_j-k_j)
+ =2m-2\sum_{j=1}^m h_j-K.
+\]
+Euler characteristic is additive when surfaces are glued along circles.
+Consequently
+\[
+ 1-2g=\chi(M)
+ =\chi(N)+\sum_{j=1}^m\chi(H_j)
+ =1-2n+2m-2\sum_{j=1}^m h_j-2K.
+\]
+It follows that
+\[
+ g=n+\sum_{j=1}^m(h_j+k_j-1)=n+q(H).
+\]
+Capping boundary circles does not change genus, so
+\(\operatorname{genus}(N^{\mathrm{cap}})=n\).
+\end{proof}
+
+\section{Dominating replacements}
+
+Let \(R\) be a compact, possibly disconnected, oriented Riemannian surface.
+Assume that every component of \(R\) has nonempty boundary and that an
+orientation-reversing arclength isometry identifies all of \(\partial R\) with
+\(\partial H\).  We impose the following component condition: the boundary
+circles of each connected component of \(R\) correspond to boundary circles
+of a single component \(H_j\).  Write \(d_R\) and \(d_{H_j}\) for the
+respective intrinsic length metrics, with boundary points included.
+
+\begin{definition}[Dominating replacement]\label{def:dominating-replacement}
+The replacement \(R\) \emph{dominates \(H\) at the interface} if, whenever
+\(x,y\) lie on boundary circles belonging to the same connected component of
+\(R\), and those circles correspond to \(H_j\), one has
+\begin{equation}\label{eq:interface-domination}
+ d_R(x,y)\geq d_{H_j}(x,y).
+\end{equation}
+\end{definition}
+
+The inequality has the direction required for path replacement: an excursion
+through the new region must be no shorter than a path which was available in
+the removed region.
+
+\subsection{Continuity of the glued metric}
+
+Agreement of the induced arclength metrics is enough to obtain a continuous
+piecewise-smooth metric after gluing.  Indeed, fix arclength \(s\) on an
+interface circle.  Fermi collars on the \(N\)-side and the \(R\)-side have
+metrics
+\[
+ dt^2+a_-(t,s)^2ds^2,
+ \qquad
+ dt^2+a_+(t,s)^2ds^2,
+\]
+respectively, with
+\[
+ a_-(0,s)=a_+(0,s)=1.
+\]
+Using a signed normal coordinate across the seam therefore gives a continuous
+metric tensor.  Its first normal derivatives may jump, which is precisely the
+situation covered by dominating seam smoothing.
+
+\begin{lemma}[Excursion replacement]\label{lem:excursion}
+Let
+\[
+ M_R=N\cup_{\partial H}R
+\]
+carry the continuous glued metric.  If \(R\) dominates \(H\), then
+\begin{equation}\label{eq:distance-domination}
+ d_{M_R}(x,y)\geq d_M(x,y)
+ \qquad(x,y\in\partial M).
+\end{equation}
+In particular, \(M_R\) preserves all distinguished boundary-distance lower
+bounds.
+\end{lemma}
+
+\begin{proof}
+Let \(\sigma\) be a rectifiable path in \(M_R\) whose endpoints lie on the
+distinguished boundary.  The preimage under \(\sigma\) of
+\(\operatorname{int}R\) is a countable union of disjoint open intervals.
+Each corresponding maximal excursion lies in one component of \(R\), has
+interface endpoints \(x,y\), and has length at least
+\[
+ d_R(x,y)\geq d_{H_j}(x,y)
+\]
+for the associated component \(H_j\).
+
+Fix \(\varepsilon>0\).  Replace each excursion by a path in \(H_j\) whose
+length is within \(\varepsilon 2^{-j}\) of \(d_{H_j}(x,y)\).  The usual
+finite-partial replacement followed by rectifiable-path compactness, or
+equivalently concatenation after discarding zero-length intervals, gives a
+path in \(M\) with the same outer endpoints and length at most
+\(\Length(\sigma)+\varepsilon\).  Hence
+\[
+ d_M(x,y)\leq\Length(\sigma)+\varepsilon.
+\]
+Taking the infimum over \(\sigma\) and then letting
+\(\varepsilon\downarrow0\) proves \eqref{eq:distance-domination}.
+\end{proof}
+
+\begin{theorem}[Topology-replacement cost]\label{thm:replacement-cost}
+Suppose that the smooth oriented surface underlying \(M_R\) has genus strictly
+smaller than that of \(M\).  If \(R\) dominates \(H\), then
+\begin{equation}\label{eq:replacement-cost}
+ \boxed{\Area(R)\geq\Area(H)+\delta.}
+\end{equation}
+The areas in \eqref{eq:replacement-cost} are those of the pieces before seam
+smoothing.
+\end{theorem}
+
+\begin{proof}
+Suppose instead that
+\[
+ \Area(R)<\Area(H)+\delta.
+\]
+The continuous glued metric has area
+\[
+ \Area(M_R)=\Area(M)-\Area(H)+\Area(R)<2\pi.
+\]
+By Lemma~\ref{lem:excursion}, it preserves the distinguished
+boundary-distance lower bounds.  The Fermi-collar observation above makes the
+glued metric continuous across each seam.  Dominating seam smoothing,
+supported away from the distinguished boundary, gives a smooth metric which
+is pointwise no smaller and whose area is still below \(2\pi\), if the
+smoothing error is chosen smaller than
+\(\Area(H)+\delta-\Area(R)\).
+
+The boundary metric and its boundary arcs are unchanged.  Thus the smoothed
+metric is again exactly normalized: its boundary distances are at least
+\(d_C\), while the unchanged shorter boundary arcs give the opposite
+inequality.  This produces a lower-genus counterexample, contrary to the
+choice of \(M\).
+\end{proof}
+
+\begin{remark}
+The topological charge \(q(H)\) is not needed in
+Theorem~\ref{thm:replacement-cost} once the genus drop of the particular
+replacement is assumed.  Its role is to verify that the canonical
+hemispherical replacement below lowers genus.
+\end{remark}
+
+\section{Hemispherical replacement}
+
+\begin{theorem}[Multi-domain hemispherical inequality]
+\label{thm:multi-domain}
+Let \(H\) satisfy the hypotheses of Section~2 and suppose \(q(H)\geq1\).
+Enumerate the components of \(\partial H\) as
+\(\gamma_1,\ldots,\gamma_K\), and put
+\(\ell_i=\Length(\gamma_i)\).  Then
+\begin{equation}\label{eq:multi-domain}
+ \boxed{
+ \sum_{i=1}^K\ell_i^2
+ \geq2\pi\bigl(\Area(H)+\delta\bigr).
+ }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Attach to every \(\gamma_i\) a round hemisphere whose equator has
+circumference \(\ell_i\).  Its area is \(\ell_i^2/(2\pi)\).  The intrinsic
+distance in the hemisphere between two equatorial points equals their shorter
+equatorial arc length.  That arc is also an admissible path along the
+corresponding boundary component of \(H_j\), so its length is at least the
+intrinsic distance in \(H_j\).  The disjoint union of the hemispheres is
+therefore a dominating replacement.
+
+The resulting surface is \(N^{\mathrm{cap}}\), whose genus is lower by
+\(q(H)\) according to Lemma~\ref{lem:genus-drop}.  Applying
+Theorem~\ref{thm:replacement-cost} gives
+\[
+ \frac1{2\pi}\sum_{i=1}^K\ell_i^2
+ \geq\Area(H)+\delta.
+\]
+\end{proof}
+
+\begin{corollary}[A positive-genus region behind one neck]
+\label{cor:separating-neck}
+Let \(H\Subset\operatorname{int}M\) be connected, have positive genus, have
+connected complement, and have one boundary component \(\gamma\).  Then
+\begin{equation}\label{eq:separating-neck}
+ \Length(\gamma)^2
+ \geq2\pi\bigl(\Area(H)+\delta\bigr).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Here \(q(H)=\operatorname{genus}(H)\geq1\), and
+Theorem~\ref{thm:multi-domain} has one boundary term.
+\end{proof}
+
+\begin{corollary}[Simultaneous-region inequality]
+\label{cor:simultaneous-regions}
+For a finite disjoint union \(H=\bigsqcup_jH_j\) satisfying the hypotheses of
+Theorem~\ref{thm:multi-domain},
+\begin{equation}\label{eq:simultaneous-regions}
+ \frac1{2\pi}
+ \sum_{\gamma\subset\partial H}\Length(\gamma)^2
+ -\sum_j\Area(H_j)
+ \geq\delta.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+This is \eqref{eq:multi-domain} after rearrangement.
+\end{proof}
+
+\begin{remark}[What simultaneity does and does not improve]
+If every \(H_j\) has positive topological charge, then the common-complement
+hypothesis makes each \(H_j\) individually admissible: its complement is the
+connected set obtained by adjoining the other \(H_i\)'s to \(N\).
+Separate applications of Theorem~\ref{thm:multi-domain} then give the stronger
+sum of one deficit for each component.  Thus
+\eqref{eq:simultaneous-regions} is not stronger merely because several
+topology-carrying components are present.
+
+The genuinely additional force of simultaneous replacement is that components
+of charge zero may accompany a topology-carrying component.  Their surgery
+surpluses need not be positive, and \eqref{eq:simultaneous-regions} constrains
+the total collection even though no lower-genus argument applies to a
+charge-zero component by itself.
+\end{remark}
+
+\begin{remark}[Relation to the established one-loop obstruction]
+For a shrinking annular neighborhood of a nonseparating curve \(\gamma\),
+Theorem~\ref{thm:multi-domain} reduces to
+\(\Length(\gamma)^2\geq\pi\delta\).  That least-genus systolic obstruction,
+including its cut-and-cap proof and its visual-order consequences, is owned by
+\texttt{05-visual-order-handle-detection-and-least-genus.tex} and is
+not duplicated here.
+\end{remark}
+
+\begin{remark}[Why the proposed graph-core estimate is omitted]
+The weaker proposed conclusion
+\(L(\Gamma)^2\geq\pi\delta/2\) for a topology-carrying embedded graph is
+superseded by the established one-loop obstruction.  Under the connected
+complement hypothesis, the inclusion of a sufficiently small regular
+neighborhood \(H_\varepsilon\) into \(M\) is injective on
+\(H_1(-;\mathbb Z_2)\): in Mayer--Vietoris, the inner boundary classes are
+independent in the complement because the distinguished boundary supplies
+the one omitted boundary class.  Since \(q(H_\varepsilon)\geq1\), the graph
+contains a simple cycle representing a nonzero class in \(M\), of length at
+most its total edge length \(L(\Gamma)\).  Rounding that cycle and applying
+the systolic obstruction from document 05 gives the sharper estimate
+\[
+ L(\Gamma)^2\geq\pi\delta.
+\]
+\end{remark}
+
+\section{The exact surgery profile}
+
+\begin{definition}[Surgery surplus and topological profile]
+\label{def:surgery-profile}
+For every admissible finite union \(H\) as in Section~2 with \(q(H)\geq1\),
+define
+\begin{equation}\label{eq:surgery-surplus}
+ \scrS(H)
+ :=\frac1{2\pi}
+   \sum_{\gamma\subset\partial H}\Length(\gamma)^2
+   -\Area(H).
+\end{equation}
+Define
+\begin{equation}\label{eq:topological-profile}
+ \scrS_{\mathrm{top}}(M)
+ :=\inf\{\scrS(H):
+ H\Subset\operatorname{int}M,\ 
+ \overline{M\setminus H}\text{ connected},\
+ q(H)\geq1\}.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Exact value of the surgery profile]
+\label{thm:profile-equality}
+For the least-genus counterexample fixed in Section~1,
+\begin{equation}\label{eq:profile-equality}
+ \boxed{\scrS_{\mathrm{top}}(M)=\delta.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:multi-domain} says that
+\(\scrS(H)\geq\delta\) for every admissible \(H\), so
+\[
+ \scrS_{\mathrm{top}}(M)\geq\delta.
+\]
+
+For the reverse inequality, use the flat product collar.  For
+\(0<t<\eta\), remove the open subcollar \([0,t)\times C\), and let \(H_t\)
+be the remaining compact core.  It is connected, lies compactly in
+\(\operatorname{int}M\), has connected complement, and has the same positive
+genus as \(M\).  Thus \(q(H_t)\geq1\).  Moreover,
+\[
+ \Length(\partial H_t)=2\pi,
+ \qquad
+ \Area(H_t)=\Area(M)-2\pi t
+ =2\pi-\delta-2\pi t.
+\]
+Consequently
+\[
+ \scrS(H_t)
+ =\frac{(2\pi)^2}{2\pi}
+  -(2\pi-\delta-2\pi t)
+ =\delta+2\pi t.
+\]
+Letting \(t\downarrow0\) gives
+\(\scrS_{\mathrm{top}}(M)\leq\delta\).
+\end{proof}
+
+\begin{remark}
+The profile value itself carries no numerical information beyond the deficit:
+it is saturated by cores escaping through the distinguished boundary collar.
+Its useful content is the family of pointwise inequalities
+\(\scrS(H)\geq\delta\) for all admissible topology-carrying domains, especially
+domains with positive area or charge-zero companion components.
+\end{remark}
+
+\section{Stationary boundaries: a rigorous conditional implication}
+
+The next calculation does not assert that the infimum
+\eqref{eq:topological-profile} is attained.  It gives the necessary boundary
+equation if a smooth interior local minimizer exists.  For clarity, take \(H\)
+connected of genus \(h\), with
+\[
+ \partial H=\gamma_1\sqcup\cdots\sqcup\gamma_k,
+ \qquad
+ L_i=\Length(\gamma_i).
+\]
+Orient each boundary component positively.  Let \(\nu\) be the outward unit
+conormal and \(T\) the positively oriented unit tangent, and set
+\[
+ k_{\mathrm{out}}=\langle\nabla_TT,\nu\rangle.
+\]
+
+\begin{proposition}[Conditional stationary-boundary equation]
+\label{prop:stationary-boundary}
+Suppose \(H\) is a smooth local minimizer of \(\scrS\) among admissible
+domains and that every sufficiently small two-sided smooth normal graph over
+each \(\gamma_i\) is allowed.  Then
+\begin{equation}\label{eq:stationary-curvature}
+ k_{\mathrm{out}}=-\frac{\pi}{L_i}
+ \qquad\text{on }\gamma_i.
+\end{equation}
+Equivalently, the geodesic curvature measured toward the interior of \(H\)
+and used in Gauss--Bonnet is \(\pi/L_i\).
+\end{proposition}
+
+\begin{proof}
+Under a normal variation with velocity \(f\nu\), the standard first-variation
+formulas are
+\[
+ L_i'=-\int_{\gamma_i}k_{\mathrm{out}}f\dd s,
+ \qquad
+ \Area(H)'=\int_{\gamma_i}f\dd s.
+\]
+Small normal graphs are ambiently isotopic to \(H\), so the topological charge
+and connected-complement condition persist.  A variation supported on
+\(\gamma_i\) therefore gives
+\[
+ \scrS'(H)
+ =\frac{L_i}{\pi}L_i'-\Area(H)'
+ =\int_{\gamma_i}
+   \left(-\frac{L_i}{\pi}k_{\mathrm{out}}-1\right)f\dd s.
+\]
+The availability of both signs and arbitrary smooth \(f\) forces the
+coefficient to vanish pointwise.
+\end{proof}
+
+\begin{corollary}[Conditional Gauss--Bonnet signature]
+\label{cor:stationary-GB}
+Under the hypotheses of Proposition~\ref{prop:stationary-boundary},
+\begin{equation}\label{eq:stationary-GB}
+ \int_HK\dd A=4\pi-4\pi h-3\pi k.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For the positive boundary orientation, the inward geodesic curvature is
+\[
+ k_{\mathrm{in}}=-k_{\mathrm{out}}=\frac{\pi}{L_i}.
+\]
+Thus every boundary component contributes
+\(\int_{\gamma_i}k_{\mathrm{in}}\dd s=\pi\).  Since
+\(\chi(H)=2-2h-k\), Gauss--Bonnet gives
+\[
+ \int_HK\dd A+k\pi=2\pi(2-2h-k),
+\]
+which is \eqref{eq:stationary-GB}.
+\end{proof}
+
+\begin{remark}[Nonattainment is already visible]
+The collar cores \(H_t\) in the proof of
+Theorem~\ref{thm:profile-equality} form a minimizing sequence which escapes to
+the distinguished boundary and has no admissible limit compactly contained in
+\(\operatorname{int}M\).  Thus a smooth minimizer cannot be assumed merely
+from the exact value of the profile.  Proposition~\ref{prop:stationary-boundary}
+is a rigorous implication, not an existence or regularity theorem.
+\end{remark}
+
+\section{Smooth topology-carrying core flows}
+
+The multi-domain inequality interacts directly with smooth Lipschitz
+exhaustions whose superlevel sets retain topology.
+
+\begin{theorem}[Differential inequality for an admissible core flow]
+\label{thm:core-flow}
+Let \(f:M\to\mathbb R\) be smooth with \(|\nabla f|\leq1\).  Suppose that for
+every regular \(t\) in an interval \((a,b)\), the superlevel set
+\[
+ H_t=\{p\in M:f(p)\geq t\}
+\]
+is a finite union of compact smooth subsurfaces contained in
+\(\operatorname{int}M\), its complement is connected, and \(q(H_t)\geq1\).
+Put \(A(t)=\Area(H_t)\).  At every regular \(t\in(a,b)\),
+\begin{equation}\label{eq:core-differential}
+ -A'(t)\geq
+ \sqrt{2\pi\bigl(A(t)+\delta\bigr)}.
+\end{equation}
+If \(a<t_0<t_1<b\) are regular values, then
+\begin{equation}\label{eq:core-integrated}
+ \sqrt{A(t_1)+\delta}
+ \leq
+ \sqrt{A(t_0)+\delta}
+ -\sqrt{\frac{\pi}{2}}\,(t_1-t_0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+At a regular value, the coarea formula gives
+\[
+ -A'(t)
+ =\int_{f=t}\frac1{|\nabla f|}\dd s
+ \geq
+ \sum_{\gamma\subset\partial H_t}\Length(\gamma)
+ =:P(t).
+\]
+By Cauchy--Schwarz for the finite list of nonnegative boundary lengths and
+Theorem~\ref{thm:multi-domain},
+\[
+ P(t)^2
+ \geq\sum_{\gamma\subset\partial H_t}\Length(\gamma)^2
+ \geq2\pi\bigl(A(t)+\delta\bigr).
+\]
+This proves \eqref{eq:core-differential}.
+
+It remains to justify integration across critical values.  The function
+\(A\) is nonincreasing and of bounded variation.  Its absolutely continuous
+derivative satisfies \eqref{eq:core-differential} almost everywhere, since
+the critical values have Lebesgue measure zero.  Its singular distributional
+derivative is a nonpositive measure.  Set
+\[
+ Y(t)=\sqrt{A(t)+\delta}.
+\]
+The BV chain rule gives
+\[
+ (D Y)_{\mathrm{ac}}
+ =\frac{A'_{\mathrm{ac}}}{2\sqrt{A+\delta}}\,\dd t
+ \leq-\sqrt{\frac{\pi}{2}}\,\dd t,
+\]
+while the singular part of \(DY\) is also nonpositive because the square-root
+function is increasing.  Hence, as measures on \((a,b)\),
+\[
+ DY\leq-\sqrt{\frac{\pi}{2}}\,\dd t.
+\]
+Regular values are continuity points of \(A\).  Integrating this measure
+inequality from \(t_0\) to \(t_1\) proves
+\eqref{eq:core-integrated}.
+\end{proof}
+
+\begin{remark}
+The theorem is deliberately restricted to smooth core flows satisfying the
+admissibility hypotheses at regular levels.  No finite-perimeter extension,
+distance-core approximation, persistence-of-topology theorem, or comparison
+with visual Abel excess is included in this note.
+\end{remark}
+
+\end{document}

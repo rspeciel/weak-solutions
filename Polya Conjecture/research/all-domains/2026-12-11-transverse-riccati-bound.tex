@@ -1,0 +1,522 @@
+% Created: 2026-12-11
+% Edited: 2026-12-11, 2026-12-15, 2026-12-16
+% Origin: Note 01 of the Planar-Polya-TeX series, supplied on 2026-12-11 and filed here as a run.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.12in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{16,71,89}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title[A transverse counting estimate]{A transverse Fourier estimate and a Riccati proof of a planar Dirichlet bound}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\PhiB}{\Phi}
+\begin{document}
+\begin{abstract}
+A single Fourier multiplier controls a sweep of an arbitrary planar open set in one direction. We obtain $\lambda_k|\Omega|\ge 0.93098375\cdot 4\pi k$. The local inequality for the compressed multiplier holds for arbitrary unions of intervals. A finite-dimensional phase argument accounts for all changes of transverse space, including the birth, merger and disappearance of intervals.
+\end{abstract}
+\maketitle
+
+\section{The bound}
+
+Let $N_\Omega^{<}(E)$ be the number of eigenvalues, with multiplicity,
+of the Friedrichs Dirichlet Laplacian strictly below $E$ on a nonempty
+bounded open $\Omega\subset\R^2$. Put
+\[
+ r=\sqrt{\frac{\sqrt{77}-6}{2}},\qquad
+ J=\frac1{\sqrt2}\left(\frac{41r}{28}-\frac{2r^3}{7}
+                              -\frac{r^5}{35}\right),\qquad
+ \gamma=\frac{\pi}{4J}.
+\]
+\begin{theorem}\label{main}
+For every such $\Omega$, every $E>0$ and every $k\ge1$,
+\[
+ N_\Omega^{<}(E)\le\frac{J}{\pi^2}|\Omega|E,\qquad
+ \lambda_k(\Omega)|\Omega|\ge4\pi\gamma k,\qquad
+ \gamma=0.93098375369\ldots .
+\]
+\end{theorem}
+Only the exact expression for $\gamma$ enters the proof. The counting
+bound is equivalent to the eigenvalue bound by taking $E$ down to an
+eigenvalue from above. Scaling reduces the proof to $E=1$.
+
+The mechanism is the following. In a slab with transverse space $V$,
+the evolution of the Cauchy data has the form $Y''+A Y=0$.
+A positive matrix $B$ satisfying $A\le B^2$ bounds the rate of an
+angle sum by $\tr B/\pi$. On passing across a vertical interface, the
+angle sum can only decrease if the two matrices are compressions of the
+same operator. A Fourier multiplier with symbol $b$ has the added
+advantage that the trace of its compression to $I$ is
+$|I|\int b/(2\pi)$. The difficulty is the order of squaring and
+compression. The estimate we need involves $\|\mathbf1_I b(D)u\|^2$.
+A full-line estimate for $\|b(D)u\|^2$ alone would not suffice.
+
+The conjectured coefficient corresponds to $\gamma=1$. \nolinkurl{research/all-domains/2026-12-11-besicovitch-transverse-obstruction.tex} examines
+the obstruction to reaching it by this particular comparison.
+For related approaches through global trace identities and parallel
+chords see \cite{trace,chords}.
+\section{A transverse Fourier inequality}
+
+\begin{theorem}\label{leakage}
+Let $I\subset\R$ be open and extend $u\in H^1_0(I)$ by zero to
+$\R$. For $D=-i\,\mathrm d/\mathrm ds$ define $\mathcal B=b(D)$ by
+\[
+ b(\xi)=\frac1{\sqrt2}
+ \left(\frac32-\xi^2-\frac{(\xi^2-1/2)^2}{7}\right)_+ .
+\]
+Then
+\begin{equation}\label{eq:leakage-bound}
+ \norm{\mathbf 1_I\mathcal B u}_{L^2(\R)}^2
+ \ge \norm{u}_{L^2(\R)}^2-\norm{u'}_{L^2(\R)}^2 .
+\end{equation}
+There is no restriction on the number or lengths of the components
+of $I$ or on the distances between them.
+\end{theorem}
+
+The issue is to pay for the part of $\mathcal B u$ outside $I$.
+The Fourier multiplier gives a surplus over the right hand side
+on the full line. We use this surplus to control three auxiliary
+quantities in $L^2$. Adding a total derivative to their quadratic
+density allows us to exploit $u=u'=0$ almost everywhere outside $I$.
+This last step is local, which accounts for the uniformity in $I$.
+
+\begin{proof}
+The multiplier is real and even, so it suffices to treat real $u$.
+Use the unitary Fourier transform with phase $e^{-is\xi}$ and put
+\[
+ t=\xi^2,\qquad x=t-\tfrac12,\qquad
+ Y(\xi)=\sqrt2\,b(\xi)=(1-x-x^2/7)_+,\qquad
+ M(\xi)=\tfrac{14}{13}(1-Y(\xi)).
+\]
+Define three real functions $m,v,h$ by
+\[
+ m=M(D)u,\qquad
+ \widehat v(\xi)=\frac{i(1/2+M(\xi))}{\xi}\widehat u(\xi),
+ \qquad h=u'-v .
+\]
+The factor $14/13$ ensures $M(0)=-1/2$, so the multiplier for
+$v$ is $O(\xi)$ at zero and $O(1/\xi)$ at infinity.
+In particular $u,v,m\in H^1(\R)$, $h\in L^2(\R)$ and
+\begin{equation}\label{eq:leakage-ode}
+ u'=v+h,\qquad v'=-u/2-m .
+\end{equation}
+On $\R\setminus I$ we have $Y(D)u=-(13/14)m$ almost everywhere.
+
+\smallskip
+\noindent\emph{The Fourier estimate.}
+Set
+\[
+ Q=\frac{m^2}{2}+\frac{(m')^2}{12}+\frac{15h^2}{8}.
+\]
+We claim that
+\begin{equation}\label{eq:leakage-global}
+ \int_\R Q\dd s
+ \le \norm{Y(D)u}_2^2-2\norm{u}_2^2+2\norm{u'}_2^2 .
+\end{equation}
+Indeed $\widehat h=i(x-M)\widehat u/\xi$. By Plancherel the
+difference of the right and left sides is
+$\int_\R G(\xi^2)|\widehat u(\xi)|^2\dd\xi$, where
+\[
+ G(t)=Y^2-1+2x-\left(\frac12+\frac t{12}\right)M^2
+               -\frac{15(x-M)^2}{8t}.
+\]
+The value at zero is understood by continuity. Let
+$t_*=(\sqrt{77}-6)/2$, so $277/200<t_*<7/5$.
+Substituting $M=x(13+2t)/13$ for $t\le t_*$ and $M=14/13$
+for $t\ge t_*$ gives
+\[
+ G(t)=
+ \begin{cases}
+ \displaystyle
+ \frac{(2t-1)^2(7605-1615t-1696t^2-196t^3)}{397488},
+       &0\le t\le t_*,\\[6pt]
+ \displaystyle
+ \frac{460t^2+54084t-75645}{16224t},&t\ge t_* .
+ \end{cases}
+\]
+The decreasing cubic is positive at $7/5$ and the increasing
+quadratic is positive at $277/200$. This proves
+\eqref{eq:leakage-global}.
+
+\smallskip
+\noindent\emph{The local estimate.}
+Introduce the homogeneous function of degree two
+\[
+ V(u,v,m)=-\frac{2vm^3}{5(m^2+u^2/4+3v^2/2)},\qquad V(0,0,0)=0 .
+\]
+It is $C^1$ and its gradient vanishes on $m=0$. We will prove
+\begin{equation}\label{eq:leakage-local}
+ Q+\frac{\mathrm d}{\mathrm ds}V(u,v,m)
+ \ge \left(\frac{13}{14}\right)^2 m^2\mathbf 1_{\R\setminus I}
+ \quad\text{almost everywhere}.
+\end{equation}
+It suffices to work where $m\ne0$. Use the variables
+\[
+ q=\frac{u}{2m},\qquad z=\frac{3v^2}{2m^2},\qquad H=1+q^2+z .
+\]
+Direct differentiation gives
+\[
+ V_u=\frac{2vq}{5H^2},\qquad
+ V_v=-\frac{2m(1+q^2-z)}{5H^2},\qquad
+ V_m=-\frac{2v(3H-2)}{5H^2}.
+\]
+By \eqref{eq:leakage-ode},
+\[
+ Q+V'=\frac{m^2}{2}+vV_u-m(1+q)V_v
+       +\frac{15h^2}{8}+V_u h+\frac{(m')^2}{12}+V_m m' .
+\]
+Minimizing in $h,m'$ replaces the last four terms by
+$-2V_u^2/15-3V_m^2$. Thus $H^4(Q+V')/m^2\ge P(q,z)$, with
+\begin{align*}
+ P(q,z)
+ &=\frac{H^4}{2}+
+ \frac25\left(\frac23 qz+(1+q)(1+q^2-z)\right)H^2\\
+ &\quad-\frac{2z}{75}
+       \left(\frac8{15}q^2+12(3H-2)^2\right).
+\end{align*}
+Here is an explicit check of $P\ge0$. Denote the coefficient of
+$q^k z^j$ in $P$ by $c_{kj}$, with missing coefficients zero.
+Since $2|q|^{2i+1}\le q^{2i}+q^{2i+2}$ and $z\ge0$,
+\[
+ P\ge\sum_{j,i=0}^4 d_{ji}z^j q^{2i},\qquad
+ d_{ji}=c_{2i,j}-\frac{|c_{2i-1,j}|+|c_{2i+1,j}|}{2}.
+\]
+Expanding with $H=1+q^2+z$ gives
+\[
+ \begin{array}{c|rrrrr}
+ j\backslash i&0&1&2&3&4\\ \hline
+ 0&7/10&12/5&3&8/5&3/10\\
+ 1&131/75&4349/1125&63/25&5/3&0\\
+ 2&46/75&-22/75&44/15&0&0\\
+ 3&-101/75&29/15&0&0&0\\
+ 4&1/2&0&0&0&0
+ \end{array}
+\]
+In column zero the terms of positive degree in $z$ sum to
+\[
+ \tfrac12 z^2(z-\tfrac32)^2+
+ z\left(\tfrac{23}{150}z^2-\tfrac{307}{600}z+\tfrac{131}{75}\right).
+\]
+In column one they give
+$z(29z^2/15-22z/75+4349/1125)$ before multiplication by $q^2$.
+Both quadratics have negative discriminant and positive leading
+coefficient. All remaining entries are nonnegative. This proves
+$Q+V'\ge0$ everywhere the derivatives exist.
+
+On $\R\setminus I$, both $u$ and $u'$ vanish almost everywhere
+by zero extension from $H^1_0(I)$. Hence $q=0$ and $h=-v$.
+Keep this value of $h$ and minimize only in $m'$. With $H=1+z$,
+\begin{align*}
+ \frac{H^4}{m^2}
+ \left(Q+V'-\frac{169}{196}m^2\right)
+ &\ge \left(\frac12-\frac{169}{196}+\frac54 z\right)H^4
+        +\frac25(1-z)H^2-\frac8{25}z(1+3z)^2\\
+ &=\frac54 z^5+\frac{909}{196}z^4+\frac{6789}{2450}z^3
+   +\frac{1241}{2450}z^2-\frac{583}{4900}z+\frac{37}{980}>0 .
+\end{align*}
+The last three terms form another quadratic with negative
+discriminant. This proves \eqref{eq:leakage-local}.
+
+The function $V(u,v,m)$ belongs to $W^{1,1}(\R)$ by homogeneity,
+the chain rule and Cauchy--Schwarz. Its derivative therefore has
+integral zero. Combining \eqref{eq:leakage-local} and
+\eqref{eq:leakage-global} gives
+\[
+ \norm{\mathbf 1_{\R\setminus I}Y(D)u}_2^2
+ \le \int_\R Q\dd s
+ \le \norm{Y(D)u}_2^2-2\norm{u}_2^2+2\norm{u'}_2^2 .
+\]
+Since $Y(D)=\sqrt2\,\mathcal B$, this is \eqref{eq:leakage-bound}.
+\end{proof}
+
+\section{Finite-dimensional phase comparison}
+
+For a positive definite matrix $B$ and a Hermitian matrix $R$ on the
+same finite-dimensional space define
+\[
+ \Phi_B(R)=\tr f(B^{-1/2}RB^{-1/2}),\qquad
+ f(x)=\frac12-\frac1\pi\arctan x .
+\]
+Thus $f(-\infty)=1$ and $f(+\infty)=0$. Use value zero on the
+zero-dimensional space. Subscripts $W$ on forms denote compression.
+
+\begin{lemma}\label{restrict}
+For every subspace $W$ one has $\Phi_{B_W}(R_W)\le\Phi_B(R)$.
+\end{lemma}
+\begin{proof}
+The generalized eigenvalues of $(R_W,B_W)$ are the eigenvalues of
+$B^{-1/2}RB^{-1/2}$ compressed to $B^{1/2}W$, by the Rayleigh
+quotient. Ordered increasingly, the $j$th is no smaller than the
+$j$th full eigenvalue. Apply the positive decreasing function $f$.
+\end{proof}
+
+\begin{lemma}\label{slab}
+Let $A$ be Hermitian on $V$, $B>0$ and $A\le B^2$.
+Fix $W\subset V$ and a Hermitian form $R_0$ on $W$. Consider
+\[
+ q_t(u)=\int_0^t\bigl(|u'|^2-\langle Au,u\rangle\bigr)\dd x
+               +\langle R_0u(0),u(0)\rangle ,
+ \quad u\in H^1((0,t),V),\quad u(0)\in W .
+\]
+Write $n(t)$ for its negative index with $u(t)=0$. If this
+Dirichlet-end problem has no zero eigenvalue, define $R(t)$ as
+the form of stationary values of $q_t$ for prescribed $u(t)$.
+Then
+\[
+ n(t)+\Phi_B(R(t))\le \Phi_{B_W}(R_0)+t\tr B/\pi .
+\]
+\end{lemma}
+\begin{proof}
+Let $P$ be orthogonal projection onto $W$, and extend $R_0$ by zero.
+The matrix solution of
+\[
+ Y''+AY=0,\qquad Y(0)=P,\qquad Y'(0)=R_0+I-P
+\]
+parametrizes all solutions with the variational left condition
+$u(0)\in W$, $Pu'(0)=R_0u(0)$. Its columns are independent as
+Cauchy data. The Wronskian $Y^*Y'-Y'^*Y$ vanishes. The singular
+times of $Y$ are precisely the Dirichlet-end zero modes, and at all
+other times integration by parts gives
+$R=Y'Y^{-1}=R^*$ and $R'=-A-R^2$.
+
+Set $S=B^{-1/2}RB^{-1/2}$. Between singular times the trace derivative
+formula for a smooth function of a Hermitian matrix gives
+\begin{align*}
+ \pi\frac{\mathrm d}{\mathrm dt}\Phi_B(R)
+  &=\tr (I+S^2)^{-1}(B^{-1/2}AB^{-1/2}+SBS)\\
+  &\le\tr (I+S^2)^{-1}(B+SBS)=\tr B .
+\end{align*}
+The last equality uses cyclicity. The form with zero right trace
+is positive for small $t$ by $|u(0)|^2\le t\int|u'|^2$ and the
+one-sided Poincar\'e estimate. At zero the expansions of $Y,Y'$
+in $W\oplus W^\perp$ give
+$R(t)=t^{-1}(I-P)+R_0+O(t)$.
+After conjugation by $B^{-1/2}$ the bounded eigenvalues tend to those
+of the compression of $B^{-1/2}R_0 B^{-1/2}$ to $B^{1/2}W$.
+This follows by eliminating the diverging block. Thus the initial
+phase is $\Phi_{B_W}(R_0)$.
+
+We give details at a singular time $t_0>0$. Set $K=\ker Y(t_0)$.
+The Wronskian and uniqueness imply that $Y'(t_0)$ maps $K$
+isomorphically onto $F=(\ran Y(t_0))^\perp$. In the splittings
+$K\oplus K^\perp$ and $F\oplus F^\perp$, the first diagonal block
+of $Y(t)$ is $(t-t_0)Y'(t_0)|_K+O((t-t_0)^2)$, the off-diagonal
+blocks vanish at $t_0$, and the second diagonal block is invertible.
+Block inversion gives a simple pole of $R$ with residue $P_F$.
+The bounded part extends analytically. Hence $\dim K$ eigenvalues
+of $S$ pass from $-\infty$ to $+\infty$ and the bounded limits
+coincide on both sides, by the same block elimination as at zero.
+The phase drops by $\dim K$.
+
+For completeness, rescale the form to $(0,1)$ by $u(x)=w(x/t)$.
+Its derivative at a zero mode is
+\[
+ -t^{-2}\int_0^1 |w'|^2\dd y-\int_0^1\langle Aw,w\rangle\dd y
+ =-|u'(t)|^2 .
+\]
+Here $|u'|^2+\langle Au,u\rangle$ is constant and $u(t)=0$.
+Uniqueness gives strict negativity on the whole kernel. On the fixed
+form space the operator in the $H^1$ norm is a positive isomorphism
+plus a compact perturbation, by the zero right trace. Eliminating
+the invertible complement of its kernel shows that the negative
+index increases by exactly $\dim K$. There are finitely many such
+times on a bounded interval by analyticity and invertibility near
+zero. Thus $n+\Phi_B$ has matching one-sided limits at each crossing.
+Integrating the derivative bound proves the claim.
+\end{proof}
+
+\section{Changes of transverse space}
+
+Partition $a=x_0<\cdots<x_m=b_0$. On each strip
+$(x_{j-1},x_j)$ take a finite-dimensional transverse space $V_j$
+inside a common Hilbert space. A trial function is piecewise $H^1$
+in $x$ with values in $V_j$, with equal traces at each interface
+and zero endpoints. Its quadratic form is the sum of
+$\int(\|u'\|^2-\langle A_j u,u\rangle)\dd x$. Suppose $B_j>0$
+satisfy $A_j\le B_j^2$, and agree as forms on each intersection
+$V_j\cap V_{j+1}$.
+
+\begin{proposition}\label{step}
+The negative index of this form is bounded by
+\[
+ \frac1\pi\sum_{j=1}^m(x_j-x_{j-1})\tr B_j .
+\]
+\end{proposition}
+\begin{proof}
+First assume the zero-endpoint problem on each initial portion
+$[a,x_j]$ is nonsingular. For such a portion, prescribing its last
+trace and subtracting the stationary extension decomposes the form
+into the orthogonal sum for the form pairing of its zero-endpoint
+problem and its terminal form. The extension exists uniquely by
+invertibility on the zero-trace space, since arbitrary final data
+can be extended in the last strip. On appending a strip the admissible
+trace is restricted to $W=V_j\cap V_{j+1}$. The old negative index
+is retained, and the terminal form compressed to $W$ is precisely
+the initial penalty in Lemma~\ref{slab} for the new strip.
+Its phase cannot exceed the previous terminal phase by
+Lemma~\ref{restrict} and agreement of the two metrics on $W$.
+The first strip starts with $W=0$. Iteration gives the estimate
+with the final nonnegative phase still on the left.
+An empty strip imposes zero at its ends and adds no index or phase.
+
+In general replace every $A_j$ by $A_j-\varepsilon I$. All the
+inequalities persist, and a sequence $\varepsilon\downarrow0$
+avoids the discrete exceptional spectra of the finitely many
+initial problems. Every strictly negative finite-dimensional trial
+space stays negative for small $\varepsilon$. This proves the
+strict-index assertion including degenerate endpoints.
+\end{proof}
+
+\section{The passage to arbitrary open sets}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix a finite-dimensional subspace of $C_c^\infty(\Omega)$ on which
+$\int(|\nabla u|^2-|u|^2)$ is strictly negative. Such trial spaces
+compute the strict count, by density and compactness of the unit
+sphere in each finite-dimensional subspace. Cover their common compact
+support by finitely many open axis-parallel rectangles with closures
+in $\Omega$. Their union has, between consecutive vertical sides,
+a constant section $I_j$ which is a finite union of intervals.
+The combined rectangle area, with overlaps counted once, is
+$\sum_j(x_j-x_{j-1})|I_j|\le|\Omega|$.
+
+Use a common transverse mesh containing all endpoints. Refine it
+with maximal step tending to zero. On strip $j$ use the piecewise
+linear continuous functions $V_j\subset H^1_0(I_j)$ on this mesh,
+extended by zero in the ambient line. Interpolation in $y$ of the
+fixed smooth trial functions converges in both first derivatives
+and in $L^2$. The $x$ derivative commutes with this interpolation.
+The lateral traces vanish, and the common mesh gives identical
+interface traces. This follows also from compact support in the
+rectangle union, since a point on an interface belonging to the open
+union belongs to the sections on both sides. The interpolants are
+therefore admissible in Proposition~\ref{step}. Choose $E'<1$ so
+close to $1$ that the trial form with threshold $E'$ remains strictly
+negative, and take the mesh sufficiently fine.
+
+Let $P_j$ be orthogonal projection on $V_j$ in $L^2(\R)$ and put
+\[
+ B_j=P_j\cB|_{V_j},\qquad
+ \langle A_jv,v\rangle=E'\|v\|^2-\|v'\|^2 .
+\]
+The $B_j$ agree on intersections. They are positive definite since
+the Fourier transform of a compactly supported function is entire
+and $b$ is positive on an interval. We verify $A_j\le B_j^2$.
+The projections converge strongly to multiplication by
+$\mathbf1_{I_j}$, by density. Since $I_j$ is bounded the operator
+$\mathbf1_{I_j}\cB\mathbf1_{I_j}$ is compact. Thus
+\[
+ \|(\mathbf1_{I_j}-P_j)\cB\mathbf1_{I_j}\|_{\rm op}\longrightarrow0 .
+\]
+For $v\in V_j$, the difference between
+$\|\mathbf1_{I_j}\cB v\|^2$ and $\|B_jv\|^2$ is the squared norm
+of this discarded part. Choose the squared operator norm smaller
+than $1-E'$ on every strip and apply Theorem~\ref{leakage}.
+This strict margin is what justifies squaring the finite compression.
+
+Finally factor the positive compression $\mathbf1_{I_j}\cB\mathbf1_{I_j}$
+on $L^2(\R)$ through the map
+$v\mapsto\sqrt b\,\widehat{\mathbf1_{I_j}v}$. Its squared
+Hilbert--Schmidt norm is $|I_j|\int_\R b(\xi)\dd\xi/(2\pi)$.
+Consequently
+\[
+ \tr B_j\le\frac{|I_j|}{2\pi}\int_\R b(\xi)\dd\xi
+          =\frac{|I_j|}{\pi}J .
+\]
+Here $b$ is supported on $[-r,r]$ and integration gives the stated
+value of $J$. Proposition~\ref{step} bounds the dimension of the
+original trial space by $J|\Omega|/\pi^2$, as claimed.
+\end{proof}
+
+\section*{Status and open questions}
+\begin{description}
+\item[Question.] Theorem~\ref{main}: for every nonempty
+bounded open $\Omega\subset\R^2$, every $E>0$ and $k\ge1$,
+$N_\Omega^<(E)\le J|\Omega|E/\pi^2$ and
+$\lambda_k(\Omega)|\Omega|\ge4\pi\gamma k$ with
+$\gamma=\pi/(4J)=0.93098375\ldots$. The ingredients are
+Theorem~\ref{leakage} ($\|\mathbf1_I b(D)u\|^2\ge\|u\|^2-\|u'\|^2$ for
+every open $I\subset\R$ and $u\in H^1_0(I)$, with the fixed symbol $b$
+above), the matrix Riccati phase comparison
+(Lemmas~\ref{restrict}, \ref{slab}, Proposition~\ref{step}) and a
+rectangle and transverse-mesh approximation.
+\item[Status.] Proved, as claimed by the note (supplied 2026-12-11; not
+independently audited).
+\item[Hypotheses.] Friedrichs
+Dirichlet Laplacian; strict count $N^<$ with multiplicity; $\Omega$
+arbitrary bounded open, with no connectedness, regularity or convexity.
+One axis-parallel sweep direction; energy scaled to $1$. The multiplier
+$b$ is independent of $\Omega$. The transverse metrics $B_j$ must be
+compressions of one operator so that they agree on $V_j\cap V_{j+1}$.
+\item[Inputs.] The proof is
+self-contained and uses no project result. It cites arXiv:2610.05636
+and \nolinkurl{research/all-domains/2026-12-15-cuts-and-localization.tex} (part~6) only as
+related approaches. Companions:
+\nolinkurl{research/all-domains/2026-12-11-transverse-translation-bound.tex}
+(new multiplier, reuses Sections 3--5 here) and
+\nolinkurl{research/all-domains/2026-12-11-besicovitch-transverse-obstruction.tex}
+(limit of this comparison).
+\item[Conclusion.] If correct,
+this raises the folder's recorded all-domain coefficient (H6,
+$\approx0.7669\cdot4\pi$) to $0.93098\cdot4\pi$; the translation
+companion claims $0.93439\cdot4\pi$ by the same route. The note
+identifies no unresolved step. The analytically densest steps, which an
+audit should take first, are the phase bookkeeping at $t=0$ and at
+singular times in Lemma~\ref{slab} (block elimination; index jump
+exactly $\dim K$), the decomposition and $\varepsilon$-perturbation in
+Proposition~\ref{step}, and the $W^{1,1}$ and chain-rule step for
+$V(u,v,m)$ in Theorem~\ref{leakage}.
+\item[Obstructions.] The note states
+that a full-line bound on $\|b(D)u\|^2$ alone does not suffice, because
+squaring and compression do not commute. It changes the assumption
+responsible for F-BT-03 (independent pointwise Riccati payment on
+parallel chords, cost $\ge1/(2\pi)$ per area) by coupling channels
+through one common transverse operator. Reaching $\gamma=1$ by this
+comparison is obstructed (Besicovitch companion).
+\item[Numerical evidence.] None. Every
+inequality is an exact polynomial or rational check written in the
+text. No scripts or certificates accompany the note.
+\item[Checks and limitations.] Filed and compiled
+with pdfLaTeX on 2026-12-11; no independent proof audit, literature
+check or certificate run in this filing. Arithmetic spot check while
+reading, not an audit: a sympy re-evaluation outside the folder
+reproduced both branches of $G(t)$, the table $d_{ji}$, the partial
+derivatives of $V$, the exterior quintic and
+$\gamma=0.9309837536908\ldots$. It checks arithmetic only, not the
+analytic steps.
+\item[Next step.] A fresh-context audit of
+Lemma~\ref{slab} and Proposition~\ref{step}, the analytic core, followed
+by a literature check of Theorem~\ref{leakage} and of the coefficient.
+\end{description}
+
+\begin{thebibliography}{9}
+\bibitem{trace}
+R. Speciel, \emph{Planar Dirichlet eigenvalue bounds from a trace identity},
+\href{https://arxiv.org/abs/2610.05636}{arXiv:2610.05636}, 2026.
+\bibitem{chords}
+R. Speciel, \emph{A Dirichlet counting bound from parallel chord lengths},
+\nolinkurl{research/all-domains/2026-12-15-cuts-and-localization.tex} (part~6), 19 November 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,534 @@
+% Created: 2026-09-11
+% Edited: 2026-09-12, 2026-09-20, 2026-10-05, 2026-11-19, 2026-12-15
+% Merged from: RESULT.md; COVERAGE.md; VERIFICATION.md; geometry-corpus/COVERAGE.md; geometry-corpus/RESULT.md; operator-corpus/HODGE_OBSTRUCTION.md; operator-corpus/LEAN_AUDIT.md; operator-corpus/RESULT.md; proof-corpus/COVERAGE.md; proof-corpus/REPORT.md
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03C9}{\ensuremath{\omega}}
+\DeclareUnicodeCharacter{2016}{\ensuremath{\|}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{{}^{\prime}}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_{\mathrm{0}}}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_{\mathrm{2}}}}
+\DeclareUnicodeCharacter{208A}{\ensuremath{_{\mathrm{+}}}}
+\DeclareUnicodeCharacter{208B}{\ensuremath{_{\mathrm{-}}}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb{R}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2714}{\ensuremath{\checkmark}}
+}\makeatother
+\begin{document}
+\section{Attempt to prove the formalized planar Dirichlet Pólya conjecture}
+The \href{../../lean/Polya/Statement.lean}{original proposition}
+remains open. The formal results here are the
+\href{../../lean/Polya/Foundations.lean}{foundations},
+\href{../../lean/Polya/Localization.lean}{localization} and
+\href{../../lean/Polya/ScalarWitness.lean}{scalar witness}.
+The smooth-core reduction below keeps the joined dyadic geometry.
+Its analytical argument must be distinguished from the Lean results.
+The scalar obstruction concerns relaxed spectral data. The Hodge
+obstruction uses actual domains.
+\protect\hypertarget{f-geometry-corpus-result-md}{}{}
+
+\subsection{Exact smooth-core reduction and two geometric obstructions}
+\textbf{Status, 11 September 2026:} the reduction and Robin obstruction below are proved analytically. They do not prove planar Dirichlet Pólya. The geometric construction has not been formalized in Lean. The parent investigation develops the abstract finite-dimensional support and transfer lemmas separately; only a successful Lean build can establish their formal status.
+
+The question investigated was whether the full source corpus supplies a geometric bridge from the statement in \texttt{lean/Polya/Statement.lean} to a proved class, or a new estimate that closes that bridge. The useful simplification is that this particular smooth-core definition permits exact localization of an entire trial space. Neither spectral convergence nor a quantitative approximation error is needed for the domain reduction. The unresolved sharp count on joined square domains remains substantive. Independently, a constant test function makes the failure of Note 08's canonical determinant average unconditional, strengthening its recorded conditional disk calculation.
+
+\subsubsection{1. The exact object being reduced}
+The existing Lean file uses the Euclidean plane, real-valued smooth functions, whole-plane Lebesgue integrals, and
+
+\[
+\begin{aligned}
+\mathcal T(\Omega)&=\{u\in C^\infty(\mathbb R^2;\mathbb R):
+ \operatorname{supp}u\text{ compact},\ \operatorname{supp}u\subset\Omega\},\\
+M(u)&=\int_{\mathbb R^2}u^2,\qquad
+Q(u)=\int_{\mathbb R^2}|Du|^2,\\
+B_k(\Omega)&=\{t\in\mathbb R:\exists V\subset\mathcal T(\Omega),\ 
+ \dim_{\mathbb R}V=k,\ Q(u)\le tM(u)\ (u\in V)\},\\
+\lambda_k^{\mathrm{core}}(\Omega)&=\inf B_k(\Omega).
+\end{aligned}
+\tag{1}
+\]
+
+Here support means closed topological support, matching Lean's \texttt{tsupport}. The norm of the scalar derivative is the Euclidean gradient norm. The exact statement is
+
+\[
+\frac{4\pi k}{|\Omega|}\le\lambda_k^{\mathrm{core}}(\Omega),
+\qquad k\ge1,
+\tag{2}
+\]
+
+for every nonempty bounded open \(\Omega\subset\mathbb R^2\), with no connectedness or boundary regularity assumption.
+
+For such sets, \(0<|\Omega|<\infty\). The sets \(B_k(\Omega)\) are nonempty and bounded below by zero: choose \(k\) disjoint small balls in one ball contained in \(\Omega\), and a nonzero smooth bump in each. Their span has diagonal mass and energy forms, so the largest of the finitely many quotients is an admissible upper bound. Conversely, a nonzero vector in any admissible \(k\)-space has positive mass by continuity and nonzero value on a small ball, and nonnegative energy; therefore its admissible \(t\) is nonnegative. All these integrals are finite: the function and its derivative are continuous and compactly supported, and the derivative vanishes off the topological support by local constancy there.
+
+These facts justify the ordinary real infima used below. They are mathematical arguments, not a claim that the original Lean file already proves the corresponding lemmas. The usual identification with the Friedrichs Dirichlet spectrum additionally uses density of the smooth core in \(H^1_0(\Omega)\) and the variational principle; that identification is unnecessary for the following exact reduction of (1).
+
+\subsubsection{2. Every finite-dimensional smooth-core space has common compact support}
+\textbf{Lemma 1.} Let \(V\) be a finite-dimensional real vector space of functions in \(\mathcal T(\Omega)\). There is a compact \(K\subset\Omega\) such that
+
+\[
+\operatorname{supp}v\subset K\quad(v\in V).
+\tag{3}
+\]
+
+\textbf{Proof.} Choose a finite basis \(u_1,\ldots,u_k\) and put \(K=\bigcup_{i=1}^k\operatorname{supp}u_i\). This finite union is compact and contained in \(\Omega\). Outside \(K\) every basis function is zero, so every finite linear combination is zero. Since \(K\) is closed, the closure of the nonzero set of every \(v\in V\) is contained in \(K\). This is precisely (3). If \(k=0\), use \(K=\varnothing\). If \(k\ge1\), \(K\ne\varnothing\), because a nonzero basis vector has a point where its value is nonzero. ∎
+
+In particular, whenever \(K\subset D\subset\Omega\), exactly the same functions define a trial space on \(D\). Its dimension, mass form, energy form and every cross term remain identical; the integrals in (1) are over the whole plane. There is no cutoff, change of basis, loss of dimension, or approximation error.
+
+\textbf{Clean set-family hypotheses.} Let \((D_i)_{i\in I}\) be a family of open subsets of \(\Omega\) such that
+
+\[
+\text{for every compact }K\subset\Omega,
+\text{ some }i\in I\text{ satisfies }K\subset D_i.
+\tag{4}
+\]
+
+Then for every finite \(k\),
+
+\[
+\boxed{B_k(\Omega)=\bigcup_{i\in I}B_k(D_i).}
+\tag{5}
+\]
+
+One inclusion is monotonicity of the test-function condition under \(D_i\subset\Omega\). For the other, apply Lemma 1 to a witnessing trial space and then (4). No nesting, area convergence, or regularity of the boundaries is needed. Empty members of the family cause no problem for \(k\ge1\): a member containing the nonempty common support is necessarily nonempty.
+
+A familiar sufficient condition for (4) is an increasing open exhaustion \(D_n\uparrow\Omega\). Compactness supplies a finite subcover, and increasingness places the finitely many chosen sets in one member. More generally, an open cover directed by inclusion has the same property. An arbitrary open cover without directedness is insufficient: basis functions may be supported in different members.
+
+\textbf{Theorem 2 (transfer).} Suppose every nonempty \(D_i\) in a family satisfying (4) is bounded and obeys (2). Then \(\Omega\) obeys (2).
+
+\textbf{Proof.} Fix \(k\ge1\) and \(t\in B_k(\Omega)\). By (5), \(t\in B_k(D_i)\) for a nonempty member. Area monotonicity and its Pólya bound give
+
+\[
+\frac{4\pi k}{|\Omega|}
+\le\frac{4\pi k}{|D_i|}
+\le\inf B_k(D_i)\le t.
+\]
+
+Thus \(4\pi k/|\Omega|\) is a lower bound of the nonempty set \(B_k(\Omega)\), proving the result. ∎
+
+The same proof works for any nonnegative numerator depending only on the dimension and any positive monotone domain size. The analytic input is entirely in the bound on the smaller domains.
+
+\subsubsection{3. A complete dyadic construction, including seams and point contacts}
+For \(n\ge0\), let \(h_n=2^{-n}\), let
+
+\[
+Q_{n,m}=\prod_{j=1}^2[m_jh_n,(m_j+1)h_n],\qquad m\in\mathbb Z^2,
+\]
+
+and define
+
+\[
+F_n=\bigcup_{Q_{n,m}\subset\Omega}Q_{n,m},\qquad
+D_n=\operatorname{int}F_n.
+\tag{6}
+\]
+
+Because \(\Omega\) is bounded, only finitely many grid squares can occur at each fixed \(n\). Every \(F_n\) is a compact finite union and is contained in \(\Omega\), so \(D_n\) is bounded and open and satisfies \(D_n\subset\Omega\).
+
+Each coarse closed square is the union of its four closed dyadic children. If it is contained in \(\Omega\), all four children are also contained in \(\Omega\). Hence \(F_n\subset F_{n+1}\) and \(D_n\subset D_{n+1}\).
+
+To verify compact absorption explicitly, take a nonempty compact \(K\subset\Omega\) and set
+
+\[
+\delta=\operatorname{dist}(K,\mathbb R^2\setminus\Omega)>0.
+\]
+
+The complement is a nonempty closed set because \(\Omega\) is bounded. Positivity follows from compactness and openness. Choose \(n\) with \(\sqrt2h_n<\delta/2\). If \(z\) has distance less than \(\delta/4\) from \(K\), take any grid square \(Q_{n,m}\) containing \(z\). For every \(y\) in that square,
+
+\[
+\operatorname{dist}(y,K)
+\le|y-z|+\operatorname{dist}(z,K)
+<\delta/2+\delta/4<\delta.
+\]
+
+Thus \(Q_{n,m}\subset\Omega\), and \(z\in F_n\). The open \(\delta/4\)-neighborhood of \(K\) lies in \(F_n\), proving \(K\subset D_n\). The empty compact set is harmless, and some \(D_n\) is nonempty since \(\Omega\) contains a ball. This proves (4) and \(\bigcup_nD_n=\Omega\).
+
+The order of operations in (6) is essential. Joining the \textbf{closed} squares and then taking the interior fills common edges having squares on both sides. Taking the union of their open interiors leaves artificial Dirichlet slits. Diagonal point contacts can still occur; no connectedness, simple connectedness or Lipschitz regularity of the resulting whole boundary is asserted. This full family, allowing holes and disconnected pieces, is the class required for the reduction.
+
+\textbf{Corollary 3.} The exact Lean statement is equivalent to its restriction to all nonempty interiors of finite unions of closed squares in a common dyadic grid.
+
+The forward implication is restriction. The reverse implication is Theorem 2 with (6). Even \(|D_n|\uparrow|\Omega|\), though true by monotone convergence, is unnecessary for this proof.
+
+\textbf{Strict failures localize too.} If \(\lambda_k^{\mathrm{core}}(\Omega)<4\pi k/|\Omega|\), choose \(t\in B_k(\Omega)\) with \(t<4\pi k/|\Omega|\), using the infimum property. Equation (5) supplies a nonempty \(D_n\) with the same admissible \(t\). Since \(t\ge0\),
+
+\[
+|D_n|\lambda_k^{\mathrm{core}}(D_n)
+\le|D_n|t\le|\Omega|t<4\pi k.
+\tag{7}
+\]
+
+Thus any strict failure is already witnessed by a finite dyadic union and a common compactly supported trial space. No claim about effective recovery of that witness is made.
+
+\subsubsection{4. Why this reduction does not give the missing estimate}
+The geometric class in Corollary 3 is larger than the tiling and stepped-domain subclasses proved in the corpus. Dyadic coordinates do not make a joined square union a translational tile. Partitioning it into separated cells changes the form domain.
+
+The obstruction is visible on the unit square \(Q=(0,1)^2\). Its ground eigenvalue is \(2\pi^2\). Insert the zero-area Dirichlet slit \(\{1/2\}\times(0,1)\); the result is two separated half-width rectangles and has ground eigenvalue \(5\pi^2\). Thus area equality cannot remove seam costs.
+
+Neumann bracketing gives the useful direction for an upper count, but its accumulated error can diverge. Partition \(Q\) into \(q^2\) squares of side \(1/q\), and give every separated cell Neumann boundary conditions. At the fixed threshold \(E=3\pi^2\), for every \(q\ge2\) each cell has exactly one eigenvalue below \(E\), namely its constant mode; its first positive Neumann eigenvalue is \(\pi^2q^2>E\). The separated upper comparison is therefore \(q^2\), while
+
+\[
+N_{<,Q}(3\pi^2)=1,
+\qquad \frac{|Q|E}{4\pi}=\frac{3\pi}{4}.
+\tag{8}
+\]
+
+This example does not claim that every finer comparison diverges. It shows explicitly that one natural refinement removes the needed sharp information instead of creating it.
+
+For a suitable finite Lipschitz partition, and \(E\) outside every piece Dirichlet spectrum, the complete quotient-space decomposition in Note 25 and the two-rectangle report gives
+
+\[
+N_{<,\Omega}(E)=\sum_jN_{<,\Omega_j}(E)+n_-(\mathcal D_E).
+\tag{9}
+\]
+
+The form \(\mathcal D_E\) acts on the actual quotient \(H^1_0(\Omega)/(\bigoplus_jH^1_0(\Omega_j))\), with exposed-boundary and interface endpoint compatibility. Its representative is the unique piecewise Helmholtz lift orthogonal to the separated subspace for \(q_E=\int|\nabla u|^2-E\int|u|^2\). Negative indices add because of this form orthogonality; it is not an assertion that all mass cross terms vanish.
+
+The exact missing inequality is
+
+\[
+\boxed{n_-(\mathcal D_E)\le
+ \sum_j\left(\frac{|\Omega_j|E}{4\pi}-N_{<,\Omega_j}(E)\right).}
+\tag{10}
+\]
+
+Together with (9), this is equivalent to Pólya for that partition. It has not been proved by rewriting the problem. A finite Galerkin restriction gives a \textbf{lower} negative index, whereas (10) requires an upper bound. The September 8 capped lower form does supply a valid upper-index estimate, but its global sharp area inequality remains unproved. Its opposite-pole example rules out geometry-uniform exact index recovery at a fixed cutoff: large positive and negative piece poles cancel in the true form, and capping can destroy the positive cancellation. It does not itself disprove (10).
+
+Later all-energy two-rectangle results are confined to their stated small neighborhood of a particular side-length pair. An interior piece after another attachment has two interface edges and nonzero off-diagonal \(\operatorname{csch}\)/\(\csc\) couplings. The two-piece proof therefore does not automatically iterate through the finite dyadic family. This is the first unproved implication in the proposed geometry-to-full-proof route.
+
+\subsubsection{5. An unconditional obstruction to the canonical determinant average}
+Note 08 records the canonical regularized determinant average, in its normalization,
+
+\[
+\mathcal N_2(K)=\frac2\pi\int_{\mathbb R}
+ \frac{N_R(tK;K)}{(1+t^2)^2}\,dt,
+\qquad K>0,
+\tag{11}
+\]
+
+where \(N_R(\alpha;K)\) counts Robin eigenvalues strictly below \(K^2\), and the Robin quadratic form is
+
+\[
+q_\alpha[u]=\int_\Omega|\nabla u|^2+
+ \alpha\int_{\partial\Omega}|u|^2,
+\qquad u\in H^1(\Omega).
+\tag{12}
+\]
+
+Take any nonempty bounded smooth planar domain, of area \(A\) and perimeter \(P\). For every \(\alpha<0\), the constant function is an admissible Robin trial function and gives
+
+\[
+\lambda_1^R(\alpha)\le\frac{\alpha P}{A}<0.
+\tag{13}
+\]
+
+Consequently, for every \(t<0\) and \(K>0\), \(N_R(tK;K)\ge1\). Nonnegativity of the integrand in (11) gives
+
+\[
+\mathcal N_2(K)\ge\frac2\pi\int_{-\infty}^0
+ \frac{dt}{(1+t^2)^2}=\frac12.
+\tag{14}
+\]
+
+For the last equality an antiderivative is \(t/[2(1+t^2)]+\arctan(t)/2\). Thus
+
+\[
+\boxed{\mathcal N_2(K)>\frac{AK^2}{4\pi}
+ \quad\text{whenever }0<K<\sqrt{2\pi/A}.}
+\tag{15}
+\]
+
+This is a complete counterexample to the proposed sharp determinant-average budget on \textbf{every} such domain at sufficiently small positive frequency. It does not use disk separation of variables, a uniform Bessel tail, a frequency limit, or the unresolved phase-flow/coarea identity. If the average has not independently been shown finite, interpret (11) first as a nonnegative extended integral; an infinite value also violates the proposed finite upper bound. Monotonicity of Robin eigenvalues in \(\alpha\) makes the counting function measurable.
+
+The note's more precise assertion \(\mathcal N_2(K)\to1/2\) on a disk still requires its stated upper-tail argument. Equation (14) proves only the lower bound needed to refute the budget. It removes that tail hypothesis from the \textbf{obstruction}, without claiming the precise asymptotic.
+
+More generally, if a nonnegative averaging measure has fixed mass \(\eta>0\) on parameters \(t<0\), any average of \(N_R(tK;K)\) is at least \(\eta\) for every \(K>0\). It cannot obey an \(O(K^2)\) upper budget as \(K\downarrow0\). For a smooth domain with finitely many components, componentwise constants increase the lower bound to the number of components times \(\eta\).
+
+This refutes only the specified averages. A one-sided repulsive Robin cutoff changes the failed assumption and is not excluded by (13). The general Dirichlet statement does not count these attractive Robin modes, so (15) is not a counterexample to Pólya.
+
+\subsubsection{Primary and local sources}
+The new proofs in Sections 2--5 are self-contained elementary variational/support arguments; no new literature theorem is inserted into their missing sharp-count step. Relevant complete local owners are \href{../../lean/Polya/Statement.lean}{the original Lean statement}, \href{../general-routes/2026-09-11-note-05-07-geometric-reductions.tex}{Notes 05--07}, \href{../general-routes/2026-08-09-note-08-impedance-robin-flow.tex}{Note 08}, \href{../general-routes/2026-09-11-note-25-stepped-domains-and-interface-obstruction.tex}{Note 25}, and \href{2026-09-08-two-rectangle-gluing.tex}{the two-rectangle report}. Historical external inputs and their exact citation locators remain in those owners. Current literature verification for the overall conjecture is handled in the parent investigation; this subreport does not turn a literature search or an old proof claim into a verified full theorem.
+
+\protect\hypertarget{f-operator-corpus-hodge-obstruction-md}{}{}
+
+\subsection{Every fixed positive mixed Hodge weight fails}
+\textbf{Status: proved analytically, not formalized in Lean.} The following construction answers the remaining weighted Hodge threshold question in Note 16 negatively. For each fixed positive weight, a connected simply connected polygon already violates the proposed mixed counting estimate at its first Dirichlet eigenvalue. This is an obstruction to that sufficient estimate, not a counterexample to Dirichlet Pólya.
+
+\subsubsection{Exact statement}
+Write the Dirichlet and Neumann spectra of a bounded connected Lipschitz domain as
+
+\[
+0<\lambda_1<\lambda_2\le\cdots,
+\qquad 0=\mu_1<\mu_2\le\cdots,
+\]
+
+with multiplicities, and put
+
+\[
+N_D(L)=\#\{j:\lambda_j\le L\},\qquad
+N_N^+(L)=\#\{j\ge2:\mu_j\le L\}.
+\]
+
+\textbf{Theorem.} For every \(\theta>0\), there is a bounded connected simply connected polygonal Lipschitz domain \(\Omega\subset(0,2)\times(0,1)\) such that, at \(L=\lambda_1(\Omega)\),
+
+\[
+N_D(L)+\theta N_N^+(L)
+>(1+\theta)\frac{|\Omega|L}{4\pi}+\theta. \tag{H1}
+\]
+
+Consequently no fixed positive weight can satisfy Note 16's proposed mixed Hodge bound on its whole stated domain class, even when the energy is restricted to Dirichlet thresholds. The previous square computation excluded only two preferred weights.
+
+\subsubsection{Explicit rational geometry}
+Fix an integer \(M\ge1\), and define
+
+\[
+d=\frac1{2M},\quad w=\frac{d^2}{16}=\frac1{64M^2},\quad
+y_j=\frac{j-1/2}{M}\quad(1\le j\le M).
+\]
+
+Let
+
+\[
+\begin{aligned}
+Q&=(0,1)\times(0,1),\\
+R_j&=(5/4,5/4+d)\times(y_j-d/2,y_j+d/2),\\
+C_j&=(1-w,5/4+w)\times(y_j-w/2,y_j+w/2),\\
+\Omega_M&=Q\cup\bigcup_{j=1}^M(C_j\cup R_j).
+\end{aligned} \tag{H2}
+\]
+
+All rectangles here are open. Each corridor has positive overlap with both the square and its room; no point contact or artificial Dirichlet seam is present. Since \(0<w<d\le1/2\), every room and corridor lies strictly between the horizontal lines \(y=0\) and \(y=1\). Different arms have disjoint closures outside the square, separated by positive vertical gaps. Also \(5/4+d\le7/4<2\), so
+
+\[
+Q\subset\Omega_M\subset R:=(0,2)\times(0,1). \tag{H3}
+\]
+
+The union is connected. For simple connectivity, start with \(Q\), adjoin \(C_j\), then \(R_j\), in order for each \(j\). At each step the new rectangle and its intersection with the preceding union are nonempty and convex: \(C_j\) intersects the preceding union only in its rectangular overlap with \(Q\), and \(R_j\) intersects it only in its rectangular overlap with \(C_j\). Van Kampen's theorem therefore preserves simple connectivity at each step. Equivalently, its boundary is the one polygon obtained by replacing disjoint square-boundary segments by the corresponding corridor-and-room excursions. Every boundary angle is \(\pi/2\) or \(3\pi/2\), which gives a Lipschitz boundary for each fixed \(M\). No uniform Lipschitz constant or neck-width bound is asserted or needed.
+
+The corridor portions outside \(Q\) and outside the rooms have length exactly \(1/4\) and width \(w\). Thus the area is exactly
+
+\[
+A_M=1+M\left(d^2+\frac w4\right)
+=1+\frac{65}{256M}. \tag{H4}
+\]
+
+In particular \(A_M\le321/256<2\). All area contributions and overlaps are included.
+
+\subsubsection{Uniform control of the Dirichlet threshold}
+Dirichlet domain monotonicity in (H3), together with separation of variables on the rectangles, gives
+
+\[
+\frac54\pi^2=\lambda_1(R)
+\le L_M:=\lambda_1(\Omega_M)
+\le\lambda_1(Q)=2\pi^2. \tag{H5}
+\]
+
+Connectedness makes the first Dirichlet eigenvalue simple, although the argument below only needs \(N_D(L_M)\ge1\). Equations (H4) and (H5) imply
+
+\[
+\frac{A_M L_M}{4\pi}
+\le\frac{321\pi}{512}<2, \tag{H6}
+\]
+
+where the final strict inequality follows, for example, from \(\pi<22/7\), since \(321\cdot22<1024\cdot7\). This numerical estimate has a large exact rational margin and requires no computed domain eigenvalues.
+
+\subsubsection{Many low Neumann modes, including their mass and dimension}
+Define \(f_j\) on \(\Omega_M\) as follows: it is zero on \(Q\) and all other arms, one on \(R_j\), and on \(C_j\) it is the function
+
+\[
+h(x)=\begin{cases}
+0,&x\le1,\\
+4(x-1),&1<x<5/4,\\
+1,&x\ge5/4.
+\end{cases} \tag{H7}
+\]
+
+These specifications agree on the open overlaps. They define a piecewise Lipschitz \(H^1(\Omega_M)\) function. The zero trace required for a Dirichlet trial function is intentionally not imposed: this is a \textbf{Neumann} variational comparison.
+
+Its gradient is nonzero only on \((1,5/4)\times(y_j-w/2,y_j+w/2)\), where it equals \((4,0)\). Direct integration therefore gives
+
+\[
+\int_{\Omega_M}|\nabla f_j|^2=4w,\qquad
+\int_{\Omega_M}f_j^2=d^2+\frac{w}{12}. \tag{H8}
+\]
+
+The corridor-room overlap carries value one and is already included in \(d^2\); the only additional nonzero corridor mass is \(w\int_1^{5/4}16(x-1)^2dx=w/12\). Hence the exact quotient is
+
+\[
+\mathcal R_N(f_j)=\frac{4w}{d^2+w/12}
+=\frac{48}{193}<\frac14. \tag{H9}
+\]
+
+Different \(f_j\)'s have disjoint nonzero sets and disjoint gradient supports, so both their mass and stiffness cross terms vanish. Their room values show that they are linearly independent. Every nonzero vector in their \(M\)-dimensional span therefore has exactly the quotient \(48/193\), not just an individually controlled basis quotient.
+
+Neumann min--max now yields
+
+\[
+\mu_M(\Omega_M)\le\frac{48}{193}<\frac14<L_M. \tag{H10}
+\]
+
+There is exactly one zero Neumann eigenvalue because \(\Omega_M\) is connected. Thus
+
+\[
+N_N^+(L_M)\ge M-1. \tag{H11}
+\]
+
+This count retains the zero-mode correction explicitly. It does not require that the trial functions be orthogonal to the constant function: applying the usual min--max principle to an \(M\)-dimensional space controls \(\mu_M\), with its one-based indexing including zero.
+
+\subsubsection{Failure for every positive weight}
+Fix \(\theta>0\), and choose an integer
+
+\[
+M>4+\frac1\theta. \tag{H12}
+\]
+
+Such an integer exists by the Archimedean property. From (H11),
+
+\[
+N_D(L_M)+\theta N_N^+(L_M)
+\ge1+\theta(M-1)>2+3\theta.
+\]
+
+But (H6) gives
+
+\[
+(1+\theta)\frac{A_ML_M}{4\pi}+\theta
+<2(1+\theta)+\theta=2+3\theta.
+\]
+
+These inequalities prove (H1). Every member of the counterfamily has positive neck widths, bounded connected simply connected polygonal geometry, and a genuine Dirichlet threshold. No limiting spectrum or unproved convergence of narrowing-neck domains enters the proof.
+
+\subsubsection{Implication for the proof search}
+Rohleder's comparison \(\mu_{k+2}\le\lambda_k\) holds for bounded simply connected Lipschitz planar domains {[}1, Theorem 4.1{]}. It provides a \textbf{lower} count of Neumann modes at Dirichlet thresholds. It puts no upper bound on the much larger population of Neumann modes supported in small rooms. The attempted positive mixed Hodge weight necessarily charges every such room mode, while their area and their effect on the first Dirichlet threshold stay uniformly bounded.
+
+This obstruction does not disprove Pólya, nor does it invalidate Rohleder's theorem or the conditional implication in Note 16. It refutes the additional mixed-count premise needed by that implication. A viable replacement would have to remove or quantitatively pay for the room modes. The direct equal weighting of the two Hodge branches, every fixed positive unequal weighting, and restriction to first Dirichlet thresholds all fail on this family.
+
+\textbf{One informative next test.} If a modified mixed count filters the Neumann branch by a boundary or gradient condition, test it on the explicit functions (H7), retaining the full dimension and the filter's effect on Rohleder's injection. A filter that removes the room modes may also remove the spectral copy that was supposed to prove Pólya.
+
+\subsubsection{Sources and verification}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Jonathan Rohleder, \emph{Inequalities between Neumann and Dirichlet Laplacian eigenvalues on planar domains}, \textbf{Mathematische Annalen 392} (2025), 5553--5571, \href{https://link.springer.com/article/10.1007/s00208-025-03216-4}{primary published text}, Theorem 4.1 and Section 2; \href{https://arxiv.org/abs/2306.12922}{arXiv:2306.12922}. The theorem's simply connected Lipschitz hypotheses and one-based Neumann indexing were verified in the primary text on 11 September 2026. The comparison theorem supplies motivation; the counterexample proof itself does not use it.
+\item
+  Local Note 16, \href{../all-domains/2026-09-08-note-16-flat-matrix-tensorization-attempt.tex}{\emph{Flat matrix tensorization attempt}, section ``A planar Hodge doubling criterion''}. The fixed-weight question and conditional implication being tested are stated there. Its full section, square obstruction and all-energy obstruction were read.
+\item
+  The construction, area, mass, energy, variational subspace and contradiction above were derived directly. The accompanying \texttt{check\_hodge\_geometry.py} checks the rational geometry and integrals using exact fractions, and writes its evidence to standard output. That arithmetic check is not a formal proof of Sobolev gluing, domain topology, spectral min--max, or Pólya. No floating eigenvalue computation is used.
+\end{enumerate}
+
+No literature-priority claim is made for rooms-and-passages constructions or for this application of them. No Lean proof of the geometric theorem or of the full conjecture is asserted.
+
+\subsubsection{A rational obstruction with a complete directional proof}
+For $x\ge0$ set $\phi(x)=(3-x)_+/4$.
+
+Direct integration gives
+
+\[
+ \int_0^\infty\phi(x)\,dx=\frac98,
+ \qquad \int_0^\infty x\phi(x)\,dx=\frac98.
+\]
+
+Thus with \texttt{t=8/9}, both normalized moments are one. The formal spectral ratio is exactly one, yet the formal area-energy quantity \texttt{t} is below the Pólya threshold one. Ordinary occupancy is strictly below one: \texttt{0≤φ≤3/4}. Moreover,
+
+\[
+ (1+x)\phi(x)=1-\frac{(x-1)^2}{4}\le1\quad(0\le x\le3),
+\]
+
+and the same upper bound holds beyond the support. Strict ordinary occupancy therefore does not remove this witness.
+
+Here is a proof of every directional positive-shift cap, with no numerical mesh. Let \texttt{a≥1}, \texttt{r≥0}, and let \texttt{ω,θ} be unit vectors in the plane. Write \texttt{q₋=\textbar{}rω−aθ\textbar{}}, \texttt{q₊=\textbar{}rω+aθ\textbar{}}, and \texttt{f(q)=φ(q²)}. We claim
+
+\[
+ \frac{r^2+a^2-1}{2a^2}\bigl(f(q_-)+f(q_+)\bigr)\le1. \tag{1}
+\]
+
+If neither term is active the assertion is immediate. If exactly one is active, write its radius as \texttt{q}; then \texttt{q²≤3} and the triangle inequality gives \texttt{r≤a+q}. The identity
+\[
+ 2a^2(1+q^2)-((a+q)^2+a^2-1)=(aq-1)^2+(a^2-1)q^2
+\]
+shows that the coefficient in (1) is at most \texttt{1+q²}. Multiply by the nonnegative \texttt{φ(q²)} and use the joint cap.
+
+If both terms are active, put \texttt{S=r²+a²}. The parallelogram identity gives \texttt{q₋²+q₊²=2S}; hence
+
+\[
+ \phi(q_-^2)+\phi(q_+^2)=\frac{3-S}{2},\qquad
+ \frac{S-1}{2a^2}\frac{3-S}{2}
+ =\frac{1-(S-2)^2}{4a^2}\le\frac14\le1.
+\]
+
+These cases include the support endpoints, where the profile vanishes, and the unshifted parameter \texttt{a=1}. They establish (1) for every direction and shift.
+
+For any positive integer \texttt{m}, take \texttt{f\_j(q)=f(q)/m}, all formal spectral ratios \texttt{s\_j=1}, and formal \texttt{Q\_E=8m/9}. Each individual mass and second-moment constraint then holds; summation gives the ordinary and shifted caps above, while \texttt{m/Q\_E=9/8\textgreater{}1}.
+
+The witness also passes every convex statistic of the same orthogonal joint frame. For any finite convex \texttt{h:{[}0,∞)→ℝ} with \texttt{h(0)=0} and any \texttt{b\textgreater{}0}, the three numbers
+
+\[
+ \phi(x),\quad x\phi(x),\quad 1-(1+x)\phi(x)
+\]
+
+are nonnegative and sum to one, and
+
+\[
+ (1+bx)\phi(x)=\phi(x)\cdot1+x\phi(x)\cdot b
+    +\bigl(1-(1+x)\phi(x)\bigr)\cdot0.
+\]
+
+Convexity, the moment identities, and \texttt{t=8/9} therefore imply
+
+\[
+ t\int_0^\infty h((1+bx)\phi(x))\,dx\le h(1)+h(b). \tag{2}
+\]
+
+Outside \texttt{{[}0,3{]}} the integrand is zero. On its compact argument range it is bounded and measurable, so the displayed integration is legitimate. Equation (2) is an ordinary analytic proof; the generic convex-function integral has not been formalized in Lean in this investigation.
+
+For clarity about realizability, these scalar and same-frame data have an explicit whole-plane Fourier realization. Partition \texttt{\{ξ:\textbar{}ξ\textbar{}²≤3\}} into \texttt{m} disjoint antipodally symmetric angular sets \texttt{S\_j} of equal angular measure. Set, in the unitary two-dimensional Fourier normalization,
+
+\[
+ \widehat u_j(\xi)=\sqrt{\frac{mt}{\pi}}\sqrt{\phi(|\xi|^2)}\,1_{S_j}(\xi).
+\]
+
+The mass and moment identities give \texttt{‖u\_j‖₂=‖Du\_j‖₂=1}. Different indices have disjoint Fourier supports; antipodal symmetry makes the same-index complex first moment zero. Consequently both families are orthonormal and their cross Gram matrix is zero. This realizes the flat joint-frame matrices. These nonzero functions are bandlimited and cannot also have bounded spatial support. The number \texttt{4πmt} is only the formal area entering the relaxed occupancy normalization. It is not the area of a supporting domain. Their finite low-order moments do not supply the full coordinate or spectral-tail identities of Dirichlet eigenfunctions.
+
+This triangular witness is a simpler rational certificate of an obstruction already present in the corpus, not a stronger extremum or a claimed new literature theorem. The earlier joint-cap profile has larger mass \texttt{y/2}, where \texttt{y=2\ log(1+y)}, and the corrected original-cap flat optimum is still larger, \texttt{B≈1.292711391558357}. The rational witness is useful because all of its scalar cases and its two actual interval integrals can be checked in a small Lean file without transcendental root certification.
+
+
+\paragraph{Retained evidence.}
+{\raggedright\footnotesize
+\href{2026-09-11-full-proof/operator-corpus/check_hodge_geometry.py}{\nolinkurl{operator-corpus/check_hodge_geometry.py}}
+\href{2026-09-11-full-proof/operator-corpus/hodge_arithmetic.json}{\nolinkurl{operator-corpus/hodge_arithmetic.json}}
+\href{2026-09-11-full-proof/operator-corpus/coverage.json}{\nolinkurl{operator-corpus/coverage.json}}
+\href{2026-09-11-full-proof/operator-corpus/verification.json}{\nolinkurl{operator-corpus/verification.json}}
+\href{2026-09-11-full-proof/operator-corpus/inspect_artifacts.py}{\nolinkurl{operator-corpus/inspect_artifacts.py}}\par}
+
+\end{document}

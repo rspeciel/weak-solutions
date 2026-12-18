@@ -1,0 +1,150 @@
+\input{dirichlet_spectral_common.inc}
+
+\title{Shape Variation and Local Spectral Rigidity}
+\author{}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\section{Normal deformations}
+
+Let $\Omega_\varepsilon$ be a smooth deformation of a smooth bounded domain,
+generated at the boundary by the normal velocity
+\[
+  \rho=V\cdot\nuout.
+\]
+Tangential velocity changes only the parametrization to first order.  If
+$u_j$ is an $L^2$-normalized eigenfunction for a simple Dirichlet eigenvalue,
+Hadamard's formula is
+\begin{equation}\label{eq:hadamard-simple}
+  \dot\lambda_j(0)
+  =-\int_{\partial\Omega}\rho\,(\partial_\nu u_j)^2\dd s.
+\end{equation}
+See, for example, \cite{HenrotPierre2018}.
+
+If $\lambda$ has multiplicity $m$ and $u_1,\ldots,u_m$ is a real orthonormal basis
+of its eigenspace, the first derivatives of the eigenvalue branches are the
+eigenvalues of the real symmetric matrix
+\begin{equation}\label{eq:hadamard-block}
+  M_\lambda(\rho)_{ab}
+  =-\int_{\partial\Omega}\rho\,\partial_\nu u_a\,\partial_\nu u_b\dd s,
+  \qquad 1\leq a,b\leq m.
+\end{equation}
+This is the correct multiplicity-safe linearization; differentiating an ordered
+eigenvalue through a crossing is not legitimate \cite{Kato1995}.
+
+\Status{\Proved}
+If a differentiable deformation is isospectral as a multiset, then
+$M_\lambda(\rho)=0$ for every eigenspace.  For a simple spectrum this reduces to
+the vanishing of every integral in \eqref{eq:hadamard-simple}.
+
+\section{Gauge directions}
+
+An infinitesimal Euclidean motion is a Killing field
+\[
+  K(x)=a+Ax,
+  \qquad A^T=-A.
+\]
+Its boundary speed $\rho=K\cdot\nu$ lies in the kernel of every matrix
+\eqref{eq:hadamard-block}, because the corresponding deformation is congruent
+to $\Omega$.  These are the expected gauge directions.  A dilation is not
+gauge: it changes all eigenvalues by the inverse square of the scale.
+
+Define the linearized spectral kernel by
+\[
+  \mathcal K_\Omega
+  =\{\rho\in C^\infty(\partial\Omega):
+       M_\lambda(\rho)=0\text{ for every eigenvalue }\lambda\}.
+\]
+
+\begin{problem}[Infinitesimal rigidity]
+Prove, for a stated class of domains, that
+\[
+  \mathcal K_\Omega
+  =\{K\cdot\nu:K\text{ is a Euclidean Killing field}\}.
+\]
+\end{problem}
+
+This is a completeness problem for the boundary products
+$\partial_\nu u_a\partial_\nu u_b$, with products taken inside each eigenspace.
+Their span is independent of the orthonormal basis.  Testing the whole
+matrix imposes at least as many constraints on $\rho$ as testing just
+the squares of one basis.  Completeness of those squares would already
+suffice, but is a stronger requirement on the family.
+
+\section{Cluster-safe spectral observables}
+
+For a smooth test function $f$ with sufficient decay,
+\[
+  F_f(\Omega)=\Tr f(-\Delta_D)=\sum_j f(\lambda_j)
+\]
+is a symmetric spectral functional.  Its first variation can be written using
+complete eigenspace traces and is therefore basis-independent.  Contour
+integrals of the resolvent similarly isolate a complete cluster.  This avoids
+the false assumption that individual ordered eigenvalues vary smoothly.
+
+\Status{\Warning}
+A finite collection of such trace identities detects only a finite-dimensional
+projection of $\rho$.  No local inverse theorem follows until the full family
+has a quantitative completeness estimate.
+
+Nor should simplicity be replaced by an unproved uniform gap assumption.
+Boulard proves that, in a natural complete space of planar domains with bounded
+topological complexity, a residual set has distinct consecutive Dirichlet gaps
+with zero lower limit; smooth domains are dense in that space
+\cite{Boulard2026}.  This is not a generic theorem in the $C^\infty$ topology,
+but it is a concrete warning that high-frequency cluster control must be built
+into the inverse estimate.
+
+\section{From infinitesimal to local rigidity}
+
+Injectivity of the derivative is not by itself a Banach inverse function
+theorem for the map
+\[
+  \rho\longmapsto(\lambda_j(\Omega_\rho))_{j\geq1}.
+\]
+The target has infinitely many coordinates, eigenvalue clusters move, and the
+map may lose derivatives.  A viable theorem needs a functional-analytic setting
+and an estimate of the schematic form
+\begin{equation}\label{eq:tame}
+  \|\rho\|_{H^s/\mathrm{Euc}}
+  \leq C_s\,\|D\mathcal S_D(\Omega)\rho\|_{Y_{s+r}},
+\end{equation}
+for suitable weighted sequence spaces $Y_{s+r}$, followed by a tame inverse or
+iteration argument.
+
+\Status{\Gap}
+The missing step is not merely to show that the formal kernel vanishes.  It is
+to construct a right inverse or coercive estimate with enough control over high
+frequencies and multiplicities to handle the nonlinear remainder.
+
+\section{First-order blindness is not a counterexample}
+
+If a non-gauge $\rho$ belongs to $\mathcal K_\Omega$, then the spectrum is
+stationary to first order in that direction.  It does not follow that there is
+an isospectral path $\Omega_\varepsilon$, still less an isolated domain
+$\Omega'\not\cong\Omega$ with identical full spectrum.  Second and higher
+variations may obstruct the deformation.
+
+Conversely, infinitesimal rigidity does not rule out a deformation flat to all
+orders at the base point, and local rigidity does not rule out a remote
+isospectral partner.
+
+\section{Concrete tests}
+
+Note~10 computes the blocks for the disk.  Their kernel contains all
+antipodally odd velocities, including modes of order $3,5,\ldots$ beyond
+the translations.  For an ellipse or a
+generic strictly convex domain, one may instead test whether boundary products
+from a growing collection of complete eigenspaces span successively larger
+Fourier windows.
+
+\Status{\Heuristic}
+Numerical singular values of these finite matrices can identify likely blind
+directions and the expected derivative loss in \eqref{eq:tame}.  They cannot
+prove completeness of the infinite family or exact spectral rigidity.
+
+\bibliographystyle{plain}
+\bibliography{dirichlet_spectral_references}
+\end{document}

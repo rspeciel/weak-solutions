@@ -1,0 +1,338 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\mathbb B}
+\renewcommand{\S}{\mathbb S}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\e}{\epsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\tn}[1]{\textnormal{#1}}
+\renewcommand{\d}{\, d}
+\renewcommand{\l}{\left}
+\renewcommand{\r}{\right}
+\renewcommand{\b}[1]{\l( #1 \r)}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ip}[1]{\l\langle #1 \r\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\eq}[1]{\begin{equation} #1 \end{equation}}
+\newcommand{\aeq}[1]{\begin{align}\begin{split} #1 \end{split}\end{align}}
+\newcommand{\II}{\mathrm{I\!I}}
+
+\counterwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{thm}[equation]{Theorem}
+\newtheorem{lem}[equation]{Lemma}
+\newtheorem{conj}[equation]{Conjecture}
+\newtheorem{prop}[equation]{Proposition}
+\newtheorem{cor}[equation]{Corollary}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{corollary}[equation]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[equation]{Definition}
+\newtheorem{exa}[equation]{Example}
+\newtheorem{rmk}[equation]{Remark}
+\newtheorem{opr}[equation]{Open Problem}
+\newtheorem{remark}[equation]{Remark}
+
+\title{Exact Radiality from the Spherical-Laplacian Commutator}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\paragraph{Scope.}
+The proof below extends the compactly supported potential by zero
+and assumes a flat boundary collar in the conformal case.
+For smooth real potentials on the closed ball with the same
+nonresonance condition, see
+\href{https://arxiv.org/html/2608.05577v2}{arXiv:2608.05577v2,
+Theorem~4.1}. Theorem~C there treats smooth real conformal factors
+without the collar hypothesis.
+
+Throughout, the Euclidean and spherical Laplacians use the nonnegative
+sign convention
+\[
+    \Delta=-\sum_{j=1}^{n}\partial_j^2,
+    \qquad
+    \Delta_{\Sph^{n-1}}\geq 0.
+\]
+Commutators are defined by $[T_1,T_2]=T_1T_2-T_2T_1$.
+
+\begin{theorem}
+\label{thm:potential}
+Let $n\geq 3$ and let
+\[
+    q\in C_c^\infty(\B^n;\R).
+\]
+Suppose that $0\notin\spec_D(\Delta+q)$, and denote by $\Lambda_q$ the
+Dirichlet-to-Neumann map for $\Delta+q$ on $\B^n$. Then, with the
+commutator understood on $C^\infty(\Sph^{n-1})$,
+\[
+    [\Lambda_q,\Delta_{\Sph^{n-1}}]=0
+    \quad\Longleftrightarrow\quad
+    q\ \text{is radial}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $L$ denote the angular Laplacian on $\R^n$:
+\[
+    (Lu)(r\omega)=\Delta_{\Sph^{n-1}}\bigl(u(r\,\cdot)\bigr)(\omega).
+\]
+Equivalently, $L=-\sum_{i<j}(x_i\partial_j-x_j\partial_i)^2$, so $L$
+extends smoothly across the origin, restricts to
+$\Delta_{\Sph^{n-1}}$ on the boundary, commutes with $\Delta$, and
+commutes with $\partial_r$ for $r>0$.
+
+Suppose first that $[\Lambda_q,L]=0$ on the boundary. For
+$f,g\in C^\infty(\Sph^{n-1})$, let $u,v$ solve
+\[
+    (\Delta+q)u=(\Delta+q)v=0,
+    \qquad
+    u|_{\Sph^{n-1}}=f,\quad v|_{\Sph^{n-1}}=g.
+\]
+Green's formula and the complex-bilinear symmetry of $\Lambda_q$ give
+\begin{align*}
+    \int_{\B^n}v[q,L]u\,dx
+    &=
+    \int_{\Sph^{n-1}}
+       \bigl((Lf)\Lambda_qg-gL\Lambda_qf\bigr)\,dS \\
+    &=
+    \int_{\Sph^{n-1}}
+       \bigl(g\Lambda_qLf-gL\Lambda_qf\bigr)\,dS
+    =0.
+\end{align*}
+
+Introduce the tangential vector field
+\[
+    B(x)=\bigl(|x|^2I-x\otimes x\bigr)\nabla q(x).
+\]
+For $x=r\omega$, one has $B=r\nabla_\omega q$ and
+$\operatorname{div}B=-Lq$. The spherical product rule therefore becomes
+\[
+    [q,L]u=2B\cdot\nabla u+(\operatorname{div}B)u.
+\]
+Since $B$ is compactly supported, integration by parts yields
+\begin{equation}
+\label{eq:current-identity}
+    \int_{\B^n}B\cdot(v\nabla u-u\nabla v)\,dx=0
+\end{equation}
+for every pair of solutions.
+
+Alternatively, subtract the integrated identity with $u$ and $v$
+interchanged. The terms involving $(\operatorname{div}B)uv$ cancel
+pointwise, leaving twice \eqref{eq:current-identity}. In spherical
+coordinates the integrand is
+$\langle\nabla_\omega q,v\nabla_\omega u-u\nabla_\omega v\rangle$
+and the volume element is $r^{n-1}\,d\omega\,dr$.
+
+We now use the standard Sylvester--Uhlmann solutions. Extend $q$ by zero
+to $\R^n$. For every sufficiently large
+$\rho\in\mathbb{C}^n$ with $\rho\cdot\rho=0$, there is a global solution
+\[
+    u_\rho=e^{\rho\cdot x}(1+r_\rho),
+    \qquad
+    \|r_\rho\|_{L^2(K)}=O(|\rho|^{-1}),
+    \quad
+    \|\nabla r_\rho\|_{L^2(K)}=O(1)
+\]
+on each fixed compact set $K$; see
+\cite[Theorem~2.3]{U14} and \cite{SU87}. (Those references use the
+opposite sign convention for the Laplacian.)
+
+Fix $\xi\neq0$ and choose orthonormal $a,b\in\xi^\perp$. For
+$\tau>|\xi|/2$, set
+\[
+    \mu_\tau=\left(\tau^2-\frac{|\xi|^2}{4}\right)^{1/2},
+\]
+\[
+    \rho_\tau
+    =\tau a+i\left(\frac{\xi}{2}+\mu_\tau b\right),
+    \qquad
+    \sigma_\tau
+    =-\tau a+i\left(\frac{\xi}{2}-\mu_\tau b\right).
+\]
+Then $\rho_\tau\cdot\rho_\tau=\sigma_\tau\cdot\sigma_\tau=0$,
+$\rho_\tau+\sigma_\tau=i\xi$, and
+\[
+    \frac{\rho_\tau-\sigma_\tau}{2\tau}\longrightarrow a+ib.
+\]
+Insert the corresponding CGO solutions in
+\eqref{eq:current-identity}, divide by $2\tau$, and let
+$\tau\to\infty$. The displayed estimates and Cauchy--Schwarz justify the
+limit on $\supp B$, giving
+\[
+    (a+ib)\cdot\int_{\R^n}e^{i\xi\cdot x}B(x)\,dx=0.
+\]
+Replacing $b$ by $-b$ shows that the Fourier transform of $B$ is
+orthogonal to both $a$ and $b$. Since $a$ can be any unit vector in
+$\xi^\perp$ (and $n\geq3$), after replacing $\xi$ by $-\xi$ we obtain
+\[
+    \widehat B(\xi)\ \text{is parallel to }\xi
+    \qquad(\xi\neq0).
+\]
+Equivalently, $\partial_iB_j-\partial_jB_i=0$ for all $i,j$.
+
+The explicit Poincar\'e primitive on $\R^n$ is
+\[
+    p(x)=\int_0^1 B(tx)\cdot x\,dt,
+    \qquad \nabla p=B.
+\]
+But $(tx)\cdot B(tx)=0$, so $p=0$ and therefore $B=0$.
+For $x=r\omega\neq0$, this says
+\[
+    (I-\omega\otimes\omega)\nabla q(r\omega)=0,
+\]
+so $q$ is radial.
+
+Conversely, if $q$ is radial, then $[\Delta+q,L]=0$. Thus, if $u$ has
+boundary value $f$, then $Lu$ is the solution with boundary value $Lf$.
+Since $[L,\partial_r]=0$,
+\[
+    \Lambda_qLf
+    =\partial_r(Lu)|_{\Sph^{n-1}}
+    =L\Lambda_qf.
+\]
+\end{proof}
+
+\begin{corollary}[Conformal formulation]
+\label{cor:conformal}
+Let $n\geq 3$ and let
+\[
+    g_\varphi=e^{2\varphi}g_{\mathrm{std}}
+\]
+on $\B^n$, where $\varphi\in C^\infty(\overline{\B^n};\R)$ vanishes in
+a neighborhood of $\Sph^{n-1}$. Let $\Lambda_{g_\varphi}$ be the
+Dirichlet-to-Neumann map of $g_\varphi$. Then
+\[
+    [\Lambda_{g_\varphi},\Delta_{\Sph^{n-1}}]=0
+    \quad\Longleftrightarrow\quad
+    \varphi\ \text{is radial}.
+\]
+\end{corollary}
+
+\begin{proof}
+Set
+\[
+    \gamma=e^{(n-2)\varphi},
+    \qquad
+    s=\sqrt{\gamma}=e^{(n-2)\varphi/2},
+    \qquad
+    q=-\frac{\Delta s}{s}.
+\]
+For the positive Laplacian,
+\[
+    \Delta_{g_\varphi}u
+    =
+    -e^{-n\varphi}
+       \operatorname{div}\bigl(e^{(n-2)\varphi}\nabla u\bigr).
+\]
+Thus $\Delta_{g_\varphi}u=0$ is equivalent to
+\[
+    \operatorname{div}(\gamma\nabla u)=0.
+\]
+For this equation, the conductivity Dirichlet-to-Neumann map is
+\[
+    \Lambda_\gamma f
+    =
+    \gamma\,\partial_\nu u|_{\Sph^{n-1}}.
+\]
+The Liouville identity, with the same sign convention, is
+\begin{equation}
+\label{eq:Liouville}
+    (\Delta+q)(su)
+    =
+    -s^{-1}\operatorname{div}(s^2\nabla u).
+\end{equation}
+Because $\varphi$ vanishes in a full boundary collar, $s=\gamma=1$ and
+$\partial_\nu s=0$ there. In particular, if $v=su$, then
+\[
+    v|_{\Sph^{n-1}}=u|_{\Sph^{n-1}},
+    \qquad
+    \partial_\nu v|_{\Sph^{n-1}}
+    =
+    \partial_\nu u|_{\Sph^{n-1}}.
+\]
+The metric unit normal and the Euclidean unit normal also agree on the
+boundary. Hence the conformal, conductivity, and Schr\"odinger
+Dirichlet-to-Neumann maps agree exactly:
+\[
+    \Lambda_{g_\varphi}
+    =
+    \Lambda_\gamma
+    =
+    \Lambda_q.
+\]
+
+For completeness, $0\notin\spec_D(\Delta+q)$ is automatic for this
+potential. Indeed, for $h\in H_0^1(\B^n)$, the ground-state identity is
+\begin{equation}
+\label{eq:ground-state}
+    \int_{\B^n}\bigl(|\nabla h|^2+q|h|^2\bigr)\,dx
+    =
+    \int_{\B^n}
+       s^2\left|\nabla\left(\frac{h}{s}\right)\right|^2\,dx.
+\end{equation}
+Thus a zero-Dirichlet solution of $(\Delta+q)h=0$ must vanish.
+
+The boundary-collar assumption also implies
+$q\in C_c^\infty(\B^n;\R)$, so Theorem \ref{thm:potential} applies.
+If $\varphi$ is radial, then $s$ and $q$ are radial, and Theorem
+\ref{thm:potential} gives commutativity. Conversely, assume commutativity.
+Theorem \ref{thm:potential} shows that $q$ is radial. For every
+$R\in SO(n)$, both $s$ and $s\circ R$ solve
+\[
+    (\Delta+q)z=0,
+    \qquad
+    z|_{\Sph^{n-1}}=1.
+\]
+Dirichlet uniqueness gives $s\circ R=s$. Hence $s$ is radial, and so is
+\[
+    \varphi=\frac{2}{n-2}\log s.
+\]
+\end{proof}
+
+\begin{corollary}[Functional calculus]
+Under the hypotheses of Theorem~\ref{thm:potential}, commutation is
+equivalent to $\Lambda_q=F(\Delta_{\Sph^{n-1}})$ on smooth functions
+for some function $F$ on the spherical spectrum. The same equivalence
+holds for $\Lambda_{g_\varphi}$ under the hypotheses of
+Corollary~\ref{cor:conformal}.
+\end{corollary}
+
+\begin{proof}
+Commutation gives radiality by the preceding results. For a radial
+potential the separated solution with boundary harmonic $Y$ is
+$a(r)Y(\omega)$. The radial equation and its normalization depend only
+on the degree of $Y$, so the normal derivative has the same multiplier
+on that entire eigenspace. In the collar case
+$\Lambda_{g_\varphi}=\Lambda_q$. Conversely, a function of the
+spherical Laplacian commutes with it.
+\end{proof}
+
+\begin{remark}
+For a general operator commutation only gives preservation of each
+spherical-harmonic eigenspace. A block need not be scalar.
+The interior identity \eqref{eq:current-identity} is what allows the
+passage to radiality here. See
+\href{run:14-potential-functional-calculus-and-stability.tex}{Note~14}
+for an independent argument starting from the functional calculus
+hypothesis and for logarithmic stability.
+\end{remark}
+\bibliographystyle{plain}
+\bibliography{bib}
+
+\end{document}

@@ -1,0 +1,1601 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.02in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  pdftitle={A Harmonic-Retraction and Slack-Core Attempt at the Filling Area Conjecture},
+  pdfauthor={},
+  pdfsubject={New proof attempt for Gromov's filling area conjecture for the circle},
+  pdfkeywords={filling area, minimal filling, injective hull, nonlinear calibration, systolic geometry}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Length}{\operatorname{Length}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\sys}{\operatorname{sys}}
+\newcommand{\sysns}{\operatorname{sys}_{\mathrm{ns}}}
+\newcommand{\dd}{\,d}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\Wcal}{\mathcal W}
+\newcommand{\Scal}{\mathcal S}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Per}{\operatorname{Per}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gmin}{\mathfrak g}
+
+% Custom labels using only standard LaTeX list machinery.  This keeps the
+% note compatible with the BasicTeX toolchain used by the project.
+\newenvironment{romanenum}
+ {\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}}
+ {\end{enumerate}}
+\newenvironment{alphaenum}
+ {\begin{enumerate}\renewcommand{\labelenumi}{\textup{(\Alph{enumi})}}}
+ {\end{enumerate}}
+\newenvironment{interactionenum}
+ {\begin{enumerate}\renewcommand{\labelenumi}{\textbf{I\arabic{enumi}.}}}
+ {\end{enumerate}}
+\newenvironment{failureenum}
+ {\begin{enumerate}\renewcommand{\labelenumi}{\textbf{F\arabic{enumi}.}}}
+ {\end{enumerate}}
+\newenvironment{parenenum}
+ {\begin{enumerate}\renewcommand{\labelenumi}{(\arabic{enumi})}}
+ {\end{enumerate}}
+
+\title{A Harmonic-Retraction, Moment-Correction, and Slack-Core Attempt\\
+at Gromov's Filling Area Conjecture for the Circle}
+\author{}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note records a new attempt to prove Gromov's filling area conjecture for
+an orientable surface of arbitrary genus.  It uses the established project
+machinery---exact boundary normalization, the odd Fourier lower bound, the
+sharp Abel visual identity, least-genus surgery, antipodal projection, and
+topology-replacement inequalities---but reorganizes it around two new
+objects.
+
+The first is a canonical nonlinear retraction of the injective hull of the
+circle onto the round hemisphere.  A previously open preliminary point is
+settled: for every antipodally tight $1$-Lipschitz profile $f$, its first
+Chebyshev--Fourier moment $Z_1(f)$ lies in the closed unit disk.  The proof is
+an exact one-dimensional Parseval identity, which also gives rigidity and a
+coercive decomposition of the defect from the hemisphere locus.  This makes
+the canonical hemisphere-valued map globally defined after antipodal
+projection.  Its uncorrected Jacobian is known to exceed one, but we show that
+the defect can be altered without changing the boundary action: the moment
+defects $E_n=Z_n-Z_1^n$ vanish on the entire hemisphere, and constant
+$2$-forms in the $E_n$ are exact zero-action corrections.  The first
+correction, $-d\Rea E_3\wedge d\Ima E_3$, strictly repairs the explicit
+quartic Bessel obstruction which defeated the uncorrected first-harmonic map.
+We formulate an exact finite-dimensional corrected upper-density problem whose
+solution would prove the conjecture.
+
+The second object is the minimum antipodal slack
+\[
+ \gmin(p)=\min_{\alpha}\frac{d(p,\alpha)+d(p,\alpha+\pi)-\pi}{2}.
+\]
+It is $1$-Lipschitz, vanishes on the distinguished boundary, has connected
+sublevel sets, and its zero set is exactly the union of minimizing antipodal
+boundary geodesics.  The existing nonlinear slack calibration has a
+topologically useful consequence which charges $\min\{\gmin,\pi\}$ directly.
+This gives a canonical
+``slack core'' with automatically connected complement and a rigorous
+dichotomy between a positive-slack topology-carrying core and a
+topologically essential zero-slack chordal locus.
+
+No complete proof is claimed.  The note ends by isolating two precise global
+lemmas still missing: a corrected upper-density estimate on realizable profile jets,
+or a sharp current-to-cut theorem for the canonical slack core.  All proved,
+conditional, and unresolved statements are explicitly separated.
+\end{abstract}
+
+\tableofcontents
+
+\section{The conjecture and the status of this note}
+
+Put
+\[
+ C=\mathbb R/2\pi\mathbb Z,
+ \qquad
+ d_C(s,t)=\min_{k\in\mathbb Z}|s-t+2\pi k|.
+\]
+The formulation used throughout the project is the following.
+
+\begin{conjecture}[Filling area conjecture for the circle]
+\label{conj:FAC}
+Let $(M,g)$ be a compact, connected, oriented, smooth Riemannian surface with
+exactly one boundary component, and let
+$\iota:C\to\partial M$ be orientation preserving.  If
+\begin{equation}
+ d_g(\iota(s),\iota(t))\ge d_C(s,t)
+ \qquad(s,t\in C),
+ \label{eq:boundary-domination}
+\end{equation}
+then
+\begin{equation}
+ \Area(M,g)\ge 2\pi.
+ \label{eq:fac}
+\end{equation}
+\end{conjecture}
+
+The round unit hemisphere is admissible and has area $2\pi$.  The statement
+allows arbitrary orientable genus and makes no simplicity, convexity,
+nontrapping, or cut-locus assumption.  The arbitrary-topology conjecture is
+still open in the current literature; the disk case and genus-one case are
+known, and several wider special classes are known
+\cite{Gromov,BCIK,Ivanov,Zuest,BriggsWells}.
+
+The present note does not prove Conjecture~\ref{conj:FAC}.  Its purpose is to
+push two proof mechanisms beyond the frontier recorded in the existing
+project notes.  The status convention is strict:
+
+\begin{description}
+\item[Proved.] The statement is established below or imported from a proved
+project theorem whose hypotheses are restated.
+\item[Proved implication.] The conclusion follows rigorously from an
+explicitly displayed additional hypothesis.
+\item[Conditional regularity statement.] The argument is rigorous under the
+stated smooth-level or approximation hypothesis; that hypothesis is not
+silently asserted for the Lipschitz function occurring in the general case.
+\item[Open.] The statement is the remaining mathematical problem.
+\end{description}
+
+\section{Established inputs from the project notes}
+\label{sec:inputs}
+
+This section records the exact results used later.  Their proofs are contained
+in the preceding standalone project notes and are not reproduced in full.
+
+\subsection{Exact normalization and least genus}
+
+At the level of the sharp infimum, one may pass from
+\eqref{eq:boundary-domination} to the exact normalization
+\begin{equation}
+ \iota^*(g|_{\partial M})=ds^2,
+ \qquad
+ d_g(\iota(s),\iota(t))=d_C(s,t),
+ \label{eq:exact-normalization}
+\end{equation}
+attach a flat product collar at arbitrarily small area cost, and smooth every
+piecewise-smooth replacement metric from above.  Consequently a hypothetical
+counterexample may be chosen to have least orientable genus among all
+counterexamples.  Write
+\begin{equation}
+ A:=\Area(M)=2\pi-\delta,
+ \qquad \delta>0.
+ \label{eq:deficit}
+\end{equation}
+The disk theorem forces this least genus to be positive.
+
+For $\alpha\in C$, set
+\begin{equation}
+ u_\alpha(p)=d_M(p,\iota(\alpha)).
+ \label{eq:distance-profile}
+\end{equation}
+The distance functions are $1$-Lipschitz, satisfy $|du_\alpha|=1$ almost
+everywhere, and have the exact boundary traces
+$u_\alpha(\iota(s))=d_C(s,\alpha)$.
+
+\subsection{The Fourier and Abel bounds}
+
+The topology-independent odd Fourier calibration gives
+\begin{equation}
+ A\ge C_0,
+ \qquad
+ C_0:=\frac{14\zeta(3)}{\pi},
+ \label{eq:C0}
+\end{equation}
+so every counterexample satisfies
+\begin{equation}
+ 0<\delta\le \eps_0,
+ \qquad
+ \eps_0:=2\pi-C_0=0.926412963\ldots.
+ \label{eq:eps0}
+\end{equation}
+At almost every regular point $p$, an oriented orthonormal frame identifies
+$du_\alpha$ with a measurable circle map $q_p(\alpha)\in\mathbb S^1$.
+The Abel-smoothed algebraic-area density $\Wcal_r$ obeys
+\begin{equation}
+ \int_M\Wcal_r\dd A=B(r),
+ \qquad
+ B(r)=\frac{16}{\pi}
+       \sum_{\substack{n\ge1\\ n\ \mathrm{odd}}}
+       \frac{r^{2n}}{n^2},
+ \qquad
+ B(r)\uparrow2\pi.
+ \label{eq:Abel-action}
+\end{equation}
+In a least-genus counterexample there is a unique $r_\delta\in(0,1)$ with
+$2\pi-B(r_\delta)=\delta/2$, hence
+\begin{equation}
+ \int_M(\Wcal_{r_\delta}-1)\dd A=\frac\delta2.
+ \label{eq:Abel-excess}
+\end{equation}
+Positive local excess forces a cyclic-order defect in a fan of minimizing
+boundary geodesics.  Such a defect produces a nonseparating loop.  The
+least-genus cut-and-cap argument therefore gives
+\begin{equation}
+ \sysns(M)^2\ge\pi\delta,
+ \qquad
+ R_{\mathrm{inv}}(p)\ge\frac12\sqrt{\pi\delta}
+ \label{eq:least-genus-inversion}
+\end{equation}
+for every essential visual inversion at a regular point.
+
+\subsection{Topology replacement}
+
+Let $H\Subset\operatorname{int}M$ be a finite disjoint union of compact
+smooth subsurfaces whose complement is connected.  If
+\[
+ q(H)=\sum_j(h_j+k_j-1)\ge1
+\]
+is its topological charge, where $h_j$ and $k_j$ are the genus and number of
+boundary components of the $j$th component, then capping every component of
+$\partial H$ by a round hemisphere and using least genus gives
+\begin{equation}
+ \sum_{\gamma\subset\partial H}\Length(\gamma)^2
+ \ge 2\pi\bigl(\Area(H)+\delta\bigr).
+ \label{eq:topology-replacement}
+\end{equation}
+Equivalently,
+\begin{equation}
+ \Scal(H):=\frac1{2\pi}
+  \sum_{\gamma\subset\partial H}\Length(\gamma)^2-\Area(H)
+ \ge\delta.
+ \label{eq:surgery-profile}
+\end{equation}
+This is stronger than the one-loop estimate: a closing argument may retain a
+positive-area handle region and several boundary curves.
+
+\subsection{Antipodal projection and slack}
+
+Define
+\begin{equation}
+ F_\alpha
+ =\frac{\pi+u_\alpha-u_{\alpha+\pi}}2,
+ \qquad
+ G_\alpha
+ =\frac{u_\alpha+u_{\alpha+\pi}-\pi}2.
+ \label{eq:FG}
+\end{equation}
+Then
+\begin{equation}
+ u_\alpha=F_\alpha+G_\alpha,
+ \quad
+ F_{\alpha+\pi}=\pi-F_\alpha,
+ \quad
+ G_{\alpha+\pi}=G_\alpha\ge0.
+ \label{eq:FG-symmetry}
+\end{equation}
+For every $p$, the profile $\alpha\mapsto F_\alpha(p)$ is $1$-Lipschitz and
+belongs to the injective hull of $C$.  On the distinguished boundary it is
+the usual boundary distance profile.  At almost every regular pair
+$(p,\alpha)$,
+\begin{equation}
+ \ip{dF_\alpha}{dG_\alpha}=0,
+ \qquad
+ |dF_\alpha|^2+|dG_\alpha|^2=1.
+ \label{eq:Pythagorean}
+\end{equation}
+The odd Fourier calibration therefore has the strengthened form
+\begin{equation}
+ A\ge C_0+\frac1{2\pi}
+ \int_M\int_C|dG_\alpha|^2\dd\alpha\dd A.
+ \label{eq:odd-energy-gap}
+\end{equation}
+The nonlinear threshold calibration gives
+\begin{equation}
+ A\ge C_0+\frac1{2\pi^2}
+ \int_M\int_C\sigma_\alpha\dd\alpha\dd A,
+ \label{eq:slack-calibration-old}
+\end{equation}
+where
+\begin{equation}
+ \sigma_\alpha
+ =\min\{u_\alpha,\pi\}
+  +\min\{u_{\alpha+\pi},\pi\}-\pi.
+ \label{eq:sigma}
+\end{equation}
+
+\section{Antipodally tight profiles and the first moment}
+\label{sec:first-moment}
+
+The first new result resolves the range problem for the canonical
+first-harmonic map.
+
+\begin{definition}[Injective-hull profile space]
+Let $\Ecal(C)$ be the set of all $f\in W^{1,\infty}(C)$ such that
+\begin{equation}
+ 0\le f\le\pi,
+ \qquad
+ f(\alpha+\pi)=\pi-f(\alpha),
+ \qquad
+ |f'|\le1\quad\text{a.e.}
+ \label{eq:E-def}
+\end{equation}
+For $n\ge1$, define
+\begin{equation}
+ Z_n(f)=\frac1\pi\int_Ce^{in\alpha}\cos(nf(\alpha))\dd\alpha.
+ \label{eq:Zn}
+\end{equation}
+\end{definition}
+
+For $|z|\le1$, the corresponding round hemisphere profile is
+\begin{equation}
+ h_z(\alpha)=\arccos\bigl(\Rea(ze^{-i\alpha})\bigr).
+ \label{eq:hemisphere-profile}
+\end{equation}
+The boundary profiles are $h_{e^{is}}(\alpha)=d_C(s,\alpha)$.
+
+\begin{theorem}[First-moment disk theorem and exact defect identity]
+\label{thm:first-moment-disk}
+Let $f\in\Ecal(C)$ and put $X=Z_1(f)$.  Then
+\begin{equation}
+ |X|\le1.
+ \label{eq:first-moment-bound}
+\end{equation}
+More precisely, write
+\begin{equation}
+ \cos f(\alpha)
+ =\sum_{\substack{n\ge1\\n\ \mathrm{odd}}}
+  \bigl(a_n\cos(n\alpha)+b_n\sin(n\alpha)\bigr)
+ \label{eq:h-Fourier}
+\end{equation}
+with convergence in $H^1(C)$.  Then $X=a_1+ib_1$ and
+\begin{align}
+ 2(1-|X|^2)
+ &=\frac1\pi\int_C
+   \sin^2f\,(1-|f'|^2)\dd\alpha
+ \notag\\
+ &\quad+
+ \sum_{\substack{n\ge3\\n\ \mathrm{odd}}}
+ (1+n^2)(a_n^2+b_n^2).
+ \label{eq:first-moment-defect}
+\end{align}
+In particular, $|X|=1$ if and only if
+\begin{equation}
+ f(\alpha)=d_C(s,\alpha)
+ \label{eq:first-moment-rigidity}
+\end{equation}
+for some $s\in C$.
+\end{theorem}
+
+\begin{proof}
+Set $h=\cos f$.  The antipodal identity gives
+$h(\alpha+\pi)=-h(\alpha)$, so only odd Fourier modes occur.  The Sobolev
+chain rule and $|f'|\le1$ give
+\begin{equation}
+ h^2+|h'|^2
+ =\cos^2f+\sin^2f\,|f'|^2
+ \le1
+ \quad\text{a.e.}
+ \label{eq:h-energy-pointwise}
+\end{equation}
+Parseval's identity yields
+\begin{equation}
+ \frac1\pi\int_C(h^2+|h'|^2)\dd\alpha
+ =\sum_{\substack{n\ge1\\n\ \mathrm{odd}}}
+ (1+n^2)(a_n^2+b_n^2).
+ \label{eq:h-parseval}
+\end{equation}
+Since $C$ has length $2\pi$, subtracting
+\eqref{eq:h-parseval} from $2=(1/\pi)\int_C1$ and separating the $n=1$
+term gives exactly \eqref{eq:first-moment-defect}.  Also
+\[
+ Z_1(f)=\frac1\pi\int_Ce^{i\alpha}h(\alpha)\dd\alpha=a_1+ib_1.
+\]
+Both terms on the right-hand side of
+\eqref{eq:first-moment-defect} are nonnegative, proving
+\eqref{eq:first-moment-bound}.
+
+If $|X|=1$, all Fourier modes of $h$ except the first vanish, and the first
+mode has amplitude one.  Thus
+$h(\alpha)=\cos(\alpha-s)$ for some $s$.  Since $0\le f\le\pi$ and cosine is
+injective on this interval,
+$f(\alpha)=\arccos(\cos(\alpha-s))=d_C(s,\alpha)$.  The converse is immediate.
+\end{proof}
+
+\begin{corollary}[A coercive decomposition from the hemisphere locus]
+\label{cor:hemisphere-defect}
+Let $f\in\Ecal(C)$, $X=Z_1(f)$, and let $h_X$ be the profile
+\eqref{eq:hemisphere-profile}.  If
+$H=\cos f$ and $H_X=\cos h_X=\Rea(Xe^{-i\alpha})$, then
+\begin{align}
+ 2(1-|X|^2)
+ &=\frac1\pi\int_C\sin^2f(1-|f'|^2)\dd\alpha
+ \notag\\
+ &\quad+
+ \frac1\pi\int_C
+ \bigl(|H-H_X|^2+|H'-H_X'|^2\bigr)\dd\alpha.
+ \label{eq:coercive-hemisphere-defect}
+\end{align}
+Consequently
+\begin{equation}
+ \mathcal R:\Ecal(C)\longrightarrow\{h_z:|z|\le1\},
+ \qquad
+ \mathcal R(f)=h_{Z_1(f)},
+ \label{eq:hemisphere-retraction}
+\end{equation}
+is a continuous retraction which fixes every hemisphere profile and every
+boundary profile.
+\end{corollary}
+
+\begin{proof}
+The second term in \eqref{eq:first-moment-defect} is precisely the squared
+$H^1$ norm, with normalization $1/\pi$, of the Fourier tail
+$H-H_X$.  The identity follows.  For a hemisphere profile, the elementary
+Chebyshev calculation below gives $Z_1(h_z)=z$, so $\mathcal R(h_z)=h_z$.
+Continuity follows from continuity of $f\mapsto Z_1(f)$ and of the standard
+hemisphere embedding $z\mapsto h_z$ in the uniform metric.
+\end{proof}
+
+\begin{remark}
+The first term in \eqref{eq:coercive-hemisphere-defect} measures failure of
+the angular eikonal identity $|f'|=1$; the second measures the higher odd
+Fourier content of $\cos f$.  Thus the radial factor
+$\sqrt{1-|Z_1(f)|^2}$ in the canonical hemisphere map is not an arbitrary
+normalization: its square is exactly half of a sum of two nonnegative
+geometric defects.
+\end{remark}
+
+\section{A globally defined degree-one disk map}
+\label{sec:disk-map}
+
+For an exactly normalized filling, use the projected profile
+$F(p)=\bigl(F_\alpha(p)\bigr)_{\alpha\in C}\in\Ecal(C)$ and define
+\begin{equation}
+ X(p)=Z_1(F(p))\in\overline{\mathbb D}.
+ \label{eq:X-map}
+\end{equation}
+Theorem~\ref{thm:first-moment-disk} proves that this is defined on all of
+$M$.  On the boundary,
+\begin{equation}
+ X(\iota(s))=e^{is}.
+ \label{eq:X-boundary}
+\end{equation}
+Moreover, $X$ is Lipschitz: the cosine function is $1$-Lipschitz and
+$\|F(p)-F(q)\|_\infty\le d_M(p,q)$, so
+\begin{equation}
+ |X(p)-X(q)|\le2d_M(p,q).
+ \label{eq:X-Lipschitz}
+\end{equation}
+
+For $0<\rho<1$, let
+\begin{equation}
+ \omega_\rho
+ =\frac{dx\wedge dy}{\sqrt{1-\rho^2(x^2+y^2)}}
+ \quad\text{on }\overline{\mathbb D}.
+ \label{eq:regularized-hemisphere-form}
+\end{equation}
+This is a smooth exact form.  In polar coordinates a primitive is
+\begin{equation}
+ \lambda_\rho
+ =\frac{1-\sqrt{1-\rho^2r^2}}{\rho^2}\dd\theta.
+ \label{eq:regularized-primitive}
+\end{equation}
+Hence
+\begin{equation}
+ \int_{\mathbb D}\omega_\rho
+ =\frac{2\pi}{\rho^2}
+   \bigl(1-\sqrt{1-\rho^2}\bigr)
+ =:B_{\mathrm{hem}}(\rho),
+ \qquad
+ B_{\mathrm{hem}}(\rho)\uparrow2\pi.
+ \label{eq:hemisphere-action}
+\end{equation}
+
+\begin{proposition}[Exact Stokes action of the first-moment map]
+\label{prop:first-moment-action}
+For every exactly normalized filling,
+\begin{equation}
+ \int_MX^*\omega_\rho=B_{\mathrm{hem}}(\rho).
+ \label{eq:X-action}
+\end{equation}
+At a regular point $p$ with an oriented orthonormal frame $(e_1,e_2)$, put
+$v(\alpha)=dF_\alpha(e_1)$ and $w(\alpha)=dF_\alpha(e_2)$.  Then the local
+density in \eqref{eq:X-action} is
+\begin{equation}
+ \mathcal J_\rho(f;v,w)
+ :=\frac{\Ima\bigl(\overline{dZ_1(v)}\,dZ_1(w)\bigr)}
+ {\sqrt{1-\rho^2|Z_1(f)|^2}},
+ \label{eq:Jrho}
+\end{equation}
+where $f=F(p)$ and
+\begin{equation}
+ dZ_n(v)
+ =-\frac n\pi\int_Ce^{in\alpha}\sin(nf(\alpha))v(\alpha)\dd\alpha.
+ \label{eq:dZn}
+\end{equation}
+If $\mathcal J_\rho(f;v,w)\le1$ for every realizable projected distance jet,
+then $A\ge B_{\mathrm{hem}}(\rho)$.  If this holds for a sequence
+$\rho\uparrow1$, then Conjecture~\ref{conj:FAC} follows.
+\end{proposition}
+
+\begin{proof}
+The boundary map \eqref{eq:X-boundary} has degree one.  Stokes' theorem for
+Lipschitz maps and smooth differential forms gives
+\[
+ \int_MX^*\omega_\rho
+ =\int_{\partial M}X^*\lambda_\rho
+ =\int_{\partial\mathbb D}\lambda_\rho
+ =B_{\mathrm{hem}}(\rho).
+\]
+The density formula follows by differentiating $Z_1$ and pulling back
+\eqref{eq:regularized-hemisphere-form}.  The final implication is immediate
+from integration.
+\end{proof}
+
+\begin{remark}
+This proposition separates two issues which were previously conflated.  The
+range problem is solved by Theorem~\ref{thm:first-moment-disk}; the only
+remaining obstruction is the local oriented upper-density inequality.  The latter is
+false for the uncorrected form, even on a smooth family satisfying the
+universal pointwise profile constraints.  The next section modifies the form
+without changing \eqref{eq:X-action}.
+\end{remark}
+
+\section{Moment defects and exact zero-action corrections}
+\label{sec:moment-corrections}
+
+\subsection{Defects vanishing on the whole hemisphere}
+
+For every $n\ge2$, define
+\begin{equation}
+ E_n(f)=Z_n(f)-Z_1(f)^n.
+ \label{eq:En}
+\end{equation}
+
+\begin{lemma}[Moment defects vanish on hemisphere profiles]
+\label{lem:En-vanish}
+For every $|z|\le1$ and every $n\ge1$,
+\begin{equation}
+ Z_n(h_z)=z^n.
+ \label{eq:Zn-hemisphere}
+\end{equation}
+Consequently $E_n(h_z)=0$ for all $n\ge2$.
+\end{lemma}
+
+\begin{proof}
+Since $\cos h_z(\alpha)=\Rea(ze^{-i\alpha})$, one has
+\[
+ \cos(nh_z)=T_n\bigl(\Rea(ze^{-i\alpha})\bigr),
+\]
+where $T_n$ is the $n$th Chebyshev polynomial.  Its leading term is
+$2^{n-1}x^n$.  All lower powers have Fourier order strictly below $n$, while
+the coefficient of $e^{-in\alpha}$ in the leading term is $z^n/2$.
+Multiplication by $e^{in\alpha}$ and integration with normalization $1/\pi$
+therefore gives $z^n$.
+\end{proof}
+
+Write $E_n=E_n^{\mathrm R}+iE_n^{\mathrm I}$.  The form
+\begin{equation}
+ \Xi_n=dE_n^{\mathrm R}\wedge dE_n^{\mathrm I}
+ =d\bigl(E_n^{\mathrm R}\,dE_n^{\mathrm I}\bigr)
+ \label{eq:Xin}
+\end{equation}
+is exact on profile space.  Since $E_n=0$ on every boundary profile, its
+pullback to any filling has zero total action:
+\begin{equation}
+ \int_MF^*\Xi_n=0.
+ \label{eq:Xi-zero-action}
+\end{equation}
+More generally, let
+\[
+ \mathbf E_N=(\Rea E_2,\Ima E_2,\ldots,\Rea E_N,\Ima E_N)
+ \in\mathbb R^{2N-2}.
+\]
+Every constant skew-symmetric matrix $Q=(Q_{ab})$ defines an exact form
+\begin{align}
+ \Xi_Q
+ &=\frac12\sum_{a,b}Q_{ab}\,d(\mathbf E_N)_a\wedge d(\mathbf E_N)_b
+ \notag\\
+ &=d\left(\frac12\sum_{a,b}Q_{ab}(\mathbf E_N)_a\,
+             d(\mathbf E_N)_b\right),
+ \label{eq:general-correction}
+\end{align}
+whose action on the distinguished boundary is zero.  These forms can alter
+the pointwise oriented density without sacrificing any part of the sharp boundary
+action \eqref{eq:hemisphere-action}.
+
+\subsection{Repairing the exact Bessel obstruction}
+
+The stress-test family from the open-routes note is
+\begin{equation}
+ U(x,y;\alpha)
+ =\frac\pi2-\eps\cos\alpha+x\cos\alpha+y\sin\alpha,
+ \qquad 0<\eps\ll1.
+ \label{eq:Bessel-family}
+\end{equation}
+Near $(x,y)=(0,0)$ it is antipodally tight, strictly $1$-Lipschitz in
+$\alpha$, and satisfies
+$|\nabla_{x,y}U|=1$.  For the uncorrected hemisphere form at $\rho=1$, its
+Jacobian is
+\begin{equation}
+ \mathcal J_1
+ =\frac{J_0(\eps)^2-J_2(\eps)^2}
+        {\sqrt{1-4J_1(\eps)^2}}
+ =1+\frac5{64}\eps^4
+   +\frac{53}{1152}\eps^6+O(\eps^8),
+ \label{eq:old-Bessel-defect}
+\end{equation}
+where $J_k$ denotes the Bessel function of the first kind.  Thus the
+uncorrected form is not a calibration.
+
+Define the corrected form
+\begin{equation}
+ \Omega_{\rho,\lambda}
+ :=Z_1^*\omega_\rho-\lambda\Xi_3.
+ \label{eq:corrected-form}
+\end{equation}
+Its boundary action is still $B_{\mathrm{hem}}(\rho)$.
+In the local formulas below, the notation $\rho=1$ means the pointwise limit
+on the open set $|Z_1|<1$; the globally smooth Stokes forms still have
+$\rho<1$.
+
+\begin{theorem}[The first moment-defect correction repairs the quartic test]
+\label{thm:E3-repair}
+On the family \eqref{eq:Bessel-family}, at $(x,y)=(0,0)$,
+\begin{align}
+ \Xi_3(\partial_x,\partial_y)
+ &=\frac9{64}\eps^4-\frac{99}{128}\eps^6
+   +\frac{21243}{16384}\eps^8+O(\eps^{10}),
+ \label{eq:Xi3-expansion}\\
+ \mathcal J_\rho
+ &=1-\frac{1-\rho^2}{2}\eps^2
+ \notag\\
+ &\quad+
+ \left(\frac{3\rho^4}{8}-\frac{3\rho^2}{8}+\frac5{64}\right)
+ \eps^4+O_\rho(\eps^6).
+ \label{eq:Jrho-Bessel}
+\end{align}
+In particular, for the concrete choice $\lambda=1$,
+\begin{align}
+ \Omega_{\rho,1}(\partial_x,\partial_y)
+ &=1-\frac{1-\rho^2}{2}\eps^2
+ \notag\\
+ &\quad-
+ \left(\frac1{16}+\frac38\rho^2(1-\rho^2)\right)\eps^4
+ +O_\rho(\eps^6).
+ \label{eq:corrected-Bessel}
+\end{align}
+Thus the corrected form is strictly below one on this family for all
+sufficiently small $\eps>0$, uniformly for $\rho$ in a fixed interval
+$[\rho_0,1]$ with $0<\rho_0<1$.
+\end{theorem}
+
+\begin{proof}
+At the origin, put $X=Z_1(U)$.  The Fourier--Bessel identities give
+\begin{equation}
+ X=2J_1(\eps),
+ \qquad
+ Z_3(U)=2J_3(3\eps),
+ \qquad
+ E_3=2J_3(3\eps)-X^3.
+ \label{eq:E3-Bessel-values}
+\end{equation}
+Also
+\begin{align}
+ \partial_xX&=-(J_0(\eps)-J_2(\eps)),
+ &\partial_yX&=-i(J_0(\eps)+J_2(\eps)),
+ \label{eq:X-Bessel-derivatives}\\
+ \partial_xE_3
+ &=3\bigl(-J_2(3\eps)+J_4(3\eps)\bigr)
+   +3X^2\bigl(J_0(\eps)-J_2(\eps)\bigr),
+ \label{eq:E3x}\\
+ \partial_yE_3
+ &=3i\bigl(-J_2(3\eps)-J_4(3\eps)
+   +X^2(J_0(\eps)+J_2(\eps))\bigr).
+ \label{eq:E3y}
+\end{align}
+The first derivative in \eqref{eq:E3x} is real and the derivative in
+\eqref{eq:E3y} is purely imaginary.  Hence their real coefficient product is
+$\Xi_3(\partial_x,\partial_y)$.  Substitution of the standard Bessel series
+gives \eqref{eq:Xi3-expansion}.
+
+The planar Jacobian of $Z_1$ is $J_0^2-J_2^2$.  Pullback of
+\eqref{eq:regularized-hemisphere-form} gives
+\[
+ \mathcal J_\rho
+ =\frac{J_0(\eps)^2-J_2(\eps)^2}
+        {\sqrt{1-4\rho^2J_1(\eps)^2}}.
+\]
+Expansion proves \eqref{eq:Jrho-Bessel}.  Subtracting
+\eqref{eq:Xi3-expansion} with coefficient one yields
+\eqref{eq:corrected-Bessel}.  Its first nonzero correction is negative for
+all $0<\rho\le1$, and the analytic remainder is uniform on compact
+$\rho$-intervals.
+\end{proof}
+
+\begin{remark}
+At $\rho=1$, a coefficient $\lambda>5/9$ already changes the leading quartic
+coefficient from positive to negative.  The choice $\lambda=1$ is not claimed
+to be globally optimal; it is simply a canonical exact demonstration that
+the obstruction in \eqref{eq:old-Bessel-defect} is not intrinsic to every
+sharp nonlinear calibration.  It is intrinsic only to the uncorrected
+first-harmonic form.
+\end{remark}
+
+\subsection{A frozen-plane second variation at the central hemisphere profile}
+
+The correction above is not an isolated cancellation.  On the fixed canonical
+plane tested below, the uncorrected density decreases to second order in every
+direction transverse to the hemisphere locus.  This is a model calculation,
+not a comass statement over all moving or realizable tangent planes.
+
+\begin{proposition}[Frozen-plane second variation]
+\label{prop:second-variation}
+Let
+\begin{equation}
+ f_\eps(\alpha)=\frac\pi2+\eps\phi(\alpha),
+ \qquad
+ \phi(\alpha+\pi)=-\phi(\alpha),
+ \label{eq:general-central-variation}
+\end{equation}
+where $\phi\in W^{1,\infty}(C)$ has Fourier expansion
+\begin{equation}
+ \phi=\sum_{\substack{n\ge1\\n\ \mathrm{odd}}}
+ (a_n\cos n\alpha+b_n\sin n\alpha).
+ \label{eq:phi-Fourier}
+\end{equation}
+Test the form on the canonical oriented plane
+$v_0=\cos\alpha$, $w_0=\sin\alpha$.  Then
+\begin{align}
+ \mathcal J_\rho(f_\eps;v_0,w_0)
+ &=1-\frac{\eps^2}{2}
+ \left[
+ (1-\rho^2)(a_1^2+b_1^2)
+ +\sum_{\substack{n\ge3\\n\ \mathrm{odd}}}(a_n^2+b_n^2)
+ \right]
+ +O(\eps^4).
+ \label{eq:second-variation}
+\end{align}
+Moreover
+\begin{equation}
+ \Xi_3(f_\eps;v_0,w_0)=O(\eps^4).
+ \label{eq:Xi3-order-four}
+\end{equation}
+Thus, for this frozen-plane calculation at $\rho=1$, the only quadratic null
+directions are the first harmonics, which are exactly the tangent directions
+to the round hemisphere at its north pole.  Theorem~\ref{thm:E3-repair}
+supplies a negative quartic term on the corresponding Bessel stress family.
+\end{proposition}
+
+\begin{proof}
+At $\eps=0$, $Z_1=0$,
+$dZ_1(v_0)=-1$, and $dZ_1(w_0)=-i$.  Since
+$\sin f_\eps=\cos(\eps\phi)$,
+Taylor expansion gives
+\begin{align*}
+ dZ_1(v_0)
+ &=-1+\frac{\eps^2}{2\pi}
+   \int_Ce^{i\alpha}\phi^2\cos\alpha\dd\alpha+O(\eps^4),\\
+ dZ_1(w_0)
+ &=-i+\frac{\eps^2}{2\pi}
+   \int_Ce^{i\alpha}\phi^2\sin\alpha\dd\alpha+O(\eps^4).
+\end{align*}
+Consequently the planar determinant is
+\begin{equation}
+ 1-\frac{\eps^2}{2\pi}\int_C\phi^2\dd\alpha+O(\eps^4).
+ \label{eq:central-planar-det}
+\end{equation}
+Also
+\begin{equation}
+ Z_1(f_\eps)=-\eps(a_1+ib_1)+O(\eps^3).
+ \label{eq:central-X}
+\end{equation}
+Multiplying \eqref{eq:central-planar-det} by
+$(1-\rho^2|Z_1|^2)^{-1/2}$ and using Parseval proves
+\eqref{eq:second-variation}.
+
+At the central profile, $E_3=0$.  The constant term in
+$\sin(3f_\eps)=-\cos(3\eps\phi)$ has no third Fourier interaction with
+$v_0$ or $w_0$, while its first variation vanishes.  Hence
+$dE_3(v_0),dE_3(w_0)=O(\eps^2)$, proving
+\eqref{eq:Xi3-order-four}.
+\end{proof}
+
+\section{The corrected moment-certificate problem}
+\label{sec:moment-certificate}
+
+The preceding calculations suggest a new exact closure problem.  It differs
+from the radial certificate in the earlier notes: radial forms resolve the
+distance variable, whereas moment-defect forms measure transverse departure
+from the entire finite-dimensional hemisphere locus.
+
+\begin{definition}[Realizable projected profile jet]
+A triple $(f,v,w)$ is a realizable projected profile jet if there exist an
+exactly normalized smooth Riemannian filling, a regular point $p$, and an
+oriented orthonormal frame $(e_1,e_2)$ at $p$ such that
+\begin{equation}
+ f(\alpha)=F_\alpha(p),
+ \qquad
+ v(\alpha)=dF_\alpha(e_1),
+ \qquad
+ w(\alpha)=dF_\alpha(e_2).
+ \label{eq:realizable-jet}
+\end{equation}
+\end{definition}
+
+This definition is deliberately narrower than the formal tangent cone of
+$\Ecal(C)$.  It retains cut-locus incidence, minimizing-geodesic
+compatibility, and the simultaneous realization of all profile coordinates.
+
+\begin{problem}[Finite moment-defect upper-density calibration]
+\label{prob:moment-calibration}
+For a sequence $\rho_j\uparrow1$, find integers $N_j$ and constant
+skew-symmetric matrices $Q_j$ such that
+\begin{equation}
+ \left(Z_1^*\omega_{\rho_j}+\Xi_{Q_j}\right)_f(v,w)\le1
+ \label{eq:moment-comass-target}
+\end{equation}
+for every realizable projected profile jet $(f,v,w)$.
+\end{problem}
+
+\begin{proposition}[A moment-defect calibration proves the conjecture]
+\label{prop:moment-closes}
+An affirmative solution of Problem~\ref{prob:moment-calibration} proves
+Conjecture~\ref{conj:FAC}.
+\end{proposition}
+
+\begin{proof}
+Every correction $\Xi_{Q_j}$ has zero boundary action, while
+$Z_1^*\omega_{\rho_j}$ has action $B_{\mathrm{hem}}(\rho_j)$.  Integrating
+\eqref{eq:moment-comass-target} gives
+$A\ge B_{\mathrm{hem}}(\rho_j)$.  Let $j\to\infty$.
+\end{proof}
+
+There is a useful relaxed version which allows the discarded antipodal slack
+to pay a small upper-density defect.  For a realizable projected jet put
+\begin{equation}
+ s_G(f;v,w)
+ =1-\frac1{2\pi}\int_C\bigl(v(\alpha)^2+w(\alpha)^2\bigr)\dd\alpha.
+ \label{eq:sG}
+\end{equation}
+By the pointwise Pythagorean identity, this equals
+$(2\pi)^{-1}\int_C|dG_\alpha|^2\dd\alpha$ for every realizing witness.
+Thus it depends only on $(f,v,w)$.  Along a filling we abbreviate this
+quantity by $s_G(p)$, and \eqref{eq:odd-energy-gap} is
+\begin{equation}
+ \int_Ms_G\dd A\le A-C_0.
+ \label{eq:sG-budget}
+\end{equation}
+
+\begin{proposition}[Slack-paid corrected calibration]
+\label{prop:slack-paid}
+Suppose that for $\rho_j\uparrow1$ there are exact zero-boundary-action
+moment corrections $\Xi_j$ and numbers $\kappa_j\downarrow0$ such that every
+realizable jet obeys
+\begin{equation}
+ \left(Z_1^*\omega_{\rho_j}+\Xi_j\right)_f(v,w)
+ \le1+\kappa_js_G(f;v,w).
+ \label{eq:slack-paid-comass}
+\end{equation}
+Then Conjecture~\ref{conj:FAC} holds.  More precisely,
+\begin{equation}
+ A\ge
+ \frac{B_{\mathrm{hem}}(\rho_j)+\kappa_jC_0}{1+\kappa_j}.
+ \label{eq:slack-paid-bound}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Integrating \eqref{eq:slack-paid-comass} and using
+\eqref{eq:sG-budget} gives
+\[
+ B_{\mathrm{hem}}(\rho_j)
+ \le A+\kappa_j(A-C_0).
+\]
+Rearrangement proves \eqref{eq:slack-paid-bound}; the right-hand side tends
+to $2\pi$.
+\end{proof}
+
+\begin{remark}[What remains]
+Theorem~\ref{thm:E3-repair} and
+Proposition~\ref{prop:second-variation} show that the corrected-moment route
+passes two tests which the original first-harmonic map failed: the map is now
+globally defined, and its canonical quartic defect can be reversed without
+changing the boundary action.  They do not control all realizable jets.
+The missing theorem is a global upper bound of the form
+\eqref{eq:moment-comass-target} or \eqref{eq:slack-paid-comass}.  In
+particular, one must control mixed moment blocks and orientation-reversed
+blocks; checking only diagonal $\Xi_n$ on a finite list of model families is
+not sufficient.
+\end{remark}
+
+\section{The minimum antipodal slack}
+\label{sec:min-slack}
+
+We now turn to a geometrically different reorganization of the same data.
+Define
+\begin{equation}
+ \gmin(p)=\min_{\alpha\in C}G_\alpha(p)
+ =\frac12\min_{\alpha\in C}
+ \bigl(u_\alpha(p)+u_{\alpha+\pi}(p)-\pi\bigr).
+ \label{eq:min-slack}
+\end{equation}
+The minimum exists because $\alpha\mapsto G_\alpha(p)$ is continuous.
+
+\begin{theorem}[Canonical slack function]
+\label{thm:canonical-slack}
+The function $\gmin:M\to[0,\infty)$ has the following properties.
+
+\begin{romanenum}
+\item $\gmin$ is $1$-Lipschitz and $\gmin=0$ on $\partial M$.
+\item For every $t\ge0$, the sublevel set
+\begin{equation}
+ N_t=\{p\in M:\gmin(p)\le t\}
+ \label{eq:Nt}
+\end{equation}
+is path connected.  More strongly, every $p\in M$ can be joined to the
+distinguished boundary by a path contained in $N_{\gmin(p)}$.
+\item The zero set
+\begin{equation}
+ Z=\{\gmin=0\}
+ \label{eq:Z}
+\end{equation}
+is exactly the union of all minimizing geodesics joining antipodal boundary
+points $\iota(\alpha)$ and $\iota(\alpha+\pi)$.
+\end{romanenum}
+\end{theorem}
+
+\begin{proof}
+Each $G_\alpha$ is $1$-Lipschitz in $p$, because it is half the sum of two
+$1$-Lipschitz distance functions.  An infimum of $1$-Lipschitz functions is
+$1$-Lipschitz.  On the boundary,
+\[
+ d_C(s,\alpha)+d_C(s,\alpha+\pi)=\pi,
+\]
+so every $G_\alpha$ and hence $\gmin$ vanish.
+
+Fix $p$ and choose $\alpha$ with $G_\alpha(p)=\gmin(p)$.  Let
+$\gamma:[0,u_\alpha(p)]\to M$ be a unit-speed minimizing geodesic from $p$
+to $\iota(\alpha)$, parametrized toward the boundary.  For
+$q=\gamma(s)$,
+\[
+ u_\alpha(q)=u_\alpha(p)-s,
+ \qquad
+ u_{\alpha+\pi}(q)\le u_{\alpha+\pi}(p)+s.
+\]
+Therefore
+\[
+ G_\alpha(q)\le G_\alpha(p)=\gmin(p),
+ \qquad
+ \gmin(q)\le G_\alpha(q)\le \gmin(p).
+\]
+This proves (ii).
+
+If $\gmin(p)=0$, choose $\alpha$ with
+$u_\alpha(p)+u_{\alpha+\pi}(p)=\pi$.  Concatenate minimizing geodesics from
+$\iota(\alpha)$ to $p$ and from $p$ to $\iota(\alpha+\pi)$.  Its length is
+$\pi$, exactly the distance between its endpoints, so the concatenation is a
+minimizing antipodal geodesic and contains $p$.  Conversely, equality in the
+triangle inequality holds at every point of a minimizing antipodal geodesic,
+so $\gmin=0$ along it.
+\end{proof}
+
+\begin{remark}
+The connected-sublevel property is stronger than the corresponding statement
+for an arbitrary boundary-zero Lipschitz function.  It comes from dynamic
+programming for the broken antipodal path: once a minimizing endpoint
+$\alpha$ is selected, moving toward $\alpha$ never increases the same
+antipodal excess.  Consequently every positive superlevel of $\gmin$ has
+connected complement, exactly the topological side condition needed in the
+replacement theorem.
+\end{remark}
+
+\section{A topologically usable consequence of the nonlinear slack inequality}
+\label{sec:sharper-slack}
+
+The quantity $\sigma_\alpha$ in \eqref{eq:sigma} can be bounded directly by
+the antipodal slack $G_\alpha$.
+
+\begin{lemma}[Pointwise truncation inequality]
+\label{lem:sigma-G}
+For every $p$ and $\alpha$,
+\begin{equation}
+ \sigma_\alpha(p)\ge\min\{G_\alpha(p),\pi\}.
+ \label{eq:sigma-G}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $a=u_\alpha(p)$ and $b=u_{\alpha+\pi}(p)$.  The triangle inequality gives
+\begin{equation}
+ a+b\ge\pi,
+ \qquad
+ |a-b|\le\pi,
+ \label{eq:ab-constraints}
+\end{equation}
+and $G=(a+b-\pi)/2$.
+
+If $a,b\le\pi$, then $\sigma=a+b-\pi=2G$.  If, say,
+$a\ge\pi\ge b$, then $a-\pi\le b$ by \eqref{eq:ab-constraints}, whence
+$G=((a-\pi)+b)/2\le b=\sigma$.  If both $a$ and $b$ are at least $\pi$, then
+$\sigma=\pi$.  These cases prove \eqref{eq:sigma-G}.
+\end{proof}
+
+\begin{theorem}[Minimum-slack area bound]
+\label{thm:min-slack-area}
+Every exactly normalized filling satisfies
+\begin{align}
+ A
+ &\ge C_0+\frac1{2\pi^2}
+   \int_M\int_C\min\{G_\alpha,\pi\}\dd\alpha\dd A
+ \label{eq:G-truncated-area}\\
+ &\ge C_0+\frac1\pi
+   \int_M\min\{\gmin,\pi\}\dd A.
+ \label{eq:g-area}
+\end{align}
+Consequently a counterexample of deficit $\delta$ must obey
+\begin{equation}
+ \int_M\min\{\gmin,\pi\}\dd A
+ \le\pi(\eps_0-\delta).
+ \label{eq:g-budget}
+\end{equation}
+If
+\begin{equation}
+ \overline G(p)=\frac1{2\pi}\int_CG_\alpha(p)\dd\alpha,
+ \label{eq:mean-G}
+\end{equation}
+then $\overline G=0$ on $\partial M$ and
+\begin{equation}
+ \int_M|d\overline G|^2\dd A\le\eps_0-\delta.
+ \label{eq:mean-G-energy}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Combine Lemma~\ref{lem:sigma-G} with
+\eqref{eq:slack-calibration-old}.  Since
+$G_\alpha(p)\ge \gmin(p)$ for every $\alpha$, integration in $\alpha$ gives
+\eqref{eq:g-area}.  Substituting $A=2\pi-\delta$ and
+$2\pi-C_0=\eps_0$ gives \eqref{eq:g-budget}.
+
+For the mean, Jensen's inequality for the cotangent norm gives
+\[
+ |d\overline G|^2
+ \le\frac1{2\pi}\int_C|dG_\alpha|^2\dd\alpha.
+\]
+Integrate and use \eqref{eq:odd-energy-gap}.
+\end{proof}
+
+\section{Canonical topology cores and the chordal alternative}
+\label{sec:slack-core}
+
+The function $\gmin$ supplies a canonical place to look for the topology.  Its
+zero set is the minimizing-antipodal chordal locus, and its positive
+superlevels have connected complement.
+
+\begin{definition}[Topologically essential compact set]
+A compact set $K\subset M$ containing $\partial M$ is called
+\emph{topologically essential} if every open neighborhood of $K$ in $M$ has
+positive genus.  Equivalently, $K$ has no connected planar neighborhood
+containing the distinguished boundary.
+\end{definition}
+
+\begin{theorem}[Slack-core/chordal dichotomy]
+\label{thm:slack-core-dichotomy}
+Assume $M$ has positive genus, and let $Z=\{\gmin=0\}$.
+Exactly one of the following alternatives holds.
+
+\begin{alphaenum}
+\item The chordal locus $Z$ is topologically essential.
+\item There exist $t>0$ and a finite union of compact smooth subsurfaces
+$H\Subset\{\gmin>t\}$ such that $M\setminus H$ is connected and planar and
+\begin{equation}
+ q(H)=\operatorname{genus}(M)\ge1.
+ \label{eq:full-charge-core}
+\end{equation}
+For every such $H$ with $t\le\pi$,
+\begin{align}
+ \sum_{\gamma\subset\partial H}\Length(\gamma)^2
+ &\ge2\pi\bigl(\Area(H)+\delta\bigr),
+ \label{eq:core-topology-cost}\\
+ A&\ge C_0+\frac{t}{\pi}\Area(H).
+ \label{eq:core-slack-cost}
+\end{align}
+\end{alphaenum}
+\end{theorem}
+
+\begin{proof}
+If $Z$ is not topologically essential, choose a connected planar open
+neighborhood $U$ of $Z$ containing $\partial M$.  The compact sublevel sets
+$N_s=\{\gmin\le s\}$ decrease to $Z$.  Hence there exists $s_0>0$ such that
+$N_{s_0}\subset U$: otherwise a sequence
+$p_j\notin U$ with $\gmin(p_j)\downarrow0$ would have a convergent subsequence
+with limit in $Z\setminus U$.
+
+By Theorem~\ref{thm:canonical-slack}, $N_{s_0/2}$ is connected.  Choose a
+connected compact smooth planar subsurface $P$ satisfying
+\[
+ N_{s_0/2}\subset\operatorname{int}_M P\subset P\subset U.
+\]
+It may be chosen inside a sufficiently small regular neighborhood of
+$N_{s_0/2}$ in the planar surface $U$.  Let
+$H=\overline{M\setminus P}$.  Then $H\Subset\{\gmin>s_0/2\}$, its complement is
+the connected planar surface $P$.  For completeness, write
+$H=\bigsqcup_{j=1}^mH_j$, and let $h_j$ and $k_j$ be the genus and the number
+of boundary circles of $H_j$.  The surface $P$ has
+$1+\sum_jk_j$ boundary components.  Additivity of Euler characteristic under
+gluing along circles gives
+\[
+ 1-2\operatorname{genus}(M)
+ =1-\sum_jk_j+\sum_j(2-2h_j-k_j),
+\]
+which is equivalent to
+$\sum_j(h_j+k_j-1)=\operatorname{genus}(M)$.  This proves (B).
+Conversely, (B) places $Z$ in the connected planar open set $M\setminus H$,
+so (A) cannot hold; the alternatives are exclusive.
+
+Equation \eqref{eq:core-topology-cost} is the topology-replacement theorem.
+Since $\gmin\ge t$ on $H$ and $t\le\pi$, \eqref{eq:g-area} gives
+\[
+ A\ge C_0+\frac1\pi\int_H\min\{\gmin,\pi\}\dd A
+ \ge C_0+\frac t\pi\Area(H),
+\]
+which is \eqref{eq:core-slack-cost}.
+\end{proof}
+
+\begin{remark}
+Alternative (A) is a genuinely geometric residual case: the genus is carried
+arbitrarily close to a set swept out entirely by exactly minimizing
+antipodal boundary geodesics.  Alternative (B) produces a positive-slack
+handle core with the connected-complement condition built in.  Neither
+alternative is visible from the scalar energy estimate
+\eqref{eq:odd-energy-gap} alone.
+\end{remark}
+
+\subsection{A conditional quantitative persistence estimate}
+
+The next proposition is rigorous under an explicitly stated smooth-core
+hypothesis.  It records the quantitative gain available if one can regularize
+the slack function without losing topology.  No such regularization theorem
+is assumed in the general case.
+
+\begin{proposition}[Conditional slack-depth bound]
+\label{prop:conditional-slack-depth}
+Let $M$ be a least-genus counterexample of deficit $\delta$.  Suppose there
+is a smooth function $f:M\to[0,\pi]$ and a number $T\in(0,\pi]$ such that
+\begin{equation}
+ 0\le f\le\min\{\gmin,\pi\},
+ \qquad
+ |\nabla f|\le1,
+ \label{eq:f-below-g}
+\end{equation}
+and for every regular $s\in(0,T)$ the superlevel
+$H_s=\{f\ge s\}$ is a finite union of compact smooth subsurfaces with
+connected complement and $q(H_s)\ge1$.  Then
+\begin{equation}
+ \int_M\min\{\gmin,\pi\}\dd A
+ \ge\frac{T^2}{2}\sqrt{2\pi\delta},
+ \label{eq:slack-depth-L1}
+\end{equation}
+and therefore
+\begin{equation}
+ T^2\le
+ \frac{2\pi(\eps_0-\delta)}{\sqrt{2\pi\delta}}.
+ \label{eq:T-upper}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $A_f(s)=\Area(H_s)$.  At a regular value $s$, write the lengths of the
+components of $\partial H_s$ as $\ell_1(s),\ldots,\ell_m(s)$.  The coarea
+formula and $|\nabla f|\le1$ give
+\[
+ -A_f'(s)=\int_{f=s}\frac1{|\nabla f|}\dd\ell
+ \ge\sum_i\ell_i(s).
+\]
+The topology-replacement inequality gives
+$\sum_i\ell_i(s)^2\ge2\pi(A_f(s)+\delta)$, while
+$(\sum_i\ell_i)^2\ge\sum_i\ell_i^2$.  Hence, at almost every
+$s\in(0,T)$,
+\begin{equation}
+ -A_f'(s)\ge\sqrt{2\pi(A_f(s)+\delta)}
+ \ge\sqrt{2\pi\delta}.
+ \label{eq:Af-prime}
+\end{equation}
+The coarea formula accounts for the part of the integral on which
+$|\nabla f|>0$; any positive-measure critical set only increases the left-hand
+side.  Therefore
+\begin{align*}
+ \int_M\min\{\gmin,\pi\}\dd A
+ &\ge \int_{\{0<f<T\}}f\dd A\notag\\
+ &\ge\int_0^T s
+   \left(\int_{f=s}\frac1{|\nabla f|}\dd\ell\right)\dd s\\
+ &=\int_0^Ts\bigl(-A_f'(s)\bigr)\dd s\\
+ &\ge\frac{T^2}{2}\sqrt{2\pi\delta}.
+\end{align*}
+This proves \eqref{eq:slack-depth-L1}.  Combine it with
+\eqref{eq:g-budget}.
+\end{proof}
+
+\begin{remark}
+The estimate becomes restrictive when $\delta$ is close to the maximal
+Fourier deficit $\eps_0$: then any smooth topology-carrying profile lying
+below $\gmin$ must die at very small slack height.  For small $\delta$ the bound
+is weak.  A full proof would need an independent lower bound for the
+persistence depth, or a sharper weighted version using the Abel excess.
+\end{remark}
+
+\section{How the two new routes interact}
+\label{sec:interaction}
+
+The moment-correction and slack-core constructions are not competing
+rewritings.  They separate the projected tight profile $F$ from the discarded
+slack $G$ in complementary ways.
+
+\begin{interactionenum}
+\item The map $F\mapsto Z_1(F)$ compresses the infinite-dimensional tight
+profile to the hemisphere and retains the exact boundary degree.  The
+moment defects $E_n$ measure transverse departure from the hemisphere locus
+without changing boundary action.
+
+\item The Pythagorean identity
+$|dF_\alpha|^2+|dG_\alpha|^2=1$ quantifies how much tangent-plane budget is
+lost under the antipodal projection.  Proposition~\ref{prop:slack-paid}
+shows exactly how an $o(1)$ corrected upper-density loss can be paid by this energy.
+
+\item The scalar function $\gmin=\min_\alpha G_\alpha$ detects where an exactly
+minimizing antipodal chord passes.  The connected-sublevel theorem converts
+this scalar information into topology-compatible domains.  Thus $\gmin$ is a
+candidate bridge from a pointwise profile inequality to the surgery profile
+\eqref{eq:surgery-profile}.
+
+\item On the zero-slack set $Z$, the raw geometry is carried by minimizing
+antipodal chords.  A corrected moment form must therefore be sharp enough on
+tight realizable jets, not merely on the round hemisphere.  Conversely, if
+such tight jets cannot carry genus globally, Theorem~\ref{thm:slack-core-dichotomy}
+forces a positive-slack core where the energy and size estimates on $G$ become
+available.
+\end{interactionenum}
+
+This leads to the following sharpened two-pronged closure program.
+
+\begin{problem}[Global corrected upper-density lemma]
+\label{prob:global-comass}
+Prove Problem~\ref{prob:moment-calibration}, or its slack-paid version with
+$\kappa_\rho\to0$.  The proof must use realizability of distance profiles,
+not only the formal constraints $f\in\Ecal(C)$ and
+$v(\alpha)^2+w(\alpha)^2\le1$.
+\end{problem}
+
+\begin{problem}[Chordal-current-to-cut lemma]
+\label{prob:chordal-cut}
+Let $M$ be a least-genus counterexample.  Construct a cancellation-aware
+current supported on the minimizing antipodal chords in $Z$, and use it
+together with the positive-slack layers of $\gmin$ to produce a smooth
+admissible topology-carrying region $H$ with
+\begin{equation}
+ \sum_{\gamma\subset\partial H}\Length(\gamma)^2
+ <2\pi\bigl(\Area(H)+\delta\bigr).
+ \label{eq:desired-cut}
+\end{equation}
+One sufficient strategy is to prove that alternative (A) in
+Theorem~\ref{thm:slack-core-dichotomy} is impossible and then threshold the
+positive core in alternative (B) with a strict surgery-profile gain.
+\end{problem}
+
+Either problem closes Conjecture~\ref{conj:FAC}.  The first is analytic and
+finite-dimensional after choosing moments; the second is geometric and
+retains the full minimizing-geodesic incidence structure.  Their common
+content is a cancellation-aware conversion of a sharp boundary action into a
+topological cut.
+
+\section{A relative-Pu reformulation and a balanced Möbius criterion}
+\label{sec:relative-Pu}
+
+For completeness, we record how the project quotient route fits the new
+picture.  Identifying antipodal boundary points produces a closed
+nonorientable surface $S$ of genus $2g+1$ with a distinguished class
+$\varphi\in H^1(S;\mathbb Z_2)$ satisfying
+\begin{equation}
+ \sys_\varphi(S)=\pi,
+ \qquad
+ \Area(S)=\Area(M).
+ \label{eq:relative-Pu-data}
+\end{equation}
+For this antipodal-quotient subclass, the desired filling inequality is
+equivalent to the corresponding instance of the relative Pu inequality
+\begin{equation}
+ \sys_\varphi(S)^2\le\frac\pi2\Area(S).
+ \label{eq:relative-Pu}
+\end{equation}
+On the orientable double $(\widehat S,\tau)$ this becomes
+\begin{equation}
+ \inf_xd(x,\tau x)^2\le\frac\pi4\Area(\widehat S).
+ \label{eq:double-displacement}
+\end{equation}
+
+The recent metric version of Pu's inequality shows that singular or merely
+metric projective-plane replacements are admissible for this route
+\cite{IkonenMartiVikman}.  The following criterion makes the exact missing
+replacement transparent.
+
+\begin{proposition}[Balanced Möbius replacement criterion]
+\label{prop:Mobius-criterion}
+Let $B\subset S$ be a compact Möbius band whose core curve pairs
+nontrivially with $\varphi$, and suppose
+$N=\overline{S\setminus B}$ is orientable and connected.  Assume, as in the
+antipodal quotient construction, that $\varphi|_N=0$.  Let $R$ be a compact
+length-metric disk of finite Hausdorff area, with boundary
+arclength-isometric to $\partial B=\partial N$.  Assume
+
+\begin{romanenum}
+\item $R$ dominates $N$ at the interface:
+\begin{equation}
+ d_R(x,y)\ge d_N(x,y)
+ \qquad(x,y\in\partial N);
+ \label{eq:R-dominates-N}
+\end{equation}
+\item $\Area(R)\le\Area(N)$.
+\end{romanenum}
+Then $\Area(S)\ge2\pi$, and hence the original filling satisfies the desired
+area inequality.
+\end{proposition}
+
+\begin{proof}
+Glue $R$ to $B$ and equip the result $P$ with the induced length metric.
+Then $P$ is homeomorphic to $\mathbb {RP}^2$, and its two-dimensional
+Hausdorff area is $\Area(B)+\Area(R)$ because the gluing circle has zero
+area.  Every noncontractible loop in $P$ can have each excursion through
+$R$ replaced by a path in $N$ no longer than that excursion.  The generator
+of $H^1(P;\mathbb Z_2)$ and $\varphi$ have the same nonzero restriction to
+the core of $B$, while they vanish on $R$ and $N$, respectively.  Excursion
+replacement therefore preserves the mod-$2$ evaluation, and the resulting
+loop in $S$ has $\varphi$-degree one.  Therefore
+$\sys(P)\ge\sys_\varphi(S)=\pi$.  Metric Pu gives
+\[
+ \Area(B)+\Area(R)\ge\frac2\pi\sys(P)^2\ge2\pi.
+\]
+Using $\Area(R)\le\Area(N)$ yields
+\[
+ \Area(S)=\Area(B)+\Area(N)
+ \ge\Area(B)+\Area(R)\ge2\pi.
+\]
+\end{proof}
+
+\begin{remark}
+The criterion is exact but not yet constructive.  It asks for a disk which
+is simultaneously no shorter than the orientable complement at the
+interface and no larger in area.  Plateau minimization alone gives the wrong
+kind of information: a least-area disk may create shortcuts.  The criterion
+is therefore a quotient-side analogue of the topology-replacement and
+current-to-cut problems, not an independent shortcut around them.
+\end{remark}
+
+\section{Failure modes checked in this iteration}
+\label{sec:failure-modes}
+
+The new statements eliminate several tempting but invalid conclusions.
+
+\begin{failureenum}
+\item \textbf{The unit-disk range does not imply a Jacobian bound.}
+Theorem~\ref{thm:first-moment-disk} makes the canonical map global, but
+\eqref{eq:old-Bessel-defect} remains a genuine local obstruction to the
+uncorrected form.
+
+\item \textbf{A zero-action correction is not automatically harmless.}
+Although $\Xi_Q$ changes no boundary action, it may increase the density on
+other jets or in the opposite orientation.  Theorem~\ref{thm:E3-repair}
+passes one exact family; it is not a global upper-density theorem.
+
+\item \textbf{Scalar corrections depending on only two profile values cannot
+detect the hemisphere locus.}  Every admissible pair of profile values is
+realized by some hemisphere profile.  Thus a correction of this pairwise
+scalar type must use at least three profile coordinates.  Higher moment
+defects such as $E_3$ provide one such construction, but are not asserted to
+be the only one.
+
+\item \textbf{Connected sublevels do not by themselves control perimeter.}
+Theorem~\ref{thm:canonical-slack} supplies the right topology of the
+complement, but a Lipschitz function can have very complicated level sets.
+Note~15 supplies the smooth minorant required by
+Proposition~\ref{prop:conditional-slack-depth} after a strict-collar
+perturbation.  It does not give a lower bound on the resulting depth
+in terms of the deficit alone.
+
+\item \textbf{The zero-slack set need not be assumed planar.}
+That assertion is precisely alternative (A) in
+Theorem~\ref{thm:slack-core-dichotomy}.  Proving it false requires a theorem
+about the global incidence of minimizing antipodal geodesics; local
+uniqueness or a generic picture is insufficient.
+
+\item \textbf{A metric or minimal-surface cap must dominate interface
+distances.}  Area minimization alone does not preserve the all-pairs boundary
+constraint, either in the original filling or in the Möbius criterion.
+\end{failureenum}
+
+\section{Assessment and next exact targets}
+\label{sec:assessment}
+
+A complete proof was not obtained.  The work nevertheless changes the proof
+frontier in four concrete ways.
+
+\begin{parenenum}
+\item The first-harmonic range obstruction is removed.  The map
+$F\mapsto Z_1(F)$ always lands in the closed unit disk, with exact rigidity
+and the coercive identity \eqref{eq:coercive-hemisphere-defect}.
+
+\item The failure of the uncorrected hemisphere map is no longer a terminal
+negative test.  Moment defects generate an explicit affine space of exact
+forms with the same sharp boundary action, and $-\Xi_3$ strictly repairs the
+known quartic Bessel family.
+
+\item The antipodal slack now has a canonical scalar representative $\gmin$ with
+connected sublevels and an exact chordal zero set.  The nonlinear slack
+calibration directly charges its truncated $L^1$ size through
+\eqref{eq:g-area}.
+
+\item The topology is forced into an exact dichotomy: either it persists in
+the minimizing-antipodal chordal locus, or it lies in a positive-slack core
+with connected planar complement and simultaneous area and boundary-square
+costs.
+\end{parenenum}
+
+The most concrete new analytic target in this note is the corrected
+upper-density problem.  It is more focused than searching over arbitrary
+nonlinear maps: the boundary action is
+already exact, the hemisphere locus is fixed pointwise, the frozen-plane
+second variation is favorable, and the first quartic null direction has an explicit
+stabilizer.  A systematic finite-dimensional search should use the full
+constant-form space on $(E_2,\ldots,E_N)$ and enforce the saturated gradient
+relations of realizable distance jets.  A successful separator can then be
+translated directly into a rigorous form $\Xi_Q$.
+
+The geometric alternative remains comparably important.  A theorem saying
+that a topologically essential continuum cannot be swept out by exactly
+minimizing antipodal boundary geodesics would eliminate alternative (A).
+The remaining task would then be a topology-preserving regularization of $\gmin$
+and a weighted coarea estimate strong enough to violate
+\eqref{eq:core-topology-cost}.  The Abel visual current should enter at this
+last stage: the scalar slack bounds alone have the correct topology but not
+the sharp strict inequality.
+
+\appendix
+
+\section{Calculation ledger for the \texorpdfstring{$E_3$}{E3} correction}
+\label{app:E3-ledger}
+
+For reference, the series used in Theorem~\ref{thm:E3-repair} are
+\begin{align*}
+ X=2J_1(\eps)
+ &=\eps-\frac{\eps^3}{8}+\frac{\eps^5}{192}
+   -\frac{\eps^7}{9216}+\frac{\eps^9}{737280}+O(\eps^{11}),\\
+ Z_3=2J_3(3\eps)
+ &=\frac98\eps^3-\frac{81}{128}\eps^5
+   +\frac{729}{5120}\eps^7
+   -\frac{729}{40960}\eps^9+O(\eps^{11}),\\
+ E_3=Z_3-X^3
+ &=\frac18\eps^3-\frac{33}{128}\eps^5
+   +\frac{409}{5120}\eps^7
+   -\frac{1427}{122880}\eps^9+O(\eps^{11}).
+\end{align*}
+The derivatives in \eqref{eq:E3x}--\eqref{eq:E3y} have expansions
+\begin{align*}
+ \partial_xE_3
+ &=-\frac38\eps^2+\frac{165}{128}\eps^4
+   -\frac{2863}{5120}\eps^6
+   +\frac{4281}{40960}\eps^8+O(\eps^{10}),\\
+ \frac1i\partial_yE_3
+ &=-\frac38\eps^2+\frac{99}{128}\eps^4
+   -\frac{1227}{5120}\eps^6
+   +\frac{1427}{40960}\eps^8+O(\eps^{10}).
+\end{align*}
+Their product is
+\[
+ \frac9{64}\eps^4-\frac{99}{128}\eps^6
+ +\frac{21243}{16384}\eps^8+O(\eps^{10}).
+\]
+For $\rho=1$, the uncorrected and minimally quartic-cancelled expressions are
+\begin{align*}
+ \mathcal J_1
+ &=1+\frac5{64}\eps^4+\frac{53}{1152}\eps^6
+   +\frac{2141}{73728}\eps^8+O(\eps^{10}),\\
+ \mathcal J_1-\frac59\Xi_3
+ &=1+\frac{137}{288}\eps^6
+   -\frac{101933}{147456}\eps^8+O(\eps^{10}).
+\end{align*}
+Thus exact cancellation with coefficient $5/9$ merely moves the defect to
+sixth order; choosing any coefficient strictly larger than $5/9$ produces a
+negative quartic term.  This is why Theorem~\ref{thm:E3-repair} uses the
+simpler coefficient one.
+
+\section{Logical dependency of the new results}
+
+The proof dependencies in this note are as follows.
+
+\begin{enumerate}
+\item Theorem~\ref{thm:first-moment-disk} is independent of the geometric
+filling problem; it is a sharp one-dimensional statement about
+$\Ecal(C)$.
+\item Proposition~\ref{prop:first-moment-action} uses only exact boundary
+normalization and Theorem~\ref{thm:first-moment-disk}.
+\item Theorem~\ref{thm:E3-repair} is an exact local calculation and makes no
+realizability claim about its test family.
+\item Propositions~\ref{prop:moment-closes} and \ref{prop:slack-paid} are
+proved implications; their pointwise hypotheses remain open.
+\item Theorems~\ref{thm:canonical-slack} and \ref{thm:min-slack-area} are
+unconditional for exactly normalized smooth fillings.
+\item Theorem~\ref{thm:slack-core-dichotomy} is topological and metric; it
+uses the topology-replacement inequality only for its quantitative
+conclusion.
+\item Proposition~\ref{prop:conditional-slack-depth} is conditional on the
+explicit smooth function $f$ in \eqref{eq:f-below-g}.  No unproved
+regularization is used elsewhere.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{Ambi}
+C.~Ambi,
+``A systolic inequality for the filling area conjecture,''
+arXiv:2301.08503 (2023).
+
+\bibitem{BCIK}
+V.~Bangert, C.~Croke, S.~V.~Ivanov, and M.~G.~Katz,
+``Filling area conjecture and ovalless real hyperelliptic surfaces,''
+\emph{Geom. Funct. Anal.} \textbf{15} (2005), 577--597.
+
+\bibitem{BriggsWells}
+J.~Briggs and C.~Wells,
+``A discrete view of Gromov's filling area conjecture,''
+arXiv:2602.17859 (2026).
+
+\bibitem{Chambers}
+G.~R.~Chambers,
+``On minimal higher genus fillings,''
+arXiv:2202.01342 (2022).
+
+\bibitem{Cossarini}
+M.~Cossarini,
+``Discrete surfaces with length and area and minimal fillings of the circle,''
+arXiv:2009.02415 (2020).
+
+\bibitem{Gromov}
+M.~Gromov,
+``Filling Riemannian manifolds,''
+\emph{J. Differential Geom.} \textbf{18} (1983), 1--147.
+
+\bibitem{IkonenMartiVikman}
+T.~Ikonen, D.~Marti, and N.~Vikman,
+``Systolic inequalities for metric surfaces via filling minimality,''
+arXiv:2607.22290 (2026).
+
+\bibitem{Ivanov}
+S.~V.~Ivanov,
+``Filling minimality of Finslerian $2$-discs,''
+\emph{Proc. Steklov Inst. Math.} \textbf{273} (2011), 176--190.
+
+\bibitem{Zuest}
+R.~Z\"ust,
+``The Riemannian hemisphere is almost calibrated in the injective hull of its boundary,''
+arXiv:2104.04498v2 (2025).
+
+\end{thebibliography}
+
+\end{document}

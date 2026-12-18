@@ -1,0 +1,2228 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15, 2026-12-16, 2026-12-17
+% Merged from: 2026-10-15-eccentric-glancing-threshold-audit.tex, 2026-10-15-eccentric-transport-thresholds.tex, 2026-10-15-eccentric-translation-index.tex, 2026-10-15-eccentric-uniform-audit.tex, 2026-10-15-eccentric-large-rank-phase.tex, 2026-10-15-eccentric-phase-average.tex, 2026-10-15-eccentric-phase-critical.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^{\mathrm{3}}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{\mathrm{1}}}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{2074}{\ensuremath{^{\mathrm{4}}}}
+\DeclareUnicodeCharacter{2075}{\ensuremath{^{\mathrm{5}}}}
+\DeclareUnicodeCharacter{2076}{\ensuremath{^{\mathrm{6}}}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_{\mathrm{0}}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{\mathrm{1}}}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_{\mathrm{2}}}}
+\DeclareUnicodeCharacter{2083}{\ensuremath{_{\mathrm{3}}}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2193}{\ensuremath{\downarrow}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{223C}{\ensuremath{\sim}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\theoremstyle{plain}
+\newtheorem{partFtheorem}{Theorem}
+\newtheorem{partFlemma}[partFtheorem]{Lemma}
+\newtheorem{partFcorollary}[partFtheorem]{Corollary}
+\begin{document}
+\section*{Phase transport, averaging and thresholds}
+These analytic estimates and their audits predate the all-rank verification. An eventual bound without an evaluated threshold does not certify the compact region.
+
+For the all-rank conclusion use the \href{2026-10-18-eccentric-proof-simplification.tex}{proof} with the
+\href{2026-10-19-eccentric-verification.tex}{corrected verification}.
+Earlier open ranges and search instructions below are historical.
+\textbf{Reading guide.} Each part uses its own notation and numbering. Status and checks belong to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{Elementary uniform frequency control: synthesis and independent checks}
+\item \hyperlink{part-2}{Transported angular thresholds and a cube-root shell estimate}
+\item \hyperlink{part-3}{Convolution thresholds improve the eccentric-annulus boundary index}
+\item \hyperlink{part-4}{Uniform eventual P\'olya for eccentric annuli: synthesis and audit}
+\item \hyperlink{part-5}{Large-rank common-phase traces and a uniform shell theorem}
+\item \hyperlink{part-6}{Restricted phase averaging for eccentric annuli}
+\item \hyperlink{part-7}{A degree-eight obstruction at actual integer-area Bessel shells}
+\end{enumerate}
+
+% ==== Part 1: 2026-10-15-eccentric-glancing-threshold-audit.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-1}{}
+\section*{1\quad Elementary uniform frequency control: synthesis and independent checks}
+{\small\textit{2026-10-15}\quad\href{2026-10-15-eccentric-glancing-threshold-audit/}{Scripts and evidence}}\par
+
+\subsection{1. Exact theorem and scope}
+Let \[
+\Omega_{r,d}=B(0,1)\setminus\overline{B((d,0),r)},\qquad
+0<r<1,\quad0\le d<1-r.
+\] Use the positive Dirichlet Laplacian defined on \(H^1_0(\Omega_{r,d})\), eigenvalues with multiplicity, and the inclusive counting function.
+
+\textbf{Theorem.} There exists an absolute \(\overline K<\infty\) such that \[
+N_{\Omega_{r,d}}(k^2)<\frac{(1-r^2)k^2}{4}
+\qquad(k\ge\overline K)
+\tag{1}
+\] for every admissible radius and displacement. No lower bound on the gap between the two circles is assumed.
+
+Consequently, with \[
+h_0=\min\{10^{-4},\sqrt{10^{-6}/\overline K}\},\qquad
+J_* = \lceil\overline K^2/4\rceil,
+\tag{2}
+\] strict Pólya holds at every rank for \(1-h_0\le r<1\), and at every rank \(j\ge J_*\) for every \(0<r<1\), uniformly in eccentricity. These constants are unevaluated. The latter two qualitative conclusions were obtained previously by a different argument; the new contribution is the stronger frequency formulation and an elementary proof route. No novelty relative to the external literature is claimed.
+
+The primary external special-function input is the uniform phase enclosure in \href{https://arxiv.org/html/2402.06956v2\#S1.SS5}{Filonov--Levitin--Polterovich--Sher, Theorem 1.4, (1.9)--(1.11)}. Its proof is imported. The interface comparison is an earlier project dependency. The deductions below do not use the curved-block microlocal theorem, an unaudited radius-free Weyl estimate, or the supplied simply-connected proof.
+
+\subsection{2. New trace comparison and the independent operator check}
+The complete producer proof is \hyperlink{part-2}{Part~2, Transported angular thresholds}. Put \[
+\mu=rk,\quad \delta=k-\mu,\quad x=kd<\delta,
+\quad Q(t)=\operatorname{diag}(Y_m(t)/J_m(t)),
+\quad T_x=e^{x(U-U^*)/2}.
+\] For a bounded real diagonal profile \(H=\operatorname{diag}(h_m)\), let \[
+f(s)=\tfrac12+\pi^{-1}\arctan s,\qquad
+\mathcal F_h(t)=D(t)+\operatorname{Tr}f(Q(t)-H).
+\] The disk-count jumps cancel the ratio jumps, so \(\mathcal F_h\) has a continuous extension through Bessel poles. With the difference norms as in the producer proof, the sharpened estimate is \[
+N_\Omega(k^2)\le\mathcal F_h(k)-\mathcal F_h(\mu)
++\frac{x^2}{4\pi}
+\left(\frac9{8\sqrt3}\|\Delta h\|_2^2+
+                         \|\Delta^2h\|_1\right).
+\tag{3}
+\]
+
+The coordinating investigator checked the complete operator and trace argument, including the following details.
+
+\begin{itemize}
+\tightlist
+\item
+  The positive spectral space of \(Q(\mu)-H-aI\) is finite dimensional and supported on finitely many angular indices. Intersecting it with the pullback of the nonpositive outer spectral space gives the required negative interface directions. Translation of these vectors lies in the outer \textbf{form domain} because \(x<k\); operator-domain membership is neither true in general nor needed. The inverse Bessel congruence is used only on finite sequences.
+\item
+  Averaging the index inequality against the standard Cauchy law gives traces of \(f\). Both traces are finite separately: the negative diagonal tails have summable reciprocal magnitude, and bounded perturbations preserve the required eigenvalue-tail bound.
+\item
+  For finite self-adjoint \(A,A+E\), overlapping their eigenbases gives the exact scalar Taylor representation of the trace remainder. Therefore \[
+  |\operatorname{Tr}(f(A+E)-f(A)-f'(A)E)|
+       \le\tfrac12\|f''\|_\infty\|E\|_{\rm HS}^2.
+  \] Finite compressions converge by the min-max principle and summable tails. Here \(\|f'\|_\infty=1/\pi\) and \(\|f''\|_\infty=9/(8\sqrt3\pi)\).
+\item
+  The exact translation identities \(\sum_\ell J_\ell(x)^2=1\) and \(\sum_\ell\ell^2J_\ell(x)^2=x^2/2\), combined with telescoping differences, give \[
+  \|H-T_xHT_x^*\|_{\rm HS}^2\le\frac{x^2}{2}\|\Delta h\|_2^2,
+  \quad
+  \sum_m|(H-T_xHT_x^*)_{mm}|
+      \le\frac{x^2}{4}\|\Delta^2h\|_1.
+  \] These prove (3). The diagonal first-order transport contribution vanishes; an operator-norm estimate would lose this cancellation.
+\end{itemize}
+
+The profile is frozen when taking right limits at a resonant frequency. The ceiling-valued harmonic cutoff in the later profile need not be continuous. This correction was incorporated into the producer proof before the present conclusion.
+
+\subsection{3. Phase estimate and elementary overlap}
+For the producer's cubic transition from zero to three in a final angular layer of relative width \(w\asymp(\log k)^{-2}\), the exact Cauchy-induced phase law has Fourier coefficients \[
+z(h)^n,\qquad z(h)=\frac{h}{h+2i},\qquad |z(h)|\le3/\sqrt{13}<1.
+\] The first \(O(\log k)\) harmonics have no interior stationary point on this layer. Their complete sums, the phase replacement, and the entire evanescent tail yield \[
+N_\Omega(k^2)\le\frac{k^2-\mu^2}{4}-c\delta
++C k^{1/3}\log^{2/3}(k+2)
++\frac{99}{5\pi}\frac{x^2}{kw},
+\tag{4}
+\] where \[
+c=\frac2\pi\arctan(3/2)-\frac12>0,
+\qquad0<\delta\le kw/2.
+\] The simpler original coefficient in (4) suffices here; (3) improves it. The complete asymptotic argument was checked by the coordinating investigator and a separate bounded reviewer, whose full checks and source mapping are retained in \href{2026-12-15-thin-annulus-geometry.tex}{Part~4 on the transport estimates}. The complete earlier large-shell proof and the full explicit sector source and audit were also read during this continuation.
+
+Combining (4) for \(\delta\le4\sqrt k\) with the preceding \hyperlink{part-5}{Part~5, large-shell phase estimate} for \(\delta\ge4\sqrt k\) gives absolute \(A,K_1>0\) such that \[
+k\ge K_1,\qquad
+\delta\ge A k^{1/3}\log^{2/3}(k+2)
+\quad\Longrightarrow\quad
+N_\Omega(k^2)<(k^2-\mu^2)/4.
+\tag{5}
+\] No integer-area assumption is needed: the common-phase comparison holds for each phase, and hence also for its nonnegative weighted average.
+
+Choose \(\overline K\ge\max(100,K_1)\) so that, for all \(k\ge\overline K\), \[
+A k^{1/3}\log^{2/3}(k+2)\le10^{-3}\sqrt k.
+\] If \(\delta\ge10^{-3}\sqrt k\), use (5). Otherwise \[
+h=1-r=\delta/k<10^{-4},\qquad h^2k<10^{-6},
+\] and the earlier \href{../circular-holes/2026-10-14-proof-synthesis.tex}{explicit sector theorem} proves strict counting. This proves (1). The same sector theorem handles \(k<\overline K\) for the thin radii in (2). Testing (1) at \(k=2\sqrt{j/(1-r^2)}\) proves its eventual-rank consequence.
+
+These are source-level mathematical audits with named external inputs, not formal proof certificates. Agreement between reviewers is not used as a mathematical premise.
+
+\subsection{4. Two precise obstructions checked in this continuation}
+\subsubsection{Fixed-degree scalar phase averaging}
+The complete \hyperlink{part-7}{Part~7, degree-eight obstruction} was read and checked. There are actual integer-area shells with \[
+k_l^2-\mu_l^2=4j_l,\qquad j_l\to\infty,\qquad
+(k_l-\mu_l)/\sqrt{k_l}\to1,
+\] for which \textbf{every} nonnegative normalized trigonometric phase weight of degree at most eight has mean count exceeding \(j_l+\sqrt{k_l}/100\). The weight may depend on the shell.
+
+The finite-dimensional ingredient is a Hermitian Toeplitz limit matrix \(G>I/50\). Its polygon phases retain all repetitions through degree eight. The independent checker \href{2026-10-15-eccentric-glancing-threshold-audit/computations/audit_polygon_obstruction.py}{audit\_polygon\_obstruction.py} reconstructs all sixteen polygon terms in an exact cyclotomic field, checks the ten independent base lengths by a nonzero integer minor, and verifies nine positive leading principal determinants of \(G-I/50\) at 320-bit precision. This differs from the producer's 256-bit LDL computation. The executed \href{2026-10-15-eccentric-glancing-threshold-audit/computations/polygon_obstruction_audit.json}{receipt} records both source hashes and every determinant interval.
+
+The analytic realization is also essential. Rational independence gives a dense continuous torus flow with bounded gaps to any fixed open ball. One first chooses the outer frequency phase, then chooses a shell width within a bounded distance of \(\sqrt k\) with the desired difference phase. Rounding the area to an integer changes both frequencies by \(O(1/\delta)\), preserving the phase limits. Fixed-harmonic stationary asymptotics then give the positive Toeplitz limit. These steps, including the radial admissibility restriction, were checked.
+
+This obstruction does not refute the exact common-phase minimum, and supplies no counterexample domain. There is no explicitly located finite Bessel shell witnessing the asymptotic obstruction.
+
+\subsubsection{Exact area and modewise perturbation}
+The complete \href{2026-12-15-thin-annulus-geometry.tex}{Part~4, affine-width strip calculation} was independently checked: unit Jacobian, natural mixed form domain, determinant-one coefficients, the explicit \(160\epsilon^2q_0\) remainder, basis normalization, cross-term signs, and the exact near-resonant pair.
+
+For the mixed rectangle of length eight and width one, the pair \((m,n)=(128(n-1),n)\), \((m+1,n-2)\) has gap \(\pi^2/64\), while the first-order coupling is asymptotic to \(32n^2\). Every individual product-mode diagonal first variation is zero. At \(\epsilon K=A\), the two-dimensional form compression nevertheless shifts by order \(AK\). Thus zero diagonal variation and exact area do not imply an \(o(K)\) lower-form comparison. The statement concerns a compression; it does not identify an isolated pair of full perturbed eigenvalues or disprove a counting inequality. Its arithmetic spot checks were not rerun because the displayed exact identities suffice for this audit.
+
+These are historical independent checks. No effective cutoff was
+obtained. The log-free tail refinement in Part 2 was recorded separately
+and still needed audit.
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-10-15-eccentric-transport-thresholds.tex ====
+% Merged from: RESULT.md; TAIL_ESTIMATE.md
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-2}{}
+\section*{2\quad Transported angular thresholds and a cube-root shell estimate}
+{\small\textit{2026-10-15}}\par
+
+\subsection{1. Statements}
+Let \[
+\Omega=B(0,1)\setminus\overline{B((d,0),r)},\qquad
+0<r<1,\quad 0\le d<1-r,
+\] and put \[
+\mu=rk,\qquad \delta=k-\mu,\qquad x=kd<\delta.
+\] All physical counting functions include their spectral endpoint.
+
+\textbf{Theorem 1 (transport trace bound).} Let \(h=(h_m)_{m\in\mathbb Z}\) be a bounded real sequence satisfying \[
+\sum_m|h_{m+1}-h_m|^2<\infty,\qquad
+\sum_m|h_{m+1}-2h_m+h_{m-1}|<\infty.
+\] Write \(H=\operatorname{diag}(h_m)\), and, away from Bessel poles, define \[
+f(s)=\frac12+\frac1\pi\arctan s,\qquad
+\mathcal F_h(t)=D(t)+\operatorname{Tr} f(Q(t)-H),
+\tag{1.1}
+\] where \(Q(t)=\operatorname{diag}(Y_m(t)/J_m(t))\) and \(D(t)\) is the inclusive unit-disk count. Then \[
+\boxed{\;
+N_\Omega(k^2)\le
+\mathcal F_h(k)-\mathcal F_h(\mu)
++\frac{x^2}{4\pi}
+\left(\|\Delta h\|_{\ell^2}^2+\|\Delta^2h\|_{\ell^1}\right).
+\;}
+\tag{1.2}
+\] The notation is \(\Delta h_m=h_{m+1}-h_m\) and \(\Delta^2h_m=h_{m+1}-2h_m+h_{m-1}\). The coefficient of \(\|\Delta h\|_{\ell^2}^2\) in (1.2) can be sharpened from one to \(9/(8\sqrt3)\); see (3.7) below. The functions \(\mathcal F_h\) extend continuously through Bessel poles, and the estimate extends to inclusive physical counts by right limits. The proof below first treats the profiles used here, which are constant outside finitely many indices; the same proof applies under the displayed summability hypotheses.
+
+In particular the transport cost is quadratic in the actual distance \(x\), rather than an operator-norm loss charged separately to every angular direction.
+
+For an explicit profile, put \[
+R=\frac3{\sqrt{13}}<1,\qquad
+M=\left\lceil\frac{2\log(k+2)}{\log(1/R)}\right\rceil,\qquad
+w=\frac1{64M^2},\qquad L=\frac{kw}{2},
+\tag{1.3}
+\] and define \[
+\chi(s)=
+\begin{cases}
+0,&s\le0,\\
+3s^2-2s^3,&0<s<1,\\
+1,&s\ge1,
+\end{cases}
+\qquad
+h_m=3\chi\left(\frac{|m|-k(1-w)}{L}\right).
+\tag{1.4}
+\]
+
+\textbf{Theorem 2 (uniform shell estimate).} There are absolute constants \(C,K>0\) such that, if \(k\ge K\) and \(0<\delta\le kw/2\), then \[
+\boxed{\;
+N_\Omega(k^2)
+\le \frac{k^2-\mu^2}{4}
+-c\delta
++Ck^{1/3}(\log(k+2))^{2/3}
++\frac{99}{5\pi}\frac{x^2}{kw},
+\qquad
+c=\frac2\pi\arctan\frac32-\frac12>0.
+\;}
+\tag{1.5}
+\] The numerical value of \(c\) is approximately \(0.125666\); the strict sign follows exactly from \(\arctan(3/2)>\pi/4\).
+
+\textbf{Corollary.} There are absolute, unevaluated constants \(A,K_1>0\) such that, for every \(k\ge K_1\), \[
+\delta\ge A k^{1/3}(\log(k+2))^{2/3},\qquad
+j=(k^2-\mu^2)/4\in\mathbb N
+\tag{1.6}
+\] implies \(N_\Omega(k^2)\le j-1\), uniformly over every admissible eccentricity.
+
+For \(\delta\le4\sqrt{k}\), this follows from (1.5), since eventually \(4\sqrt{k}\le kw/2\), and the transport error is \(O((\log k)^2)\). Choosing \(A\) sufficiently large absorbs the phase remainder and this smaller error in \(c\delta\). For \(\delta\ge4\sqrt{k}\), use the earlier large-rank common-phase theorem. Thus the corollary uses that earlier theorem only outside the range addressed by the new estimate.
+
+These are infinite-frequency estimates, not a low-energy example. The earlier geometric theorem already covers sufficiently thin annuli by another method. No new complete physical parameter range beyond all previous results is asserted without comparing effective constants.
+
+\subsection{2. Exact transported-threshold comparison}
+The complete interface comparison is an input from the \href{2026-10-15-eccentric-phase-comparison.tex}{phase-comparison source}, read previously and used with its stated form domains. With \[
+Ue_m=e_{m+1},\qquad T_x=\exp(x(U-U^*)/2),
+\qquad (T_x)_{mn}=J_{m-n}(x),
+\] it gives, at nonresonant frequencies, \[
+N_\Omega(k^2)=D(k)-D(\mu)-n_-(S),\qquad
+S=\frac{\pi r}{2}B(\mu)
+\bigl(T_x^*Q(k)T_x-Q(\mu)\bigr)B(\mu).
+\tag{2.1}
+\] Here \(B(t)=\operatorname{diag}(J_m(t))\), and the congruence is interpreted on finite sequences. Translated outer forms converge because \(x<k\).
+
+For every real \(a\), finite-dimensional intersection of positive and nonpositive spectral spaces yields \[
+n_-(S)\ge
+n_+(Q(\mu)-H-aI)-n_+(Q(k)-T_xHT_x^*-aI).
+\tag{2.2}
+\] Indeed \(Q(\mu)-H-aI\) is diagonal and has only finitely many positive entries. Its positive spectral space \(V\) therefore consists of finite sequences. Let \(P\) be the positive spectral projection of \(Q(k)-T_xHT_x^*-aI\). On \(\ker(P T_x|_V)\), whose codimension in \(V\) is at most \(\operatorname{rank}P\), the outer form is nonpositive and the inner form is strictly positive. Their thresholds cancel exactly after translation. The inverse congruence \(B(\mu)^{-1}\) is applied only to this finite-support space, proving (2.2).
+
+In this argument \(T_xv\) belongs to the semibounded form domain of \(Q(k)\): its weighted tails are a polynomial times \((x/k)^{2|m|}\). Membership in the operator domain is neither asserted nor needed; it generally fails. The bounded perturbation \(-T_xHT_x^*-aI\) preserves that form domain. The spectral theorem therefore justifies the outer nonpositive-form statement on the orthogonal complement of its finite positive spectral space.
+
+Average (2.2) against \(da/(\pi(1+a^2))\). Since \[
+\int_{\mathbb R}\mathbf 1_{\lambda>a}\frac{da}{\pi(1+a^2)}
+=f(\lambda),
+\] Tonelli's theorem and (2.1) give \[
+N_\Omega(k^2)\le D(k)-D(\mu)
++\operatorname{Tr}f(Q(k)-T_xHT_x^*)
+-\operatorname{Tr}f(Q(\mu)-H).
+\tag{2.3}
+\] Both positive traces are finite. At large angular order the diagonal ratios tend to minus infinity faster than any fixed exponential. The adjacent-order Wronskian and the generating-function bound used in the earlier phase report also prove directly that \(\sum_m |q_m(t)|^{-1}<\infty\) after discarding finitely many orders. A bounded perturbation preserves summability of \(f\) on these negative eigenvalue tails by the min-max principle. Thus (2.3) does not subtract two divergent quantities.
+
+\subsection{3. A second-order trace estimate}
+For finite self-adjoint matrices \(A,A+E\) and a real \(C^2\) function with bounded second derivative, \[
+\left|\operatorname{Tr}\bigl(f(A+E)-f(A)-f'(A)E\bigr)\right|
+\le\frac12\|f''\|_\infty\|E\|_{\rm HS}^2.
+\tag{3.1}
+\] Here is an elementary proof. Let \(\alpha_i,\beta_j\) be the eigenvalues of \(A,A+E\), with orthonormal eigenvectors \(u_i,v_j\), and let \(p_{ij}=|\langle u_i,v_j\rangle|^2\). The trace remainder equals \[
+\sum_{i,j}p_{ij}
+\bigl(f(\beta_j)-f(\alpha_i)-f'(\alpha_i)(\beta_j-\alpha_i)\bigr).
+\] The scalar Taylor bound applies to each term, and \[
+\sum_{i,j}p_{ij}(\beta_j-\alpha_i)^2
+=\operatorname{Tr}E^2.
+\] This proves (3.1), including repeated eigenvalues.
+
+Apply (3.1) to \[
+A=Q(k)-H,\qquad E=H-T_xHT_x^*.
+\] Finite angular compression followed by the min-max principle gives (3.1) in this setting. More explicitly, the ordered upper eigenvalues of the compressions increase to those of the full operator, the positive traces of \(f\) converge by the summable negative tail noted above, the Hilbert-Schmidt norms converge, and the linear term converges absolutely whenever \(\sum_m|E_{mm}|<\infty\). Since \(A\) is diagonal, \(0\le f'\le1/\pi\), and \(\|f''\|_\infty\le1/\pi\), this yields \[
+\left|\operatorname{Tr}f(Q(k)-T_xHT_x^*)
+-\operatorname{Tr}f(Q(k)-H)\right|
+\le\frac1\pi\sum_m|E_{mm}|
++\frac1{2\pi}\|E\|_{\rm HS}^2.
+\tag{3.2}
+\]
+
+Both terms have exact discrete bounds. The Bessel generating function and Parseval give \[
+\sum_{\ell\in\mathbb Z}J_\ell(x)^2=1,\qquad
+\sum_{\ell\in\mathbb Z}\ell^2J_\ell(x)^2=\frac{x^2}{2}.
+\tag{3.3}
+\] For the second identity, differentiate \(e^{ix\sin\theta}=\sum_\ell J_\ell(x)e^{i\ell\theta}\) and integrate the squared modulus.
+
+Telescoping \(h_{m+\ell}-h_m\), followed by Cauchy-\/-Schwarz, gives \[
+\sum_m|h_{m+\ell}-h_m|^2
+\le \ell^2\|\Delta h\|_{\ell^2}^2.
+\] Therefore \[
+\|E\|_{\rm HS}^2
+=\|[H,T_x]\|_{\rm HS}^2
+\le\frac{x^2}{2}\|\Delta h\|_{\ell^2}^2.
+\tag{3.4}
+\] Symmetry \(J_{-\ell}^2=J_\ell^2\) similarly gives \[
+E_{mm}=-\sum_{\ell\ge1}J_\ell(x)^2
+\bigl(h_{m+\ell}+h_{m-\ell}-2h_m\bigr).
+\] The central difference in parentheses is a sum of translates of \(\Delta^2h\) with nonnegative triangular weights of total mass \(\ell^2\). Hence \[
+\sum_m|E_{mm}|
+\le\frac{x^2}{4}\|\Delta^2h\|_{\ell^1}.
+\tag{3.5}
+\] Combining (2.3), (3.2), (3.4), and (3.5) proves Theorem 1. This calculation retains the vanishing of the first-order diagonal transport term. Charging the operator norm of \(E\) to each angular direction would discard that cancellation.
+
+For (1.4), direct integration gives \[
+\int_0^1|\chi'|^2=\frac65,\qquad
+\int_0^1|\chi''|=3.
+\] Let \(\widetilde h\) denote the corresponding continuous function on the real line. The two transition intervals have length \(L\), so \[
+\int_{\mathbb R}|\widetilde h'|^2=\frac{108}{5L},
+\qquad
+\int_{\mathbb R}|\widetilde h''|=\frac{18}{L}.
+\] Integration on unit intervals and the unit-mass triangular kernel bound the discrete differences by these continuous quantities. Consequently the last term in (1.2) is at most \[
+\frac{x^2}{4\pi L}\left(\frac{108}{5}+18\right)
+=\frac{99}{5\pi}\frac{x^2}{kw}.
+\tag{3.6}
+\] Only \(C^1\) regularity with integrable second derivative is needed for this cubic profile.
+
+For applications at finite frequency, the exact maximum \[
+\|f''\|_\infty=\frac{9}{8\sqrt3\,\pi}
+\] occurs at \(|s|=1/\sqrt3\). Keeping this constant in (3.1) sharpens Theorem 1's transport term to \[
+\frac{x^2}{4\pi}
+\left(\frac9{8\sqrt3}\|\Delta h\|_{\ell^2}^2
++\|\Delta^2h\|_{\ell^1}\right).
+\tag{3.7}
+\] For the cubic profile, it replaces \(99/(5\pi)\) in (1.5) by \[
+\frac1\pi\left(9+\frac{243}{20\sqrt3}\right)<\frac{99}{5\pi}.
+\] The larger constant in the theorem remains valid and suffices for the asymptotic corollary.
+
+\subsection{4. The phase distribution of an additive Cauchy threshold}
+The angular threshold is additive in \(q=Y/J\). It is not a freely chosen rotation of the Bessel phase. Its induced phase law can be computed exactly.
+
+For \(a\) with density \(1/(\pi(1+a^2))\), define \[
+\eta=\frac1\pi\operatorname{arccot}(a+h)\in(0,1).
+\] The Fourier coefficients of its probability density \(w_h\) are \[
+q_n(h)=\mathbb E(e^{-2\pi in\eta})
+=\left(\frac{h}{h+2i}\right)^n,\qquad n\ge1.
+\tag{4.1}
+\] Indeed \(e^{-2\pi i\eta}=(a+h-i)/(a+h+i)\); its \(n\)th power is holomorphic in the upper half-plane, and integrating the Cauchy density evaluates it at \(a=i\). One can equivalently verify (4.1) by direct change of variables and the Poisson-kernel identity. Thus \(w_h\) is a Poisson kernel, with parameter \(z(h)=h/(h+2i)\).
+
+For \(0\le h\le3\), \[
+|z(h)|\le R,\qquad
+0<w_h(\eta)\le\frac{1+R}{1-R},
+\tag{4.2}
+\] uniformly in \(\eta\). At \(h=0\) the phase law is exactly uniform and every nonconstant Fourier coefficient vanishes. Its first moment is \[
+\int_0^1\eta w_h(\eta)\,d\eta
+=\frac12-\frac1\pi\arctan\frac h2,
+\tag{4.3}
+\] because \(\sum_{n\ge1}z^n/n=-\log(1-z)\).
+
+Let \(b_m(t)=\theta_m(t)/\pi+1/2\), with the phase convention of the complete common-phase comparison. For a single angular order, the identity between its disk count and its \(q\)-threshold indicator gives \[
+D_m(t)+f(q_m(t)-h)
+=\int_0^1w_h(\eta)\lfloor b_m(t)+\eta\rfloor\,d\eta.
+\tag{4.4}
+\] The right side is a continuous, increasing function of \(b_m\), with Lipschitz constant bounded by (4.2), and vanishes at \(b_m=0\). This also proves continuity through the Bessel poles in Theorem 1: the jump of the disk count cancels the opposite jump of \(f(q_m-h)\).
+
+Direct integration of the floor Fourier coefficients yields \[
+D_m(t)+f(q_m(t)-h)
+=b_m(t)+\sum_{n\ge1}
+\frac{\operatorname{Im}\{\overline{z(h)}^{\,n}
+(e^{2\pi inb_m(t)}-1)\}}{\pi n}.
+\tag{4.5}
+\] The series converges uniformly for \(0\le h\le3\). This exact formula is the reason the profile can remove the low angular stationary points while retaining a favorable mean in the final angular layer.
+
+\subsection{5. Uniform phase replacement, with all angular tails}
+The phase estimates used here were proved in the complete \hyperlink{part-5}{Part~5, large-rank phase report} and independently checked in the \hyperlink{part-3}{Part~3, bounded audit}. Their external input is \href{https://arxiv.org/html/2402.06956v2}{Filonov-\/-Levitin-\/-Polterovich-\/-Sher, Theorem 1.4}. For \[
+A_t(u)=\sqrt{t^2-u^2}-u\arccos(u/t),\qquad G_t(u)=A_t(u)/\pi,
+\] they give \[
+\sum_{0\le m<t}|b_m(t)-G_t(m)-1/4|=O(t^{1/3}),
+\qquad
+\sum_{m\ge t}b_m(t)=O(t^{1/3}(\log(t+2))^{2/3}).
+\tag{5.1}
+\] The second estimate includes the entire evanescent tail, by the adjacent-order Wronskian and the Bessel generating-function contour bound. No unvalidated angular truncation is used.
+
+The Lipschitz bound (4.2) allows replacement of \(b_m\) by \(G_t(m)+1/4\) in (4.4), uniformly for every profile \(0\le h_m\le3\). The same bound controls the full tail by the second estimate in (5.1). The classical action trapezoid estimate is \(\sum_{m\in\mathbb Z}G_t(|m|)=t^2/4+O(1)\). Since \(h_0=0\), formulas (4.3)-\/-(4.5) therefore give \[
+\mathcal F_h(t)=\frac{t^2}{4}+\frac t2
+-\frac2\pi\sum_{1\le m\le t}\arctan\frac{h_m}{2}
++\mathcal R_h(t)
++O(t^{1/3}(\log(t+2))^{2/3}),
+\tag{5.2}
+\] where \[
+\mathcal R_h(t)=
+2\sum_{1\le m\le t}\sum_{n\ge1}
+\frac{\operatorname{Im}\left[
+\overline{z(h_m)}^{\,n}e^{i\phi_n(m)}
+\right]}{\pi n},
+\qquad
+\phi_n(u)=2nA_t(u)+n\pi/2.
+\tag{5.3}
+\] Changing a possible exact integer endpoint contributes \(O(1)\). All constants in (5.2) are independent of \(k,t,w,M\).
+
+\subsection{6. Elimination of the low angular stationary points}
+Assume \(k(1-w/2)\le t\le k\). We prove \[
+|\mathcal R_h(t)|\le C t^{1/3}+CkR^M.
+\tag{6.1}
+\] For \(n>M\), absolute summation immediately gives \[
+2\sum_{m\le t}\sum_{n>M}\frac{|z(h_m)|^n}{\pi n}
+\le CkR^M.
+\tag{6.2}
+\] By (1.3), \(kR^M\le k/(k+2)^2\le1\).
+
+Fix \(1\le n\le M\). The amplitude is zero unless \(m>k(1-w)\). On this support, \[
+\frac mt\ge1-w,\qquad
+|\phi_n'(m)|=2n\arccos(m/t)
+\le4n\sqrt w\le\frac12.
+\tag{6.3}
+\] Thus no nonzero multiple of \(2\pi\) is a discrete stationary value. Discard the last \(2t^{1/3}+O(1)\) angular orders next to \(t\); their total contribution, summed over every \(n\), is \(O(t^{1/3})\) by the geometric convergence of \(\sum R^n/n\). On the remaining interval the derivative has one sign, is monotone, and obeys \[
+|\phi_n'(u)|\ge c_0n\,t^{-1/3}
+\tag{6.4}
+\] for an absolute \(c_0>0\). The same estimate holds for phase increments on each unit cell after harmless adjustment of the two endpoint cells. The elementary monotone first-derivative estimate therefore bounds every unweighted partial sum on this interval by \[
+C t^{1/3}/n.
+\tag{6.5}
+\] If the interval is empty, only the already discarded strip contributes.
+
+The amplitude \(a_n(m)=\overline{z(h_m)}^{\,n}/(\pi n)\) has \[
+\|a_n\|_\infty+\operatorname{Var}(a_n)
+\le C R^{n-1}.
+\tag{6.6}
+\] To see this, \(h_m\) is increasing on the positive half-line, so its variation can be estimated by integrating \(n|z(h)|^{n-1}|z'(h)|\) from \(0\) to \(3\), then dividing by \(\pi n\). Both \(\int_0^3|z'(h)|\,dh\) and the supremum term are absolute constants. The estimate does not involve \(1/w\). Summation by parts using (6.5)-\/-(6.6), followed by \(\sum_{n\ge1}R^{n-1}/n<\infty\), proves (6.1).
+
+This is why a shrinking angular layer is useful. The first \(M\) harmonics have no stationary point on its support; the remaining harmonics are exponentially small. In particular the diameter and triangle terms of size \(\sqrt{k}\) in a constant phase weight are absent here.
+
+\subsection{7. Shell cancellation and the proof of Theorem 2}
+Use the same sequence \(h_m\), determined by \(k\), at both \(t=k\) and \(t=\mu\). If \(\delta\le kw/2\), then every integer order in \(\mu<m\le k\) lies in the constant part of the profile, where \(h_m=3\). Therefore \[
+\sum_{1\le m\le k}\arctan(h_m/2)
+-\sum_{1\le m\le\mu}\arctan(h_m/2)
+=\delta\arctan(3/2)+O(1).
+\tag{7.1}
+\] No estimate of the integral of the transition profile is needed: the common inner orders cancel exactly.
+
+Equations (5.2), (6.1), and (7.1) yield, uniformly in the stated range, \[
+\mathcal F_h(k)-\mathcal F_h(\mu)
+=\frac{k^2-\mu^2}{4}
+-\left(\frac2\pi\arctan\frac32-\frac12\right)\delta
++O(k^{1/3}(\log(k+2))^{2/3}).
+\tag{7.2}
+\] Combining (7.2) with (3.6) proves (1.5).
+
+The operator derivation was made away from Bessel poles. For fixed profile \(h\), (4.4) makes \(\mathcal F_h(t)\) continuous in \(t\); the angular tails are uniformly summable on compact frequency intervals. Apply Theorem 1 along a small right increase of frequency with \(\mu=rk\), keeping \(h\) fixed at the target profile. The general Theorem 1 has no support or shell-width restriction, so it passes directly to the limit, as does its transport term. Inclusive physical counting follows by right continuity. Estimates (5.2)-\/-(7.2), stated in terms of the continuous Bessel phase, then apply at the target frequency itself. In particular no continuity of the ceiling-valued \(M(k)\) in (1.3) is assumed. When the upper bound is strictly below the integer area count \(j\), this gives \(N_\Omega(k^2)\le j-1\), including multiplicities.
+
+\subsection{The evanescent tail}
+This derivation concerns the evanescent input alone. Removing the
+logarithmic loss in the transport theorem would also require an
+explicit constant for the summed tail and propagation of the improved
+estimate through the remaining steps.
+
+\subsubsection{1. Claim and conventions}
+Let \(t\ge1\), let \(m\) be a nonnegative integer, and let \(b_m(t)\) be the unwrapped Bessel phase used in the transport report: \[
+\frac{Y_m(t)}{J_m(t)}=-\cot(\pi b_m(t)).
+\] For \(m\ge t\), the previously used phase enclosure gives \[
+0<b_m(t)\le\frac14,\qquad J_m(t)>0,\qquad
+q_m(t):=\frac{Y_m(t)}{J_m(t)}\le-1.
+\tag{1}
+\] The following argument gives \[
+\sum_{\substack{m\in\mathbb Z_{\ge0}\\m\ge t}} b_m(t)
+=O(t^{1/3}),\qquad t\ge1.
+\tag{2}
+\] This is a one-sided, nonnegative-order tail; a full angular sum includes the usual multiplicity two. The input (1), the phase convention, and the adjacent-order Wronskian are those already used in the \hyperlink{part-5}{Part~5, large-rank phase report}.
+
+\subsubsection{2. The Gaussian factor in the optimized contour}
+For an integer \(\ell>t\), put \[
+\alpha_\ell=\operatorname{arcosh}(\ell/t),\qquad
+a_\ell=\sqrt{\ell^2-t^2},\qquad
+I_t(\ell)=\ell\operatorname{arcosh}(\ell/t)
+             -\sqrt{\ell^2-t^2}.
+\] The generating-function contour with radius \(e^{\alpha_\ell}\) gives \[
+|J_\ell(t)|
+\le e^{-I_t(\ell)}
+\frac1{2\pi}\int_{-\pi}^{\pi}
+       e^{-a_\ell(1-\cos\theta)}\,d\theta.
+\tag{3}
+\] Using \(1-\cos\theta\ge2\theta^2/\pi^2\) on this interval, and enlarging the Gaussian integral to the real line, yields \[
+0<J_\ell(t)
+\le \sqrt{\frac{\pi}{8}}\,
+       a_\ell^{-1/2}e^{-I_t(\ell)}.
+\tag{4}
+\] Consequently, \[
+J_\ell(t)J_{\ell+1}(t)
+\le \frac{\pi}{8a_\ell}e^{-2I_t(\ell)}.
+\tag{5}
+\] The monotonicity of \(a_\ell\) and \(I_t(\ell)\) is used in (5).
+
+\subsubsection{3. Accumulating the adjacent-order Wronskian}
+The exact recurrence is \[
+q_{\ell+1}(t)-q_\ell(t)
+=-\frac{2}{\pi tJ_\ell(t)J_{\ell+1}(t)}.
+\tag{6}
+\] Write \(s=m-t\), and suppose \[
+s\ge\max(8,t^{1/3}).
+\tag{7}
+\] There are at least \(s/8\) integers in \[
+t+s/2\le\ell\le t+3s/4.
+\tag{8}
+\] All of them satisfy \(\ell+1\le m\) and \(\ell>t\). Sum (6) over a consecutive interval containing these indices. Its initial \(q\) is nonpositive by (1), so discarding the other negative increments is legitimate. Equations (5) and (8) give \[
+\begin{aligned}
+-q_m(t)
+&\ge \frac{2}{\pi^2}\,
+       \frac{s^{3/2}}{\sqrt t}\,
+       \exp\!\bigl(2I_t(t+s/2)\bigr).
+\end{aligned}
+\tag{9}
+\] Here \(a_\ell\ge\sqrt{ts}\). The action \(I_t(u)\), extended to real \(u\ge t\), satisfies \[
+I_t(u)=\int_t^u\operatorname{arcosh}(v/t)\,dv.
+\tag{10}
+\] Since \(0<b_m\le1/4\), \[
+b_m(t)=\frac1\pi\arctan\frac1{-q_m(t)}
+\le\frac1{\pi(-q_m(t))}.
+\tag{11}
+\]
+
+If additionally \(s\le t\), then \(\operatorname{arcosh}(1+v)\ge\sqrt v\) for \(0\le v\le1\) and (10) imply \[
+2I_t(t+s/2)\ge
+\frac{\sqrt2}{3}\frac{s^{3/2}}{\sqrt t}.
+\tag{12}
+\] Together with (7), (9), and (11), this gives the explicit pointwise bound \[
+b_m(t)\le
+\frac{\pi}{2}
+\exp\!\left(-\frac{\sqrt2}{3}
+                  \left(\frac{s}{t^{1/3}}\right)^{3/2}\right)
+\quad\bigl(\max(8,t^{1/3})\le s\le t\bigr).
+\tag{13}
+\]
+
+For \(s\ge t\), the subinterval \([t+s/4,t+s/2]\) in (10) has \(\operatorname{arcosh}(v/t)\ge\operatorname{arcosh}(5/4)=\log2\). Thus \[
+2I_t(t+s/2)\ge\frac{s}{2}\log2.
+\tag{14}
+\] Equations (9) and (11) consequently give \[
+b_m(t)\le
+\frac{\pi}{2}\,2^{-s/2}
+\quad\bigl(s\ge\max(8,t^{1/3},t)\bigr).
+\tag{15}
+\] The weaker prefactors in (13) and (15) use \(s^{3/2}/\sqrt t\ge1\), already ensured by (7).
+
+\subsubsection{4. What was completed, and what was not}
+The modes with \(0\le s<\max(8,t^{1/3})\) contribute \(O(t^{1/3})\) by (1). The sum of (13), compared with its positive decreasing integral after the scaling \(s=t^{1/3}u\), is \(O(t^{1/3})\). The geometric tail (15) is \(O(1)\), uniformly in the fractional part of \(t\). This proves (2) at the level of the displayed elementary derivation.
+
+The following were not completed before research stopped:
+
+\begin{itemize}
+\tightlist
+\item
+  an evaluated, checked numerical constant in (2);
+\item
+  an independent audit of (3)--(15);
+\item
+  a revision or new audit of the transport theorem using (2);
+\item
+  an effective frequency threshold, a finite certificate, or a proof for all eccentric annuli.
+\end{itemize}
+
+No numerical experiment was used in this tail derivation.
+
+\subsubsection{5. Separate derivative observation: diagnostic only}
+The earlier investigation considered \[
+B(t)=\sum_{m\in\mathbb Z}b_{|m|}(t),\qquad
+B'(t)=\frac{2}{\pi^2t}
+  \sum_{m\in\mathbb Z}
+       \frac1{J_m(t)^2+Y_m(t)^2}.
+\tag{16}
+\] The exact derivative identity also appears, with the opposite sign for the authors' scattering phase, in equation (3.2) of \href{https://www.homepages.ucl.ac.uk/~ucahalk/GMWZ.pdf}{Galkowski--Marchand--Wang--Zworski, The Scattering Phase: Seen at Last}.
+
+Floating-point observations suggested \[
+B(t)-t^2/4-t/2\approx 1/6-1/(128t),\qquad
+B'(t)-t/2-1/2\approx1/(128t^2).
+\] They are not used above. They establish neither these asymptotics nor a uniform inequality with a numerical remainder. The retained diagnostic source and data are in the parent investigation:
+
+\begin{itemize}
+\tightlist
+\item
+  \href{2026-10-15-eccentric-glancing-threshold-audit/computations/phase_shift_diagnostic.py}{phase\_shift\_diagnostic.py};
+\item
+  \href{2026-10-15-eccentric-glancing-threshold-audit/computations/phase_shift_diagnostic.json}{phase\_shift\_diagnostic.json}.
+\end{itemize}
+
+At the largest tested arguments, floating-point error affected the small derivative residual. No effective bound for (16) was proved. The literature search did not supply one. In particular, the abstract of the \href{https://www.numdam.org/item/AIF_1982__32_3_111_0/}{Petkov--Popov 1982 paper} states dimension at least three, so its hypotheses were not silently imported into this planar problem.
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-10-15-eccentric-translation-index.tex ====
+% Merged from: RESULT.md; INDEPENDENT_ASYMPTOTIC_AUDITS.md
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-3}{}
+\section*{3\quad Convolution thresholds improve the eccentric-annulus boundary index}
+{\small\textit{2026-10-15}\quad\href{2026-10-15-eccentric-translation-index/}{Scripts and evidence}}\par
+
+\subsection{1. A translation-compatible matrix threshold}
+Use the unit outer disk and a circular hole of radius \texttt{r} and center displacement \texttt{d}, where \texttt{0\textless{}r\textless{}1} and \texttt{0≤d\textless{}1−r}. Suppose \texttt{k} and \texttt{μ=rk} avoid all positive Bessel \texttt{J\_m} zeros. On \texttt{ℓ²(Z)} put
+
+\[
+q_m(t)=Y_m(t)/J_m(t),\quad Q(t)=\operatorname{diag}(q_m(t)),
+\quad B(t)=\operatorname{diag}(J_m(t)),
+\]
+
+\[
+Ue_m=e_{m+1},\quad K=(U-U^*)/2,\quad
+T_x=e^{xK},\quad (T_x)_{mn}=J_{m-n}(x).
+\]
+
+The previously established interface formula and exact Bessel translation give
+
+\[
+N_\Omega(k^2)=D(k)-D(\mu)-n_-(S_{k^2}),
+\tag{1}
+\]
+
+\[
+S_{k^2}=\frac{\pi r}{2}B(\mu)
+\bigl(T_{kd}^*Q(k)T_{kd}-Q(\mu)\bigr)B(\mu),
+\tag{2}
+\]
+
+where \texttt{D(t)} is the inclusive unit-disk count at energy \texttt{t²}. Formula (2) is used on finite sequences. For such sequences the translated \texttt{Q(k)} form converges absolutely because \texttt{d\textless{}1}.
+
+\textbf{Proposition.} Let \texttt{C} be any bounded self-adjoint operator commuting with \texttt{T\_(kd)}. Then
+
+\[
+\boxed{
+n_-(S_{k^2})\ge
+n_+\bigl(Q(\mu)-C\bigr)-n_+\bigl(Q(k)-C\bigr).
+}
+\tag{3}
+\]
+
+Here \texttt{n\_+} is the strictly positive index. In particular, (3) applies uniformly in displacement whenever \texttt{C} is a bounded real Fourier multiplier on the angular circle, equivalently a bounded self-adjoint convolution operator on \texttt{ℓ²(Z)}. Finite Laurent polynomials
+
+\[
+C=aI+\sum_{j=1}^M(c_jU^j+\overline{c_j}(U^*)^j),\qquad a\in\mathbb R,
+\tag{4}
+\]
+
+give directly computable examples.
+
+\textbf{Proof.} At fixed nonresonant frequency \texttt{t}, \texttt{q\_m(t)→−∞}. Thus \texttt{Q(t)} is self-adjoint, bounded above and has compact resolvent; bounded perturbation by \texttt{C} preserves these properties. Its positive index is finite. Finite sequences form a core for its semibounded quadratic form.
+
+Set \texttt{p\_in=n\_+(Q(μ)−C)}, \texttt{p\_out=n\_+(Q(k)−C)}. Approximate a basis of the finite inner positive spectral subspace in form norm by finite sequences. Strict positivity on that finite-dimensional space has a positive margin, so the approximation gives a finite-support subspace \texttt{V} of dimension \texttt{p\_in} on which the inner form remains strictly positive. This step avoids assuming that exact positive eigenvectors have finite support.
+
+Let \texttt{P\_out} be the positive spectral projector of \texttt{Q(k)−C}. On
+
+\[
+L=\{v\in V:P_{\rm out}T_{kd}v=0\}
+\]
+
+the dimension is at least \texttt{p\_in−p\_out}, and the spectral theorem gives
+
+\[
+\langle(Q(k)-C)T_{kd}v,T_{kd}v\rangle\le0
+<\langle(Q(\mu)-C)v,v\rangle
+\]
+
+for nonzero \texttt{v∈L}. The outer form is defined because \texttt{v} has finite support. Since \texttt{C} commutes with \texttt{T\_(kd)}, its contributions cancel. Therefore the intermediate form in (2) is strictly negative on \texttt{L}. The finite-support inverse congruence \texttt{B(μ)\^{}(−1)L} is a negative subspace for \texttt{S}, proving (3). If the dimension lower bound is nonpositive, the assertion is trivial. No bounded inverse of \texttt{B(μ)} on the full angular space is used. ∎
+
+Taking \texttt{C=aI} recovers the common scalar threshold. A nonconstant convolution \texttt{C} generally fails to commute with arbitrary angular unitaries, so the new assertion uses a real additional property of the actual Bessel translation. Each operator (4) commutes with every \texttt{T\_x} because both are functions of the bilateral shift.
+
+\subsection{2. A first-harmonic threshold with a short explicit proof}
+Fix the rational parameters above and put
+
+\[
+C_1=\frac{49}{100}I+\frac14(U+U^*).
+\tag{5}
+\]
+
+The fresh ball certificate gives the following strict rational bounds:
+
+\[
+\begin{array}{c|rrrrr}
+m&0&1&2&3&4\\\hline
+q_m(k)<&-1/10&-66&423/1000&-559/1000&-2
+\end{array}
+\tag{6}
+\]
+
+and
+
+\[
+q_0(\mu)>-459/100,\qquad
+q_1(\mu)>4178/10000,\qquad
+q_2(\mu)>-715/1000.
+\tag{7}
+\]
+
+\subsubsection{Outer positive index is zero}
+Use symmetric positive weights \texttt{w\_(−m)=w\_m} given by
+
+\[
+w_0=w_1=\frac1{250},\quad w_2=1,\quad
+w_3=\frac14,\quad
+w_m=\frac1{25}\,4^{-(m-4)}\quad(m\ge4).
+\]
+
+For \texttt{a=49/100}, \texttt{b=1/4}, the relevant row budgets
+
+\[
+b\frac{w_{m-1}+w_{m+1}}{w_m}
+\]
+
+are \texttt{1/2,\ 251/4,\ 127/2000,\ 26/25}, and \texttt{13/8} at \texttt{m=0,1,2,3,4}, respectively. For every \texttt{m≥5}, the budget is \texttt{17/16\textless{}13/8}, so \texttt{13/8} conservatively covers the whole tail \texttt{m≥4}.
+
+Since \texttt{k\textless{}4}, \texttt{J\_m(k)\textgreater{}0} for every integer \texttt{m≥4}. The adjacent-order Wronskian yields
+
+\[
+q_m(k)-q_{m+1}(k)=\frac{2}{\pi kJ_m(k)J_{m+1}(k)}>0,
+\]
+
+so the last bound in (6) applies to every \texttt{m≥4}. Combining the row budgets with (6) gives, uniformly in \texttt{m},
+
+\[
+a-q_m(k)-b\frac{w_{m-1}+w_{m+1}}{w_m}>\frac7{2000}.
+\]
+
+The elementary weighted inequality
+
+\[
+2|v_mv_{m+1}|\le
+\frac{w_{m+1}}{w_m}|v_m|^2+
+\frac{w_m}{w_{m+1}}|v_{m+1}|^2
+\]
+
+therefore proves
+
+\[
+C_1-Q(k)\ge\frac7{2000}I.
+\tag{8}
+\]
+
+Changing every other sign of the sequence exchanges the two signs of the off-diagonal coefficient, or one may directly take its absolute value in the displayed inequality. Thus \texttt{n\_+(Q(k)−C\_1)=0}.
+
+\subsubsection{Inner positive index is at least one}
+Take the finite-support vector
+
+\[
+v_{-2}=v_2=-\frac15,\quad v_{-1}=v_1=1,
+\quad v_0=-\frac1{10}.
+\]
+
+Using (7), its quadratic form satisfies
+
+\[
+\begin{aligned}
+\langle(Q(\mu)-C_1)v,v\rangle
+&=2(q_1(\mu)-a)+\frac1{100}(q_0(\mu)-a)
++\frac2{25}(q_2(\mu)-a)+\frac3{10}\\
+&>\frac{21}{2500}>0.
+\end{aligned}
+\tag{9}
+\]
+
+Equations (3), (8) and (9) give \texttt{n\_-(S)≥1} for every allowed offset.
+
+\subsection{3. A second harmonic gives two directions}
+The same certificate validates the stronger choice
+
+\[
+C_2=\frac73I-2(U+U^*)+\frac25(U^2+(U^*)^2).
+\tag{10}
+\]
+
+This step uses two small validated matrix inertias, together with an explicit infinite-tail bound. It is not a truncation without a tail estimate.
+
+\subsubsection{Outer form and its infinite tail}
+Split \texttt{ℓ²(Z)} into indices \texttt{\textbar{}m\textbar{}≤6} and the remaining two tails. A fresh enclosure gives \texttt{q\_7(k)\textless{}−381}; the adjacent-order monotonicity above gives the same bound for every \texttt{\textbar{}m\textbar{}≥7}. The tail block \texttt{D\_tail} of \texttt{C\_2−Q(k)} consequently satisfies
+
+\[
+D_{\rm tail}\ge
+\left(\frac73+381-2\left(2+\frac25\right)\right)I
+=\frac{5678}{15}I>370I.
+\tag{11}
+\]
+
+The cross block \texttt{B\_cross} has only six nonzero entries: on each side there is one coefficient \texttt{−2} and two coefficients \texttt{2/5}. Hence
+
+\[
+\|B_{\rm cross}\|^2\le\|B_{\rm cross}\|_{\rm HS}^2
+=2\left(4+2\cdot\frac4{25}\right)=\frac{216}{25}<9.
+\tag{12}
+\]
+
+The certificate verifies that the finite \texttt{13×13} matrix
+
+\[
+P_6(C_2-Q(k))P_6-\frac9{370}I
+\tag{13}
+\]
+
+is strictly positive: all thirteen pivots in its symmetric \texttt{LDL*} factorization are enclosed strictly above zero. By (11)--(12), the actual Schur correction is bounded above by \texttt{9I/370}. Thus the full outer form is strictly positive and
+
+\[
+n_+(Q(k)-C_2)=0.
+\tag{14}
+\]
+
+\subsubsection{Inner trial space}
+The finite \texttt{7×7} matrix
+
+\[
+P_3(Q(\mu)-C_2)P_3
+\tag{15}
+\]
+
+has five strictly negative and two strictly positive pivots in its symmetric \texttt{LDL*} factorization. Each pivot is enclosed away from zero. Sylvester's law of inertia therefore supplies a two-dimensional finite-support positive subspace for the full inner form:
+
+\[
+n_+(Q(\mu)-C_2)\ge2.
+\tag{16}
+\]
+
+Combining (3), (14) and (16) gives \texttt{n\_-(S)≥2} for all admissible displacements.
+
+\subsection{4. Comparison with every scalar threshold and with the physical count}
+The certificate freshly checks the strict sorted dominance of the inner ratios by the outer ratios through angular order five, with order zero counted once and positive orders twice. The sorted orders are
+
+\[
+\text{inner: }5,4,0,3,2,1,
+\qquad
+\text{outer: }1,5,4,3,0,2.
+\]
+
+The comparison uses the full repeated lists, not just the order labels. For all orders \texttt{m≥6\textgreater{}k}, no Bessel \texttt{J\_m} zero lies between \texttt{μ} and \texttt{k}, and the frequency Wronskian gives \texttt{q\_m(μ)\textless{}q\_m(k)}. Hence
+
+\[
+\#\{m:q_m(\mu)>a\}\le\#\{m:q_m(k)>a\}
+\qquad\text{for every real }a.
+\]
+
+A sufficiently large threshold makes both counts zero, so the optimized scalar correction is exactly zero. This reconfirms the earlier scalar obstruction independently at these parameters.
+
+The two disk counts are \texttt{D(k)=3} and \texttt{D(μ)=1}. The certificate checks the finite Bessel signs identifying \texttt{2.404\textless{}j\_(0,1)\textless{}2.405}, \texttt{3.831\textless{}j\_(1,1)\textless{}3.832} and \texttt{j\_(2,1)\textgreater{}5}; ordinary Sturm spacing gives \texttt{j\_(0,2)\textgreater{}5}. For the latter bound, the conjugated order-zero equation has coefficient at most \texttt{17/16} after its first zero exceeds two, giving spacing at least \texttt{4π/√17}. For positive orders, the coefficient is less than one, so successive zeros are farther apart than \texttt{π}. These arguments identify the finite signs as the stated first zeros; higher orders satisfy \texttt{j\_(m,1)\textgreater{}m} and increase with order. The exact rational energy comparisons in the script then give the two counts.
+
+Consequently (1) yields the three rigorously different conclusions
+
+\[
+\begin{array}{c|c|c}
+\text{threshold class}&\text{proved boundary-index lower bound}&
+\text{resulting physical upper count}\\\hline
+\text{all scalar thresholds}&0&2\\
+C_1\text{ from (5)}&1&1\\
+C_2\text{ from (10)}&2&0.
+\end{array}
+\]
+
+The area budget at this energy is \texttt{6216/3125}, strictly between one and two. The first convolution already succeeds where the optimized scalar sufficient bound fails; the second recovers the exact zero count. Nevertheless, the elementary offset-uniform radial lower bound already excludes spectrum here, so this is a new capability of the method rather than a newly covered physical regime.
+
+\subsection{5. Certificate and evidence boundaries}
+The complete checker is \href{2026-10-15-eccentric-translation-index/computations/certify_convolution_gain.py}{computations/certify\_convolution\_gain.py}; its executed output is \href{2026-10-15-eccentric-translation-index/computations/convolution_gain_certificate.json}{computations/convolution\_gain\_certificate.json}.
+
+Run with Python and \texttt{python-flint} available:
+
+\begingroup\small\raggedright
+\par \nolinkurl{python3} \nolinkurl{-B} \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-translation-index/computations/certify_convolution_gain.py}
+\par\endgroup
+
+At 192-bit precision the checker verified all denominator exclusions, rational ratio inequalities, finite sorted dominance, thirteen positive outer pivots, the two-positive/five-negative inner inertia, root signs and exact rational margins. The receipt records every ratio ball and every matrix pivot. Midpoints are used only to propose a sorting order, subsequently validated by strict ball comparisons; no decision uses a floating-point eigensolver.
+
+The proof of the operator inequality, infinite-tail completion and disk-count interpretation is analytic and separate from this finite arithmetic. No eccentric eigenvalue approximation was used for certification. Preliminary floating-point finite matrices selected the coefficients; the final claims use only the exact rational coefficients and the retained validated checks.
+
+The underlying Green/interface comparison is an earlier project theorem, read before use. This investigation does not re-audit all of its analytic foundations or independently reprove the Bessel special-function evaluation routines.
+
+The bounded audit also checked Part 5's large-rank common phase
+estimate and the curved-block argument in
+\href{2026-12-15-thin-annulus-geometry.tex}{Thin shells, Part 3}.
+The latter needs uniform localization near a limiting rectangle,
+including the small exceptional set of corner and grazing rays.
+
+\subsubsection{2. Uniform all-rank theorem for sufficiently thin eccentric annuli}
+The complete \href{2026-12-15-thin-annulus-geometry.tex\#part-3}{curved-block argument in Part~3} was read, with particular attention to Sections 3-\/-6. The audited mathematical text initially had SHA-256\par\nobreak{\small \texttt{77fa5f5d754212dd73d9e624faee6409d2d007c79016e540741a01e12a0b0adc}}. The updated original at the time of that audit had SHA-256\par\nobreak{\small \texttt{0a7d51069b38d426437f17f636455c647dd2b312d7518c622ec7c0f7b7d6b45e}}. The sole intervening change records the completed independent audit in the handoff status. Reverting that status sentence in memory reproduces the earlier hash exactly; the mathematical text is unchanged.
+
+\textbf{Outcome.} The argument supports the following theorem using the explicitly imported local microlocal spectral estimates: \[
+\exists h_*>0\quad\forall\,0<h<h_*\quad\forall\,0\le d<h
+\quad\forall\,j\ge1:\qquad
+\lambda_j\bigl(B(0,1)\setminus\overline{B((d,0),1-h)}\bigr)
+>\frac{4j}{1-(1-h)^2}.
+\] The minimum relative gap may tend to zero arbitrarily rapidly. The proof gives no effective value of \(h_*\).
+
+\hypertarget{p3-analytic-dependency-and-uniformity}{%
+\paragraph{Analytic dependency and uniformity}\label{p3-analytic-dependency-and-uniformity}}
+
+The relevant pages of Ivrii's author manuscript were read directly: \href{https://www.math.utoronto.ca/ivrii/Victor_Ivrii_Microlocal_Analysis\%2C_Sharp_Spectral_Asymptotics_and_Applications.pdf}{Microlocal Analysis, Sharp Spectral Asymptotics and Applications, 9 July 2023}, printed pp. 360-\/-362, 681, 683-\/-684, and 932-\/-934. The key inputs are the fixed-time synthesis estimate (4.5.32), its reflected-propagation counterpart in Section 7.4, the smooth boundary-strip estimate on p. 681, and transverse-corner localization in Example 11.2.13. Footnote 16 on p. 934 permits the facewise D/N conditions under the stated self-adjoint form hypotheses.
+
+The sequential Weyl conclusion is not being quoted from a fixed-domain theorem. Its finite-time derivation checks as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  Formula (4.5.32) has a fixed leading constant multiplying the microlocal phase volume divided by propagation time. Derivatives of the fixed partition, nonreturn margins, the number of charts, and the finite time horizon enter the lower-order constants. Uniform bounds for those constants hold along a smoothly convergent family after the partition and times have been fixed. This distinction is sufficient for the stated order of limits.
+\item
+  On the limiting rectangle, periodic directions form a countable null set. Up to a fixed time, vertex hits and tangencies also form null sets. After discarding an open set of arbitrarily small phase measure, compactness gives uniform transverse-reflection, vertex- avoidance, and phase-return margins. They persist under smooth perturbation by the implicit function theorem at the finitely many reflections. One need not prove nonperiodicity of the perturbed billiards.
+\item
+  On a corner annulus of radius \(a\), rescaling reduces the local problem to uniformly controlled interior or one-face charts. Its error is \(O(ak)+O(1)\). Dyadic summation gives \(O(\beta k)+O(\log k)\). In the remaining radius-\(k^{-1}\) core, the uniform Nash inequality on the form domain gives the heat bound \(C/t\), hence an \(O(1)\) local spectral mass. This step applies to the mixed form; it does not use Dirichlet heat domination.
+\item
+  The localizations retain the exact moving area and signed boundary lengths. Real Weyl-symbol squares have no order-minus-one correction; their remaining localized trace error is at most \(O(\log k)\). The Euclidean Laplacian has zero subprincipal symbol. No extra term of order \(k\) is introduced by this partition.
+\item
+  First shrink corner radius, then smooth boundary collar, then choose a large finite propagation time and a small bad-set measure. Only then pass to the varying domains and frequencies. This proves the sequential \(o(k_n)\) remainder without imposing a relation between geometric convergence and \(k_n\). Perturbing the spectral parameter by \(o(1)\) transfers the result to inclusive counting if needed.
+\end{itemize}
+
+These checks concern the application of standard local estimates; their underlying parametrices were not reconstructed from PDE foundations. In particular this audit does not certify the stronger unconditional assertion for arbitrary limiting billiards in the older radius-free source.
+
+\hypertarget{p3-from-the-sequential-law-to-annuli}{%
+\paragraph{From the sequential law to annuli}\label{p3-from-the-sequential-law-to-annuli}}
+
+The rectangle lattice deficit is valid with inclusive thresholds, including its zero longitudinal mode. For compact aspect-ratio intervals in \((4,\infty)\), fixed-eigenvalue continuity handles bounded indices. The sequential Weyl law and the negative limiting boundary coefficient handle divergent indices. This proves all-rank openness near those mixed rectangles; it is stronger than ordinary continuity of each fixed eigenvalue.
+
+For the geometric partition, the identities \[
+\theta_s=w(\theta)/r,
+\qquad (\log(w(\theta(s))/w_0))_s=w'(\theta(s))/r
+\] show directly that every derivative of the scaled width stays controlled independently of \(w_0\). Repeated differentiation of the parametrization introduces no uncontrolled inverse power of \(w_0\). Consequently every locally rescaled block converges smoothly to a rectangle with aspect ratio in \([8,16]\), even when the gap tends to zero faster than every power of \(h\). The D sides converge to the long sides and the N sides to the short sides. All four corner angles stay uniformly transverse.
+
+For each positive gap there are finitely many blocks. Allowing independent traces on their cuts enlarges the form domain, so inclusive Neumann bracketing has the required direction. Summing the strict mixed inequalities uses the actual areas of the blocks and proves the strict annular inequality with multiplicities. The potentially unbounded number of blocks across a degenerating sequence is irrelevant to this pointwise finite bracketing step.
+
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-10-15-eccentric-uniform-audit.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-4}{}
+\section*{4\quad Uniform eventual P\'olya for eccentric annuli: synthesis and audit}
+{\small\textit{2026-10-15}\quad\href{2026-10-15-eccentric-uniform-audit/}{Scripts and evidence}}\par
+
+\subsection{1. Exact claims}
+Normalize
+
+\[
+ \Omega_{r,d}=B(0,1)\setminus\overline{B((d,0),r)},
+ \qquad 0<r<1,\qquad 0\le d<1-r.
+\]
+
+The positive Dirichlet Laplacian is defined by its closed quadratic form on \(H^1_0(\Omega_{r,d})\). Eigenvalues are ordered with multiplicity. All counting functions include their spectral endpoint.
+
+\textbf{Theorem A (thin annuli, all ranks).} There exists \(h_0>0\) such that
+
+\[
+ (1-r^2)\lambda_j(\Omega_{r,d})>4j
+ \quad\text{for every }1-h_0\le r<1,
+ \quad0\le d<1-r,\quad j\ge1.
+ \tag{1}
+\]
+
+\textbf{Theorem B (all annuli, sufficiently large rank).} There exists a universal finite integer \(J_*\) such that
+
+\[
+ (1-r^2)\lambda_j(\Omega_{r,d})>4j
+ \quad\text{for every }0<r<1,
+ \quad0\le d<1-r,\quad j\ge J_*.
+ \tag{2}
+\]
+
+\textbf{Corollary C (small holes, all ranks).} There exists \(r_0>0\) such that the same strict inequality holds for every \(0<r\le r_0\), every admissible displacement, and every rank.
+
+Corollary C is a consequence of the new argument, not a new small-hole regime. The \href{2026-12-15-disk-screens-and-searches.tex}{Part~1, earlier creative synthesis}, Section 3, already proves the explicit all-rank range \(r\le41/200\), with its own executed interval certificate and bounded audit. That complete assembly was read here; its arithmetic and supporting deficit source were not freshly rerun or re-audited in this continuation.
+
+The constants \(h_0,J_*,r_0\) in this report are existential. No numerical values for them have been certified.
+
+The preceding investigation already certified ranks \(1\) through \(64\) for every radius and displacement; see \href{2026-12-15-partial-rank-certificates.tex}{Part~2, the previous proof and audit}. Its million-pair arithmetic replay was completed in that preceding investigation, not rerun here. The present work adds an analytic infinite-rank result, rather than enlarging that numerical cap.
+
+\subsection{2. Proof of Theorem A and the analytic audit}
+The complete proof is in \href{2026-12-15-thin-annulus-geometry.tex}{Part~3, the exact curved-block report}. Its essential steps are as follows.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A rectangle of length \(L>4\) and width one, with Dirichlet conditions on its long sides and Neumann conditions on its ends, satisfies \[
+    N^{DN}(k^2)<\frac{Lk^2}{4\pi}
+   \] at every positive frequency. A direct lattice estimate actually gives the deficit \((L-4)k/(4\pi)\) when \(k\ge\pi\).
+\item
+  If smooth mixed quadrilaterals converge by side-preserving diffeomorphisms to such a rectangle, their counting functions obey the sequential two-term law \[
+    N_{Q_n}^{DN}(k_n^2)
+    =\frac{|Q_n|k_n^2}{4\pi}
+     +\frac{P_{N,n}-P_{D,n}}{4\pi}k_n+o(k_n),
+    \qquad k_n\longrightarrow\infty.
+    \tag{3}
+   \] There is no assumed relation between the rate of geometric convergence and \(k_n\). Crucially, the leading coefficient uses the exact moving area \(|Q_n|\).
+\item
+  Fixed-index eigenvalue continuity handles bounded ranks. Formula (3), whose boundary coefficient tends to \(-(2L-2)/(4\pi)<0\), handles unbounded ranks. Thus strict mixed Pólya holds throughout a neighborhood of the compact rectangle family \(8\le L\le16\).
+\item
+  Write \(h=1-r\), use polar coordinates about the hole, and set \[
+    w(\theta)=-d\cos\theta+\sqrt{1-d^2\sin^2\theta}-r,
+    \qquad s(\theta)=\int_0^\theta\frac r{w(u)}\,du.
+   \] Partition the \(s\)-circle into finitely many intervals of equal length in \([8,16]\). After scaling each physical block by its own initial width, all blocks converge uniformly in \(C^\infty\) to that rectangle family as \(h\to0\). Indeed \(\partial_s\log w=w_\theta/r=O(h)\), and every higher derivative has a uniform bound without an inverse minimum-gap factor.
+\item
+  Neumann cuts enlarge the form domain. Summing the strict mixed counts over the finitely many exact blocks gives \[
+    N_{\Omega_{r,d}}^D(k^2)
+    \le\sum_BN_B^{DN}(k^2)
+    <\frac{k^2}{4\pi}\sum_B|B|
+    =\frac{1-r^2}{4}k^2.
+   \] No enclosing-area error occurs. The number of blocks need not remain bounded as \(d\uparrow1-r\).
+\end{enumerate}
+
+\subsubsection{What supports the sequential law}
+This is not an inference from a fixed-domain Weyl theorem. The report derives (3) from fixed-time local estimates in V. Ivrii, \emph{Microlocal Analysis, Sharp Spectral Asymptotics and Applications}, author manuscript dated 9 July 2023 (\href{https://www.math.utoronto.ca/ivrii/Victor_Ivrii_Microlocal_Analysis\%2C_Sharp_Spectral_Asymptotics_and_Applications.pdf}{primary source}). The following printed pages were independently read during this audit:
+
+\begin{itemize}
+\tightlist
+\item
+  pp. 360--362, especially (4.5.32): a finite microlocal partition gives remainder controlled by phase mass divided by propagation time, with lower-order constants allowed to depend on the fixed partition and nonreturn margins;
+\item
+  pp. 681--684: a smooth boundary collar retains its signed boundary term with remainder \(C(\epsilon+\hbar)\hbar^{1-d}\); reflected propagation supplies the interior nonreturn argument;
+\item
+  pp. 933--934, Example 11.2.13 and footnote 16: transverse corners and admissible separate face conditions, including the mixed D/N setting used here.
+\end{itemize}
+
+At the rectangular limit, periodic directions have measure zero. For any fixed finite propagation time, a compact set of arbitrarily large phase measure has transverse reflections, avoids vertices, and has a positive return-separation margin. These finite-time properties persist under smooth perturbation. The complement uses a short time and arbitrarily small phase mass. Time horizons and phase cutoffs are fixed before taking the spectral/geometric sequence limit. No nonperiodicity claim for the nearby quadrilaterals is made.
+
+The corner argument retains the exact localized area. Dyadic corner annuli contribute \(O(\beta k)+O(\log k)\), and the radius-\(k^{-1}\) core contributes \(O(1)\). For the core, a uniform Nash inequality on the pulled-back rectangle and the mixed Markov semigroup give the diagonal spectral bound \(Ck^2\); Dirichlet heat domination is not used for a mixed operator. Thus corner and smooth-face errors can be made arbitrarily small compared with \(k\).
+
+The full report, including the rectangle deficit, finite-index argument, adaptive coordinates, exact-area bracketing, and inclusive endpoints, was read and checked in this audit. A \hyperlink{part-3}{Part~3, second independent bounded audit} checked the complete proof and the same primary-source pages. The stated deductions are valid with the identified local microlocal estimates as external inputs. The PDE construction underlying those estimates was not rederived from first principles. No general claim about arbitrary limiting billiards, and no numerical value of the stability neighborhood, is certified here.
+
+For reproducibility, the author PDF read had SHA-256\par\nobreak{\small \texttt{df925044b2023af508b2763f44a80c7683f27d6c1bfb8d93cfb7ae6ce310448c}}.
+
+\subsection{3. Uniform weighted phase estimate}
+The complete independent derivation is \hyperlink{part-5}{Part~5, the large-rank phase report}. It proves that there is an absolute \(K_0\) such that
+
+\[
+ k\ge K_0,\qquad 0<\mu<k,\qquad k-\mu\ge4\sqrt{k},
+ \qquad j=\frac{k^2-\mu^2}{4}\in\mathbb N
+ \tag{4}
+\]
+
+imply that one common cylinder phase has count difference at most \(j-1\). The existing eccentric boundary comparison then gives \(N_{\Omega_{r,d}}(k^2)\le j-1\) for \(\mu=rk\), uniformly in displacement.
+
+Here is the quantitative mechanism. With the continuous Bessel phase convention \(\theta_m(0+)=-\pi/2\), put
+
+\[
+ b_m(t)=\theta_{|m|}(t)/\pi+1/2,
+ \quad B(t)=\sum_{m\in\mathbb Z}b_m(t),
+ \quad S_n(t)=\sum_{m\in\mathbb Z}(e^{2\pi inb_m(t)}-1).
+\]
+
+The report proves
+
+\[
+\begin{aligned}
+B(t)&=t^2/4+t/2+O(t^{2/5}),\\
+S_1(t)&=-2t+O(t^{2/5}),\\
+S_2(t)&=-2t-\sqrt{\pi t/2}\,e^{i(4t+\pi/4)}+O(t^{2/5}),\\
+S_3(t)&=-2t+\sqrt{2\pi t/\sqrt3}\,e^{i(3\sqrt3t-\pi/4)}+O(t^{2/5}).
+\end{aligned}
+\tag{5}
+\]
+
+It uses \href{https://arxiv.org/html/2402.06956v2}{Filonov--Levitin--Polterovich--Sher, Theorem 1.4}, with the matching phase convention, to replace the phases by classical actions. The sum of the interior replacement errors is \(O(t^{1/3})\). A generating-function contour estimate and the adjacent-order Wronskian bound the complete evanescent tail by \(O(t^{1/3}(\log t)^{2/3})\). Discrete stationary windows of width \(t^{3/5}\) yield the diameter and triangle contributions in (5), with remainder \(O(t^{2/5})\). No unbounded angular tail is discarded.
+
+An explicit nonnegative degree-three phase density gives its weighted count
+
+\[
+ F_w(t)=t^2/4-ct+\sqrt t\,\Phi(t)+O(1+t^{2/5}),
+ \quad c=\frac{\sqrt{13}}{2\pi}-\frac12>\frac7{100},
+ \quad |\Phi(t)|<\frac{13}{100}.
+\]
+
+Consequently
+
+\[
+ F_w(k)-F_w(\mu)
+ \le j-c(k-\mu)+\frac{26}{100}\sqrt k
+       +C(1+k^{2/5})<j
+\]
+
+under (4) for sufficiently large \(k\). Since the individual shell counts are integers, a weighted mean strictly below \(j\) gives a common phase with count at most \(j-1\). The compact-frequency extension uses monotonicity of \(B(t)\) and \(|S_n(t)|\le2\pi nB(t)\), so it is uniform even as \(\mu\downarrow0\). The phases remain continuous at Bessel poles; individual counting jumps have measure zero in the averaging variable.
+
+This audit checked the complete derivation, including the phase enclosure in the primary source, the contour estimate, all angular multiplicities, stationary points, Fresnel phases, Fourier signs and weight coefficients. A \hyperlink{part-3}{Part~3, separate model review} records its independent checks and evidence limits. The earlier Green/interface comparison is a reused project dependency, not newly reproved here. No effective \(K_0\) has been extracted.
+
+\subsection{4. Proof of universal eventual rank}
+Shrink the thin constant if necessary so that \(0<h_0<1/4\) and Theorem A holds also at \(r=1-h_0\). Define
+
+\[
+ K_1=\max\{K_0,16/h_0^2\},
+ \qquad J_*\ge\max\{65,\lceil K_1^2/4\rceil\}.
+ \tag{6}
+\]
+
+For rank \(j\ge J_*\) and radius \(r\), set
+
+\[
+ k=2\sqrt{j/(1-r^2)},\qquad\mu=rk.
+\]
+
+If \(r\ge1-h_0\), Theorem A applies. Otherwise
+
+\[
+ k\ge2\sqrt j\ge K_1,
+ \qquad k-\mu=(1-r)k\ge h_0k\ge4\sqrt k.
+\]
+
+The common-phase estimate gives \(N_{\Omega_{r,d}}(4j/(1-r^2))\le j-1\), which is precisely the strict inequality in Theorem B. All constants are independent of displacement, rank, radius, and the positive gap. This proves (2).
+
+\subsection{5. Small holes and the remaining radius interval}
+Let \(\Lambda_j\) be the Dirichlet eigenvalues of the unit disk. Strict disk Pólya gives \(\Lambda_j>4j\); for example this follows from the stronger \href{https://arxiv.org/html/2505.21737v2}{FLPS disk estimate, Theorem 1.5}. Choose
+
+\[
+ r_0^2=\min\left\{\frac1{16},\ 
+       \frac12\min_{1\le j<J_*}\left(1-\frac{4j}{\Lambda_j}\right)\right\}>0.
+ \tag{7}
+\]
+
+For \(r\le r_0\), Dirichlet domain monotonicity gives
+
+\[
+ (1-r^2)\lambda_j(\Omega_{r,d})
+ \ge(1-r_0^2)\Lambda_j>4j\qquad(1\le j<J_*),
+\]
+
+regardless of the hole's position. Theorem B supplies the remaining ranks. This proves Corollary C.
+
+Combining these results with the previous first-64 certificate, any counterexample must have
+
+\[
+ 65\le j<J_*,\qquad r_0<r<1-h_0,
+ \qquad0\le d<1-r.
+ \tag{8}
+\]
+
+The bounds in (8) are not numerically available. The remaining displacements still include approach to tangency. A finite number of possible ranks, or a bounded radius interval, does not verify a continuum of domains.
+
+The convolution comparison in Part 3 was independently checked.
+It supplies sufficient tests, without a uniform all-rank certificate.
+
+\par\clearpage\endgroup
+
+% ==== Part 5: 2026-10-15-eccentric-large-rank-phase.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-5}{}
+\section*{5\quad Large-rank common-phase traces and a uniform shell theorem}
+{\small\textit{2026-10-15}\quad\href{2026-10-15-eccentric-large-rank-phase/}{Scripts and evidence}}\par
+
+\textbf{Analytic result.} There is an absolute \texttt{K₀} such that, whenever \[
+ k\ge K_0,\qquad 0<\mu<k,\qquad k-\mu\ge4\sqrt{k},
+ \qquad j=(k^2-\mu^2)/4\in\mathbb N,
+\] one common phase satisfies \[
+ \inf_{a\in\mathbb R}\{C_a(k)-C_a(\mu)\}\le j-1.
+ \tag{1}
+\] The argument below proves uniform asymptotics with an absolute remainder; it does not give a numerically explicit value of \texttt{K₀}. Its non-elementary input is the stated uniform Bessel-phase enclosure of Filonov--Levitin-- Polterovich--Sher. The
+1,479 additional exact-rank samples were diagnostic only.
+
+\subsection{Definitions and exact Fourier reduction}
+Use the conventions of the complete \href{2026-10-15-eccentric-phase-comparison.tex}{common-phase comparison}. For integer \texttt{m≥0}, choose the continuous phase \[
+ J_m(t)+iY_m(t)=|J_m(t)+iY_m(t)|e^{i\theta_m(t)},\qquad
+ \theta_m(0+)=-\pi/2,
+\] and let \texttt{b\_m=θ\_m/π+1/2}, extended to negative orders by \texttt{b\_−m=b\_m}. Write \[
+ B(t)=\sum_{m\in\mathbb Z}b_m(t),\qquad
+ S_n(t)=\sum_{m\in\mathbb Z}(e^{2\pi i n b_m(t)}-1).
+ \tag{2}
+\] All these sums converge absolutely at fixed positive \texttt{t}; a uniform large-order estimate is proved below. The inclusive phase count is \[
+ C_\eta(t)=\sum_{m\in\mathbb Z}\lfloor b_m(t)+\eta\rfloor,
+ \quad0<\eta<1,\quad a=\cot(\pi\eta).
+\] For a nonnegative trigonometric polynomial of integral one, \[
+ w(\eta)=1+\sum_{n=1}^N(q_ne^{2\pi i n\eta}
+                         +\overline q_ne^{-2\pi i n\eta}),
+\] put \texttt{F\_w(t)=∫₀¹\ w(η)C\_η(t)dη}. Integrating the sawtooth Fourier coefficients gives the \textbf{exact finite identity} \[
+ F_w(t)=B(t)+\sum_{n=1}^N
+       \frac{\operatorname{Im}(\overline q_nS_n(t))}{\pi n}.
+ \tag{3}
+\] One can derive (3) first for each angular summand by direct integration; subtracting the same formula at \texttt{b=0} removes the constant term. Absolute large-order convergence then permits summation. Values at individual floor jumps have measure zero, so the inclusive convention causes no change in this identity. The displacement-independent comparison applies to every phase after the averaging argument selects one.
+
+\subsection{Uniform finite-harmonic asymptotics}
+The following estimates have absolute implied constants, separately for \texttt{n=1,2,3}, and hold as \texttt{t→∞}: \[
+ \begin{aligned}
+ B(t)&=\frac{t^2}{4}+\frac t2+O(t^{2/5}),\\
+ S_1(t)&=-2t+O(t^{2/5}),\\
+ S_2(t)&=-2t-\sqrt{\frac{\pi t}{2}}
+                     e^{i(4t+\pi/4)}+O(t^{2/5}),\\
+ S_3(t)&=-2t+\sqrt{\frac{2\pi t}{\sqrt3}}
+                     e^{i(3\sqrt3t-\pi/4)}+O(t^{2/5}).
+ \end{aligned}
+ \tag{4}
+\] All errors in (4) are pointwise in \texttt{t}, not merely averaged in frequency. The exponent \texttt{2/5} is deliberately nonoptimal and makes the elementary stationary-window proof below convenient.
+
+\subsubsection{1. Replacing the Bessel phase by its classical action}
+For \texttt{0≤u≤t}, set \[
+ A_t(u)=\sqrt{t^2-u^2}-u\arccos(u/t),\qquad G_t(u)=A_t(u)/\pi,
+\] and extend \texttt{G\_t} by zero for \texttt{u\textgreater{}t}. The precise imported theorem is \href{https://arxiv.org/html/2402.06956v2}{FLPS, Theorem 1.4, equations (1.9)--(1.11)}: for every real order \texttt{u≥0} and \texttt{t\textgreater{}u}, \[
+ \max\left\{-\frac\pi2,A_t(u)-\frac\pi4-
+       \frac{3t^2+2u^2}{24(t^2-u^2)^{3/2}}\right\}
+ <\theta_u(t)< A_t(u)-\frac\pi4.
+ \tag{5}
+\] The theorem's hypotheses and phase convention agree with those here. Its proof is an external input, not independently reconstructed in this investigation.
+
+For integer \texttt{0≤m\textless{}t}, (5) implies \[
+ 0\le G_t(m)+\frac14-b_m(t)
+ \le \min\left\{G_t(m)+\frac14,
+       \frac{3t^2+2m^2}{24\pi(t^2-m^2)^{3/2}}\right\}.
+ \tag{6}
+\] The sum of these errors is \texttt{O(t\^{}\{1/3\})}. To check this explicitly, write \texttt{s=t−m}. If \texttt{s≤t\^{}\{1/3\}}, the first bound in (6) is \texttt{O(1)}, since \texttt{A\_t(t−s)=O(s\^{}\{3/2\}/√t)}. There are \texttt{O(t\^{}\{1/3\})} such orders. For \texttt{s\textgreater{}t\^{}\{1/3\}}, the second bound is at most \texttt{C√t\ s\^{}\{-3/2\}}; summing this decreasing power gives \texttt{O(t\^{}\{1/3\})}. Orders near zero satisfy the same latter bound. This argument is uniform in the fractional part of \texttt{t} and does not approach a Bessel-zero denominator.
+
+\subsubsection{2. The complete evanescent angular tail}
+For \texttt{m≥t}, \texttt{J\_m(t)\textgreater{}0} and \texttt{Y\_m(t)\textless{}0}, using the first-zero bound \texttt{m\textless{}y\_(m,1)\textless{}j\_(m,1)}; see \href{https://dlmf.nist.gov/10.21}{DLMF §10.21(i)}. Thus \texttt{0\textless{}b\_m(t)\textless{}1/2}. For \texttt{m−1≥t}, the adjacent-order Wronskian gives \[
+ \frac{Y_{m-1}}{J_{m-1}}-\frac{Y_m}{J_m}
+ =\frac{2}{\pi tJ_{m-1}J_m},
+\] so \[
+ b_m(t)=\frac1\pi\arctan\frac{J_m(t)}{-Y_m(t)}
+ \le\frac t2J_{m-1}(t)J_m(t).
+ \tag{7}
+\] This uses the sign of the preceding ratio, not an unproved asymptotic lower bound for \texttt{−Y\_m}.
+
+Cauchy's estimate in the Bessel generating function, on the circle \texttt{\textbar{}z\textbar{}=e\^{}α}, yields for integer \texttt{m\textgreater{}t} \[
+ |J_m(t)|\le e^{-I_t(m)},\quad
+ I_t(m)=m\operatorname{arcosh}(m/t)-\sqrt{m^2-t^2}.
+ \tag{8}
+\] Indeed optimize \texttt{exp(−mα+t\ sinh\ α)} at \texttt{cosh\ α=m/t}. For \texttt{0≤s≤t}, \[
+ I_t(t+s)=\int_0^s\frac{s-u}{\sqrt{u(2t+u)}}\,du
+ \ge\frac{4s^{3/2}}{3\sqrt{3t}}.
+ \tag{9}
+\] Beyond \texttt{m=2t}, \texttt{I\textquotesingle{}\_t(m)≥arcosh\ 2}, giving a geometric tail. Take \texttt{L=10t\^{}\{1/3\}(log(t+2))\^{}\{2/3\}+2}, for sufficiently large \texttt{t}. Equations (7)--(9) show that the sum for \texttt{m\textgreater{}t+L} is \texttt{O(1)} (in fact it tends rapidly to zero). The remaining \texttt{O(L)} evanescent orders each have \texttt{b\_m\textless{}1/2}. Consequently \[
+ \sum_{m\ge t}b_m(t)=O(t^{1/3}(\log t)^{2/3}).
+ \tag{10}
+\] The same bound applies to the tail of \texttt{S\_n}, because \texttt{\textbar{}e\^{}\{2πinb\}−1\textbar{}≤2πn\ b}. This proves both convergence and uniform control of all omitted modes. The generating function and Wronskian used above are \href{https://dlmf.nist.gov/10.12}{DLMF (10.12.1)} and \href{https://dlmf.nist.gov/10.5}{DLMF §10.5}.
+
+Equations (6) and (10), with the zero order counted once and positive orders twice, imply \[
+ B(t)=\sum_{|m|\le t}G_t(|m|)+\frac{2\lfloor t\rfloor+1}{4}
+       +O(t^{1/3}(\log t)^{2/3}),
+ \tag{11}
+\] and \[
+ S_n(t)=-2t+e^{in\pi/2}
+          \sum_{|m|\le t}e^{2inA_t(|m|)}
+       +O_n(t^{1/3}(\log t)^{2/3}).
+ \tag{12}
+\] The possible exact integer \texttt{m=t} contributes only a bounded error.
+
+Since \texttt{G\textquotesingle{}\_t(u)=−arccos(u/t)/π} is increasing from \texttt{−1/2} to zero, its derivative has total variation \texttt{1/2}. The trapezoid error, summed using its bounded Peano kernel, is therefore \texttt{O(1)}. Hence \[
+ \sum_{m\in\mathbb Z}G_t(|m|)
+ =2\int_0^tG_t(u)\,du+O(1)=t^2/4+O(1).
+\] Together with (11), this proves the first line of (4).
+
+\subsubsection{3. Discrete stationary windows}
+Here are details sufficient to control the finite exponential sums in (12), without invoking an unquantified trace formula. Their phase is \[
+ \phi_n(u)=2nA_t(u)+n\pi/2,\quad
+ \phi'_n(u)=-2n\arccos(u/t),\quad
+ \phi''_n(u)=\frac{2n}{\sqrt{t^2-u^2}}.
+\] Discard the last \texttt{t\^{}\{1/3\}+O(1)} angular orders near \texttt{u=t}; their contribution is \texttt{O(t\^{}\{1/3\})}. On the remaining interval, the distance of \texttt{φ\textquotesingle{}\_n} from zero at the right endpoint is bounded below by \texttt{c\_n\ t\^{}\{-1/3\}}.
+
+The relevant discrete stationary points satisfy \texttt{φ\textquotesingle{}\_n=−2πℓ}. For \texttt{n=1} there is none. For \texttt{n=2} the sole point is the endpoint \texttt{u=0} with \texttt{ℓ=1}. For \texttt{n=3} the sole point is the interior point \texttt{u=t/2} with \texttt{ℓ=1}. Remove a window of radius \texttt{W=t\^{}\{3/5\}} about each such point, intersecting with the half-line at the endpoint point.
+
+On every remaining interval, \texttt{φ\textquotesingle{}\_n/(2π)} is monotone and stays at distance at least \texttt{c\_n\ min(W/t,t\^{}\{-1/3\})=c\_n\ t\^{}\{-2/5\}} from the integers. The elementary first-derivative estimate for exponential sums therefore bounds each piece by \texttt{O(t\^{}\{2/5\})}. For completeness, this estimate follows by writing \texttt{e\^{}\{iφ(m)\}=(e\^{}\{iφ(m+1)\}−e\^{}\{iφ(m)\})/(e\^{}\{i(φ(m+1)−φ(m))\}−1)} and summing by parts. Monotonicity of the increments bounds the variation of the reciprocal by a constant times the reciprocal distance from \texttt{2πZ}. There are only a fixed number of pieces here.
+
+At a stationary point \texttt{u*=t\ cos(πℓ/n)}, add the harmless lattice phase \texttt{2πℓu}. The resulting phase has value \[
+ 2nt\sin(\pi\ell/n)+n\pi/2
+\] and quadratic term \[
+ \frac{n}{t\sin(\pi\ell/n)}(u-u_*)^2.
+\] Its cubic Taylor remainder on the window is \texttt{O(W³/t²)}; replacing the summands by their quadratic approximations therefore costs \texttt{O(W⁴/t²)=O(t\^{}\{2/5\})}. This bound is valid also at the endpoint point. The difference between the resulting quadratic sum and its integral is \texttt{O(1+W²/t)=O(t\^{}\{1/5\})}, by the integral of the absolute first derivative. Extending the Fresnel integral to the full line costs \texttt{O(t/W)=O(t\^{}\{2/5\})}. The full integral is \[
+ e^{i\pi/4}\sqrt{\frac{\pi t\sin(\pi\ell/n)}{n}}.
+\] An interior stationary point has multiplicity two from the positive and negative angular orders. The endpoint point has only half a Fresnel integral before multiplication by two; the single zero-order term changes this by \texttt{O(1)}. This proves exactly the last three lines of (4), including their amplitudes and phases. All constants above are independent of \texttt{t}.
+
+\subsection{A nonnegative degree-three weight with negative boundary coefficient}
+Let \texttt{z=e\^{}\{2πiη\}} and take \[
+ p(z)=-\frac3{2\sqrt{13}}
+     +\left(-\frac1{\sqrt{13}}+\frac i2\right)z
+     +\left(\frac1{\sqrt{13}}+\frac i2\right)z^2
+     +\frac3{2\sqrt{13}}z^3,
+ \qquad w(\eta)=|p(z)|^2.
+\] The squared coefficient norm is one, so \texttt{∫w=1}; nonnegativity is automatic. Its Fourier coefficients are \[
+ q_1=\frac{21}{52}-\frac{5i}{2\sqrt{13}},\qquad
+ q_2=-\frac3{13}-\frac{3i}{2\sqrt{13}},\qquad
+ q_3=-\frac9{52}.
+\] Direct integration gives \[
+ \int_0^1\eta w(\eta)\,d\eta
+ =\frac12-\frac{\sqrt{13}}{4\pi}<\frac14.
+\] Substituting (4) into the exact formula (3) gives \[
+ F_w(t)=\frac{t^2}{4}-ct+\sqrt t\,\Phi(t)+O(t^{2/5}),
+ \quad c=\frac{\sqrt{13}}{2\pi}-\frac12>0,
+ \tag{13}
+\] where \texttt{Φ} is the explicit combination of the diameter and triangle exponentials supplied by (3)--(4), and \[
+ |\Phi(t)|\le P:=
+ \frac{3\sqrt{17}}{26}\frac{\sqrt{\pi/2}}{2\pi}
+ +\frac9{52}\frac{\sqrt{2\pi/\sqrt3}}{3\pi}.
+ \tag{14}
+\] Numerically, \texttt{c≈0.07384130806}, \texttt{P≈0.12987359555}, and \texttt{4c−2P≈0.03561804114\textgreater{}0}. Positivity does not depend on floating-point rounding: the elementary bounds \texttt{c\textgreater{}7/100}, \texttt{P\textless{}13/100} already suffice. They follow directly by squaring positive radicals and using, for example, \texttt{3.14\textless{}π\textless{}22/7} and rational enclosures for \texttt{√3,√13,√17}.
+
+Increasing the absolute remainder constant extends (13) to all \texttt{t≥0} as an \texttt{O(1+t\^{}\{2/5\})} estimate. This is legitimate because \texttt{B,S₁,S₂,S₃} are bounded on compact frequency intervals by the preceding tail estimates. For \texttt{δ=k−μ}, (13) consequently gives \[
+ F_w(k)-F_w(\mu)
+ \le\frac{k^2-\mu^2}{4}-c\delta+2P\sqrt k
+      +C(1+k^{2/5}).
+ \tag{15}
+\] If \texttt{δ≥4√k}, the right side is strictly below \texttt{(k²−μ²)/4} for all sufficiently large \texttt{k}, uniformly in \texttt{μ}. If this latter number is the integer \texttt{j}, the average of the nonnegative integer-valued shell counts is less than \texttt{j}; at least one common phase has shell count at most \texttt{j−1}. This proves (1). The phase can be chosen in the open interval and away from its countably many endpoint coincidences; the existing inclusive comparison would cover those coincidences as well.
+
+\subsection{Why a short fixed-degree optimization does not automatically fill the gap}
+Treating the diameter and triangle phases as arbitrary does not yield a uniform degree-three proof when \texttt{δ} is a small multiple of \texttt{√k}. Here is an exact obstruction to that \emph{algebraic relaxation}, not to the actual Bessel criterion.
+
+Normalize \texttt{δ=1}. A nonnegative putative shell excess with first Fourier coefficient \texttt{i/π} and mean \texttt{1/2} has a positive definite degree-three Toeplitz completion \[
+ c_0=\frac12,\quad c_1=\frac i\pi,\quad
+ c_2=-\frac2{\pi^2},\quad c_3=-\frac{4i}{\pi^3}.
+\] These are the first moments of a positive Poisson-kernel density: \texttt{c\_n=(1/2)(2i/π)\^{}n}, whose parameter has modulus less than one. Relative to the nonoscillatory boundary coefficients \texttt{i/(πn)}, the required second and third corrections have magnitudes about \texttt{0.2577} and \texttt{0.2351}. The available leading orbit amplitudes in the shell coefficients are at most \texttt{0.1995√k} and \texttt{0.2021√k}, respectively, so the corrections lie within those independent amplitude bounds when \texttt{δ≈(1/2)√k}.
+
+Thus a proof allowing the two orbit corrections to vary independently within their amplitude disks cannot force a negative degree-three weighted mean. This statement does not assert that the completion comes from an actual Bessel shell. Higher harmonics or relations between the actual phases may still force the required negativity.
+
+
+
+\par\clearpage\endgroup
+
+% ==== Part 6: 2026-10-15-eccentric-phase-average.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\diag}{\operatorname{diag}}
+\hypertarget{part-6}{}
+\section*{6\quad Restricted phase averaging for eccentric annuli}
+{\small\textit{2026-10-15}}\par
+
+\begin{abstract}
+The common-phase boundary comparison for a circular hole in a disk,
+averaged over the upper quarter of the phase circle, gives a negative
+linear term with a square-root remainder. This proves strict Dirichlet
+P\'olya at frequencies $k\ge K(1-r)^{-2}$, with an absolute constant
+$K$ independent of the displacement of the hole. The constant is not
+numerically evaluated here. A companion elementary argument covers
+$k\le\tfrac12(1-r)^{-2}$ for all sufficiently thin annuli. The full
+eccentric-annulus conjecture remains open: these results do not yet
+cover the interval between their two thresholds.
+\end{abstract}
+
+
+Let
+\[
+ \Omega_{r,d}=B(0,1)\setminus\overline{B(de_1,r)},\qquad
+ 0<r<1,\quad 0\le d<1-r,
+ \qquad N_\Omega(E)=\#\{j:\lambda_j(\Omega)\le E\}.
+\]
+The eigenvalues are Friedrichs Dirichlet eigenvalues, including
+multiplicity. Frequencies are denoted by $k$; thus the spectral
+parameter is $E=k^2$.
+
+\begin{partFtheorem}\label{p6-thm:main}
+There is an absolute constant $C\ge1$ such that, for every admissible
+$r,d$ and every $k>0$,
+\begin{equation}\label{p6-eq:main}
+ N_{\Omega_{r,d}}(k^2)
+ \le \frac{(1-r^2)k^2}{4}-\frac{(1-r)k}{4}
+       +C\bigl(\sqrt{k}+\sqrt{rk}\bigr).
+\end{equation}
+Consequently, with $K=(16C)^2$,
+\begin{equation}\label{p6-eq:tail}
+ k\ge\frac{K}{(1-r)^2}
+ \quad\Longrightarrow\quad
+ N_{\Omega_{r,d}}(k^2)
+ \le\frac{(1-r^2)k^2}{4}-\frac{(1-r)k}{8}
+ <\frac{|\Omega_{r,d}|k^2}{4\pi}.
+\end{equation}
+The constants are uniform as $d\uparrow1-r$ and $r\uparrow1$.
+\end{partFtheorem}
+
+\section{The common-phase comparison}
+
+Use the continuous Bessel phase
+\[
+ J_m(x)+iY_m(x)=|J_m(x)+iY_m(x)|\e^{i\theta_m(x)},
+ \qquad \theta_m(0+)=-\pi/2,
+ \qquad \beta_m(x)=\theta_m(x)/\pi+1/2.
+\]
+The phase is strictly increasing in $x$. For $0<\alpha<1$, set
+$a_\alpha=\tan\bigl(\pi(\alpha-1/2)\bigr)$ and let
+$\mathcal C_\alpha(x)$ count the positive zeros at most $x$ of
+$Y_m-a_\alpha J_m$, summed over $m\in\Z$. Positive orders have
+multiplicity two. Their phase levels are
+$\beta_{|m|}=\alpha+n$, $n=0,1,\ldots$. Consequently, for each fixed
+$x>0$ and almost every $\alpha$,
+\begin{equation}\label{p6-eq:ceil}
+ \mathcal C_\alpha(x)
+ =\sum_{m\in\Z}\left\lceil\beta_{|m|}(x)-\alpha\right\rceil.
+\end{equation}
+At a phase equality the inclusive count is one larger than the
+corresponding ceiling, which has no effect on the integrals below.
+
+The existing boundary comparison gives
+\begin{equation}\label{p6-eq:comparison}
+ N_{\Omega_{r,d}}(k^2)
+ \le \mathcal C_\alpha(k)-\mathcal C_\alpha(rk).
+\end{equation}
+Its precise source is the local note~\cite[Theorem~1.1 and
+Sections~2--3]{p6-comparison}. We recall its mechanism to specify the
+analytic input. Away from disk poles, put
+\[
+ q_m(t)=Y_m(t)/J_m(t),\quad
+ M_t(a)=\#\{m\in\Z:q_m(t)>a\},\quad
+ Q_t=\diag(q_m(t)),\quad B_t=\diag(J_m(t)).
+\]
+Let $D(t)$ be the inclusive unit-disk count at $t^2$. The outer-disk
+Green single layer $S_{k^2}$ on the inner circle has the form
+\[
+ S_{k^2}=\frac{\pi r}{2}
+ B_{rk}(T_{kd}^*Q_kT_{kd}-Q_{rk})B_{rk},
+ \qquad (T_z)_{mn}=J_{m-n}(z),
+\]
+where $T_z$ is unitary by the generating function
+$\sum_nJ_n(z)\e^{in\theta}=\e^{iz\sin\theta}$.
+Intersecting the finite span of $q_m(rk)>a$ with the inverse image
+under $T_{kd}$ of the orthogonal complement of the span of $q_m(k)>a$
+gives a strictly negative subspace of dimension at least
+$M_{rk}(a)-M_k(a)$. The diagonal forms are legitimate on this space:
+for finitely supported $v$, the tail of
+$\sum_m|q_m(k)||(T_{kd}v)_m|^2$ is bounded by a polynomial times
+$d^{2|m|}$. There is no use of a bounded inverse of $B_{rk}$ on
+the full sequence space.
+
+The interface identity
+\[
+ N_\Omega(k^2)+D(rk)=D(k)-n_-(S_{k^2})
+\]
+and the scalar identity $\mathcal C_\alpha(t)=D(t)+M_t(a_\alpha)$
+give~\eqref{p6-eq:comparison}. Here $n_-$ is the strictly negative
+index. Right limits in $k$ include the physical and Bessel-zero
+endpoints. Thus~\eqref{p6-eq:comparison} applies at the inclusive
+frequencies in Theorem~\ref{p6-thm:main}. This comparison is an input,
+not a new result of the present note.
+
+\section{Averaging the staircase}
+
+Define
+\begin{equation}\label{p6-eq:F}
+ F(x)=4\int_{3/4}^1\mathcal C_\alpha(x)\dd\alpha
+     =\sum_{m\in\Z}f(\beta_{|m|}(x)),
+ \qquad
+ f(s)=\lfloor s\rfloor+4(\{s\}-3/4)_+\quad(s\ge0).
+\end{equation}
+The function $f$ is continuous, nondecreasing and $4$-Lipschitz, with
+$f(s)=0$ on $[0,3/4]$. Its periodic remainder $g(s)=f(s)-s$ is
+continuous and has the absolutely convergent Fourier series
+\begin{equation}\label{p6-eq:g}
+ g(s)=-\frac38+\sum_{n\ne0}\widehat g(n)\e^{2\pi ins},
+ \qquad
+ \widehat g(n)=\frac{1-\e^{-3\pi in/2}}{\pi^2n^2}.
+\end{equation}
+Indeed $g'=-1$ on $(0,3/4)$ and $g'=3$ on $(3/4,1)$;
+integration twice, or its distributional second derivative, gives
+the displayed coefficients. In particular
+$|\widehat g(n)|\le2/(\pi^2n^2)$.
+
+\begin{partFlemma}\label{p6-lem:average}
+With an absolute implied constant, uniformly for every $x>0$,
+\begin{equation}\label{p6-eq:average}
+ F(x)=\frac{x^2}{4}-\frac{x}{4}+O(\sqrt{x}).
+\end{equation}
+\end{partFlemma}
+
+\begin{proof}
+First suppose $x\ge1$. Define the action
+\[
+ G_x(t)=\frac1\pi\left(\sqrt{x^2-t^2}
+                    -t\arccos(t/x)\right),\quad 0\le t\le x,
+ \qquad G_x(t)=0\quad(t\ge x).
+\]
+The uniform Bessel-phase bounds of~\cite[Theorem~1.4]{p6-phase} state,
+for every $0\le m<x$,
+\begin{equation}\label{p6-eq:phase}
+ 0<G_x(m)+\tfrac14-\beta_m(x)
+ <\frac{3x^2+2m^2}{24\pi(x^2-m^2)^{3/2}}.
+\end{equation}
+The upper bound for the phase, continuity at $x=m$, and its
+monotonicity in $x$ also give $\beta_m(x)\le1/4$ for $m\ge x$.
+Thus these orders contribute nothing to~\eqref{p6-eq:F}.
+
+We first replace $\beta_m(x)$ by $G_x(m)+1/4$. Write $v=x-m$.
+In the region $v\ge x^{1/3}$, the right-hand side
+of~\eqref{p6-eq:phase} is at most $C\sqrt{x}\,v^{-3/2}$. Summing over
+integer $m$ and using the Lipschitz constant of $f$ costs
+$O(\sqrt{x}(x^{1/3})^{-1/2})=O(x^{1/3})$, uniformly in the
+fractional part of $x$. In the remaining strip $0\le v<x^{1/3}$,
+\[
+ G_x(x-v)=\frac1\pi\int_{x-v}^x\arccos(t/x)\dd t
+ \le \frac{2v^{3/2}}{3\sqrt{2x}}.
+\]
+Here we used $\arccos(1-u)\le(\pi/\sqrt2)\sqrt u$ for
+$0\le u\le1$, which follows from
+$1-\cos\theta\ge2\theta^2/\pi^2$ on $[0,\pi/2]$.
+Since $2/(3\sqrt2)<1/2$, the argument of $f$ is below $3/4$
+throughout this strip; both summands being compared are therefore
+zero. Consequently
+\begin{equation}\label{p6-eq:replace}
+ F(x)=\sum_{|m|\le x}f(G_x(|m|)+1/4)+O(x^{1/3}).
+\end{equation}
+This estimate also covers $x=1$ by enlarging the absolute constant.
+
+For the nonoscillatory action sum, $G_x$ is convex on $[0,\infty)$,
+with $G_x'(0)=-1/2$, $G_x'(x)=0$, and
+\[
+ G_x''(t)=\frac1{\pi\sqrt{x^2-t^2}}\quad(0<t<x),
+ \qquad \int_0^\infty G_x''(t)\dd t=\frac12.
+\]
+The composite trapezoid identity and
+$(t-j)(j+1-t)\le1/4$ on $[j,j+1]$ therefore give
+\begin{equation}\label{p6-eq:trapezoid}
+ 0\le \sum_{m\in\Z}G_x(|m|)-2\int_0^xG_x(t)\dd t\le\frac18.
+\end{equation}
+The integral is $x^2/8$, so the action sum is $x^2/4+O(1)$.
+
+We next show, for every integer $n\ge1$,
+\begin{equation}\label{p6-eq:exponential}
+ \left|\sum_{|m|\le x}\e^{2\pi inG_x(|m|)}\right|
+ \le C\left(\sqrt{nx}+\sqrt{x/n}\right).
+\end{equation}
+We use the second-derivative estimate: if
+$\lambda\le|\phi''|\le A\lambda$ on an interval containing $M$
+consecutive integers, then
+\[
+ \left|\sum\e^{2\pi i\phi(m)}\right|
+ \le C_A(M\sqrt\lambda+\lambda^{-1/2}).
+\]
+See~\cite[Theorem~1, Section~3.1]{p6-Robert}. The estimate is uniform
+in $M,\lambda$ and the phase. Split $[0,x]$ into $[0,x/2]$, dyadic
+pieces $x-t\asymp L$ with $1\le L\le x/2$, and a last interval of
+length at most two next to $x$. On the first piece,
+$(nG_x)''\asymp n/x$, giving
+$O(\sqrt{nx}+\sqrt{x/n})$. On each dyadic piece the curvature is
+$\asymp n/\sqrt{xL}$ and the bound is
+\[
+ O\left(\sqrt n\,x^{-1/4}L^{3/4}
+       +n^{-1/2}x^{1/4}L^{1/4}\right).
+\]
+Both sums over the dyadic lengths are geometric and have the bound
+in~\eqref{p6-eq:exponential}. Choose disjoint sets of consecutive
+integers on these pieces; changing their endpoint conventions costs
+at most $O(\log(2+x))$, absorbed in $O(\sqrt{nx})$.
+The terminal piece has $O(1)$ terms. This proves the estimate for
+$1\le n\le x$; for $n>x$ it follows immediately from the trivial
+bound $2\lfloor x\rfloor+1\le3x\le3\sqrt{nx}$. Bounded $x$
+is covered directly. Negative $n$ give the conjugate sum.
+
+Insert~\eqref{p6-eq:g} into~\eqref{p6-eq:replace}. Absolute Fourier
+convergence and~\eqref{p6-eq:exponential} bound the nonconstant
+Fourier terms by
+\[
+ C\sqrt{x}\sum_{n\ge1}(n^{-3/2}+n^{-5/2})=O(\sqrt{x}).
+\]
+There are $2\lfloor x\rfloor+1$ retained orders. Thus
+\[
+ \begin{split}
+ F(x)
+ &=\sum_{m\in\Z}G_x(|m|)
+   +\left(\frac14-\frac38\right)(2\lfloor x\rfloor+1)
+   +O(\sqrt{x})\\
+ &=\frac{x^2}{4}-\frac{x}{4}+O(\sqrt{x}).
+ \end{split}
+\]
+For $0<x<1$, the phase upper bound for $m=0$ gives
+$\beta_0(x)<x/\pi+1/4<3/4$, and all other orders are in the
+zero tail. Hence $F(x)=0$, which satisfies~\eqref{p6-eq:average}
+with the same constant enlarged once. This small-$x$ extension
+is needed when $rk<1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{p6-thm:main}]
+Average~\eqref{p6-eq:comparison} over $\alpha\in[3/4,1]$, using the
+same phase measure at the two radii. All sums have finitely many
+nonzero terms uniformly on this interval by the zero tail above.
+It follows that
+\[
+ N_{\Omega_{r,d}}(k^2)\le F(k)-F(rk).
+\]
+Lemma~\ref{p6-lem:average} proves~\eqref{p6-eq:main}. Put $h=1-r$.
+If $\sqrt{k}\ge16C/h$, the remainder is at most
+$2C\sqrt{k}\le hk/8$. Subtracting it from the $hk/4$ saving
+proves~\eqref{p6-eq:tail}.
+\end{proof}
+
+\section{Scope and remaining gap}
+
+This is an analytic estimate using the common-phase comparison,
+the uniform Bessel-phase enclosure, and the classical second-derivative
+test. It uses no computed eccentric eigenvalues and no finite
+certificate. The constant $K$ is absolute and, from those quantitative
+ingredients, can in principle be made explicit; a practical numerical
+value is not claimed.
+
+The earlier theorem ``Explicit uniform thin window''
+in~\cite{p6-roadmap} covered $k\le2^{-12}h^{-2}$ for $h\le2^{-12}$.
+The companion elementary investigation~\cite{p6-thinnew}, written and
+independently reviewed during the present investigation, improves
+this as follows.
+\begin{partFtheorem}[Companion thin-window estimate]\label{p6-thm:thin}
+There is an absolute $h_0>0$ such that, for $0<h<h_0$ and
+$0\le d<h$,
+\[
+ N_{\Omega_{1-h,d}}(k^2)<\frac{(2h-h^2)k^2}{4}
+ \qquad\left(0<k\le\frac1{2h^2}\right).
+\]
+The value of $h_0$ is not evaluated numerically.
+\end{partFtheorem}
+Its complete proof is in~\cite{p6-thinnew}. It retains the $-1/2$
+transverse counting correction through concave trapezoidal quadrature,
+uses each sector's actual outer radius in the metric comparison, and
+accounts for the leading area enlargement. For every fixed
+$\varepsilon>0$, the proof gives
+\[
+ \frac{N_{\Omega_{1-h,d}}(k^2)-(2h-h^2)k^2/4}{k}
+ \le -1+\frac{3A}{8}+2\sqrt{A/\pi}+o(1),
+ \qquad A=h^2k\in[\varepsilon,1/2],
+\]
+uniformly in $A$ and $d\in[0,h]$ as $h\downarrow0$.
+The right-hand side without $o(1)$ is strictly below $-1/80$.
+The previous tiny-frequency theorem joins this estimate to zero
+frequency. This argument needs neither a lattice-point asymptotic
+nor the phase average.
+
+Together, Theorems~\ref{p6-thm:main} and~\ref{p6-thm:thin} confine any
+remaining sufficiently thin counterexample to
+\begin{equation}\label{p6-eq:gap}
+ \frac12<h^2k<K.
+\end{equation}
+The older disk-subtraction tail began at order $h^{-3}$.
+The common-phase average improves that exponent to $h^{-2}$.
+However, bounded $h^2k$ does not mean bounded frequency or rank
+as $h\downarrow0$;~\eqref{p6-eq:gap} is still an unbounded spectral
+regime. No claim that the two estimates overlap is made.
+
+The averaging is over an auxiliary boundary parameter. It does not
+average the conformal Jacobian of the eccentric domain. The latter
+operation has a different variational direction and does not supply
+the comparison used here. Also, averaging over the entire phase
+circle loses the negative linear term; the upper-quarter choice is
+essential to this particular proof.
+
+A further bounded investigation~\cite[Section~9]{p6-phasebudget} tested
+whether optimizing a fixed positive phase density could close the gap
+by reducing the sum of absolute stationary-phase amplitudes. For its
+explicit amplitude functional $C_{\rm abs}(w)$ and boundary coefficient
+$b(w)=2\int_0^1\alpha\,dw(\alpha)-3/2$, a finite interval certificate
+proves $C_{\rm abs}(w)>b(w)/2+1/100$ for every probability measure
+$w$. Thus this particular triangle-inequality estimate cannot overlap
+the thin window even after optimizing the density. This obstruction
+does not apply to signed cancellation between harmonics or between
+the two radii. It is separate from the analytic proofs above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{p6-comparison}
+\emph{A displacement-independent comparison for eccentric annuli},
+local supplied note, 15 October 2026, Theorem~1.1 and Sections~2--3.
+\par\begingroup\raggedright
+\nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-phase-comparison.tex}
+\texttt{eccentric\_annuli\_phase\_comparison.tex}.\par\endgroup
+\bibitem{p6-phase}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{Uniform enclosures for the phase and zeros of Bessel functions
+and their derivatives}, SIAM J. Math. Anal. \textbf{56} (2024),
+7644--7682. Theorem~1.4.
+\href{https://doi.org/10.1137/24M1642032}{doi:10.1137/24M1642032};
+\href{https://arxiv.org/html/2402.06956v2}{arXiv:2402.06956v2}.
+\bibitem{p6-Robert}
+O.~Robert, \emph{On van der Corput's $k$-th derivative test for
+exponential sums}, Indag. Math.,
+\href{https://doi.org/10.1016/j.indag.2015.11.009}{doi:10.1016/j.indag.2015.11.009}.
+Theorem~1, Section~3.1;
+\href{https://perso.univ-st-etienne.fr/rool6510/robert-2015-indag.pdf}
+{author's manuscript}.
+\bibitem{p6-roadmap}
+\emph{Eccentric annuli roadmap}, local supplied note, 14 October
+2026, theorem labelled \texttt{thm:thin-growing} and its proof.
+\par\begingroup\raggedright
+\nolinkurl{research/eccentric-annuli/2026-10-14-eccentric-annuli-roadmap.tex}
+\texttt{eccentric\_annuli\_roadmap.tex}.\par\endgroup
+\bibitem{p6-thinnew}
+\emph{An elementary order-one thin-annulus window}, companion
+investigation, 15 October 2026, Sections~1--6.
+\par\begingroup\raggedright
+\nolinkurl{research/eccentric-annuli/2026-12-15-thin-annulus-geometry.tex} (part~2).
+\par\endgroup
+\bibitem{p6-phasebudget}
+\emph{A sharp Hardy-sector metric and an obstruction to coupling it},
+companion investigation, 15 October
+2026, Section~9 and its retained checker and receipt.
+\par\begingroup\raggedright
+\nolinkurl{research/eccentric-annuli/2026-12-15-phase-weight-limits.tex} (part~4).
+\par\endgroup
+\end{thebibliography}
+\par\clearpage\endgroup
+
+% ==== Part 7: 2026-10-15-eccentric-phase-critical.tex ====
+% Merged from: RESULT.md; GLANCING_DIAGNOSTIC.md
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-7}{}
+\section*{7\quad A degree-eight obstruction at actual integer-area Bessel shells}
+{\small\textit{2026-10-15}\quad\href{2026-10-15-eccentric-phase-critical/}{Scripts and evidence}}\par
+
+\section{A degree-eight obstruction at actual integer-area Bessel shells}
+Prepared 15 October 2026.
+
+\textbf{Result.} There are integers \texttt{j\_l→∞} and positive frequencies \texttt{μ\_l\textless{}k\_l} such that \[
+ k_l^2-\mu_l^2=4j_l,\qquad
+ \frac{k_l-\mu_l}{\sqrt{k_l}}\longrightarrow1,
+ \qquad \frac{\mu_l}{k_l}<\frac{j_l}{j_l+1},
+ \tag{1}
+\] and, for all sufficiently large \texttt{l}, \textbf{every} nonnegative trigonometric polynomial \texttt{w} of degree at most eight with integral one satisfies \[
+ \int_0^1 w(\eta)
+       [C_\eta(k_l)-C_\eta(\mu_l)]\,d\eta
+ >j_l+\frac{\sqrt{k_l}}{100}.
+ \tag{2}
+\] The weight may depend arbitrarily on the actual pair \texttt{(k\_l,μ\_l)}. Thus optimizing degree-eight phase weights does not uniformly control the critical window, even after retaining all polygon repetitions. The scale in (1) lies between \texttt{δ/√k=1/√2} and \texttt{δ/√k=4}; this is not merely a very thin-shell obstruction already bypassed by the elementary geometric window.
+
+This is \textbf{not a failure of the common-phase criterion}, and gives no counterexample domain. A single phase, a higher-degree weight, or an angularly varying operator threshold can still work. The eccentric-annulus Pólya conjecture remains open. The analytic realization proof below uses the externally sourced Bessel-phase enclosure already mapped in the \hyperlink{part-5}{Part~5, large-rank report}. Its finite inputs have a fresh interval/exact-arithmetic certificate; independent review of this new combined argument is pending.
+
+\subsection{Exact finite-matrix formulation}
+Use the complete conventions and comparison of the \href{2026-10-15-eccentric-phase-comparison.tex}{phase-comparison proof}. In particular the full multiplicities are one at angular order zero and two at positive angular orders, and \[
+ C_\eta(t)=\sum_{m\in\mathbb Z}\lfloor b_m(t)+\eta\rfloor,
+ \quad B(t)=\sum_m b_m(t),
+ \quad S_n(t)=\sum_m(e^{2\pi inb_m(t)}-1).
+\] These are the continuous Bessel phases, with \texttt{b\_m(0+)=0}. Let \texttt{H(η)=C\_η(k)−C\_η(μ)} and \texttt{j=(k²−μ²)/4}. Its Fourier coefficients, after subtracting \texttt{j}, are exactly \[
+ h_0=B(k)-B(\mu)-j,\qquad
+ h_n=\frac{S_n(k)-S_n(\mu)}{2\pi in}\quad(n\ge1),
+ \qquad h_{-n}=\overline h_n.
+ \tag{3}
+\] For example, direct integration of the indicator \texttt{1\_\{η≥1−\{b\}\}} gives \texttt{(e\^{}\{2πinb\}−1)/(2πin)} for its \texttt{n}th Fourier coefficient, with the convention \texttt{∫f(η)e\^{}\{−2πinη\}dη}. Absolute angular-tail convergence justifies summation; it was proved in the large-rank report. Endpoints of floor jumps have measure zero.
+
+Let \texttt{T\_N=(h\_\{a−b\})\_\{0≤a,b≤N\}}. Fejér--Riesz factorization gives \texttt{w(η)=\textbar{}Σ\_\{a=0\}\^{}N\ c\_a\ e\^{}\{2πiaη\}\textbar{}²}, with \texttt{Σ\textbar{}c\_a\textbar{}²=1}, for every such nonnegative normalized polynomial. Consequently \[
+ \inf_{w\ge0,\ \deg w\le N,\ \int w=1}
+       \left(\int_0^1wH-j\right)=\lambda_{\min}(T_N).
+ \tag{4}
+\] The factorization here is the elementary one obtained by pairing reciprocal-conjugate roots of \texttt{z\^{}Nw(z)}; roots on the circle have even multiplicity because \texttt{w} is nonnegative. Conversely every unit vector defines an admissible weight, so (4) is an equality, not only a bound.
+
+\subsection{Fixed harmonics through degree eight}
+The stationary-window proof in the large-rank report extends, without a new asymptotic input, to any fixed positive integer \texttt{n}. For the present finite set \texttt{1≤n≤8} it gives \[
+ \begin{aligned}
+ B(t)&=t^2/4+t/2+O(t^{2/5}),\\
+ S_n(t)&=-2t+\sqrt t\sum_{\ell=1}^{\lfloor n/2\rfloor}
+ a_{n\ell}\exp i\left(L_{n\ell}t+n\pi/2+\pi/4\right)
+       +O(t^{2/5}),\\
+ L_{n\ell}&=2n\sin(\pi\ell/n),\qquad
+ a_{n\ell}=\epsilon_{n\ell}
+       \sqrt{\frac{\pi\sin(\pi\ell/n)}{n}},\\
+ \epsilon_{n\ell}&=2\quad(2\ell<n),\qquad
+ \epsilon_{n,n/2}=1\quad(n\text{ even}).
+ \end{aligned}
+ \tag{5}
+\] The constant in \texttt{O(t\^{}\{2/5\})} can be chosen uniformly for this finite set.
+
+Here are the required details of that extension. The imported FLPS phase enclosure, phase replacement and full evanescent-tail estimate are unchanged, and produce error \texttt{O\_n(t\^{}\{1/3\}(log\ t)\^{}\{2/3\})} in the exponential sum. The stationary points of \texttt{2nA\_t(u)+nπ/2} are exactly \texttt{u=t\ cos(πℓ/n)}, with derivative an integral multiple of \texttt{2π}. For fixed \texttt{n≤8} their separations, and their separations from the glancing endpoint, are positive constants times \texttt{t}. Thus windows of radius \texttt{W=t\^{}\{3/5\}} are disjoint for sufficiently large \texttt{t}. Off these windows and a glancing strip of length \texttt{t\^{}\{1/3\}}, monotone derivative estimates give \texttt{O\_n(t/W)=O\_n(t\^{}\{2/5\})}. Within a window the cubic Taylor error in the sum is \texttt{O\_n(W\^{}4/t²)}, the quadratic sum-to-integral error is \texttt{O\_n(1+W²/t)}, and the Fresnel tail costs \texttt{O\_n(t/W)}. The stationary value is \texttt{L\_\{nℓ\}t+nπ/2}, and the Fresnel factor is \texttt{e\^{}\{iπ/4\}sqrt(πt\ sin(πℓ/n)/n)}. Interior points have multiplicity two; the point \texttt{u=0} when \texttt{n} is even has one net Fresnel factor after the half-line and angular multiplicities are combined. This proves (5), including every term needed below. The zero-order endpoint correction itself is bounded.
+
+\subsection{All repetitions retained}
+The following ten base lengths suffice: \[
+ \begin{aligned}
+ \Lambda=(&2,\ 3\sqrt3,\ 4\sqrt2,\
+ 10\sin(\pi/5),\ 10\sin(2\pi/5),\\
+ &14\sin(\pi/7),\ 14\sin(2\pi/7),\ 14\sin(3\pi/7),\
+ 16\sin(\pi/8),\ 16\sin(3\pi/8)).
+ \end{aligned}
+ \tag{6}
+\] Index the bases from zero to nine. The table gives \texttt{(base\ index,\ repeat)} for the ordered terms \texttt{ℓ=1,\ldots{},floor(n/2)} in (5):
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\texttt{n} & \texttt{(b,q)} with \texttt{L\_\{nℓ\}=qΛ\_b}\tabularnewline
+\midrule
+\endhead
+2 & \texttt{(0,2)}\tabularnewline
+3 & \texttt{(1,1)}\tabularnewline
+4 & \texttt{(2,1),\ (0,4)}\tabularnewline
+5 & \texttt{(3,1),\ (4,1)}\tabularnewline
+6 & \texttt{(0,3),\ (1,2),\ (0,6)}\tabularnewline
+7 & \texttt{(5,1),\ (6,1),\ (7,1)}\tabularnewline
+8 & \texttt{(8,1),\ (2,2),\ (9,1),\ (0,8)}\tabularnewline
+\bottomrule
+\end{longtable}
+
+In particular the hexagon length six shares the base length two with all diameter repetitions; it is not treated as an independent phase. The repeated triangle and square terms are also tied exactly.
+
+For two base-phase vectors \texttt{α,β∈(R/2πZ)\^{}10}, define \[
+ \begin{aligned}
+ g_0&=\frac12,\\
+ g_n&=\frac{i}{\pi n}
+ +\frac1{2\pi in}\sum_{\ell=1}^{\lfloor n/2\rfloor}
+ a_{n\ell}e^{i(n\pi/2+\pi/4)}
+        (e^{iq\alpha_b}-e^{iq\beta_b}),\quad1\le n\le8.
+ \end{aligned}
+ \tag{7}
+\] Let \texttt{G=(g\_\{a−b\})\_\{0≤a,b≤8\}}, with negative subscripts interpreted by conjugation. Choose the exact rational radian values \[
+ \begin{aligned}
+ 1000\alpha={}&(617,729,5872,1206,3863,5154,2607,2075,2923,1998),\\
+ 1000\beta={}&(5391,3661,3310,3804,1490,3843,3315,1284,701,2766).
+ \end{aligned}
+ \tag{8}
+\] The fresh 256-bit Arb certificate proves \[
+                         G>\frac1{50}I_9.
+ \tag{9}
+\] It evaluates (7) as complex intervals and performs an interval \texttt{LDL*} factorization of \texttt{G−I/50}. All nine pivots are strictly positive; their centers, rounded here only for orientation, are \[
+ .4800,\ .2689,\ .2495,\ .2343,\ .2193,\ .2015,\ .1796,\ .1566,\ .1325.
+\] The full intervals, exact inputs and source hash are in the receipt. The ordinary floating-point minimum eigenvalue of \texttt{G} is approximately \texttt{0.0273201}; this diagnostic value is not used to infer (9).
+
+\subsection{Exact independence of the ten lengths}
+Embed all ten lengths in \texttt{Q{[}z{]}/(Φ\_1680(z))}, with \texttt{z=exp(2πi/1680)} and \texttt{deg\ Φ\_1680=384}. For even integers \texttt{c}, \[
+ c\sin(2\pi a/1680)
+ =\frac c2(z^a-z^{-a})z^{1260}.
+ \tag{10}
+\] The list of \texttt{(c,a)} after the first constant length two is \[
+ (6,280),(8,210),(10,168),(10,336),
+ (14,120),(14,240),(14,360),(16,105),(16,315).
+\] Reduce these integer polynomials modulo \texttt{Φ\_1680}. The coefficient rows numbered \[
+                    0,4,5,20,28,31,60,70,84,100
+\] form a \texttt{10×10} minor of determinant \texttt{−52684800}. The script constructs the polynomials, selects these rows by exact rational elimination, and recomputes the integer determinant. The receipt includes the complete minor. Since the cyclotomic polynomial is the minimal polynomial of \texttt{z}, this proves that the ten real numbers in (6) are linearly independent over \texttt{Q}.
+
+\subsection{Realization by actual shells and the integer rank constraint}
+The continuous linear flow \texttt{t↦tΛ\ mod\ 2π} is dense in the ten-dimensional torus. For completeness, every nontrivial character has time average zero because its frequency \texttt{q·Λ} is nonzero by the preceding independence. Approximation of continuous functions by trigonometric polynomials then gives equidistribution and density. This argument is uniform in the initial torus point, so visits to any fixed open ball are relatively dense: every real interval of some finite length meets that ball under the flow. Equivalently, compactness and a finite net of translates of a dense forward orbit give the same bounded-gap statement.
+
+Take tolerances \texttt{ε\_l↓0}, and let \texttt{L\_l} be a bound on the gaps between visits to the \texttt{ε\_l}-ball around \texttt{α−β}. Choose \texttt{k\_l→∞} with \[
+ k_l\Lambda\longrightarrow\alpha\pmod{2\pi},\qquad
+ \sqrt{k_l}>l(L_l+1).
+\] This is possible by density in every sufficiently late time interval. Relative density permits choosing \[
+ \delta_l\in[\sqrt{k_l},\sqrt{k_l}+L_l],\qquad
+ \delta_l\Lambda\longrightarrow\alpha-\beta\pmod{2\pi}.
+\] Hence \texttt{δ\_l/√k\_l→1}, and \texttt{(k\_l−δ\_l)Λ→β}. Put \[
+ j_l=\operatorname{round}\left(\frac{2k_l\delta_l-\delta_l^2}{4}\right),
+ \qquad \widehat k_l=\frac{2j_l}{\delta_l}+\frac{\delta_l}{2},
+ \qquad \widehat\mu_l=\widehat k_l-\delta_l.
+ \tag{11}
+\] Then \texttt{\textbar{}khat\_l−k\_l\textbar{}≤1/δ\_l→0}, so none of the phase limits changes, and \texttt{khat\_l²−muhat\_l²=4j\_l} exactly. Both frequencies tend to infinity, \texttt{muhat\_l/khat\_l→1}, and \texttt{j\_l∼khat\_l\^{}\{3/2\}/2}. Moreover \[
+ \frac{\delta_l(j_l+1)}{\widehat k_l}\sim\frac{\widehat k_l}{2}
+       \longrightarrow\infty,
+\] which proves \texttt{muhat\_l/khat\_l\textless{}j\_l/(j\_l+1)} eventually. Thus these shells obey the radial restriction of the original exact-rank criterion.
+
+Apply (3) and (5) to the hatted frequencies. Since \texttt{sqrt(muhat\_l)/sqrt(khat\_l)→1} and the remainder divided by \texttt{sqrt(khat\_l)} tends to zero, their degree-eight matrices satisfy \[
+                    \frac{T_8(\widehat k_l,\widehat\mu_l)}
+                              {\sqrt{\widehat k_l}}\longrightarrow G.
+ \tag{12}
+\] The constant term tends to \texttt{1/2}, and the nonoscillatory part of each positive Fourier coefficient tends to \texttt{i/(πn)}, exactly as in (7). Finite-dimensional matrix convergence, (9), and (4) now give (2). Dropping hats proves the opening claim. Bessel poles cause no exception: the phases and the Fourier coefficients are continuous through them, and the inclusive counting convention changes only measure-zero jump values in the integrals.
+
+\subsection{Diagnostics and reproduction}
+The diagnostic \texttt{toeplitz\_diagnostic.py\ -\/-samples\ 400} tests actual Bessel shells using angular phase unwrapping and a finite angular guard. The number of nonnegative minimum excesses is 15 at degree three, three at degree four, and zero at degrees eight, sixteen and thirty-two. For example, at rank \texttt{6646}, \texttt{k≈686.90917508609}, \texttt{μ≈667.2782139538596}, the optimized degree-four weighted excess is approximately \texttt{+0.262606}, although a single common phase has count \texttt{j−22}. Those finite calculations have no rigorous phase or tail certificate. They motivated but do not establish the theorem above.
+
+\texttt{polygon\_completion.py} explores the constrained polygon model. Its linearized degree-six and degree-eight outputs are diagnostics; its nonlinear degree-eight run at \texttt{s=1/√2} supplied a candidate phase pair. After rounding that pair to the exact values (8), the same pair works at \texttt{s=1}, as certified above. The nonlinear search preserves all the relations in the table. It does not itself prove torus density or Bessel-shell realization.
+
+The rigorous finite inputs are reproduced by
+
+\begingroup\small\raggedright
+\par \texttt{python3} \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-phase-critical/computations/certify_polygon_obstruction.py}
+\par\endgroup
+
+This uses Python with \texttt{python-flint}; the diagnostic scripts additionally use NumPy/SciPy. The exact/interval receipt is \href{2026-10-15-eccentric-phase-critical/computations/polygon_obstruction_certificate.json}{polygon\_obstruction\_certificate.json}. No explicitly located finite Bessel shell witnessing (2) is claimed. The existence argument is asymptotic and does not supply a frequency threshold or an effective recurrence bound.
+
+\par\smallskip\begingroup\small\raggedright
+\textbf{Status at the time.} (1)--(2) have the complete analytic proof above and certified finite inputs; independent review pending. The scalar criterion and eccentric Pólya remain \textbf{open}.
+\par \textbf{Limit.} the independent-amplitude relaxation is no longer responsible; all orbit correlations through degree eight are retained, and the certified limiting matrix exceeds \texttt{I/50}. Random degree-eight successes do not justify a universal lemma.
+\par \textbf{Evidence.} 400 actual-shell diagnostics; constrained finite-dimensional optimization; rigorous 256-bit Arb \texttt{LDL*} and exact cyclotomic rank computation. There is no finite Bessel witness or explicit recurrence threshold.
+\par \textbf{Evidence.} direct Fourier signs and normalization; all degree-eight polygon lengths/repetitions; extension of the finite stationary-window proof; integer-rank adjustment and radial admissibility; fresh interval/exact certificates. No independent review, formalization, or claim about arbitrary-degree weights.
+\par\endgroup
+
+\protect\hypertarget{p7-f-glancing-diagnostic-md}{}{}
+
+\emph{Originally \texttt{GLANCING\_DIAGNOSTIC.md} in the run folder.}
+
+\subsection{Finite-frequency transport tests and a fixed-width profile}
+Prepared 15 October 2026.
+
+The angularly varying threshold has useful finite-frequency behavior in a bounded diagnostic. This note also certifies the leading polygon amplitude of one fixed-width profile and proves the uniform harmonic bound needed to use that certificate asymptotically. \textbf{No effective frequency cutoff or all-rank theorem is obtained.}
+
+\subsubsection{1. Exact expression tested and an improved transport coefficient}
+The input is Theorem 1 of the complete \hyperlink{part-2}{Part~2, transport-threshold report}. For an even bounded sequence \texttt{h\_m} constant for sufficiently large \texttt{\textbar{}m\textbar{}}, write \texttt{F\_h(t)=D(t)+Σ\_m\ f(Y\_m(t)/J\_m(t)−h\_m)}, continuously extended at Bessel poles, where \texttt{f(u)=1/2+atan(u)/π}. At the worst admissible displacement we replace \texttt{x=kd\textless{}δ=k−μ} by \texttt{δ}, and test \[
+ F_h(k)-F_h(\mu)-j+
+ \frac{\delta^2}{4\pi}
+ \bigl(\|\Delta^2h\|_1+\|\Delta h\|_2^2\bigr),
+ \qquad j=(k^2-\mu^2)/4\in\mathbb N.
+ \tag{1}
+\] A strictly negative \textbf{certified} value would prove the desired count at that parameter pair for every eccentricity. The evaluations here are ordinary floating point, so are only diagnostics of this expression.
+
+The same proof gives the rigorously sharper expression \[
+ F_h(k)-F_h(\mu)-j+
+ \frac{\delta^2}{4\pi}
+ \left(\|\Delta^2h\|_1+
+                  \frac9{8\sqrt3}\|\Delta h\|_2^2\right).
+ \tag{2}
+\] Indeed \texttt{f\textquotesingle{}\textquotesingle{}(u)=−2u/{[}π(1+u²)²{]}}, whose absolute maximum is \texttt{9/(8√3π)}, attained at \texttt{\textbar{}u\textbar{}=1/√3}. Insert that exact maximum into the quadratic trace remainder, leaving the linear diagonal bound \texttt{\textbar{}\textbar{}f\textquotesingle{}\textbar{}\textbar{}∞=1/π} unchanged. The squared first-difference coefficient is therefore multiplied by \texttt{9/(8√3)≈0.649519}.
+
+\subsubsection{2. Stable evaluation and the bounded sample}
+We test \[
+ h_m=H\chi\left(\frac{|m|-(\mu-L)}{L}\right),\qquad
+ \chi(v)=\begin{cases}0&v\le0,\\3v^2-2v^3&0<v<1,\\1&v\ge1.
+ \end{cases}
+ \tag{3}
+\] Thus \texttt{h=H} on all shell orders \texttt{μ\textless{}m≤k}. We use \texttt{H∈\{1,1.5,2,3,4,6,10\}} and a grid of lengths comprising fixed fractions of \texttt{k} and fixed multiples of \texttt{δ}, capped at \texttt{0.95μ}. This is a bounded search within one family, not global optimization.
+
+If \texttt{J+iY=\textbar{}J+iY\textbar{}e\^{}\{iθ\}} and \texttt{b=θ/π+1/2}, the pole-safe identity is \[
+ D_m(t)+f(q_m(t)-h)
+ =b_m(t)+\frac1\pi\operatorname{atan2}
+       (-h\cos^2\theta_m(t),\,1-h\sin\theta_m(t)\cos\theta_m(t)).
+ \tag{4}
+\] For \texttt{h≥0} the \texttt{atan2} value lies in \texttt{{[}-π,0{]}}. Formula (4) follows from \texttt{atan(q−h)−atan(q)} with \texttt{q=tan\ θ}; scaling its numerator and denominator by \texttt{cos²θ} gives the displayed expression. At a Bessel pole its correction tends continuously to zero.
+
+The diagnostic reconstructs phases with \textbf{integer} winding numbers along angular order. It sums the phase \emph{differences}, rather than subtracting two traces of size \texttt{k²}. The discrete norms in (1)--(2) are computed on the complete transition with the exact even multiplicity and constant extensions; the omitted Bessel angular tail has a large guard band but is not interval-certified.
+
+Twenty-six cases were tested: \texttt{k} near \texttt{10³,10⁴,10⁵}, each with \texttt{δ/√k} near \texttt{.01,.1,.3,1/√2,1,2,4}, and five cases near \texttt{10⁶} with \texttt{.01,.1,1/√2,1,4}. The rank relation is imposed exactly in the mathematical parametrization by rounding \texttt{j} and replacing \texttt{k=2j/δ+δ/2}; its implementation uses floating arithmetic.
+
+The table shows the best tested excesses, so negative means diagnostic success. The last column restricts the original expression (1) to \texttt{L≤0.1k}.
+
+\begin{longtable}{@{}rrrrr@{}}
+\toprule
+\begin{minipage}[b]{0.17\columnwidth}\raggedleft
+Approximate \texttt{k}\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedleft
+\texttt{δ/√k}\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedleft
+(1), all tested lengths\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedleft
+(2), all tested lengths\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedleft
+(1), \texttt{L≤0.1k}\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+\texttt{1/√2}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−1.609\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−3.617\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++7.728\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++0.134\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−2.559\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++13.145\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++7.230\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++4.522\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++39.664\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++33.256\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++28.094\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++132.799\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+10,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+\texttt{1/√2}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−11.198\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−12.091\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++6.827\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+10,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−20.551\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−24.567\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++17.175\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+10,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−9.616\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−18.402\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++63.894\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+10,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++2.409\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−16.381\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++188.859\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+100,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+\texttt{1/√2}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−110.189\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−115.767\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−21.648\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+100,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−122.332\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−125.344\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−16.016\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+100,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+2\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−130.269\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−142.317\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++46.952\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+100,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−307.884\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−348.989\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
++275.060\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1,000,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+\texttt{1/√2}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−529.027\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−534.605\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−154.248\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1,000,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−571.017\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−579.384\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−207.446\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedleft
+1,000,000\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+4\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−1116.397\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−1164.592\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedleft
+−20.386\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+All sampled cases at \texttt{k≈10⁵,10⁶} pass (1). All sampled cases at \texttt{k≈10⁴} pass (2). The best profiles generally have \texttt{L≈0.6k–0.95k}; they are broader than the layer used in the asymptotic proof. At \texttt{k≈10⁶}, all five sampled cases already pass (1) with \texttt{L≤0.1k}. These observations establish neither continuum coverage nor a uniform cutoff. The smallest-width cases below the radial exclusion threshold are retained in the receipt and marked as such.
+
+At three representative cases, including \texttt{k≈10⁶,s=1/√2}, (4) was cross-checked against a separate disk-count-plus-arctangent evaluation. The discrepancies were below \texttt{2.6×10\ensuremath{^{\mathrm{-8}}}}; this checks normalization and numerical cancellation, not special-function accuracy or tail rigor. The receipts preserve every profile tested and its separate phase and transport contributions.
+
+\subsubsection{3. A fixed profile with a small complete polygon amplitude}
+For an analytically controlled family set \texttt{H=3}, \texttt{L=αk} with \texttt{α=3/10}, and retain (3). Assume \texttt{s=δ/√k} remains in a fixed compact positive interval. The limiting profile on the scaled angular variable \texttt{u=m/k} is \[
+ h_*(u)=3\chi\left(\frac{u-7/10}{3/10}\right),\qquad
+ z(h)=\frac{h}{h+2i},\qquad R=\frac3{\sqrt{13}}.
+\] At each fixed polygon stationary point \texttt{u=cos(πℓ/n)}, the trace amplitude acquires the factor \texttt{overline\{z(h\_*(u))\}\^{}n}. Consequently the absolute sum of its leading oscillatory coefficients is \[
+ P=\sum_{n=2}^\infty\frac1{\pi n}
+ \sum_{\ell=1}^{\lfloor n/2\rfloor}
+ \epsilon_{n\ell}\sqrt{\frac{\pi\sin(\pi\ell/n)}n}
+ \left|z\left(h_*(\cos(\pi\ell/n))\right)\right|^n,
+ \tag{5}
+\] where \texttt{ε=2} at interior stationary points and \texttt{ε=1} at the diameter endpoint. Low-order stationary points outside the support vanish exactly. The same angular multiplicities as in the scalar report are retained.
+
+The fresh 256-bit Arb certificate evaluates all terms through \texttt{n=128}. For the complete tail, use \texttt{\textbar{}z\textbar{}≤R}, \texttt{sin≤1}, and at most \texttt{n/2} stationary points: \[
+ \sum_{n>N}\frac1{\pi n}\sum_\ell
+ \epsilon_{n\ell}\sqrt{\frac{\pi\sin(\pi\ell/n)}n}R^n
+ \le \frac{R^{N+1}}{(1-R)\sqrt{\pi(N+1)}}.
+ \tag{6}
+\] At \texttt{N=128} this upper bound is less than \texttt{1.48×10\ensuremath{^{\mathrm{-11}}}}. The certificate proves \[
+ P<\frac3{100},\qquad
+ c:=\frac2\pi\arctan\frac32-\frac12>\frac3{25},\qquad
+ \frac{2P}{c}<\frac12.
+ \tag{7}
+\] Numerically \texttt{P≈0.0297855283} and \texttt{2P/c\textless{}0.474043069}. These certified leading constants are distinct from an effective finite-frequency remainder bound.
+
+\subsubsection{4. Uniform high-harmonic control}
+Here are details permitting the infinite-harmonic limit in (5). They also identify the estimates to make effective next. Let \[
+ A_t(u)=\sqrt{t^2-u^2}-u\arccos(u/t),\qquad
+ \phi_n(u)=2nA_t(u)+n\pi/2.
+\] For every integer \texttt{n≥1}, every \texttt{t≥2}, and every subinterval of \texttt{{[}0,t{]}}, the unweighted angular exponential sum obeys \[
+ \left|\sum_m e^{i\phi_n(m)}\right|
+ \le C\left(\sqrt{nt}+\sqrt{t/n}+1\right),
+ \tag{8}
+\] with an absolute constant independent of \texttt{n,t} and the subinterval.
+
+To prove (8), put \texttt{v=t−u} and partition \texttt{1≤v≤t} into dyadic strips \texttt{S≤v≤2S}, cutting at the chosen subinterval endpoints. On each strip, \[
+ \phi_n''(u)=\frac{2n}{\sqrt{(t-u)(t+u)}}
+ \asymp \frac{n}{\sqrt{tS}}=:\lambda,
+\] with absolute comparability constants. The elementary second-derivative sum estimate gives \[
+ C(S\sqrt\lambda+\lambda^{-1/2})
+ =C\left(\sqrt n\,t^{-1/4}S^{3/4}
+          +n^{-1/2}t^{1/4}S^{1/4}\right).
+\] Summing the geometric powers over strips yields the two terms in (8). The final \texttt{0≤v\textless{}1} strip contains at most two integer orders and costs a constant.
+
+For clarity, the second-derivative estimate used here follows from the same elementary first-derivative estimate used in the preceding phase reports. If \texttt{λ≤φ\textquotesingle{}\textquotesingle{}≤C₀λ} and \texttt{0\textless{}λ≤1}, remove the intervals where \texttt{φ\textquotesingle{}} is within \texttt{sqrt(λ)} of \texttt{2πZ}, together with the unit cells meeting their endpoints. There are \texttt{O(λS+1)} such intervals, each of length \texttt{O(λ\^{}\{-1/2\})}. Their total lattice cost is \texttt{O(S\ sqrt(λ)+λ\^{}\{-1/2\})}. On each complementary interval, monotonicity and distance at least \texttt{sqrt(λ)} from \texttt{2πZ} give a first-derivative bound \texttt{O(λ\^{}\{-1/2\})}; the same interval count gives the asserted total. For \texttt{λ\textgreater{}1}, the trivial bound is already sufficient. This proof includes partial strips and therefore bounds every partial angular sum.
+
+For the amplitude \[
+ a_{n,m}=\frac{\overline{z(h_m)}^n}{\pi n},
+\] monotonicity of \texttt{h\_m} on positive orders gives the stronger variation bound \[
+ \|a_n\|_\infty+\operatorname{Var}(a_n)
+ \le C\frac{R^n}{n}.
+ \tag{9}
+\] Indeed, for \texttt{0≤h≤3}, \[
+ \frac{|z'(h)|}{(d/dh)|z(h)|}
+       =\frac{\sqrt{h^2+4}}2\le\frac{\sqrt{13}}2.
+\] Integrating \texttt{n\textbar{}z\textbar{}\^{}\{n−1\}\textbar{}z\textquotesingle{}\textbar{}} therefore bounds \texttt{Var(z\^{}n)} by \texttt{(sqrt13/2)R\^{}n}. Summation by parts in (8) now yields \[
+ \left|\sum_m a_{n,m}e^{i\phi_n(m)}\right|
+ \le C\sqrt t\,\frac{R^n}{\sqrt n}.
+ \tag{10}
+\] All constants are independent of the taper width and of \texttt{k,μ,n,t} for this bounded-height monotone family. The right side is summable in \texttt{n} after division by \texttt{sqrt\ t}.
+
+For each fixed \texttt{n}, the stationary-window proof already given in the scalar report applies with the amplitude \texttt{a\_n}. Its derivative is \texttt{O\_n(k\ensuremath{^{\mathrm{-1}}})} for the fixed-width profile. Freezing the amplitude inside a window of size \texttt{k\^{}\{3/5\}} therefore costs at most \texttt{O\_n(k\^{}\{1/5\})}, below the existing \texttt{O\_n(k\^{}\{2/5\})} phase error. The scaled stationary amplitudes converge to those in (5), uniformly when \texttt{δ/√k} lies in a fixed compact interval. Bound (10) permits dominated convergence across every harmonic. The inherited total Bessel-phase and evanescent-tail error is \texttt{O(k\^{}\{1/3\}(log\ k)\^{}\{2/3\})=o(√k)} because the Poisson densities for \texttt{0≤h≤3} are uniformly bounded.
+
+This proves, uniformly for such \texttt{s}, \[
+ F_h(k)-F_h(\mu)-j
+ \le-c\delta+2P\sqrt k+o(\sqrt k).
+ \tag{11}
+\] The common profile is used at both endpoints. Its nonoscillatory contributions cancel on all inner orders, and \texttt{h=3} throughout \texttt{μ\textless{}m≤k}; hence its exact linear coefficient is \texttt{−cδ}, independently of the width of the transition. Changes in the scaled profile by \texttt{O(δ/k)} do not change the limiting amplitude series, by the same fixed-harmonic convergence and summable bound.
+
+For (3) at \texttt{H=3,L=3k/10}, the original transport cost is at most \[
+ \frac{\delta^2}{4\pi L}\left(18+\frac{108}{5}\right)
+       =\frac{33}{\pi}\frac{\delta^2}{k}.
+ \tag{12}
+\] It is bounded on \texttt{1/2≤δ/√k≤4}. Equations (7), (11), and (12) therefore yield a negative upper bound for all sufficiently large \texttt{k}, uniformly on that entire interval. This is an alternative eventual bridge using a fixed angular width. It is not new physical coverage beyond the previously proved cube-root theorem; its value is the explicitly certified coefficient margin and bounded transport cost, which remove the artificial shrinking-width/logarithmic transport constants from a proposed effective proof.
+
+The first quantitative obligation is now specific: bound the normalized remainder in (11) below \texttt{c/2−2P}, while retaining (12). The proof of (10) supplies a uniform explicit exponential tail once its elementary constant is tracked; a finite set of harmonics then needs explicit stationary-window errors and the existing Bessel-phase remainder. No numerical value of the resulting onset frequency has been derived.
+
+\subsubsection{5. Bounded audit and reproduction}
+The complete transport-threshold source was read. The independent bounded check here covers Sections 4--7: Cauchy/Poisson Fourier signs, mean and normalization; uniform phase replacement and angular tails; the derivative bounds and amplitude variation; shell cancellation; and overlap with the preceding \texttt{δ≥4√k} theorem. No unsupported implication was found in that scope. The endpoint wording was corrected in its owning source to keep the \textbf{target profile fixed} during right limits; that correction was read and checked. This note does not claim an independent audit of the operator comparison and trace remainder.
+
+Reproduction:
+
+\begingroup\small\raggedright
+\par \texttt{python3} \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-phase-critical/computations/glancing_threshold_diagnostic.py} \nolinkurl{--large}
+\par \texttt{python3} \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-phase-critical/computations/glancing_threshold_diagnostic.py} \nolinkurl{--crosscheck}
+\par \texttt{python3} \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-phase-critical/computations/certify_broad_profile_amplitude.py}
+\par\endgroup
+
+The former needs NumPy/SciPy; the latter needs \texttt{python-flint}. The finite-frequency data are in \href{2026-10-15-eccentric-phase-critical/computations/glancing_threshold_diagnostic.json}{glancing\_threshold\_diagnostic.json}, the formula cross-check in \href{2026-10-15-eccentric-phase-critical/computations/glancing_formula_crosscheck.json}{glancing\_formula\_crosscheck.json}, and the rigorous amplitude receipt in \href{2026-10-15-eccentric-phase-critical/computations/broad_profile_amplitude_certificate.json}{broad\_profile\_amplitude\_certificate.json}.
+
+\par\smallskip\begingroup\small\raggedright
+\textbf{Status at the time.} finite-frequency values are \textbf{diagnostic}; coefficient refinement (2), complete leading-amplitude certificate (7), and analytic uniform-harmonic bounds (8)--(11) are proved as written, with independent review of the new fixed-width argument pending. A finite onset and full eccentric Pólya remain \textbf{open}.
+\par \textbf{Limit.} no domain counterexample or optimized-profile impossibility is asserted. Narrow fixed-fraction tapers perform poorly at some moderate frequencies because the transport penalty dominates; this is a limitation of the tested parameters and bound.
+\par \textbf{Evidence.} 26 shell locations with a finite profile grid; three independent-formula numerical cross-checks; interval leading-amplitude certificate with complete harmonic tail. No certified continuum sweep or finite Bessel remainder bound.
+\par \textbf{Evidence.} complete discrete transition norms, continuous-phase normalization, exact \texttt{f\textquotesingle{}\textquotesingle{}} maximum, bounded source audit, dyadic harmonic estimates and certified amplitude series; no independent full operator audit in this note.
+\par\endgroup
+\par\clearpage\endgroup
+\end{document}

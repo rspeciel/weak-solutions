@@ -1,0 +1,1745 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15
+% Merged from: 2026-11-19-linear-spectral-packing.tex, 2026-11-19-optimal-angular-fold.tex, 2026-11-19-almost-disjoint-spectral-packing.tex, 2026-11-19-intersection-spectrum.tex, 2026-11-19-sharp-count-small-overlaps.tex, 2026-11-20-seven-color-dirichlet-counts.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{partAtheorem}{Theorem}
+\newtheorem{partAlemma}[partAtheorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{partBtheorem}{Theorem}
+\newtheorem{partBlemma}[partBtheorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{partCtheorem}{Theorem}
+\newtheorem{partClemma}[partCtheorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{partDtheorem}{Theorem}
+\newtheorem{partDlemma}[partDtheorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{partEtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partFtheorem}{Theorem}
+\newtheorem{partFproposition}[partFtheorem]{Proposition}
+\newtheorem{partFcorollary}[partFtheorem]{Corollary}
+\begin{document}
+\section*{Packing and overlap costs}
+Start with the linear overlap estimate. The earlier logarithmic bound supplies the odd-map construction, and the intersection bound uses a different spectral input. A linear error with a nonsharp coefficient still leaves the area conjecture open.
+
+\textbf{Reading guide.} Each part uses its own notation and numbering. Checks refer to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{Linear area cost for Dirichlet spectral packing}
+\item \hyperlink{part-2}{An optimal angular fold for packing two real Dirichlet spaces}
+\item \hyperlink{part-3}{Dirichlet spectral packing with a small overlap in area}
+\item \hyperlink{part-4}{The spectrum of the intersection in Dirichlet packing}
+\item \hyperlink{part-5}{A sharp Dirichlet count with a positive overlap}
+\item \hyperlink{part-6}{Seven colors and Dirichlet counting on overlapping sets}
+\end{enumerate}
+
+% ==== Part 1: 2026-11-19-linear-spectral-packing.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\N}{\mathcal N}
+\hypertarget{part-1}{}
+\section*{1\quad Linear area cost for Dirichlet spectral packing}
+{\small\textit{2026-11-19}}\par
+
+Let $X=\mathbb R^2/\Lambda$ be a flat torus of area $V$. Suppose
+the bounded open planar sets $D_1,D_2$ project separately
+injectively to $X$ after individual translations. Write $B$ for
+the intersection of their projected images and $b=|B|$. Use
+Friedrichs Dirichlet counts, including the testing energy and all
+multiplicities. Empty sets and disconnected sets are allowed.
+
+\begin{partAtheorem}\label{p1-main}
+At every $E>0$,
+\[
+ N_{D_1}(E)+N_{D_2}(E)
+ \le \frac{E}{4\pi}\left[
+ V+\left(54+\frac{126}{5}\operatorname{arcosh}8\right)b\right]
+ \le \frac{E}{4\pi}(V+124b).
+\]
+The same absolute constant applies to every full planar lattice,
+every absolute overlap area and every overlap fraction.
+\end{partAtheorem}
+
+The proof uses the odd-map comparison from the
+\hyperlink{part-3}{Part~3, almost-disjoint
+packing theorem}. The \href{2026-12-15-green-function-tests.tex}
+{Part~3, signed shell estimate} gives a different argument on square periods.
+Here the propagation in one momentum coordinate is retained exactly.
+
+\section{A matrix-valued pole identity}
+For a self-adjoint operator $T$, let $n_{>t}(T)$ and $n_{\ge t}(T)$
+denote the dimensions above the indicated thresholds.
+\begin{partAlemma}\label{p1-boole}
+For finite Hermitian matrices $A_j\ge0$ and real $a_j$, put
+$T(x)=\sum_j A_j/(x-a_j)$ away from its poles. For $t>0$ and
+either choice of sign,
+\[
+    \int_{\mathbb R} n_{>t}(\pm T(x))\dd x=t^{-1}\sum_j\tr A_j .
+\]
+\end{partAlemma}
+\begin{proof}
+Let $D$ act by $a_j I$ on the $j$th observation space of a finite
+direct sum and let $Wv=(A_j^{1/2}v)_j$. Thus
+$T(x)=W^*(x-D)^{-1}W$. Complete the square in the block matrix
+with diagonal entries $x-D$, $tI$ and off-diagonal entries $W,W^*$.
+Taking first one and then the other Schur complement gives
+\[
+ n_{>t}(T(x))=
+ n_-(x-D-t^{-1}WW^*)-n_-(x-D)
+\]
+outside the poles. Integrating the difference of the two eigenvalue
+step functions gives $\tr(t^{-1}WW^*)$. For the negative sign replace
+$x$ by $-x$ and every pole by its negative. The proof works also
+for finite-rank positive residues in a Hilbert space by restricting
+to the finite span of their ranges.
+\end{proof}
+
+Rotate the reciprocal lattice (with the $2\pi$ convention) and use
+a basis $(q_x,0),(\sigma,q_y)$ with $q_x,q_y>0$.
+Then $Vq_xq_y=4\pi^2$. A fundamental set for the twists is
+$[0,q_x)\times[0,q_y)$: first reduce the vertical coordinate,
+which shifts the horizontal one, then reduce the horizontal
+coordinate. Haar measure there is $\dd x\,\dd y/(q_xq_y)$.
+In periodic gauge write $e_{nm}$ for the normalized untwisted
+plane wave labeled by $(nq_x+m\sigma,mq_y)$. Its modulus is
+$V^{-1/2}$. The twisted momenta are
+\[
+                 p=(nq_x+m\sigma+x,mq_y+y).
+\]
+Changing $x$ by $q_x$ conjugates the row sums below by a shift of
+horizontal Fourier indices, multiplication by a periodic plane
+wave. This commutes with restriction to $B$.
+
+\section{The two propagating poles}
+First take energy one. The following calculation allows $B$ to be
+any measurable subset of $X$. Let $\alpha=3/4$ and set
+\[
+ v(p)=(i\sqrt\alpha\,p_x,i\sqrt\alpha\,p_y,1)^{\mathsf T},
+ \qquad P(p)=v(p)v(p)^* .
+\]
+We shall compress the Fourier multiplier $P(p)/(|p|^2-1)$ to
+$L^2(B;\mathbb C^3)$ by zero extension and restriction. Twists
+with a free pole $|p|=1$ and vertical tangencies $|y+mq_y|=1$
+form a null set and can be omitted in averages.
+
+Fix a nontangent $y$ and consider the finitely many rows
+$z_m=y+mq_y$ with $|z_m|<1$; let $a_m=\sqrt{1-z_m^2}$. In each
+such row, with $s=nq_x+m\sigma+x$, polynomial division gives
+\begin{equation}
+ \frac{P(s,z_m)}{s^2-a_m^2}
+ =\operatorname{diag}(\alpha,0,0)
+ +\frac{P(a_m,z_m)}{2a_m(s-a_m)}
+ -\frac{P(-a_m,z_m)}{2a_m(s+a_m)} .                          \label{p1-rows}
+\end{equation}
+The two pole groups after compression are written $T_+(x)-T_-(x)$.
+Within each group the residues are positive. For the term with
+indices $n,m$ the residue is the outer product of
+$\mathbf1_B e_{nm}v(\pm a_m,z_m)$ with itself, divided by $2a_m$.
+Its trace is $(b/V)(1+\alpha)/(2a_m)$.
+
+For each fixed such $y$, for $\varepsilon=\pm1$, and for either
+group $T$, the one-sided distribution is exact:
+\begin{equation}
+ \frac1{q_x}\int_0^{q_x} n_{\ge t}(\varepsilon T(x))\dd x
+ = \frac{b(1+\alpha)}{2Vq_x t}
+                         \sum_{|z_m|<1}a_m^{-1}.                \label{p1-xrow}
+\end{equation}
+Indeed each group is compact away from its poles: before compression
+it is Fourier diagonal with finitely many rows and entries tending
+to zero as $|n|\to\infty$. Truncate to $|n|\le M$ and apply
+Lemma \ref{p1-boole} on the full real $x$ line. For translation
+comparison use $|x|\le(1-\delta)Mq_x$, for fixed $0<\delta<1$.
+Here the omitted uncompressed multiplier has norm tending to zero
+uniformly, since its denominator has magnitude at least
+$\delta Mq_x-\max_{|z_m|<1}|m\sigma|-1$ before the fixed factor
+$2a_m$. The finitely many rows have positive minimum $a_m$ for
+this $y$; no minimum uniform in $y$ is needed. Compression is a
+contraction. Thus for any $0<t'<t$, the inclusive count on the
+left over this growing interval is bounded by the truncated
+strict count at $t'$ for all large $M$. The latter integral on the
+whole line is
+\[
+ \frac{(2M+1)b(1+\alpha)}{2Vt'}\sum_{|z_m|<1}a_m^{-1}.
+\]
+The untruncated counts are $q_x$-periodic by the unitary shift.
+Count the full periods contained in the interval, let $M\to\infty$,
+then let $\delta\downarrow0$ and $t'\uparrow t$. This proves the
+upper bound in \eqref{p1-xrow}, including the inclusive endpoint.
+
+For the reverse bound choose $t'>t$. The finite-section
+factorization $W^*(x-D)^{-1}W$ in Lemma \ref{p1-boole} may use a
+single scalar slot for each rank-one residue. By orthogonality
+of the uncompressed plane waves,
+$\|W\|^2\le\max_{|z_m|<1}(1+\alpha)/(2a_m)$, uniformly in $M$.
+Finite-dimensional min--max in the same Schur complement shows
+that $n_{>t'}(\varepsilon T_M(x))$ is no larger than the number
+of poles within $\|W\|^2/t'$ of $x$: each ordered eigenvalue of
+$D$ moves by at most that distance after the perturbation.
+There are finitely many $q_x$-spaced rows, so this number is
+bounded independently of $M,x$ for the fixed $y,t'$. The count
+also vanishes past $|x|>Mq_x+C_{y,t'}$. Therefore the integral
+outside the central interval is $O_{y,t'}(\delta Mq_x+1)$.
+On that interval the strict untruncated count at $t$ dominates
+the truncated count at $t'$ for large $M$. Divide the Boole
+integral less the edge error by $2(1-\delta)Mq_x$ and pass to
+the limits $M\to\infty$, $\delta\downarrow0$, $t'\downarrow t$.
+Period averaging is legitimate by the finite upper bound just
+proved. This gives the same lower bound for the strict count,
+so either endpoint convention gives equality. When there are no
+propagating rows both sides vanish.
+
+Haar averaging in $y$ unfolds the sum in \eqref{p1-xrow} to
+$q_y^{-1}\int_{-1}^1(1-z^2)^{-1/2}\dd z=\pi/q_y$. Thus
+\begin{equation}
+ 4\pi\,\mathbb E_{x,y} n_{\ge t}(\varepsilon T)
+       = \frac{1+\alpha}{2t}\,b=\frac{7}{8t}\,b .               \label{p1-boolemean}
+\end{equation}
+The integrable tangencies are the reason the estimate works
+uniformly in the lattice shape.
+
+\section{The remaining rows and the ambient index}
+Set $\lambda=|p|^2$. On rows $|p_y|>1$ the symbol is positive.
+For $\lambda\ge64$ keep it in a baseline multiplier; its norm
+$(\alpha\lambda+1)/(\lambda-1)$ is at most $7/9$. For $\lambda<64$
+put $\alpha P(p)/|v(p)|^2$ in the baseline and let $R$ be the
+compression of the remaining positive symbol on these rows and
+modes. Its trace on each momentum is $(1+\alpha)/(\lambda-1)$
+before restriction. Include the constant matrix from
+\eqref{p1-rows} on the disjoint propagating rows in the same baseline.
+Consequently the norm of the whole compressed baseline is at most
+$7/9$. Unfolding the positive remainder gives
+\[
+ 4\pi\,\mathbb E\,\tr R
+ \le \frac{b(1+\alpha)}{\pi}
+        \int_{1<|z|<8}\int_{\mathbb R}
+              \frac{\dd s\,\dd z}{s^2+z^2-1}
+ =2(1+\alpha)b\operatorname{arcosh}8 .
+\]
+The factors here use $\mathbb E\sum_{n,m} f(p)
+=V(2\pi)^{-2}\int_{\mathbb R^2}f$ and
+$\|\mathbf1_B e_{nm}\|^2=b/V$.
+
+Write $S$ for the complete compressed signed multiplier.
+On the common complements of the spectral spaces of $T_+$,
+$-T_-$ through the \emph{upper} threshold $1/24$ (that is,
+eigenvalues $\ge1/24$), and of $R$ at $\ge5/36$, the sum has
+form strictly less than one on every unit vector. Indeed
+$2/24+5/36=2/9$. The codimension estimate, \eqref{p1-boolemean}
+and the trace bound imply
+\begin{equation}
+ 4\pi\,\mathbb E n_{\ge1}(S)
+ \le \left(42+\frac{126}{5}\operatorname{arcosh}8\right)b.      \label{p1-ambientcost}
+\end{equation}
+All three nonbaseline groups are compact in each nonresonant
+fiber. No assertion about compactness of the order-zero baseline is
+required.
+
+Put $c=1-\alpha\mathbf1_B$ and $\mu=1+\mathbf1_B$. Denote by
+$\N_{c,\mu}(1)$ the twist-averaged inclusive generalized count
+for the forms $\int c|\nabla_\theta u|^2$, $\int\mu|u|^2$ on $X$.
+On a nonresonant fiber put $A_0=H_\theta-1$,
+$Ju=\mathbf1_B(\sqrt\alpha\,\nabla_\theta u,u)$.
+The shifted medium form is $A_0-J^*J$. Its excess nonpositive
+dimension above the free negative dimension equals $n_{\ge1}(S)$.
+Indeed $z=|A_0|^{1/2}u$ identifies the form space continuously
+and invertibly with $L^2(X)$ and $C=J|A_0|^{-1/2}$ is bounded.
+For $G=\operatorname{sgn}A_0$, completing the square in each
+variable of
+\[
+ \langle Gz,z\rangle+2\Re\langle Cz,w\rangle+\|w\|^2
+\]
+gives congruences with $(G-C^*C)\oplus I$ and
+$G\oplus(I-CGC^*)$, where $CGC^*=S$. These nonpositive
+dimensions are finite by uniform ellipticity and compact embedding
+for the original medium, or by the preceding baseline split.
+Unfold the free count to $V/(4\pi)$. Therefore
+\[
+ 4\pi\N_{c,\mu}(1)\le
+ V+\left(42+\tfrac{126}{5}\operatorname{arcosh}8\right)b .
+\]
+
+\section{The two planar counts}
+For clarity we recall the nonlinear comparison and the passage to
+twist averages. On a compact supertorus with open sets $O_1,O_2$,
+use real Dirichlet trial functions $u,v$, extended by zero. Put
+$B'=O_1\cap O_2$, $W=u+v$ and
+\[
+ Z=\min(u_+,v_-)-\min(u_-,v_+)\in H^1_0(B').
+\]
+Strong $H^1$ continuity of positive parts follows from the gradient
+chain rule and vanishing gradient on the zero set. Approximation
+of each input by compactly supported smooth functions proves the
+membership assertion for $Z$ even on rough open sets. The map is
+odd and continuous. With $c,\mu$ formed from $B'$ as above,
+\[
+ \int\mu W^2+3\|Z\|^2\ge\|u\|^2+\|v\|^2,\qquad
+ \int c|\nabla W|^2+\tfrac12\|\nabla Z\|^2
+            \le\|\nabla u\|^2+\|\nabla v\|^2 .
+\]
+Off $B'$ these follow by disjointness. Within the overlap opposite
+magnitudes $a\ge s\ge0$ have mass excess $(a-2s)^2$, and equal
+signs give the mass inequality directly. For energy use
+$|\nabla W|^2\le2(|\nabla u|^2+|\nabla v|^2)$ and
+$|\nabla Z|^2\le|\nabla u|^2+|\nabla v|^2$ a.e., with equal
+gradients on ties of the functions whose minimum is taken.
+On the unit sphere of the direct sum of the two real low spectral
+spaces through one, the pair of low projections of $W$ through one
+in the medium and of $Z$ through six in $B'$ cannot vanish. If
+both vanished, the strictly higher Rayleigh quotients would
+contradict the two displayed inequalities. Borsuk--Ulam gives
+\[
+       N_{O_1}(1)+N_{O_2}(1)\le N_{c,\mu}(1)+N_{B'}(6).
+\]
+The zero-dimensional case is automatic.
+
+Take the $j$ by $j$ supertorus of the original period and lift the
+two sets to it. Injective Euclidean projection gives $j^2$ disjoint
+open copies of each set; the Dirichlet counts are additive by the
+form core. The medium count divided by $j^2$ is a uniform-grid
+average of single-cell twisted counts by finite Fourier
+decomposition. Their limsup is at most the Haar average: the
+inclusive count is bounded and upper semicontinuous, by compact
+resolvent, continuous twist dependence of the forms in periodic
+gauge, and uniform ellipticity. Apply weak convergence of the
+grid probabilities. This step requires no rule about coincidences
+of the perturbed eigenvalues with the threshold.
+
+For $n=N_{B'}(6)$, sum the squared Fourier coefficients of these
+$n$ orthonormal eigenfunctions at each supertorus frequency $\zeta$,
+obtaining $p_\zeta\le b/V$ by Bessel after restriction.
+Their total mass is $n$ and their total energy is at most $6n$,
+so $6n\le(b/V)\sum_\zeta(12-|\zeta|^2)_+$. The reciprocal-lattice
+Riemann sum gives $\limsup_j 4\pi n/j^2\le12b$.
+Combine with \eqref{p1-ambientcost} and the free term. Finally dilate
+physical lengths by $\sqrt E$, so the testing energy becomes one
+and the two areas become $EV,Eb$. This proves Theorem \ref{p1-main}
+also for $b=0$ and $b=V$. The numerical simplification uses
+$\operatorname{arcosh}8=\log(8+\sqrt{63})<\log16<25/9$.
+At $E=0$ both bounded Euclidean Dirichlet counts vanish.
+
+\section{Bounded multiplicity}
+For any finite number of separately injective open sets put
+$B=\{\sum_i\mathbf1_{D_i}\ge2\}$ and assume
+$\sum_i\mathbf1_{D_i}\le M$ almost everywhere, $M\ge2$. The
+vector odd-map comparison of the cited almost-disjoint packing
+theorem, in its section on bounded multiplicity, gives
+\[
+ \frac{4\pi}{E}\sum_i N_{D_i}(E)\le V+C M^2 |B| .
+\]
+Here are the changes to its ambient estimate. It uses the same
+mass $1+\mathbf1_B$ and gradient coefficient $1-\alpha\mathbf1_B$
+with $\alpha=1-1/(2M)$. All pole formulas above hold with this
+$\alpha$; use the first expression of \eqref{p1-boolemean}. Keep the
+full evanescent symbol in the baseline at $\lambda\ge1+8M$,
+of norm at most $1-1/(4M)$; below that threshold split off its
+$\alpha$-projection as before. The remaining normalized positive
+trace is at most $2(1+\alpha)|B|\operatorname{arcosh}\sqrt{1+8M}$.
+Assign threshold $1/(12M)$ to each of the three groups. The ambient
+correction is $O(M\log(2M))|B|$. The auxiliary Dirichlet corrections
+in the cited vector comparison cost at most
+$8(1+\sqrt M)^2\int_B\sum_i\mathbf1_{D_i}\le C M^2 |B|$
+in the same normalization, proving the assertion.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} The two-domain and bounded-multiplicity bounds are proved.
+\par\textbf{Limit.} Taking
+absolute values of each reciprocal pole before averaging produces
+a logarithmic divergence. The linear bound uses sign and averages
+the noncommuting residue matrices together within each pole group.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-11-19-optimal-angular-fold.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf1}
+\hypertarget{part-2}{}
+\section*{2\quad An optimal angular fold for packing two real Dirichlet spaces}
+{\small\textit{2026-11-19}}\par
+
+Two bounded open planar sets $D_1,D_2$ project injectively, after
+translations, into a common flat lattice torus of area $V$. Their
+projected overlap $B$ has area $b$. The counts below are inclusive,
+with multiplicities, and the original domains carry the Euclidean
+Friedrichs Dirichlet condition. The
+\hyperlink{part-1}{Part~1, signed row estimate}
+gives a uniform linear cost for this overlap. We improve the constant
+and determine the exact obstruction to reaching the sharp area cost
+by separate scalar counts after a pointwise change of dependent variables.
+
+\section{Folding the values of two trial functions}
+For real $u,v$ with $u+iv=r e^{it}$ put
+\[
+ W+iZ=r e^{i\phi(t)},\qquad
+ \phi(t)=
+ \begin{cases}0&0\le t\le\pi/2,\\
+ 2t-\pi&\pi/2\le t\le\pi,\end{cases}
+ \qquad \phi(t+\pi)=\phi(t)+\pi .
+\]
+Set both outputs to zero at the origin. This is an odd,
+norm-preserving map. It sends either coordinate axis to the real
+axis with its original sign. Its Lipschitz constant is two: on
+each quadrant the radial stretch is one and the tangential stretch
+is $|\phi'|\le2$, in perpendicular output directions. Integrating
+on segments across the finitely many quadrant boundaries proves the
+global bound. For $u\in H^1_0(D_1)$, $v\in H^1_0(D_2)$ extended
+by zero, $Z$ belongs to $H^1_0(B)$ on any real supercell, with
+$B$ now periodically repeated. Indeed on compactly supported
+smooth approximants it vanishes off the intersection of the
+compact supports and has compact support in the open overlap.
+The Lipschitz bound gives uniform $H^1$ control and strong $L^2$
+convergence, so weak $H^1$ closure proves the assertion.
+The same chain rule, and vanishing of weak gradients on zero sets,
+give
+\[
+ W^2+Z^2=u^2+v^2,\qquad
+ \int (1-\tfrac34\1_B)|\nabla W|^2+\tfrac14\int|\nabla Z|^2
+ \le\int(|\nabla u|^2+|\nabla v|^2).
+\]
+On the complement of $B$ the first channel agrees with the unique
+nonzero input whenever one is present.
+
+By the odd map theorem (Borsuk--Ulam) applied to the real joint
+low spectral sphere, the sum of the original counts on the
+supercell is at most $N_{c,1}(E)+N_B(4E)$ with
+$c=1-3\1_B/4$. Indeed the two projections of $W,Z$ onto the
+indicated low spaces cannot both vanish: the exact mass identity
+and energy inequality would give a strictly larger Rayleigh
+quotient than allowed. These projections are continuous in $L^2$.
+The supercell argument and the elementary upper estimate
+$8b E/(4\pi)$ per period for $N_B(4E)$ follow as in the
+\hyperlink{part-3}{Part~3, nonlinear
+packing theorem}. Here the last assertion is in the limsup over
+growing supercells.
+
+\begin{partBtheorem}
+At every $E>0$, for every lattice and every such pair,
+\[
+     \frac{4\pi}{E}\big(N_{D_1}(E)+N_{D_2}(E)\big)
+        \le V+52b .
+\]
+\end{partBtheorem}
+\begin{proof}
+Scale to energy one. We give the constants using the proved
+one-sided pole-count formula in the
+\hyperlink{part-1}{Part~1, linear packing theorem}.
+For the medium $c$ above the observation multiplier is
+$v(p)=i\sqrt\gamma\,p$, $\gamma=3/4$.
+The averaged surplus count of the medium over the free operator is
+bounded by the count above or at one of the restriction to $B$ of
+the signed symbol $vv^*/(|p|^2-1)$, by completing the free and
+observation-space squares. Free threshold fibers have Haar
+measure zero. The two propagating partial fractions of this
+matrix symbol, in a reciprocal coordinate $p_x$ at fixed
+$|p_y|<1$, have traces of the absolute residues
+$\gamma/(2\sqrt{1-p_y^2})$. The row formula gives, after
+multiplication by $4\pi$, cost $\gamma b/(2t)$ for the relevant
+one-sided count at threshold $t$ in each of the two families.
+Their constant symbol is $\gamma e_1e_1^*$.
+
+On $1<|p_y|<5$, split the positive symbol as
+$\gamma P_p+\gamma P_p/(|p|^2-1)$, where $P_p$ is the projection
+onto the span of $p$. For $|p_y|\ge5$ keep it whole; its norm is
+at most $(3/4)25/24=25/32$. The propagating constant, intermediate
+projection and large-$|p_y|$ piece are supported on disjoint
+momentum sectors before restriction, so their joint baseline has
+norm at most $25/32$. The normalized positive trace of the remaining
+intermediate term is $2\gamma b\,\operatorname{arcosh}(5)$: integrate
+$(p_x^2+p_y^2-1)^{-1}$ in $p_x$ to get $\pi/\sqrt{p_y^2-1}$,
+then integrate over the stated transverse band. Give each
+propagating term threshold $t=7/160$ and the positive intermediate
+term threshold $u=21/160$. Their sum $2t+u$ is precisely $7/32$.
+The one-sided index bound and the auxiliary count give an excess
+in area units bounded by
+\[
+ b\left(8+\frac{120+80\operatorname{arcosh}(5)}7\right)<52b .
+\]
+Here $\operatorname{arcosh}(5)<7/3$, for example by the power series
+for $\cosh(7/3)$. The zero-overlap case follows by direct orthogonal
+packing. Area and inverse energy scale alike, proving the assertion.
+\end{proof}
+
+\section{The minimum Weyl density of independent scalar outputs}
+Consider a pointwise real encoding of the two trial values with one
+ambient scalar output and any finite number of scalar outputs
+supported on $B$. Suppose its componentwise kinetic weights $c_i$
+and mass weights $m_i$ are constant and strictly positive on $B$.
+Use index $0$ for the ambient output. Normalize the output
+coordinates by $\sqrt{c_i}$ and write $\alpha_i=m_i/c_i$.
+The pointwise mass and energy inequalities for this encoding require
+the normalized map $F$ to be nonexpansive in the Euclidean
+metric and to satisfy $\sum_i\alpha_i F_i(x)^2\ge|x|^2$.
+Assume it is odd and sends the two coordinate axes into the ambient
+output line, with nonzero outputs at the two unit axis vectors.
+These are the pointwise hypotheses considered here.
+
+\begin{partBtheorem}
+Every such map satisfies $\sum_i\alpha_i\ge8$. The angular fold
+attains equality with two outputs. In particular a comparison
+counting these ambient and auxiliary scalar spaces independently
+incurs a local Weyl density of at least eight on the overlap.
+\end{partBtheorem}
+\begin{proof}
+There are two adjacent unit axis vectors with opposite output
+signs, by oddness and the nonvanishing axial values. Their
+quarter-circle arc has length $\pi/2$. The image has length at
+most $\pi/2$. If there are no auxiliary outputs, the mass
+constraint already precludes this sign change. Otherwise set
+$\alpha_*=\max_{i>0}\alpha_i$. Mapping
+$(F_0,F_1,\ldots)$ to $(F_0,(\sum_{i>0}F_i^2)^{1/2})$ preserves
+the endpoints and can only shorten the image. It stays on or
+outside the ellipse with semiaxes $a=\alpha_0^{-1/2}$ and
+$d=\alpha_*^{-1/2}$, since the sum with the largest auxiliary
+coefficient dominates the original mass. Nearest-point projection
+onto the solid ellipse is nonexpansive: the variational
+inequalities defining the two nearest points give this by
+Cauchy--Schwarz. It sends this path into the boundary and the two
+endpoints to antipodal horizontal vertices. The arc therefore
+has length at least half the ellipse perimeter. This half is
+at least $\pi(a+d)/2$, by integrating
+$\sqrt{a^2\sin^2 t+d^2\cos^2 t}\ge a\sin^2t+d\cos^2t$
+over $[0,\pi]$. Thus $a+d\le1$, and convexity gives
+$\alpha_0+\alpha_*=a^{-2}+d^{-2}\ge8$.
+For the explicit fold both kinetic coefficients are $1/4$ and
+both mass coefficients are one.
+\end{proof}
+
+For a fixed rectangular overlap, elementary Dirichlet--Neumann
+bracketing on a rectangular partition gives the indicated local
+Weyl density for these independent outputs at high energy. With
+ambient density one off $B$, their total area coefficient is
+therefore at least $V+7b$. The actual sum of the two material areas
+is at most $V+b$. This obstructs deriving that last sharp bound
+by simply optimizing the constant local weights and counting every
+output independently. The dimension or image of the particular
+trial family could carry more information than the full comparison
+spaces.
+
+\section{An obstruction on the first band from composite conductivity}
+The preceding density obstruction also has a low-energy analogue.
+On the unit square torus let $B$ be \emph{any} measurable patch of
+area $0<b\le1$, and let $\mathcal N_c(E)$ be the normalized
+twist-mean count for $c=1-3\1_B/4$ and mass one. At every
+$0<E\le\pi^2/4$,
+\begin{equation}
+    \frac{4\pi}{E}\mathcal N_c(E)
+       \ge \frac{5+3b}{5-3b}>1+b .                         \label{p2-acoustic}
+\end{equation}
+Thus the ambient medium by itself can exceed the target budget before
+the auxiliary count is added, even at arbitrarily small $Eb$.
+
+Here is a direct corrector argument. Set $s=3/4$. Let $P$ be the
+orthogonal projection onto mean-zero gradient fields on the flat
+torus and set $G_i=\nabla\varphi_i=P(\1_B e_i)$ for $i=1,2$, with
+periodic real potentials. For $G$ with these columns, the Fourier
+symbol $nn^*/|n|^2$ at $n\ne0$ has trace one. Hence
+\[
+ \sum_i\|G_i\|^2=b(1-b),\qquad \operatorname{tr}G=\1_B-b
+  \quad\hbox{a.e.},\qquad
+ \int_B |G|^2\ge b(1-b)^2/2 .
+\]
+The first assertion follows by summing the squared Fourier
+coefficients of the columns, using that the symbol is an orthogonal
+projection. For real $\tau$, test the twist $\theta$ by the
+unit-modulus function $\exp(i\sum_i\theta_i(x_i+\tau\varphi_i))$.
+Its quotient is $\theta^*A\theta$ for a real symmetric $A$.
+The mean of $G_i$ is zero and
+$\langle\1_Be_i,G_i\rangle=\|G_i\|^2$. Expanding the energies gives
+\[
+ \tfrac12\operatorname{tr}A
+ \le 1-sb-\tau s b(1-b)
+       +\tfrac12\tau^2 b(1-b)[1-s(1-b)/2].
+\]
+Choose $\tau=s/[1-s(1-b)/2]$ to obtain
+$\operatorname{tr}A/2\le(5-3b)/(5+3b)$. Also
+$A\ge(1-s)I$ by the mean-zero property and $c\ge1-s$.
+The full ellipse $\theta^*A\theta\le E$ thus fits within the
+twist square $[-\pi,\pi]^2$ in the stated range. Each of its fibers
+has a state through $E$. Its normalized area is
+$E/(4\pi\sqrt{\det A})$, and $\sqrt{\det A}\le\operatorname{tr}A/2$
+proves \eqref{p2-acoustic}. This is a statement about the auxiliary
+conductivity operator. The original Euclidean domains still have
+their original Dirichlet spectra.
+
+\section{Information retained by the joint outputs}
+The fold also gives the stronger inequality
+\[
+ q(u)+q(v)\ \ge\
+ \int c|\nabla W|^2+\tfrac14 q(Z)
+     +\tfrac34\int_B |\nabla\sqrt{W^2+Z^2}|^2 .
+\]
+Indeed with $r>0$ the original pointwise metric is
+$dr^2+r^2dt^2$, whereas the output angle has derivative zero or
+two. On $B$ the right side has metric $dr^2+r^2d\phi^2/4$.
+One may use the chain rule first on $r>\epsilon$ and let
+$\epsilon\downarrow0$; both gradients vanish almost everywhere
+on the remaining common zero set. In particular when $Z=0$
+identically the right side is exactly $q(W)$. When $W=0$ it is
+$q(Z)$. Thus the weak conductivity seen by the independently
+counted ambient space disappears if the cancellation channel
+vanishes. A proof using the displayed coupled energy would have
+different hypotheses from the independent-output obstruction.
+
+There is a further restriction for continuous inputs, which is
+available in particular inside $B$ for finite Euclidean Dirichlet
+spectral subspaces. The sets $\{Z>0\}$ and $\{Z<0\}$ correspond
+respectively to $u<0<v$ and $v<0<u$. Hence every point of $B$
+in the closures of both sets satisfies $u=v=W=0$. For instance,
+if $Z$ is itself a smooth sign-changing overlap eigenfunction,
+the ambient output must vanish on every regular arc of its nodal
+set. Separate spectral rank bounds encode neither this common-zero
+condition nor the radial energy.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} The $V+52b$ bound and the density lower bound eight are proved. The sharp global coefficient one remains open.
+\par\textbf{Limit.} Adding more
+independently counted auxiliary channels or reweighting them cannot
+lower the pointwise comparison's local density below eight.
+\par\textbf{Checks.} Quadrant axes,
+rough-domain chain rule and support, index thresholds, row residues
+and ellipse perimeter inequality checked. The factor $52$ is an
+upper bound; its optimality as a universal constant is unknown.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-11-19-almost-disjoint-spectral-packing.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\hypertarget{part-3}{}
+\section*{3\quad Dirichlet spectral packing with a small overlap in area}
+{\small\textit{2026-11-19}}\par
+
+Let $\Lambda\subset\R^2$ be a full lattice, $\T=\R^2/\Lambda$ its
+flat torus of area $V$, and $D_1,D_2$ bounded open planar sets. Suppose
+after individual translations each $D_i$ projects injectively to $\T$.
+Identify each with its image and write $b=|D_1\cap D_2|$. All Dirichlet
+counts use $H^1_0$, multiplicities and the inclusive endpoint. The
+individual spectra are Euclidean. No regularity of the boundaries or
+connectivity of the sets is required.
+
+\begin{partCtheorem}\label{p3-main}
+At every $E>0$ and $0<b\le V$,
+\begin{equation}\label{p3-bound}
+ \frac{4\pi}{E}\big(N_{D_1}(E)+N_{D_2}(E)\big)
+ \le V+201 b\big(1+\log(V/b)\big).
+\end{equation}
+At $b=0$ the right side is $V$. The estimate is uniform in the lattice,
+the area and geometry of the intersection, and the separate areas of
+the two sets.
+\end{partCtheorem}
+
+Thus the cost of identifying two sets along an overlap is controlled by
+its Lebesgue area at every energy. The proof stores the part of a pair
+of real trial functions which cancels in their sum on the overlap.
+The map doing this is odd, which suffices for the spectral dimension
+comparison. An explicit version before choosing the free spectral
+window is given in \eqref{p3-preslack} below.
+
+\section{An odd map of real trial spaces}
+
+Write $q(w)=\int|\nabla w|^2$. On a compact flat torus $X$, let
+$O_1,O_2$ be open and $B=O_1\cap O_2$. For $u\in H^1_0(O_1)$,
+$v\in H^1_0(O_2)$ real, extend both by zero and put
+\[
+ W=u+v,\qquad Z=\min(u_+,v_-)-\min(u_-,v_+),
+ \qquad s_+=\max(s,0),\quad s_-=\max(-s,0).
+\]
+Then $(W,Z)\in H^1(X)\oplus H^1_0(B)$ and depends continuously and
+oddly on $(u,v)$. To see the assertion for rough open sets, approximate
+the two inputs separately by smooth compactly supported functions. Each
+minimum of opposite parts then has compact support within the
+intersection of the two supports, and belongs to $H^1_0(B)$ by
+mollification. The map $w\mapsto w_+$ is continuous in $H^1$:
+$\nabla w_+=\mathbf1_{w>0}\nabla w$ a.e., and $\nabla w=0$ a.e. on
+$\{w=0\}$. Strong $H^1$ convergence, followed by a pointwise-convergent
+subsequence for the functions, proves the assertion by dominated
+convergence on the fixed gradient. This also proves continuity of minima.
+
+Put $c=1-\tfrac34\mathbf1_B$ and $m=1+\mathbf1_B$. One has
+\begin{align}
+ \int_X mW^2+3\|Z\|^2&\ge\|u\|^2+\|v\|^2,\label{p3-mass}\\
+ \int_X c|\nabla W|^2+\tfrac12 q(Z)&\le q(u)+q(v).\label{p3-form}
+\end{align}
+Off $B$, $Z$ vanishes and the two inputs and their gradients are
+supported on disjoint sets up to null sets. On $B$ the mass inequality
+is immediate when the signs agree. For opposite signs let $A\ge s\ge0$
+be the two magnitudes. The excess on the left is
+$2(A-s)^2+3s^2-(A^2+s^2)=(A-2s)^2$. Also
+$|\nabla W|^2\le2(|\nabla u|^2+|\nabla v|^2)$, and $\nabla Z$ is
+zero or a signed gradient of just one input almost everywhere. At ties
+the gradients of the tied functions agree a.e. on their equality set.
+This gives \eqref{p3-form}.
+
+Let $N_{c,m}^X(E)$ count the ambient generalized eigenvalues of the
+pair $(\int c|\nabla W|^2,\int mW^2)$ on $H^1(X)$ through $E$.
+It is finite for finite $E$ by compact embedding and $1/4\le c\le1$,
+$1\le m\le2$. We claim that
+\begin{equation}\label{p3-bu}
+ N_{O_1}(E)+N_{O_2}(E)\le N_{c,m}^X(E)+N_B(6E).
+\end{equation}
+Take the unit sphere of the real direct sum of the two Dirichlet
+spectral spaces through $E$. Map $(u,v)$ first to $(W,Z)$, then to
+the respective spectral projections of $W$ through $E$ (in $L^2(m)$)
+and $Z$ through $6E$. If both projections vanish, every nonzero
+remaining component has Rayleigh quotient strictly greater than its
+threshold. At least one component is nonzero by \eqref{p3-mass}. Thus
+$\int c|\nabla W|^2+q(Z)/2>E(\int mW^2+3\|Z\|^2)$, contrary to
+\eqref{p3-form}, \eqref{p3-mass} and the input trial inequality.
+This continuous odd map avoids zero. The Borsuk--Ulam theorem in the
+form ``every odd continuous map $S^{n-1}\to\R^{k}$ has a zero if
+$k<n$'' proves \eqref{p3-bu}. The zero-dimensional input case is
+immediate. The eigenspaces of these real forms have the same real
+dimensions as the complex multiplicities.
+
+\section{An ambient count from the positive side of the free threshold}
+
+Write $X_L=\R^2/(L\Lambda)$ for positive integers $L$, let $B_L$
+be the inverse image of $D_1\cap D_2$ in $X_L$, and use the weights
+$c,m$ above with $B=B_L$. Thus $|X_L|=L^2V$ and $|B_L|=L^2b$.
+We first allow $B_L$ in the form argument to be any measurable set of
+this area. For $0<\epsilon\le1$,
+\begin{align}
+ \limsup_{L\to\infty}\frac{4\pi N_{c,m}^{X_L}(E)}{EL^2}
+ \le V(1+\epsilon)+b\left[
+ \tfrac{21}4(31-\epsilon)+\tfrac{29}4\log(31/\epsilon)\right].
+ \label{p3-amb}
+\end{align}
+To prove this, split a torus function into free Fourier bands $f+g$
+with eigenvalues $\lambda<32E$ and $\lambda\ge32E$, respectively.
+The free energy and mass split orthogonally. On $B_L$, use
+$|\nabla(f+g)|^2\le7|\nabla f|^2+\tfrac76|\nabla g|^2$
+and $|f+g|^2\le2|f|^2+2|g|^2$. Hence
+\begin{align*}
+ \int c|\nabla(f+g)|^2-E\int m|f+g|^2
+ &\ge q(f)-E\|f\|^2-K(f)+\tfrac18 q(g)-3E\|g\|^2,\\
+ K(f)&=\int_{B_L}\big(\tfrac{21}4|\nabla f|^2+2E|f|^2\big).
+\end{align*}
+The last two $g$ terms are at least $E\|g\|^2$. Exclude the free
+modes $\lambda\le(1+\epsilon)E$. On the remaining finite band
+$(1+\epsilon)E<\lambda<32E$, set $A=-\Delta-E>0$ and exclude the
+coordinates of $A^{1/2}f$ on the eigenspaces of
+$A^{-1/2} K A^{-1/2}$ of eigenvalue at least one. Here $K$ means the
+matrix of the displayed nonnegative form compressed to that band.
+Its relative matrix has trace
+\[
+ \frac{b}{V}\sum_{(1+\epsilon)E<\lambda<32E}
+                  \frac{(21/4)\lambda+2E}{\lambda-E},
+\]
+including multiplicities. Indeed, the normalized complex plane waves
+have constant modulus and gradient modulus. Complexification preserves
+the trace and dimensions. After these exclusions the shifted form is
+strictly positive on every nonzero function. By min--max its
+nonpositive dimension is bounded by the number of free low modes
+excluded plus the displayed trace. For every compactly supported
+Riemann-integrable radial spectral test $F$ used here,
+\[
+ \frac1{L^2}\sum_{\lambda\in\operatorname{spec}(-\Delta_{X_L})}F(\lambda)
+       \longrightarrow \frac{V}{4\pi}\int_0^\infty F(s)\,ds.
+\]
+This is the reciprocal-lattice Riemann sum, with each free circle
+of fixed radius a null boundary, also for the inclusive endpoint.
+Integrating the relative trace yields \eqref{p3-amb}.
+
+For the auxiliary Dirichlet overlap, take $n=N_{B_L}(6E)$ orthonormal
+real eigenfunctions, extended by zero to $X_L$. In the normalized
+plane-wave basis let $p_\xi$ be the sum of their squared coefficients
+at frequency $\xi$. Bessel applied to the plane wave restricted to
+$B_L$ gives $0\le p_\xi\le b/V$. One has $\sum p_\xi=n$ and
+$\sum|\xi|^2p_\xi\le6En$. In particular
+\[
+ 6En\le \sum_\xi (12E-|\xi|^2)p_\xi
+       \le (b/V)\sum_\xi(12E-|\xi|^2)_+.
+\]
+The same free Riemann sum gives
+$\limsup_L 4\pi N_{B_L}(6E)/(EL^2)\le12b$.
+
+To apply \eqref{p3-bu}, take $O_i$ to be the full inverse image of $D_i$
+in $X_L$. The injective original projection on the Euclidean $D_i$
+identifies $O_i$ with the disjoint open union of its $L^2$ translated
+copies. Indeed, one copy lies above the image via the Euclidean lift,
+and the other copies are its translates by $\Lambda/L\Lambda$.
+Dirichlet form closure gives additivity even at touching boundaries.
+Thus $N_{O_i}(E)=L^2N_{D_i}(E)$. Taking the limit in \eqref{p3-bu} gives
+\begin{equation}\label{p3-preslack}
+ \frac{4\pi(N_{D_1}(E)+N_{D_2}(E))}{E}
+ \le V(1+\epsilon)+b\left[12+
+ \tfrac{21}4(31-\epsilon)+\tfrac{29}4\log(31/\epsilon)\right].
+\end{equation}
+Set $\epsilon=b/V$ for \eqref{p3-bound}, using
+$13+(21/4)31+(29/4)\log31<201$. If $b=0$, the open overlap is empty,
+and addition embeds the two trial spaces isometrically into the free
+one on $X_L$. The free count and the same limit give the asserted
+endpoint. Empty domains are allowed; at $E=0$ both Euclidean
+Dirichlet counts vanish.
+
+
+\section{Any finite number of sets of bounded multiplicity}
+
+Let bounded planar open sets $D_1,\ldots,D_n$ project separately
+injectively to the same flat torus as before. Write
+\[
+ k(x)=\sum_{i=1}^n\mathbf1_{D_i}(x),\quad
+ B=\{k\ge2\},\quad b=|B|,\quad A_B=\int_B k(x)\,dx .
+\]
+
+\begin{partCtheorem}\label{p3-multi}
+Suppose $k\le M$ a.e., with $M\ge2$ an integer. At every $E>0$
+and $0<b\le V$ one has, with an absolute implied constant,
+\[
+ \frac{4\pi}{E}\sum_iN_{D_i}(E)
+   \le V+O\big(M^2 b+M b\log(V/b)\big).
+\]
+The bound is independent of $n$. At $b=0$ the upper bound is $V$.
+\end{partCtheorem}
+\begin{proof}
+Use the same large torus $X_L$ and lift every set and the overlap.
+For the odd map let $U=(u_1,\ldots,u_n)$ be the vector of real
+domain trials extended by zero, $r=|U|$ its Euclidean norm and
+\[
+ W=\sum_i u_i,\qquad Z=(1-|W|/r)_+ U\quad (r>0),
+ \qquad Z=0\quad(r=0).
+\]
+Since $|Z|=(r-|W|)_+$ we have $r^2\le 2W^2+2|Z|^2$.
+Outside the overlap $W^2=r^2$ and $Z=0$. The $i$th auxiliary
+coordinate belongs to $H^1_0(B_i)$ for
+$B_i=O_i\cap\bigcup_{j\ne i}O_j$. For compactly supported smooth
+inputs its support belongs to the intersection of the $i$th compact
+support with the union of the others. For general inputs use such
+approximants. The radial map $S_\tau(X)=(1-\tau/|X|)_+X$ is
+$1$-Lipschitz in $X$ at fixed $\tau\ge0$: its radial derivative is
+at most one and its tangential derivative has norm at most one, also
+across the sphere by continuity and integration along line segments.
+It is $1$-Lipschitz in $\tau$ for fixed $X$. These facts give strong
+$L^2$ convergence of the images and a uniform $H^1$ bound for the
+approximants (already with $n$ in place of $M$). Weak $H^1$ closure
+therefore proves the assertion for $B_i$. The low spectral projections
+of all the output coordinates are continuous on the trial sphere.
+
+More precisely, along each coordinate direction, Sobolev absolute
+continuity on lines and the two Lipschitz estimates give
+\[
+ |\partial Z|\le |\partial U|+|\partial W|
+            \le(1+\sqrt M)|\partial U|\qquad\text{a.e.}
+\]
+Indeed $\partial u_i=0$ a.e. on $\{u_i=0\}$, so at most $M$
+summands can contribute. Put $c=1/(2M)$ on the overlap and one
+elsewhere, and $m=1+\mathbf1_{B_L}$. Inside the overlap
+$c|\nabla W|^2\le |\nabla U|^2/2$, and outside it the ambient
+form equals the full input energy density and $\nabla Z=0$ a.e.
+Thus globally
+\begin{align*}
+ \int mW^2+2\sum_i\|Z_i\|^2 &\ge \sum_i\|u_i\|^2,\\
+ \int c|\nabla W|^2+\frac{\sum_i q(Z_i)}{2(1+\sqrt M)^2}
+     &\le\sum_i q(u_i).
+\end{align*}
+Odd projection as in \eqref{p3-bu} bounds the dimension by the ambient
+count at $E$ plus $\sum_i N_{B_i}(4(1+\sqrt M)^2 E)$. The plane-wave
+Bessel bound for each auxiliary space, after taking the large-torus
+limit, costs $8(1+\sqrt M)^2 A_B$ in the $4\pi/E$ normalization.
+Here $\sum_i|B_i|=L^2 A_B$, with $A_B\le Mb$.
+
+For the ambient estimate set $s=1/(2M)$, $d=(1-s)(4M-1)$ and split
+at $16ME$. In Young's inequality bounding the gradient loss
+$(1-s)|\nabla(f+g)|^2$ on the overlap, give $|\nabla f|^2$ the
+coefficient $d$ and $|\nabla g|^2$ the coefficient
+$(1-s)(1+1/(4M-2))=1-s/2$. The remaining high-frequency form is
+at least $(s/2)q(g)-3E\|g\|^2\ge E\|g\|^2$. The same relative
+trace then bounds the normalized sum of all domain counts by
+\begin{align*}
+ V(1+\epsilon)+8(1+\sqrt M)^2 A_B
+ +b\left[d(16M-1-\epsilon)+(d+2)\log\frac{16M-1}{\epsilon}\right]
+\end{align*}
+for $0<\epsilon\le1$. Set $\epsilon=b/V$ and use $d\le4M$ and
+$\log(16M) = O(M)$. For $b=0$ all lifted trials add isometrically.
+\end{proof}
+
+\section{Half-area translates and the scale of the error}
+
+On the unit torus fix $t=(1/2,0)$. Let $Q=(0,1)^2$, and interpret
+$D\subset Q$ and $D+t$ as projected Euclidean open sets, the latter
+with its original Dirichlet data. If $|D|=1/2$ then
+$|D\cap(D+t)|$ is also the area missed by the union. Theorem~\ref{p3-main}
+therefore bounds the normalized positive excess of $D$ at every
+energy by half the overlap error. The following family measures the
+corresponding lower scale. Put
+\[
+ f(a)=\sup_{G\subset Q\ {\rm open},\,|G|=a,\,e>0}\frac{4\pi N_G(e)}{e},
+ \qquad \Phi(a)=f(a)-a,\qquad S_D(E)=N_D(E)-\frac{|D|E}{4\pi}.
+\]
+The \href{2026-12-15-area-profiles.tex}{Part~1, concave area profile}
+proves the following two facts used here. For each fixed $0<a<1$,
+the supremum $F_T(a)$ of $4\pi N_G(T)/T$ over the unit square with
+finitely many disjoint closed interior disks removed and material area
+exactly $a$ converges to $f(a)$ as $T\to\infty$. Moreover $\Phi(1/2)=0$
+is equivalent to P\'olya for all bounded planar open sets. These
+statements use scaling, compact Dirichlet trials, exact disk packing
+and common-energy mixing; they presume no P\'olya bound.
+
+\begin{partCtheorem}\label{p3-twin}
+For all sufficiently small $h>0$ there is an explicit class
+$\mathcal D_h$ of bounded planar open sets in $Q$ with
+$|D|=1/2$ and $|D\cap(D+t)|=h$ such that, for every prescribed
+$E=E(h)$ with $h\sqrt E\to\infty$,
+\begin{equation}\label{p3-twinlim}
+ \lim_{h\downarrow0}\sup_{D\in\mathcal D_h}
+              \frac{4\pi S_D(E)}{hE}=2\Phi(1/2).
+\end{equation}
+Consequently a uniform $o(h)$ upper bound on
+$4\pi N_D(E)/E-1/2$ for these half-area translated configurations
+would imply the full conjecture. Under P\'olya this upper bound holds
+with zero error.
+\end{partCtheorem}
+\begin{proof}
+Let $H=(0,1/2)\times(0,1)$ and $A\Subset H$ the square of area $h$
+centered at $(1/4,1/2)$ with sides parallel to the axes. In $A$ put a
+scaled disk-perforated unit square $P$ of material area $h/2$. Use the
+same motif in $A+t$. The class consists of the open sets
+\[
+             D=(H\setminus\overline A)\ \cup\ P\ \cup\ (P+t).
+\]
+Their outer patch seams are Dirichlet. Their area is $1/2$ and their
+intersection with their half-period translates equals $P\cup(P+t)$
+up to null sets. Spectral additivity is exact. Cutting $H\setminus
+\overline A$ into four rectangles, Dirichlet lower and Neumann upper
+bracketing give
+\[
+   4\pi N_{H\setminus\overline A}(E)=(1/2-h)E+O(\sqrt E+1)
+\]
+uniformly for small $h$. Indeed, in a rectangle of bounded side lengths
+the two counts differ from the quarter-ellipse area by at most a
+constant times the sum of the two frequency-axis lengths plus one.
+This follows by flooring the heights and bounding the right-endpoint
+sum error by the maximum height. Scaling both copies of $P$ now gives
+\[
+ \sup_{D\in\mathcal D_h}\frac{4\pi S_D(E)}{hE}
+ =2\big[F_{hE}(1/2)-1/2\big]
+       +O\left(\frac{\sqrt E+1}{hE}\right).
+\]
+The error tends to zero and $hE\to\infty$, which gives \eqref{p3-twinlim}.
+\end{proof}
+
+For a pair of balanced translates the corresponding normalized excess
+of the \emph{sum} in \eqref{p3-twinlim} tends, at its supremum, to
+$4\Phi(1/2)$ per unit overlap. Without the balance condition the
+linear scale is necessary unconditionally. In the unit square the
+two open rectangles of height one and widths $(1+h)/2$ abutting the
+left and right sides cover area one up to null sets, with overlap
+$h$. As $E\to\infty$ their normalized counts sum to $1+h$. Thus a
+universal $o(b)$ error relative to ambient area is impossible for
+unconstrained total material area. Whether the logarithm can be
+removed in \eqref{p3-bound} remains open here.
+
+\paragraph{The coefficient of a linear bound.}
+For the unit square torus let $M(b)$ be the supremum of
+$4\pi(N_{D_1}(E)+N_{D_2}(E))/E-1$ over all $E>0$ and all the
+placements of Theorem~\ref{p3-main} of intersection area $b$. Then
+\[
+ M(b)\ge f(b)\quad(0<b<1),\qquad
+ \liminf_{b\downarrow0}\frac{M(b)}b\ge\Gamma,
+ \qquad \Gamma=\sup_{G,e}\frac{4\pi N_G(e)}{|G|e},
+\]
+where $G$ ranges over nonempty bounded open planar sets. Indeed, take
+$D_2=Q$ and take $D_1\subset Q$ to be a finite-disk motif of area
+exactly $b$ at the same energy $E$. The normalized count of $Q$ tends
+to one, and $F_E(b)\to f(b)$. The concave profile theorem gives
+$f(b)/b\to\Gamma$ as $b\downarrow0$ by rescaling arbitrary witnesses.
+Thus each of the following two upper bounds would prove full P\'olya:
+$M(b_0)\le b_0$ at one prescribed $0<b_0<1$, or
+$M(b)\le b+o(b)$ as $b\downarrow0$. For the former use concavity of
+$f(a)-a$, which is nonnegative with zero endpoints. Conversely, full
+P\'olya gives $M(b)\le b$ by adding the two area budgets and using
+$|D_1|+|D_2|\le1+b$. Hence under P\'olya $M(b)=b$ for every
+$0<b<1$.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorems~\ref{p3-main}, \ref{p3-multi} and \ref{p3-twin} are proved. The
+unrestricted planar Dirichlet conjecture remains open.
+\par\textbf{Limit.} Addition
+alone can annihilate two opposite trials. The auxiliary overlap
+function and an odd projection recover the dimension. Without balance,
+rectangles already require a linear area error.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-11-19-intersection-spectrum.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\hypertarget{part-4}{}
+\section*{4\quad The spectrum of the intersection in Dirichlet packing}
+{\small\textit{2026-11-19}}\par
+
+Let $\T=\R^2/\Lambda$ be any flat torus, of area $V$, and let
+$D_1,D_2$ be bounded open planar sets projecting injectively onto
+their torus images after separate translations. Let $B$ be the
+intersection of these images. Its preimage inside $D_1$ is a
+bounded planar open set isometric to $B$; we use its ordinary
+Friedrichs Dirichlet spectrum. Write $N_G(E)$ for the number of
+eigenvalues at most $E$, with all multiplicities, and
+$N_\varnothing=0$.
+
+\begin{partDtheorem}\label{p4-main}
+For every $\varepsilon>0$ there is $C_\varepsilon<\infty$ such
+that for all $\gamma>0$, all these geometries and every $E>0$,
+\[
+ N_{D_1}(E)+N_{D_2}(E)
+ \le (1+\varepsilon)\frac{VE}{4\pi}
+      +\gamma\,N_B\big(C_\varepsilon(1+\gamma^{-1})E\big).
+                                                               \tag{1}
+\]
+In particular one may take overlap coefficient one. Independently,
+there is $T_\varepsilon<\infty$ such that if
+$\lambda_1(B)>T_\varepsilon E$ (with $\lambda_1(\varnothing)=\infty$),
+then the first term alone bounds the left side.
+\end{partDtheorem}
+
+This estimate uses the actual spectrum of the intersection.
+The overlap can have many components and its area can be large.
+There is no uniform bound here on the energy factor as
+$\varepsilon\downarrow0$.
+
+\section{What excess dimension implies on one square}
+Fix a bounded open square $Q$ and $F>0$, and put $n=N_Q(F)$.
+For open $G_1,G_2\subset Q$, if $N_{G_1}(F)+N_{G_2}(F)>n$, then
+\[
+                         \lambda_1(G_1\cap G_2)\le T(Q,F)        \tag{2}
+\]
+for a finite constant independent of $G_i$. If $n=0$ the premise
+is impossible. To prove (2) for $n\ge1$, take integers $a,b$
+between $1$ and $n$ with $a+b=n+1$. Consider pairs of real
+$L^2(Q)$-orthonormal families $(u_i)_{1\le i\le a}$ and
+$(v_j)_{1\le j\le b}$ in $H^1_0(Q)$ such that each separate
+span has all Rayleigh quotients at most $F$. Minimize
+\[
+  \sum_{i,j}\big\|\min(|u_i|,|v_j|)\big\|_{L^2(Q)}^2
+                                                               \tag{3}
+\]
+over these families and all such integer pairs. The minimum
+$\delta(Q,F)$ exists by weak $H^1$ compactness, strong $L^2$
+compactness, and lower semicontinuity of the Dirichlet energy on
+each linear combination. The objective is continuous in the strong
+$L^2$ topology. If the minimum were zero, every $u_i$ and $v_j$
+would have disjoint nonzero sets up to null sets. Their cross mass
+and energy pairings would both vanish, as the weak gradient
+vanishes almost everywhere on a Sobolev function's zero set.
+The combined span of dimension $n+1$ would have all Rayleigh
+quotients at most $F$, a contradiction including when $F$ is a
+square eigenvalue. Thus $\delta(Q,F)>0$.
+
+If the premise of (2) holds, select such families from the two
+local spectral spaces by zero extension. Each
+$z_{ij}=\min(|u_i|,|v_j|)$ belongs to $H^1_0(G_1\cap G_2)$.
+Indeed approximate the inputs by smooth compactly supported
+functions in their respective domains; the corresponding minima
+have compact support in the intersection, uniformly bounded
+$H^1$ norm and strong $L^2$ convergence. Weak closure of the
+intersection form domain gives the assertion. The Sobolev chain
+rule gives $\|\nabla z_{ij}\|^2\le\|\nabla u_i\|^2+
+\|\nabla v_j\|^2\le2F$. At least one such trial has squared mass
+at least $\delta(Q,F)/(n+1)^2$. In particular (2) holds with
+\[
+             T(Q,F)=2F(n+1)^2/\delta(Q,F).
+                                                               \tag{4}
+\]
+
+\paragraph{A finite-dimensional way to bound (4).}
+Let $P_M$ project onto the first $M\ge n$ Dirichlet modes of $Q$,
+in any orthonormal square eigenbasis. Minimize (3) in this finite
+space, now imposing on each family the matrix inequalities
+\[
+ (1-F/\lambda_{M+1}(Q))I\preceq {\rm Gram}_{L^2}\preceq I,
+              \qquad {\rm Gram}_{\nabla}\preceq FI .
+\]
+Call the minimum $\delta_M$. Projections of every originally
+admissible family satisfy these constraints by the free energy
+bound on the discarded modes. Each of its vectors changes in
+$L^2$ by at most $\sqrt{F/\lambda_{M+1}(Q)}$. The squared norm
+of a minimum in (3) hence changes by at most four times that
+quantity, using the triangle inequality and unit norm bounds.
+Consequently a rigorous positive lower bound for $\delta(Q,F)$
+is obtained as soon as
+\[
+       \delta_M-4(n+1)^2\sqrt{F/\lambda_{M+1}(Q)}>0.            \tag{5}
+\]
+Such $M$ exist: projections of minimizing families give
+$\limsup\delta_M\le\delta(Q,F)$ and Rellich compactness of the
+finite minimizing families as $M\to\infty$ gives the reverse
+liminf, since the relaxed mass matrices tend to $I$. The finite
+optimization in (5) has not been numerically evaluated.
+
+\section{Localization and independent overlap modes}
+Scale lengths by $\sqrt E$ to reduce to $E=1$. Fix
+$e=\min(\varepsilon,1)$ and set
+\[
+  w=\pi/\sqrt e,\qquad R=16w/e,\qquad L=R+2w,\qquad F=1+e/8 .
+\]
+Partition the plane into squares of side $R$. The padded squares
+$Q_i$ have the same centers and side $L$. There are Lipschitz
+windows $\chi_i$, supported on the closures of the padded squares
+and vanishing on their boundaries, such that
+\[
+        \sum_i\chi_i^2=1,\qquad \sum_i|\nabla\chi_i|^2
+                                     \le\pi^2/(8w^2)=e/8.
+\]
+In one dimension, across the length-$2w$ strip about each
+interface rotate the two adjacent windows from $(1,0)$ to $(0,1)$
+by a cosine and sine with linear angle. Away from the strips only
+one window is nonzero. Take products in the two coordinates.
+For a bounded open $O$, the IMS identity then yields
+\[
+                 N_O(1)\le \sum_i N_{O\cap Q_i}(F).             \tag{6}
+\]
+Indeed multiply by each window and project to the corresponding
+local spectral subspace through $F$. If a nonzero vector in the
+original subspace through one mapped to zero, the sum of the
+product energies would be strictly larger than $F$ times the sum
+of their squared norms, contradicting the two window identities.
+The products are in $H^1_0(O\cap Q_i)$: the zero extension of an
+original test vanishes quasi-everywhere off $O$ and the continuous
+window vanishes off $Q_i$, including its boundary. Only finitely
+many pads enter for this $O$.
+
+Take representatives of the $j^2$ translations indexed by
+$\{0,\ldots,j-1\}^2$ in a fixed lattice basis. Let $O_l$ be the
+open union of these translates of $D_l$, for $l=1,2$. Disjointness
+within each family gives exactly $N_{O_l}(1)=j^2 N_{D_l}(1)$.
+This remains true if some boundaries touch: each copy is relatively
+closed as well as open in the finite union, so the Dirichlet forms
+split by compactly supported approximation. Moreover $O_1\cap O_2$
+is contained in the disjoint union of $j^2$ copies of the planar
+lift of $B$ inside $O_1$. Taking fewer than all translates of the
+second domain can only reduce this intersection.
+
+At most $j^2V/R^2+O(j+1)$ padded squares meet $O_1\cup O_2$.
+Indeed the original side-$R$ squares for all such pads are disjoint
+up to edges and lie in the $j$-fold dilated lattice parallelogram
+enlarged by a fixed distance. The added strips along its four sides
+and the corner regions have area $O(j+1)$. This constant may depend
+on the fixed placement and lattice. It disappears after division
+by $j^2$.
+
+For the common pad shape write $n=N_{(0,L)^2}(F)$ and use
+$T=T((0,L)^2,F)$. Call a pad bad if the two local counts at $F$
+sum to more than $n$. The local sum is always at most $2n$ by
+inclusion. Each bad pad contains a first Dirichlet mode of the
+local overlap of energy at most $T$, by (2). The four parity
+classes of the two grid coordinates have disjoint pads within
+each class, since $L<2R$. Independent overlap modes of any one
+class form a trial space on $O_1\cap O_2$. It follows that the
+number $J_{\rm bad}$ of bad pads satisfies
+\[
+        J_{\rm bad}\le 4j^2 N_B(T).                             \tag{7}
+\]
+In particular there are no bad pads when $\lambda_1(B)>T$.
+
+There is also a trade between rank and energy in (7). For a
+nonempty bounded planar open $G$ with $\lambda_1(G)=\lambda_0$,
+\[
+           N_G(t)\ge\frac{(t-\lambda_0)^2}{2e_{\rm nat}\,t\lambda_0}
+                          \qquad(t>\lambda_0),                  \tag{8}
+\]
+where $e_{\rm nat}=\exp(1)$. For a normalized real ground
+state $u$, heat domination gives
+$\|u\|_\infty^2\le \exp(s\lambda_0)/(4\pi s)$ from the spectral
+sum of the heat kernel, at $s=1/\lambda_0$. For
+$f_p(x)=e^{ip\cdot x}u(x)$ the norm is one and its energy is
+$\lambda_0+|p|^2$. The spectral positive part satisfies
+$\langle f_p,(t-H_G)_+ f_p\rangle\ge
+(t-\lambda_0-|p|^2)_+$. Integrate in $p$ with measure
+$dp/(2\pi)^2$. Plancherel bounds the integrated left side by
+$\|u\|_\infty^2\sum_i(t-\lambda_i(G))_+$, and the right integral
+equals $(t-\lambda_0)^2/(8\pi)$. Now use
+$\sum_i(t-\lambda_i(G))_+\le t N_G(t)$ to obtain (8).
+In particular every bad pad supplies at least $M$ independent
+overlap modes through $t_M=8e_{\rm nat}(M+1)T$ for any integer
+$M\ge1$. The same coloring argument gives
+\[
+                     MJ_{\rm bad}\le 4j^2 N_B(t_M).             \tag{9}
+\]
+
+By (6), the total input count is at most $n$ times the number
+of active pads plus $nJ_{\rm bad}$. For the square
+$n\le L^2F/(4\pi)$: place a unit lattice square to the lower
+left of each positive lattice point of the quarter frequency
+disk for the two Dirichlet indices. Thus $n/R^2\le
+(1+e/8)^3/(4\pi)\le (1+\varepsilon)/(4\pi)$.
+Choose $M=\max(1,\lceil4n/\gamma\rceil)$ in (9), divide the
+count by $j^2$ and let $j\to\infty$. Since
+$t_M\le 8e_{\rm nat}(2+4n)(1+\gamma^{-1})T$, this proves
+(1) with $C_\varepsilon=8e_{\rm nat}(2+4n)T$ at energy one.
+The first-mode alternative uses (7). Rescaling restores general
+$E$, multiplying the cell area by $E$ and dividing all original
+eigenvalues by $E$. No limiting Bloch-spectrum assertion is used.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Proved. The ambient factor remains $1+\varepsilon$;
+\par\textbf{Inputs.} The \hyperlink{part-3}{Part~3, earlier packing comparison} treats the overlap area using a scalar medium; the \hyperlink{part-1}{Part~1, signed row comparison} controls its linear area cost. The compactness and local spectrum estimates here do not use that comparison medium.
+\par\textbf{Limit.} A nonempty geometric overlap alone need not support a low mode.
+Neither small area nor a one-sided resolvent trace is required
+for the local compactness test. This proof leaves a positive
+energy and area cost from the padded localization.
+\par\textbf{Checks.} Inclusive
+thresholds, compactness of both spectral spaces, localization
+error, edge counts for skew lattices, and the multiplicities and
+energies of the overlap trial modes were checked analytically.
+Equation (5) is a finite criterion; it has not been run.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 5: 2026-11-19-sharp-count-small-overlaps.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\hypertarget{part-5}{}
+\section*{5\quad A sharp Dirichlet count with a positive overlap}
+{\small\textit{2026-11-19}}\par
+
+Let $D_1,D_2$ be bounded open planar sets placed by translations
+separately injectively in a flat lattice torus $X=\R^2/\Lambda$.
+Write $V=|X|$, $b=|D_1\cap D_2|$ in $X$, and let $\ell$ be the
+shortest nonzero length in the direct lattice $\Lambda$. Put
+$N=N_{D_1}(E)+N_{D_2}(E)$, where both counts are ordinary
+Euclidean Dirichlet counts through $E>0$, including multiplicity.
+
+\begin{partEtheorem}\label{p5-main}
+There are absolute constants $c,C>0$ such that
+\[
+ \frac{4\pi N}{E}
+ \le V-c V(1+\ell\sqrt E)^{-3/2}+C b .
+\]
+In particular $N<VE/(4\pi)$ whenever
+\[
+ b/V\ \le c_0(1+\ell\sqrt E)^{-3/2}
+\]
+for a sufficiently small absolute $c_0>0$. If the sum of the
+individual areas is at least $V$, this implies the sharp joint
+material-area bound. In particular, on a square torus a domain of
+area $V/2$ satisfies the original P\'olya bound at energy $E$
+if some translate of it has overlap fraction at most
+$c_0(1+\sqrt{VE})^{-3/2}$. No smoothness, bounds on component or
+hole counts, or overlap capacity assumptions enter these statements.
+\end{partEtheorem}
+
+\section{A positive-part comparison before twist averaging}
+Write $n_\theta$ for the free count on $X$ at energy $E$ with
+twist $\theta$, and $\mu=\E_\theta n_\theta=VE/(4\pi)$, with Haar
+probability throughout. We prove
+\begin{equation}\label{p5-fiber}
+                \E_\theta(N-n_\theta)_+\le C_1 bE .
+\end{equation}
+It is essential that $N$ itself is a count of planar Dirichlet
+domains. Both original spaces embed isometrically in the very
+same twisted line bundle for every $\theta$, by using their
+single-valued Euclidean lifts and extending by zero.
+The bundle is trivial with its flat frame when restricted to
+either lift, including a domain with holes.
+
+On the two complex low spaces through $E$ set $U=(u,v)$,
+$r=(|u|^2+|v|^2)^{1/2}$, $W=u+v$ and
+$Z=(1-|W|/r)_+U$ when $r>0$, zero otherwise.
+This map commutes with multiplication by any common unit complex
+number, so $W$ and both components of $Z$ transform with the
+original twist. It is odd and Lipschitz on the pointwise
+variables: radial shrinkage $x\mapsto(1-t/|x|)_+x$ is
+nonexpansive in $x$ and $1$-Lipschitz in $t$. The first assertion
+follows directly from its radial and tangential derivatives, also
+across $|x|=t$. Each $Z_i$ belongs to the twisted $H^1_0(B)$,
+$B=D_1\cap D_2$: it vanishes unless both inputs are nonzero,
+and compactly supported approximants followed by weak $H^1$
+closure give membership for arbitrary open domains. With
+$c=1-3\mathbf1_B/4$ and $m=1+\mathbf1_B$, one has
+\[
+ r^2\le m|W|^2+2|Z|^2,\qquad
+ \int c|\nabla W|^2+
+    \frac{\int|\nabla Z|^2}{2(1+\sqrt2)^2}\le\int|\nabla U|^2.
+\]
+Off $B$ the inequalities are equalities. Inside $B$ use
+$r\le |W|+|Z|$, $|\nabla W|\le\sqrt2|\nabla U|$ and
+$|\nabla Z|\le(1+\sqrt2)|\nabla U|$ in a flat local frame.
+
+Let $N_{c,m,\theta}(E)$ be the ambient medium count. Project the
+outputs through the indicated low spaces as in the
+\hyperlink{part-3}{Part~3, real
+odd-map comparison}, now viewing all complex spaces as real
+spaces of twice the dimension. Borsuk--Ulam yields in every twist
+\[
+ N \le N_{c,m,\theta}(E)+2N_B(4(1+\sqrt2)^2E).
+\]
+Here the overlap is identified with its bounded planar lift in
+$D_1$, so its Dirichlet spectrum is independent of twist and is
+bounded by $N_B(s)\le b s/(2\pi)$ by the elementary Fourier
+mass and second-moment estimate. For almost every twist
+$N_{c,m,\theta}(E)-n_\theta$ is nonnegative by form monotonicity,
+and its mean is at most $C bE$ by the
+\hyperlink{part-1}{Part~1, signed row estimate},
+including the possible perturbed threshold modes. This proves
+\eqref{p5-fiber}.
+
+\section{The size of the free deficit}
+Let $F=\E_\theta(\mu-n_\theta)_+=\tfrac12\E_\theta|n_\theta-\mu|$.
+Free lattice counting in a translated momentum disk has Fourier
+coefficient at nonzero direct lattice vector $x$
+\[
+ \widehat n(x)=\frac{V}{(2\pi)^2}\int_{|p|^2\le E} e^{-ip\cdot x}\,dp
+       =\frac{VE}{2\pi}\,\frac{J_1(\sqrt E\,|x|)}{\sqrt E\,|x|}.
+\]
+The first equality unfolds the translates of a reciprocal
+fundamental cell and the second is the polar Fourier transform of
+the disk. Thus $2F\ge|\widehat n(x)|$. Put $z=\ell\sqrt E$ and
+take multiples of a shortest direct vector. For $0<z\le1$ the
+power series gives $J_1(z)/z\ge 1/2-z^2/16\ge7/16$.
+For $z\ge1$ choose an absolute integer $j$ sufficiently large.
+The fixed-order Bessel asymptotic
+\[
+ J_1(t)=\sqrt{\frac{2}{\pi t}}
+          \big(\cos(t-3\pi/4)+O(t^{-1})\big)
+\]
+holds uniformly for $t\ge j$; this is the usual large-argument
+formula for order one
+(\href{https://dlmf.nist.gov/10.17.E3}{DLMF, equation 10.17.3}).
+The two functions $\cos(t-3\pi/4)$ and $\cos(2t-3\pi/4)$ have no
+common zero. Their maximum absolute value has a strictly positive
+minimum by periodicity and continuity. Choose $j$ so that the
+remainder in the two Bessel estimates is smaller than half that
+minimum. Testing the multiples $j$ and $2j$ gives
+\[
+                 F\ge c_1 VE(1+\ell\sqrt E)^{-3/2}.
+\]
+This lower bound applies even at energies with tangencies among
+the translated free circles.
+
+Its order is also optimal uniformly over lattice shapes. For $z\ge1$
+the upper Bessel bound gives, by Parseval,
+\[
+ (2F)^2\le \mathop{\rm Var} n_\theta
+ \le C(VE)^2 E^{-3/2}\sum_{x\in\Lambda\setminus\{0\}}|x|^{-3}
+ \le C'(VE)^2 z^{-3}.
+\]
+Indeed the annulus $j\ell\le |x|<(j+1)\ell$ contains $O(j+1)$
+lattice sites by packing disjoint disks of radius $\ell/2$ in the
+enlarged annulus. For $z<1$ use $F\le\mu$. Also
+$\pi\ell^2/4\le V$ by the same disk packing on the torus.
+
+If $N\le\mu$, Lipschitz continuity of the positive part gives
+$F\le\E(N-n_\theta)_++\mu-N$. If $N\ge\mu$, then both $F$
+and $N-\mu$ are at most $\E(N-n_\theta)_+$. Together these cases
+give $N\le\mu-F+2C_1 bE$, proving Theorem~\ref{p5-main}.
+
+\section{Why rotation and replication do not suffice}
+There is a connected class preserving every possible strict failure
+on which macroscopic overlaps are compulsory for arbitrary rigid copies.
+Let $C$ be the disk of radius $R=9/20$ and $S$ the concentric square
+of side $1/2$. Remove finitely many disjoint closed disks from the
+interior of $S$, with total removed area $\pi R^2-1/2$. Thus the
+result $D$ has area $1/2$ and always contains $2/5<|x|<9/20$.
+With $f,\Phi(a)=f(a)-a$ as in the
+\href{2026-12-15-area-profiles.tex}{Part~1, square profile theorem},
+at $a=3-81\pi/100\in(0,1)$ one has
+\[
+ \lim_{E\to\infty}\sup_D \left(\frac{4\pi N_D(E)}E-\frac12\right)
+    =\frac14\Phi(a).
+\]
+Indeed $a$ is the material fraction within $S$. Cut along its boundary,
+using Dirichlet conditions for the lower bound and Neumann for the upper.
+The fixed piece $C\setminus\overline S$ has ordinary Weyl leading term
+for either choice, by bracketing between its full Dirichlet and full
+Neumann counts. The normalized supremal count on $S$ tends to
+$f(a)/4$ by the exact-area convergence at $E/4$ and the uniform
+mixed-edge upper bound in the cited theorem. Concavity now makes the
+displayed limit positive if and only if the full conjecture fails.
+
+Consider any periodic placement of $n$ such copies, allowing rotations,
+individually injective into a torus of area $V=n/2$. Put $r=1/40$ and
+$s=17/40$. Whenever two centers are within $2s$, the two radius-$s$
+circles intersect (coincident centers are allowed). An open radius-$r$
+disk centered at an intersection point lies in both permanent annuli.
+Self-translations by nonzero periods are therefore more than $2s$
+apart by individual injectivity. Choose a maximal $2s$-separated
+subset of centers in torus distance, resolving equality by allowing
+it in the separated subset. Its size is at most $V/(\pi s^2)$ by
+disjoint disks. Thus at least $(1-1/(2\pi s^2))n>0.118n$ discarded
+copies share an $r$-disk with a retained one. At each point covered by
+one or more of these witness disks at least one retained copy is also
+present. Writing $m(x)$ for multiplicity gives
+\[
+ \int (m(x)-1)_+\,dx\ \ge\ 0.118\,n\pi r^2 .
+\]
+The estimate remains positive per copy if $V/n\to1/2$.
+Consequently, a proof relying on arbitrarily small repeated area from
+rigid placements alone encounters this obstruction even on a
+class equivalent to the full problem. The domains themselves have
+no established positive excess.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorem~\ref{p5-main} is proved. The arbitrary-domain
+inequality at all overlaps remains open.
+\par\textbf{Limit.} Replacing
+the free count immediately by its mean loses its fluctuation. The
+real angular fold alone does not respect arbitrary complex twists;
+the common-phase-equivariant vector map supplies that step.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 6: 2026-11-20-seven-color-dirichlet-counts.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\hypertarget{part-6}{}
+\section*{6\quad Seven colors and Dirichlet counting on overlapping sets}
+{\small\textit{2026-11-20}}\par
+
+Write $N_U(E)$ for the inclusive Friedrichs Dirichlet count on a
+bounded open planar set $U$, with multiplicity and $N_\varnothing=0$.
+We first compare different domains at exactly the same energy.
+The comparison gives P\'olya on a deterministic family of planar sets.
+There is a geometric obstruction to using congruent copies of this
+construction to exhaust general perforated disks.
+
+\section{The comparison across domains}
+Partition $U$ measurably into $C_1,\ldots,C_n$ up to null sets.
+For each $a<b$, let $D_{ab}\subset U$ be any open set contained in
+$C_a\cup C_b$ up to a null set. For example, take the largest relatively
+open set with this property, which exists by second countability.
+This convention allows passage across internal interfaces while retaining
+Dirichlet conditions on the actual boundary of $U$.
+
+\begin{partFtheorem}\label{p6-comparison}
+For every even $n\ge2$ and every odd $n\ge7$, at every $E\ge0$,
+\[
+             \sum_{a<b}N_{D_{ab}}(E)\le(n-1)N_U(E).
+\]
+There is no regularity or connectivity assumption on any of the sets.
+\end{partFtheorem}
+\begin{proof}
+Suppose that, in a common space $\C^r$, the edges $ab$ carry
+orthogonal projections $P_{ab}=P_{ba}$, possibly zero, satisfying
+$\sum_{b\ne a}P_{ab}=I$ for each $a$. The incident projections are
+mutually orthogonal, as is seen by compressing the identity to one of
+their ranges. Write $d_{ab}=\tr P_{ab}$. Place each scalar Dirichlet
+trial space for $D_{ab}$ in $H^1_0(U;\C^r)$ by zero extension and
+tensoring it with $\operatorname{ran}P_{ab}$. For disjoint label
+pairs, the two trial spaces have disjoint supports up to null sets,
+also for weak gradients. Indeed the zero extensions and their weak
+gradients vanish almost everywhere off their respective open sets,
+by the definition of $H^1_0$. For intersecting label pairs their
+vector coefficients are orthogonal. Thus the spaces are orthogonal
+in both mass and energy. Min--max gives
+\[
+       \sum_{a<b}d_{ab}N_{D_{ab}}(E)\le r N_U(E).
+\]
+Average over permutations of all labels. The mean weight of
+each pair is $r/(n-1)$, by summing the $n$ row traces.
+
+For even $n$, use any perfect matching with the identity on its
+edges and zero elsewhere. For $n=7$ put $\omega=e^{2\pi i/3}$
+and form six vectors $h_j\in\C^6$ by taking coordinatewise powers
+of $\omega$ from the following six rows:
+\[
+\begin{pmatrix}
+0&0&0&0&0&0\\0&0&1&1&2&2\\0&1&0&2&2&1\\
+0&1&2&0&1&2\\0&2&2&1&0&1\\0&2&1&2&1&0
+\end{pmatrix}.
+\]
+The coordinate differences of any two rows contain each residue
+modulo three twice. Hence the vectors $h_j/\sqrt6$ are orthonormal.
+For $r<s\le6$ assign the line spanned by the coordinatewise product
+$h_rh_s$ to edge $rs$. Assign the line spanned by $h_r^2$ to $r7$.
+At each of the first six vertices the six incident lines are a
+diagonal unitary image of the original basis. At the seventh they
+are its complex conjugate since $h_j^2=\overline{h_j}$.
+All 21 projections have rank one, so no permutation average is
+needed in this case. For larger odd $n$, append pairs of vertices
+matched by the identity on $\C^6$, putting zero on every other
+new edge. The permutation average gives the assertion.
+\end{proof}
+
+The corresponding scalar matching argument at odd $n$ yields
+$nN_U(E)$ on the right. The factor $n-1$ is sharp even if the
+colors have equal positive area: take $U$ to be $n$ mutually
+separated congruent domains, one per color, and take the actual
+unions for $D_{ab}$. For any independent coloring of a fixed
+finite mosaic by $n$ equally likely labels, each pair retention has
+the Bernoulli law of parameter $2/n$. Thus its expected count is
+at most $(2/n)N_U(E)$ for the indicated $n$. Exchangeability of
+the color names alone suffices for this expectation inequality.
+
+\paragraph{Three and five colors.}
+For three colors take three equal sectors of a disk, joined in pairs
+across their shared radius. For the unit disk, the first Dirichlet
+level of each joined sector is $j_{3/4,1}^2<j_{1,1}^2=\lambda_2(U)$.
+The strict inequality follows directly from the radial Rayleigh
+quotient with angular potential $\nu^2/r^2$. At the former level the
+three counts sum to three while the disk count is one.
+
+At five colors the projection construction itself is impossible.
+Write $H_i=\operatorname{ran}P_{1i}$, $2\le i\le5$, giving a
+decomposition of the auxiliary space. For $k,l>1$ the projection
+$P_{kl}$ is supported on $H_i\oplus H_j$ for the two remaining
+indices. In the row identity at $k$, each other summand annihilates
+$H_i$ or $H_j$, or has range orthogonal to one of them. Thus
+$P_{kl}$ has zero $i,j$ block and preserves each $H_i$.
+Restrict to any nonzero $H_i$. Vertices $1,i$ are matched, leaving
+three vertices with pair projections $A+B=A+C=B+C=I$. This forces
+$A=B=C=I/2$, impossible. This argument does not decide the actual
+five-color spectral inequality.
+
+In fact a failure there requires gains on at least nine of the ten
+pairs. Choose open single phases $D_a$ essentially contained in $C_a$
+and contained in every incident $D_{ab}$ (the essential open
+interiors satisfy this). Put $g_{ab}=N_{D_{ab}}-N_{D_a}-N_{D_b}\ge0$
+and $F=N_U-\sum N_{D_a}$. Every ordinary matching has total gain
+at most $F$. A five-vertex graph with at most eight edges can be
+covered by four matchings. Up to relabeling two deleted edges are
+$12,34$ or $12,13$. In the first case use $(13,25),(14,35),
+(23,45),(24,15)$, and in the second use $(45,23),(14,25),
+(15,34),(24,35)$. Thus $\sum g_{ab}\le4F$ in this regime.
+
+\section{Deterministic planar domains}
+Let $\zeta=e^{\pi i/3}$, $\Lambda=\mathbb Z[\zeta]$ and
+$\Gamma=(3-\zeta)\Lambda$. Reduction $\zeta\mapsto3$ identifies
+$\Lambda/\Gamma$ with $\F_7$, since $3^2-3+1=7$ and the lattice
+index is $|3-\zeta|^2=7$. Denote reduction by a bar.
+Choose a measurable seven-coloring $c$ on the plane with
+\[
+ c(x+s)=c(x)+\bar s\quad(s\in\Lambda),\qquad
+ c(\zeta x)=3c(x)\qquad\text{almost everywhere}.
+\]
+For instance subdivide one sixth of the regular hexagonal Voronoi
+cell at the origin into finitely many arbitrary polygonal pieces,
+color these freely, extend by sixfold rotation and then by
+translation. Boundaries may be assigned any values.
+For each pair let $M_{ab}$ be the essential open interior of its
+phase union. Require the union to agree almost everywhere with
+$M_{ab}$, as it does in the example. Since $3$ has order six
+in $\F_7^\times$, translations and rotations act transitively on
+ordered distinct pairs. All $M_{ab}$ are thus isometric, and each
+occupies $2/7$ of every $\Gamma$-period.
+
+\begin{partFcorollary}\label{p6-window}
+Let $W$ be the interior of a fundamental parallelogram of $\Gamma$.
+Every $D=W\cap M_{ab}$ satisfies, for $E>0$,
+\[
+ N_D(E)\le \frac{2}{7}\min_\theta N_{0,\Gamma}(E;\theta)
+                   <\frac{|D|E}{4\pi},
+\]
+where $N_{0,\Gamma}$ is the free twisted count on $\R^2/\Gamma$.
+In particular, at every odd rank $k$ one has
+$|D|\lambda_k(D)/(4\pi)>k+1/7$.
+\end{partFcorollary}
+\begin{proof}
+Fix one pair and $D$. For each of the 21 pairs choose an isometry of
+the coloring taking the fixed pair to it. Its image of $W$ tiles by
+$\Gamma$, since rotation by $\zeta$ preserves $\Gamma$. Thus the
+image of $D$ projects injectively to the torus. At each twist extend
+its Dirichlet functions to twisted sections by quasi-periodizing
+their zero extensions, first on the compactly supported smooth core.
+Disjoint translates preserve their norms and energies. All 21
+spaces can now be embedded as in Theorem~\ref{p6-comparison} at that
+same twist, giving $21N_D(E)\le6N_{0,\Gamma}(E;\theta)$.
+
+The mean of the free count is $|W|E/(4\pi)$ by unfolding the
+reciprocal lattice. The count is nonconstant on sets of positive
+twist measure at every $E>0$. Take a point of $|p|^2=E$ off all
+its intersections with distinct reciprocal lattice translates of
+that circle. Only finitely many intersect. Crossing a small arc at
+this point changes the count by one. Its minimum is therefore
+strictly less than its mean. Use $|D|=2|W|/7$ and, when
+$N_D(E)\ge k$, integrality of the free count:
+$\min_\theta N_{0,\Gamma}(E;\theta)\ge\lceil 7k/2\rceil$.
+\end{proof}
+
+The uncut periodic set $M_{ab}$ cannot tile the plane by disjoint
+congruent copies. Every rigid copy has the same large-disk density
+$2/7$, uniformly with respect to the location of the averaging disk
+for that fixed copy. Four copies would exceed density one and three
+cannot cover. This distinguishes the argument from a scalar tiling by
+these full periodic sets. Individual bounded window pieces might have
+other tilings.
+
+\section{The obstruction on disks with holes}
+Let $D\subset B(0,R)$ contain a full interior collar
+$R-\varepsilon<|x|<R$. If the outer disks of two congruent copies
+overlap in positive area, the two copies of $D$ meet in an open set.
+Indeed two distinct centers at distance less than $2R$ admit a point
+equidistant from both at some distance in $(R-\varepsilon,R)$.
+Coincident centers are immediate. If fixed auxiliary subspaces are
+assigned to copies with orthogonality on every material overlap,
+the same subspaces therefore pack the \emph{outer disks}.
+For copies whose outer disks lie in a region of area $V$, with
+subspace dimensions $d_i$ and ambient dimension $r$, integration
+of the pointwise sum of projections gives
+\[
+          \pi R^2\sum_i d_i\le r V,\qquad
+          \frac{|D|\sum_i d_i}{rV}\le\frac{|D|}{\pi R^2}.
+\]
+If only the material lies in a square $Q_L$, the outer disks lie in
+a fixed-width enlargement, which has the same limiting area per
+$L^2$. Thus fixed polarizations on congruent copies have a strict
+material-density loss on every disk with a positive-area interior
+hole. The project's
+\href{../circular-holes/2026-10-14-circular-counterexample-reduction.tex}
+{circular-domain reduction} makes this class sufficient for the full
+problem.
+
+\begin{partFproposition}\label{p6-rigidity}
+Let $D$ be fixed, bounded, open and connected, $u$ a real normalized
+Dirichlet eigenfunction at $E$ and $u_1$ a real normalized positive
+ground state. Let $v_m\in W^{1,\infty}(D;\C^{r_m})$ satisfy
+$|v_m|\le1$. Suppose the two trials $v_m u$ and $v_m u_1$ each
+satisfy $q(f)\le (E+o(1))\|f\|^2$. Then
+\[
+              \inf_{b\in\C^{r_m}}\int_D|v_m-b|^2\longrightarrow0 .
+\]
+At zero energy error on the threshold trial alone, $v$ is constant.
+\end{partFproposition}
+\begin{proof}
+For every real eigenfunction $w$ of level $\lambda$, testing its
+weak equation against $w|v|^2$ gives
+\[
+       q(vw)-\lambda\|vw\|^2=\int_D w^2|\nabla v|^2.
+\]
+The test is valid by bounded Lipschitz multiplication on $H^1_0$,
+also for arbitrary $D$. At exact threshold, $u$ has a null zero set
+by interior analyticity and connectedness, yielding the last claim.
+For the limiting statement the integrals with weights $u^2,u_1^2$
+are $o(1),O(1)$ respectively. On every compact subset of $D$, the
+unweighted squared gradients have bounded integral by positivity of
+$u_1$. Off $\{|u|<t\}$ the gradient $L^2$ norm tends to zero for each
+$t>0$. On the remaining subset of that compact, its $L^1$ norm
+is bounded by a constant times the square root of its area, which
+tends to zero as $t\downarrow0$. Thus $\nabla v_m\to0$ in local $L^1$.
+On each ball compactly contained in $D$, the $L^1$ Poincar\'e inequality
+for Hilbert-valued functions makes $v_m$ close in $L^1$ to its mean
+with a dimension-independent constant. This follows from the usual
+line-segment proof with vector norms. Means on overlapping balls
+differ by $o(1)$. Fix one reference ball and use connectedness to
+join every compact exhaustion by finite chains of balls to it.
+The means have norm at most one, so boundedness upgrades convergence
+to $L^2$ on each compact and controls the remaining integral by four
+times its area. This proves the claim even for growing $r_m$.
+\end{proof}
+
+The obstruction to filling holes persists under an asymptotically
+vanishing energy error, even as the number of copies and vector
+components grow.
+
+\begin{partFcorollary}\label{p6-approx}
+Fix the connected collared domain $D$ above and a Dirichlet eigenvalue
+$E$ of $D$. In each configuration take finitely many copies of $D$
+and assign one or more unit vector fields to each copy, with values in
+a common $\C^r$. At almost every point of the union suppose all
+fields present are orthonormal. For every field pulled back to $D$,
+assume the two Rayleigh inequalities in Proposition~\ref{p6-rigidity}
+with common error $\epsilon\to0$ and a common choice of $u,u_1$.
+Assume the fields are $W^{1,\infty}$ individually. If $m$ is the
+total number of fields and $V$ is the area of a region containing
+all outer disks, then
+\[
+              \limsup_{\epsilon\to0}\frac{m|D|}{rV}
+                    \le \frac{|D|}{\pi R^2}.
+\]
+\end{partFcorollary}
+\begin{proof}
+By Proposition~\ref{p6-rigidity} there is a unit constant $b_i$ for
+each field $v_i$ with $\int|v_i-b_i|^2\le\eta$, where $\eta\to0$
+uniformly along the configurations. Otherwise a sequence of offending
+columns would contradict the proposition. One may normalize the
+approximating constant since the fields have unit norm.
+
+Fix $0<d<R$ and a point $x$. Consider just those $s$ columns whose
+outer disks of radius $R-d$ contain $x$. Partition their centers
+into finitely many bins of small diameter covering $B(x,R-d)$,
+with a fixed number depending on $d,R$ and the collar width. For
+each one or two bins there is a ball of fixed positive area $a_d$
+lying in the material of every copy in those bins. To see this,
+choose $R-d<r_0<R$ strictly inside the radial collar. Centers
+representing the two bins have distance $\le2(R-d)<2r_0$, so there
+is a point at distance $r_0$ from both. The bin diameters and test
+ball radius can both be chosen less than one quarter of the
+distance from $r_0$ to either collar edge.
+
+For the $t$ columns in those bins, let $B$ have the constant columns
+$b_i$. Somewhere in their common ball the matrix $W$ of the $t$
+fields is an isometry and $\|B-W\|_{\rm HS}^2\le 2t\eta/a_d$,
+by integration (zero error is immediate). Thus
+\[
+ \|B^*B-I_t\|_1\le
+ (\|W\|_{\rm HS}+\|B\|_{\rm HS})\|B-W\|_{\rm HS}
+ \le 2t\sqrt{2\eta/a_d}.
+\]
+Every diagonal or off-diagonal bin block of the full $s$-column
+Gram error is a compression or rectangular block of a matrix just
+estimated. The trace norm is contractive under such restrictions.
+Adding the finitely many blocks yields at most $C_d s\sqrt\eta$.
+The full Gram matrix has rank at most $r$, hence
+$s-r\le C_d s\sqrt\eta$. Integrating the resulting multiplicity
+bound gives $m\pi(R-d)^2\le rV/(1-C_d\sqrt\eta)$ once the
+denominator is positive. Take limits first in $\eta$ and then in
+$d$. No bound on $r$ or $m$ entered.
+\end{proof}
+
+The common multiplication hypothesis matters even on an entire
+occupied subspace. Choose one normalized real sign-changing
+threshold eigenfunction $w$ and let $w_\pm=\max(\pm w,0)$. In two
+orthonormal directions put $e=(e_1+e_2)/\sqrt2$. Map $w$ to
+$e_1 w_+-e_2 w_-$ and every occupied vector $f\perp w$ to $ef$.
+Both parts of $w$ belong to $H^1_0(D)$ and their squared masses and
+energies add to those of $w$. The mixed mass and energy against
+$ef$ are $1/\sqrt2$ times the original inner products against $w$,
+hence both vanish. This linear map therefore preserves the entire
+occupied mass and energy forms exactly, including multiple
+eigenvalues. Its threshold direction changes on the nodal set.
+The construction costs two auxiliary directions on one copy.
+Obtaining a useful rank count across overlapping copies requires
+control of the mixed terms between different copies.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorems above proved. P\'olya on every bounded open set remains open.
+\par\textbf{Limit.} Five
+vertices leave an impossible triangle on a nonzero block. Positive
+area holes with a surviving outer collar are invisible to the
+overlap graph of congruent disks. A common varying multiplier has
+the positive threshold energy cost in Proposition~\ref{p6-rigidity}.
+\par\textbf{Checks.} Checked all
+fifteen row differences modulo three, the averaged dimension,
+window and area factors, endpoint multiplicities, and the threshold
+identity. No external priority claim or formal verification.\par\endgroup
+
+\par\clearpage\endgroup
+\end{document}

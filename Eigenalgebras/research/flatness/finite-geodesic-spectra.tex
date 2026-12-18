@@ -1,0 +1,560 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Psic}[1]{\Psi_{\mathrm{cl}}^{#1}(M)}
+\DeclareMathOperator{\spanop}{span}
+\DeclareMathOperator{\adj}{adj}
+
+\setlength{\emergencystretch}{2em}
+
+\title{From finite geodesic spectra to flatness}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\begin{abstract}
+A uniform bound on the number of exponential terms in the restrictions
+of a Laplace eigenbasis to geodesics forces the metric to be flat.
+The proof organizes these terms into local phase rotations, then shows
+that the rotations descend to the manifold. Descent follows because a
+continuous velocity symbol with finite range is constant on each
+connected fiber patch. The descended rotations provide a commuting
+Killing frame.
+\end{abstract}
+
+\section{The geodesic input}
+
+Let $(M,g)$ be a smooth closed connected Riemannian manifold of dimension
+$n\geq2$. We use the nonnegative Laplacian
+$\Delta=-\operatorname{div}\nabla$ and a complete orthonormal basis
+$(\varphi_j)_{j\geq0}$ of $L^2(M;\C)$ with
+\[
+  \Delta\varphi_j=\lambda_j\varphi_j,
+  \qquad \mu_j=\sqrt{\lambda_j}.
+\]
+Write $\pi:SM\to M$ for the unit tangent bundle, $G_t$ for the geodesic
+flow, and $X$ for its generator. Thus
+$d\pi(X_{(x,v)})=v$.
+
+The starting point is the following consequence of Egorov's theorem.
+
+\begin{lemma}[Restrictions to geodesics]\label{lem:egorov}
+Suppose $f\in C^\infty(M)$ and $N_f\geq1$ satisfy
+\[
+  \#\{\mu_k:\langle f\varphi_j,\varphi_k\rangle\neq0\}
+  \leq N_f
+  \qquad\text{for every }j.
+\]
+Then, on every unit-speed geodesic $\gamma:\R\to M$,
+\[
+  f(\gamma(t))=\sum_{\ell=1}^{r}a_\ell e^{i\omega_\ell t},
+  \qquad r\leq N_f,\quad \omega_\ell\in\R.
+\]
+The coefficients and frequencies may depend on the geodesic.
+\end{lemma}
+
+We take Lemma~\ref{lem:egorov}, proved in \cite[Proposition~3.11]{GS},
+as input. Everything that follows uses only its conclusion. In particular,
+the argument proves the following statement without any assumption that
+finite spectral sums form an algebra.
+
+\begin{theorem}[Flatness from finite geodesic spectra]\label{thm:main}
+Suppose there is an integer $N\geq1$ such that, for every $j$ and every
+unit-speed geodesic $\gamma$,
+\begin{equation}\label{eq:geodesic-spectrum}
+  \varphi_j(\gamma(t))
+  =\sum_{\ell=1}^{r(j,\gamma)}
+       a_{j,\gamma,\ell}e^{i\omega_{j,\gamma,\ell}t},
+  \qquad r(j,\gamma)\leq N,\quad
+  \omega_{j,\gamma,\ell}\in\R.
+\end{equation}
+Then $g$ is flat.
+\end{theorem}
+
+There are three steps. Analyticity follows directly from analyticity
+along geodesics. The finitely many frequencies of a spectral embedding
+then produce a torus action on an open subset of $SM$. Finally, the
+uniform bound in \eqref{eq:geodesic-spectrum} forces this action to
+descend locally to commuting isometries of $M$.
+
+\section{Analyticity is already present}
+
+We use the Bochnak--Siciak line criterion: a smooth function on a ball
+about $0\in\R^n$ that is real analytic on every line segment through $0$
+is real analytic near $0$. Here analyticity is assumed on each whole
+segment in the ball, with no common complex extension required; see
+\cite[Introduction]{FM}.
+
+\begin{lemma}\label{lem:analyticity}
+If every basis function $\varphi_j$ is real analytic along every
+geodesic, then $M$ admits a compatible real analytic atlas in which
+$g$ and all the $\varphi_j$ are real analytic.
+\end{lemma}
+
+\begin{proof}
+Let $\A$ be the space of finite linear combinations of the
+$\varphi_j$. Smooth spectral expansions show that $\A$ is dense in
+$C^k(M)$ for every finite $k$. It is also invariant under $\Delta$ and
+complex conjugation.
+
+For $f\in\A$ and $p\in M$, the function $f\circ\exp_p$ is smooth near
+$0\in T_pM$. Its restrictions to radial lines are analytic by
+hypothesis. The line criterion, applied to real and imaginary parts,
+therefore makes $f\circ\exp_p$ analytic near $0$.
+
+Choose real functions $x^1,\ldots,x^n\in\A$ forming a coordinate chart
+$x$ near a given point; this is possible by $C^1$ density. For every
+$q$ in the chart, $x\circ\exp_q$ is analytic near $0$ and has invertible
+differential. Hence, for every $f\in\A$,
+\[
+  f\circ x^{-1}
+  =(f\circ\exp_q)\circ(x\circ\exp_q)^{-1}
+\]
+is analytic near $x(q)$. These charts form a compatible analytic atlas,
+since their transition maps have components in $\A$.
+
+It remains to recover the metric. In these coordinates,
+\begin{equation}\label{eq:coordinate-laplacian}
+  \Delta
+  =-\sum_{a,b}g^{ab}\partial_a\partial_b
+    +\sum_a(\Delta x^a)\partial_a.
+\end{equation}
+At a fixed point $q$, choose finitely many real functions $\psi_\ell\in\A$
+whose coordinate Hessians span the symmetric matrices. Such a choice
+exists by $C^2$ density. Near $q$, the equations
+\[
+  \sum_{a,b}g^{ab}\partial_a\partial_b\psi_\ell
+  =\sum_a(\Delta x^a)\partial_a\psi_\ell-\Delta\psi_\ell
+\]
+form a linear system of full rank for the coefficients $g^{ab}$.
+Every coefficient and every right-hand side is analytic, because
+$\Delta\A\subset\A$. Thus $g$ is analytic.
+\end{proof}
+
+In particular, \eqref{eq:geodesic-spectrum} supplies all the analyticity
+needed below. The metric recovery in this proof is the spectral-coordinate
+argument of \cite[Section~4.2]{GS}.
+
+\section{From geodesic frequencies to phase rotations}
+
+Finite geodesic spectra do not give constant-coefficient differential
+equations on an open subset of $SM$: the frequencies may vary with the
+initial direction. Already on a flat torus,
+\[
+  e^{ik\cdot(x+tv)}=e^{ik\cdot x}e^{it\,k\cdot v}.
+\]
+Phase rotations separate the fixed labels $k$ from the varying speeds
+$v$. The following proposition makes this separation on a common open
+set. For this construction, the bound may depend on the eigenfunction.
+The proof retains the local phase action from
+\cite[Proposition~5.3]{GS}, with analyticity supplied by
+Lemma~\ref{lem:analyticity}.
+
+\begin{proposition}[Coherent phase rotations]\label{prop:phases}
+Suppose that, for each $j$, the restrictions of $\varphi_j$ to all
+unit-speed geodesics contain at most $N_j$ exponential terms, where
+$N_j<\infty$. There are a nonempty connected open set $U\subset SM$,
+an analytic action of a torus $T$ on $U$, and an analytic,
+$T$-invariant map $\omega:U\to\mathfrak t$ such that
+\begin{equation}\label{eq:flow-as-phases}
+  G_tz=\exp_T(t\omega(z))\cdot z.
+\end{equation}
+Moreover, for each $j$ there is a set $S_j\subset\widehat T$ of at most
+$N_j$ characters such that
+\begin{equation}\label{eq:character-decomposition}
+  \pi^*\varphi_j\big|_U=\sum_{\alpha\in S_j}u_{j,\alpha},
+  \qquad
+  u_{j,\alpha}(\tau\cdot z)=\alpha(\tau)u_{j,\alpha}(z).
+\end{equation}
+The functions $u_{j,\alpha}$ are analytic on $U$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:analyticity} applies, so the metric, its geodesic flow,
+and all finite spectral sums are analytic.
+
+\smallskip\noindent
+\emph{Record a geodesic by finitely many eigenfunctions.}
+Choose real $e_1,\ldots,e_d\in\A$ such that
+$e=(e_1,\ldots,e_d):M\to\R^d$ is an embedding. To obtain one, approximate
+a smooth embedding in $C^1$ by finite spectral sums. For $z\in SM$, set
+\[
+  p_z(t)=e(\pi G_tz),\qquad
+  E(z)=\bigl(p_z(0),\dot p_z(0)\bigr).
+\]
+The map $E:SM\to\R^{2d}$ is an analytic embedding: its first component
+records the base point, and its second records the unit tangent vector
+through the injective differential of $e$. Its image is compact.
+
+After combining equal frequencies and removing zero amplitudes, write
+\begin{equation}\label{eq:embedding-spectrum}
+  p_z(t)=\sum_{\ell=1}^{r(z)}A_\ell(z)e^{i\omega_\ell(z)t},
+\end{equation}
+with distinct real frequencies and nonzero vectors $A_\ell(z)\in\C^d$.
+The integers $r(z)$ are uniformly bounded, since only finitely many
+basis functions enter $e$.
+
+\smallskip\noindent
+\emph{Work where the frequencies vary analytically.}
+Let $r=\max_{z\in SM}r(z)$. The span of the translates of $p_z$ has
+dimension $r(z)$, and differentiation on that space has the simple
+eigenvalues $i\omega_\ell(z)$. At a point with $r(z)=r$, choose $r$
+translates forming a basis and $r$ coordinate evaluations at fixed
+times for which the resulting evaluation matrix $\Phi(z)$ is invertible.
+This remains true nearby. If $\Phi_1(z)$ is the corresponding matrix
+for the derivatives of those translates, differentiation is represented
+by $\Phi(z)^{-1}\Phi_1(z)$. This is an analytic matrix with simple
+eigenvalues.
+
+Consequently, the set $\{r(z)=r\}$ is open. On it the increasingly
+ordered frequencies and their amplitudes are analytic; the amplitudes
+can be recovered by the spectral projections of the differentiation
+matrix. Let $U$ be a connected component of this set. Time translation
+gives
+\begin{equation}\label{eq:time-translation}
+  \omega_\ell(G_tz)=\omega_\ell(z),\qquad
+  A_\ell(G_tz)=e^{it\omega_\ell(z)}A_\ell(z),
+\end{equation}
+and $U$ is invariant under $G_t$.
+
+\smallskip\noindent
+\emph{Close the phase rotations.}
+Put $\omega(z)=(\omega_1(z),\ldots,\omega_r(z))$, and let
+$T\subset(S^1)^r$ be the closure of the subgroup generated by
+\[
+  \{(e^{it\omega_1(z)},\ldots,e^{it\omega_r(z)}):
+       t\in\R,\ z\in U\}.
+\]
+It is a connected closed subgroup, hence a torus. Identify its Lie
+algebra with a subspace $\mathfrak t\subset\R^r$, so that
+$\exp_T(tb)=(e^{itb_1},\ldots,e^{itb_r})$. In particular,
+$\omega(z)\in\mathfrak t$.
+
+For $\alpha\in\widehat T$, write
+$\alpha(\exp_T(tb))=e^{it\ell_\alpha(b)}$, with
+$\ell_\alpha\in\mathfrak t^*$. If $\alpha$ is nontrivial, the analytic
+function $\ell_\alpha(\omega(z))$ is not identically zero: otherwise
+$\alpha$ would be trivial on all the generators of $T$. Its zero set
+is therefore nowhere dense. Since $\widehat T$ is countable, Baire's
+theorem gives a dense set $U_*\subset U$ on which
+\begin{equation}\label{eq:dense-phases}
+  \overline{\{\exp_T(t\omega(z)):t\in\R\}}=T.
+\end{equation}
+Indeed, a proper closed subgroup of a torus is annihilated by a
+nontrivial character.
+
+For $\tau=(\tau_1,\ldots,\tau_r)\in T$, define
+\[
+  \Psi(\tau,z)=
+  \sum_{\ell=1}^r\tau_\ell
+    \bigl(A_\ell(z),\,i\omega_\ell(z)A_\ell(z)\bigr).
+\]
+If $z\in U_*$, this is a limit of points $E(G_tz)$, and hence belongs
+to the closed set $E(SM)\subset\C^{2d}$. By continuity the same holds
+for all $z\in U$. Thus
+\[
+  \tau\cdot z=E^{-1}\bigl(\Psi(\tau,z)\bigr)
+\]
+defines an analytic map $T\times U\to SM$.
+
+For $z\in U_*$, take a sequence $t_k$ with
+$\exp_T(t_k\omega(z))\to\tau$. Passing to the limit in
+$p_{G_{t_k}z}(s)=p_z(s+t_k)$ gives
+\begin{equation}\label{eq:rotated-curve}
+  p_{\tau\cdot z}(s)
+  =\sum_{\ell=1}^r\tau_\ell A_\ell(z)e^{i\omega_\ell(z)s}.
+\end{equation}
+Continuity extends this identity to every $z\in U$. It shows that
+$\tau\cdot z$ has exactly the same $r$ frequencies. Since $T$ is
+connected, $\tau\cdot z$ lies in the same component $U$. Uniqueness
+of the exponential expansion gives
+\[
+  \omega(\tau\cdot z)=\omega(z),\qquad
+  A_\ell(\tau\cdot z)=\tau_\ell A_\ell(z).
+\]
+These identities prove the action law and
+\eqref{eq:flow-as-phases}.
+
+\smallskip\noindent
+\emph{The same phase labels work for every eigenfunction.}
+Fix $j$ and put $u=\pi^*\varphi_j|_U$. For $\alpha\in\widehat T$,
+define its Fourier component by
+\[
+  u_\alpha(z)=\int_T\overline{\alpha(\tau)}\,u(\tau\cdot z)\,d\tau,
+\]
+with normalized Haar measure. These functions are analytic: on a
+neighborhood of each point, joint analyticity and compactness of $T$
+give uniform analytic derivative bounds under the integral.
+They satisfy
+$u_\alpha(\tau\cdot z)=\alpha(\tau)u_\alpha(z)$.
+
+For $z\in U_*$, distinct characters have distinct frequencies
+$\ell_\alpha(\omega(z))$. The absolutely convergent Fourier expansion
+of the smooth function $\tau\mapsto u(\tau\cdot z)$ therefore gives
+\[
+  u_\alpha(z)=
+  \lim_{R\to\infty}\frac{1}{2R}
+  \int_{-R}^{R}
+     e^{-it\ell_\alpha(\omega(z))}u(G_tz)\,dt.
+\]
+The function $t\mapsto u(G_tz)$ has at most $N_j$ exponential terms,
+so at most $N_j$ of these Fourier coefficients are nonzero.
+Every product of $N_j+1$ distinct functions $u_\alpha$ consequently
+vanishes on $U_*$, hence on $U$. On a connected analytic manifold,
+a product of finitely many nonzero analytic functions cannot vanish
+identically. Thus at most $N_j$ of the functions $u_\alpha$ are
+nonzero on $U$, proving \eqref{eq:character-decomposition}.
+\end{proof}
+
+For $b\in\mathfrak t$, let $Y_b$ denote the infinitesimal generator
+of $\exp_T(tb)$. The proposition has two consequences that will be
+used below:
+\begin{equation}\label{eq:commuting-fields}
+  [Y_b,Y_c]=0,\qquad [Y_b,X]=0,\qquad
+  X_z=(Y_{\omega(z)})_z.
+\end{equation}
+The second identity follows from the $T$-invariance of $\omega$.
+Also, setting $D_b=Y_b/i$, we have
+\begin{equation}\label{eq:annihilator-from-phases}
+  Q_{j,b}(D_b)\pi^*\varphi_j=0\quad\text{on }U,\qquad
+  Q_{j,b}(s)=\prod_{\alpha\in S_j}
+                    \bigl(s-\ell_\alpha(b)\bigr).
+\end{equation}
+The essential point is that $Q_{j,b}$ has \emph{constant coefficients
+on the whole of $U$}, and degree at most $N_j$.
+
+\section{Finite spectral complexity forces descent}
+
+The torus acts on the unit tangent bundle. To obtain a symmetry of
+$M$, its motion of the base point must be independent of the chosen
+unit tangent vector. A small operator lemma turns finite spectral
+complexity into exactly this independence.
+
+\begin{lemma}[A principal-symbol rank principle]\label{lem:rank}
+Let $\mathcal L\in M_r(\Psic{0})$, acting on $L^2(M;\C^r)$.
+Suppose that $(e_j)_{j\geq0}$ is a complete orthonormal basis of
+$L^2(M)$ and, for every $j$, there is $c_j\in\C^r\setminus\{0\}$
+such that
+\[
+  \mathcal L(c_j e_j)=0.
+\]
+Then $\det\sigma_0(\mathcal L)=0$ everywhere on $S^*M$.
+\end{lemma}
+
+\begin{proof}
+Normalize $|c_j|=1$ and define bounded diagonal operators
+$C_p e_j=(c_j)_p e_j$, $1\leq p\leq r$. For the column
+$\mathbf C=(C_1,\ldots,C_r)^{\mathsf T}$, completeness gives
+\[
+  \mathcal L\mathbf C=0,\qquad
+  \sum_{p=1}^r C_pC_p^*=I.
+\]
+Put $\ell=\sigma_0(\mathcal L)$. Choose an order-zero matrix $B$
+with principal symbol $\adj\ell$, and an order-zero scalar operator
+$D$ with principal symbol $\det\ell$. The composition calculus gives
+\[
+  B\mathcal L=DI+R,\qquad R\in M_r(\Psic{-1}).
+\]
+The operator $R$ is compact. Multiplication on the right by
+$\mathbf C$ shows that every $DC_p$ is compact. Hence
+\[
+  D=\sum_{p=1}^r(DC_p)C_p^*
+\]
+is compact. A compact classical order-zero pseudodifferential operator
+has zero principal symbol; see, for example, \cite[Theorem~2]{Melo}.
+Therefore $\det\ell=0$.
+\end{proof}
+
+Only boundedness is required of the diagonal operators $C_p$; they
+are not asserted to be pseudodifferential operators.
+
+\begin{samepage}
+\begin{lemma}[Descent from bounded cyclic dimension]\label{lem:descent}
+Let $U\subset SM$ be open and let $Y$ be a smooth real vector field
+on $U$. Suppose there is $N\geq1$ such that, for every $j$, a
+nonzero polynomial $Q_j\in\C[s]$ of degree at most $N$ satisfies
+\begin{equation}\label{eq:general-annihilator}
+  Q_j(Y/i)\pi^*\varphi_j=0\quad\text{on }U.
+\end{equation}
+Then $Y$ is locally projectable to $M$. More precisely, on every
+sufficiently small product neighborhood $W=\Omega\times B\subset U$
+with $B$ connected, there is a vector field $K$ on $\Omega$ such that
+\[
+  d\pi(Y_{(x,v)})=K(x).
+\]
+\end{lemma}
+\end{samepage}
+
+\begin{proof}
+Fix such a neighborhood and set $D=Y/i$. For $x\in\Omega$ and
+$\xi\in T_x^*M$, define
+\[
+  q(x,v;\xi)=\xi\bigl(d\pi(Y_{(x,v)})\bigr).
+\]
+The covector $\xi$ is independent of the unit vector $v$. We will
+show that, for fixed $(x,\xi)$, this function of $v$ takes at most
+$N$ values. Continuity and connectedness will then make it constant.
+
+Choose arbitrary $v_0,\ldots,v_N\in B$. For $0\leq a,p\leq N$,
+evaluation along the local section $x\mapsto(x,v_a)$ defines
+a differential operator on $\Omega$:
+\[
+  L_{ap}f(x)=\bigl(D^p\pi^*f\bigr)(x,v_a).
+\]
+It has order at most $p$ and degree-$p$ principal symbol
+\[
+  \sigma_p(L_{ap})(x,\xi)=q(x,v_a;\xi)^p.
+\]
+Indeed, each application of $D$ can differentiate $f$ once in the
+base variables; vertical derivatives act only on the coefficients.
+
+Let $\chi\in C_c^\infty(\Omega)$ equal one near a prescribed
+$x_0\in\Omega$, extend $\chi L_{ap}$ by zero to $M$, and set
+\[
+  P=\sqrt{\Delta},\qquad
+  \mathcal L_{ap}=\chi L_{ap}(1+P)^{-p}\in\Psic{0}.
+\]
+Write $Q_j(s)=\sum_{p=0}^N a_{jp}s^p$ and put
+$c_{jp}=a_{jp}(1+\mu_j)^p$. Evaluating
+\eqref{eq:general-annihilator} at each $v_a$ yields
+\[
+  \mathcal L(c_j\varphi_j)=0,\qquad c_j\neq0.
+\]
+Lemma~\ref{lem:rank} therefore makes the principal-symbol matrix
+singular. At $(x_0,\xi)$ with $|\xi|_g=1$, this matrix is
+\[
+  \bigl(q(x_0,v_a;\xi)^p\bigr)_{a,p=0}^N.
+\]
+It is a Vandermonde matrix, so
+\[
+  \prod_{0\leq a<b\leq N}
+     \bigl(q(x_0,v_b;\xi)-q(x_0,v_a;\xi)\bigr)=0.
+\]
+Thus $q(x_0,\cdot;\xi)$ cannot take $N+1$ distinct values.
+Since $B$ is connected, it is constant. Homogeneity gives the same
+conclusion for every covector $\xi$.
+
+The point $x_0$ was arbitrary, and covectors separate tangent
+vectors. Hence $d\pi Y$ is independent of $v$ on $W$.
+Evaluating it at any fixed $v\in B$ defines the required smooth
+vector field $K$.
+\end{proof}
+
+This is the only step that requires one bound $N$ for the entire
+eigenbasis. Its geometric content is that a continuous family of
+base velocities cannot fit into a uniformly finite set of symbol values.
+
+\section{Commuting symmetries force flatness}
+
+The unit-speed parametrization converts projectable geodesic
+symmetries into isometries.
+
+\begin{lemma}\label{lem:killing}
+Suppose a vector field $Y$ on an open subset of $SM$ is locally
+projectable to $K$ and satisfies $[Y,X]=0$. Then $K$ is a local
+Killing field.
+\end{lemma}
+
+\begin{proof}
+Let $R_s$ and $F_s$ be the local flows of $Y$ and $K$, respectively.
+Projectability gives $\pi R_s=F_s\pi$, while $[Y,X]=0$ gives
+$R_sG_t=G_tR_s$ wherever the local compositions are defined.
+Differentiating their projections at $t=0$ shows that
+\[
+  R_s(x,v)=\bigl(F_s(x),dF_s|_xv\bigr).
+\]
+Since $R_s(x,v)\in SM$, the vector $dF_s|_xv$ has unit length.
+Differentiating this identity at $s=0$ gives
+\[
+  (\mathcal L_Kg)_x(v,v)=0
+\]
+for an open set of unit vectors at each base point. A quadratic
+form vanishing on an open subset of the unit sphere vanishes
+identically. Thus $\mathcal L_Kg=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:analyticity}, the metric is analytic.
+Apply Proposition~\ref{prop:phases} with $N_j=N$ and choose a basis
+$b_1,\ldots,b_m$ of $\mathfrak t$. Write $Y_a=Y_{b_a}$.
+The polynomials in \eqref{eq:annihilator-from-phases} have degree
+at most $N$, so Lemma~\ref{lem:descent} makes every $Y_a$
+projectable on a common product neighborhood
+$W=\Omega\times B\subset U$. Let its projection be $K_a$.
+
+The fields $K_a$ commute, because the $Y_a$ commute, and are
+Killing by \eqref{eq:commuting-fields} and
+Lemma~\ref{lem:killing}. They also span every tangent space of
+$\Omega$: for each $(x,v)\in W$,
+\[
+  v=d\pi(X_{(x,v)})
+    \in\spanop_{\R}\{K_1(x),\ldots,K_m(x)\}.
+\]
+A linear subspace containing an open patch of the unit sphere is
+the whole tangent space.
+
+Choose $n$ of the $K_a$ that form a frame near a point and shrink
+$\Omega$ accordingly. Relabel them $K_1,\ldots,K_n$. Since they
+are Killing and commute,
+\[
+  K_a\bigl(g(K_b,K_c)\bigr)
+  =(\mathcal L_{K_a}g)(K_b,K_c)
+    +g([K_a,K_b],K_c)+g(K_b,[K_a,K_c])=0.
+\]
+Their inner products are therefore constant, and the Koszul formula
+gives
+\[
+  \nabla_{K_a}K_b=0\qquad(1\leq a,b\leq n).
+\]
+This is a parallel frame, so the curvature vanishes on $\Omega$.
+The curvature tensor is analytic and $M$ is connected; hence it
+vanishes on all of $M$.
+\end{proof}
+
+Applying Lemma~\ref{lem:egorov} with $f=\varphi_j$ shows, in
+particular, that a uniform bound on the number of eigenspaces met
+by every product $\varphi_j\varphi_k$ forces $g$ to be flat.
+
+\begin{thebibliography}{9}
+
+\bibitem{FM}
+B.~L.~Fridman and D.~Ma,
+\emph{Osgood--Hartogs-type properties of power series and smooth functions},
+Pacific J. Math. \textbf{251} (2011), no.~1, 67--79.
+\href{https://doi.org/10.2140/pjm.2011.251.67}
+     {doi:10.2140/pjm.2011.251.67}.
+
+\bibitem{GS}
+J.~Greilhuber and R.~Speciel,
+\emph{Inferring geometric structure from eigenfunction triple products},
+manuscript dated October 24, 2026. Numbering refers to that draft.
+For the restriction lemma in the public version, see
+\href{https://arxiv.org/abs/2611.03619v1}{arXiv:2611.03619v1},
+Proposition~3.2.
+
+\bibitem{Melo}
+S.~T.~Melo,
+\emph{Norm closure of classical pseudodifferential operators does not
+contain H\"ormander's class},
+arXiv:math/0312261 (2003).
+\url{https://arxiv.org/abs/math/0312261}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1012 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parskip}{1.5pt}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\width}{\operatorname{width}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newtheorem*{claimmain}{Proposed theorem}
+\title{A multiscale approach to the\\ Motzkin--Schmidt strip conjecture}
+\author{}
+\date{Research draft for verification \enspace$\cdot$\enspace 11 December 2026}
+\hypersetup{pdftitle={A multiscale approach to the Motzkin--Schmidt strip conjecture}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proposed proof that every set of $N$ points in the unit square
+has three points in a strip of width $o(N^{-1})$, uniformly over the set.
+A random projection at scale $N^{-1}$ yields a stationary process on a line.
+Ratios of transverse distances encode a nested family of clusters. We
+integrate over all velocity normalizations of each cluster to recover
+shear invariance. We seek to replace this infinite measure by an
+equivalent invariant probability and to exclude nonempty stationary
+families of pairwise nonparallel lines of depth two. A reciprocal-density identity then contradicts the accumulated
+loss of density down each branch. The argument is qualitative and is
+presented for independent checking.
+\end{abstract}
+
+\section{Statement and plan}
+
+For a finite $Q\subset\R^2$ put
+\[
+ \width(Q)=\min_{\theta\in S^1}
+ \left(\max_{q\in Q}q\cdot\theta-\min_{q\in Q}q\cdot\theta\right).
+\]
+This is the full width of a narrowest closed strip containing $Q$. Write
+\[
+ \Phi_3(N)=\sup_{\substack{P\subset[0,1]^2\\ \#P=N}}
+          \ \min_{\substack{Q\subset P\\ \#Q=3}}\width(Q).
+\]
+The question is Conjecture~1 of \cite[\S7]{CPZ} and
+\cite[p.~2]{BG}. Bhowmick and Gottwald \cite[Theorem~1.2]{BG}
+prove $\limsup N\Phi_3(N)\le 3/4$.
+
+\begin{claimmain}
+$\displaystyle\lim_{N\to\infty}N\Phi_3(N)=0$.
+\end{claimmain}
+
+The proof is by contradiction. Its organization separates the three
+issues that arise when projected points coalesce at many different scales.
+Sections~\ref{sec:limit} and~\ref{sec:lift} construct the limiting
+configurations and a measure $M$ recording all scales.
+Section~\ref{sec:cost} deduces the contradiction from
+Propositions~\ref{prop:cover} and~\ref{prop:diffuse}.
+Their proofs occupy Sections~\ref{sec:cover} and~\ref{sec:diffuse},
+respectively. The latter section is independent of the cluster
+construction.
+
+\paragraph{Conventions.}
+A line with parameters $(x,y)$ has position $y+tx$ at time $t$.
+A configuration has \emph{depth two} if for every $t$ each open interval
+of length one contains at most two positions, counted with multiplicity.
+All tuple counts are ordered and use distinct indices unless stated
+otherwise. Constants in $\lesssim$ can depend on the fixed counterexample
+constant $c$ below. The usual pointwise and mean ergodic theorems for
+real translations, the mean ergodic theorem for commuting translations,
+and ergodic decomposition of stationary probabilities on standard Borel
+configuration spaces are used throughout.
+
+\section{The projected process and its scales}\label{sec:limit}
+
+Suppose that for a sequence $N\to\infty$ there are sets $P_N$ of
+$N$ points and a fixed $c>0$ such that every strip of width
+$\delta=c/N$ meets $P_N$ in at most two points. For a fixed $p$ the arcs
+\[
+ \{\theta\in S^1:\abs{\theta\cdot(p-q)}<\delta/2\},
+ \qquad q\in P_N\setminus\{p\},
+\]
+are disjoint. Every distance is greater than $\delta$, since otherwise
+a line joining one endpoint to a third point would give a forbidden strip.
+The lengths of the arcs therefore give
+\begin{equation}\label{eq:energy}
+ \sup_p\sum_{q\ne p}\frac{\delta}{|p-q|}\lesssim 1.
+\end{equation}
+
+\begin{lemma}\label{lem:micro}
+For each fixed $C<\infty$ only $o(N)$ points have a neighbor within
+$C\delta$.
+\end{lemma}
+\begin{proof}
+Take $C>1$. If the assertion fails, choose one such neighbor $q_p$
+for each of a positive proportion of the points. Restrict to a
+positive proportion for which the unoriented directions of $q_p-p$
+lie in an arc of radius less than $\frac14\arcsin(1/C)$. Keep an
+independent subset of at least a third of these vertices in the graph
+of designated edges. Indeed every induced subgraph has at most as
+many edges as vertices, hence contains a vertex of degree at most two.
+
+For distinct retained $p,r$, the distance of $q_p$ from the line $pr$
+exceeds $\delta$. Hence the angle of $pr$ with the central direction
+of the arc is bounded away from zero modulo $\pi$. Orthogonal projection
+onto the perpendicular direction is bi-Lipschitz on the retained set.
+Order its projected coordinates $u_1<\cdots<u_m$. For $h\le m/2$,
+$\sum_{j\le m-h}(u_{j+h}-u_j)\lesssim h$, so Cauchy--Schwarz gives
+$\sum_{j\le m-h}(u_{j+h}-u_j)^{-1}\gtrsim m^2/h$.
+Summing in $h$ yields reciprocal energy $\gtrsim_C m^2\log m$,
+contrary to \eqref{eq:energy} when $m\gtrsim N$.
+\end{proof}
+
+Choose $\theta$ uniformly on $S^1$ and $b$ independently and uniformly
+on $[-3,3]$. Use the coordinates
+\begin{equation}\label{eq:XY}
+ Y_p=(p\cdot\theta-b)/\delta,\qquad X_p=p\cdot\theta^\perp .
+\end{equation}
+For each fixed bounded interval $J$ and all sufficiently large $N$,
+\begin{equation}\label{eq:mom}
+ \E N_Y(J)=\frac c6|J|,\qquad
+ \E[N_Y(J)(N_Y(J)-1)]\lesssim |J|^2 .
+\end{equation}
+Indeed the contribution of $p\ne q$ to the second estimate is
+$O(\delta^2|J|^2/|p-q|)$ by first integrating in $b$, then in
+$\theta$. Apply \eqref{eq:energy}. The depth bound gives the deterministic
+bound $N_Y(J)\le 2(|J|+2)$.
+
+\subsection{Marks and convergence}
+
+For a pair write $d_{ij}=|X_i-X_j|$ in the finite configuration. Retain
+the signs of the differences $X_i-X_j$, all ratios $d_{ij}/d_{kl}$,
+and all $d_{ij}/\delta$. The ratios take values in the compactification
+$[0,\infty]$. Finite projections with an exactly zero gap have probability
+zero. We regard the limits of the marks as part of the data.
+
+Here are details of the subsequence construction. In each window $[-m,m]$
+use the increasing order of the offsets and record the number of points,
+their offsets and the indicated finite array of marks. These data lie in
+a finite union of compact spaces, allowing ties temporarily. Take a weakly
+convergent subsequence in the countable product over $m\in\N$. By
+\eqref{eq:mom}, a fixed endpoint has zero probability of being hit in the
+limit. A cover of $[-m,m]$ by $O_m(1/\eta)$ overlapping intervals of
+length $3\eta$ shows that the probability of a pair at offset distance
+less than $\eta$ is $O_m(\eta)$. The limit is thus simple and the arrays
+are consistent under restriction. One may realize the convergence
+almost surely by the Skorokhod representation theorem on this compact
+metrizable product.
+
+Denote the resulting process by $\Y=\{Y_i:i\in\I\}$, including its
+marks. It is stationary in $Y$, by changing $b$ by a fixed multiple of
+$\delta$ before taking the limit. It has intensity $c/6$ and the same
+local count bound. In each fixed window the probability that a point
+having a neighbor at Euclidean distance $\le C\delta$ is seen is $o(1)$
+by Lemma~\ref{lem:micro} and integration in $b$. Since bounded offset
+differences correspond to a normal displacement $O(\delta)$, almost surely
+every visible pair has
+\begin{equation}\label{eq:escape}
+ d_{ij}/\delta\longrightarrow\infty .
+\end{equation}
+
+\subsection{Clusters}
+
+All limiting comparisons of the $d_{ij}$ are understood through the
+marks. Write $d\preceq d'$ if $d/d'$ has finite limit, and $d\prec d'$
+if the limit is zero. Define
+\[
+ B_{ij}=\{i\}\cup\{k\ne i:d_{ik}\preceq d_{ij}\},\qquad
+ \B=\{B_{ij}:i\ne j\},
+\]
+where identical subsets are included only once. The triangle inequality
+shows that two intersecting clusters are nested. Specifically the one
+of smaller or comparable scale is contained in the other. The joining
+cluster $B_{ij}$ is the smallest cluster containing $i,j$.
+
+In $B=B_{ij}$ use the velocity coordinates
+\[
+ v_k=\lim\frac{X_k-X_i}{d_{ij}}\quad(k\in B).
+\]
+Another defining pair gives a positive affine change of these coordinates.
+Call the level sets of $v$ the \emph{children} of $B$. Equivalently
+two distinct indices lie in the same child precisely when
+$d_{kl}\prec d_{ij}$. A child need not itself be a cluster.
+Each cluster has at least two children. Every proper subcluster lies
+in a single child. The constructions are measurable, for instance by
+enumerating pairs in successive bounded offset windows and using the
+first representative of each cluster.
+
+For every $B$ the lines $(v_k,Y_k)_{k\in B}$ have depth two. At the
+finite level an interval of length less than one for
+$Y_k+t(X_k-X_i)/d_{ij}$ corresponds to a strip with normal
+$\theta+t\delta\theta^\perp/d_{ij}$ and width at most $\delta$.
+A strict violation in the limit would persist for a finite triple.
+This also proves the assertion simultaneously for all real $t$.
+
+\begin{lemma}[Root property]\label{lem:root}
+If $|Y_i-Y_j|<1$ then $B_{ij}=\I$.
+\end{lemma}
+\begin{proof}
+If $k\notin B_{ij}$, in $B_{ik}$ the velocities of $i,j$ agree and
+differ from that of $k$. At the crossing of $i,k$ all three positions
+fit in an open interval of length one.
+\end{proof}
+
+
+\section{Integrating over all velocity scales}\label{sec:lift}
+
+We work with locally finite counting measures on the parameter plane,
+with the vague Borel structure. Restrict to depth-two configurations with
+at least two distinct velocities. The maps
+\[
+ T_s(x,y)=(x,y+s),\qquad S_t(x,y)=(x,y+tx),\qquad
+ A_{\alpha,\beta}(x,y)=(\alpha x+\beta,y),\quad\alpha>0
+\]
+act on configurations by pushforward. We call the commuting $T_s,S_t$
+the \emph{plane action}. Define a measure $M$ on this space by
+\begin{equation}\label{eq:lift}
+ \int F\dd M=\E\sum_{B\in\B}\int_\R\int_0^\infty
+ F\big(\{(z+w v_i,Y_i):i\in B\}\big)\,\frac{\mathrm dw}{w}\dd z ,
+ \qquad F\ge0 .
+\end{equation}
+The change $v\mapsto a v+b$, $a>0$, leaves the integral unchanged
+by the substitution $(z,w)\mapsto(z+bw,aw)$. In particular
+$(A_{\alpha,\beta})_*M=\alpha^{-1}M$.
+
+A given ordered pair has distinct velocities in exactly one cluster,
+namely $B_{ij}$. Thus, on requiring $x_i$ to lie in an interval of
+length $L$ and $a\le|x_i-x_j|\le b$ with $0<a<b$, integration of that
+pair in \eqref{eq:lift} contributes exactly
+\begin{equation}\label{eq:chart}
+ L\log(b/a).
+\end{equation}
+Restricting both offsets to a bounded interval makes this a finite
+integral after summing over pairs. Such conditions on a witnessing pair
+exhaust the space, so $M$ is $\sigma$-finite. It is nonzero since a
+stationary process of positive intensity has positive probability of
+containing at least two points.
+
+\begin{lemma}\label{lem:shear}
+$M$ is invariant under the plane action.
+\end{lemma}
+\begin{proof}
+Offset translation follows immediately from stationarity. For the shear,
+consider the finite-set configurations
+\[
+ \Xi_N=\left\{\left(\frac{p\cdot\theta^\perp-a}{r},
+                    \frac{p\cdot\theta-b}{\delta}\right):p\in P_N\right\}
+\]
+integrated over $a,b\in\R$, $r>0$, $\theta\in S^1$, with measure
+\begin{equation}\label{eq:prelift}
+ \frac{\mathrm d\theta}{2\pi}\frac{\mathrm db}{6}
+                \frac{\mathrm da}{r}\frac{\mathrm dr}{r}.
+\end{equation}
+Here $\mathrm d\theta$ denotes angular length. For a bounded offset
+window, $b\in[-3,3]$ automatically for large $N$ whenever a point is
+seen.
+
+Test the induced measures against bounded continuous functions of the
+configuration multiplied by a sum of continuous compactly supported
+pair weights. Require the weight to vanish unless the velocity gap
+lies in $[\eta,K]$, $0<\eta<K<\infty$. For each tagged pair change
+variables to $z=(X_i-a)/r$, $w=d_{ij}/r$. The last two factors of
+\eqref{eq:prelift} become $\mathrm dz\,\mathrm dw/w$ and the variables
+range in a fixed compact subset of $\R\times(0,\infty)$. In a bounded
+offset window all indices outside $B_{ij}$ escape compact velocity
+windows. The remaining coordinates converge to the corresponding
+affine copy of $B_{ij}$. The deterministic offset count bound gives
+dominated convergence to \eqref{eq:lift}, by the marked convergence
+in Section~\ref{sec:limit}. For any fixed $L$, the contribution from
+$r\le L\delta$ tends to zero by \eqref{eq:escape}. These tests determine
+the measure, since the space is covered by countably many positive
+pair-weight sets on which the weight can be divided out.
+
+Fix $t$. Put $\gamma=\arctan(t\delta/r)$, rotate $\theta$ towards
+$\theta^\perp$ by $\gamma$, and set
+\[
+ b'=b\cos\gamma+a\sin\gamma,\qquad
+ a'=a\cos\gamma-b\sin\gamma,\qquad r'=r .
+\]
+This preserves \eqref{eq:prelift}. The transformation of a point is
+\begin{equation}\label{eq:rotation}
+ (x,y)\longmapsto\cos\gamma\,\big(x-t(\delta/r)^2y,\ y+tx\big).
+\end{equation}
+On $r>L\delta$ and for $L$ large depending on the test and $t$,
+the inverse image of the tagged window under \eqref{eq:rotation} stays
+in a fixed compact window with velocity gap at least $\eta/2$.
+In this enlarged window $\delta/r\to0$ almost surely on the tagged
+parametrization. Thus the transformed test converges by the same
+dominated convergence argument to the test composed with $S_t$.
+The part $r\le L\delta$ is negligible also for the transformed test,
+by the exact change of variables and $r'=r$. Comparing the two limits
+proves shear invariance.
+\end{proof}
+
+\begin{lemma}[Displacement of two offsets]\label{lem:pair}
+For any plane-invariant measure with locally finite ordered pair
+intensity on compact windows separated from $x_i=x_j$, that intensity
+on $x_i\ne x_j$ is
+\begin{equation}\label{eq:pair}
+ \kappa(\mathrm dx_i,\mathrm dx_j)\,\mathrm dy_i\,\mathrm dy_j .
+\end{equation}
+The same holds after multiplication by a bounded nonnegative invariant
+function.
+\end{lemma}
+\begin{proof}
+Disintegrate on the velocity coordinates, using a strictly positive
+integrable weight to obtain a finite control measure if necessary, then
+undoing the weight in the conditional measures. The offset measures
+are locally finite almost everywhere by exhaustion of the separated
+velocity windows. They are invariant simultaneously for rational $s,t$
+under translation by $(s+t x_i,s+t x_j)$. These shifts are dense in
+$\R^2$ for distinct velocities. Continuity on compactly supported tests
+and uniqueness of Haar measure prove the assertion.
+\end{proof}
+
+\section{The reciprocal-density argument}\label{sec:cost}
+
+We state the two ingredients whose proofs follow. The first concerns
+the specific measure \eqref{eq:lift}. The second concerns general
+stationary probabilities.
+
+\begin{proposition}[Finite invariant measures]\label{prop:cover}
+There exists a plane-invariant probability equivalent to $M$, that is,
+having the same null sets.
+\end{proposition}
+
+\begin{proposition}[Nonparallel lines]\label{prop:diffuse}
+A plane-invariant probability carried by depth-two configurations in
+which no two lines have equal velocity is concentrated on the empty
+configuration.
+\end{proposition}
+
+We first deduce the proposed theorem from these propositions.
+
+\subsection{Every child has positive density}
+
+For a set of indices $D$ write
+\[
+ \lambda_D=\lim_{R\to\infty}\frac{\#\{i\in D:|Y_i|\le R\}}{2R}
+\]
+when the limit exists. Write $\lambda=\lambda_\I$. A stationary
+locally bounded point process has a spatial density given by the
+conditional mean of its unit-interval count on the invariant
+$\sigma$-field. This follows by integrating the count over translates,
+with a bounded boundary error. On the event of zero density the
+configuration is empty almost surely, as can be seen by taking
+conditional expectations over all integer translates of the unit
+interval.
+
+Apply this observation under Proposition~\ref{prop:cover}. By
+\eqref{eq:lift} almost surely all clusters simultaneously have positive
+spatial density. Indeed the offset counts for any fixed cluster do
+not depend on its velocity normalization, and the family is countable.
+
+For a configuration $\Xi$ define an invariant version of the density by
+\begin{equation}\label{eq:rhostar}
+ \widehat\lambda(\Xi)=\sup_{m\ge1}\limsup_{R\to\infty}
+    \frac{\#\{i: |x_i|\le m,\ |y_i|\le R\}}{2R}.
+\end{equation}
+For bounded velocities, any fixed shear changes the offset window by
+a bounded amount. Thus \eqref{eq:rhostar} is invariant under the plane
+action, and taking the supremum makes it invariant under positive
+affine velocity changes as well. By conditional monotone convergence
+and the spatial ergodic theorem it agrees almost surely with the total
+spatial density under the equivalent probability.
+
+Decompose that probability into plane-ergodic components. On each
+typical component the random measures
+\begin{equation}\label{eq:emp}
+   \frac1{2R}\sum_{|y_i|\le R}\delta_{x_i}
+       \ \longrightarrow\ \nu
+\end{equation}
+converge weakly almost surely to the deterministic velocity intensity
+$\nu(E)=\E\#\{i:x_i\in E,\,y_i\in[0,1)\}$ on that component.
+Indeed for a countable determining family of compactly supported
+continuous tests the spatial limits are also shear invariant, hence
+constant. Convergence of the total masses follows from
+\eqref{eq:rhostar} and ergodicity.
+
+If two lines in a lifted cluster have identical velocity, their joining
+cluster is strictly smaller and has positive density. All its indices
+have that same velocity in the larger cluster. This simultaneous
+property transfers from the original marked process to $M$ by
+\eqref{eq:lift}. By the closed-set inequality for \eqref{eq:emp} such a
+velocity is an atom of $\nu$. Remove the deterministic countable set
+of atoms on the component. The rest is a stationary process without
+parallel lines, hence empty by Proposition~\ref{prop:diffuse}. For each
+fixed atom, spatial averaging of its count gives exactly its atomic
+mass, since the limit is shear invariant. We conclude, again transferring
+back by \eqref{eq:lift}, that almost surely for every cluster $B$,
+\begin{equation}\label{eq:split}
+ \lambda_D>0\quad\text{for each child }D,\qquad
+ \sum_{D\text{ child of }B}\lambda_D=\lambda_B .
+\end{equation}
+In particular, for each $i$ in a child there is another index in the
+same child and their joining cluster lies in that child.
+
+\subsection{A linear identity}
+
+Define, for $R>0$,
+\[
+ H(R)=\E\sum_{i:Y_i\in[0,1)}
+        \ \sum_{\substack{j\ne i\\ |Y_j-Y_i|<R}}
+        \frac1{\lambda_{B_{ij}}}.
+\]
+Apply Lemma~\ref{lem:pair} to $M$ with weight
+$\min(m,1/\widehat\lambda)$. Use the chart $x_i\in[0,1]$,
+$1\le|x_i-x_j|\le2$. By \eqref{eq:chart} each original ordered pair
+contributes exactly $\log 2$ times its truncated weight. The offset
+region $y_i\in[0,1)$, $|y_j-y_i|<R$ has area $2R$. Taking $m\to\infty$
+gives, for any fixed $0<e<1/2$,
+\begin{equation}\label{eq:H}
+ H(R)=\frac{R}{e}H(e),\qquad
+ H(e)\le \E\frac{\#\{i:Y_i\in[0,1)\}}{\lambda}\le1.
+\end{equation}
+Indeed a line has at most one neighbor within $e$ and the joining
+cluster for that pair is $\I$ by Lemma~\ref{lem:root}. The final bound
+is conditional expectation, taking the quotient to be zero on the
+empty process.
+
+\subsection{Summing down a branch}
+
+For $i\in B$, let $D_B(i)$ be its child. We prove
+\begin{equation}\label{eq:diverge}
+ \sum_{B\ni i}\left(1-\frac{\lambda_{D_B(i)}}{\lambda_B}\right)=\infty
+ \quad\text{for every } i\in\I\quad\text{almost surely}.
+\end{equation}
+It is important here that the order of clusters along a branch may be
+dense.
+
+First, $\inf_{B\ni i}\lambda_B=0$ for every $i$. Fix $a>0$ and consider
+the equivariant set of lines whose infimum is at least $a$. Given any
+finite selection of at least two such lines, for each $i$ choose the
+smallest of its joining clusters with the other selected lines. The
+child toward $i$ excludes the other selected lines. These children
+are disjoint by nesting. Each contains a joining cluster through $i$
+by \eqref{eq:split}, so has density at least $a$. Thus the selected
+set has cardinality at most $\lambda/a$. A stationary finite set on
+the line is empty almost surely. Take rational $a>0$.
+
+For the countable additivity needed next let $\B_n$ be the clusters
+having at least two children of density at least $1/n$. Then
+$\#\B_n\le n\lambda$. In a finite subfamily let $d_B$ be the number
+of maximal strict subclusters of $B$ in the subfamily. Subtracting their
+densities from $\lambda_B$ leaves at least $(2-d_B)/n$, since each lies
+in one child. Sum over the finite subfamily. The left side telescopes
+to the sum of its maximal densities, at most $\lambda$, and the right
+side is at least the cardinality divided by $n$. This proves the bound.
+
+For a cluster $C$ and a strict ancestor $B$, denote by $D_B(C)$ the
+child containing $C$. The sets $B\setminus D_B(C)$ for all strict
+ancestors partition $\I\setminus C$. In fact for any $i\in C$ and
+$j\notin C$ the required ancestor is $B_{ij}$. We claim that
+\begin{equation}\label{eq:mass}
+ \lambda-\lambda_C=
+ \sum_{B\supsetneq C}(\lambda_B-\lambda_{D_B(C)})
+ \qquad\text{simultaneously for all } C .
+\end{equation}
+Finite additivity gives the inequality $\ge$. For equality fix $n$
+and sum the counting measures of $\I\setminus C$ over $C\in\B_n$.
+This sum is stationary and uniformly locally bounded, since $\lambda$
+is bounded by the depth condition. Its expected mass in a unit interval
+is $\E\sum_{C\in\B_n}(\lambda-\lambda_C)$ by spatial averaging. Approximate
+each complement by the preceding partition with $B$ restricted to
+$\B_m$. The same reasoning identifies the expected mass with the
+expected sum of the corresponding density differences. As $m\to\infty$
+the measures increase to the full sum by \eqref{eq:split}. Monotone
+convergence gives equality in expectation. The nonnegative deficits
+vanish almost surely, and $n$ is arbitrary.
+
+The intervals $(\lambda_{D_B(i)},\lambda_B]$ for $B\ni i$ are disjoint.
+By \eqref{eq:mass} they cover $(\lambda_C,\lambda]$ up to a null set
+for each $C\ni i$. Their union therefore covers $(0,\lambda]$ up to a
+null set. Integrating $\mathrm du/u$ gives
+$\sum_{B\ni i}\log(\lambda_B/\lambda_{D_B(i)})=\infty$.
+If infinitely many ratios $\lambda_{D_B(i)}/\lambda_B$ are at most
+$1/2$, \eqref{eq:diverge} follows at once. Otherwise use
+$-\log x\le2(1-x)$ for $1/2\le x\le1$ on all but finitely many terms.
+
+Finally, the indices $j$ with $B_{ij}=B$ are exactly $B\setminus D_B(i)$.
+Fatou's lemma and positive intensity yield
+\[
+ \liminf_{R\to\infty}\frac{H(R)}{2R}\ge
+ \E\sum_{i:Y_i\in[0,1)}
+       \sum_{B\ni i}\frac{\lambda_B-\lambda_{D_B(i)}}{\lambda_B}
+ =\infty .
+\]
+This contradicts \eqref{eq:H}. It remains to prove the two propositions.
+
+
+\section{Recurrence of the measure on clusters}\label{sec:cover}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cover}]
+We explain why the possibly infinite measure $M$ admits an equivalent
+invariant probability. For every nonnegative, integrable, plane-invariant
+density $f$ take the set $\{f>0\}$ modulo $M$-null sets. Their essential
+union is a countable union modulo null sets. For example, take a
+probability equivalent to $M$ without requiring invariance and approximate
+the supremum of the measures of finite unions. A weighted sum of the
+corresponding normalized invariant densities gives a finite invariant
+measure positive on that union.
+
+Let $\mathcal D$ be its complement, and let $M_0=M|_{\mathcal D}$.
+This measure has no nonzero finite invariant measure absolutely
+continuous with respect to it. The maps $A_{\alpha,\beta}$ normalize
+the plane action and preserve the measure class of $M$. They therefore
+preserve $\mathcal D$ modulo null sets and
+$(A_{\alpha,\beta})_*M_0=\alpha^{-1}M_0$.
+
+We will use the following precise interpretation. For almost every
+original configuration, on every cluster $B$ the indicator of
+$\mathcal D$ is constant for almost every $(z,w)$ in
+\eqref{eq:lift}. Indeed integrate the equality of the two indicators
+at $\Xi$ and $A_{\alpha,\beta}\Xi$ against a strictly positive integrable
+density in $(\alpha,\beta)$ and use Fubini in \eqref{eq:lift}. For
+fixed $(z,w)$ the map $(\alpha,\beta)\mapsto(\alpha z+\beta,\alpha w)$
+has nonsingular Jacobian. It follows that the indicators agree at almost
+every pair of normalizations. Thus we may speak of a cluster belonging
+to $\mathcal D$. This property of a marked configuration is invariant
+modulo null sets under each offset translation by the same argument.
+
+Assume $M_0\ne0$. We shall first obtain a probability invariant under
+shears about a distinguished line. We then use a second recurrence
+argument to obtain invariance under both parameters.
+
+\subsection*{The marked measure}
+
+Fix $0<e<1/20$. Two lines are called active partners when
+$|y_i-y_j|<e$. Each line has at most one partner. In a depth-two
+configuration with at least two velocities a parallel pair cannot
+be active, since a third line of different velocity crosses it.
+
+On configurations with a distinguished point define
+\[
+ \int F\dd M_*=
+ \int \sum_i\ind_{\{|x_i|\le1,\ |y_i|\le e\}}F(\Xi,i)\dd M_0(\Xi).
+\]
+The marked flow
+\begin{equation}\label{eq:U}
+ U_t:\quad y_k\mapsto y_k+t(x_k-x_i)
+\end{equation}
+preserves $M_*$. To verify this, first leave the marked point unrestricted.
+In coordinates $y_i$ and $\{(x_k,y_k-y_i)\}_k$ with $i$ marked,
+translation invariance factors off Lebesgue measure in $y_i$.
+This factorization can be checked in finite windows with a witnessing
+velocity gap and extended by exhaustion. Hence a translation by
+$-t x_i$ preserves that measure, as does the simultaneous shear $S_t$.
+Their composition fixes $x_i,y_i$ and so preserves the restricted measure.
+
+Let $A$ be the event that the mark $i$ has an active partner $j$ with
+$1\le|x_j-x_i|\le2$. By \eqref{eq:chart}, $M_*(A)<\infty$.
+It is positive. Indeed every configuration has two distinct velocities,
+and an open set of affine changes, shears and translations moves such
+a pair into the interior of the defining conditions. A countable dense
+set of these transformations suffices, and all preserve the measure
+class of $M_0$.
+
+On $A$ the cluster in \eqref{eq:lift} must be the entire original
+configuration by Lemma~\ref{lem:root}. In particular almost every such
+marked sample has positive spatial density. It also has a positive
+spatial density of active endpoints. The latter follows by applying
+the spatial ergodic theorem to the stationary process of endpoints
+in $\Y$. On the event of zero endpoint density there is almost surely
+no endpoint anywhere. Both assertions transfer to $A$ by
+\eqref{eq:lift} and \eqref{eq:chart}.
+
+\subsection*{Changing the distinguished pair}
+
+Consider the intensity measure of ordered triples of distinct lines
+under $M_0$ with $x_i\ne x_j$. Set
+\[
+ \begin{array}{lll}
+ u=x_i, & g=x_j-x_i, & z=(x_k-x_i)/g,\\
+ v=y_i, & s=y_j-y_i, & h=y_k-y_i-zs .
+ \end{array}
+\]
+At the crossing of $i,j$ the third offset relative to them is $h$.
+The triple intensity in these coordinates has the form
+\begin{equation}\label{eq:shape}
+ \mathrm du\,\frac{\mathrm dg}{|g|}\,\mathrm dv\,\mathrm ds\,
+ \nu_{\operatorname{sgn}g}(\mathrm dz,\mathrm dh).
+\end{equation}
+Indeed on bounded boxes with $g$ separated from zero this measure is
+locally finite by the pair bound and local depth. The plane action
+translates $(v,s)$ by $(b+tu,tg)$ leaving $z,h$ fixed. The argument
+of Lemma~\ref{lem:pair} factors off $\mathrm dv\,\mathrm ds$.
+Translation in $u$ factors off $\mathrm du$, and the covariance
+under positive velocity dilation leaves invariance in $\log |g|$
+on each half-line. This gives \eqref{eq:shape} by uniqueness of Haar
+measure. The same proof works by exhaustion when the shape measure
+is infinite.
+
+At the three possible crossings depth two gives
+\begin{equation}\label{eq:h}
+ |h|\ge \max(1,|z|,|1-z|).
+\end{equation}
+For example the second offset at the crossing of $i,k$ is $-h/z$
+when $z\ne0$. A parallel pair imposes no condition from its own
+crossing, and the corresponding right-hand term is zero. In particular
+if $|s|<e$ then
+\begin{equation}\label{eq:hclose}
+ (1-e)|h|\le |y_k-y_i|\le(1+e)|h|.
+\end{equation}
+
+Permute the triple so that a new nonparallel pair is distinguished.
+On each piece where the permutation is fixed, write $g'=a g$,
+where $a$ depends on $z$ and may be negative. The determinant of the
+triangle of parameters shows $|h'|=|h|/|a|$. For fixed shape the
+coordinate changes take the form
+\[
+ u'=u+b g,\quad g'=ag,\quad
+ v'=v+b s+b' h,\quad s'=a s+a'h.
+\]
+Here $b,b',a'$ are determined by the permutation and $z$.
+The absolute Jacobian in $(u,g,v,s)$ is $|a|^2$, so the volume element
+$\mathrm du\,\mathrm dg\,\mathrm dv\,\mathrm ds/|g|$ transforms by
+a factor $|a|$. Thus the image shape measure on this piece is the
+pushforward of $\mathrm d\nu/|a|$, with the sign of $g$ carried along.
+Consequently the weighted shape measure
+\begin{equation}\label{eq:invarshape}
+ \frac{\mathrm d\nu}{|h|}
+\end{equation}
+is preserved by the change of distinguished pair. More precisely,
+one restricts the ordered triple measure to the piece and compares
+its image with the unrestricted measure of reordered triples.
+There are at most six such pieces if one chooses an ordering by a
+fixed rule on ties.
+
+We apply this identity to triples based at $A$, with $j$ the unique
+partner of $i$. For $T>2$,
+\begin{equation}\label{eq:loglower}
+ \int_A\sum_{\substack{k\ne i,j\\ |h|\le T}}\frac1{|h|}
+                  \dd M_*\ \gtrsim\ \log T
+ \quad\text{for all sufficiently large }T.
+\end{equation}
+For almost every sample in $A$ the offsets have positive density.
+Equation~\eqref{eq:hclose} and partial summation give a positive lower
+limit after division by $\log T$. Fatou's lemma gives \eqref{eq:loglower}.
+
+Choose as new distinguished pair the endpoints of the largest velocity
+gap. Put first the endpoint incident to the larger of the two remaining
+gaps. Then $|a|\ge1$, $1/2\le|z'|\le1$ and $|h'|\le|h|$.
+To use \eqref{eq:invarshape}, first integrate out $u,g,v,s$ on
+\[
+ |u|\le1,\quad 1\le|g|\le2,\quad |v|\le e,\quad |s|<e.
+\]
+This gives the same fixed factor on either sign of $g$.
+Permute the shape variables and integrate over a \emph{fresh} copy of
+the displayed region in the primed variables. The original coordinates
+need not remain in that region after permutation. Using
+\eqref{eq:hclose} again and the bounded number of permutations yields
+\begin{equation}\label{eq:logupper}
+ \int_A\sum_{\substack{k:\ 1/2\le|x_k-x_i|\le2\\
+                              |y_k-y_i|\le2T}}
+          \frac1{1+|y_k-y_i|}\dd M_*\ \gtrsim\ \log T .
+\end{equation}
+Indeed every transformed shape has $|h'|\ge1$ and the weight in the
+new chart is comparable to $1/|h'|$. The restrictions on the third
+velocity and offset in \eqref{eq:logupper} include all these shapes.
+
+\subsection*{Recurrence for one marked line}
+
+Let $L(R)$ be the integral over $A$ of the unweighted count in
+\eqref{eq:logupper} with offset bound $R$. Then
+$\limsup_{R\to\infty} L(R)/R>0$. Otherwise partial summation would
+bound the left side of \eqref{eq:logupper} by $o(\log T)$.
+
+Let $A'$ mean that a line with $1/2\le |x_k-x_i|\le2$ has relative
+offset of absolute value less than $2e$. This also has finite $M_*$
+measure. Each line counted by $L(R)$ comes within $2e$ of $i$
+during a time interval of length at least $2e$ in $[-3R,3R]$ for
+$R$ large. These intervals are disjoint, since simultaneous occurrence
+would fit three lines in an interval of length $4e<1$. Hence
+\[
+ \limsup_{R\to\infty}\frac1{6R}\int_{-3R}^{3R}
+   \langle\ind_A,\ind_{A'}\circ U_t\rangle_{L^2(M_*)}\dd t>0 .
+\]
+The mean ergodic theorem applies to the unitary action on $L^2(M_*)$.
+If $f$ is the orthogonal projection of $\ind_A$ onto the invariant
+subspace, then $f\ne0$ and $\langle\ind_A,f\rangle=\norm{f}_2^2$.
+Thus $P_*=|f|^2 M_*/\norm{f}_2^2$ is an invariant probability with
+$P_*(A)>0$.
+
+\subsection*{Tightness of the velocities}
+
+Put $V_k=x_k-x_i$, $Z_k=y_k-y_i$. Under $P_*$ the intensity on $V\ne0$
+has the form $\rho(\mathrm dV)\,\mathrm dZ$ by invariance under
+$Z\mapsto Z+tV$. The measure $\rho$ is finite by the depth bound on a
+unit offset interval.
+
+For $0<a<b$ consider the normalized count
+\[
+ C_R(a,b)=\frac1{2R}\#\{k: |Z_k|\le R,\ a\le |V_k|< b\}.
+\]
+It converges almost surely for a countable family of annuli exhausting
+$V\ne0$. Here are details. For a subannulus $a'\le|V|<b'$ let
+$F=\frac12\sum |V_k|\ind_{\{|Z_k|\le1\}}$, summing over that subannulus.
+The integral of a single summand over its full passage is one. For
+$R>1$ its count in $[-R,R]$ is bounded below and above respectively
+by the integrals of $F\circ U_t$ over the symmetric time intervals
+of radii $(R-1)/b'$ and $(R+1)/a'$. By the pointwise ergodic theorem
+the upper and lower limits of its normalized count differ by at most
+a multiplicative factor $b'/a'$. Partition $[a,b)$ with ratios at most
+$1+1/n$ and sum the bounds. Let $n$ tend to infinity, using the uniform
+count bound. All the partitions may be chosen in advance.
+
+The convergence is also in $L^1$. For $a=1/m$, $b=m$, the expected
+normalized count of nonzero velocities outside the annulus is
+$\rho(\{0<|V|<1/m\}\cup\{|V|\ge m\})$, uniformly in $R$.
+It tends to zero. Thus the normalized count of all nonzero velocities
+converges in $L^1$ to the increasing limit of the annular limits.
+Pass to a deterministic subsequence $R_n\to\infty$ with almost sure
+convergence. Velocities $V_k=0$ are bounded relative to the mark.
+Returning to the original coordinates gives $P_*$-almost surely
+\begin{equation}\label{eq:tight}
+ \lim_{L\to\infty}\limsup_{n\to\infty}\frac1{R_n}
+ \#\{k: |y_k|\le R_n,\ |x_k|>L\}=0.
+\end{equation}
+The property is invariant under any fixed affine change of velocities
+and under a fixed offset translation, since the boundary error for a
+fixed translation is bounded by the depth condition. In particular
+\eqref{eq:tight} holds on a subset of $A$ of positive $M_*$-measure.
+
+\subsection*{Exchange of active endpoints}
+
+Return to the original probability on $\Y$. Let $E$ be the event that
+there is an active pair, the resulting whole cluster $\I$ belongs to
+$\mathcal D$, and its velocities satisfy \eqref{eq:tight}. The event
+is translation invariant modulo null sets and the preceding paragraph,
+\eqref{eq:lift} and Lemma~\ref{lem:root} give it positive probability.
+For an active endpoint $p$ let $p^*$ be its partner and put
+$g_p=|v_p-v_{p^*}|$ using any common velocity normalization on $\I$.
+Comparisons of gaps do not depend on this choice.
+
+For $r>0$, stationarity and interchange of two active endpoints give
+\begin{align}
+ &\E\ind_E\sum_{\substack{p\ \mathrm{active}\\ |Y_p|\le e}}
+       \sum_{\substack{q\ \mathrm{active}\\ |Y_q-Y_p|\le r}}
+               \ind_{\{g_q\ge g_p\}}\notag\\
+ &\hspace{12mm}\ge \frac12\E\ind_E
+       \sum_{\substack{p\ \mathrm{active}\\ |Y_p|\le e}}
+       \sum_{\substack{q\ \mathrm{active}\\ |Y_q-Y_p|\le r}}1 .
+ \label{eq:transport}
+\end{align}
+Indeed compare the two opposite inequalities on gaps, average the
+window of the first endpoint over translates in $[-H,H]$, and
+interchange $p,q$. For fixed $r$ the error at the boundary divided by
+$H$ tends to zero. Ties count in both inequalities. The right side
+of \eqref{eq:transport} is $\gtrsim r$ for all large $r$, by positive
+active endpoint density on $E$ and the spatial ergodic theorem.
+
+Use $r=R_n-3e$ so that $q$ and $q^*$ both lie in $[-R_n,R_n]$.
+By \eqref{eq:chart}, lifting the left side of \eqref{eq:transport}
+with the conditions on $x_i$ and its gap defining $A$ multiplies it
+by $2\log 2$. It becomes an integral on the finite measure set
+$A\cap\{\eqref{eq:tight}\text{ holds}\}$. There the counted endpoints
+have partner gap at least one. Discard partners for which either
+velocity exceeds $L$ in absolute value. The normalized loss is at most
+twice the count in \eqref{eq:tight} divided by $R_n$.
+It is uniformly bounded. Reverse Fatou for fixed $L$ followed by
+dominated convergence as $L\to\infty$ makes the upper limit of its
+integral arbitrarily small.
+
+For some fixed $L,\eta>0$ and all sufficiently large $n$, on a set
+of marked measure at least $\eta$ there are therefore at least
+$\eta R_n$ disjoint active pairs in $[-R_n,R_n]$ with velocities
+bounded by $L$ and gap at least one. Here we used the upper bound
+$O(R_n)$ on the count, and divided by two for the two endpoints.
+Forgetting the mark costs at most a factor two in measure because
+$|y_i|\le e$.
+
+\subsection*{Recurrence for the plane action}
+
+Let $F$ be the indicator of the unmarked event admitting a mark in
+$A$. Let $G$ be the indicator that two lines have offsets in $(-e,e)$,
+velocities bounded by $L$ and gap at least $1/2$. Both functions belong
+to $L^2(M_0)$ by \eqref{eq:chart}. Among the pairs just found, comparison
+of each first endpoint with the two endpoints of each other pair
+gives $\gtrsim R_n^2$ distinct crossings with gap at least $1/2$.
+For each, the set of $(s,t)$ making both
+$|y_k+s+t x_k|<e$ has area $4e^2/|x_j-x_i|\ge 2e^2/L$ and lies in
+$[-C_L R_n,C_L R_n]^2$. These sets corresponding to distinct unordered
+pairs are disjoint by depth two. Hence
+\[
+ \limsup_{n\to\infty}\frac1{R_n^2}
+ \int_{[-C_LR_n,C_LR_n]^2}
+   \langle F,G\circ T_sS_t\rangle_{L^2(M_0)}\dd s\dd t>0 .
+\]
+The two-parameter mean ergodic theorem gives a nonzero invariant vector
+in $L^2(M_0)$. Its squared modulus times $M_0$ is a nonzero finite
+plane-invariant measure, a contradiction. Thus $M_0=0$ and the
+normalized sum of the densities from the beginning of the proof gives
+the required equivalent invariant probability.
+\end{proof}
+
+
+\section{A stationary family without parallel lines}\label{sec:diffuse}
+
+We prove Proposition~\ref{prop:diffuse}. This argument uses only stationarity
+under $T_s,S_t$ and the deterministic depth bound. First we isolate
+the logarithmic estimate at its core.
+
+\begin{lemma}[Counting representatives]\label{lem:graph}
+Fix $K,C\ge1$. Suppose $m$ pairs of coordinates $(X_i,Z_i)$ in a fixed
+bounded rectangle have distinct $X_i$ and satisfy, for $T\ge2$,
+\begin{align}
+ |X_i-X_j|&\le C|Z_i-Z_j|,\label{eq:lip}\\
+ \#\{i:X_i\in J\}&\le K\quad (|J|=T^{-1}),\label{eq:xcap}\\
+ \#\{j\ne i:|Z_j-Z_i+u(X_j-X_i)|<1/(3T)\}&\le1
+               \quad(i=1,\ldots,m,\ u\in\R).\label{eq:dir}
+\end{align}
+Then $m=o(T)$ uniformly over these configurations as $T\to\infty$.
+\end{lemma}
+\begin{proof}
+Integrate \eqref{eq:dir} against $\mathrm du/(1+u^2)$. For a summand
+write $p=|X_i-X_j|$, $q=|Z_i-Z_j|$ and $a=1/(3T)$. Its integral is at
+least
+\[
+ \frac{2a/p}{1+(q+a)^2/p^2}
+  \gtrsim_C\frac{T^{-1}p}{q^2+T^{-2}},
+\]
+using \eqref{eq:lip}. Thus
+\begin{equation}\label{eq:uppergeom}
+ \sum_{i\ne j}
+  \frac{|X_i-X_j|}{|Z_i-Z_j|^2+T^{-2}}\lesssim_C mT .
+\end{equation}
+For a scale $0<\ell\le1$, partition the $Z$-range into $O(1/\ell)$
+intervals of length $\ell$. In any interval containing $L\ge 4K$
+points, order their $X$-coordinates. The first and last quarters are
+separated by $\gtrsim L/(KT)$ by \eqref{eq:xcap}. The sum of the
+$X$-distances in that interval is therefore $\gtrsim L^3/(KT)$.
+For $\ell\ge C_1K/m$ with $C_1$ large, intervals with fewer than $4K$
+points account for at most $m/2$ points. H\"older's inequality gives
+\[
+ \sum_{\substack{i\ne j\\ |Z_i-Z_j|\le\ell}}|X_i-X_j|
+    \gtrsim \frac{m^3\ell^2}{KT}.
+\]
+Multiply by $\ell^{-2}$ and sum over the dyadic scales between
+$\max(T^{-1},C_1K/m)$ and one. Each pair contributes to the sum at
+most a constant times its term in \eqref{eq:uppergeom}. If $m\ge\eta T$
+for fixed $\eta>0$, there are $\gtrsim_{\eta,K}\log T$ such scales,
+which gives $m^3\log T/(KT)\lesssim mT$, a contradiction for large $T$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:diffuse}]
+Suppose a nonempty process exists with positive probability. By
+ergodic decomposition choose a plane-ergodic component with nonzero
+intensity, restrict to a bounded range of velocities of positive
+intensity and rescale so that $|x|\le1$. These deterministic restrictions
+and the change of time scale preserve ergodicity. Write
+$\nu(E)=\E\#\{i:x_i\in E,\ y_i\in[0,1)\}$.
+The first moment is $\nu(\mathrm dx)\,\mathrm dy$. The measure $\nu$
+is atomless. A fixed velocity can carry at most one line, so by
+stationarity its intensity vanishes.
+
+\subsection*{Pair intensity and variance}
+
+By Lemma~\ref{lem:pair} the off-diagonal pair intensity factors as
+$\kappa(\mathrm dx,\mathrm dx')\,\mathrm dy\,\mathrm dy'$.
+For disjoint velocity sets $I,J$ let $N_I,N_J$ count their lines in
+$[0,1)$ at time zero. For every translation and shear,
+\[
+ \E[N_I (N_J\circ T_sS_t)]=\kappa(I\times J).
+\]
+One sees this by integrating in the two offsets first, initially for
+sets at positive distance and then by exhaustion off the diagonal.
+Average over expanding squares in $(s,t)$ and use the mean ergodic
+theorem. The result is $\nu(I)\nu(J)$. There are no parallel pairs
+and $\nu$ is atomless, so the full factorial pair intensity is
+\begin{equation}\label{eq:factor}
+ \nu(\mathrm dx)\nu(\mathrm dx')\,\mathrm dy\,\mathrm dy'.
+\end{equation}
+In particular for the number $N(W)$ of lines in a bounded Borel
+parameter set $W$,
+\begin{equation}\label{eq:var}
+ \Var N(W)=\E N(W).
+\end{equation}
+
+\subsection*{Regularity of the velocity measure}
+
+Choose two velocity intervals $I,J$ of positive mass at distance
+$d>0$. Two $I$-lines initially in $[-1/8,1/8]$ with velocity gap at
+most $1/T$ remain within $1/2$ of one another for $|t|\le T/8$.
+For $T$ sufficiently large, a $J$-line with initial offset of absolute
+value at most $dT/16$ would meet the first line during that time,
+contrary to depth two. The probability of a $J$-void in that interval
+is $O(1/T)$ by Chebyshev's inequality and \eqref{eq:var}. There can
+be at most one unordered pair in the initial short interval.
+Consequently \eqref{eq:factor} gives
+\[
+ \iint_{\substack{x,x'\in I\\ |x-x'|\le r}}
+       \nu(\mathrm dx)\nu(\mathrm dx')\lesssim r,\qquad 0<r<1 .
+\]
+For a mesh of intervals $Q$ of length $r$, this bounds
+$\sum_Q\nu(Q\cap I)^2/r$ uniformly. The piecewise constant averages of
+$\nu|_I$ are bounded in $L^2$ and converge weakly as measures to
+$\nu|_I$, which thus has an $L^2$ density. Restrict the $I$-lines to
+a deterministic subset of positive mass on which this density is
+bounded by a constant $D$. Continue to denote this subset by $I$.
+The $J$-lines remain available, and \eqref{eq:factor}--\eqref{eq:var}
+continue to hold for the relevant counts.
+
+\subsection*{Many crossings from bounded cells}
+
+Fix a sufficiently large integer $M$ and let $T$ tend to infinity
+through integers. In the initial $(x,y)$-plane divide
+$[-1,1]\times[-MT^2,MT^2)$ into cells of width $1/T$ and height $MT$,
+using half-open intervals, and consider the $I$-lines in each cell.
+At least $c_1T$ velocity bins have $\nu|_I$-mass between $c_2/T$ and
+$D/T$ for constants $c_1,c_2>0$, by positive total mass and the upper
+bound. There are therefore $\gtrsim T^2$ cells with expected count
+between $c_2M$ and $DM$. Use only those cells, and discard a cell if
+its count exceeds $2DM$. For $M$ sufficiently large \eqref{eq:var}
+gives probability at least $1/2$ that its count lies between
+$c_2M/2$ and $2DM$. Thus the expected number of unordered pairs within
+retained cells is $\gtrsim M^2T^2$.
+
+Before any discard the expected number of pairs per cell with gap
+less than $\eps/T$ is $O(D^2\eps M^2)$ by \eqref{eq:factor}. Choose a
+small fixed $\eps>0$. The remaining selected pairs have
+\begin{equation}\label{eq:gap}
+ \eps/T\le|x_i-x_j|\le1/T
+\end{equation}
+and their expected number is $\gtrsim M^2T^2$. Each selected pair crosses
+at $|t|\le MT^2/\eps$ and at position of absolute value at most
+$MT^2+MT^2/\eps$.
+
+\subsection*{Few squares can contain crossings}
+
+Tile a rectangle containing those crossings by half-open spacetime
+squares of side $c_0T$, where $0<c_0<d/1000$. There are
+$O_{M,\eps,d}(T^2)$ squares. If a selected crossing lies in a square
+centered at $(t_0,y_0)$, at $t_0$ both its lines are within $c_0T$
+of $y_0$. They stay within $1/2$ of one another for
+$|t-t_0|\le T/4$ by \eqref{eq:gap}. Any $J$-line within $dT/16$
+of $y_0$ at $t_0$ would cross one of them in that time, giving a
+forbidden triple. For this deterministic square, the required
+$J$-void has probability $O(1/T)$ by stationarity and \eqref{eq:var}.
+Hence
+\begin{equation}\label{eq:squares}
+ \E\#\{\text{squares with a selected crossing}\}
+       \lesssim_{M,\eps,d} T .
+\end{equation}
+
+\subsection*{Few crossings per occupied square}
+
+In one square no line takes part in two selected crossings. Otherwise
+at one crossing its other partner would be within $c_0$ by
+\eqref{eq:gap}. Choose one representative per selected crossing and
+put
+\[
+ X_i=x_i,\qquad Z_i=(y_i+t_0 x_i-y_0)/T.
+\]
+These points lie in a fixed bounded rectangle. Distinct representatives
+cannot cross in $|t-t_0|\le T/4$ because each stays close to its own
+distinct partner. This proves \eqref{eq:lip} with $C=4$. For a velocity
+interval of length $1/T$ the initial offsets of these representatives
+lie in an interval of length at most $2c_0T+|t_0|/T=O_{M,\eps,d}(T)$.
+Such a rectangle meets only boundedly many of the initial cells, each
+contributing at most $2DM$ lines. This proves \eqref{eq:xcap} with
+fixed $K$. Finally, \eqref{eq:dir} is depth two at time $t_0+uT$,
+since two other lines within $1/3$ of the representative give three
+positions in an interval of length less than one.
+
+By Lemma~\ref{lem:graph} the number of selected crossings per square
+is $o(T)$ uniformly in the square and the sample. Equation~\eqref{eq:squares}
+then bounds their total expectation by $o(T^2)$ for fixed $M,\eps,d$.
+This contradicts the lower bound $\gtrsim M^2T^2$.
+\end{proof}
+
+Together the two propositions give the contradiction in
+Section~\ref{sec:cost}. The argument supplies no rate of decay for
+$N\Phi_3(N)$.
+
+\begin{thebibliography}{9}
+\bibitem{BG}
+K.~Bhowmick and K.~K.~Gottwald,
+\emph{On the Motzkin--Schmidt strip problem},
+\arx{2612.09811v1} (2026), Conjecture~1 and Theorem~1.2.
+\bibitem{CPZ}
+A.~Cohen, C.~Pohoata and D.~Zakharov,
+\emph{A new upper bound for the Heilbronn triangle problem},
+\arx{2305.18253}, \S7, Conjecture~1.
+\end{thebibliography}
+\end{document}
+

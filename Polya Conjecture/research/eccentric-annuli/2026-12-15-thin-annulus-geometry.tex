@@ -1,0 +1,1645 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15, 2026-12-16, 2026-12-17
+% Merged from: 2026-10-15-eccentric-effective-sector-window.tex, 2026-10-15-eccentric-thin-window.tex, 2026-10-15-eccentric-curved-blocks.tex, 2026-10-15-eccentric-effective-strips.tex, 2026-10-14-eccentric-geometric-investigation.tex, 2026-10-15-eccentric-geometric-routes.tex, 2026-10-15-eccentric-neumann-transfer.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{\mathrm{1}}}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\begin{document}
+\section*{Thin shells and geometric comparisons}
+The all-rank theorem is settled here by computer assistance. The sector windows and curved blocks remain useful for analytic proofs and for testing more general collars.
+
+For the all-rank conclusion use the \href{2026-10-18-eccentric-proof-simplification.tex}{proof} with the
+\href{2026-10-19-eccentric-verification.tex}{corrected verification}.
+Earlier open ranges and search instructions below are historical.
+\textbf{Reading guide.} Each part uses its own notation and numbering. Status and checks belong to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{An explicit sector window: recorded derivation awaiting audit}
+\item \hyperlink{part-2}{An elementary order-one thin-annulus window}
+\item \hyperlink{part-3}{Exact curved blocks: a uniform thin-annulus theorem}
+\item \hyperlink{part-4}{Effective strips: exact area does not remove first-order spectral mixing}
+\item \hyperlink{part-5}{Homothetic-circle coordinates for eccentric annuli}
+\item \hyperlink{part-6}{Exact-area mixed wedges and the curvature-transfer obstruction}
+\item \hyperlink{part-7}{A sharper mixed wedge bound and the limits of Neumann-annulus transfer}
+\end{enumerate}
+
+% ==== Part 1: 2026-10-15-eccentric-effective-sector-window.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-1}{}
+\section*{1\quad An explicit sector window: recorded derivation awaiting audit}
+{\small\textit{2026-10-15}}\par
+
+\subsection{1. Exact proposed conclusion}
+Let \[
+\Omega_{h,d}=B(0,1)\setminus\overline{B(de_1,1-h)},
+\qquad 0<h\le10^{-4},\qquad 0\le d\le h.
+\] Tangency is allowed. Eigenvalues are Friedrichs Dirichlet eigenvalues, with multiplicity, and the counting function includes its endpoint. The derived claim is \[
+\boxed{\quad
+N_{\Omega_{h,d}}(k^2)<\frac{(2h-h^2)k^2}{4}
+\quad\text{if }0<k,\quad h^2k\le\frac13.
+\quad}
+\tag{1}
+\] More precisely, when \(k^2\ge\lambda_1(\Omega_{h,d})\), the derivation gives \[
+N_{\Omega_{h,d}}(k^2)
+\le\frac{(2h-h^2)k^2}{4}-\frac{k}{100}.
+\tag{2}
+\] Below the first eigenvalue, (1) follows from zero count. Formula (2) is not asserted at those smaller frequencies.
+
+The new point is an explicit thinness threshold. The preceding argument, now \hyperlink{part-2}{Part~2}, proves an existential \(h_0\) for the larger window \(h^2k\le1/2\). Here the inverse-width error is integrated directly near the pinching angle, and a separate quarter-unit transverse deficit handles low frequencies. There is no microlocal input and no need to join the old \(10^{-6}\) window.
+
+\subsection{2. Two transverse estimates}
+For \(a>0\), put \[
+d(a)=\frac{\pi a}{4}
+-\sum_{n\ge1}\sqrt{1-(n/a)^2}_+.
+\] Decreasing right-endpoint quadrature gives \(d(a)\ge0\). The concavity argument in the complete preceding thin-window report gives \[
+d(a)\ge\frac12-\frac1{\sqrt{2a}},\qquad a\ge1.
+\] Because the right side is negative when \(a<1\), it follows for all \(a>0\) that \[
+d(a)\ge D(a):=\max\left\{0,\frac12-\frac1{\sqrt{2a}}\right\}.
+\tag{3}
+\] The function \(D\) is increasing.
+
+The earlier elementary quarter-circle estimate also gives \[
+d(a)\ge\frac14\qquad(a\ge1/\pi).
+\tag{4}
+\] For completeness, when \(1/\pi\le a<1\), the sum is zero and this is immediate. When \(a\ge1\), write \(m=\lfloor a\rfloor\), \(v=a-m\), and \(f(x)=\sqrt{a^2-x^2}\). Trapezoidal concavity on \([0,m]\), followed by the chord lower bound on \([m,a]\), gives \[
+\int_0^a f-\sum_{n=1}^m f(n)
+\ge\frac{a-(1-v)f(m)}2>\frac a4.
+\] The last inequality follows from \[
+\frac{(1-v)f(m)}a
+\le\frac{(1-v)\sqrt{v(2+v)}}{1+v}<\frac12.
+\] After squaring, positivity is \((1-3v)^2+4v^2(1-v^2)>0\) for \(0\le v<1\). This is the previously derived estimate in \hyperlink{part-6}{Part~6}, Section 1.3.
+
+A rectangle of width \(w\) and length \(b\), with Dirichlet conditions on the width endpoints and Neumann conditions on the length endpoints, has inclusive count bounded by \[
+N_{DN}(\kappa^2)
+\le\frac{wb\kappa^2}{4\pi}
+-\frac{b\kappa}{\pi}d(w\kappa/\pi)
++\frac{w\kappa}{\pi}.
+\tag{5}
+\] The final term bounds the number of transverse modes and retains their longitudinal zero modes, including exact transverse thresholds.
+
+\subsection{3. Quantitative circle geometry and sector embedding}
+Write \(r=1-h\), \(p=d/h\), and \[
+R(\theta)=-ph\cos\theta+\sqrt{1-p^2h^2\sin^2\theta},
+\quad w(\theta)=R(\theta)-r,
+\quad q_p(\theta)=1-p\cos\theta.
+\] The following bounds are used: \[
+0\le w\le hq_p\le2h,
+\qquad w\ge h(1-2h)q_p,
+\qquad \|w''\|_\infty\le h(1+2h).
+\tag{6}
+\] For the lower width bound, use \[
+p^2\sin^2\theta
+\le1-p^2\cos^2\theta
+=(1-p\cos\theta)(1+p\cos\theta)\le2q_p(\theta)
+\] and rationalize the square root. Its loss from one is at most \(2h^2q_p\). For the derivative bound, if \(g=\sqrt{1-d^2\sin^2\theta}\), then \[
+g''=-\frac{d^2\cos2\theta}{g}
+-\frac{d^4\sin^2\theta\cos^2\theta}{g^3}.
+\] For \(d\le h\le1/2\), the displayed expression has absolute value at most \(2d^2\); hence \(|w''|\le d+2d^2\).
+
+The width increases on \([0,\pi]\) and decreases on \([\pi,2\pi]\), and its total variation is exactly \(4d\). Also \[
+\int_0^{2\pi}w\le2\pi h,
+\qquad \int_0^{2\pi}w^2\le\pi h^2(2+p^2)\le3\pi h^2.
+\tag{7}
+\] The physical area is exactly \(V=\pi(2h-h^2)\).
+
+Put \[
+c_h=\frac1{4r^2},\qquad \kappa=\sqrt{k^2+c_h},
+\qquad T=h^2\kappa.
+\] The ground-state comparison already proved in the preceding reports is \(\lambda_1\ge\pi^2/(4h^2)-c_h\). Consequently, if \(k^2\ge\lambda_1\), then \[
+\kappa\ge\frac\pi{2h},\qquad k\ge\frac1h,
+\qquad c_h\le1.
+\tag{8}
+\] For the second assertion, \(\pi>3\) and \(h\le10^{-4}\) suffice. Thus \(h^2k\le1/3\) implies \[
+T\le h^2k+\frac{h^2}{2k}
+\le\frac13+\frac{h^3}{2}<\frac{17}{50}.
+\tag{9}
+\]
+
+Choose \[
+J=2\left\lceil\frac{\sqrt{\pi\kappa}}2\right\rceil,
+\qquad \ell=\frac{2\pi}{J},
+\] and start the equal sector partition at angle zero. Since \(J\) is even, both extrema of \(w\) lie at partition endpoints. On sector \(I_j\), set \(w_j=\max_{I_j}w\), \(R_j=r+w_j\), and \(b_j=R_j\ell\).
+
+Restrict Dirichlet form functions to each sector and extend them by zero radially to \((r,R_j)\times I_j\). After the unitary substitution \(v=\sqrt\rho\,u\), the polar form has potential \(-1/(4\rho^2)\). Bound that potential below by \(-c_h\) and its angular coefficient below by \(R_j^{-2}\). Min--max then bounds the physical count by the sum of the rectangle counts (5). The form embedding is justified first on compactly supported functions and then by closure, so it also permits tangency. This is the same complete embedding used in the preceding thin-window report, not a general mixed-boundary monotonicity claim.
+
+\subsection{4. An explicit bound for all positive comparison errors}
+Let \(\Delta=\sum_j\ell w_j-\int w\). Monotonicity on the two half-circles gives an exact upper-sum minus trapezoid-sum difference \(2d\ell\). The ordinary trapezoid error and (6) therefore give \[
+\Delta\le2ph\ell+
+\frac{\pi}{6}h(1+2h)\ell^2.
+\tag{10}
+\] If \(S=\sum_jb_jw_j\), then \[
+S-V\le(1+3h)\Delta+\frac{3\pi h^2}{2}.
+\tag{11}
+\] Indeed, subtracting the exact polar area gives \(r\Delta+\int(w_j^2-w^2)+\frac12\int w^2\), and \(w_j+w\le4h\).
+
+The sector choice gives \[
+\ell\le\frac{2\sqrt\pi}{\sqrt\kappa},\qquad
+\frac{2h}{\ell}\le\sqrt{\frac T\pi}+\frac{2h}{\pi},
+\qquad \ell^2\le8h<1.
+\tag{12}
+\] Write \(C_2=\pi(1+2h)/6\). Equations (10)--(12) yield \[
+\frac{\kappa(S-V)}{4\pi}
+\le(1+3h)\sqrt{\frac T\pi}+\frac{3T}{8}+h.
+\tag{13}
+\] Here \(C_2(1+3h)<1\), using \(\pi<4\) and \(1+2h,1+3h\le1001/1000\). Likewise, \[
+\frac1\pi\sum_j w_j
+\le\sqrt{\frac T\pi}+\frac{4h}{\pi}
++\frac{(1+2h)h\ell}{6}
+\le\sqrt{\frac T\pi}+2h.
+\tag{14}
+\] The curvature correction satisfies \[
+\frac{Vc_h}{4\pi\kappa}\le\frac{h}{2\kappa}<h.
+\tag{15}
+\] Finally, \(3\sqrt{T/\pi}<1\) for \(T\le17/50\), by \(\pi>25/8\). Thus the extra \(3h\sqrt{T/\pi}\) in (13) is less than \(h\). Combining (13)--(15) gives the convenient master estimate \[
+\frac1\kappa\left(N_\Omega(k^2)-\frac{Vk^2}{4\pi}\right)
+\le-\frac1\pi\sum_j b_jd(a_j)
++\frac{3T}{8}+2\sqrt{\frac T\pi}+5h,
+\qquad a_j=\frac{w_j\kappa}{\pi}.
+\tag{16}
+\]
+
+\subsection{5. Low frequencies: a quarter unit on half the angles}
+On the half-circle \(\cos\theta\le0\), \(R\ge\sqrt{1-d^2}\ge1-h^2\), so \(w\ge h(1-h)=hr\). Every sector intersecting this half-circle therefore has \[
+a_j\ge\frac{hr\kappa}{\pi}\ge\frac r2>\frac1\pi.
+\] The union of these sectors has angular measure at least \(\pi\). Since \(b_j\ge r\ell\), (4) gives \[
+\frac1\pi\sum_jb_jd(a_j)\ge\frac r4.
+\tag{17}
+\] This does not require the half-circle endpoints to be partition points.
+
+When \(T\le1/32\), the elementary bound \(\pi>3\) gives \[
+\frac{3T}{8}+2\sqrt{\frac T\pi}<\frac9{40}.
+\] For example, the first term is at most \(3/256\), and the second is less than \(21/100\). Hence (16) is at most \[
+-\frac{1-h}{4}+\frac9{40}+5h
+=-\frac1{40}+\frac{21h}{4}<-\frac1{100}.
+\tag{18}
+\]
+
+\subsection{6. Larger frequencies: integrate the inverse-width loss}
+Let \[
+B=\frac{(1-2h)h\kappa}{\pi}
+=\frac{(1-2h)T}{\pi h}.
+\] Because \(w_j\ge w(\theta)\), (3) and (6) imply \[
+\frac1\pi\sum_jb_jd(a_j)
+\ge\frac r\pi\int_{-\pi}^{\pi}D(Bq_p(\theta))\,d\theta.
+\tag{19}
+\] For \(|\theta|\le\pi/2\), \(q_p(\theta)\ge1-\cos\theta\ge2\theta^2/\pi^2\). For \(\pi/2\le|\theta|\le\pi\), one has \(q_p\ge1\). If \(B\ge4\), integrate the missing half-unit in (3), splitting the first interval at \(\theta_0=\pi/\sqrt B\). This gives \[
+\frac1\pi\int_{-\pi}^{\pi}
+\min\left(\frac12,\frac1{\sqrt{2Bq_p(\theta)}}\right)d\theta
+\le E(B):=
+\frac{1+1/\sqrt2+\log(\sqrt B/2)}{\sqrt B}.
+\tag{20}
+\] At the possible zero of \(q_p\), the minimum is defined to be \(1/2\). In particular, (19) is at least \(r[1-E(B)]\). The function \(E\) decreases for \(B\ge4\), as is seen by writing \(y=\sqrt B\) and differentiating \([1+1/\sqrt2+\log(y/2)]/y\).
+
+For \(T\ge1/32\), \(h\le10^{-4}\), and \(\pi<22/7\), \[
+B\ge\frac{9998}{32\pi}>99,
+\qquad E(B)\le E(99)<\frac{17}{50}.
+\tag{21}
+\] The last bound follows from \(1/\sqrt2<5/7\), \(\log(\sqrt{99}/2)<\log5<13/8\), and \(\sqrt{99}>99/10\). Their quotient is \(85/252<17/50\). For \(T\ge1/5\), the corresponding bounds are \[
+B\ge\frac{9998}{5\pi}>625,
+\qquad E(B)\le E(625)<\frac9{50}.
+\tag{22}
+\] Here use \(1/\sqrt2<3/4\), \(\log(25/2)<13/5\), and \(\sqrt{625}=25\); the resulting upper bound is \(87/500<9/50\).
+
+These logarithmic inequalities have elementary finite checks. Before research stopped, a Python standard-library rational calculation verified \[
+\sum_{j=0}^{5}\frac{(13/8)^j}{j!}
+=\frac{19839493}{3932160}>5,
+\] which proves \(\log5<13/8\). Also the first term of the positive series for \(\log2=2\operatorname{arctanh}(1/3)\) gives \(\log2>2/3\). Hence \(\log(25/2)=2\log5-\log2<31/12<13/5\). The rational calculation also checked \(17/50-85/252=17/6300>0\). No spectral computation was involved.
+
+If \(1/32\le T\le1/5\), then \[
+\frac{3T}{8}+2\sqrt{\frac T\pi}<\frac35,
+\] using \(\pi>3\) and \(1/\sqrt{15}<13/50\). Equations (16), (19) and (21) bound the normalized excess by \[
+-\frac{33(1-h)}{50}+\frac35+5h
+=-\frac3{50}+\frac{283h}{50}<-\frac1{100}.
+\tag{23}
+\] If \(1/5\le T\le17/50\), then \[
+\frac{3T}{8}+2\sqrt{\frac T\pi}
+\le\frac{51}{400}+\frac{27}{40}=\frac{321}{400}.
+\] For the square-root bound, \(\pi>3\) and \(\sqrt{17/150}<27/80\) suffice. Equations (16), (19), and (22) therefore give \[
+-\frac{41(1-h)}{50}+\frac{321}{400}+5h
+=-\frac7{400}+\frac{291h}{50}<-\frac1{100}.
+\tag{24}
+\] Together, (18), (23), and (24) cover every \(T\) allowed by (9). They give a bound by \(-\kappa/100\), which implies (2) because \(\kappa\ge k\). This concludes the recorded internal derivation.
+
+This internal window was recorded before the audit.
+The later transport review used it in the overlap with the large
+frequency regime. No finite cutoff is asserted here.
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-10-15-eccentric-thin-window.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-2}{}
+\section*{2\quad An elementary order-one thin-annulus window}
+{\small\textit{2026-10-15}}\par
+
+\textbf{Result.} There exists a universal \(h_0>0\) such that, whenever
+
+\[
+0<h<h_0,\qquad 0\le d\le h,\qquad
+\Omega_{h,d}=B(0,1)\setminus\overline{B(de_1,1-h)},
+\]
+
+the inclusive Dirichlet counting function satisfies
+
+\[
+\boxed{
+N_{\Omega_{h,d}}(k^2)
+<\frac{(2h-h^2)k^2}{4}
+\quad\text{for every }0<k\le\frac1{2h^2}.}
+\tag{1}
+\]
+
+The threshold \(h_0\) is not evaluated numerically. The estimate is uniform in \(d/h\), including tangency. Two internal reviews found no error, including at tangency.
+This estimate alone need not overlap an unevaluated high-frequency bound.
+
+\subsection{1. The transverse deficit approaches its full half-unit}
+For \(a\ge1\), concavity of \(f_a(x)=\sqrt{1-(x/a)^2}\) on \([0,a]\), with \(m=\lfloor a\rfloor\), gives
+
+\[
+\begin{aligned}
+\sum_{n=1}^{m}f_a(n)
+&\le\int_0^{m}f_a(x)\,dx-\frac12f_a(0)+\frac12f_a(m)\\
+&\le\frac{\pi a}{4}-\frac12+\frac1{\sqrt{2a}}.
+\end{aligned}
+\tag{2}
+\]
+
+For the last inequality use \(m\ge a-1\), so \(f_a(m)\le\sqrt{2/a}\). Integer values of \(a\) cause no problem: the terminal term is then zero. Without \(a\ge1\), decreasing right-endpoint quadrature still gives the bound \(\sum f_a(n)\le\pi a/4\).
+
+Consider a flat rectangle of width \(w\) and length \(b\), with Dirichlet conditions on the width endpoints and Neumann conditions on the length endpoints. Let \(\kappa>0\), and set \(a=w\kappa/\pi\). Its inclusive count obeys
+
+\[
+N_{DN}(\kappa^2)
+\le\frac{b\kappa}{\pi}
+ \sum_{n=1}^{\lfloor a\rfloor}\sqrt{1-(n/a)^2}
++\lfloor a\rfloor.
+\tag{3}
+\]
+
+The final term retains angular zero modes, including at a transverse threshold. Thus, if \(a\ge1\),
+
+\[
+N_{DN}(\kappa^2)
+\le\frac{wb\kappa^2}{4\pi}
+-\frac{b\kappa}{2\pi}
++\frac{b\kappa}{\pi\sqrt{2a}}
++\frac{w\kappa}{\pi}.
+\tag{4}
+\]
+
+For arbitrary \(a>0\), omit the negative term and its remainder to obtain
+
+\[
+N_{DN}(\kappa^2)
+\le\frac{wb\kappa^2}{4\pi}+\frac{w\kappa}{\pi}.
+\tag{5}
+\]
+
+In particular, (4) improves the radial deficit to its limiting coefficient \(1/2\) while keeping the elementary angular-floor cost \(+1\). This is enough for (1).
+
+\subsection{2. Exact geometry and a sharper sector comparison}
+Write \(p=d/h\in[0,1]\), \(r=1-h\), and use polar coordinates about the hole center. Define the physical radial width
+
+\[
+\begin{aligned}
+R(\theta)&=-ph\cos\theta+\sqrt{1-p^2h^2\sin^2\theta},\\
+w(\theta)&=R(\theta)-r,
+\qquad q_p(\theta)=1-p\cos\theta.
+\end{aligned}
+\tag{6}
+\]
+
+For \(h\le1/2\), uniformly in \(p\in[0,1]\),
+
+\[
+0\le w\le2h,\qquad
+w=hq_p+O(h^2),\qquad
+\|w''\|_\infty\le C h.
+\tag{7}
+\]
+
+These follow by differentiating (6), since its square-root denominator is bounded below by \(\sqrt{3}/2\). Moreover, \(w\) increases on \([0,\pi]\) and decreases on \([\pi,2\pi]\). Indeed,
+
+\[
+w'(\theta)=ph\sin\theta
+\left(1-\frac{ph\cos\theta}{\sqrt{1-p^2h^2\sin^2\theta}}\right),
+\]
+
+and the parenthesis is positive. Consequently
+
+\[
+\int_0^{2\pi}|w'|=4ph,
+\quad
+\int_0^{2\pi}w=2\pi h+O(h^2),
+\quad
+\int_0^{2\pi}w^2=\pi h^2(2+p^2)+O(h^3).
+\tag{8}
+\]
+
+The exact physical area is
+
+\[
+|\Omega_{h,d}|=\int_0^{2\pi}\left(rw+\frac{w^2}{2}\right)d\theta
+=\pi(2h-h^2).
+\tag{9}
+\]
+
+Partition the angle into an even number \(J\) of equal sectors of length \(\ell=2\pi/J\). Set
+
+\[
+w_j=\max_{I_j}w,\qquad R_j=r+w_j,\qquad b_j=R_j\ell.
+\]
+
+Restrict form functions to the sectors and extend them radially by zero to \((r,R_j)\times I_j\). This is a form embedding with Dirichlet radial edges and free angular traces, justified first on compactly supported functions and then by form closure. It remains valid when the circles are tangent.
+
+The unitary substitution \(v=\sqrt\rho\,u\) gives the exact polar form
+
+\[
+\int\left(|v_\rho|^2+\rho^{-2}|v_\theta|^2
+-\frac{|v|^2}{4\rho^2}\right)d\rho\,d\theta.
+\]
+
+On sector \(j\), bound \(\rho^{-2}\ge R_j^{-2}\) and \(-1/(4\rho^2)\ge-c_h\), where \(c_h=1/[4(1-h)^2]\). The resulting mixed rectangle has physical dimensions \(w_j,b_j\), rather than the earlier uniform angular length \((1+h)\ell\). With
+
+\[
+\kappa=\sqrt{k^2+c_h},
+\]
+
+min--max and (3)--(5) give an upper bound for the physical inclusive count by the sum of these rectangle counts. This preserves all endpoint multiplicities.
+
+\subsection{3. The exact leading area-envelope loss}
+Let
+
+\[
+\Delta_w=\sum_j\ell w_j-\int_0^{2\pi}w.
+\]
+
+Taylor expansion at each sector midpoint, with the uniform second-derivative bound in (7), gives
+
+\[
+\Delta_w\le\frac\ell2\int_0^{2\pi}|w'|+C h\ell^2
+=2ph\ell+C h\ell^2.
+\tag{10}
+\]
+
+For clarity, the local maximum exceeds the local mean by at most \(|w'(\theta_j)|\ell/2+C h\ell^2\); multiply by \(\ell\), sum, and replace the midpoint sum of \(|w'|\) by its integral with error \(O(h\ell)\).
+
+The area appearing in the flat-rectangle leading terms is \(\sum_jb_jw_j=\sum_j\ell(rw_j+w_j^2)\). Subtracting (9), and using \(w_j+w\le4h\), gives
+
+\[
+\begin{aligned}
+\sum_jb_jw_j-|\Omega_{h,d}|
+&=r\Delta_w+
+ \sum_j\int_{I_j}(w_j^2-w^2)+\frac12\int_0^{2\pi}w^2\\
+&\le 2ph\ell+\frac{\pi h^2}{2}(2+p^2)
+ +C(h\ell^2+h^2\ell+h^3).
+\end{aligned}
+\tag{11}
+\]
+
+This identifies the two distinct losses: the maximum-width envelope contributes \(2ph\ell\), while freezing the angular metric at the sector's outer radius contributes \(\pi h^2(2+p^2)/2\). Neither is discarded.
+
+Also, from (8) and (10),
+
+\[
+\sum_jw_j=\frac{2\pi h}{\ell}
++O\!\left(\frac{h^2}{\ell}+h\right).
+\tag{12}
+\]
+
+\subsection{4. Uniformity at the pinching angle}
+Fix \(\varepsilon>0\), and consider the compact scaled-frequency window
+
+\[
+\varepsilon\le A:=h^2k\le\frac12.
+\tag{13}
+\]
+
+Choose
+
+\[
+J=2\left\lceil\frac{\sqrt{\pi k}}{2}\right\rceil,
+\qquad \ell=\frac{2\pi}{J}.
+\tag{14}
+\]
+
+Then \(\ell\asymp h\) uniformly in (13), and more precisely
+
+\[
+\ell\le\frac{2\sqrt\pi}{\sqrt k},
+\qquad
+\frac{2h}{\ell}\le\frac{h\sqrt k}{\sqrt\pi}+\frac{2h}{\pi}.
+\tag{15}
+\]
+
+Fix a small \(\delta>0\). Call sector \(j\) good if \(w_j\ge\delta h\). On every good sector,
+
+\[
+a_j:=\frac{w_j\kappa}{\pi}
+\ge\frac{\delta\varepsilon}{\pi h}\longrightarrow\infty
+\]
+
+uniformly in (13) and \(p\). Thus the total remainder in (4), after division by \(k\), is at most
+
+\[
+\frac{\kappa}{\pi k}\sum_{j\text{ good}}
+ \frac{b_j}{\sqrt{2a_j}}
+\le C\sqrt{\frac{h}{\delta\varepsilon}}=o(1).
+\tag{16}
+\]
+
+Here \(\sum_jb_j\le2\pi(1+h)\), and \(\kappa/k\to1\) uniformly.
+
+If a sector is bad, then \(w/h<\delta\) throughout that sector. By (7), for sufficiently small \(h\) its angles satisfy \(q_p(\theta)<2\delta\). For \(\delta<1/4\), this implies \(1-\cos\theta<2\delta\). On the angular lift \([-\pi,\pi]\), the inequality \(1-\cos\theta\ge2\theta^2/\pi^2\) shows that the union of bad sectors has length at most \(2\pi\sqrt\delta\). Hence
+
+\[
+\sum_{j\text{ good}}b_j
+\ge2\pi(1-h)-2\pi(1+h)\sqrt\delta.
+\tag{17}
+\]
+
+Use (4) on good sectors and (5) on bad sectors. Equations (16)--(17) retain a total normalized negative boundary contribution at most \(-1+\sqrt\delta+o(1)\). No lower bound on the minimum physical gap is imposed. This is the step that makes the argument uniform as \(p\uparrow1\).
+
+\subsection{5. The compact-window estimate}
+Combining the rectangle bounds with (11), (12), and (17), and dividing by \(k\), yields uniformly in (13) and \(p\in[0,1]\), for fixed \(\delta\),
+
+\[
+\begin{aligned}
+\frac1k\left(N_{\Omega_{h,d}}(k^2)
+ -\frac{|\Omega_{h,d}|k^2}{4\pi}\right)
+\le{}&-1+\sqrt\delta
++\frac{phk\ell}{2\pi}
++\frac{(2+p^2)h^2k}{8}
++\frac{2h}{\ell}+o(1)\\
+\le{}&-1+\sqrt\delta
++\frac{3A}{8}+2\sqrt{\frac A\pi}+o(1).
+\end{aligned}
+\tag{18}
+\]
+
+Every \(o(1)\) here is uniform in the indicated parameter set, with constants allowed to depend on the fixed \(\varepsilon,\delta\). Specifically, the area remainders in (11), multiplied by \(k\), are \(O(h)\); the error in (12) is \(O(h)\); the curvature correction \(\kappa^2-k^2=c_h\) contributes \(O(h/k)\); and (16) controls the transverse remainder.
+
+At \(A\le1/2\), the elementary inequality \(\pi>25/8\) gives
+
+\[
+\frac{3A}{8}+2\sqrt{\frac A\pi}
+\le\frac3{16}+\sqrt{\frac2\pi}
+<\frac3{16}+\frac45=\frac{79}{80}.
+\tag{19}
+\]
+
+Choose \(\delta\) with \(\sqrt\delta<1/320\), then take \(h\) sufficiently small to make the uniform remainder in (18) less than \(1/320\). This proves the stronger compact-window estimate
+
+\[
+N_{\Omega_{h,d}}(k^2)
+\le\frac{|\Omega_{h,d}|k^2}{4\pi}-\frac{k}{160}
+\quad\text{whenever }\varepsilon\le h^2k\le\frac12,
+\tag{20}
+\]
+
+after decreasing the universal threshold depending on the chosen \(\varepsilon\).
+
+\subsection{6. Joining to all smaller frequencies}
+The existing complete elementary thin-escape theorem proves strict counting, uniformly in \(d/h\), when
+
+\[
+0<h\le10^{-4},\qquad h^2k\le10^{-6}.
+\]
+
+See the explicit counting exclusion in the \href{../circular-holes/2026-10-14-proof-synthesis.tex}{circular proof synthesis} and the \href{../circular-holes/2026-10-14-proof-synthesis.tex\#f-thin-escape-audit-md}{retained audit summary}. That theorem permits tangency and applies here with no additional removed area. Energies below the first eigenvalue are handled there by zero count.
+
+Take \(\varepsilon=10^{-6}\) in (20), and let \(h_0\) be the smaller of the resulting threshold and \(10^{-4}\). The two windows overlap at their inclusive endpoint, proving (1) for all \(0<k\le1/(2h^2)\). This final joining uses the previously proved thin theorem; the new estimate (20) is established independently in Sections 1--5 above.
+
+\subsection{7. Why this improvement still does not cover arbitrary fixed \texorpdfstring{\(A\)}{A}}
+The two partition-dependent terms before optimization are
+
+\[
+\frac{phk\ell}{2\pi}+\frac{2h}{\ell}.
+\]
+
+For \(p>0\), their minimum over \(\ell>0\) is \(2\sqrt{ph^2k/\pi}\). Thus at \(k=A/h^2\) they remain of constant size as \(h\to0\). The outer-radius metric comparison additionally costs \((2+p^2)A/8\). Merely taking a thinner annulus cannot make these losses arbitrarily small at fixed large \(A\).
+
+This diagnoses the displayed uniform-sector comparison, not every possible adaptive or curved-sector method. The bound (1) deliberately retains the elementary angular-floor estimate and claims only the safely covered constant \(1/2\).
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-10-15-eccentric-curved-blocks.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-3}{}
+\section*{3\quad Exact curved blocks: a uniform thin-annulus theorem}
+{\small\textit{2026-10-15}}\par
+
+\subsection{1. Result and normalization}
+Write
+
+\[
+ D_{r,d}=B(0,1)\setminus\overline{B((d,0),r)},
+ \qquad 0<r<1,\quad 0\le d<1-r.
+\]
+
+The positive Dirichlet Laplacian is defined by its closed form on \(H^1_0(D_{r,d})\), and counting functions include the spectral endpoint.
+
+\textbf{Theorem.} There exists \(h_*>0\) such that, for every \(0<h<h_*\), every \(0\le d<h\), and every integer \(j\ge1\),
+
+\[
+ \lambda_j(D_{1-h,d})>\frac{4j}{1-(1-h)^2}.
+ \tag{1.1}
+\]
+
+The constant is non-effective in the argument below. There is no lower bound on the relative gap \((h-d)/h\). The proof uses an exact partition into curved mixed-boundary blocks, each of which is rescaled by its own local width. No enclosing area replaces the actual area.
+
+The key general statement is that strict mixed Pólya is stable near rectangles of sufficiently large aspect ratio. Its high-frequency part uses nonperiodicity of the \textbf{limiting rectangle}. Nonperiodicity of perturbed blocks is neither assumed nor deduced.
+
+\subsection{2. Strict mixed Pólya on a rectangle}
+Let \(R_L=(0,L)\times(0,1)\). Impose Dirichlet conditions at \(y=0,1\) and Neumann conditions at \(x=0,L\). For \(L>4\),
+
+\[
+ N_{R_L}(k^2)<\frac{Lk^2}{4\pi}\qquad(k>0).
+ \tag{2.1}
+\]
+
+Indeed, the eigenvalues are
+
+\[
+ \pi^2\left(n^2+\frac{m^2}{L^2}\right),
+ \qquad n\ge1,\quad m\ge0.
+\]
+
+The count vanishes for \(k<\pi\). Put \(x=k/\pi\ge1\), and write
+
+\[
+ F(x)=\sum_{n\ge1}\sqrt{(x^2-n^2)_+}.
+\]
+
+The elementary deficit
+
+\[
+ F(x)<\frac{\pi x^2}{4}-\frac{x}{4},\qquad x\ge1,
+ \tag{2.2}
+\]
+
+implies, with the zero longitudinal mode counted also at thresholds,
+
+\[
+ N_{R_L}(k^2)
+ \le L F(x)+\lfloor x\rfloor
+ <\frac{Lk^2}{4\pi}-\frac{(L-4)k}{4\pi}.
+ \tag{2.3}
+\]
+
+For completeness, let \(M=\lfloor x\rfloor\), \(v=x-M\), and \(f(t)=\sqrt{x^2-t^2}\). Concavity on \([0,M]\) gives
+
+\[
+ \int_0^M f(t)\,dt-F(x)\ge\frac{x-f(M)}2.
+\]
+
+Moreover, \(f(M+u)\ge f(M)\sqrt{1-u/v}\) when \(0<u<v\), so \(\int_M^x f\ge(2/3)vf(M)\), with the evident interpretation when \(v=0\). Since \(f(M)\le\sqrt{2xv}\) and
+
+\[
+ \max_{0\le v\le3/4}
+ \left(\frac12-\frac{2v}3\right)\sqrt v=\frac16,
+\]
+
+the deficit is at least \(x/2-\sqrt{2x}/6>x/4\) for \(x\ge1\). This proves (2.2).
+
+\subsection{3. A sequential Weyl lemma at rectangular limits}
+\textbf{Lemma.} Suppose \(Q_n\) are planar quadrilaterals whose four sides are smooth up to the vertices, with side-preserving smooth parameterizations converging in \(C^\infty\) to those of a rectangle \(R_L\). Equivalently for the applications here, assume smooth diffeomorphisms of the closed rectangle, viewed as a manifold with corners, that converge in \(C^\infty\) to its inclusion. Impose D on the two sides tending to the horizontal sides and N on the other two sides. Then, for every sequence \(k_n\to\infty\),
+
+\[
+ N_{Q_n}(k_n^2)
+ =\frac{|Q_n|k_n^2}{4\pi}
+  +\frac{(P_{N,n}-P_{D,n})k_n}{4\pi}+o(k_n).
+ \tag{3.1}
+\]
+
+Here \(P_{D,n}\) and \(P_{N,n}\) are the actual boundary lengths. The area in (3.1) is \(|Q_n|\), not the limiting rectangular area. There is no restriction on the rate of geometric convergence relative to \(k_n\).
+
+\subsubsection{External analytic inputs}
+Use V. Ivrii, \emph{Microlocal Analysis, Sharp Spectral Asymptotics and Applications}, author manuscript dated July 9, 2023, \href{https://www.math.utoronto.ca/ivrii/Victor_Ivrii_Microlocal_Analysis\%2C_Sharp_Spectral_Asymptotics_and_Applications.pdf}{author's PDF}. Page numbers below are printed book pages.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The fixed-time microlocal Tauberian estimates in Section 4.5.2, particularly (4.5.32), pp. 360--362, bound the localized remainder by a constant times \(k\sum_i\mu_i/T_i\), plus lower-order terms. Constants in the latter may depend on the fixed finite partition, nonreturn margins and time horizons.
+\item
+  Section 7.4.1, p. 681, bounds the smooth-boundary-strip remainder by \(C(\epsilon+\hbar)\hbar^{1-d}\), retaining the two local Weyl terms. Section 7.4.2, Theorem 7.4.1, p. 683, explains the corresponding use of reflected propagation from Section 3.2.
+\item
+  The scale-local estimates and localization in Chapter 11, especially Example 11.2.13, pp. 933--934, apply at transverse polygonal corners. Footnote 16 specifies admissible conditions on individual smooth faces, including D and N. Example 11.2.27, pp. 945--946, also treats variational mixed conditions.
+\end{enumerate}
+
+These are substantial analytic inputs. We use their finite-chart, finite-time estimates with uniform geometric and symbol bounds. The sequential conclusion (3.1) is the following deduction, not a theorem quoted verbatim from the book. The fixed-domain global theorem alone would not justify it.
+
+\subsubsection{Corner localization, including the mixed corner core}
+All angles lie, eventually, in a fixed compact interval around \(\pi/2\), and the four sides have uniform smooth bounds. On a corner annulus of radius \(a\), dilation by \(a^{-1}\) gives a bounded number of interior or single-smooth-face charts with uniform bounds. With spatial cutoff derivatives measured at scale \(a\), the short-time local estimate, retaining the exact localized area, has remainder
+
+\[
+ O(ak)+O(1).
+ \tag{3.2}
+\]
+
+It is enough here to use the one-term estimate: the D or N boundary term on such an annulus is itself \(O(ak)\). Summing over dyadic \(k^{-1}\lesssim a\lesssim\beta\) gives
+
+\[
+ O(\beta k)+O(\log k).
+ \tag{3.3}
+\]
+
+The ball of radius \(k^{-1}\) contributes \(O(1)\) uniformly, also for mixed conditions. To verify this point without Dirichlet heat-kernel domination, use the uniformly bounded \(C^1\) diffeomorphisms to a fixed rectangle. Pullback of its Nash inequality gives, uniformly on \(H^1(Q_n)\),
+
+\[
+ \|u\|_2^4\le C\|u\|_1^2
+ \bigl(\|\nabla u\|_2^2+\|u\|_2^2\bigr).
+ \tag{3.4}
+\]
+
+The mixed form is Markovian and has domain contained in \(H^1(Q_n)\). The usual differential inequality for \(\|\exp(-tH_n)u\|_2^2\), followed by duality and the semigroup property, yields \(\|\exp(-tH_n)\|_{1\to\infty}\le C/t\) for \(0<t\le1\). Consequently its diagonal spectral density below \(k^2\) is at most \(eK_n(k^{-2};x,x)\le Ck^2\). Integration over a radius-\(k^{-1}\) ball proves the assertion. The area's leading term and the boundary term in that ball are also \(O(1)\).
+
+Thus four small corner neighborhoods cost at most \(C\beta k+o(k)\) in a two-term localized formula. This bound is uniform in \(n\).
+
+\subsubsection{Smooth faces and the finite-time interior argument}
+Fix \(\beta>0\) first. Away from the corner neighborhoods, choose a smooth boundary collar of width \(\delta\). The smooth-face local estimate gives its exact localized area and the signed boundary coefficient, with error at most
+
+\[
+ C_\beta\delta k+o(k).
+ \tag{3.5}
+\]
+
+All local constants are uniform for sufficiently large \(n\): only finitely many fixed charts are involved after \(\beta,\delta\) are chosen. The remaining spatial localization is a fixed positive distance from the boundary.
+
+Fix a finite propagation time \(T\). In the unit cosphere bundle of the limiting rectangle, the following sets have measure zero:
+
+\begin{itemize}
+\tightlist
+\item
+  phase points on periodic billiard trajectories;
+\item
+  phase points whose trajectory hits a vertex, or is tangent to a smooth side, during the time interval \([-T,T]\).
+\end{itemize}
+
+For the first claim, unfold the rectangle: periodic directions have rational slope in the rectangular lattice and form a countable set of directions. For the second, the vertex-hitting sets have codimension one for each finite reflection itinerary; there are only finitely many relevant lattice images at a fixed time horizon. Tangential directions are also null. Restriction to the fixed interior support removes any zero-time boundary ambiguity.
+
+Outside an open phase neighborhood of arbitrarily small measure \(\eta\) around these bad sets, take a compact good set. Its billiard paths up to time \(T\) have uniformly transverse reflections, stay away from vertices, and have a positive phase-return margin away from time zero. These properties persist for all large \(n\). This follows by the implicit function theorem at each transverse reflection and compactness; no assertion about continuity of the full periodic set of \(Q_n\) is involved.
+
+A finite smooth microlocal partition now uses propagation time \(T\) on the good part and a fixed short time \(t_0>0\) on the bad part. The latter can be chosen smaller than the travel time from the fixed interior support to the boundary. The fixed-time Tauberian estimate therefore bounds the interior remainder by
+
+\[
+ C\left(T^{-1}+\eta/t_0\right)k+o(k),
+ \tag{3.6}
+\]
+
+uniformly for all large \(n\). The constants in the \(o(k)\) term may depend on the chosen partition, \(T,\eta,\beta,\delta\); they are uniform in \(n\) once these choices have been made.
+
+To keep track of the second coefficient, take real Weyl symbols \(b_i\) with \(\sum_i b_i^2\) equal to the spatial interior cutoff. The sum of the squares of their quantizations differs from that cutoff by an operator of order \(-2\), because the order \(-1\) symbol vanishes. Its localized trace is \(O(\log k)\) in dimension two. In physical Euclidean coordinates the Laplacian has zero subprincipal symbol. Thus (3.6) adds no unaccounted term of order \(k\), and the principal area coefficient remains the exact moving one.
+
+Choose \(\beta\) to make (3.3) small; then choose \(\delta\) to make (3.5) small; then choose \(T\) large and \(\eta\) small in (3.6). Only after these choices let \(n\to\infty\) along \(k_n\to\infty\). The normalized remainder is bounded by an arbitrarily small constant. This proves (3.1).
+
+If a particular Tauberian formulation uses a midpoint count at jumps, apply its upper and lower bounds at \(k_n\pm\epsilon_n\), choosing \(0<\epsilon_n<1/n\) off the spectrum, and use monotonicity. The change in the leading term divided by \(k_n\) is \(O(\epsilon_n)\). The same formula therefore holds with the inclusive convention.
+
+\subsubsection{What was and was not audited in the supplied radius-free source}
+The complete one-sided Weyl proof in \nolinkurl{research/circular-holes/2026-10-14-radius-free-circular.tex}, Section 3, was read. Its exact-area, finite-partition order of limits is the relevant mechanism. The local smooth-face and corner claims were checked against the book material above. Here the limiting periodic set has measure zero, so the primitive-period suspension bound and its numerical Tauberian constant are unnecessary. This report does not certify that stronger, unconditional proposition for arbitrary limiting billiards.
+
+\subsection{4. All-rank openness at long mixed rectangles}
+\textbf{Corollary.} For any compact interval \([L_-,L_+]\subset(4,\infty)\), there is a neighborhood of the rectangles \(R_L\), \(L\in[L_-,L_+]\), in the preceding smooth side-preserving topology, such that every quadrilateral in that neighborhood satisfies
+
+\[
+ \lambda_j(Q)>4\pi j/|Q|\qquad(j\ge1)
+ \tag{4.1}
+\]
+
+for the indicated mixed conditions.
+
+Suppose otherwise. There would be \(Q_n\to R_L\), after passing to a subsequence with \(L\in[L_-,L_+]\), and indices \(j_n\) such that \(\lambda_{j_n}(Q_n)\le4\pi j_n/|Q_n|\). Smooth changes of variables identify the mixed form domains and give uniform two-sided Rayleigh quotient comparison with the rectangle. In particular, every fixed eigenvalue is continuous, and eigenvalues with \(j_n\to\infty\) diverge uniformly.
+
+If \(j_n\) stays bounded, continuity contradicts (2.1). Otherwise put \(k_n=\sqrt{\lambda_{j_n}(Q_n)}\to\infty\). By (3.1),
+
+\[
+ j_n\le N_{Q_n}(k_n^2)
+ =\frac{|Q_n|k_n^2}{4\pi}
+  -\frac{2L-2}{4\pi}k_n+o(k_n)
+ <\frac{|Q_n|k_n^2}{4\pi}\le j_n,
+\]
+
+a contradiction. This proves the corollary. The argument deliberately uses finite-eigenvalue continuity only for bounded indices and the sequential Weyl lemma for unbounded indices.
+
+\subsection{5. An adaptive exact-area partition}
+Put \(r=1-h\), with \(0<h<1/4\), and center polar coordinates at the inner circle. The outer radius and width are
+
+\[
+ R_d(\theta)=-d\cos\theta+
+             \sqrt{1-d^2\sin^2\theta},\qquad
+ w(\theta)=R_d(\theta)-r.
+ \tag{5.1}
+\]
+
+For every \(d<h\),
+
+\[
+ 0<w(\theta)\le2h,\qquad
+ \sup_\theta|\partial_\theta^j w(\theta)|\le C_jh
+ \quad(j\ge1),\qquad r\ge3/4.
+ \tag{5.2}
+\]
+
+Positivity follows because the hole is strictly inside the unit disk; the upper bound follows from \(R_d\le1+d\). The derivative bounds follow directly from (5.1), since \(d<h<1/4\) keeps the square-root denominator uniformly away from zero. Their constants do not depend on the minimum gap.
+
+Define the strictly increasing coordinate
+
+\[
+ s(\theta)=\int_0^\theta\frac r{w(u)}\,du,
+ \qquad S=s(2\pi)\ge\frac{\pi r}{h}.
+ \tag{5.3}
+\]
+
+For each fixed positive gap, \(S<\infty\). Take \(K=8\). When \(S\ge2K\), choose \(M=\lfloor S/K\rfloor\) and partition the \(s\)-circle into \(M\) intervals of common length
+
+\[
+ a=S/M\in[K,2K].
+ \tag{5.4}
+\]
+
+The corresponding radial cuts partition the annulus into finitely many blocks. Each block carries D on its two circular boundaries and N on its two cuts. The number of blocks may become arbitrarily large as the gap closes; no bound on that number is used.
+
+Consider a block beginning at \(\theta_0\); reset its \(s\)-coordinate to zero. Set \(w_0=w(\theta_0)\), let \(\theta(s)\) solve \(\theta_s=w(\theta)/r\), and put
+
+\[
+ W(s)=w(\theta(s))/w_0.
+\]
+
+Then
+
+\[
+ \frac{d}{ds}\log W(s)=\frac{w'(\theta(s))}{r}=O(h).
+ \tag{5.5}
+\]
+
+On \(0\le s\le a\le16\), this gives \(W=1+O(h)\), uniformly over every block and every \(d<h\). Differentiating the differential equations and using (5.2) gives, for each fixed derivative order,
+
+\[
+ W\longrightarrow1\quad\hbox{in }C^\infty([0,a]),
+ \qquad \theta(s)-\theta_0=O(w_0),
+ \tag{5.6}
+\]
+
+as \(h\to0\), uniformly in the same parameters. More explicitly, \(\partial_s^jW=O_j(h)\) for \(j\ge1\), and \(\theta_s/w_0=W/r\); repeated differentiation introduces no inverse power of \(w_0\) in these bounds.
+
+After translation, rotation by \(e^{-i\theta_0}\), and dilation by \(w_0^{-1}\), a parametrization of the physical block is
+
+\[
+ F(s,y)=
+ \frac{[r+yw(\theta(s))]e^{i(\theta(s)-\theta_0)}-r}{w_0},
+ \quad 0\le s\le a,\quad0\le y\le1.
+ \tag{5.7}
+\]
+
+Equations (5.2), (5.5), and (5.6) imply
+
+\[
+ F(s,y)\longrightarrow y+is
+ \quad\hbox{in }C^\infty,
+ \tag{5.8}
+\]
+
+uniformly over all blocks as \(h\to0\). To handle varying \(a\), rescale \(s\) to a fixed unit interval and extract a subsequence \(a\to a_0\in[8,16]\). The limiting domain is exactly a rectangle of length \(a_0\) and width one. The limiting D sides are the long sides and the N sides are the short sides. The corner angles tend uniformly to \(\pi/2\).
+
+In particular all rescaled blocks eventually lie in the common neighborhood from Section 4. This assertion is uniform even if the minimum width tends to zero arbitrarily faster than \(h\). A contrary sequence of blocks would have the rectangular limit (5.8), contradicting that corollary.
+
+\subsection{6. Bracketing proves the theorem}
+For sufficiently small \(h\), every block \(B\) therefore satisfies
+
+\[
+ N_B^{DN}(k^2)<\frac{|B|k^2}{4\pi}\qquad(k>0).
+ \tag{6.1}
+\]
+
+This inequality is unchanged by the block's rigid motion and dilation. Allowing independent traces on the finitely many radial cuts enlarges the form domain. Neumann bracketing consequently gives
+
+\[
+ N_{D_{1-h,d}}^D(k^2)
+ \le\sum_B N_B^{DN}(k^2)
+ <\sum_B\frac{|B|k^2}{4\pi}
+ =\frac{[1-(1-h)^2]k^2}{4}.
+ \tag{6.2}
+\]
+
+The cuts have zero area, so the last equality uses the exact annular area. Taking \(k^2=\lambda_j\) proves (1.1), including multiplicities.
+
+The sequential argument requires uniform remainder control as the
+blocks approach mixed rectangles. The bounded audit is summarized
+in \href{2026-12-15-one-hole-phase-estimates.tex}{Phase transport, Part 3}.
+
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-10-15-eccentric-effective-strips.tex ====
+% Merged from: RESULT.md; TRANSPORT_AUDIT.md
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-4}{}
+\section*{4\quad Effective strips: exact area does not remove first-order spectral mixing}
+{\small\textit{2026-10-15}\quad\href{2026-10-15-eccentric-effective-strips/}{Scripts and evidence}}\par
+
+Even a first variation with vanishing diagonal can couple two
+nearby modes at order $K$ when $\epsilon K$ is fixed. A downward
+shift in a two-mode compression alone does not determine the total count.
+
+\subsection{1. Why the critical scaling requires cancellation}
+The complete proof now in \hyperlink{part-2}{Part~2} was read. Its normalized error contains
+
+\[
+ -1+\frac{3A}{8}+2\sqrt{A/\pi}+o(1),\qquad A=h^2k.
+\]
+
+That comparison proves the window \(A\le1/2\) but cannot be improved to \(A\le16\) just by decreasing \(h\). The two losses are an outer-radius metric bound and a maximum-width envelope.
+
+In a block rescaled by a width comparable to \(h\), the normalized frequency is \(K\asymp hk\asymp A/h\), while the first metric perturbation is \(\epsilon\asymp h\). A relative energy loss \(O(\epsilon)\) consequently becomes an absolute energy loss \(O(AK)\). Since the derivative of the planar Weyl leading term with respect to energy is area divided by \(4\pi\), this is on the same order as the linear boundary saving. Exact area is necessary, but an argument must also account for this spectral-scale loss.
+
+\subsection{2. An exact area-preserving affine-width model}
+Consider
+
+\[
+ T_\epsilon=
+ \{(x,z):0<x<8,\quad |z|<\tfrac12[1+\epsilon(x-4)]\},
+ \qquad |\epsilon|<1/4.
+ \tag{2.1}
+\]
+
+Impose Dirichlet conditions on the two sloping sides and Neumann conditions on the vertical sides. Its area is exactly eight for every \(\epsilon\). This is the first affine-width model of an adaptive thin block, with common bending temporarily omitted.
+
+Put \(w(x)=1+\epsilon(x-4)\), and define
+
+\[
+ s=\int_0^x w(u)\,du
+   =x+\epsilon(x^2/2-4x),\qquad t=z/w(x).
+ \tag{2.2}
+\]
+
+This maps the physical domain to the fixed rectangle \(R=(0,8)\times(-1/2,1/2)\). Its inverse has Jacobian one. In these coordinates
+
+\[
+ w(x(s))^2=a_\epsilon(s)
+ :=1+2\epsilon(s-4)+16\epsilon^2.
+ \tag{2.3}
+\]
+
+The pulled-back form, with unchanged Lebesgue mass, is exactly
+
+\[
+ q_\epsilon[u]=\int_R
+ \left(a_\epsilon|u_s|^2
+ -2\epsilon t\operatorname{Re}(u_s\overline{u_t})
+ +\frac{1+\epsilon^2t^2}{a_\epsilon}|u_t|^2\right)\,ds\,dt.
+ \tag{2.4}
+\]
+
+Its form domain consists of \(H^1(R)\) functions with zero trace at \(t=\pm1/2\); no conditions are imposed on the end traces. Thus the transformed Neumann conditions are the natural conormal ones. The coefficient matrix in (2.4) has determinant exactly one.
+
+Write \(X=s-4\). The first variation is
+
+\[
+ q_1[u]=\int_R
+ \left(2X|u_s|^2-2t\operatorname{Re}(u_s\overline{u_t})
+                         -2X|u_t|^2\right).
+ \tag{2.5}
+\]
+
+For \(|\epsilon|\le1/16\), an explicit remainder estimate is
+
+\[
+ |q_\epsilon[u]-q_0[u]-\epsilon q_1[u]|
+ \le160\epsilon^2q_0[u].
+ \tag{2.6}
+\]
+
+Indeed, the horizontal remainder is exactly \(16\epsilon^2\). For the vertical coefficient it is
+
+\[
+ \frac{1+\epsilon^2t^2}{a_\epsilon}-1+2\epsilon X
+ =\epsilon^2\frac{4X^2+t^2-16+32\epsilon X}{a_\epsilon}.
+\]
+
+Here \(|X|\le4\), \(|t|\le1/2\), and \(a_\epsilon\ge(1-4|\epsilon|)^2\ge9/16\). Its absolute value is less than \(160\epsilon^2\). The mixed coefficient has no remainder.
+
+The first-order matrix in (2.5) is traceless but has eigenvalues
+
+\[
+ \pm\sqrt{4X^2+t^2}.
+ \tag{2.7}
+\]
+
+Thus pointwise domination by a constant Euclidean metric still incurs a loss of order \(|\epsilon|\), despite exact preservation of area.
+
+\subsection{3. Zero diagonal does not control adjacent spectral levels}
+Use the normalized real product modes
+
+\[
+ u_{m,n}(s,t)=\phi_m(s)\chi_n(t),\qquad
+ \phi_m=\tfrac12\cos(m\pi s/8),\quad m\ge1,
+\]
+
+\[
+ \chi_n=\sqrt2\sin(n\pi(t+1/2)),\qquad n\ge1.
+\]
+
+Their unperturbed eigenvalues are
+
+\[
+ \Lambda_{m,n}=\pi^2(m^2/64+n^2).
+ \tag{3.1}
+\]
+
+Every diagonal first variation vanishes:
+
+\[
+ q_1[u_{m,n}]=0.
+ \tag{3.2}
+\]
+
+For the two diagonal terms, this follows because the squared sine or cosine is even about \(s=4\), whereas \(X\) is odd. For the mixed term, \(\int_0^8\phi_m\phi_m'=0\).
+
+Now take distinct transverse indices \(n,q\) of the same parity and distinct longitudinal indices \(m,p\) of opposite parity. Direct integration gives
+
+\[
+ B_{nq}:=\int_{-1/2}^{1/2}t\chi_n(t)\chi_q'(t)\,dt
+       =-\frac{2nq}{n^2-q^2},
+\]
+
+\[
+ C_{mp}:=\int_0^8(\phi_m\phi_p'-\phi_m'\phi_p)\,ds
+       =-\frac{p^2+m^2}{2(p^2-m^2)}.
+ \tag{3.3}
+\]
+
+The diagonal-in-transverse-index terms in (2.5) vanish between these two modes. Its remaining bilinear matrix element is exactly
+
+\[
+ q_1(u_{m,n},u_{p,q})=B_{nq}C_{mp}.
+ \tag{3.4}
+\]
+
+Choose any integer \(n\ge3\), and set
+
+\[
+ m=128(n-1),\qquad p=m+1,\qquad q=n-2.
+ \tag{3.5}
+\]
+
+The two unperturbed energies are almost resonant in the precise sense
+
+\[
+ \Lambda_{p,q}-\Lambda_{m,n}=\frac{\pi^2}{64}.
+ \tag{3.6}
+\]
+
+Yet their positive coupling is
+
+\[
+ b_n:=q_1(u_{m,n},u_{p,q})
+ =\frac{n(n-2)(2m^2+2m+1)}{4(n-1)(2m+1)}
+ \sim32n^2.
+ \tag{3.7}
+\]
+
+This is a coupling between two distinct spectral levels, so even vanishing of the first variation inside every exactly degenerate eigenspace would not address it.
+
+\subsection{4. A quantitative critical-scale test}
+Let
+
+\[
+ v_n=\frac{u_{m,n}-u_{p,q}}{\sqrt2},\qquad
+ K_n^2=q_0[v_n]
+ =\pi^2\left[256(n-1)^2+n^2+\frac1{128}\right].
+\]
+
+Then \(\|v_n\|_2=1\) and \(q_1[v_n]=-b_n\). For any fixed \(A>0\), choose \(\epsilon_n=A/K_n\), which is eventually at most \(1/16\). Estimate (2.6) yields the fully explicit inequality
+
+\[
+ \left|q_{\epsilon_n}[v_n]-K_n^2+
+                   \frac{A b_n}{K_n}\right|\le160A^2.
+ \tag{4.1}
+\]
+
+Since
+
+\[
+ \frac{b_n}{K_n^2}\longrightarrow
+ c_*:=\frac{32}{257\pi^2}>0,
+\]
+
+we obtain
+
+\[
+ \frac{q_{\epsilon_n}[v_n]-q_0[v_n]}{K_n}
+ \longrightarrow-c_*A.
+ \tag{4.2}
+\]
+
+This holds for every \(A\in[1/2,16]\). The upper test vector with a plus sign instead has the opposite first-order shift. More precisely, the two-dimensional compression has matrix
+
+\[
+ \begin{pmatrix}
+ \Lambda_{m,n}&\epsilon_n b_n\\
+ \epsilon_n b_n&\Lambda_{p,q}
+ \end{pmatrix}+\mathcal R_n,
+ \qquad\|\mathcal R_n\|\le
+ 160\epsilon_n^2\max(\Lambda_{m,n},\Lambda_{p,q}).
+ \tag{4.3}
+\]
+
+The last bound is \(O(A^2)\), whereas the off-diagonal entry is \(c_*AK_n+o(K_n)\). Hence the lower compressed eigenvalue is \(K_n^2-c_*AK_n+o(K_n)\). This is a statement about an exact form compression and its test vectors. It is \textbf{not} an assertion that the same two eigenvalues remain an isolated pair in the full perturbed operator: many other levels intervene, and this calculation supplies no such isolation.
+
+In particular, the hypotheses of exact area and zero product-mode diagonal variation do not imply an \(o(K_n)\) lower-form comparison on this two-mode spectral cluster. A fortiori they do not imply an estimate with only \(C\epsilon^2q_0+C\) loss. The elementary form obstruction is proved; a claimed counterexample to a full eigenvalue counting bound would go beyond it.
+
+\subsection{5. What remains viable}
+This calculation changes the next test in two ways.
+
+First, retaining the transverse modes is essential. Dropping all off-diagonal mode couplings after checking (3.2) is invalid. Standard nondegenerate perturbation denominators are also not uniformly large: (3.6) stays constant while the numerator in (3.7) grows quadratically.
+
+Second, a successful estimate can still work at the level of the counting function. The two compressed levels shift in opposite directions, and their first-order trace is zero. The calculation does not show that their contribution defeats the mixed boundary deficit; indeed its coefficient is only \(c_*\). One must control how such clusters meet a spectral threshold, rather than estimate the absolute value of their shifts separately.
+
+For the original curved blocks, curvature and the quadratic error in the width profile remain to be included. The straight affine-width model already contains the near-resonance obstruction, so adding those terms cannot justify discarding it. The non-effective finite-time Weyl argument in the earlier curved-block report handles precisely this averaging issue; no explicit replacement is proved here.
+
+\subsection{6. Computational check}
+\nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-effective-strips/computations/resonant_pair.py} evaluates the exact expressions (3.6)--(3.7), using rational arithmetic before the factor \(\pi^2\) is introduced. \nolinkurl{research/eccentric-annuli/2026-10-15-eccentric-effective-strips/computations/resonant_pair.json} records the output for \(n=3,10,100,1000\). It checks arithmetic and the predicted limiting ratio. It is not a continuum spectral computation or proof of a counting inequality. All mathematical conclusions above follow from the displayed identities and inequalities.
+
+The phase enclosure used here is
+\href{https://arxiv.org/html/2402.06956v2\#S1.SS5}{Filonov--Levitin--Polterovich--Sher,
+Theorem 1.4 and (1.9)--(1.11)}, with $\nu\ge0$, $t>\nu$ and
+initial phase $-\pi/2$. The independent glancing audit found no gap in the estimate or
+its overlap with the explicit sector window. For the derivation see
+\href{2026-12-15-one-hole-phase-estimates.tex}{Phase transport, Parts 1--2}.
+The constant in the eventual result is unevaluated.
+
+\par\clearpage\endgroup
+
+% ==== Part 5: 2026-10-14-eccentric-geometric-investigation.tex ====
+% Merged from: RESULT.md; PHASE_COMPARISON_AUDIT.md; SMALL_RADIUS_AUDIT.md
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-5}{}
+\section*{5\quad Homothetic-circle coordinates for eccentric annuli}
+{\small\textit{2026-10-14}}\par
+
+\subsection{Exact scalar form}
+Let
+
+\[
+\Omega=B(0,1)\setminus\overline{B(d,r)},\qquad
+0<r<1,\quad 0\le d<1-r,
+\qquad p=\frac{d}{1-r}\in[0,1).
+\]
+
+Centers are on the real axis. The homothety \(z\mapsto p+r(z-p)\) sends the outer disk to the inner disk. Since \(p\) belongs to the inner disk, polar coordinates about \(p\) describe the entire annulus. The outer radial function and its logarithmic derivative are
+
+\[
+R_p(\theta)=-p\cos\theta+\sqrt{1-p^2\sin^2\theta},
+\qquad a(\theta)=\partial_\theta\log R_p(\theta).
+\]
+
+Set \(z=p+e^tR_p(\theta)e^{i\theta}\), with \(\log r<t<0\). Pullback of the Helmholtz form gives exactly
+
+\[
+\int_{\log r}^0\int_0^{2\pi}
+\left(|u_t|^2+|u_\theta-a(\theta)u_t|^2
+-E e^{2t}R_p(\theta)^2|u|^2\right)\,d\theta\,dt.
+\tag{1}
+\]
+
+To verify this, start with conformal log-polar coordinates \(s=\log|z-p|\); then \(s=t+\log R_p(\theta)\), so the old angular derivative is \(\partial_\theta-a\partial_t\). The old area density is \(e^{2s}\). The radial Dirichlet endpoints become constant. Moreover,
+
+\[
+\int_0^{2\pi}R_p(\theta)^2\,d\theta=2\pi,
+\qquad
+\int e^{2t}R_p^2\,dt\,d\theta=\pi(1-r^2).
+\]
+
+The first equality is the polar area formula for the unit disk seen from its interior point \(p\). Thus the growth condition for the scalar coefficient is restored without changing the exact area. The remaining issue is the cross kinetic term.
+
+\subsection{Why a pointwise diagonal comparison loses the sharp coefficient}
+The principal kinetic matrix in (1) is
+
+\[
+G(\theta)=\begin{pmatrix}1+a^2&-a\\-a&1\end{pmatrix},
+\qquad \det G=1.
+\]
+
+If a positive diagonal matrix \(H\) has determinant one and \(G\ge H\), then \(H^{-1/2}GH^{-1/2}\ge I\) has determinant one. Both its eigenvalues are therefore one, so \(G=H\). Consequently \(a=0\). For a genuinely eccentric annulus, \(a\) is nonzero on an open set.
+
+Hence this coordinate change does not permit pointwise domination by a decoupled determinant-one kinetic form. Lowering one diagonal coefficient can give a valid comparison, but lowers the determinant and increases the leading phase-space count. The exponential growth identity alone does not establish the desired bound. This obstruction concerns such pointwise quadratic-form comparisons; it does not refute a coupled operator estimate.
+
+\subsection{Constant-angular first-order system}
+There is a cleaner first-order description using the same nested circles, parameterized by their own Euclidean angles:
+
+\[
+z(t,\phi)=p+e^t(e^{i\phi}-p),\qquad
+\log r<t<0,
+\qquad J(\phi)=1-p\cos\phi>0.
+\]
+
+These coordinates are smooth and one-to-one: their circles are strictly nested and the normal velocity is \(e^tJ>0\). Their Jacobian is \(e^{2t}J\).
+
+For a Helmholtz solution \(-\Delta u=k^2u\), \(k>0\), put
+
+\[
+v=\frac{(\partial_x+i\partial_y)u}{ik},\qquad
+f=e^{t/2+i\phi/2}u,\qquad
+g=e^{t/2-i\phi/2}v.
+\]
+
+Both \(f,g\) are antiperiodic. Define \(D=-i\partial_\phi\), and \(A_b=(bD+Db)/2\). Direct differentiation gives
+
+\[
+\partial_t\binom f g=
+\begin{pmatrix}
+D-pA_{e^{-i\phi}}&ik e^t M_J\\
+ik e^t M_J&-D+pA_{e^{i\phi}}
+\end{pmatrix}\binom f g.
+\tag{2}
+\]
+
+The physical Dirichlet condition is precisely \(f=0\) at both endpoints. Conversely, solving (2) smoothly and setting \(u=e^{-t/2-i\phi/2}f\) recovers the physical Helmholtz equation and its Dirichlet condition. This equivalence is asserted for boundary solutions, not for arbitrary initial data in the full angular \(L^2\) space.
+
+For verification, the moving-circle radial and tangential velocities are \(e^tJ\) and \(p e^t\sin\phi\). The Cauchy--Riemann pair \((\partial_x+i\partial_y)u=ikv\), \((\partial_x-i\partial_y)v=iku\) therefore yields
+
+\[
+u_t=(1-pe^{-i\phi})Du+ik e^tJ e^{-i\phi}v,
+\quad
+v_t=-(1-pe^{i\phi})Dv+ik e^tJ e^{i\phi}u.
+\]
+
+Conjugation by the displayed half-angle factors gives (2). All angular operators in (2) are constant in \(t\); only \(e^t\) varies. Its area normalization is
+
+\[
+\int_{\log r}^0\int_0^{2\pi}e^{2t}J(\phi)\,d\phi\,dt
+=\pi(1-r^2).
+\]
+
+For half-integer modes \(e_m=e^{im\phi}/\sqrt{2\pi}\),
+
+\[
+A_{e^{\pm i\phi}}e_m=(m\pm\tfrac12)e_{m\pm1}.
+\]
+
+Thus the diagonal blocks preserve the positive and negative angular sectors. Writing their projections as \(P_\pm\), the only cross-sector mass coefficient is
+
+\[
+P_+M_JP_-=-\frac p2|e_{1/2}\rangle\langle e_{-1/2}|.
+\]
+
+This has angular rank one, but infinite rank when the radial variable is included. No finite-dimensional spectral-shift estimate follows from this observation.
+
+\subsection{Angular accretivity}
+Let \(c=\sqrt{1-p^2}\). The Hermitian part of \(D-pA_{e^{-i\phi}}\) is \(A_J=D-pA_{\cos\phi}\). The orientation-preserving circle map with derivative
+
+\[
+\frac{d\psi}{d\phi}=\frac{c}{J(\phi)}
+\]
+
+is a boundary disk automorphism, since the integral of the derivative is \(2\pi\). Under its unitary half-density transformation, the first-order vector-field operator \(A_J\) becomes \(cD\). Boundary disk automorphisms preserve the positive and negative antiperiodic Hardy sectors: multiplying an antiperiodic function by its half-angle factor converts this statement into the usual analytic weighted composition action on the disk Hardy space. Therefore
+
+\[
+A_J|_{P_+}\ge\frac c2 I,
+\qquad -A_J|_{P_-}\ge\frac c2 I.
+\]
+
+The bound degenerates as \(p\uparrow1\). Grouping the growing channels as \((f_+,g_-)\) and decaying channels as \((f_-,g_+)\), the exceptional cross-sector mass terms are skew-Hermitian within each group at real \(k\). This structure still does not control the cumulative number of boundary resonances. In particular, no shifted-moment theorem for (2) has been established here.
+
+For the
+\href{2026-12-15-disk-screens-and-searches.tex}{disk screens}
+the audit accepted the negative-subspace comparison only on finite
+supports. An invertible congruence on the full boundary space would
+need separate control of the Bessel factors. The monotone radius
+cover and the small-radius source arithmetic passed the review,
+conditional on the Bessel inputs and validated Arb operations.
+
+\subsubsection{Receipt examined}
+\begin{itemize}
+\tightlist
+\item
+  32,726 root brackets replayed through frequency 512.
+\item
+  48,000 exact radius-cell/rank inequalities replayed.
+\item
+  \(\mathcal D(80)=1563\), with the first middle-frequency margin greater than \(22.2517\).
+\item
+  Minimum middle-frequency margin reported approximately \(16.7822\). Positivity is asserted on each individual Arb enclosure; the floating midpoint minimum is a summary, not the certification mechanism.
+\item
+  Infinite-tail margin is the strictly positive Arb enclosure quoted above.
+\item
+  Current script, proposed root catalog, and radius-cover input all match the receipt hashes.
+\end{itemize}
+
+\par\clearpage\endgroup
+
+% ==== Part 6: 2026-10-15-eccentric-geometric-routes.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-6}{}
+\section*{6\quad Exact-area mixed wedges and the curvature-transfer obstruction}
+{\small\textit{2026-10-15}}\par
+
+\section{Exact-area mixed wedges and the curvature-transfer obstruction}
+Prepared 15 October 2026.
+
+The full Dirichlet Pólya conjecture for eccentric circular annuli remains open in this investigation. The new result is an all-energy upper count for a narrow straight wedge with Dirichlet conditions on its rays and Neumann conditions on its circular ends. It retains the exact area, an explicit negative longitudinal contribution, and an explicit endpoint cost. It is uniform as the inner end approaches the wedge vertex. The second calculation explains why enclosing curved annular cells between straight sides cannot transfer this result with the hoped-for second-order thickness saving.
+
+\subsection{1. A mixed wedge theorem}
+For \texttt{0\textless{}a\textless{}b} and \texttt{0\textless{}α\textless{}2π}, let
+
+\[
+ W_{a,b,\alpha}=\{(\rho\cos\theta,\rho\sin\theta):
+ a<\rho<b,\ 0<\theta<\alpha\}.
+\]
+
+Impose Dirichlet conditions on \texttt{θ=0,α} and natural Neumann conditions on \texttt{ρ=a,b}. The form domain consists of \texttt{H¹(W)} functions with zero trace on the two rays. Let \texttt{N\_W(k²)} count eigenvalues at most \texttt{k²}, including multiplicity, and put
+
+\[
+ A_W=\frac\alpha2(b^2-a^2),\qquad
+ L_* = \min\{b-a,b/2\}.
+\]
+
+\textbf{Theorem.} There is no spectrum at frequencies \texttt{0\textless{}k≤π/(αb)}. For \texttt{k≥π/(αb)},
+
+\[
+ \boxed{
+ N_W(k^2)<\frac{A_W k^2}{4\pi}
+ -\frac{k}{4\pi}\bigl(L_*-9\alpha b\bigr).
+ }
+ \tag{1}
+\]
+
+In particular, if
+
+\[
+ \alpha\le\frac1{18},\qquad b-a\ge9\alpha b,
+ \tag{2}
+\]
+
+then \texttt{N\_W(k²)\textless{}A\_W\ k²/(4π)} for every \texttt{k\textgreater{}0}. This statement concerns a mixed boundary problem on a wedge, not the eccentric annulus.
+
+\subsubsection{1.1 Radial channels and the two-endpoint cost}
+The angular Dirichlet eigenvalues are \texttt{ν\_m²}, where \texttt{ν\_m=mπ/α}, \texttt{m=1,2,\ldots{}}; each angular channel has multiplicity one. Its radial form is
+
+\[
+ q_\nu[f]=\int_a^b
+ \left(\rho |f'|^2+\frac{\nu^2}{\rho}|f|^2\right)\,d\rho,
+ \qquad \|f\|^2=\int_a^b\rho|f|^2\,d\rho.
+ \tag{3}
+\]
+
+For the Neumann radial problem its form domain is \texttt{H¹(a,b)} and its endpoint conditions are \texttt{f\textquotesingle{}(a)=f\textquotesingle{}(b)=0}. Every nonzero function has
+
+\[
+ q_\nu[f]>\frac{\nu^2}{b^2}\|f\|^2,
+ \tag{4}
+\]
+
+because \texttt{ρ\ensuremath{^{\mathrm{-2}}}\textgreater{}b\ensuremath{^{\mathrm{-2}}}} almost everywhere. Thus only \texttt{m\textless{}αbk/π} can contribute; it is harmless to include \texttt{m=floor(αbk/π)} when equality holds. In particular the whole count vanishes at and below \texttt{π/(αb)}.
+
+Write \texttt{n\_ν\^{}\{NN\}} and \texttt{n\_ν\^{}\{DD\}} for the two radial inclusive counts. Imposing the two endpoint traces is a codimension-two restriction of the form domain. Therefore
+
+\[
+ n_\nu^{NN}(k^2)\le n_\nu^{DD}(k^2)+2.
+ \tag{5}
+\]
+
+For completeness, intersect the spectral subspace with eigenvalues at most \texttt{k²} with the kernels of the two trace functionals. The intersection has dimension at least \texttt{n\_ν\^{}\{NN\}(k²)−2}, lies in the Dirichlet form domain, and has Rayleigh quotient at most \texttt{k²}. The min--max principle proves (5) with the inclusive convention, including thresholds. No Robin endpoint comparison after radial conjugation is needed.
+
+\subsubsection{1.2 The external Bessel input and its exact use}
+The only non-elementary analytic input is \href{https://arxiv.org/html/2505.21737v2\#S5}{Filonov--Levitin--Polterovich--Sher, \emph{Pólya's conjecture for Dirichlet eigenvalues of annuli}, arXiv:2505.21737v2, Lemma 5.2, equations (5.6) and (5.8)}. Its hypotheses allow every real order \texttt{ν≥0}, not just integers. Applied with outer frequency \texttt{bk} and inner frequency \texttt{ak}, it gives
+
+\[
+ \gamma_\nu(bk,ak)
+ <G_{bk}(\nu)-G_{ak}(\nu)+\frac14,
+ \qquad 0\le\nu\le bk,
+ \tag{6}
+\]
+
+where
+
+\[
+ G_x(\nu)=\begin{cases}
+ \pi^{-1}\bigl(\sqrt{x^2-\nu^2}
+ -\nu\arccos(\nu/x)\bigr),&x\ge\nu,\\
+ 0,&x<\nu.
+ \end{cases}
+\]
+
+For \texttt{ν≤ak}, (6) is (5.8); for \texttt{ν\textgreater{}ak}, it is (5.6) because \texttt{G\_\{ak\}(ν)=0}. Here \texttt{γ} is the continuous Bessel phase increment divided by \texttt{π}. The radial Dirichlet count is \texttt{floor(γ)}; this follows from the displayed Bessel determinant and Sturm oscillation, equivalently FLPS Section 4. The identity holds for real order as well: the radial operator has centrifugal parameter \texttt{ν²}, and the phase argument does not use angular integrality.
+
+Since
+
+\[
+ G_{bk}(\nu)-G_{ak}(\nu)
+ =\frac1\pi\int_a^b
+ \left(k^2-\frac{\nu^2}{\rho^2}\right)_+^{1/2}d\rho,
+\]
+
+(5)--(6) imply
+
+\[
+ n_\nu^{NN}(k^2)
+ <\frac1\pi\int_a^b
+ \left(k^2-\frac{\nu^2}{\rho^2}\right)_+^{1/2}d\rho
+ +\frac94
+ \tag{7}
+\]
+
+for each contributing channel. The external input is an accepted published Bessel estimate. Its statement, parameter range, and proof of Lemma 5.2 were checked at the primary source; the underlying earlier uniform Bessel phase theorem was not independently reproved here.
+
+\subsubsection{1.3 An elementary transverse deficit}
+For \texttt{R≥1/2},
+
+\[
+ \sum_{m\ge1}(R^2-m^2)_+^{1/2}
+ <\frac{\pi R^2}{4}-\frac R4.
+ \tag{8}
+\]
+
+For \texttt{1/2≤R\textless{}1}, the sum is zero and the right side is positive. If \texttt{R≥1}, write \texttt{M=floor(R)}, \texttt{v=R−M}, and \texttt{f(x)=sqrt(R²−x²)}. Concavity and trapezoidal quadrature on \texttt{{[}0,M{]}}, followed by the chord bound on \texttt{{[}M,R{]}}, give
+
+\[
+ \int_0^R f(x)\,dx-\sum_{m=1}^{M}f(m)
+ \ge\frac{R-(1-v)f(M)}2>\frac R4.
+\]
+
+Indeed
+
+\[
+ \frac{(1-v)f(M)}R
+ \le\frac{(1-v)\sqrt{v(2+v)}}{1+v}<\frac12,
+\]
+
+and the squared last inequality is equivalent to \texttt{(1−3v)²+4v²(1−v²)\textgreater{}0} for \texttt{0≤v\textless{}1}. At integer \texttt{R}, it is immediate. This reproduces the elementary deficit used in the earlier eccentric roadmap, rather than importing an unproved lattice asymptotic.
+
+At every \texttt{ρ}, decreasing right-endpoint quadrature also gives the weaker bound
+
+\[
+ \sum_{m\ge1}\left(k^2-
+ \frac{m^2\pi^2}{\alpha^2\rho^2}\right)_+^{1/2}
+ \le\frac{\alpha\rho k^2}{4}.
+ \tag{9}
+\]
+
+Whenever \texttt{αρk/π≥1/2}, (8) improves (9) by \texttt{k/4}. For \texttt{k≥π/(αb)}, this improvement applies on \texttt{{[}max(a,b/2),b{]}}, whose length is \texttt{L\_*}. Summing (7) over
+
+\[
+ 1\le m\le M_k:=\left\lfloor\frac{\alpha bk}{\pi}\right\rfloor,
+\]
+
+and using (9) elsewhere yields
+
+\[
+\begin{aligned}
+ N_W(k^2)
+ &<\frac1\pi\int_a^b\frac{\alpha\rho k^2}{4}\,d\rho
+   -\frac{L_* k}{4\pi}+\frac94 M_k\\
+ &\le\frac{A_Wk^2}{4\pi}
+   -\frac{(L_*-9\alpha b)k}{4\pi}.
+\end{aligned}
+\]
+
+All summands with \texttt{m\textgreater{}M\_k} vanish under the integrals, so extending the transverse sum does not introduce an omitted term. This proves (1). Under (2), both \texttt{b−a} and \texttt{b/2} are at least \texttt{9αb}; the all-energy conclusion follows. No minimum value of \texttt{a/b} appears. Thus the constants remain valid as the smaller circular end approaches the vertex. The theorem was stated for \texttt{a\textgreater{}0}; no singular-endpoint assertion is needed for that uniformity.
+
+\subsection{2. Why straight enclosures still lose the thin bridge}
+One hoped-for improvement of the earlier sector comparison is to approximate the varying width by an affine function and pay a total area error \texttt{O(hℓ²)}, where \texttt{h=1−r} and \texttt{ℓ} is the block length. Such an estimate does not follow from enclosing both physical curves by straight sides, even when the two circles are concentric.
+
+Consider the top annular cell described on \texttt{−ℓ\textless{}x\textless{}ℓ}, with \texttt{0\textless{}ℓ\textless{}r}, by
+
+\[
+ \sqrt{r^2-x^2}<y<\sqrt{1-x^2}.
+\]
+
+Among affine upper graphs lying above the outer arc on this symmetric interval, the horizontal tangent \texttt{y=1} has the smallest integral. Indeed an affine graph \texttt{c+sx} must satisfy \texttt{c≥1} at zero, and its integral is \texttt{2ℓc}. Among affine lower graphs below the inner arc, the horizontal chord \texttt{y=sqrt(r²−ℓ²)} has the largest integral: the endpoint constraints give \texttt{c±sℓ≤sqrt(r²−ℓ²)} and hence \texttt{c≤sqrt(r²−ℓ²)}. Thus every such straight-sided enclosure has area excess at least
+
+\[
+ \Delta A=\int_{-\ell}^{\ell}
+ \left(1-\sqrt{1-x^2}
+ +\sqrt{r^2-x^2}-\sqrt{r^2-\ell^2}\right)dx.
+ \tag{10}
+\]
+
+Uniformly for \texttt{r} bounded below and \texttt{ℓ/r→0}, direct Taylor expansion gives
+
+\[
+ \Delta A=\left(\frac13+\frac{2}{3r}\right)\ell^3
+ +O(\ell^5).
+ \tag{11}
+\]
+
+In particular the leading coefficient tends to one as \texttt{r→1}; it does not acquire a factor \texttt{h}. This is not merely a bad choice of tangent position: it is optimal among the affine upper/lower graph enclosures just described.
+
+Consequently, a comparable partition around a circle into \texttt{O(ℓ\ensuremath{^{\mathrm{-1}}})} such cells incurs total area excess of order \texttt{ℓ²}, even in the concentric thin limit. At frequency \texttt{k}, it costs order \texttt{ℓ²k²} in the Weyl term. The aggregate artificial-Neumann-end cost is order \texttt{hk/ℓ}, whereas the desired physical Dirichlet saving is order \texttt{k}. Keeping the cut cost subordinate forces \texttt{ℓ} to be at least a fixed multiple of \texttt{h}. The volume cost then restricts this elementary enclosure mechanism to frequencies of order \texttt{h\ensuremath{^{\mathrm{-2}}}}, which is the previously reached scale. Merely proving the exact wedge theorem does not extend it to \texttt{h\ensuremath{^{\mathrm{-3}}}}.
+
+This obstruction concerns affine graph enclosures with the indicated boundary conditions and this error budget. It does not refute a curved comparison, a common-curvature coordinate argument with a proved spectral estimate, or a direct analysis of the exact circular blocks. Such a method must preserve the actual area to higher accuracy without silently dropping the mixed metric terms.
+
+\par\smallskip\begingroup\small\raggedright
+\textbf{Status at the time.} mixed-wedge estimate (1) proved from the explicitly imported published Bessel phase inequality; affine-enclosure obstruction (10)--(11) proved; the eccentric-annulus target remains open.
+\par \textbf{Limit.} replacing the two circular curves independently by affine enclosing graphs has a leading area excess independent of the annular thickness, even in the concentric case. It cannot supply the claimed \texttt{O(hℓ²)} total error.
+\par \textbf{Evidence.} no floating-point spectrum, interval certificate, or missing computational companion is used. Constants and calculations are analytic.
+\par \textbf{Evidence.} separation, trace-codimension comparison including endpoints, real-order mapping to the primary Bessel input, quadrature deficit, exact area integration, and local affine-enclosure minimization. A second model read this complete report and independently checked those steps and constants, finding no error; that bounded source review is not a proof certificate. The published underlying Bessel phase theorem was not reproved. No full eccentric-domain proof, certificate execution, or Lean verification.
+\par\endgroup
+\par\clearpage\endgroup
+
+% ==== Part 7: 2026-10-15-eccentric-neumann-transfer.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-7}{}
+\section*{7\quad A sharper mixed wedge bound and the limits of Neumann-annulus transfer}
+{\small\textit{2026-10-15}}\par
+
+\section{A sharper mixed wedge bound and the limits of Neumann-annulus transfer}
+15 October 2026.
+
+\textbf{Result.} Nicholson's integral and the Wronskian sharpen the earlier exact-area mixed wedge estimate: its endpoint coefficient \(9\) can be replaced by \(4\). In particular, a wedge with Dirichlet rays and Neumann circular ends satisfies strict Pólya at every energy if \[
+\alpha\le\frac18,\qquad b-a\ge4\alpha b.
+\] The former sufficient conditions were \(\alpha\le1/18\) and \(b-a\ge9\alpha b\). This improves a genuine model estimate, but gives no new theorem for eccentric annuli of moderate thickness. The geometric transfer still lacks a comparison with the correct area and boundary labels.
+
+An elementary counterexample below also rules out substituting the concentric annular count as an upper bound for the eccentric count, even at the first eigenvalue. None of these failures is a counterexample to Pólya.
+
+\subsection{1. What was read and what transfers}
+The complete new \hyperlink{part-4}{Part~4, effective-strips report} and \href{2026-12-15-one-hole-phase-estimates.tex}{Part~7, phase-critical report} were read. Their conclusions constrain the next method: exact area and zero diagonal first variation do not suppress near-resonant mode coupling; scalar phase weights through degree eight need not meet the rank threshold. Their computation receipts were not rerun in this bounded investigation.
+
+The primary preprint is Guowei Dai and Yingxin Sun, \href{https://arxiv.org/abs/2610.05146}{\emph{Pólya's conjecture for Neumann eigenvalues of annuli}, arXiv:2610.05146v1}, submitted 4 October 2026. Its Theorem 1.1 concerns circular concentric annuli; Corollary 1.4 concerns congruent sectors with Neumann conditions on every boundary component. Neither is the mixed problem needed here. The complete arguments of Lemmas 2.1, 2.6--2.9, and Proposition 3.1 were inspected, together with the relevant action and phase definitions. The finite certificates for its global theorem were not replayed.
+
+The useful input is its exact radial Neumann count via the continuous derivative phase (Lemma 2.6), rather than an inequality between Dirichlet and Neumann radial counts. We extend that argument directly to real angular orders. The phase-derivative comparison below follows from classical identities and needs no asymptotic phase enclosure. The earlier wedge proof had instead paid for two endpoint traces by codimension, then used a Dirichlet phase estimate.
+
+\subsection{2. An elementary derivative-phase comparison}
+For \(\nu\ge0\), write \[
+J_\nu(x)+iY_\nu(x)=M_\nu(x)e^{i\theta_\nu(x)},\qquad
+J_\nu'(x)+iY_\nu'(x)=N_\nu(x)e^{i\varphi_\nu(x)},\qquad
+\varphi_\nu(0+)=\pi/2,
+\] with continuous arguments. Nicholson's integral is \[
+M_\nu(x)^2=\frac8{\pi^2}\int_0^\infty
+K_0(2x\sinh t)\cosh(2\nu t)\,dt.
+\] For \(x>\nu\), positivity and strict decrease of \(K_0\), together with \(\sinh t>t\), give \[
+M_\nu(x)^2<\frac8{\pi^2}\int_0^\infty
+K_0(2xt)\cosh(2\nu t)\,dt
+=\frac2{\pi\sqrt{x^2-\nu^2}}.
+\tag{1}
+\] For completeness, the integral evaluation uses \(K_0(u)=\int_0^\infty e^{-u\cosh s}\,ds\) and Tonelli: \[
+\begin{aligned}
+\int_0^\infty K_0(2xt)\cosh(2\nu t)\,dt
+&=\int_0^\infty
+\frac{x\cosh s}{2(x^2\cosh^2s-\nu^2)}\,ds\\
+&=\frac{x}{2}\int_0^\infty
+\frac{dy}{x^2y^2+x^2-\nu^2}
+=\frac\pi{4\sqrt{x^2-\nu^2}}.
+\end{aligned}
+\] Here \(y=\sinh s\). The two integral representations are \href{https://dlmf.nist.gov/10.9.E30}{DLMF 10.9.30} and \href{https://dlmf.nist.gov/10.32.E9}{DLMF 10.32.9}; their hypotheses include every real order and positive argument used here.
+
+The Wronskian gives \[
+N_\nu^2=(M_\nu')^2+\frac4{\pi^2x^2M_\nu^2}
+>\frac{2\sqrt{x^2-\nu^2}}{\pi x^2}\qquad(x>\nu).
+\tag{2}
+\] Also, the Bessel equation and Wronskian give \[
+\varphi_\nu'(x)=
+\frac{2(x^2-\nu^2)}{\pi x^3N_\nu(x)^2}.
+\tag{3}
+\] These are \href{https://dlmf.nist.gov/10.18}{DLMF 10.18.8--9}. Consequently, with \(A_\nu(x)=\sqrt{x^2-\nu^2}-\nu\arccos(\nu/x)\), \[
+\boxed{\quad
+0<\varphi_\nu'(x)<\sqrt{1-\nu^2/x^2}=A_\nu'(x)
+\quad(x>\nu\ge0).\quad}
+\tag{4}
+\] Below the turning point, (3) instead gives \(\varphi_\nu'(x)<0\). No lower bound on the order is needed.
+
+\subsection{3. Real-order radial Neumann counting}
+On \(a<\rho<b\), let \(n_\nu^{NN}(k^2)\) count the inclusive eigenvalues of the weighted radial form \[
+q_\nu[f]=\int_a^b
+\left(\rho|f'|^2+\frac{\nu^2}{\rho}|f|^2\right)d\rho,
+\qquad \|f\|^2=\int_a^b\rho|f|^2\,d\rho,
+\quad f\in H^1(a,b).
+\] The natural endpoints are \(f'(a)=f'(b)=0\). For every real \(\nu>0\), the exact formula is \[
+n_\nu^{NN}(k^2)
+=\left\lfloor
+\frac{\varphi_\nu(bk)-\varphi_\nu(ak)}{\pi}
+\right\rfloor+1.
+\tag{5}
+\] Here is the real-order justification, to avoid extending an integer-order assertion without checking it. Write \(\delta(k)=\varphi_\nu(bk)-\varphi_\nu(ak)\) and \[
+f(\rho,k)=\frac{\pi ka}{2}
+\big[J_\nu(k\rho)Y_\nu'(ka)-Y_\nu(k\rho)J_\nu'(ka)\big].
+\] Then \(f(a,k)=1\), \(f'(a,k)=0\), and \[
+f'(b,k)=-\frac{\pi k^2a}{2}N_\nu(ka)N_\nu(kb)\sin\delta(k).
+\] Thus the right endpoint condition is exactly \(\delta(k)\in\pi\mathbb Z\). At such a root \(\delta(k)=\ell\pi\), the Wronskian also gives \[
+f(b,k)=\frac{aN_\nu(ka)}{bN_\nu(kb)}(-1)^\ell.
+\] Differentiation in \(\lambda=k^2\) and Green's identity give \[
+-b f(b)\,\partial_\lambda f'(b)=
+\frac{\pi k^2a^2}{2}N_\nu(ka)^2\partial_\lambda\delta
+=\int_a^b\rho f(\rho)^2\,d\rho>0.
+\] Every integer crossing is therefore positive. Since \(\nu>0\), (3) shows that \(\delta(k)<0\) for \(bk<\nu\), and the defining small-argument phase limits give \(\delta(k)\to0\) as \(k\downarrow0\). Positivity of every integer crossing prevents \(\delta\) from reaching \(-\pi\). There is no zero eigenvalue. Every crossing contributes one simple radial eigenvalue, proving (5), with equality retained. No step uses integrality of \(\nu\).
+
+There is no radial spectrum if \(\nu\ge bk\): every nonzero trial function has \(q_\nu[f]>(\nu^2/b^2)\|f\|^2\). For a contributing order \(\nu>0\), set \[
+\mathcal A_\nu(k)=\frac1\pi\int_a^b
+\sqrt{(k^2-\nu^2/\rho^2)_+}\,d\rho.
+\] Integrate (4) over the part of \([ak,bk]\) above \(\nu\), and discard the nonpositive phase change below \(\nu\). This gives \[
+\varphi_\nu(bk)-\varphi_\nu(ak)<\pi\mathcal A_\nu(k).
+\] Thus (5) yields the strict, uniform upper bound \[
+\boxed{\quad n_\nu^{NN}(k^2)<\mathcal A_\nu(k)+1.\quad}
+\tag{6}
+\] This replaces the old action-plus-\(9/4\) bound. Equation (6) also holds in the zero-count range, where \(\mathcal A_\nu(k)=0\).
+
+\subsection{4. The improved exact-area mixed wedge theorem}
+Let \[
+W=\{(\rho\cos\theta,\rho\sin\theta):
+a<\rho<b,\ 0<\theta<\alpha\},
+\] with Dirichlet rays and natural Neumann circular ends, where \(0<\alpha<2\pi\). Its angular orders are \(\nu_m=m\pi/\alpha>0\), \(m=1,2,\dots\), each once. Put \[
+|W|=\frac\alpha2(b^2-a^2),\qquad
+L_*=\min(b-a,b/2).
+\] The count vanishes for \(0<k\le\pi/(\alpha b)\). For larger \(k\), sum (6) over \(1\le m\le M=\lfloor\alpha bk/\pi\rfloor\).
+
+The elementary transverse sum used in the complete \hyperlink{part-6}{Part~6, earlier wedge proof} is \[
+\sum_{m\ge1}\sqrt{(s^2-m^2)_+}
+<\frac{\pi s^2}{4}-\frac s4,\qquad s\ge\frac12.
+\tag{7}
+\] For reference, concave trapezoidal quadrature with \(M=\lfloor s\rfloor\), \(v=s-M\), gives deficit at least \([s-(1-v)\sqrt{s^2-M^2}]/2>s/4\) for \(s\ge1\); the last inequality follows on squaring from \((1-3v)^2+4v^2(1-v^2)>0\). The case \(1/2\le s<1\) has zero sum.
+
+Apply (7) at \(s=\alpha\rho k/\pi\) on \(\rho\in[\max(a,b/2),b]\), and use decreasing right-endpoint quadrature elsewhere. Interchanging the finite sum and integral then gives \[
+\begin{aligned}
+N_W(k^2)
+&<\frac1\pi\int_a^b\frac{\alpha\rho k^2}{4}\,d\rho
+-\frac{L_*k}{4\pi}+M\\
+&\le\frac{|W|k^2}{4\pi}
+-\frac{(L_*-4\alpha b)k}{4\pi}.
+\end{aligned}
+\tag{8}
+\] All terms beyond \(M\) vanish in the action integral, and the inclusive endpoint case \(\nu_m=bk\) contributes no eigenvalue.
+
+If \(\alpha\le1/8\) and \(b-a\ge4\alpha b\), both arguments of the minimum defining \(L_*\) are at least \(4\alpha b\). Equation (8), together with the zero-count range, proves strict mixed Pólya for every positive energy. No lower bound on \(a/b\) is required; \(a>0\) remains part of the domain definition.
+
+\subsection{5. Why this does not settle the nonthin eccentric domain}
+There are three separate obstructions.
+
+\textbf{The boundary labels and inequality direction differ.} The new paper's all-Neumann sector count is a lower bound. On a fixed sector, changing circular faces from Neumann to Dirichlet increases eigenvalues, so it gives \[
+N_{D\text{ circular},\,N\text{ radial}}\le N_{\mathrm{all}\,N}.
+\] A lower bound on the right side gives no upper bound on the left. The mixed wedge in (8) has the reversed placement of the labels. It is useful when the physical Dirichlet sides are straight rays; the eccentric annulus has two curved physical Dirichlet sides.
+
+\textbf{Separation fails at the outer circle.} About the inner center \((d,0)\), the angular vector field is \[
+L=-x_2\partial_{x_1}+(x_1-d)\partial_{x_2}.
+\] On the unit outer circle, \(L\cdot n=-d x_2\). For a smooth Dirichlet function, its boundary trace satisfies \[
+(Lu)|_{\partial B_1}=-d x_2\,\partial_nu.
+\] For \(d>0\), this is generally nonzero. Angular momentum therefore does not preserve the Dirichlet operator domain. The separated radial counts and their scalar action curvature do not provide an angular decomposition of this operator.
+
+\textbf{A direct concentric upper comparison is false.} Set \(r=1/2\) and \(d=2/5\). The eccentric annulus contains the open disk of radius \(s=9/20\) centered at \((-11/20,0)\). It is tangent to both boundary circles, which does not obstruct zero extension of its Dirichlet form domain. The test function \(1-|x|^2/s^2\) on this disk has Rayleigh quotient \[
+\frac{2\pi}{\pi s^2/3}=\frac6{s^2}=\frac{800}{27}<32.
+\] Hence the eccentric annulus has \(N(32)\ge1\).
+
+For the concentric annulus \(1/2<|x|<1\), the polar unitary change \(v=\sqrt\rho\,u\) and radial Poincaré give \[
+q[u]\ge
+\left(\frac{\pi^2}{(1/2)^2}-\frac1{4(1/2)^2}\right)\|u\|^2
+=(4\pi^2-1)\|u\|^2>35\|u\|^2.
+\] Its count at energy \(32\) is zero. Thus even the first-count inequality \(N_{\mathrm{ecc}}\le N_{\mathrm{conc}}\) fails at fixed radii. This is independent of any special-function computation.
+
+Finally, transferring (8) through straight enclosures of curved annular blocks still incurs the area excess established in the earlier geometric report. The improved endpoint coefficient does not remove that excess. The effective-strips report rules out discarding the first-order off-diagonal metric couplings after an exact-area flattening. A count-level curved-block estimate remains necessary if this route is used for moderate thickness.
+
+\par\smallskip\begingroup\small\raggedright
+\textbf{Status at the time.} (4), (6), and the sharper mixed wedge estimate (8) are proved from classical integral and Wronskian identities; independent review pending. No new nonthin eccentric-annulus theorem is claimed.
+\par \textbf{Limit.} all-Neumann lower counts do not upper-bound the mixed counts; angular separation does not preserve the eccentric Dirichlet domain; a concentric upper count fails at \(r=1/2,d=2/5,E=32\).
+\par \textbf{Evidence.} none. All new inequalities use exact algebra, elementary integrals, min--max, and the named classical identities. No source certificates were rerun.
+\par \textbf{Evidence.} endpoint phases, real-order crossing argument, all turning regimes, angular multiplicities, exact area, boundary labels, and the explicit first-eigenvalue comparison. No full-paper audit or formal verification.
+\par\endgroup
+\par\clearpage\endgroup
+\end{document}

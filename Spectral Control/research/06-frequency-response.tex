@@ -1,0 +1,505 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newcommand{\cref}[1]{\autoref{#1}}
+\newcommand{\Cref}[1]{\autoref{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{proposal}[theorem]{Proposal}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sys}{\operatorname{sys}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\gradc}{\operatorname{grad}_{\!c}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\dd}{\,d}
+\newcommand{\e}{\mathrm e}
+
+\title{Frequency Response of Heat and Monotone Spectral Filters}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compute the exact Euclidean Fourier multiplier obtained by linearizing
+the diagonal heat kernel under conformal variation.  We then derive the
+corresponding multiplier for a general smooth monotone spectral filter,
+including its positivity, two-scale bounds, and asymptotics.
+\end{abstract}
+
+\section{Linearization of the heat diagonal}
+\label{sec:frequency-response}
+
+Let \(g_0\) be the Euclidean metric on \(\mathbb R^2\), let
+\[
+  g_\epsilon=e^{2\epsilon v}g_0,
+  \qquad
+  v\in\mathcal S(\mathbb R^2),
+\]
+and write
+\[
+  H_\epsilon(t,x):=H_{g_\epsilon}(t,x,x).
+\]
+The Laplacian convention is
+\(\Delta_0=-\sum_j\partial_j^2\), so a Fourier mode with frequency
+\(\xi\) has eigenvalue \(r=|\xi|^2\).  We use
+\[
+  \widehat v(\xi)=\int_{\mathbb R^2}e^{-ix\cdot\xi}v(x)\,\dd x,
+  \qquad
+  v(x)=\int_{\mathbb R^2}e^{ix\cdot\xi}\widehat v(\xi)
+  \frac{\dd\xi}{(2\pi)^2}.
+\]
+
+\begin{proposition}[Exact heat-balance multiplier]
+\label{prop:heat}
+The linearization of the diagonal heat kernel is a Fourier multiplier:
+\[
+  \widehat{DH_0(t)[v]}(\xi)
+  =m_t(|\xi|^2)\widehat v(\xi).
+\]
+With \(z=tr\),
+\begin{align}
+  m_t(r)
+  &=
+  \frac1{4\pi t}
+  \left[
+    \left(1+\frac z2\right)I(z)-1
+  \right],
+  \label{eq:m}\\
+  I(z)
+  &:=
+  \int_0^1e^{-z\theta(1-\theta)}\,\dd\theta.
+  \label{eq:I}
+\end{align}
+For \(r>0\), \(m_t(r)>0\).  Moreover,
+\begin{align}
+  m_t(r)
+  &=
+  \frac{r}{12\pi}
+  -\frac{tr^2}{60\pi}
+  +O(t^2r^3),
+  &&tr\longrightarrow0,
+  \label{eq:low}\\
+  m_t(r)
+  &=
+  \frac1{\pi t^2r}
+  +O\!\left(\frac1{t^3r^2}\right),
+  &&tr\longrightarrow\infty.
+  \label{eq:high}
+\end{align}
+There are universal constants \(0<c<C\) such that
+\begin{equation}
+\label{eq:comparable}
+  c\frac{r}{(1+tr)^2}
+  \leq m_t(r)
+  \leq C\frac{r}{(1+tr)^2}
+  \qquad(t,r>0).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The unitary map
+\[
+  L^2(\mathbb R^2,\dd A_{g_\epsilon})
+  \longrightarrow L^2(\mathbb R^2,\dd x),
+  \qquad
+  f\longmapsto e^{\epsilon v}f,
+\]
+conjugates \(\Delta_{g_\epsilon}\) to
+\[
+  A_\epsilon=e^{-\epsilon v}\Delta_0e^{-\epsilon v},
+  \qquad
+  A_0'=-v\Delta_0-\Delta_0v.
+\]
+The diagonal heat kernel relative to the Riemannian density is
+\[
+  H_\epsilon(t,x)
+  =
+  e^{-2\epsilon v(x)}
+  [e^{-tA_\epsilon}](x,x).
+\]
+Duhamel's formula gives
+\[
+  \left.\frac{\dd}{\dd\epsilon}\right|_0e^{-tA_\epsilon}
+  =
+  \int_0^t
+  e^{-(t-s)\Delta_0}
+  (v\Delta_0+\Delta_0v)
+  e^{-s\Delta_0}\,\dd s.
+\]
+Because the linearized operator is translation invariant, its symbol may
+be computed distributionally on the generalized Fourier mode
+\(v(x)=e^{ix\cdot\xi}\).  The coefficient of this mode in the diagonal
+kernel is
+\[
+  -\frac1{2\pi t}
+  +
+  \int_0^t\int_{\mathbb R^2}
+  \bigl(|q|^2+|q+\xi|^2\bigr)
+  e^{-s|q|^2-(t-s)|q+\xi|^2}
+  \frac{\dd q}{(2\pi)^2}\,\dd s.
+\]
+The first term comes from the Riemannian-density prefactor.  Set
+\(s=t\theta\) and \(p=q+(1-\theta)\xi\).  Then
+\[
+  \theta|q|^2+(1-\theta)|q+\xi|^2
+  =
+  |p|^2+\theta(1-\theta)r.
+\]
+The odd part of the numerator integrates to zero.  The Gaussian integrals
+\[
+  \int_{\mathbb R^2}e^{-t|p|^2}\frac{\dd p}{(2\pi)^2}
+  =\frac1{4\pi t},
+  \qquad
+  \int_{\mathbb R^2}|p|^2e^{-t|p|^2}\frac{\dd p}{(2\pi)^2}
+  =\frac1{4\pi t^2}
+\]
+give
+\[
+  m_t(r)
+  =
+  \frac1{4\pi t}
+  \left[
+    2(I(z)-1)
+    +z\int_0^1
+      \bigl(\theta^2+(1-\theta)^2\bigr)
+      e^{-z\theta(1-\theta)}\,\dd\theta
+  \right].
+\]
+An integration by parts,
+\[
+  2
+  =
+  2I(z)
+  +z\int_0^1(2\theta-1)^2
+    e^{-z\theta(1-\theta)}\,\dd\theta,
+\]
+reduces this expression to \cref{eq:m}.
+
+For positivity, on \(0\leq\theta\leq1/2\) one has
+\(\theta(1-\theta)\leq\theta\), so
+\[
+  I(z)
+  \geq\frac{2(1-e^{-z/2})}{z}
+  >\frac2{z+2}.
+\]
+Thus \((1+z/2)I(z)>1\).
+
+Direct expansion gives
+\[
+  I(z)=1-\frac z6+\frac{z^2}{60}+O(z^3)
+  \quad(z\to0),
+\]
+while endpoint asymptotics give
+\[
+  I(z)=\frac2z+\frac4{z^2}+O(z^{-3})
+  \quad(z\to\infty).
+\]
+These prove \cref{eq:low} and \cref{eq:high}.  Finally, the ratio
+\[
+  \frac{(1+z/2)I(z)-1}{z/(1+z)^2}
+\]
+is positive and continuous on \((0,\infty)\), with limits \(1/3\) at zero
+and \(4\) at infinity.  This proves \cref{eq:comparable}.
+\end{proof}
+
+\begin{corollary}[The filtered Hessian scale]
+\label{cor:norm}
+The positive quadratic form associated with the flat linearized balance
+operator is equivalent to
+\begin{equation}
+\label{eq:norm}
+  \int_{\mathbb R^2}
+  \frac{|\xi|^2}{(1+t|\xi|^2)^2}
+  |\widehat v(\xi)|^2\,\frac{\dd\xi}{(2\pi)^2}
+  =
+  \|\nabla(1+t\Delta_0)^{-1}v\|_{L^2}^2.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Apply \cref{eq:comparable} and Plancherel's theorem.
+\end{proof}
+
+\begin{remark}[What one heat scale sees]
+For \(t|\xi|^2\ll1\), the multiplier is the curvature linearization
+\(|\xi|^2/(12\pi)\).  For \(t|\xi|^2\gg1\), it is of order
+\(t^{-2}|\xi|^{-2}\).  Hence the pointwise heat expansion cannot be
+differentiated uniformly in arbitrarily high-frequency metric directions
+as an operator \(H^{s+2}\to H^s\).
+\end{remark}
+
+\begin{corollary}[Euclidean filtered Ricci-flow model]
+\label{cor:filtered-linearized-Ricci}
+On nonzero Euclidean Fourier modes, the local model for the heat-balance
+gradient flow is
+\begin{equation}
+\label{eq:filtered-Ricci-linearization}
+  \partial_\tau v
+  =
+  -q(t\Delta_0)\Delta_0v,
+  \qquad
+  q(z):=
+  3\frac{(1+z/2)I(z)-1}{z}.
+\end{equation}
+Here \(q\) extends continuously by \(q(0)=1\), satisfies \(q(z)>0\), and
+\[
+  q(z)\sim\frac{12}{z^2}
+  \qquad(z\to\infty).
+\]
+Thus the flow agrees with linearized Ricci flow on wavelengths much larger
+than \(\sqrt t\) and nearly freezes wavelengths much smaller than
+\(\sqrt t\).
+\end{corollary}
+
+\begin{proof}
+Mean subtraction does not affect a nonzero Fourier mode.  With the
+normalization used for the spectral gradient flow, its Euclidean
+linearization is therefore \(-12\pi m_t(\Delta_0)v\).
+Substitute \cref{eq:m} and write \(z=tr\):
+\[
+  12\pi m_t(r)
+  =
+  \frac3t\left[(1+z/2)I(z)-1\right]
+  =q(z)r.
+\]
+The claims about \(q\) follow from \cref{eq:low}, \cref{eq:high}, and the positivity
+of \(m_t\).
+\end{proof}
+
+\begin{remark}[Compact flat quotients]
+On a flat torus, the exact multiplier also contains lattice or winding
+corrections.  Thus \cref{eq:filtered-Ricci-linearization} is the Euclidean
+local model, not an exact all-mode torus formula; uniform control of those
+corrections is posed as the first test problem in Document~8.
+\end{remark}
+
+\section{A general smooth spectral filter}
+\label{sec:monotone-filter-response}
+
+For \(w\in C_c^\infty(\mathbb R)\), define the divided difference
+\[
+  w^{[1]}(a,b)
+  :=
+  \begin{cases}
+    \dfrac{w(a)-w(b)}{a-b},&a\neq b,\\[1.2ex]
+    w'(a),&a=b.
+  \end{cases}
+\]
+Let \(m_{\Lambda,w}(r)\) be the Euclidean multiplier obtained by
+linearizing the diagonal kernel
+\([w(\Delta_g/\Lambda)](x,x)\) in the conformal direction
+\(e^{ix\cdot\xi}\), with \(r=|\xi|^2\).
+
+\begin{proposition}[Monotone-filter response]
+\label{prop:filter}
+For an arbitrary smooth compactly supported \(w\),
+\begin{equation}
+\label{eq:general-multiplier}
+  m_{1,w}(r)
+  =
+  \int_{\mathbb R^2}
+  \left[
+    -2w(|p|^2)
+    -\bigl(|p|^2+|p+\xi|^2\bigr)
+     w^{[1]}(|p+\xi|^2,|p|^2)
+  \right]\frac{\dd p}{(2\pi)^2},
+  \qquad |\xi|^2=r,
+\end{equation}
+and
+\begin{equation}
+\label{eq:scaling}
+  m_{\Lambda,w}(r)=\Lambda m_{1,w}(r/\Lambda).
+\end{equation}
+
+Assume now that \(w\) is nonnegative and nonincreasing on
+\([0,\infty)\), with \(w(0)=1\).  Then
+\begin{equation}
+\label{eq:mixture}
+  m_{1,w}(r)
+  =
+  \int_0^\infty-w'(a)m_a^{\mathrm{sharp}}(r)\,\dd a,
+\end{equation}
+where
+\begin{equation}
+\label{eq:sharp}
+  m_a^{\mathrm{sharp}}(r)
+  =
+  \begin{cases}
+    \dfrac{r}{12\pi},
+      &0\leq r\leq4a,\\[1.3ex]
+    \dfrac1{12\pi}
+    \left[
+      r-(r+2a)\sqrt{1-\dfrac{4a}{r}}
+    \right],
+      &r>4a.
+  \end{cases}
+\end{equation}
+In particular, \(m_{\Lambda,w}(r)>0\) for \(\Lambda,r>0\), and there are
+constants \(0<c_w<C_w\) such that
+\begin{equation}
+\label{eq:filter-comparable}
+  c_w\frac{r}{(1+r/\Lambda)^2}
+  \leq m_{\Lambda,w}(r)
+  \leq C_w\frac{r}{(1+r/\Lambda)^2}.
+\end{equation}
+If \(w\equiv1\) on \([0,\varepsilon]\), then
+\begin{equation}
+\label{eq:exact-low}
+  m_{\Lambda,w}(r)=\frac{r}{12\pi}
+  \qquad(0\leq r\leq4\varepsilon\Lambda).
+\end{equation}
+At high frequency,
+\begin{equation}
+\label{eq:filter-high}
+  m_{\Lambda,w}(r)
+  =
+  \frac{\Lambda^2}{\pi r}
+  \int_0^\infty s w(s)\,\dd s
+  +O_w\!\left(\frac{\Lambda^3}{r^2}\right)
+  \qquad(r/\Lambda\to\infty).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The same unitary conjugation as before gives
+\[
+  A_0'=-v\Delta_0-\Delta_0v.
+\]
+The Fourier-space Fr\'echet derivative of \(w(A)\) is expressed by divided
+differences.  For \(v=e^{ix\cdot\xi}\), its matrix element from momentum
+\(p\) to \(p+\xi\) is
+\[
+  -\bigl(|p|^2+|p+\xi|^2\bigr)
+  w^{[1]}(|p+\xi|^2,|p|^2).
+\]
+The change from Riemannian to Euclidean density contributes
+\(-2w(|p|^2)\).  Integration of the diagonal proves
+\cref{eq:general-multiplier}; rescaling \(p=\Lambda^{1/2}q\) proves
+\cref{eq:scaling}.
+
+Put \(\mu=-w'\).  Monotonicity gives
+\[
+  \mu\geq0,
+  \qquad
+  w(s)=\int_s^\infty\mu(a)\,\dd a,
+  \qquad
+  \int_0^\infty\mu(a)\,\dd a=w(0)=1.
+\]
+Also,
+\[
+  -w^{[1]}(a,b)
+  =
+  \int_0^1
+  \mu((1-\theta)b+\theta a)\,\dd\theta.
+\]
+Set \(q=p+\theta\xi\) and
+\(c_\theta=r\theta(1-\theta)\).  The odd term in \(q\) integrates to zero,
+and polar coordinates give
+\begin{align*}
+  \int_{\mathbb R^2}
+    \mu(|q|^2+c_\theta)\frac{\dd q}{(2\pi)^2}
+  &=\frac{w(c_\theta)}{4\pi},\\
+  \int_{\mathbb R^2}
+    |q|^2\mu(|q|^2+c_\theta)\frac{\dd q}{(2\pi)^2}
+  &=\frac1{4\pi}
+    \int_{c_\theta}^\infty w(s)\,\dd s.
+\end{align*}
+It follows that
+\begin{align}
+  4\pi m_{1,w}(r)
+  ={}&
+  -2\int_0^\infty w(s)\,\dd s
+  \notag\\
+  &+
+  \int_0^1
+  \left[
+    2\int_{c_\theta}^\infty w(s)\,\dd s
+    +(r-2c_\theta)w(c_\theta)
+  \right]\dd\theta.
+  \label{eq:intermediate}
+\end{align}
+Substitute the layer-cake formula for \(w\) and apply Fubini.  This proves
+\cref{eq:mixture}, with
+\[
+  4\pi m_a^{\mathrm{sharp}}(r)
+  =
+  -2a+
+  \int_{\{\theta:c_\theta<a\}}
+  (2a+r-4c_\theta)\,\dd\theta.
+\]
+If \(r\leq4a\), the integration set is all of \([0,1]\), which gives
+\(m_a^{\mathrm{sharp}}(r)=r/(12\pi)\).  If \(r>4a\), the set consists of
+the two endpoint
+intervals of length
+\[
+  \alpha=\frac12\left(1-\sqrt{1-\frac{4a}{r}}\right).
+\]
+Elementary integration gives the second line of \cref{eq:sharp}.
+
+The second expression is positive because
+\[
+  r^2-(r+2a)^2\left(1-\frac{4a}{r}\right)
+  =
+  \frac{4a^2(3r+4a)}r>0.
+\]
+It also has the expansion
+\[
+  m_a^{\mathrm{sharp}}(r)
+  =
+  \frac{a^2}{2\pi r}
+  +O\!\left(\frac{a^3}{r^2}\right).
+\]
+Since
+\[
+  \frac12\int_0^\infty a^2\mu(a)\,\dd a
+  =
+  \int_0^\infty s w(s)\,\dd s,
+\]
+\cref{eq:filter-high} follows.  If \(w\equiv1\) on
+\([0,\varepsilon]\), then \(\mu\) is supported in
+\([\varepsilon,\infty)\).  For \(r\leq4\varepsilon\), every layer uses
+the first line of \cref{eq:sharp}; because \(\int\mu=1\), this proves
+\cref{eq:exact-low} at \(\Lambda=1\), and scaling gives the general case.
+Finally, the ratio of \(m_{1,w}(r)\) to \(r/(1+r)^2\) is positive and
+continuous, with positive finite limits at zero and infinity.  This proves
+\cref{eq:filter-comparable}.
+\end{proof}
+
+\section{Scope and limitations}
+
+The flat multiplier formulas and their asymptotics are exact.  In the
+high-frequency layer-cake expansion, the remainder is uniform under the
+\(-w'\) integral because \(w'\) has compact support.  The statement that
+the same two-scale expression is the
+parameter-dependent principal symbol on a curved surface is a natural
+local expectation, but it is not proved by freezing coefficients alone.
+A uniform curved theorem must control lower-order terms, intermediate
+frequencies, moving mean-zero spaces, and possible finite-dimensional
+kernels.  These are part of the full local-branch problem formulated in
+Document~8.
+
+\end{document}

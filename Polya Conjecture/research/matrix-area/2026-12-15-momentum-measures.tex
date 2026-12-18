@@ -1,0 +1,1701 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15
+% Merged from: 2026-11-19-momentum-extremal-measures.tex, 2026-11-19-cauchy-phase-momentum.tex, 2026-11-19-determinantal-momentum.tex, 2026-11-19-opposite-momentum-rays.tex, 2026-11-19-spherical-momentum-caps.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{partAtheorem}{Theorem}
+\newtheorem{partAproposition}[partAtheorem]{Proposition}
+\theoremstyle{plain}
+\newtheorem{partBtheorem}{Theorem}
+\newtheorem{partBlemma}{Lemma}
+\newtheorem{partBproposition}{Proposition}
+\theoremstyle{plain}
+\newtheorem{partCtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partDtheorem}{Theorem}
+\newtheorem{partDcorollary}[partDtheorem]{Corollary}
+\newtheorem{partDproposition}[partDtheorem]{Proposition}
+\theoremstyle{plain}
+\newtheorem{partEtheorem}{Theorem}
+\newtheorem{partElemma}[partEtheorem]{Lemma}
+\begin{document}
+\section*{Momentum measures and planar realizations}
+Retain positivity of the matrix measure. The determinantal test rules out a mixture shortcut. Ray and spherical reductions have distinct extra assumptions.
+
+\textbf{Reading guide.} Each part uses its own notation and numbering. Checks refer to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{Extremal matrix measures for the integrated momentum count}
+\item \hyperlink{part-2}{A matrix Cauchy law for the integrated momentum inequality}
+\item \hyperlink{part-3}{Determinantal laws for two-dimensional momentum compressions}
+\item \hyperlink{part-4}{Opposite rays in the integrated momentum inequality}
+\item \hyperlink{part-5}{Small spherical caps and the planar momentum counting problem}
+\end{enumerate}
+
+% ==== Part 1: 2026-11-19-momentum-extremal-measures.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\hypertarget{part-1}{}
+\section*{1\quad Extremal matrix measures for the integrated momentum count}
+{\small\textit{2026-11-19}}\par
+
+For a finite positive matrix measure $M=\sum_a W_a\delta_a$ on $\R^2$
+with $\sum_a W_a=I_n$, set
+\[
+ A_j=\sum_a a_jW_a,\quad K=\sum_a |a|^2W_a,\quad
+ Q(p)=\sum_a|p-a|^2W_a,\quad
+ V_M(t)=\int_{\R^2} n_-(Q(p)-tI)\,dp .
+\]
+The count is strict with multiplicities. Denote the optimal ratio over
+all ranks, finite measures and $t>0$ by
+$C_*=\sup V_M(t)/(\pi nt)$. The
+\href{../circular-holes/2026-11-17-signed-frequency-tests.tex}{finite
+momentum transfer} shows that $C_*=1$ would imply planar Dirichlet
+Pólya. We give an exact all-rank test on smooth variational maximizers
+and identify a multiplicity constraint that their associated
+martingale does not capture.
+
+\section{A smooth extremizer test}
+Fix any even nonnegative $\rho\in C^\infty_c((-1,1))$ of integral one.
+For $0<\epsilon<1/2$ put
+\[
+ \eta(t)=\epsilon^{-1}\rho((t-1)/\epsilon),\qquad
+ \Phi(s)=\int_s^\infty\eta(t)\,dt .
+\]
+Write
+\[
+ g(p)=\Tr\Phi(Q(p)),\quad D(p)=\eta(Q(p)),\quad L=\int D(p)\,dp.
+\]
+For $\kappa>0$ maximize in fixed rank $n$ the quantity
+\[
+     J_\kappa(M)=\int g(p)\,dp-\kappa\Tr K .
+\]
+Only this smooth objective is differentiated in what follows.
+
+\begin{partAtheorem}\label{p1-main}
+A finite maximizing measure exists. Its trace centroid satisfies
+$\sum_a a\Tr W_a=0$. With the corresponding matrices $Q,K,D$ one has
+\begin{align}
+ F(z)&=\int_{\R^2} (|p-z|^2I-Q(p))D(p)\,dp+
+                       \kappa(|z|^2 I-K)\ \ge0 \quad(z\in\R^2),
+                                                                \label{p1-contact}\\
+ F(a)W_a&=0,\qquad
+ J_\kappa(M)=\int\Tr(Q(p)D(p))\,dp.                            \label{p1-identity}
+\end{align}
+With $\kappa=\epsilon$, the optimal constant is
+\begin{equation}
+ C_*=\lim_{\epsilon\downarrow0}\ 
+    \sup_{\substack{n\ge1\\ M\text{ maximizes }J_\epsilon
+                         \text{ in rank }n}}\frac{\Tr L}{\pi n}.       \label{p1-limit}
+\end{equation}
+\end{partAtheorem}
+
+\begin{proof}
+For $s>0$, diagonalize $Q(p)$ and apply scalar Jensen to
+$(2s-\cdot)_+$ in each eigenvector. Since
+$\mathbf1_{\{x<s\}}\le(2s-x)_+/s$, this gives
+\[
+ V_M(s)\le s^{-1}\sum_a\Tr W_a
+                  \int (2s-|p-a|^2)_+\,dp=2\pi ns .
+\]
+Fubini yields $\int g=\int\eta(t)V_M(t)\,dt\le2\pi n$.
+Also $C_*\ge1$ by a single site. A maximizing sequence has bounded
+$\Tr K$ since $\kappa>0$ and the site at zero is a competitor.
+
+Here are details of compactness and finite attainment. Split effects
+into rank-one terms and consider the moment tuples
+$(I,A_1,A_2,K)$. After division by $n+\Tr K$, each tuple is a convex
+combination of
+\[
+ \frac{(P,a_1P,a_2P,|a|^2P)}{1+|a|^2},\qquad
+                  P=uu^*,\quad\|u\|=1.
+\]
+The closure of this generating set adds precisely the points
+$(0,0,0,P)$. Its convex hull is compact in finite dimensions and each
+element is a finite convex combination by Carathéodory's theorem.
+After passing to a subsequence the moments converge, with a possible
+positive slack supported at infinity in the last component alone.
+The integral of $g$ is continuous along the sequence: the matrices
+converge uniformly on compact $p$-sets and all integrands vanish
+outside a common disk, since for $|p|\ge\sqrt{\|K\|}$ one has
+$Q(p)\ge(|p|-\sqrt{\|K\|})^2I$ by scalar Cauchy--Schwarz. Removing
+any nonzero slack increases the objective strictly: $\Phi$ is
+nonincreasing, ordered eigenvalues are monotone, and the trace penalty
+decreases. Thus a finite maximizing measure is obtained. Translating
+its sites leaves $\int g$ invariant and $\Tr K$ is minimized at the
+trace centroid, proving centering.
+
+Insert a new effect $sW$, $W\ge0$, at $z$ and restore unit mass by
+conjugating every effect by $(I+sW)^{-1/2}$. The right derivative of
+$Q$ at $s=0$ is $|p-z|^2 W-(WQ+QW)/2$, and the corresponding
+derivative of $K$ is $|z|^2W-(WK+KW)/2$. Differentiation of the
+trace of a smooth matrix function, using that $D(p)$ commutes with
+$Q(p)$, gives $J_\kappa'(0)=-\Tr W F(z)$. The differentiation
+under the integral is on a common bounded support, with bounded
+matrix derivatives there. Maximality for every $W$ proves
+\eqref{p1-contact}. Summing $\Tr W_a F(a)$ gives zero by the definitions
+of $Q,K$ and unit mass. Each summand is nonnegative, so $F(a)W_a=0$.
+
+Replace all sites $a$ by $r a$ and rescale $p=rq$ in $\int g$.
+Differentiation in $r$ at one gives
+$0=2\int g-2\int\Tr(QD)-2\kappa\Tr K$, proving \eqref{p1-identity}.
+In particular $(1-\epsilon)\Tr L\le J_\kappa\le(1+\epsilon)\Tr L$.
+Now $\int g\le\pi n C_*$ since $\eta$ has mean one, giving the upper
+limit in \eqref{p1-limit}. Conversely scaling reduces any fixed test
+at energy $t>0$ to energy one with the same ratio. For this fixed
+measure $V_M(s)$ is continuous at $1$: the threshold determinant
+has leading term $|p|^{2n}$ and its zero set has area zero, so
+bounded convergence applies. Thus $J_\epsilon(M)\to V_M(1)$.
+The maximizing value is at least this trial value and is at most
+$(1+\epsilon)\Tr L$ at a maximizer. Taking the lower limit first
+for each test and then taking the supremum proves \eqref{p1-limit}.
+\end{proof}
+
+\section{The contact sites and a martingale}
+Write $F(z)=|z|^2 L_\kappa-2z_1 B_1-2z_2 B_2+C$, where
+$L_\kappa=L+\kappa I>0$ and $B_j=\int p_jD(p)\,dp$.
+For every nonzero $v$ in the range of $W_a$, the scalar quadratic
+$v^*F(z)v$ is nonnegative and has its minimum zero at $a$. Hence
+\begin{equation}
+  v^* B_jv=a_jv^* L_\kappa v,\qquad
+  v^* C v=|a|^2v^* L_\kappa v.                                 \label{p1-expect}
+\end{equation}
+Any nontrivial real linear relation among $L_\kappa,B_1,B_2,C$
+therefore puts all sites on a single circle, point or line, by
+evaluating it at any such $v$. (A nonzero constant equation has no
+solutions.) The \href{2026-11-19-cyclic-momentum-inertia.tex}
+{circle and line theorem} in every rank then gives $\int g\le\pi n$.
+In particular any strictly exceeding maximizer has four real-linearly
+independent contact coefficients.
+
+There is also an obstruction to holomorphic square factorization.
+Identify $\R^2$ with $\C$ and put $Z=\sum_a aW_a$. If
+$F(z)=(zU+V)^*(zU+V)$, allowing rectangular factors so finite sums
+of such squares are included, then $U^*U=L_\kappa>0$. The contact
+condition gives $(aU+V)W_a=0$; summing yields $V=-UZ$. By injectivity
+of $U$, $ZW_a=aW_a$, so $ZZ^*=K$. The complex coordinate compression
+always gives $Z^*Z\le K$ (compress the diagonal multiplier on the
+isometric embedding $v\mapsto(W_a^{1/2}v)_a$). Equality of the traces
+now gives $Z^*Z=ZZ^*$. The site effects are supported on the
+orthogonal eigenspaces of $Z$ and sum to the identity there. This is
+a sum of scalar disks. Complex conjugation of the coordinate gives
+the same conclusion for purely antiholomorphic squares.
+
+For every maximizer put
+\[
+ \Gamma(a,dp)=\Tr(W_aD(p))\,dp,\qquad
+ \Gamma^+(a,dp)=\Gamma(a,dp)+\kappa\Tr(W_a)\delta_0(dp).
+\]
+These are positive finite measures. Tracing \eqref{p1-expect} against
+the spectral projections of $W_a$, with their eigenvalue weights,
+gives the exact barycenter relation
+$\int p\,d\Gamma^+(a,p)=a\int d\Gamma^+(a,p)$ for each $a$.
+Thus normalization of $\Gamma^+$ gives a martingale from site to
+momentum. For compactly supported $C^1$ vector fields $X$,
+\begin{equation}
+ \int g\,\operatorname{div}X
+ =2\iint(p-a)\cdot(X(p)-X(a))\,d\Gamma^+(a,p).                 \label{p1-transport}
+\end{equation}
+Indeed differentiation of $g$ and integration by parts give
+$2\iint(p-a)\cdot X(p)\,d\Gamma$. Adding the point masses at $p=0$
+leaves this expression unchanged by trace centering, and subtracting
+$X(a)$ uses the martingale identity. Taking $X$ linear on a ball
+containing all supports shows
+\[
+    \iint(p-a)(p-a)^{\mathsf T}\,d\Gamma^+(a,p)
+                  =\tfrac12\left(\int g\right) I_2.
+\]
+Indeed the term involving $a$ in $p=(p-a)+a$ cancels for each site.
+
+There is a corresponding Cauchy transform. In complex coordinates,
+integration against the vector field $(p-z)/|p-z|^2$ in the original
+gradient identity for $g$ gives
+\[
+        \pi g(z)=\Re\iint\frac{p-a}{p-z}\,d\Gamma(a,p).
+\]
+The distributional divergence of this vector field is $2\pi\delta_z$;
+the kernel is locally integrable against the smooth compactly
+supported momentum densities. Outside a large disk the transform is
+holomorphic in $z$, has zero real part, and tends to zero at infinity.
+Its expansion there gives $\iint(p-a)p^j\,d\Gamma=0$ for every
+$j\ge0$. The augmentation preserves these identities by trace
+centering, including $j=0$. Combining them with the site barycenters
+gives, for every complex polynomial $f$,
+\[
+            \iint(p-a)\bigl(f(p)-f(a)\bigr)\,d\Gamma^+(a,p)=0.
+\]
+
+The response measure carries energy near one in both directions.
+At fixed $p$,
+$\sum_a |p-a|^2\Tr(W_aD(p))=\Tr(Q(p)D(p))$, which lies between
+$(1-\epsilon)\Tr D(p)$ and $(1+\epsilon)\Tr D(p)$.
+At a site $a$, write $m_a=\int d\Gamma^+(a,p)$ and
+$s_a=\int|p-a|^2\,d\Gamma^+(a,p)$. By contact,
+\[
+  s_a=\int\Tr(W_aQ(p)D(p))\,dp+\kappa\Tr(W_aK),\qquad
+  \sum_a|s_a-m_a|\le\epsilon\Tr L+\kappa(\Tr K+n).
+\]
+For fixed $\epsilon,n$, $\kappa\Tr K$ at maximizers tends to zero as
+$\kappa\downarrow0$. It is bounded by the difference of the
+unpenalized supremum and the penalized maximum, which tends to zero
+by testing each fixed finite measure. This last limit does not
+assume uniform control of $\Tr K$ as $\epsilon$ and $n$ vary.
+
+\section{What the transport constraints omit}
+The positive matrix factorization of $\Gamma$, its martingale
+identities and even global quadratic contact do not suffice without
+the spectral multiplicities in $D=\eta(Q)$. Take $n=2$, two
+rank-one orthogonal coordinate projections $W_1,W_2$, and two
+sites whose disks of radius $\sqrt{1+\epsilon}$ are disjoint.
+Set $d_i=|p-a_i|^2$ and $Q=\sum d_iW_i$. For the unpenalized
+transport identities consider the surrogate response and occupation
+\[
+       \widetilde D=2\sum_{i=1}^2\eta(d_i)W_i,\qquad
+       \widetilde g=2\sum_{i=1}^2\Phi(d_i).
+\]
+Then $0\le\widetilde g\le2$, and the joint measure
+$\Tr(W_i\widetilde D)\,dp$ has mean $a_i$ conditional on site $i$
+by circular symmetry. The conditional mean squared displacement is
+one there, by $dp=\pi\,d(d_i)$ after angular integration and the
+unit mean of $\eta$. At every active momentum the squared displacement
+is in $(1-\epsilon,1+\epsilon)$. Direct differentiation gives
+\eqref{p1-transport} at $\kappa=0$. The corresponding contact pencil is
+\[
+     \int(|p-z|^2I-Q(p))\widetilde D(p)\,dp
+                       =2\pi\sum_{i=1}^2 |z-a_i|^2W_i ,
+\]
+positive and zero on the required ranges at the sites. Yet
+$\int\widetilde g=4\pi$, since
+$\int_0^\infty\Phi(s)\,ds=1$. Each simple spectral shell has been
+counted twice. The exact test \eqref{p1-limit} retains its multiplicity.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} The reduction, contact restrictions and transport identities are proved. The bound $C_*=1$ is open.
+\par\textbf{Gap.} Equation
+\eqref{p1-limit} equates the momentum constant and the limiting
+shell-mass constant. A strict counterexample can be detected among centered measures
+satisfying the global contact equations.
+\par\textbf{Limit.} Purely
+holomorphic contact squares reduce to normal site projections. The
+doubled-response example satisfies transport and positive contact
+while assigning an incorrect weight to each simple shell.
+\par\textbf{Test.} Prove
+$\Tr\int\eta(Q(p))\,dp\le\pi n(1+o(1))$ uniformly for the attained
+maximizers in \eqref{p1-limit}, using the actual spectral normalization
+together with the contact equations.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-11-19-cauchy-phase-momentum.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\pv}{\operatorname{pv}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\G}{\Gamma}
+\newcommand{\EE}{\mathbb E}
+\hypertarget{part-2}{}
+\section*{2\quad A matrix Cauchy law for the integrated momentum inequality}
+{\small\textit{2026-11-19}}\par
+
+A circle of poles in a planar inverse form produces Cauchy fluctuations
+when the sites are sampled independently. Their average spectral measure
+has an explicit matrix resolvent. This gives an equivalent smooth-density
+version of the finite matrix inequality in the
+\href{../circular-holes/2026-11-17-signed-frequency-tests.tex}{momentum
+transfer theorem}. That finite inequality is sufficient for planar
+Dirichlet P\'olya. The reverse implication from a violating finite matrix
+to a violating Dirichlet domain is unknown.
+
+\section{The smooth phase and the finite problem}
+Fix a disk $D\subset\mathbb R^2$ of finite positive radius, an integer
+$r\ge1$, and a positive definite Hermitian matrix field
+$W\in C^1(\overline D;\mathbb C^{r\times r})$. Write $d\nu=dA/|D|$
+on $D$. At $E>0$, set $a=\sqrt E$ and
+\begin{align*}
+ H(p)&=\pv\int_D\frac{W(x)}{|p-x|^2-E}\,d\nu(x),\\
+ \G(p)&=\frac{\pi}{2|D|}\int_{\{\theta:p+a e^{i\theta}\in D\}}
+                 W(p+a e^{i\theta})\,d\theta .
+\end{align*}
+The principal value excludes $\big||p-x|^2-E\big|<\epsilon$.
+At almost every $p$, the resonant circle either crosses the disk interior
+on a set of positive arc length, giving $\G>0$, or lies away from it
+and $H$ is definite of a single sign. The exceptions where the two
+boundary circles are tangent or coincide have planar measure zero.
+The value of
+\[
+ \Theta_W(p,E)=\frac1\pi\sum_{j=1}^{r}\arg\lambda_j(H(p)+i\G(p)),
+ \qquad \mathcal L_W(E)=\int_{\mathbb R^2}\Theta_W(p,E)\,dA(p)
+                                                               \tag{1}
+\]
+uses algebraic multiplicities and the individual upper half-plane
+arguments in $[0,\pi]$. For real negative eigenvalues take $\pi$.
+This specifies the lift even when the sum exceeds $\pi$.
+The phase vanishes outside $D+B(0,a)$ up to null sets, and lies in
+$[0,r]$. The radial coordinates used below prove existence of the
+principal value at the indicated regular points.
+
+\begin{partBtheorem}\label{p2-th:equivalence}
+The following assertions are equivalent.
+\begin{enumerate}
+\item For all finite normalized positive matrix measures
+$\sum_j M_j\delta_{b_j}$ of any size $n$ and all $E>0$,
+\[
+ \int_{\mathbb R^2} n_-\left(\sum_j |p-b_j|^2M_j-EI_n\right)dA(p)
+ \le \pi nE.
+\]
+\item For every $D,r,W$ as above and every $E>0$,
+$\mathcal L_W(E)\ge\pi rE$.
+\end{enumerate}
+\end{partBtheorem}
+
+To fix the ranks, write the atomic pencil as a compression on an
+$n$-plane $F$ of a diagonal multiplication pencil
+$\D(p)=\sum_j(|p-b_j|^2-E)P_j$ in dimension $d$; the site projections
+$P_j$ are pairwise orthogonal and sum to $I_d$. The isometry
+$v\mapsto(M_j^{1/2}v)_j$ supplies such a representation.
+On its discarded plane $U=F^\perp$ the effects $C_j=P_U P_j|_U$
+sum to $I_U$. Almost everywhere both $\D$ and $\D|_F$ are invertible:
+their determinant polynomials have scalar nonzero leading terms. Since
+$\D^{-1}U$ is the form-orthogonal complement of $F$, the lost count is
+\[
+ J(p)=n_-(\D)-n_-(\D|_F)=n_-\left(\sum_j\frac{C_j}{|p-b_j|^2-E}\right).
+                                                               \tag{2}
+\]
+The integrated ambient count is $\pi dE$. Thus the target for loss
+is $\int J\ge\pi (d-n)E$. Conversely any finite family of normalized
+positive effects can be used on the discarded plane by the same
+isometry, retaining its orthogonal complement. This includes site
+multiplicities.
+
+\setcounter{equation}{2}
+\section{The sampled inverse form}
+Let $X_1,X_2,\ldots$ be independent with law $\nu$. Define an injective
+map from $\mathbb C^r$ to $(\mathbb C^r)^N$ by
+\[
+ v\longmapsto N^{-1/2}\big(W(X_j)^{1/2}v\big)_{j=1}^N .
+\]
+Discard its range and retain its orthogonal complement. Its Gram matrix
+$G_N=N^{-1}\sum_j W(X_j)$ is positive definite. In the isometric
+coordinates the inverse form of (2) is $G_N^{-1/2}T_N(p)G_N^{-1/2}$
+where
+\[
+ T_N(p)=\frac1N\sum_{j=1}^N\frac{W(X_j)}{|p-X_j|^2-E}.
+\]
+Sylvester inertia therefore gives $J_N(p)=n_-(T_N(p))$ almost
+everywhere, even though the sampled $W(X_j)$ need not commute.
+
+\begin{partBtheorem}\label{p2-th:sampling}
+For fixed $D,W,E$, the integrated losses $\int J_N\,dA$ converge in
+$L^2$ of the sampling probability space to $\mathcal L_W(E)$.
+\end{partBtheorem}
+
+\paragraph{The stable distribution.}
+Fix regular $p$ and use $s=|x-p|^2-E$ and the polar angle $\theta$
+about $p$. The area element is $ds\,d\theta/2$. Put $I_s=\{\theta:
+p+\sqrt{E+s}e^{i\theta}\in D\}$ for $s>-E$. For small $|s|$,
+$|I_s\triangle I_0|=O_p(|s|)$: transverse intersection points move
+smoothly, and when the two boundaries are disjoint the angular set is
+locally constant if it is empty or full. For a Hermitian test matrix
+$S$, put $c(s,\theta)=\tr(SW(p+\sqrt{E+s}e^{i\theta}))$ where
+defined. On common arcs the difference from $c(0,\theta)$ is $O_p(|s|)$.
+One may extend $W$ Lipschitz-continuously to a neighborhood, for instance
+by composition with nearest-point projection to the closed disk.
+
+For a real parameter $t$, compute the characteristic function of the
+single summand before division by $N$. On $|s|<b<E$ subtract the
+frozen expression
+$\mathbf1_{I_0}(e^{it c(0,\theta)/s}-1)$ from
+$\mathbf1_{I_s}(e^{it c(s,\theta)/s}-1)$.
+After division by $t$, the common-arc difference is uniformly bounded
+using $|e^{iu}-e^{iv}|\le|u-v|$. The difference from the moving arcs
+has an integrable majorant $C\mathbf1_{I_s\triangle I_0}/|s|$;
+away from the pole the derivative is bounded. Thus the derivative of
+this remainder contributes $i\tr(SH)$ after normalization. This also
+proves existence of $H$. The symmetric frozen integral has zero principal
+value at the level of its linear term, and
+\[
+ \int_{-b}^b(e^{it c/s}-1)\,ds
+ =2|tc|\int_{|tc|/b}^\infty\frac{\cos u-1}{u^2}\,du
+ =-\pi |tc|+o(|t|)
+\]
+uniformly for bounded $c$. Here the integral from zero equals $-\pi/2$
+by integration by parts and the Dirichlet integral, obtained for example
+using exponential damping and $\int_0^\infty e^{-v u}\sin(u)/u\,du
+=\arctan(1/v)$. Raising the characteristic function at $t=1/N$ to the
+$N$th power gives the limit
+\begin{equation}
+ \exp\left(i\tr(SH)-\frac{\pi}{2|D|}\int_{I_0}
+   |\tr(SW(p+a e^{i\theta}))|\,d\theta\right).                \label{p2-eq:stable}
+\end{equation}
+It is continuous at $S=0$, so $T_N(p)$ converges in distribution on
+the finite-dimensional real space of Hermitian matrices. No centering
+by an unsigned logarithm occurs; the two sides of the pole produced
+the signed principal value above.
+
+\paragraph{Averaging the matrix resolvent.}
+Partition $I_0$ into arcs and form the Riemann sums $\sum_k B_k\to\G$
+with $B_k$ equal to the positive matrix integrand times arc length and
+the normalization in $\G$. For independent standard scalar Cauchy
+variables $Y_k$, $H+\sum_k Y_k B_k$ tends in law to the same matrix
+$T$ as in \eqref{p2-eq:stable}; compare characteristic functions using
+$\EE e^{itY_k}=e^{-|t|}$. For $\operatorname{Im}z>0$ and Hermitian
+$A$, $(A+yB_k-z)^{-1}$ is analytic on the lower half-plane in $y$
+and bounded there by $1/\operatorname{Im}z$. Integration against the
+Cauchy density replaces $y$ by $-i$, by integrating a bounded analytic
+matrix entry against $1/[\pi(1+y^2)]$ on a lower half-circle.
+This also works after adding matrices of nonpositive imaginary part
+to $A$. Perform these integrations successively and pass to the
+distributional limit in the bounded continuous resolvent. The result is
+\begin{equation}
+ \EE (T-z)^{-1}=(H-i\G-z)^{-1}.                              \label{p2-eq:resolvent}
+\end{equation}
+Where $\G>0$, all eigenvalues $\mu_j-i\gamma_j$ of $H-i\G$ have
+$\gamma_j>0$. Its resolvent trace is the sum of
+$(\mu_j-i\gamma_j-z)^{-1}$ including algebraic multiplicities.
+These are the Stieltjes transforms, in the convention $(x-z)^{-1}$,
+of scalar Cauchy laws of location $\mu_j$ and scale $\gamma_j$.
+Uniqueness of the transform follows, for example, by taking its
+imaginary part and using the Poisson approximate identity.
+Thus the expected spectral counting measure of $T$ has no atom at
+zero, and its mass on the negative half-line is exactly (1). If
+$I_0$ is empty at regular $p$, the limit $H$ is definite and the same
+conclusion about the negative count holds. Continuity of inertia at
+invertible matrices and boundedness of the index now give
+$\EE J_N(p)\to\Theta_W(p,E)$. Integrating by bounded convergence on
+the common bounded support proves convergence of the means.
+
+\paragraph{Self-averaging.}
+For almost every pair of regular $p,q$, the two resonant circles are
+disjoint or intersect transversely. For one sample, the additional
+term in the joint characteristic-function expansion is the integral of
+\[
+ (e^{it c_p/s_p}-1)(e^{it c_q/s_q}-1),
+ \qquad s_p=|x-p|^2-E,\quad s_q=|x-q|^2-E,
+\]
+where $c_p,c_q$ are bounded real test coefficients. In a neighborhood
+of each intersection use coordinates $(s_p,s_q)$ with bounded
+Jacobian for the inverse map. Each factor has modulus at most
+$\min(2,C|t|/|s|)$, of one-dimensional integral
+$O(|t|\log(2/|t|))$ on bounded intervals. The product is thus
+$o(|t|)$ in integral. In the remaining region at least one denominator
+stays separated from zero, so there the integral is
+$O(t^2\log(2/|t|))$, using polar area for the other factor. The stable
+limits at $p,q$ are consequently independent by their joint
+characteristic function. Their negative indices are bounded continuity
+observables off almost sure null sets, giving
+$\EE[J_N(p)J_N(q)]\to\Theta_W(p,E)\Theta_W(q,E)$. Integrate on the
+bounded product region to obtain convergence of the second moments.
+This proves Theorem~\ref{p2-th:sampling}.
+
+\paragraph{Equivalence.}
+If every finite matrix pencil satisfies the target, every sampled loss
+is at least $\pi rE$, so Theorem~\ref{p2-th:sampling} proves the smooth
+bound. A strict smooth violation would produce finite violating pencils
+with probability tending to one. Conversely let a violating finite pencil
+have nonzero discarded rank $r$ and inverse effects $C_j$ of (2).
+Enclose all sites strictly in $D$. Choose smooth nonnegative bumps
+of radius $\epsilon$ and mass one for $\nu$ around each site, multiply
+them by $C_j$, sum and add $\epsilon I_r$ to obtain $W_\epsilon$.
+Off the finitely many pole circles and the null set of exceptional
+disk tangencies, the bump real parts converge to the atomic inverse
+form and their imaginary parts vanish eventually. The background's
+complex boundary value tends to zero there. The limiting inverse form
+is invertible almost everywhere: its determinant is rational with
+leading asymptotic $|p|^{-2r}$ at infinity. Convergence of the eigenvalues
+as multisets in the closed upper half-plane now gives
+$\Theta_{W_\epsilon}(p,E)\to J(p)$ almost everywhere, including eigenvalues
+approaching the negative axis with argument tending to $\pi$.
+All phases are bounded by $r$ on the same bounded support. The strict
+violation survives smoothing. This proves Theorem~\ref{p2-th:equivalence}.
+
+\section{The low-energy coefficient for a matrix density}
+\begin{partBtheorem}\label{p2-th:low}
+For each such $D,W$, without any commutation assumption,
+\[
+ \mathcal L_W(E)=\frac{r|D|}{\log(1/E)}(1+o(1)),\qquad E\downarrow0.
+\]
+For a fixed disk and rank, this asymptotic is uniform on families with
+a common $C^1$ bound and a uniform positive lower eigenvalue of $W$.
+\end{partBtheorem}
+\begin{proof}
+Let $L=\log(1/E)$, $\delta=L^{-2}$, and consider interior points
+of boundary distance at least $\delta$. Define the radial mass matrix
+\[
+ F_p(t)=\frac1{2|D|}\int_{\{\theta:p+\sqrt t e^{i\theta}\in D\}}
+                 W(p+\sqrt t e^{i\theta})\,d\theta .
+\]
+For $0\le t\le\delta^2$, all angles occur up to null endpoints,
+and $\|F_p(t)-F_p(E)\|\le C|\sqrt t-\sqrt E|$. Subtracting $F_p(E)$
+in the principal value gives
+\[
+ \pv\int_0^{\delta^2}\frac{F_p(t)}{t-E}\,dt
+ =F_p(E)\log\frac{\delta^2-E}{E}+O(\delta),
+\]
+using $|\sqrt t-\sqrt E|/|t-E|=1/(\sqrt t+\sqrt E)$.
+The integral at $t>\delta^2$ has norm $O(1+|\log\delta|)$, since
+$t$ is bounded by the square of the disk diameter. Hence
+$H=L F_p(E)+O(\log L)$ uniformly, while $\G=\pi F_p(E)$ and
+$F_p(E)$ is uniformly positive definite. Congruence by its inverse
+square root turns $H+i\G$ into $LI+O(\log L)+i\pi I$, with Hermitian
+error. Positive congruence preserves the sum of upper half-plane
+arguments: along powers of the positive congruence matrix the sum
+varies continuously and the determinant changes by a positive real
+factor. Thus $\Theta_W=(r/L)(1+O(\log L/L))$ on this interior.
+The remaining support is contained in inner and outer boundary strips
+of combined area $O(\delta+\sqrt E)$, with $0\le\Theta_W\le r$.
+This proves the asymptotic and the uniformity specified.
+\end{proof}
+
+\section{An all-energy disk ensemble and its noncommuting perturbations}
+\begin{partBtheorem}\label{p2-th:disk}
+For $W=I_r$ on a disk $D$, $\mathcal L_W(E)>\pi rE$ for every $E>0$.
+For each fixed disk and rank this strict statement holds simultaneously
+at all energies for every $W$ in a sufficiently small $C^1$ neighborhood
+of $I_r$ among Hermitian fields.
+\end{partBtheorem}
+\begin{proof}
+For the constant field the phase is $r$ times the scalar phase.
+By translation and dilation take $E=1$ and $D=B(0,R)$. First an
+exact identity valid also for matrix fields when $E\ge R^2$ before
+this rescaling is
+\begin{equation}
+ \mathcal L_W(E)=\pi rE+\pi\tr(K-A_1^2-A_2^2),               \label{p2-eq:high}
+\end{equation}
+Here $K,A_1,A_2$ are the moments of $|x|^2,x_1,x_2$ respectively.
+The normalized discarded measure is $G^{-1/2}W(x)G^{-1/2}d\nu(x)$
+with $G=\int W\,d\nu$.
+To see this, apply the exact common-threshold formula of the
+\href{../circular-holes/2026-11-17-signed-frequency-tests.tex}{finite
+momentum argument} to the sampled retained plane. Its compressed
+second moment is at most $R^2I$. The covariance trace on that plane
+equals the covariance trace on the complementary discarded plane:
+both are $\sum_{j=1}^2\|P_F X^{(j)} P_U\|_{\rm HS}^2$, with
+$X^{(j)}$ the diagonal coordinate multipliers and with adjoints used
+on the other plane. Subtract the retained integrated count from the
+ambient one. Sampled discarded moments converge in probability to
+the displayed moments by the finite-dimensional law of large numbers
+and positivity of $G$. Theorem~\ref{p2-th:sampling} gives \eqref{p2-eq:high}.
+In particular the scalar disk of radius $R\le1$ has loss divided by
+$\pi$ equal to $1+R^2/2$.
+
+For the other radii write $u=|p|$. In the partial-overlap annulus
+$|R-1|<u<R+1$ the scalar complex boundary value is
+\begin{equation}
+ R^2(H+i\G)=\log u+i\alpha_R(u),\qquad
+ \alpha_R(u)=\arccos\frac{u^2+1-R^2}{2u}.                    \label{p2-eq:disk}
+\end{equation}
+For clarity, for $\operatorname{Im}z>0$ angular integration first gives
+\[
+ R^2\int_D \frac{d\nu(x)}{|p-x|^2-z}
+ =\int_0^{R^2}\frac{dt}{\sqrt{(t-u^2-z)^2-4u^2z}} .
+\]
+The square root at $t=0$ is $u^2-z$, continued along the interval
+by the angular integral. A primitive is the continued logarithm of
+$t-u^2-z+\sqrt{(t-u^2-z)^2-4u^2z}$, whose argument at $t=0$
+has logarithm evaluated on $-2z$. On taking $z\to1+i0$, the modulus
+of the ratio to $-2z$ at the upper endpoint in partial overlap is $u$.
+The imaginary part of the integral is $R^2\pi F_p(1)=\alpha_R(u)$.
+These boundary statements also follow by subtracting $F_p(1)$ locally
+in the Cauchy integral. If $u+1<R$, the imaginary part multiplied by
+$R^2$ is $\pi$ and the real part multiplied by $R^2$ is
+\[
+ \log\frac{v+\sqrt{v^2-4u^2}}2,\qquad v=R^2-u^2-1.
+\]
+Here the square root at the upper endpoint is positive, as the
+energy circle lies strictly inside the support disk.
+
+For $1\le R\le2$ and $1<u<2$ formula~\eqref{p2-eq:disk} is in partial
+overlap. Its phase is nondecreasing in $R$ because $\log u>0$ and
+$\alpha_R$ increases. At $R=1$, the total loss divided by $\pi$ is
+$3/2$, while on $0<u<1$ its phase satisfies
+\[
+ \Theta_I\le\tfrac12+3(-\log u)/\pi^2
+\]
+using $\alpha_1(u)\ge\pi/3$ and $\arctan x\le x$ for $x\ge0$.
+The mean of $-\log u$ on the unit disk is $1/2$, and no loss occurs
+at $u>2$ for $R=1$. Thus $1<u<2$ contributes at least
+$1-3/(2\pi^2)$ to $\mathcal L_I(1)/\pi$ for every $1\le R\le2$.
+On $u<1$ either the partial real part is nonpositive or the full
+circle formula has real part at most $\log3$ and imaginary part
+$\pi$ after multiplication by $R^2$. In either case the phase is
+at least $1/3$ since $\pi/\log3>\sqrt3$. The two regions give
+strictly more than one.
+
+For $R\ge2$ retain $R-1<u<R+1/4$. Here $u\ge1$ and
+$\alpha_R(u)\ge\pi/3$: its cosine is increasing in $u$ on this
+range and at $R+1/4$ is at most $1/2$. Using
+$\arctan x\ge(\pi/4)\min(1,x)$ for $x\ge0$, the contribution divided
+by $\pi$ is at least
+\[
+ \frac{5R/2-15/16}{4}\min\left(1,\frac{\pi}{3\log(R+1/4)}\right)>1.
+\]
+The first factor is at least $65/64$. On the logarithmic branch,
+$\pi(5R/2-15/16)-12\log(R+1/4)$ is positive at the transition
+and increasing for $R\ge2$. This completes the scalar result.
+
+Finally $\mathcal L_W(E)$ is continuous for positive $E$ under joint
+convergence $W\to W_0$ in $C^1$ and $E\to E_0$. At almost every $p$
+the limiting resonant circle is regular. In a fixed interval about
+$E_0$ the radial density $F_p(t)$ has a uniform derivative bound:
+on partial arcs this follows from the transverse, smoothly varying
+endpoints; full and empty arcs need no moving endpoints. Subtract
+$F_p(E)$ at the moving pole and apply dominated convergence. The
+phase then converges by positivity of the imaginary part on nonempty
+arcs and definiteness off the arcs. Integrate on common bounded support.
+The strict constant-field result therefore persists on each compact
+positive energy interval under all sufficiently small $C^1$
+perturbations. Theorem~\ref{p2-th:low} covers a uniform neighborhood
+of energy zero. Above the fixed disk-radius threshold, \eqref{p2-eq:high}
+has a positive covariance trace at $I_r$, continuous under perturbation.
+This proves the all-energy neighborhood assertion. For $r\ge2$ it
+includes fields with noncommuting values, for example
+$I_2+\epsilon(x_1\sigma_1+x_2\sigma_3)$ with two distinct Pauli matrices
+and sufficiently small $\epsilon$.
+\end{proof}
+
+\section{A sum rule for arbitrary radial matrix fields}
+Suppose $D=B(0,R)$ and $W(x)$ depends only on $b=|x|$. Positive
+congruence preserves the phase as in Theorem~\ref{p2-th:low}, so normalize
+$\int W\,d\nu=I_r$ and write $dM(b)=2bW(b)\,db/R^2$,
+$K=\int b^2\,dM(b)$. The matrices at distinct radii may fail to commute.
+\begin{partBproposition}\label{p2-prop:radial}
+For $a=\sqrt E$,
+\[
+ 0\le rE+\tr K-\frac{\mathcal L_W(E)}{\pi}
+       \le r(R-a)_+^2.
+\]
+In particular $\mathcal L_W(E)\ge\pi rE$ whenever
+$\sqrt E\ge R-\sqrt{\tr K/r}$.
+\end{partBproposition}
+\begin{proof}
+For each $b$ define the arcsine probability measure $\omega_b$ as the
+law of $a^2+b^2+2ab\cos\theta$ for a uniform angle. Its endpoints are
+$l_b=(b-a)^2$ and $h_b=(b+a)^2$. For $\operatorname{Im}z<0$ put
+\[
+ G(z)=\int g_b(z)\,dM(b),\qquad
+ g_b(z)=\int\frac{d\omega_b(v)}{z-v}
+       =\frac1{\sqrt{(z-l_b)(z-h_b)}}.
+\]
+The branch is $1/z$ at infinity, by the elementary angular integral.
+The matrix spectral measure of $G$ has total identity and first moment
+$M_1=EI_r+K$. For $s>0$ write $\Theta_0(s)$ for the lifted phase of
+$G(s-i0)$ divided by $\pi$, with the convention in (1). The density of
+its spectral measure is positive definite in the interior of its
+support $[(a-R)_+^2,(a+R)^2]$, since for each interior point a positive
+interval of radii contributes interior arcsine density. In the two
+complementary intervals $G$ is definite. Thus the phase is defined
+almost everywhere.
+
+The analytic function
+\[
+ F(z)=r\log z+\tr\log G(z)
+      =\frac{\tr M_1}{z}+O(|z|^{-2})
+\]
+uses the lower half-plane branch for $z$ and the upper half-plane branch
+for the eigenvalues of $G$, whose imaginary part is positive definite.
+The expansion follows from $zG(z)=I_r+M_1/z+O(|z|^{-2})$, with the
+branches matched at negative imaginary infinity. Integrating over
+$\operatorname{Im}z=-y$, $y>0$, and closing on a large lower semicircle
+gives $\int_{\mathbb R}\operatorname{Im}F(s-iy)\,ds=\pi\tr M_1$.
+For $0<y<1$ the imaginary part is bounded by $r\pi$, and its tails are
+$O(y/s^2)$ by the expansion at infinity, real on the real line there.
+Taking $y\downarrow0$, the phases from the two logarithms cancel on
+$s<0$, while only the matrix phase remains on $s>0$. Hence
+\[
+ \int_0^\infty\Theta_0(s)\,ds=\tr M_1.
+\]
+
+Set $s=|p|^2$. Each physical angular inverse at radius $b$ has the same
+boundary modulus $|(s-l_b)(s-h_b)|^{-1/2}$ as $g_b(s-i0)$, by angular
+integration of $(|p-b e^{i\theta}|^2-E-i0)^{-1}$. Both values are
+positive imaginary for $l_b<s<h_b$, and positive real for $s>h_b$.
+For $s<l_b$ the Stieltjes value is negative. The physical one is negative
+if $b+\sqrt s<a$, and positive if $b>a+\sqrt s$. These formulas pass
+through the $b$ integral for almost every $s$: away from $s=0,a^2$ the
+possible zero factors at positive $b$ are distinct simple endpoints,
+and the boundary modulus dominates the regularized moduli in both angular
+integrals. Consequently $H(p)+i\G(p)$ is $G(s-i0)$ plus a positive
+semidefinite real correction supported in $s<(R-a)_+^2$. Where this
+window is nonempty, $R>a$ and the common imaginary part is positive
+definite in its interior. Adding a Hermitian $P\ge0$ decreases the
+lifted phase there: along $A+tP$ its derivative before division by
+$\pi$ equals $\operatorname{Im}\tr((A+tP)^{-1}P)\le0$. Both phases
+lie between zero and $r$. Their integral difference is therefore
+between zero and $r(R-a)_+^2$. With $dA(p)=\pi\,ds$ after angular
+integration this proves the bounds.
+\end{proof}
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Question.} The deterministic matrix Cauchy phase
+inequality $\mathcal L_W(E)\ge\pi rE$ for all smooth positive disk densities
+is equivalent to the atomic integrated momentum inequality. An independent
+sampling law realizes this phase as the $L^2$ limit of actual discarded
+indices. Theorems~\ref{p2-th:low} and~\ref{p2-th:disk} and
+Proposition~\ref{p2-prop:radial} prove restricted cases.
+\par\textbf{Status.} The equivalence, sampling limit, low-energy coefficient, and the disk-ensemble and radial results are proved. The unrestricted smooth inequality and planar Dirichlet P\'olya remain open.
+\par\textbf{Inputs.} the November 17 signed-frequency report (atomic transfer and common threshold), and the \href{2026-11-19-cyclic-momentum-inertia.tex}{cyclic inertia report}. The heavy-tail and resolvent arguments are given above.
+\par\textbf{Gap.} It remains to
+prove or refute the phase inequality for general positive matrix densities
+at intermediate energies. A strict violation transfers in both directions
+between the continuum and atomic matrix tests.
+\par\textbf{Limit.} Ordinary
+law-of-large-numbers averaging of the inverse form at resonant circles
+would erase the Cauchy scale. Summing the arguments modulo $2\pi$ can
+also erase multiplicity. Equations (1) and \eqref{p2-eq:stable} retain both.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-11-19-determinantal-momentum.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\hypertarget{part-3}{}
+\section*{3\quad Determinantal laws for two-dimensional momentum compressions}
+{\small\textit{2026-11-19}}\par
+
+Fix sites $z_1,\ldots,z_N\in\C$ and write $d_i(p)=|p-z_i|^2$.
+For an isometry $U:\C^n\to\C^N$, the projection determinantal law on
+$n$-element sets has probabilities $|\det U_S|^2$, where $U_S$ consists
+of the rows indexed by $S$. Its generating polynomial
+$G(v)=\sum_S|\det U_S|^2\prod_{i\in S}v_i$ satisfies, by Cauchy--Binet,
+\[
+  G(v)=\det(U^*\operatorname{diag}(v_i)U),\qquad G(\one)=1.
+\]
+Thus the roots of $G(t\one-d(p))$ are the eigenvalues of the compressed
+momentum pencil. For any law for which these roots are real, write
+$V_G(E)$ for the planar Lebesgue integral of their number strictly
+below $E$, including multiplicities.
+
+\section{A common interlacer and a strict increase under mixing}
+\begin{partCtheorem}
+There are two projection determinantal laws on pairs of three sites
+whose midpoint is another projection determinantal law, such that
+\[
+           V_{(G_1+G_2)/2}(1)>\max\{V_{G_1}(1),V_{G_2}(1)\}.
+\]
+At every $p$ their two characteristic polynomials have a common
+interlacer.
+\end{partCtheorem}
+\begin{proof}
+Use sites $-b,b,ih$ with $b=1/2$, $h=1000$, and put
+$\delta=1/(1+h^2)$. An omitted unit vector with squared coordinate
+moduli $w_1,w_2,w_3$ gives
+\[
+            G_w(v)=\sum_{i=1}^3 w_i\prod_{j\ne i}v_j .
+\]
+Indeed the complementary minors of a unitary basis have matching
+absolute values. The choices $w=(\delta,0,1-\delta)$,
+$(0,\delta,1-\delta)$ and $(\delta/2,\delta/2,1-\delta)$ realize both
+endpoints and their midpoint. For each $p$, every such quadratic
+characteristic polynomial has one root on either side of the middle
+ordered $d_i(p)$, inclusively, by codimension-one interlacing.
+
+At either endpoint one low site contributes its full disk of area
+$\pi$. The other retained coordinate mixes the remaining low and
+high sites with weights $1-\delta,\delta$. Its scalar energy is the
+squared distance to its mean plus variance $\delta(1-\delta)(h^2+b^2)$.
+Consequently the endpoint volumes are
+\[
+ \pi\big[1+(1-\delta(1-\delta)(h^2+b^2))_+\big]
+ <(1+2/h^2)\pi .
+\]
+Here the variance deficit equals $[1+(2-b^2)h^2]/(1+h^2)^2$.
+
+At the midpoint choose the omitted vector real and nonnegative.
+Writing $q=h/\sqrt{1+h^2}$, an orthonormal basis of its complement is
+\[
+       (-1,1,0)/\sqrt2,\qquad q(1/\sqrt2,1/\sqrt2,-1/h).
+\]
+In this basis the compressions of $z$ and $|z|^2$ are
+\[
+ Z_h=\begin{pmatrix}0&qb\\qb&ih/(1+h^2)\end{pmatrix},
+ \qquad K_h=\operatorname{diag}(b^2,q^2(b^2+1)).
+\]
+Write $Q_h(p)=K_h-\bar p Z_h-pZ_h^*+|p|^2I$. Define $Q_\infty$
+by setting $q=1$ and the imaginary diagonal entry to zero. On
+$|p|\le2$,
+\[
+ \|Q_h(p)-Q_\infty(p)\|
+ \le (1+b^2)/(1+h^2)+4\big[b(1-q)+1/h\big]<1/100 ,
+\]
+using $1-q<1/h^2$. At energy $E'=99/100$, with
+$p=\sqrt{s}\,e^{i\theta}$, direct expansion gives
+\[
+ \det(Q_\infty(p)-E'I)=s^2-(0.48+\cos^2\theta)s-0.1924 .
+\]
+It has roots $s_-<0<s_+<2$, the last inequality following by
+evaluation at $2$. Exactly one state is below $E'$ on $0\le s<s_+$:
+the determinant is negative there and the count above $s_+$ equals
+zero by continuity from infinity. The product gives $-s_->0.0962$.
+Thus the angular mean of $s_+$ exceeds $0.48+1/2+0.0962=1.0762$.
+The entire occupied region lies in $|p|<\sqrt2$, so the norm estimate
+and $dA=ds\,d\theta/2$ give $V_{(G_1+G_2)/2}(1)>1.0762\pi$,
+strictly above both endpoints.
+\end{proof}
+
+\section{Quadratic hyperbolic laws}
+Let $G(v)=\sum_{i<j}p_{ij}v_i v_j$ be any probability generating
+polynomial on pairs, so $p_{ij}\ge0$ and $G(\one)=1$. Assume it is
+hyperbolic with respect to $\one$, meaning $G(t\one+v)$ has real
+roots for every real $v$. This includes homogeneous strongly Rayleigh
+laws on pairs: their polynomials are nonvanishing when all coordinates
+have positive imaginary parts, so the real polynomial $G(t\one+v)$
+cannot have a nonreal conjugate pair.
+
+\begin{partCtheorem}
+There are positive Hermitian $2\times2$ effects $M_i$ of total sum
+$I_2$ such that at every $p\in\C$ and every real $t$,
+\[
+       G(t\one-d(p))=\det\!\left(tI_2-\sum_i|p-z_i|^2M_i\right).
+\]
+In particular $V_G(E)\le2\pi E$ at every $E>0$.
+\end{partCtheorem}
+\begin{proof}
+Let $B$ be the symmetric polarization of $G$ and set $a(v)=B(\one,v)$.
+The discriminant of $t^2+2a(v)t+G(v)$ is nonnegative. Factor the
+nonnegative quadratic form as $a(v)^2-G(v)=\|Xv\|^2$ with $X$ real
+linear. Then $X\one=0$, $a(\one)=1$, and for every coordinate
+vector $e_i$,
+\[
+ \|Xe_i\|=a(e_i)=\tfrac12\mathbb P(i\in S),
+\]
+since $G(e_i)=0$. Put $x_i=\Re z_i$, $y_i=\Im z_i$, $k_i=|z_i|^2$.
+Orthogonally project the range of $X$ onto
+$\operatorname{span}\{Xx,Xy,Xk\}$ and identify that span isometrically
+with a subspace of $\R^3$. Denote the resulting map by $Y$. For
+$u\in\R^3$ use the traceless Hermitian matrix
+\[
+ T(u)=\begin{pmatrix}u_3&u_1-iu_2\\u_1+iu_2&-u_3\end{pmatrix},
+ \qquad T(u)^2=|u|^2I .
+\]
+The effects $M_i=a(e_i)I+T(Ye_i)$ are positive since $\|Ye_i\|\le
+a(e_i)$, and their sum is $I$. For $v\in\operatorname{span}
+\{\one,x,y,k\}$, $\|Yv\|=\|Xv\|$, whence
+\[
+       \det\sum_i v_iM_i = a(v)^2-\|Yv\|^2 =G(v).
+\]
+Every $t\one-d(p)$ lies in this span. The final assertion follows
+from the \href{../circular-holes/2026-11-17-signed-frequency-tests.tex}
+{all-energy two-state momentum inequality} for genuine positive
+matrix measures applied to the effects $M_i$.
+\end{proof}
+
+The planar specialization can have a smaller dimension than the full
+polynomial. For example the uniform law on the ten pairs from five
+sites has $G(v)=((\sum v_i)^2-\sum v_i^2)/20$. Its discriminant form
+$a(v)^2-G(v)=(\sum v_i^2-(\sum v_i)^2/5)/20$ is positive of rank four.
+Any mass-$I_2$ representation of the complete polynomial by $2\times2$
+Hermitian effects would have $a(v)=\operatorname{tr}(\sum v_iM_i)/2$
+by the linear coefficient in $t$. The squared norm of its traceless
+part in the three real coordinates above could only have rank at most
+three. The theorem still realizes every planar momentum fiber of
+this law simultaneously.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Mixture quasiconvexity is refuted. The positive two-state realization and its all-energy bound are proved.
+\par\textbf{Inputs.} We use the two-state
+theorem linked above. The project strategy, failed approaches, circle
+comparison and opposite-ray proofs supplied context.
+\par\textbf{Limit.} Projection
+realizability and a shared interlacer at every momentum do not imply
+integrated quasiconvexity; the midpoint exceeds $1.0762\pi$ at $E=1$.
+\par\textbf{Computation.} The strict gap
+uses only the displayed algebraic estimates.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-11-19-opposite-momentum-rays.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\hypertarget{part-4}{}
+\section*{4\quad Opposite rays in the integrated momentum inequality}
+{\small\textit{2026-11-19}}\par
+
+For an $n\times n$ complex matrix $Z$ and a Hermitian matrix $K$, put
+\[
+ Q(p)=K-\bar p Z-p Z^*+|p|^2 I,\qquad
+ V(E)=\int_{\C} n_-(Q(p)-EI)\,dA(p).
+\]
+Here $dA$ is Euclidean area and $n_-$ counts strictly negative eigenvalues
+with multiplicity. For a positive matrix measure $M$ on $\C$ of mass
+$I$ and finite second moment, the relevant matrices are
+$Z=\int z\,dM(z)$ and $K=\int |z|^2\,dM(z)$.
+The \href{../circular-holes/2026-11-17-signed-frequency-tests.tex}{finite momentum transfer}
+shows that $V(E)\le\pi nE$ for all such measures would imply planar
+Dirichlet Pólya. We prove an all-energy sufficient condition and compute
+its defect on the Dirichlet spectral subspaces in that transfer.
+
+\section{An estimate on each pair of rays}
+For $c\in\C$ write $K_c=Q(c)$, $Z_c=Z-cI$ and
+$A_{\theta,c}=\Rea(e^{-i\theta}Z_c)$, where $\Rea T=(T+T^*)/2$.
+Thus $Q(c+r e^{i\theta})=K_c-2rA_{\theta,c}+r^2I$.
+
+\begin{partDtheorem}\label{p4-thm:opposite}
+Suppose some $c\in\C$ satisfies
+\begin{equation}
+                  2A_{\theta,c}^2\ \le\ K_c \quad(0\le\theta<\pi).
+                  \label{p4-eq:hyp}
+\end{equation}
+Then $V(E)\le\pi nE$ for every $E>0$.
+\end{partDtheorem}
+
+\begin{proof}
+Fix $\theta$ and write $A=A_{\theta,c}$. By form order the counts on
+the two opposite rays are bounded by those for
+$2A^2\mp2rA+r^2I$. Diagonalize $A$ and take $a$ to be the
+absolute value of one eigenvalue. The two scalar branches are
+$(r\mp a)^2+a^2$, $r\ge0$. If $E\le a^2$ there is no contribution.
+Otherwise put $b=\sqrt{E-a^2}$. The sum of the lengths of their
+occupied intervals in $s=r^2$ equals
+\[
+ \begin{cases}
+ (a+b)^2+(b-a)^2=2E,&b\ge a,\\
+ (a+b)^2-(a-b)^2=4ab\le2E,&0<b<a.
+ \end{cases}
+\]
+Isolated endpoints have zero length. Since $r\,dr=ds/2$, each
+eigenvalue contributes at most $E$ on the pair of rays. Integrating
+over $0\le\theta<\pi$ proves the bound. A point mass of weight $I$ at
+$c$ gives equality for every $E$.
+\end{proof}
+
+For a direct measure-theoretic example, suppose
+$\int (z-c)^2\,dM(z)=0$ as a matrix. For
+$g(z)=\Rea(e^{-i\theta}(z-c))$ this gives $\int g^2\,dM=K_c/2$.
+Positivity gives $(\int g\,dM)^2\le\int g^2\,dM$: integrate
+$(gI-A_{\theta,c})\,dM\,(gI-A_{\theta,c})$ and expand.
+Thus \eqref{p4-eq:hyp} holds on supports with any number of radii whenever
+this matrix second moment vanishes.
+
+\section{Three consecutive angular grades}
+\begin{partDcorollary}\label{p4-cor:grades}
+Suppose $\C^n=H_0\oplus H_1\oplus H_2$, $K$ preserves these grades,
+$Z:H_j\to H_{j+1}$ for $j=0,1$ and $Z H_2=0$. If
+$Z^*Z\le K$ and $ZZ^*\le K$, then \eqref{p4-eq:hyp} holds with $c=0$.
+All three multiplicities may be arbitrary.
+\end{partDcorollary}
+\begin{proof}
+Write $C_j=Z|_{H_j}$ for $j=0,1$ and $K_j=K|_{H_j}$.
+For $u=(u_0,u_1,u_2)$ the squared norm of $2A_{\theta,0}u$ equals
+\[
+ \|C_0^*u_1\|^2+\|C_1u_1\|^2+
+ \|e^{-i\theta}C_0u_0+e^{i\theta}C_1^*u_2\|^2.
+\]
+The first two terms are each bounded by $\langle u_1,K_1u_1\rangle$.
+The last is at most $2\|C_0u_0\|^2+2\|C_1^*u_2\|^2$, bounded by
+$2\langle u_0,K_0u_0\rangle+2\langle u_2,K_2u_2\rangle$.
+Divide by two to obtain \eqref{p4-eq:hyp}.
+\end{proof}
+
+In particular, take any radial measure $d\nu(\rho)$, angular probability
+$dt/(2\pi)$, and finite-dimensional radial subspaces $F_j\subset
+L^2(d\nu)$ whose vectors have finite second moment. Compress
+multiplication by $z=\rho e^{it}$ to
+$\bigoplus_{j=0}^2 e^{i(m+j)t}F_j$ for any $m\in\mathbb Z$.
+The matrix measure is the compression of multiplication by set indicators.
+Multiplication by $|z|^2$ gives the grade-preserving second moment in
+form sense. Orthogonal projection decreases the norms of $zu$ and
+$\bar z u$, proving both inequalities of Corollary~\ref{p4-cor:grades}.
+This includes ordinary Fourier profiles for $d\nu=2\pi\rho\,d\rho$.
+The three-grade hypothesis has a precise limit: on four consecutive
+individual modes of the uniform unit circle, $K=I$ and $2A_{0,0}$ is
+the path adjacency matrix on four vertices. Its sine eigenvector with
+entries $\sin(j\pi/5)$, $1\le j\le4$, gives eigenvalue $2\cos(\pi/5)>\sqrt2$.
+Thus \eqref{p4-eq:hyp} at the grade center already fails for four modes.
+
+\paragraph{An irreducible finite measure of rank four.}
+Use two circles of radii $1,3$, each with angular probability measure.
+Let $h_1,h_3$ be the unit radial coordinate vectors of their direct sum.
+In order, choose the orthonormal trial vectors
+\[
+ h_1,\qquad e^{it}h_1,\qquad e^{it}h_3,\qquad
+ e^{2it}(h_1+h_3)/\sqrt2 .
+\]
+The only nonzero entries of $Z$ are
+\[
+        Z_{21}=1,\qquad Z_{42}=1/\sqrt2,\qquad Z_{43}=3/\sqrt2 ,
+        \qquad K=\operatorname{diag}(1,1,9,5).
+\]
+These are also the moments of an explicit atomic measure: replace the
+uniform angle on each circle by equal weights at the fifth roots of
+unity, with the same four trial vectors evaluated there. Orthogonality
+of the five characters gives the same matrices, since every angular
+exponent in a mass, first, or radial second matrix element lies between
+$-3$ and $3$. Compressing the ten coordinate projections supplies the
+positive effects of total mass $I$. Any reducing projection of $Z,K$
+acts as zero or the identity on $e_3$ by its simple $K$-eigenvalue.
+The vectors obtained from $e_3$ by $Z,Z^*$ span all four coordinates:
+$Ze_3$ recovers $e_4$, $Z^*e_4$ then recovers $e_2$, and $Z^*e_2=e_1$.
+Hence the pair is irreducible.
+
+Corollary~\ref{p4-cor:grades} applies. In contrast, the
+\href{2026-11-19-cyclic-momentum-inertia.tex}{translated
+circle comparison} requires $\|Z_c\|^2\le\lambda_{\min}(K_c)$.
+Using $e_3$ in the norm and $e_1$ in the minimum gives for every $c$
+\[
+        \|Z_c\|^2\ge |c|^2+9/2,\qquad \lambda_{\min}(K_c)\le |c|^2+1 .
+\]
+
+\section{Defect of the condition on Dirichlet cutoffs}
+Let $\Omega\subset\R^2$ be any nonempty bounded open set and $H$ its
+Dirichlet Laplacian. For $P_L=\mathbf1_{[0,L]}(H)$ of positive rank
+let $K=H|_{\ran P_L}$ and $Z=P_L(D_1+iD_2)|_{\ran P_L}$,
+where $D_j=-i\partial_j$ on $H^1_0(\Omega)$. These are the moments of
+the Fourier matrix measure of zero extensions, by Plancherel. Set
+\[
+ \Delta_L=\inf_{c\in\C}\ \sup_{0\le\theta<\pi}
+                \lambda_{\max}(2A_{\theta,c}^2-K_c).
+\]
+\begin{partDproposition}\label{p4-prop:physical}
+One has $\displaystyle\lim_{L\to\infty}\Delta_L/L=1$.
+\end{partDproposition}
+\begin{proof}
+At $c=0$, $A_{\theta,0}$ is the compression of a unit directional
+derivative times $-i$, hence $A_{\theta,0}^2\le K\le LI$.
+This gives $\Delta_L\le L$. For any unit trial vector $u$ put
+$\mu=\langle u,Zu\rangle$ (inner product linear in the second entry)
+and $v=\langle u,Ku\rangle-|\mu|^2$. Choosing the line through
+$\mu-c$, and using the variance inequality for its Hermitian
+coordinate, gives
+\begin{equation}
+       \sup_\theta\lambda_{\max}(2A_{\theta,c}^2-K_c)
+           \ \ge\ |\mu-c|^2-v .                              \label{p4-eq:packet}
+\end{equation}
+Indeed $\langle u,K_cu\rangle=v+|\mu-c|^2$ and the directional
+expectation has absolute value $|\mu-c|$.
+
+Choose a real unit $\chi\in C^\infty_c(\Omega)$ and fix $0<\eta<1$.
+Put $T=(1-\eta)\sqrt L$, $f_\pm=e^{\pm iTx_1}\chi$.
+Then $\|(H-T^2) f_\pm\|\le C(1+T)$ by differentiation. On $(L,\infty)$
+the multipliers $(x-T^2)^{-1}$ and $\sqrt{x}(x-T^2)^{-1}$ are bounded by
+$O_\eta(L^{-1})$ and $O_\eta(L^{-1/2})$, respectively. Thus
+\[
+ \|(I-P_L)f_\pm\|=O_\eta(L^{-1/2}),\qquad
+ \|\nabla(I-P_L)f_\pm\|=O_\eta(1).
+\]
+The normalized $u_\pm=P_L f_\pm/\|P_L f_\pm\|$ have means
+$\mu_\pm=\pm T+O_\eta(1)$ and variances $v_\pm=O_\eta(\sqrt L)$:
+before projection the means are $\pm T$ by reality of $\chi$ and
+the kinetic energies equal $T^2+\|\nabla\chi\|^2$. The displayed
+bounds change each directional mean by $O_\eta(1)$ and energy by
+$O_\eta(\sqrt L)$ by Cauchy--Schwarz. For every $c$,
+$\max_\pm |\mu_\pm-c|\ge|\mu_+-\mu_-|/2$. Applying \eqref{p4-eq:packet}
+yields $\Delta_L\ge (1-\eta)^2L-O_\eta(\sqrt L)$. Take the lower
+limit and then let $\eta\downarrow0$.
+\end{proof}
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Question.} Prove the integrated momentum
+bound at every energy under \eqref{p4-eq:hyp}, determine a genuine
+class satisfying it, and test it on the physical transfer.
+\par\textbf{Status.} Proved for the stated matrix class. The integrated inequality for general positive matrix measures and unrestricted planar Dirichlet Pólya remain open.
+\par\textbf{Scope.} Finite rank, Euclidean momentum area and strict negative inertia.
+Proposition~\ref{p4-prop:physical} allows every bounded nonempty open
+planar domain and every choice of translated center.
+\par\textbf{Limit.} Circle
+comparison fails on the example by a uniform gap of $7/2$.
+The four-mode path fails the centered directional bound, and
+high-frequency packets rule out its direct use on the full physical
+subspaces.
+\par\textbf{Computation.} The results are
+analytic and require no numerical data.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 5: 2026-11-19-spherical-momentum-caps.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sg}{\mathrm{SO}(3)}
+\hypertarget{part-5}{}
+\section*{5\quad Small spherical caps and the planar momentum counting problem}
+{\small\textit{2026-11-19}}\par
+
+Let \(M\) be a positive \(n\times n\) matrix measure of mass \(I_n\)
+on the unit sphere \(S^2\). Write \(d\sigma=dS/(4\pi)\),
+\(A_i=\int\omega_i\,dM(\omega)\), and
+\[
+ B(u)=\int\tfrac12(1-u\cdot\omega)\,dM(\omega)
+      =\tfrac12(I-u\cdot A),\qquad u\in S^2 .
+\]
+All counts below are strict, with multiplicity. Call a measure
+covariant if \(M(gC)=U_gM(C)U_g^*\) on Borel sets for a continuous
+unitary representation \(U\) of \(\sg\).
+
+\begin{partEtheorem}\label{p5-thm:reduction}
+The following estimate would imply planar Dirichlet P\'olya on every
+nonempty bounded open set, with no boundary regularity assumption:
+\[
+ \limsup_{\delta\downarrow0}
+ \ \sup_{n,M}\;
+ \frac{\#\{\lambda(B(e_3))<\delta\}}{n\delta}\ \le 1,
+ \qquad M\text{ covariant}.                                      \tag{1}
+\]
+Any prescribed sequence of positive \(\delta\) tending to zero is
+sufficient if the bound holds along that sequence. For
+\(0<\delta<1/2\), the supremum in (1) is at most \(2\).
+For the complete magnetic-weight spaces defined in the last section
+the limiting bound holds, including all neighboring-spin interactions
+of those measures. If the distinct angular momenta present in \(U\) contain no consecutive
+integers, it is at most \(1/(1-\delta)\), uniformly in all dimensions
+and multiplicities. Along a sequence tending to zero this last estimate
+is asymptotically sharp even at its first correction, in the sense of
+the examples below.
+\end{partEtheorem}
+
+\section{From a plane violation to a spherical cap}
+Use the
+\href{../circular-holes/2026-11-17-signed-frequency-tests.tex}{finite
+momentum transfer theorem}. A domain violation would give positive
+weights \(W_j\) of total identity, points \(z_j\in\mathbb C\), and
+\(E>0\) with
+\[
+ \int_{\mathbb C} n_-\Big(\sum_j|p-z_j|^2W_j-EI\Big)\,dA(p)>\pi nE.
+                                                               \tag{2}
+\]
+The transfer is one-way. Its domain-side inputs are compactly supported
+smooth trial functions, spectral cutoffs of a smooth interior domain,
+and the leading Weyl law there.
+Identify \(\mathbb C\) with the stereographic chart
+\[
+ \omega_b=\frac{(2\Re b,2\Im b,1-|b|^2)}{1+|b|^2}.
+\]
+Place the unchanged weights at \(\omega_{\epsilon z_j}\) and denote
+the new measure by \(M_\epsilon\). Since
+\[
+ \frac{1-\omega_{\epsilon p}\cdot\omega_{\epsilon z}}{2}
+  =\frac{\epsilon^2|p-z|^2}
+  {(1+\epsilon^2|p|^2)(1+\epsilon^2|z|^2)}
+  \le\epsilon^2|p-z|^2,
+\]
+with \(\delta=\epsilon^2 E\) the spherical count at
+\(\omega_{\epsilon p}\) bounds the planar count from below.
+The normalized area element is
+\(\epsilon^2 dA(p)/[\pi(1+\epsilon^2|p|^2)^2]\).
+The planar integrand vanishes outside the union of finitely many
+radius-\(\sqrt E\) disks. Consequently a strict margin in (2) gives
+some \(\eta>0\) such that for every sufficiently small \(\delta>0\),
+\[
+ \int_{S^2} n_-(B(u)-\delta I)\,d\sigma(u)>(1+\eta)n\delta .
+                                                               \tag{3}
+\]
+The angular radius of a scalar cap with cost below \(\delta\) has
+normalized cap area exactly \(\delta\). This fixes the constant in (1).
+
+\section{Finite-dimensional rotation averaging}
+For every \(0<\delta<1\), the supremum over all normalized positive
+matrix measures of the ratio on the left of (3), divided by \(n\delta\),
+equals the covariant supremum in (1). To see the nontrivial inequality,
+let \(G=\sg\) have probability Haar measure. On \(L^2(G;\mathbb C^n)\)
+use the operator measure acting by pointwise multiplication
+\[
+  (\mathcal M(C)f)(g)=M(g^{-1}C)f(g).
+\]
+It is covariant under left translations. Its \(B(e_3)\) is
+multiplication by the matrix function \(D(g)=B(g^{-1}e_3)\), whose
+entries have degree at most one in the rotation entries.
+
+Let \(H_L\subset L^2(G)\) be spanned by the matrix coefficients of
+the integer spin representations \(0,\ldots,L\), and \(P_L\) its
+orthogonal projection, tensored with \(I_n\) when needed. We recall
+the elementary representation facts used here. Spin \(j\) has
+dimension \(2j+1\) and weights \(-j,-j+1,\ldots,j\) for rotations
+around one axis. Orthogonality of its matrix coefficients follows by
+averaging an intertwiner over the group and applying Schur's lemma.
+The tensor product with the three-dimensional vector representation
+contains precisely spins \(j-1,j,j+1\) once for \(j\ge1\), and spin
+one for \(j=0\). This follows by multiplying the weight characters
+\(\sum_{m=-j}^j e^{im\theta}\) and \(1+2\cos\theta\) and collecting
+the three characters. Thus multiplication by \(D\) raises the
+angular cutoff by at most one. These facts also follow from the
+homogeneous-polynomial representation of \(\mathrm{SU}(2)\) of
+degree \(2j\), which descends to \(G\).
+
+The scalar dimension of \(H_L\) is \(d_L=\sum_{j=0}^L(2j+1)^2\).
+Its projection has constant diagonal \(d_L\), by left invariance
+and the trace identity. The compressed measure on
+\(H_L\otimes\mathbb C^n\) is a finite-dimensional covariant positive
+measure. For every fixed integer \(k\ge1\),
+\[
+ \frac1{d_L}\tr(P_LDP_L)^k \longrightarrow
+       \int_G\tr D(g)^k\,dg .
+\]
+Indeed \((P_LDP_L)^k\) agrees with \(P_L D^kP_L\) on
+\(H_{L-k}\otimes\mathbb C^n\). Each operator is a contraction, so
+the trace error is at most \(2n(d_L-d_{L-k})=O_k(nL^2)\).
+Polynomial approximation gives the same convergence for continuous
+functions on \([0,1]\), with traces on the retained space. Approximate
+\(\mathbf1_{[0,\delta)}\) from below there by continuous functions
+to obtain the required lower limit for the strict count, even if
+the limiting spectral distribution has an atom at \(\delta\).
+Conversely a covariant count is constant in \(u\), proving equality
+of the two suprema. This proves the implication in (1).
+
+The factor \(2\) upper bound follows without covariance. In an
+eigenbasis of \(B(u)\), scalar Jensen with the convex function
+\((2\delta-x)_+\) and the scalar probability measures induced by
+the basis vectors gives
+\[
+ \delta\int n_-(B(u)-\delta I)\,d\sigma(u)
+ \ \le\ n\int_0^1(2\delta-x)_+\,dx=2n\delta^2 .
+\]
+Here for each fixed support direction the scalar cost of a uniform
+query is uniform on \([0,1]\).
+
+\section{Angular sectors with no adjacency}
+Decompose \(U\) into summands \(V_j\otimes W_j\), where the group
+acts trivially on the multiplicity space \(W_j\). The triple of
+moments transforms as a vector. Thus its block from \(V_j\) to
+\(V_\ell\) is possible only for \(|j-\ell|\le1\), by the same tensor
+product rule. Its diagonal block on spin zero vanishes. For \(j>0\)
+spin \(j\) occurs only once in \(V_1\otimes V_j\); a nonzero vector
+operator there is the triple \(J_1,J_2,J_3\) of Hermitian infinitesimal
+rotation generators. It follows that the diagonal block is
+\(J_i\otimes C_j\) for one Hermitian \(C_j\).
+Use \(\sum J_i^2=j(j+1)I\), the usual ladder identity following from
+\([J_1,J_2]=iJ_3\) and highest weight \(j\).
+For a unit multiplicity vector \(v\), let \(M_{j,v}\) be the
+compression of the measure to \(V_j\otimes\mathbb Cv\). Then
+\[
+ j(j+1)(2j+1)\langle C_jv,v\rangle=
+      \int_{S^2}\tr\big((\omega\cdot J)\,dM_{j,v}(\omega)\big).
+\]
+Since \(-jI\le\omega\cdot J\le jI\) and the compressed mass is
+\(I_{2j+1}\), \(\|C_j\|\le1/(j+1)\). This uses the joint positive
+measure, not just separate coordinate bounds.
+
+If no two spins are consecutive, the diagonal blocks exhaust the
+triple. For an eigenvalue \(c\) of \(C_j\) the count in that copy is
+the number \(k\) of \(m\in\{-j,\ldots,j\}\) with
+\(mc>1-2\delta\). If \(k>0\) and \(\delta<1/2\), then
+\[
+ 1-2\delta<\frac{j-k+1}{j+1},\qquad
+ k\le (2j+1)\frac{\delta}{1-\delta}.
+\]
+The second inequality uses \(\delta>k/(2j+2)\) and \(k\ge1\).
+Summing proves Theorem~\ref{p5-thm:reduction} in this class.
+
+There is no exact upper bound \(n\delta\) on the sphere, even for a
+single irreducible spin, at arbitrarily small caps. In \(V_j\) let
+\(P_\omega\) be the projection on the highest-weight line of
+\(\omega\cdot J\) and set \(dM=(2j+1)P_\omega\,d\sigma(\omega)\).
+Schur's lemma gives mass identity. The preceding trace calculation
+is an equality and gives \(C_j=1/(j+1)\).
+For \(\delta\) just above \(1/(2j+2)\) there is exactly one occupied
+state in every direction, even while \((2j+1)\delta<1\).
+At the right limit \(\delta\downarrow1/(2j+2)\) the count approaches
+the upper comparison \(n\delta/(1-\delta)=1\).
+These finite-sphere excesses vanish in the normalized flat limit.
+For instance \(\delta=\delta_j+\delta_j^3\), \(\delta_j=1/(2j+2)\),
+gives a ratio \(1+\delta+O(\delta^2)\).
+
+\section{Quantifying the remaining coupling}
+Let \(T\) be \(A_3\) with only its diagonal isotypic blocks and
+\(C=A_3-T\); only adjacent angular momenta contribute to \(C\).
+For \(0<\delta<1/2\) and \(0<\eta\) with \((1+\eta)\delta<1/2\),
+\[
+ \#\{\lambda(B(e_3))<\delta\}
+ \ \le\ n\frac{(1+\eta)\delta}{1-(1+\eta)\delta}
+         +\#\{\lambda(C)>2\eta\delta\}.                         \tag{4}
+\]
+This is the elementary sum inequality for Hermitian upper counts,
+applied to \(A_3=T+C\). The bound on diagonal blocks holds even if
+there are other spins. Consequently if the flat-limit ratio has a
+fixed excess \(\gamma>0\), (4), with \(0<\eta<\gamma/2\), requires
+at least \(c_\gamma n\delta\) positive eigenvalues of the adjacent
+coupling above \(2\eta\delta\) for small \(\delta\).
+The scalar cap estimate fails pointwise in curvature, while (4) leaves
+the required uniform limiting estimate open.
+
+There is also an exclusion uniform in multiplicity. Let \(\mathcal J\)
+be the set of distinct spins present and \(s=\sum_{j\in\mathcal J}(2j+1)\).
+Then
+\[
+                     B(u)\ \ge\ \frac{I}{2s}.                    \tag{5}
+\]
+Indeed the scalar measure \(\tr M\) is invariant, hence equals
+\(n\,d\sigma\). Thus \(M\) has an integrable positive matrix density.
+It has a continuous covariant version: lift the density \(F\) to
+\(G\) by \(g\mapsto U_g^*F(ge_3)U_g\). Covariance makes this
+function invariant a.e.\ under each left translation.
+Fubini's theorem then identifies it a.e.\ with its Haar average
+\(S\). Right translation by the stabilizer of \(e_3\) shows that
+\(S\) commutes with that stabilizer. The continuous density therefore
+has value \(S\) at the north pole and is conjugate to \(S\) everywhere.
+Write \(S_{jm,jm}\) for its compression to magnetic weight \(m\) in
+\(V_j\otimes W_j\). Schur averaging and normalization give
+\(\sum_m S_{jm,jm}=(2j+1)I_{W_j}\).
+Positivity and stabilizer invariance now imply, within a fixed \(m\),
+\[
+ \langle v,Sv\rangle
+ \le\left(\sum_{j\ge|m|}\sqrt{2j+1}\,\|v_j\|\right)^2
+ \le s\sum_j\|v_j\|^2 .
+\]
+This proves \(dM/d\sigma\le sI\). For any unit vector the induced
+scalar probability measure thus has density at most \(s\). Since
+\((1-u\cdot\omega)/2\) under \(d\sigma\) is uniform on \([0,1]\),
+its mean under that probability measure is at least
+\(\int_0^{1/s}(1-st)\,dt=1/(2s)\), proving (5).
+
+Partition \(\mathcal J\) into maximal consecutive runs. The operator
+\(B(u)\) is a direct sum over the runs, by the vector selection rule.
+Each summand is obtained from a normalized covariant measure by
+compression, so (5) holds using only the spins in its run. A strict
+normalized excess must occur on at least one run. If the excess
+stays bounded away from zero as \(\delta\downarrow0\), this run has
+at least two spins for small \(\delta\), and
+\(\sum_{j\ {\rm in\ run}}(2j+1)>1/(2\delta)\).
+In particular its highest spin \(J\) satisfies
+\(J>1/\sqrt{2\delta}-1\), regardless of the multiplicities.
+
+\section{A coupled example with every angular momentum present}
+On \(L^2(S^2,d\sigma)\) take \(\mathcal H_J=\bigoplus_{j=0}^J V_j\)
+to be the ordinary scalar spherical harmonics of degrees at most \(J\).
+Compress multiplication by set indicators to \(\mathcal H_J\) to
+define \(M\). The \(n=(J+1)^2\) dimensional space includes every
+adjacent coupling of this multiplication operator up to its cutoff.
+For \(0<\delta<1/2\), let \(\alpha=2\arcsin\sqrt\delta\).
+The following identity and bound hold, with \(D_\alpha\) the spherical
+cap of polar radius \(\alpha\) and \(N^<_D\) its strict Dirichlet count:
+\[
+ n_-(B(e_3)-\delta I)
+ =N^<_{D_\alpha}((J+1)(J+2))
+ \ <\ (J+1)(J+2)\delta.                                      \tag{6}
+\]
+Consequently this family satisfies (1) uniformly in \(J\). Indeed
+when the count is positive (5) gives \(1/(J+1)<\sqrt{2\delta}\).
+
+To prove the identity, fix an integer azimuthal weight \(m\), and put
+\(a=|m|\), \(x=\cos\theta\). For \(a\le J\) its radial subspace is
+\((1-x^2)^{a/2}\) times all polynomials of degree at most \(J-a\):
+these are spanned by the \(a\)-th derivatives of the Legendre
+polynomials of degrees \(a,\ldots,J\) after the common factor is
+restored. Thus \(A_3\) on this subspace is compressed multiplication
+by \(x\) in the weight \((1-x^2)^a\,dx\). Its eigenvalues are the zeros
+of the orthogonal polynomial of the next degree \(J+1-a\). Indeed an
+eigenpolynomial \(q\) at \(x_0\) has \((x-x_0)q\) orthogonal to the
+whole subspace, and conversely division by such a root yields \(q\).
+Orthogonality of the spherical harmonics identifies that polynomial,
+up to a constant, with the \(a\)-th derivative of \(P_{J+1}\).
+Hence the occupied eigenvalues correspond to the zeros in
+\(0<\theta<\alpha\) of the regular solution at the pole of
+\[
+ -(\sin\theta\,v')'+\frac{m^2}{\sin\theta}v
+     =(J+1)(J+2)\sin\theta\,v .
+\]
+In each weight the Dirichlet eigenvalues of a polar cap of variable
+radius \(r\) decrease strictly and continuously with \(r\) and tend
+to infinity as \(r\downarrow0\). For details, in the stereographic
+radius \(\tan(r/2)\) the fixed-weight space is the usual angular
+subspace of \(H^1_0\) of a disk. Rescaling the disk to radius one
+fixes that space and gives a smooth, strictly positive radial mass
+density varying continuously for \(0<r<\pi\), tending uniformly to
+zero as \(r\downarrow0\). Strict decrease follows from zero extension
+and the ODE uniqueness on the added annulus, using min--max.
+At an interior radius the indicated energy is an eigenvalue precisely
+when the regular pole solution vanishes there, with multiplicity one
+in this weight. The other local solution behaves as \(\log\theta\)
+for \(a=0\) or has leading order \(\theta^{-a}\) for \(a>0\), so
+has infinite Dirichlet energy. Counting crossings strictly before
+\(\alpha\) proves the equality and handles zeros at the boundary.
+For \(a=J+1\) the regular solution is a multiple of
+\(\sin^{J+1}\theta\), with no interior zeros. For \(a\ge J+2\)
+the angular term alone bounds the Rayleigh quotient below by
+\(a^2>(J+1)(J+2)\). This accounts for every angular mode.
+
+We prove the strict inequality in (6) next, as the case \(k=0\)
+of a finite counting identity.
+
+\section{Counting by a rotated angular momentum}
+Fix an integer \(0\le k\le J\). In \(L^2(G)\) retain the matrix
+coefficients of the spins \(j=k,\ldots,J\) with fixed right
+magnetic weight \(k\), and all left weights \(-j\le m\le j\).
+Call this space \(F_{k,J}\). Its covariant measure is compression
+of multiplication by \(\mathbf1_{\{ge_3\in C\}}\) for Borel
+\(C\subset S^2\). The sign-reversed right weight is obtained by
+complex conjugation. Write \(L=J+1\), \(d=L-k\), \(n=L^2-k^2\).
+In the spin-\(L\) representation let \(H_\alpha\) be the compression of
+\(J_z\cos\alpha+J_x\sin\alpha\) to the \(d\) magnetic weights
+\(q=k+1,\ldots,L\), with eigenvalues \(\mu_1,\ldots,\mu_d\).
+For \(0<\alpha<\pi\) and \(\delta=(1-\cos\alpha)/2\) the exact
+formula is
+\[
+ n_-(B(e_3)-\delta I)
+   =dL-\sum_{a=1}^d\lfloor\mu_a\rfloor-\frac{d(d+1)}2
+   < (n+d)\delta.                                              \tag{7}
+\]
+In particular all these spaces satisfy (1) uniformly in \(J,k\).
+The trace bound divided by \(n\delta\) is \(1+1/(J+k+1)\);
+a nonzero count forces \(J+1>1/\sqrt{2\delta}\) by (5).
+
+Here are details of the two counting steps. Use Euler angles
+\((\phi,\theta,\psi)\), so \(x=\cos\theta\) has constant density
+and the two azimuthal angles have uniform conditional distribution.
+The weight-\((m,k)\) matrix coefficient is a fixed azimuthal phase
+times the real rotation coefficient \(d^j_{mk}(\theta)\). Put
+\(a=|m-k|\), \(b=|m+k|\), \(j_0=\max(|m|,k)=(a+b)/2\).
+The coefficient is
+\[
+   \sin^a(\theta/2)\cos^b(\theta/2)\,p_{j-j_0}(\cos\theta),
+\]
+with \(p_{j-j_0}\) a polynomial of degree \(j-j_0\).
+Indeed expand the rotation through \(\theta\) in the homogeneous
+polynomial model of degree \(2j\), in which weight \(q\) is the
+monomial with exponents \(j+q,j-q\). The two linear factors have
+coefficients \(\cos(\theta/2),\pm\sin(\theta/2)\).
+In the coefficient of weight \(m\), the least possible sine and
+cosine exponents are \(a,b\), respectively, and the remaining
+powers of each are even. This gives the asserted degree upper bound.
+Orthogonality of the nonzero matrix coefficients of successive spins
+gives equality of degrees and gives orthogonal polynomials for the
+positive weight \((1-x)^a(1+x)^b\) on \((-1,1)\).
+In particular \(p_r\) has \(r\) distinct interior zeros: otherwise
+the product of its factors at the interior sign changes would be a
+polynomial of smaller degree with nonzero inner product against it.
+For a fixed left weight \(m\) the retained polynomials exhaust degrees
+\(0,\ldots,J-j_0\). By the compressed multiplication argument preceding
+(6), its cap count is exactly the number of zeros of \(d^L_{mk}\)
+in \(0<\theta<\alpha\). For the extra weights \(m=\pm L\) the count
+and number of interior zeros both vanish. In all there are
+\(r_m=L-\max(|m|,k)\) interior zeros for each \(-L\le m\le L\).
+
+At these zeros, and only at these zeros, \(H_\theta\) has eigenvalue
+\(m\). Indeed the full rotated spin operator is tridiagonal in \(q\),
+with nonzero adjacent entries in \(0<\theta<\pi\) by the ladder
+formula. Its eigenvector at \(m\) is the rotated weight vector; its
+entry at \(k\) is \(d^L_{km}(\theta)\), which agrees with
+\(d^L_{mk}(\theta)\) up to a constant sign (transpose is rotation
+through \(-\theta\), and changing the angle's sign multiplies the
+entry by \((-1)^{m-k}\)). Starting at the top weight \(L\), the
+recurrence determines the vector uniquely up to scale and its top
+entry cannot vanish. The boundary condition for the compression at
+its lower end is exactly a zero at weight \(k\). This proves the
+claim, and also simplicity for the compressed eigenvalue.
+
+Set \(C_m(\theta)=\#\{\mu_a(\theta)<m\}\). Near \(0\) and \(\pi\)
+the eigenvalues tend respectively to \(q\) and \(-q\) for
+\(q=k+1,\ldots,L\). For \(m>k\) the initial right limit of \(C_m\)
+is at most \(m-k\) and the terminal left limit is \(d\).
+For \(|m|\le k\) those limits are \(0,d\).
+For \(m<-k\) they are zero and at least \(L+m\), respectively.
+In each case the increase between these limits is at least \(r_m\).
+Since only the \(r_m\) distinct interior roots permit a change
+and each allows an increase of at most one, every root increases the
+count by one and the initial right limit is \((m-k)_+\). At a root
+the strict count has its left value. Thus the number of roots
+strictly before \(\alpha\) is \(C_m(\alpha)-(m-k)_+\).
+The endpoint weights give \(-L<\mu_a<L\) in the interior: equality
+would give an interior root, and the full spin has spectrum in
+\([-L,L]\). Summing over integers \(m=-L,\ldots,L\) proves the
+identity in (7).
+
+Finally, \(\tr H_\alpha=\cos\alpha\,\sum_{q=k+1}^L q\).
+Using \(\lfloor u\rfloor>u-1\) in (7) gives the strict bound, since
+\((1-\cos\alpha)\sum_{q=k+1}^L q=(n+d)\delta\). In particular (6)
+holds without importing a Euclidean disk inequality.
+
+As a consequence, the ordinary planar disk satisfies Dirichlet
+P\'olya by a flat limit. At a fixed planar energy \(E>0\), write
+\(\Lambda=L(L+1)\); choose the stereographic radius
+\(R=\sqrt{E/(4\Lambda)}\), and hence cap fraction
+\(\delta=R^2/(1+R^2)\). After rescaling to the unit Euclidean disk,
+the cap form at threshold \(\Lambda\) is exactly
+\[
+   \int |\nabla u|^2\,dA-
+        \int \frac{E}{(1+R^2|x|^2)^2}|u|^2\,dA .
+\]
+Every subspace strictly below \(E\) on the disk remains strictly
+negative for sufficiently large \(L\), by uniform convergence of the
+potential and the spectral gap on that finite-dimensional subspace.
+Thus (6) gives \(N^<_{\rm disk}(E)\le\lim_{L\to\infty}\Lambda\delta
+=E/4\). Taking \(E'\downarrow E\) also gives the inclusive count.
+In fact \(\lambda_h>4h\) for the unit disk, \(h=1,2,\ldots\).
+Equality would give a nonzero regular Dirichlet mode with
+\(J_m(2\sqrt h)=0\) for some integer \(m\ge0\), by separation of
+variables on the disk. Let \(b_\ell=(\sqrt h)^\ell J_\ell(2\sqrt h)\).
+The defining series of the regular Bessel function gives
+\[
+ b_{\ell+1}=\ell b_\ell-h b_{\ell-1}\quad(\ell\ge1),\qquad
+ b_\ell=\frac{h^\ell}{\ell!}
+       \left(1+O_h\bigl((\ell+1)^{-1}\bigr)\right).
+\]
+For the second assertion the absolute relative tail is at most
+\(\exp(h/(\ell+1))-1\). If \(b_m=0\), then \(b_{m+1}\ne0\),
+since two successive zeros would propagate and contradict the
+large-order formula. The ratios \(b_\ell/b_{m+1}\) are integers for
+every \(\ell\ge m\) by the recurrence. They tend to zero and are
+eventually nonzero by the same large-order formula, a contradiction.
+This supplies strictness directly. For comparison, the published
+\href{https://arxiv.org/html/2203.07696v4}{disk theorem of Filonov,
+Levitin, Polterovich and Sher, Theorem 1.2}, proves strict counting
+on Euclidean balls in every dimension at least two.
+For general covariant measures the multiplicity spaces of adjacent
+spins can embed in different mixtures of right weights; their cap
+eigenvalues have no common polynomial identified by this argument.
+
+\section{A direct planar disk proof}
+
+The finite tridiagonal determinant in the
+\href{../circular-holes/2026-11-17-signed-frequency-tests.tex}{November 17
+Gaussian polynomial calculation} also gives an independent proof for
+the ordinary disk. For integer \(d\ge1\) and \(t\ge0\), let \(T_d(t)\)
+have diagonal \(t+j\), \(0\le j<d\), and entries
+\(-\sqrt{jt}\) between indices \(j-1,j\). Its ordered eigenvalues
+\(\nu_j(t)\), indexed from zero, are nonnegative:
+\(T_d(t)=(A-\sqrt t I)^*(A-\sqrt t I)\), with \(A_{j-1,j}=\sqrt j\)
+and all other entries of \(A\) zero.
+
+Fix an integer \(b\ge0\). With \(D_d(t)=\det(T_d(t)-bI)\), expansion
+in the last row gives \(D_0=1,\ D_1=t-b\) and
+\[
+ D_{d+1}=(t+d-b)D_d-dtD_{d-1}.
+\]
+Substitution in the recurrence gives, for \(h=\min(d,b)\),
+\[
+ D_d(t)=\sum_{s=0}^{h}(-1)^s\binom ds\frac{b!}{(b-s)!}\,t^{d-s}
+       =(-1)^h h!\,t^{d-h} L_h^{|d-b|}(t).
+\]
+Here \(L_n^a(t)=\sum_{s=0}^n(-1)^s\binom{n+a}{n-s}t^s/s!\).
+It has \(n\) simple positive roots for integer \(a\ge0\). Indeed
+the Rodrigues formula \(n!t^a e^{-t}L_n^a(t)
+=(d/dt)^n(e^{-t}t^{n+a})\) gives orthogonality to all lower degrees
+by integration by parts. Multiplication by the linear factors at
+all positive sign changes would contradict that orthogonality if
+there were fewer than \(n\) of them.
+
+For small positive \(t\), \(T_d(t)-bI\) has \(h\) negative eigenvalues.
+This is immediate when \(b\ge d\). For \(b<d\) there is a simple
+zero eigenvalue at \(t=0\); the other eigenvalues have product of sign
+\((-1)^b\). The displayed determinant has that same sign for small
+positive \(t\), so the branch starting at \(b\) moves above \(b\).
+For large \(t\) all eigenvalues exceed \(b\), since \(T_d(t)=tI+
+O_d(\sqrt t+1)\). Exactly \(h\) positive roots are available and each
+is simple. At every such root one eigenvalue must therefore cross \(b\)
+upwards. At the crossing itself the strict negative index has already
+dropped. Writing \(Z(P,t)\) for the number of roots of \(P\) in
+\((0,t]\), summation over all integers \(b\ge0\) yields
+\[
+ \begin{aligned}
+ \sum_{b\ge0} Z(L_{\min(d,b)}^{|d-b|},t)
+  &=\sum_{b\ge0}\sum_{j=0}^{d-1}
+     \big(\mathbf1_{\{j<b\}}-\mathbf1_{\{\nu_j(t)<b\}}\big)\\
+  &=\sum_{j=0}^{d-1}(\lfloor\nu_j(t)\rfloor-j)
+    \le \tr T_d(t)-\sum_{j=0}^{d-1}j=dt .
+ \end{aligned}
+\]
+For each fixed \(t\) the differences vanish for all sufficiently large
+\(b\), including when some \(\nu_j(t)\) is an integer.
+
+Set \(t=X/d\) with fixed \(X>0\). For every fixed integer \(a\ge0\),
+the defining series gives the locally uniform limit
+\[
+ n^{-a}L_n^a(z/n)\ \longrightarrow\
+ \sum_{s\ge0}\frac{(-z)^s}{s!(a+s)!}
+ =z^{-a/2}J_a(2\sqrt z).
+\]
+Indeed the factor multiplying the \(s\)-th coefficient of the limiting
+series is \((n+a)!/((n-s)!\,n^{a+s})\) for \(s\le n\), and zero
+otherwise. It tends to one for fixed \(s\) and is bounded by
+\((1+a/n)^{n+a}\), uniformly bounded for \(n\ge1\) at fixed \(a\).
+In the two summands \(b=d\pm a\) (one summand at \(a=0\)) the degrees
+are \(n=d\) and \(n=d-a\). In both cases \(n/d\to1\), so the same
+limit holds for \(n^{-a}L_n^a(z/d)\). Each positive Bessel zero
+with \(2\sqrt z<2\sqrt X\) changes sign by ODE uniqueness. Isolating
+these zeros in disjoint intervals in \((0,X)\) therefore gives at
+least their number of roots in each corresponding Laguerre summand
+at scale \(X/d\) for large \(d\). The disk has finitely many states
+strictly below \(4X\); separation of variables counts each radial
+zero once for \(a=0\) and twice for \(a>0\). Applying the finite sum
+bound gives \(N^<_{\rm disk}(4X)\le X\). Passing to the energy from
+above gives the inclusive inequality. The integer Bessel recurrence
+in the preceding section then excludes \(\lambda_h=4h\) for every
+integer \(h\ge1\), proving strict disk P\'olya.
+
+The same finite sum has an exact interpretation before taking any
+limit. Let \(N_{\Omega,B}^{\le}\) count Dirichlet eigenvalues of
+\((-i\nabla-B(-y,x)/2)^2\) on \(\Omega\) for \(B>0\).
+For the disk \(D_R\) and every integer \(d\ge1\),
+\[
+ N_{D_R,B}^{\le}((2d+1)B)
+   =\sum_{j=0}^{d-1}\bigl(\lfloor\nu_j(BR^2/2)\rfloor-j\bigr)
+   \le \frac{dB|D_R|}{2\pi}.                                   \tag{8}
+\]
+To verify it, separate the angular mode \(m\in\mathbb Z\). Its
+radial potential is \((m/r-Br/2)^2\). For \(m<-d\) this is at least
+\(2B|m|>(2d+1)B\). For \(m\ge-d\), put \(b=d+m\) and
+\(h=\min(b,d)\). Substitution in the radial equation shows that the
+regular solution at \((2d+1)B\) is
+\[
+             r^{|m|}e^{-Br^2/4} L_h^{|m|}(Br^2/2).
+\]
+The Laguerre equation used here,
+\(t y''+(|m|+1-t)y'+h y=0\), follows from its finite series.
+As the outer radius grows from zero to \(R\), the same Dirichlet
+domain monotonicity and radial uniqueness argument used for (6) gives
+one eigenvalue at or below the threshold per positive zero up to and
+including \(BR^2/2\). At small radii the radial kinetic part alone
+has a lower bound diverging like \(R^{-2}\): drop the nonnegative
+potential and use the radial Dirichlet Poincar\'e inequality.
+Continuity with radius follows by scaling the magnetic form to the unit
+disk. This proves (8) from the finite sum.
+
+For any bounded open \(\Omega\), an estimate of the right-hand size
+in (8) along \(B=E/(2d+1)\), \(d\to\infty\), with additive \(o(1)\)
+for each \(\Omega,E\), would suffice for the ordinary conjecture.
+Indeed the vector potential tends uniformly to zero on \(\Omega\)
+and each strict nonmagnetic trial space at \(E\) stays strictly
+below \(E\). The right side tends to \(E|\Omega|/(4\pi)\).
+The exact formula in (8) presently uses radial separation.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Question.} Test whether small spherical caps
+can control the unrestricted planar momentum count.
+Theorem~\ref{p5-thm:reduction} gives a sufficient condition with constant
+one in the flat limit.
+\par\textbf{Status.} The reduction, separated angular sectors, finite-curvature obstruction, (4)--(8) and strict planar disk counting are proved. The estimate for general covariant measures and planar Dirichlet P\'olya remain open.
+\par\textbf{Limit.} Highest-weight
+measures violate the exact finite-sphere cap area upper bound at
+arbitrarily small positive caps.
+\par\textbf{Checks.} Stereographic
+Jacobian, cutoff trace error, strict endpoints, multiplicities and
+highest-weight normalization, all integer crossings in the dual spin
+compression and the disk scaling limit checked analytically. No formal verification.
+\par\textbf{Test.} The
+\href{2026-12-15-covariant-counts.tex}{Part~2, two-spin theorem}
+settles arbitrary multiplicities of two consecutive spins. For three
+consecutive spins the remaining Schur pivot depends on the angular sector.
+Bound the sum of the occupied indices while retaining the second coupling.\par\endgroup
+
+\par\clearpage\endgroup
+\end{document}

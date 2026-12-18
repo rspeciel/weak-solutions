@@ -1,0 +1,489 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1.05in}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\texttt{block-move-search-2026-11-28-01}}
+\title{A cubic interpolation bound for planar Dirichlet trial spaces}
+\date{15 December 2026}
+\begin{document}
+\begin{abstract}
+For arbitrary finite vertex sets on the diagonally triangulated square
+lattice, a piecewise cubic interpolation proves the P\'olya area bound for
+the count of affine Ritz values through any threshold $T\ge41/25$ at
+unit mesh. The proof uses a planar Dirichlet estimate with coefficient
+$0.94816$. A comparison at this reduced energy on an area-preserving
+affine image fails on large filled squares for every $0<T\le1/2$.
+Exact block tests on two small boxes give collective losses of both signs.
+\end{abstract}
+\maketitle
+
+\section{The comparison}
+
+On $\Z^2$ split each square from southwest to northeast. Let $J$ be
+any finite nonempty set of vertices, $t_J$ the number of distinct
+triangles incident to $J$ in the whole lattice, $P_J$ the interior of
+their closed union, and $A_J=t_J/2$. Use the space spanned by the
+continuous piecewise affine hats at the vertices of $J$, with stiffness
+$K_J$, consistent mass $M_J$ and Ritz values $\rho_k(J)$ in increasing
+order with multiplicity. All our Dirichlet spectra are Friedrichs spectra.
+For a Hermitian matrix $H$, let $n_-(H)$ and $n_{\le0}(H)$ count the
+strictly negative and the nonpositive eigenvalues, respectively.
+
+\begin{theorem}\label{high}
+For every such $J$ and every $T\ge 41/25$,
+\[
+     4\pi n_{\le0}(K_J-TM_J)<T A_J .
+\]
+At mesh $h$ and energy $E$, this applies when $T=h^2 E\ge41/25$,
+with the area $h^2 A_J$ charged at energy $E$.
+\end{theorem}
+
+The problem with applying a lower eigenvalue bound with coefficient
+$\gamma<1$ to the hats is the loss of a factor $\gamma$ in the
+result. We recover the factor by changing the trial functions and
+applying a linear map of determinant one to the support. Put
+\[
+ \gamma=0.94816.
+\]
+Our continuum input is the following consequence of
+\cite[Theorem~1]{multi} for every bounded nonempty open $U\subset\R^2$:
+\begin{equation}\label{input}
+ \lambda_k(U)|U|\ge \gamma\,4\pi k,\qquad k\ge 1.
+\end{equation}
+The improvement of the trial space below is independent of the proof of
+\eqref{input}. Section~\ref{limits} explains why it has a lower
+threshold.
+
+\subsection*{Two lattice energies}
+Extend $p\in\R^J$ by zero. It suffices to use real vectors throughout
+by real symmetry. Write $d=e_1+e_2$ and set
+\[
+ K(p)=\sum_{z\in\Z^2}\sum_{i=1}^2 (p_{z+e_i}-p_z)^2,\qquad
+ D(p)=\sum_{z\in\Z^2}(p_{z+d}-p_z)^2 .
+\]
+Then $0\le D(p)\le 2K(p)$ by splitting each diagonal into two legs.
+On a triangle of area $1/2$, the affine mass entries are $1/12$
+on the diagonal and $1/24$ otherwise. Six triangles meet each
+vertex and two share each edge. The affine stiffness off the diagonal
+is $-1/2$ across each leg of a triangle and zero across its hypotenuse.
+With the full stars retained we therefore have
+\begin{equation}\label{stencil}
+ p^\top K_Jp=K(p),\qquad p^\top M_Jp=\|p\|_{\ell^2}^2-
+                       \frac{K(p)+D(p)}{12}.
+\end{equation}
+In particular the diagonal entries are $4$ and $1/2$, even on the
+outermost active vertices. The positive definiteness of $M_J$
+follows from nodal independence.
+
+\subsection*{Interpolation}
+Number the vertices of the lower triangle $(0,0),(1,0),(1,1)$ by
+$0,1,2$ in this order. Reflect across $y=x$ for the upper triangle,
+and translate through the grid. For barycentric coordinates
+$\lambda_i$ and local values $p_i$ set
+\begin{align}
+ v_p={}&\sum_i p_i\lambda_i
+   +\sum_{i<j}\lambda_i\lambda_j\bigl[
+       2a_{ij}(p_i+p_j)+d_{ij}(p_i-p_j)(\lambda_i-\lambda_j)\bigr]
+       \notag\\
+   &+\lambda_0\lambda_1\lambda_2\,[h_0(p_0+p_2)+h_1p_1].
+ \label{cubic}
+\end{align}
+Use $(a_{ij},d_{ij})=(a,b)$ on legs and $(a',b')$ on the hypotenuse.
+Each edge trace depends symmetrically on the two endpoints with
+their data. The edge formula is the same from either side. The resulting
+map is linear and injective since it preserves the nodal values.
+
+The interpolant is continuous, piecewise polynomial and zero on
+every triangle with three inactive vertices. Thus it vanishes on
+$\partial P_J$, including point contacts. More explicitly, every boundary
+point lies in the closure of a triangle outside the union, by local
+finiteness. The functions $(v_p-\epsilon)_+-(-v_p-\epsilon)_+$
+are compactly supported in $P_J$ and converge to $v_p$ in $H^1$,
+since the weak gradient is zero almost everywhere on its zero set.
+This proves $v_p\in H^1_0(P_J)$ and applies also to the original hats.
+
+Let $c>0$ and introduce the positive matrix
+\[
+     G=c I+\tfrac12(c^{-1}-c)dd^\top .
+\]
+Its eigenvalues are $c,c^{-1}$. On $U=G^{-1/2}P_J$ take
+$w_p(x)=v_p(G^{1/2}x)$. This preserves both area and mass, and
+\[
+ Q_T(p):=\int_U\bigl(|\nabla w_p|^2-\gamma T w_p^2\bigr)
+        =\int_{P_J}\bigl(\nabla v_p\cdot G\nabla v_p-\gamma T v_p^2\bigr).
+\]
+
+\subsection*{Three tests}
+The same sum of element forms over the entire lattice has constant
+diagonal, one common off-diagonal entry on axial edges by reflection,
+and one on hypotenuses. No other entries occur. Hence for some
+$f,k,l$,
+\begin{equation}\label{form}
+ Q_T(p)=f\|p\|_{\ell^2}^2+k K(p)+l D(p).
+\end{equation}
+To find them, take $f,g,z$ to be the \emph{averages} over the lower
+triangle of the right-hand integrand in $Q_T$, evaluated with respective
+local values
+\[
+ (1,1,1),\qquad (1,-1,1),\qquad(1,-1,-1).
+\]
+Indeed on an even periodic grid these are tests with $1$, $(-1)^{x+y}$
+and $(-1)^x$. For the last test the upper triangle has values
+$(1,1,-1)$ up to sign. Reversing vertices $0,2$ and changing the overall
+sign preserves the average, since reflection through $x+y=1$ preserves
+$G$. There are two triangles per vertex of total area one. The three
+pairs of lattice energies per vertex are $(0,0),(8,0),(4,4)$, whence
+\[
+             k=(g-f)/8,\qquad l=(z-f)/4-k.
+\]
+This periodic calculation merely identifies the entries of the infinite
+stencil, whose restriction is \eqref{form} for every mask.
+
+For $\|p\|_{\ell^2}=1$ with $p^\top(K_J-TM_J)p\le0$, \eqref{stencil}
+places $(K,D)$ in the triangle
+\[
+  0\le D\le 2K,\qquad (1+T/12)K+(T/12)D\le T.
+\]
+The three vertex tests for $Q_T(p)<0$, after clearing positive
+denominators, are
+\begin{equation}\label{tests}
+  f<0,\qquad (1+T/12)f+Tk<0,\qquad
+  (1+T/4)f+T(k+2l)<0 .
+\end{equation}
+
+\subsection*{Rational certificate}
+Use the following parameters, all seven entries in each row divided
+by $10^4$. Either adjacent row suffices at an internal endpoint.
+\[
+\begin{array}{c|rrrrrrr}
+ T&c&a&a'&b&b'&h_0&h_1\\ \midrule
+ {}[41/25,3]&9070&814&1707&2000&2684&1024&1579\\
+ {}[3,6]&8569&1876&3729&4718&6113&3131&4274\\
+ {}[6,9]&8284&3319&6589&9022&11311&9009&10817\\
+ {}[9,13]&8546&4605&9722&16138&19789&27585&31160
+\end{array}
+\]
+Each of the three left sides $P$ of \eqref{tests} has degree at most two
+on the corresponding closed interval $[L,R]$. In the Bernstein basis
+of degree two its coefficients are
+\[
+  P(L),\qquad 2P((L+R)/2)-\tfrac12(P(L)+P(R)),\qquad P(R).
+\]
+For each $P$ in order, the ceiling of $10^6$ times its largest coefficient
+is as follows.
+\[
+\begin{array}{c|rrr}
+ {}[41/25,3]&-1846294&-182&-441\\
+ {}[3,6]&-4082317&-61913&-175228\\
+ {}[6,9]&-10894559&-578648&-533841\\
+ {}[9,13]&-21271488&-608707&-685501
+\end{array}
+\]
+The calculation uses
+$\nabla\lambda_i=(-1,0),(1,-1),(0,1)$ in order and the average
+$2\prod_i\alpha_i!/(2+\sum_i\alpha_i)!$ for the monomial
+$\prod_i\lambda_i^{\alpha_i}$. The rational checker
+\texttt{verify\_lift.py} forms every product in \eqref{cubic} this way.
+The Bernstein basis is nonnegative with sum one, proving \eqref{tests}.
+
+\begin{proof}[Proof of Theorem~\ref{high}]
+For $41/25\le T\le13$ take the full nonpositive spectral subspace of
+$K_J-TM_J$ of dimension $m$. If $m>0$, \eqref{tests} gives an
+$m$-dimensional strictly negative space on $U$ at energy $\gamma T$.
+By compactness of its unit sphere and min--max,
+$\lambda_m(U)<\gamma T$. Applying \eqref{input} and $|U|=A_J$
+proves the strict conclusion. For $m=0$ it holds trivially.
+For $T\ge13$ use $m\le|J|\le A_J$, since the sum of the affine hats
+is at most one on $P_J$ and each has integral one. Finally the stiffness
+is invariant under scaling in dimension two and mass scales by $h^2$.
+\end{proof}
+
+\section{An obstruction at small thresholds}\label{limits}
+
+\begin{proposition}\label{obstruction}
+Fix $0<T\le1/2$ and $\gamma=0.94816$. For $J_n=\{0,\ldots,n-1\}^2$
+and every sufficiently large $n$,
+\[
+ n_-(K_{J_n}-TM_{J_n})>\frac{\gamma T(n+1)^2}{4\pi}.
+\]
+Consequently no area-preserving affine image of $P_{J_n}$ admits
+that many independent Dirichlet trial directions on whose span the
+form is nonpositive at energy $\gamma T$.
+\end{proposition}
+
+\begin{proof}
+The last assertion follows from containment in the corresponding
+parallelogram of area $(n+1)^2$. For completeness, dilate any plane
+parallelogram $V$ by an integer $m$ and tile it by $m^2$ copies.
+Dirichlet restriction gives $m^2N^\le_V(E)\le N^\le_V(m^2 E)$.
+Divide by $m^2$ and use Weyl asymptotics on this fixed polygon.
+This proves $N^\le_V(E)\le E|V|/(4\pi)$ separately for each shape,
+so the affine maps may depend on $n$.
+
+For the first assertion put $\alpha=1+T/12$, $\beta=1+T/4$,
+$A=\alpha I+(T/12)dd^\top$ and $L(r)=2-2\cos r$.
+By \eqref{stencil}, the symbol of the shifted pencil equals $q(p)-T$,
+where
+\[
+ q(p)=\alpha\bigl(L(p_1)+L(p_2)\bigr)+(T/12)L(p_1+p_2).
+\]
+Use the torus of side $n+1$, deleting one row and one column to obtain
+the principal pencil on $J_n$. The deleted dimension is $2n+1$.
+Thus a Jordan measurable region in $[-\pi,\pi]^2$ with $q<T$ gives a
+lower bound for the limit inferior of the count divided by $(n+1)^2$,
+equal to the area of that region divided by $4\pi^2$, by Fourier
+diagonalization, interlacing and Riemann sums.
+
+For $|p|\le1$ the alternating cosine series gives
+$L(p_i)\le p_i^2-29p_i^4/360$. Use $L(p_1+p_2)\le(p_1+p_2)^2$
+and put $p=\sqrt{s}\,A^{-1/2}\omega$ with $|\omega|=1$. Then
+\[
+ q(p)\le s-H(\omega)s^2,\qquad
+ H(\omega)=\frac{29\alpha}{360}\sum_{i=1}^2
+                     ((A^{-1/2}\omega)_i)^4 .
+\]
+The region $0\le s<T+H(\omega)T^2$ lies in $|p|\le1$ since
+$\|A^{-1/2}\|\le1$ and $H<1/10$. It has $q<T$, by separating
+$s<T$ and $s\ge T$. Its area is
+$\pi T(1+T\overline H)/\sqrt{\alpha\beta}$ with $\overline H$
+the circular mean. The identity
+$\operatorname{mean}_\omega(v\cdot\omega)^4=3|v|^4/8$ gives
+\[
+ \overline H=\frac{29}{480}\,\frac{(1+\alpha/\beta)^2}{4\alpha}
+ \ge\frac{4901}{91125}>\frac{53}{1000}
+\]
+by monotonicity down to $T=1/2$.
+Finally $(1+53T/1000)^2-\gamma^2\alpha\beta$ is concave and positive
+at $0$ and $1/2$. The area therefore exceeds $\pi\gamma T$, which
+proves the strict asymptotic comparison and the claim.
+\end{proof}
+
+This only rules out recovering the fixed factor by the indicated
+continuum transfer. The strict surplus in Proposition~\ref{obstruction}
+is relative to the reduced energy. In particular, the filled square
+test supplies no counterexample at $T$.
+
+\section{Block moves on the two boxes}
+
+The following is the return to \id. It uses unit mesh. All comparisons
+in this section are exact for the conforming spaces. They test the
+strict count $\nu_T(J)=n_-(K_J-TM_J)$ and the independently reoptimized
+quantity
+\[
+   r(J)=\max_{1\le j\le |J|}\frac{4\pi j}{A_J\rho_j(J)} .
+\]
+A strict violation in a mask would imply a continuum violation by
+conforming min--max. A value $r(J)<1$ gives no lower bound for
+$\lambda_j(P_J)$.
+
+Write $L_{xy}=\{(x,y),(x+1,y),(x+1,y+1)\}$ in this section and use
+\begin{gather*}
+ S=L_{11},\qquad R=\{(5-x,5-y):(x,y)\in S\},\\
+ B=L_{31},\quad C=L_{55},\quad D=L_{43},\quad F=L_{13},\quad
+ H=L_{83},\quad P=L_{32}.
+\end{gather*}
+A mask name begins with $6$ or $8$ for $J_6$ or $J_8$. Each appended
+letter deletes that triangle's vertices, except $+H$, which inserts
+the indicated exterior vertices. All other nodal values are zero.
+Triangle areas include all incident stars beyond the displayed boxes.
+
+For a second deletion $X$, take the four counts in the order
+$J$, $J\setminus S$, $J\setminus X$, $J\setminus(S\cup X)$,
+where $J$ is the specified box. The defect of the loss for the
+union relative to the sum of losses is the sum of the middle two
+counts minus the sum of the outer two.
+The following rows group thresholds with identical results.
+\[
+\begin{array}{ccrcr}
+ n&X&100T&\text{four counts}&\text{defect}\\\midrule
+ 6&R&50&(1,0,0,0)&-1\\
+ 6&R&70&(1,1,1,0)& 1\\
+ 8&B,C,D,F&26&(1,0,0,0)&-1\\
+ 8&B,C,D,F&36,32,43,38\text{ resp.}&(1,1,1,0)&1\\
+ 8&C&131&(4,4,4,2)&2\\
+ 8&B,C,F&138,138,140\text{ resp.}&(6,4,4,4)&-2
+\end{array}
+\]
+For these pairs the savings are additive, $1/2$ per triangle.
+At $T=1.31$ the two separated deletions $S,C$ together lose two
+states even though neither loses any alone. At $T=1.38$ either alone
+already loses both. The change of $4\pi\nu_T-TA$ for the union differs
+from the sum of the changes by $-4\pi$ times the tabulated defect.
+
+Starting at $8SC$, reinserting $C$ gives $8S$. At the same two
+thresholds the counts change from $(2,4)$ to $(4,4)$ at an area cost
+of $1/2$. Inserting $H$ instead costs $5$ and leaves $(2,4)$.
+Deleting $B$ from $8SC$ saves another $1/2$ with counts $(2,4)$.
+Deleting the adjacent $P$ next saves $2$ more and leaves $(2,3)$.
+These examples include the simultaneous change from $8S$ to $8SC+H$
+and the overlapping cluster $B\cup P$. The last area saving accounts
+for the additional triangles exposed.
+
+For each mask the following table gives $t_J$, the unique maximizing
+rank $k$ and an integer $s$ with $s<10^4 r(J)<s+1$.
+\[
+\begin{array}{lrrr@{\qquad}lrrr}
+ J&t_J&k&s&J&t_J&k&s\\\midrule
+ 6&96&3&6839&8&160&3&7137\\
+ 6S&95&10&5397&8S&159&7&5963\\
+ 6R&95&10&5397&8B&159&6&5876\\
+ 6SR&94&9&5209&8SB&158&18&5558\\
+ 8C&159&7&5963&8SC&158&15&5715\\
+ 8D&159&12&6009&8SD&158&11&5644\\
+ 8F&159&6&6023&8SF&158&12&5620\\
+ 8SC+H&168&16&5683&8SCB&157&14&5498\\
+ 8SCBP&153&14&5327&&&&
+\end{array}
+\]
+In particular the fixed-energy gain from deleting $B$ at $8SC$
+does not improve the reoptimized score. The maximum over these
+seventeen masks occurs at the filled $8$ box. No exhaustiveness
+over either box is claimed.
+
+\subsection*{Arithmetic}
+The checker \texttt{verify\_blocks.py} builds each pencil anew from the
+specified active nodes in lexicographic order. For $T=p/q$ the matrix
+$12q(K_J-TM_J)$ has diagonal $48q-6p$, axial entries $-12q-p$,
+diagonal-neighbour entries $-p$ along $\pm(1,1)$ and all other
+entries zero. Starting with $\Delta_0=1$, at step $i$ take
+$\Delta_i=A_{ii}$ in the current matrix and replace the upper
+triangle of the trailing block by
+\[
+      A_{jk}\longleftarrow
+      (\Delta_iA_{jk}-A_{ij}A_{ik})/\Delta_{i-1},\quad i<j\le k .
+\]
+Inductively the current block is the ordinary Schur complement
+multiplied by $\Delta_{i-1}$. Thus the sign of $\Delta_i/\Delta_{i-1}$
+counts the sign of the corresponding pivot in a symmetric congruence.
+The checker verifies exact division and nonzero pivots throughout,
+so all tested rational thresholds are regular.
+
+Set $\pi_-=3.1415926$, $\pi_+=3.1415927$, enclosing $\pi$ by eight
+and nine terms of the alternating arctangent series in Machin's
+formula. The lower bound on the score follows from
+$\nu_{80000\pi_- k/(t_Js)}(J)\ge k$.
+For an upper bound at rank $j$ the checker uses
+\[
+ T_j=\frac{80000\pi_+j}{t_J s_j},\qquad
+ s_k=s+1,\qquad s_j=s\quad(j\ne k).
+\]
+It verifies $\nu_{T_j}(J)<j$. A count $b<j$ on either side of $k$
+also covers every rank $i\in(b,j]$ on that side since $T_i\le T_j$.
+Descending in this way treats all ranks. This proves uniqueness even
+in the presence of a priori possible ties. It uses all lower modes and
+the full mass form.
+
+\section{Scope, literature and reproduction}
+
+The finite mask equivalence in \cite[\S1]{masks} uses arbitrarily
+small $T$. Indeed if a bounded open set violates P\'olya strictly,
+choose an energy $E$ strictly between the offending eigenvalue at rank
+$k$ and $4\pi k/|\Omega|$. Approximate its first $k$ eigenfunctions
+in $H^1_0$ by compactly supported smooth functions, preserving strict
+negativity at $E$ by continuity of their finite Gram matrices.
+Interpolate them on a sufficiently fine mesh. The interpolants converge
+in $H^1$ by Taylor's theorem on the two reference triangle shapes,
+and the incident stars lie inside $\Omega$ by compactness of the
+supports. Thus a strict violation gives masks with $T=h^2E\downarrow0$.
+In the opposite direction, any strictly violating mask gives smooth
+compactly supported trials with a strict margin by the same density
+argument. A regular positive superlevel of a smooth compactly supported
+cutoff equal to one on their supports gives a smoothly bounded open set
+inside $P_J$ with the violation. Theorem~\ref{high} therefore leaves
+a range of thresholds equivalent in difficulty to the original problem.
+
+A literature search on 15 December 2026 for discrete Weyl estimates and
+P\'olya bounds for finite elements led to Xu, Zhang and Zikatanov
+\cite[Theorem~4.4, (27)--(28)]{xzz}. They state comparability of discrete
+and continuous eigenvalues for conforming finite element spaces on a
+quasi-uniform mesh, with growth bounds of order $k^{2/d}$. The lower
+comparison in (27) is the usual min--max direction. This paper is
+context only. We need an explicit coefficient for every principal
+restriction, with the area of its actual support. No priority claim
+is inferred from the search.
+
+The adjacent directory \nolinkurl{2026-12-15-cubic-mask-lift/} contains
+the two rational checkers and two optional searches. Run from the
+project root with \texttt{PYTHONDONTWRITEBYTECODE=1} and
+\texttt{python3}, followed by the path of the desired script.
+Both checkers use only the Python standard library. The continuum
+input has its own \texttt{verify.py} alongside \cite{multi}.
+
+The optional \texttt{search\_lift.py} proposes rows by minimizing
+$Q_T$ over the coefficients at fixed $D/K$ on the slanted edge of the
+triangle in \eqref{tests}. It then varies the ratio and the metric
+numerically. Neither optimality nor a minimax interchange enters the
+certificate. The optional macOS \texttt{scan\_blocks.py} calls
+\href{../general-routes/2026-11-24-unrestricted-route-tests/grid_masks.py}
+{\texttt{grid\_masks.py}} from the November 24 unrestricted route
+tests to locate candidate maximizing ranks. Both searches are deterministic.
+The initial threshold scan of the $8$ box pairs used $100T=25,\ldots,169$
+to select the regular examples in the first table. No conclusion
+depends on a floating-point decision.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{multi}
+\emph{Multiple translations in a transverse Dirichlet estimate},
+\nolinkurl{research/all-domains/2026-12-15-multiple-translations.tex}.
+\bibitem{masks}
+\emph{Finite masks and the low-energy spectral edge for planar Dirichlet P\'olya},
+\nolinkurl{research/almost-polya/2026-11-24-finite-masks-and-lattice-edge.tex}.
+\bibitem{xzz}
+J.~Xu, H.~Zhang and L.~Zikatanov,
+\emph{On the Weyl's law for discretized elliptic operators},
+\url{https://arxiv.org/pdf/1705.07803}, Theorem~4.4.
+\end{thebibliography}
+
+\section*{Status and open questions}
+\begin{description}
+\item[Question.] \id. Theorem~\ref{high} excludes
+a strict affine Ritz witness for $T\ge41/25$ on every unit mask.
+Proposition~\ref{obstruction} limits the method.
+\item[Status.] Computer-assisted mask inequality using \eqref{input}.
+Analytic obstruction and exact finite examples. Sharp continuum
+P\'olya remains open.
+\item[Hypotheses.]
+Full triangle support on the southwest--northeast grid, consistent
+mass, all multiplicities. Inclusive count in the theorem and strict
+count in the block tests.
+\item[Inputs.]
+Route 3 handoff and linked mask calculations, the project strategy
+and obstruction register, \cite{masks,multi}. Only \eqref{input}
+enters the proof from the other research runs.
+\item[Conclusion.]
+The cubic interpolation recovers the factor needed at $T\ge41/25$.
+A bound uniform as $T\downarrow0$ is missing.
+\item[Obstructions.]
+A fixed reduction to $\gamma T$ on an area-preserving affine image
+fails for large filled boxes when $T\le1/2$. Pair losses have both
+signs of the submodularity defect, even with additive savings.
+\item[Code and data.]
+\nolinkurl{2026-12-15-cubic-mask-lift.tex} and the four Python files
+in its same-named directory under \nolinkurl{research/counterexample-searches/}.
+\item[Numerical evidence.]
+Searches located the rows and ranks. The block and interpolation
+tables use rational certificates. No continuum domain is excluded by
+a low Ritz score.
+\item[Checks and limitations.]
+All 36 Bernstein signs and 431 integer pencils passed, as did
+the scalar checker for \eqref{input}. A fresh audit assuming
+\eqref{input} found no gap in the interpolation, the obstruction or
+the block calculations and replayed both mask checkers.
+No formal proof or exhaustive mask search was performed.
+\item[Next step.]
+At small $T$ estimate the deficit relative to the free affine lattice
+count on a large box after a block deletion. Any use of the fixed
+factor $\gamma$ must also account for the excess in
+Proposition~\ref{obstruction}.
+\end{description}
+\end{document}

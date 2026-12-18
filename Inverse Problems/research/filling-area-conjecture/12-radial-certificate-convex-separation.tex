@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\AlgArea}{\operatorname{AlgArea}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\Rinv}{R_{\mathrm{inv}}}
+
+\title{Radial Certificates as a Convex-Separation Problem}
+\author{}
+\date{July 2026}
+\hypersetup{
+  pdftitle={Radial Certificates as a Convex-Separation Problem},
+  pdfauthor={},
+  pdfsubject={Finite-dimensional separation criteria for radial Abel forms}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The radial Abel calculus supplies exact finite-rank closed forms with
+deterministic global actions.  This note turns the search for a pointwise
+upper bound into a finite-dimensional convex-separation problem for any
+fixed family of radial weights.  A counterexample would force its normalized
+global action matrix into the closed convex hull of its realizable local jet
+matrices; a strict separating matrix would rule it out.  Carath\'eodory's
+theorem reduces a proved relaxed obstruction to sparse mixtures, and exact
+gradient identities constrain jets at saturated distance inequalities.
+The reformulation is rigorous, but constructing a separator valid on all
+realizable jets remains open.  A separator checked only on sampled jets is
+not a geometric certificate.
+\end{abstract}
+
+\tableofcontents
+
+\section{Imported radial forms and the certificate target}
+
+Let \(C=\mathbb R/2\pi\mathbb Z\), and let \(M\) be an exactly normalized
+oriented filling with one boundary component parametrized by
+\(\iota:C\to\partial M\).  Put
+\[
+ u_\alpha(p)=d_M(p,\iota(\alpha)).
+\]
+At a regular point \(p\), choose an oriented orthonormal frame and write
+\[
+ q_p(\alpha)=du_\alpha(e_1)+i\,du_\alpha(e_2).
+\]
+Regular points form a full-area measurable subset of \(M\).
+
+The radial functional calculus is used here as an established input.  For
+globally \(C^1\) functions with bounded derivative
+\(\Phi_1,\ldots,\Phi_m:[0,\infty)\to\mathbb R\) and \(0<r<1\), it supplies
+polarized closed two-forms
+\(\Omega_{\Phi_i,\Phi_j,r}\).  With
+\[
+ c_n(\Phi_i)=\frac2\pi\int_0^\pi\Phi_i(t)\cos(nt)\dd t,
+ \qquad
+ c_n=(c_n(\Phi_1),\ldots,c_n(\Phi_m))^{\mathsf T},
+\]
+and a real symmetric matrix \(A=(a_{ij})\), put
+\[
+ \Omega_{A,r}
+ =\sum_{i,j=1}^m a_{ij}\Omega_{\Phi_i,\Phi_j,r}.
+\]
+The exact global action is
+\begin{equation}\label{eq:global-action}
+ \int_M\Omega_{A,r}
+ =\pi\sum_{n\geq1}n^2r^{2n}c_n^{\mathsf T}A c_n.
+\end{equation}
+The analytic construction, its cancellation-aware kernel, and its
+fixed-\(r\) convergence estimates belong to the radial-calculus note and are
+not repeated here.
+
+Let
+\[
+ \varepsilon_0
+ =2\pi-\frac{14\zeta(3)}{\pi}.
+\]
+For \(\rho>0\), let \(\mathcal J_\rho^{\mathrm{real}}\) be the class of
+regular local distance-profile jets actually realizable by exactly
+normalized Riemannian fillings with a product boundary collar and satisfying
+\(\Rinv\geq\rho\).  Realizability is part of the definition.
+
+\begin{problem}[Finite-rank radial certificate]\label{prob:certificate}
+Given \(\delta\in(0,\varepsilon_0]\), put
+\[
+ A_\delta=2\pi-\delta,
+ \qquad
+ \rho_\delta=\frac12\sqrt{\pi\delta}.
+\]
+Find \(r\in(0,1)\), globally \(C^1\) functions with bounded derivative
+\(\Phi_1,\ldots,\Phi_m\), a real symmetric matrix \(A\), and \(C>0\) such
+that
+\begin{equation}\label{eq:point-certificate}
+ \Omega_{A,r}(e_1,e_2)\leq C
+ \quad\text{on every jet in }\mathcal J_{\rho_\delta}^{\mathrm{real}},
+\end{equation}
+whereas
+\begin{equation}\label{eq:action-certificate}
+ \pi\sum_{n\geq1}n^2r^{2n}c_n^{\mathsf T}A c_n
+ >C A_\delta.
+\end{equation}
+\end{problem}
+
+\begin{proposition}[A certificate closes the conjecture]
+\label{prop:certificate-closes}
+If Problem~\ref{prob:certificate} can be solved for every
+\(\delta\in(0,\varepsilon_0]\), then the filling area conjecture holds.
+\end{proposition}
+
+\begin{proof}
+The universal Fourier bound forces every counterexample deficit into
+\((0,\varepsilon_0]\).  A least-genus counterexample of deficit \(\delta\)
+has \(\Rinv\geq\rho_\delta\) at almost every regular point.  Integrating
+\eqref{eq:point-certificate} and using \eqref{eq:global-action} gives
+\[
+ \pi\sum_{n\geq1}n^2r^{2n}c_n^{\mathsf T}A c_n
+ \leq C\Area(M)=C A_\delta,
+\]
+contrary to \eqref{eq:action-certificate}.
+\end{proof}
+
+\section{Local and global action matrices}
+
+Fix \(r\), \(\Phi_1,\ldots,\Phi_m\), and define at every regular point
+\begin{equation}\label{eq:T-matrix}
+ T_r(p)_{ij}
+ =\Omega_{\Phi_i,\Phi_j,r}(e_1,e_2).
+\end{equation}
+Polarization makes \(T_r(p)\) symmetric.  Changing the oriented
+orthonormal frame does not change it.  Define the deterministic symmetric
+matrix
+\begin{equation}\label{eq:G-matrix}
+ (G_r)_{ij}
+ =\pi\sum_{n\geq1}n^2r^{2n}
+ c_n(\Phi_i)c_n(\Phi_j).
+\end{equation}
+The polarized action identity gives
+\begin{equation}\label{eq:matrix-barycenter}
+ G_r=\int_M T_r(p)\dd A(p).
+\end{equation}
+For fixed \(r<1\) and bounded derivatives, \(p\mapsto T_r(p)\) is measurable
+and bounded on the regular set.  Define it arbitrarily on the null
+complement.
+
+Write
+\[
+ \mathcal T_r(\mathcal J_\rho^{\mathrm{real}})
+ =\{T_r(J):J\in\mathcal J_\rho^{\mathrm{real}}\}
+ \subset\Sym_m.
+\]
+It is important to distinguish this exact set from two approximations:
+
+\begin{itemize}
+\item a \emph{certified outer relaxation} is a set
+\(\mathcal K_\rho\subset\Sym_m\) proved to contain
+\(\mathcal T_r(\mathcal J_\rho^{\mathrm{real}})\);
+\item a \emph{finite sample} is merely a collection of tested matrices and
+has no universal containment property.
+\end{itemize}
+
+\begin{proposition}[Barycentric obstruction and strict separation]
+\label{prop:barycentric}
+Suppose a least-genus counterexample has area \(A_0\), and all of its
+regular jets belong to \(\mathcal J_\rho^{\mathrm{real}}\).  Then
+\begin{equation}\label{eq:convex-membership}
+ \frac{G_r}{A_0}
+ \in\overline{\conv}\,
+ \mathcal T_r(\mathcal J_\rho^{\mathrm{real}}).
+\end{equation}
+More generally, \eqref{eq:convex-membership} holds with any certified outer
+relaxation \(\mathcal K_\rho\) in place of the exact set.
+
+Moreover, if \(B\in\Sym_m\) and \(c\in\mathbb R\) satisfy
+\begin{equation}\label{eq:separator}
+ \tr(BT)\leq c\quad(T\in\mathcal K_\rho),
+ \qquad
+ \tr(BG_r)>A_0c,
+\end{equation}
+then no such counterexample exists.  In finite dimensions, a strict
+separator of this kind exists precisely when
+\(G_r/A_0\notin\overline{\conv}(\mathcal K_\rho)\).
+\end{proposition}
+
+\begin{proof}
+Normalize area measure to the probability measure
+\(A_0^{-1}\dd A\).  Equation~\eqref{eq:matrix-barycenter} says that
+\(G_r/A_0\) is the barycenter of its pushforward under \(p\mapsto T_r(p)\).
+Approximating a bounded measurable map by simple maps places that barycenter
+in the closed convex hull of its essential range, proving
+\eqref{eq:convex-membership}.  Containment in an outer relaxation gives the
+second assertion.
+
+If \eqref{eq:separator} holds, integration gives
+\[
+ \tr(BG_r)=\int_M\tr(BT_r(p))\dd A(p)\leq A_0c,
+\]
+a contradiction.  The last statement is the finite-dimensional strict
+separation theorem for a point and a closed convex set.
+\end{proof}
+
+A matrix \(B\) is exactly a coefficient matrix for a finite-rank radial
+form.  Thus Proposition~\ref{prop:barycentric} identifies the dual search as
+a finite-dimensional separation problem, not an unstructured search over
+formulas.
+
+\section{Sparse relaxed obstructions}
+
+\begin{corollary}[Carath\'eodory sparsification]\label{cor:Caratheodory}
+Let \(d=m(m+1)/2\).  Every matrix in
+\(\conv(\mathcal K_\rho)\) is a convex combination of at most \(d+1\)
+matrices from \(\mathcal K_\rho\).  Every matrix in the closed convex hull
+is a limit of such combinations.
+\end{corollary}
+
+\begin{proof}
+This is Carath\'eodory's theorem in the \(d\)-dimensional vector space
+\(\Sym_m\), followed by approximation for the closure.
+\end{proof}
+
+\begin{remark}[What a sparse mixture means]
+If the target is proved to lie in the closed convex hull---equivalently, if
+strict separation is proved impossible---then it can be approximated by
+mixtures of at most \(d+1\) local matrices.  Such a mixture is a concise
+obstruction in the relaxed finite-dimensional problem.  Mere numerical
+failure to find a separator proves neither convex-hull membership nor
+nonseparability.
+\end{remark}
+
+\section{Exact constraints at saturated profile inequalities}
+
+\begin{lemma}[Saturated-gradient constraints]\label{lem:saturation}
+At an interior point where the displayed distance functions are
+differentiable:
+\begin{enumerate}
+\item if
+\(u_\alpha-u_\beta=d_C(\alpha,\beta)\), then
+\(du_\alpha=du_\beta\);
+\item if
+\(u_\alpha+u_{\alpha+\pi}=\pi\), then
+\(du_{\alpha+\pi}=-du_\alpha\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The triangle inequality and exact boundary normalization give the global
+bounds
+\[
+ u_\alpha-u_\beta\leq d_C(\alpha,\beta),
+ \qquad
+ u_\alpha+u_{\alpha+\pi}\geq\pi.
+\]
+In the first case the differentiable function on the left attains a local
+maximum; in the second it attains a local minimum.  Its differential
+therefore vanishes.
+\end{proof}
+
+A certified finite-jet relaxation should impose
+\[
+ |u_\alpha-u_\beta|\leq d_C(\alpha,\beta),
+ \qquad
+ u_\alpha+u_{\alpha+\pi}\geq\pi,
+ \qquad
+ |q_p(\alpha)|=1
+\]
+at interior almost-everywhere jets, together with
+Lemma~\ref{lem:saturation} whenever an equality is saturated.  It must also
+certify the continuous inversion-depth exclusion.  Checking that exclusion
+only on a finite angular mesh is sampled evidence unless an independent
+interval or continuity estimate controls what occurs between mesh points.
+
+Quantitative near-saturation versions of Lemma~\ref{lem:saturation} would
+require semiconcavity or other second-order information and are not supplied
+here.
+
+\section{Limitations of the convex reformulation}
+
+A separator proved on the exact realizable class, or on a certified outer
+relaxation, is a rigorous pointwise certificate.  A finite mixture showing
+membership in a relaxed convex hull proves much less.  It may fail to be
+globally realizable because it ignores
+\begin{enumerate}
+\item compatibility of local jets as \(p\) varies;
+\item cut-locus and minimizing-geodesic incidence relations;
+\item intersection restrictions on geodesic arcs in a surface;
+\item the topology detected by the ribbon order of inverted triples;
+\item exact boundary traces and global Stokes identities beyond the selected
+finite family.
+\end{enumerate}
+Consequently, sampled convex-hull calculations are useful for discovering
+candidate certificates or obstructions, but are not evidence against the
+geometric conjecture without certified containment or a global realization
+theorem.
+
+\end{document}

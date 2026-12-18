@@ -1,0 +1,989 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\title{Can one hear Euclidean area from the planar Steklov spectrum?\\
+Exact one-mode and infinitesimal results}
+\author{}
+\date{3 September 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Let \(\Omega\subset\mathbb{R}^2\) be a bounded planar domain and let
+\(0=\sigma_0<\sigma_1\leq\sigma_2\leq\cdots\) be its Steklov spectrum.  The
+question whether this spectrum determines \(\operatorname{Area}(\Omega)\) is open, even for
+smooth simply connected domains.  Hu--Shi--Tang have now constructed
+noncongruent Steklov-isospectral simply connected, strictly convex planar
+domains with real-analytic boundary \cite{HuShiTang2026}, but their theorem
+does not assert that the paired areas differ.  I do not prove the full area
+conjecture in this note.  Instead I record several exact advances and the
+obstructions that prevent them from closing the problem.
+
+First, for the analytic one-Fourier-mode conformal weights
+\[
+ a(\theta)=c\bigl(1+\varepsilon\cos(k\theta-\phi)\bigr),\qquad k\geq2,
+\]
+I compute the third Steklov zeta invariant \(Z_3\) and prove that the four
+ordinary spectral invariants \((L,Z_1,Z_2,Z_3)\) recover \(k,c,|\varepsilon|\)
+globally.  Hence the Steklov spectrum determines area throughout the
+geometrically realized one-mode class.  This removes the small-invariant
+restriction in the project notes.  I also construct two explicit analytic
+planar domains with the same \((L,Z_1,Z_2)\) but different areas; \(Z_3\)
+separates them exactly.
+
+Second, at the disk I compute the Hessian of normalized area and the quadratic
+parts of all zeta invariants.  The latter form a polynomial moment basis.  It
+follows that two real-analytic isospectral deformations through a disk have
+the same area through second order.  This is an infinitesimal area-audibility
+theorem, not a nonlinear local theorem.
+
+The note \texttt{../rigidity/polygonal-domains.tex} gives the
+polygonal tests, including triangle area ordering and the Green-kernel
+formula for \(\zeta_\Omega(2)\).
+
+The follow-up file
+\texttt{area-cubic-zeta-obstruction.tex} continues the
+disk program to third order.  It proves that even the full scalar
+spectral-zeta germ can miss the cubic area jet, and then shows that the fifth
+double disk cluster separates the explicit scalar-zeta pair.
+\end{abstract}
+
+\tableofcontents
+
+\section{The target, the status, and what is proved here}
+
+For a bounded connected planar domain with sufficiently regular boundary, the
+Steklov problem is
+\begin{equation}\label{eq:steklov}
+ \Delta u=0\quad\text{in }\Omega,
+ \qquad
+ \partial_\nu u=\sigma u\quad\text{on }\partial\Omega.
+\end{equation}
+The spectrum is listed with multiplicity as
+\(
+ 0=\sigma_0<\sigma_1\leq\sigma_2\leq\cdots\uparrow\infty
+\).
+
+\begin{conjecture}[Simply connected planar area audibility]\label{conj:area}
+If two bounded smooth simply connected planar domains have the same ordinary
+Steklov spectrum, then they have the same Euclidean area.
+\end{conjecture}
+
+The conjecture is deliberately weaker than planar Steklov rigidity.  The
+latter is now false: Hu--Shi--Tang construct noncongruent isospectral pairs
+which are simply connected, strictly convex, real analytic, and arbitrarily
+\(C^\infty\)-close to the disk \cite{HuShiTang2026}.  Their result does not
+compare the Euclidean areas of the paired domains, so it does not decide
+Conjecture~\ref{conj:area}.  The earlier expectation that area should fail to
+be a Steklov invariant, recorded in \cite{DrydenEtAl2026}, therefore remains
+an expectation rather than a planar counterexample.  On abstract Riemannian surfaces the corresponding
+statement is false for the strongest possible reason: the full
+Dirichlet-to-Neumann operator is unchanged by an interior conformal change
+whose conformal factor is one on the boundary, while area changes.
+Section~\ref{sec:conformal-obstruction} recalls this obstruction.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth}
+                >{\raggedright\arraybackslash}p{0.70\textwidth}}
+\toprule
+\textsc{Proved here} & A global four-invariant one-mode theorem; an exact
+one-mode area formula; a three-invariant collision with different area; the
+area Hessian at the disk; a polynomial-moment theorem for the quadratic parts
+of all \(Z_m\); second-order area audibility along analytic isospectral disk
+deformations; and an inverse-square Green-kernel formula for conformal
+boundary densities.\\
+\textsc{Cited input} & Spectrality of perimeter and the zeta invariants;
+the weighted-circle reduction; and compactness results used only as context.\\
+\textsc{Not proved} & Conjecture~\ref{conj:area}, even in its stated smooth
+simply connected class.  No assertion below turns equality of a finite list
+of invariants into equality of the full spectrum.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Conformal reduction and the exact area functional}
+\label{sec:conformal}
+
+\subsection{The weighted circle operator}
+
+Assume first that \(\Omega\) is simply connected and smoothly bounded.  Let
+\(f:\mathbb{D}\to\Omega\) be a conformal map extending smoothly to the boundary, and
+put
+\begin{equation}\label{eq:rho-a}
+ \rho(e^{i\theta})=|f'(e^{i\theta})|,
+ \qquad
+ a=\rho^{-1}.
+\end{equation}
+The companion file \texttt{planar-weight-tools.tex} owns the
+conformal covariance, operator-domain, gauge, and reconstruction proofs.  We
+use only their consequence that the Steklov spectrum of \(\Omega\) is the
+spectrum of
+\begin{equation}\label{eq:Trho-Aa}
+ A_a=a^{1/2}|D|a^{1/2}
+ \quad\text{in }L^2(\mathbb{S}^1,d\theta),
+ \qquad D=-i\frac{d}{d\theta}.
+\end{equation}
+
+The perimeter and area are
+\begin{align}
+ L(a)&=\operatorname{Length}(\partial\Omega)
+      =\int_0^{2\pi}\rho(\theta)\,d\theta
+      =\int_0^{2\pi}a(\theta)^{-1}\,d\theta,
+ \label{eq:perimeter}\\
+ \operatorname{Area}(\Omega)&=\int_\mathbb{D} |f'(z)|^2\,dx\,dy.
+ \label{eq:area-dirichlet}
+\end{align}
+The Weyl law makes \(L\) spectral \cite{GPPS2014}.  Formula
+\eqref{eq:area-dirichlet}, by contrast, depends on the holomorphic outer
+factor determined by the entire boundary weight.
+
+\subsection{Outer reconstruction}
+
+Let \(\ell=\log\rho=-\log a\), with Fourier coefficients
+\(
+ \widehat\ell_n=(2\pi)^{-1}\int_0^{2\pi}\ell(\theta)e^{-in\theta}\,d\theta
+\).
+The normalized outer function with boundary modulus \(\rho\) is
+\begin{equation}\label{eq:outer}
+ F_a(z)=
+ \exp\left(\widehat\ell_0+2\sum_{n\geq1}\widehat\ell_n z^n\right)
+ =\exp\left(\frac1{2\pi}\int_0^{2\pi}
+ \frac{e^{it}+z}{e^{it}-z}\,\ell(t)\,dt\right).
+\end{equation}
+Every conformal map with weight \(a\) has
+\(
+ f'(z)=e^{i\gamma}F_a(z)
+\)
+and hence differs only by a Euclidean rotation and translation.  Conversely,
+the primitive of \(F_a\) need not be univalent; univalence is the genuinely
+planar realizability condition.
+
+If
+\begin{equation}\label{eq:F-coeff}
+ F_a(z)=\sum_{n\geq0}b_nz^n,
+\end{equation}
+then Bergman orthogonality gives the exact functional
+\begin{equation}\label{eq:area-coeff}
+ \operatorname{Area}(a)=\pi\sum_{n\geq0}\frac{|b_n|^2}{n+1}.
+\end{equation}
+Therefore Conjecture~\ref{conj:area} in the simply connected smooth class is
+equivalent to the following weaker inverse problem:
+
+\begin{openproblem}[Spectral invariance of the outer Bergman norm]
+If two positive geometric weights \(a,\widetilde a\) have
+\(\operatorname{Spec}(A_a)=\operatorname{Spec}(A_{\widetilde a})\), must the outer functions in
+\eqref{eq:outer} have equal Bergman norms?
+\end{openproblem}
+
+This formulation is weaker than recovery of \(a\) modulo disk automorphisms,
+but it still has no known general solution.
+
+\subsection{Why the planar hypothesis is indispensable}
+\label{sec:conformal-obstruction}
+
+Let \((M,g)\) be a compact Riemannian surface with boundary and let
+\(\widetilde g=e^{2\omega}g\), where \(\omega|_{\partial M}=0\).  In dimension
+two,
+\(
+ \Delta_{\widetilde g}=e^{-2\omega}\Delta_g
+\), so the harmonic functions are unchanged.  The unit normals satisfy
+\(
+ \widetilde\nu=e^{-\omega}\nu=\nu
+\)
+on the boundary.  Hence
+\begin{equation}\label{eq:full-dtn-conformal}
+ \Lambda_{\widetilde g}=\Lambda_g,
+ \qquad
+ \operatorname{Area}(M,\widetilde g)=\int_Me^{2\omega}\,dA_g,
+\end{equation}
+which can be varied.  Thus neither the ordinary Steklov spectrum nor the full
+static Dirichlet-to-Neumann operator determines area for abstract surfaces.
+Any planar proof must use the flatness and global univalence encoded in
+\eqref{eq:outer}; heat invariants alone cannot overcome
+\eqref{eq:full-dtn-conformal}.
+
+\section{Zeta invariants used for area}
+\label{sec:zeta}
+
+For a real smooth weight \(a\) and \(m\geq1\), define
+\begin{equation}\label{eq:Zm}
+ Z_m(a)=\operatorname{Tr}\bigl((a\Lambda)^{2m}-(aD)^{2m}\bigr).
+\end{equation}
+For positive \(a\), every \(Z_m(a)\) is determined by the ordinary Steklov
+spectrum \cite{MalkovichSharafutdinov2015,JollivetSharafutdinov2018}.
+We use the Fourier convention
+\begin{equation}\label{eq:fourier-a}
+ \widehat a_j=\frac1{2\pi}\int_0^{2\pi}a(\theta)e^{-ij\theta}\,d\theta.
+\end{equation}
+
+The companion document
+\texttt{../spectral-fibers/finite-fourier-models.tex} is the sole owner
+of the ordered finite-path formula and its proof.  Here it is used only to
+evaluate the one-mode family and the corresponding area invariants.
+
+For \(m=1\), this gives the classical formula
+\begin{equation}\label{eq:Z1-general}
+ Z_1(a)=\frac23\sum_{j\geq2}(j^3-j)|\widehat a_j|^2.
+\end{equation}
+Modes zero and one are absent because they are precisely the infinitesimal
+scale and disk automorphism directions.
+
+\section{A global one-mode area theorem}
+\label{sec:one-mode}
+
+Consider the union over all integers \(k\geq2\) of the positive weights
+\begin{equation}\label{eq:one-mode}
+ a(\theta)=c\bigl(1+\varepsilon\cos(k\theta-\phi)\bigr),
+ \qquad c>0,
+ \qquad 0\leq|\varepsilon|<1.
+\end{equation}
+The case \(\varepsilon=0\) is the constant disk weight and does not remember \(k\).
+
+\subsection{The first three zeta invariants}
+
+\begin{proposition}[Exact formulas]\label{prop:one-mode-invariants}
+For \eqref{eq:one-mode},
+\begin{align}
+ L&=\frac{2\pi}{c\sqrt{1-\varepsilon^2}},
+ \label{eq:one-L}\\
+ Z_1&=\frac{c^2}{6}k(k^2-1)\varepsilon^2,
+ \label{eq:one-Z1}\\
+ Z_2&=\frac{c^4}{30}k(k^2-1)
+ \left(2(3k^2-2)\varepsilon^2+(4k^2-1)\varepsilon^4\right),
+ \label{eq:one-Z2}\\
+ Z_3&=c^6k(k^2-1)\left[
+ \frac{23k^4-47k^2+30}{140}\varepsilon^2
+ +\frac{353k^4-417k^2+80}{280}\varepsilon^4
+ +\frac{237k^4-183k^2+20}{840}\varepsilon^6
+ \right].
+ \label{eq:one-Z3}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The perimeter integral is standard.  The nonzero Fourier coefficients are
+\(
+ \widehat a_0=c
+\)
+and
+\(
+ |\widehat a_{\pm k}|=c|\varepsilon|/2
+\), so \eqref{eq:one-Z1} follows from \eqref{eq:Z1-general}.  For \(Z_2\) and
+\(Z_3\), the ordered formula proved in the finite-Fourier companion reduces
+the calculation to the following finite path tables.  ``Total coefficient''
+is the sum over all distinct permutations of the displayed multiset.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+\(m\) and path multiset & Number & Total coefficient\\
+\midrule
+\(m=2:\ \{k,-k,0,0\}\) & 12 &
+\(\displaystyle \frac4{15}k(k^2-1)(3k^2-2)\)\\[3pt]
+\(m=2:\ \{k,k,-k,-k\}\) & 6 &
+\(\displaystyle \frac8{15}k(k^2-1)(4k^2-1)\)\\[3pt]
+\midrule
+\(m=3:\ \{k,-k,0,0,0,0\}\) & 30 &
+\(\displaystyle \frac{k(k^2-1)(23k^4-47k^2+30)}{35}\)\\[3pt]
+\(m=3:\ \{k,k,-k,-k,0,0\}\) & 90 &
+\(\displaystyle \frac{2k(k^2-1)(353k^4-417k^2+80)}{35}\)\\[3pt]
+\(m=3:\ \{k,k,k,-k,-k,-k\}\) & 20 &
+\(\displaystyle \frac{8k(k^2-1)(237k^4-183k^2+20)}{105}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry is obtained by splitting the defining finite coefficient sum at
+its integer prefix roots and applying the power-sum formulas.  Multiplying by
+\(c^2(c|\varepsilon|/2)^2\), \((c|\varepsilon|/2)^4\), and so on gives
+\eqref{eq:one-Z2}--\eqref{eq:one-Z3}.  Appendix~\ref{app:audit} records
+independent exact checks.
+\end{proof}
+
+\subsection{Four invariants recover the frequency globally}
+
+Define
+\begin{equation}\label{eq:TUV}
+ T=\frac{3L^2Z_1}{2\pi^2},
+ \qquad
+ U=\frac{30L^4Z_2}{16\pi^4},
+ \qquad
+ V=\left(\frac{L}{2\pi}\right)^6Z_3,
+\end{equation}
+and put \(K_k=k(k^2-1)\).  Eliminating \(c\) and \(\varepsilon\) gives
+\begin{equation}\label{eq:eps-c-from-T}
+ \varepsilon^2=\frac{T}{K_k+T},
+ \qquad
+ c=\frac{2\pi}{L}\sqrt{1+\frac{T}{K_k}},
+\end{equation}
+while
+\begin{align}
+ U_k(T)&=2(3k^2-2)T
+ +5\frac{2k^2-1}{k(k^2-1)}T^2,
+ \label{eq:Uk}\\
+ V_k(T)&=\frac{23k^4-47k^2+30}{140}T
+ +\frac{89k^4-121k^2+40}{56k(k^2-1)}T^2\notag\\
+ &\hspace{2.8cm}
+ +\frac{717k^4-858k^2+220}{420k^2(k^2-1)^2}T^3.
+ \label{eq:Vk}
+\end{align}
+
+\begin{theorem}[Global four-invariant one-mode recovery]
+\label{thm:global-one-mode}
+On the union of the nonconstant one-mode weights \eqref{eq:one-mode} over all
+integers \(k\geq2\), the four spectral invariants
+\((L,Z_1,Z_2,Z_3)\) determine \(k,c,|\varepsilon|\).  The phase \(\phi\) and the sign
+of \(\varepsilon\) are rotations of the circle.  Consequently the ordinary Steklov
+spectrum is injective on this union modulo rotations.
+\end{theorem}
+
+\begin{proof}
+The invariants determine \(T,U,V\).  Suppose two candidates have frequencies
+\(2\leq k<\ell\).  If \(U_k(T)=U_\ell(T)\) with \(T>0\), direct solution of
+the resulting linear equation in \(T\) gives
+\begin{equation}\label{eq:Tkl}
+ T=T_{k,\ell}:=
+ \frac{6k\ell(k^2-1)(\ell^2-1)(k+\ell)}
+ {5D_{k,\ell}},
+ \qquad
+ D_{k,\ell}=2k^2\ell^2-k^2+k\ell-\ell^2+1.
+\end{equation}
+Here
+\(
+ D_{k,\ell}=(2k^2-1)\ell^2+k(\ell-k)+1>0
+\).
+At this unique positive crossing, exact factorization gives
+\begin{equation}\label{eq:Vcross}
+ V_\ell(T_{k,\ell})-V_k(T_{k,\ell})
+ =\frac{3k\ell(k^2-1)(\ell^2-1)(k-\ell)(k+\ell)^2}
+ {8750D_{k,\ell}^3}\,P(k,\ell).
+\end{equation}
+Appendix~\ref{app:positive-poly} proves \(P(k,\ell)>0\) for all
+\(2\leq k<\ell\) by the substitution
+\(
+ x=k-2\geq0
+\),
+\(
+ y=\ell-k-1\geq0
+\): the resulting polynomial has strictly positive
+coefficients.  Therefore the right-hand side of \eqref{eq:Vcross} is
+negative.  Two distinct frequencies can never have both equal \(U\) and
+equal \(V\).
+
+It follows that \(k\) is unique.  Formula \eqref{eq:eps-c-from-T} then recovers
+\(c\) and \(|\varepsilon|\).  If \(T=0\), then \(\varepsilon=0\) and \(L\) recovers the
+single constant disk weight; the displayed frequency is redundant.  Finally,
+a change of angular origin changes \(\phi\), and a shift by \(\pi/k\) changes
+the sign of \(\varepsilon\).
+\end{proof}
+
+\begin{remark}
+The project notes proved cross-frequency recovery from \((L,Z_1,Z_2)\) only
+for \(0<T<144/11\), and found a \(k=2,3\) collision at the endpoint.
+Theorem~\ref{thm:global-one-mode} shows that \(Z_3\) removes every
+cross-frequency collision, for every amplitude \(|\varepsilon|<1\).
+\end{remark}
+
+\subsection{Geometric realization and exact area}
+
+Write
+\begin{equation}\label{eq:r-eps}
+ |\varepsilon|=\frac{2r}{1+r^2},
+ \qquad 0\leq r<1,
+ \qquad q=re^{-i\phi}.
+\end{equation}
+Up to a constant phase, the outer derivative is
+\begin{equation}\label{eq:one-outer}
+ f'(z)=\frac{1+r^2}{c}(1+qz^k)^{-2}.
+\end{equation}
+Whenever its primitive is univalent, it realizes the weight as an analytic
+planar domain.  A convenient sufficient condition is
+\begin{equation}\label{eq:safe-univalence}
+ |\varepsilon|<\frac{2\sqrt2}{3}
+ \quad\Longleftrightarrow\quad
+ r<\frac1{\sqrt2}.
+\end{equation}
+Indeed, \(|\arg(1+qz^k)|<\pi/4\) in \(\mathbb{D}\), so
+\(\operatorname{Re}f'(z)>0\); the segment-average proof of the
+Noshiro--Warschawski criterion makes \(f\) univalent.
+
+\begin{proposition}[Exact one-mode area functional]\label{prop:one-area}
+For every geometrically realized one-mode weight,
+\begin{align}
+ \operatorname{Area}(\Omega)
+ &=\frac{\pi(1+r^2)^2}{c^2}
+ \sum_{m=0}^{\infty}\frac{(m+1)^2r^{2m}}{km+1}
+ \label{eq:area-series}\\
+ &=\frac{\pi(1+r^2)^2}{c^2}
+ \int_0^1\frac{1+r^2t^k}{(1-r^2t^k)^3}\,dt.
+ \label{eq:area-integral}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Expanding \eqref{eq:one-outer},
+\[
+ f'(z)=\frac{1+r^2}{c}
+ \sum_{m\geq0}(-1)^m(m+1)q^mz^{km}.
+\]
+Formula \eqref{eq:area-coeff} gives \eqref{eq:area-series}.  Integrating
+\(
+ t^{km}
+\)
+and using
+\(
+ (1+y)/(1-y)^3=\sum_{m\geq0}(m+1)^2y^m
+\)
+gives \eqref{eq:area-integral}.
+\end{proof}
+
+\begin{corollary}[Area audibility in the realized one-mode class]
+\label{cor:one-area}
+Among analytic simply connected planar domains whose conformal weights belong
+to the geometrically realized union \eqref{eq:one-mode}, equality of the
+ordinary Steklov spectrum implies Euclidean congruence and hence equal area.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:global-one-mode} makes the two weights equal after a circle
+rotation.  Their outer derivatives then have equal boundary modulus.  The
+quotient of the derivatives and its reciprocal have boundary modulus one, so
+the maximum principle makes the quotient a constant phase.  Integration
+shows that the domains differ by a Euclidean rotation and translation.
+\end{proof}
+
+\subsection{Three low-order invariants do not determine area}
+
+The next construction is useful both as a check and as a warning against
+stopping at \(Z_2\).
+
+\begin{proposition}[An exact \((L,Z_1,Z_2)\)-collision with different area]
+\label{prop:three-collision}
+There are two explicit analytic simply connected planar domains
+\(\Omega_2,\Omega_3\) with one-mode frequencies two and three such that
+\begin{equation}\label{eq:collision-invariants}
+ L=2\pi,
+ \qquad
+ Z_1=\frac{24}{11},
+ \qquad
+ Z_2=\frac{5088}{121}
+\end{equation}
+for both domains, but
+\begin{equation}\label{eq:collision-Z3}
+ Z_3(\Omega_2)=\frac{2322648}{1331},
+ \qquad
+ Z_3(\Omega_3)=\frac{1852632}{1331},
+\end{equation}
+and
+\begin{equation}\label{eq:collision-area}
+ \frac{4\pi\operatorname{Area}(\Omega_2)}{L^2}<\frac56
+ <\frac{22}{25}<
+ \frac{4\pi\operatorname{Area}(\Omega_3)}{L^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set \(T=144/11\).  For \(k=2\) and \(k=3\), respectively, choose
+\begin{equation}\label{eq:collision-parameters}
+ \varepsilon_2^2=\frac{24}{35},
+ \quad c_2^2=\frac{35}{11},
+ \qquad
+ \varepsilon_3^2=\frac6{17},
+ \quad c_3^2=\frac{17}{11}.
+\end{equation}
+These are exactly \eqref{eq:eps-c-from-T} with \(L=2\pi\).  Since both
+amplitudes satisfy \(\varepsilon_k^2<8/9\), formula \eqref{eq:one-outer} produces
+univalent analytic maps by \eqref{eq:safe-univalence}.  Substitution in
+\eqref{eq:one-Z1}--\eqref{eq:one-Z3} gives
+\eqref{eq:collision-invariants}--\eqref{eq:collision-Z3}.
+
+It remains to prove the area separation without decimal approximation.  Put
+\begin{equation}\label{eq:J-sx}
+ J=\frac{4\pi\operatorname{Area}}{L^2},
+ \qquad
+ s=\sqrt{1-\varepsilon^2},
+ \qquad
+ x=r^2=\frac{1-s}{1+s}.
+\end{equation}
+Proposition~\ref{prop:one-area} gives
+\begin{equation}\label{eq:J-series}
+ J=\frac{4s^2}{(1+s)^2}
+ \sum_{m\geq0}\frac{(m+1)^2x^m}{km+1}.
+\end{equation}
+For \(k=2\), use
+\[
+ \frac{(m+1)^2}{2m+1}=\frac m2+\frac34+\frac1{4(2m+1)}
+\]
+and
+\(
+ \sum_{m\geq0}x^m/(2m+1)<1+x/(3(1-x))
+\).
+A direct simplification yields
+\begin{equation}\label{eq:J2-bound}
+ J_2<\frac{11s_2^2+10s_2+3}{6(1+s_2)^2}<\frac56,
+ \qquad s_2^2=\frac{11}{35}<\frac13.
+\end{equation}
+For \(k=3\), retaining only the \(m=0,1\) terms gives
+\begin{equation}\label{eq:J3-bound}
+ J_3>\frac{8s_3^2}{(1+s_3)^3}>\frac{22}{25},
+ \qquad s_3^2=\frac{11}{17}.
+\end{equation}
+The last inequality is equivalent, after using \(s_3^2=11/17\), to
+\(
+ s_3<25/31
+\), which follows from
+\[
+ \left(\frac{25}{31}\right)^2-\frac{11}{17}
+ =\frac{54}{16337}>0.
+\]
+This proves \eqref{eq:collision-area}.
+\end{proof}
+
+\begin{warning}
+Proposition~\ref{prop:three-collision} does not produce isospectral domains.
+It proves that three natural ordinary spectral invariants are insufficient to
+recover area, while the fourth invariant separates the pair.  Any argument
+using only perimeter, \(Z_1\), and \(Z_2\) must therefore fail globally even
+inside a very rigid analytic family.
+\end{warning}
+
+\section{Second-order area audibility at the disk}
+\label{sec:disk-hessian}
+
+The companion \texttt{../spectral-fibers/linearized-map.tex} shows that
+first-order cluster data at the disk
+have a large kernel: anti-periodic perturbations are invisible at first order.
+Area nevertheless has a special Hessian, and all zeta Hessians together
+recover exactly the information it uses.
+
+\subsection{The Hessian of normalized area}
+
+Let \(a_t\) be a \(C^2\) path of positive geometric weights with \(a_0=1\),
+and write
+\begin{equation}\label{eq:log-path}
+ \log a_t=tq+\frac{t^2}{2}r+o(t^2),
+\end{equation}
+where \(q,r\) are real.  Let \(\Omega_t\) be the corresponding normalized
+planar domains and define the scale-invariant isoperimetric ratio
+\begin{equation}\label{eq:J-def}
+ J(t)=\frac{4\pi\operatorname{Area}(\Omega_t)}{L(t)^2}.
+\end{equation}
+
+\begin{theorem}[Area Hessian at the disk]\label{thm:area-hessian}
+With Fourier convention \eqref{eq:fourier-a},
+\begin{equation}\label{eq:J-hessian}
+ J(t)=1-2t^2\sum_{n\geq2}\frac{n-1}{n+1}|\widehat q_n|^2+o(t^2).
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:J-second}
+ J''(0)=-4\sum_{n\geq2}\frac{n-1}{n+1}|\widehat q_n|^2.
+\end{equation}
+The acceleration \(r\) cancels.  Mode zero is scaling, and mode one is the
+disk automorphism gauge.
+\end{theorem}
+
+\begin{proof}
+Let
+\begin{equation}\label{eq:Q-analytic}
+ Q(z)=\widehat q_0+2\sum_{n\geq1}\widehat q_nz^n,
+ \qquad \operatorname{Re}Q(e^{i\theta})=q(\theta),
+\end{equation}
+and define \(R\) similarly from \(r\).  The outer derivative has the
+expansion
+\[
+ f_t'(z)=\exp\left(-tQ(z)-\frac{t^2}{2}R(z)+o(t^2)\right).
+\]
+Consequently,
+\begin{align*}
+ \operatorname{Area}(\Omega_t)
+ &=\pi-2t\int_\mathbb{D}\operatorname{Re}Q
+ +t^2\int_\mathbb{D}\left(2(\operatorname{Re}Q)^2-\operatorname{Re}R\right)
+ +o(t^2),\\
+ L(t)
+ &=2\pi-t\int_\mathbb{S}^1 q
+ +\frac{t^2}{2}\int_\mathbb{S}^1(q^2-r)+o(t^2).
+\end{align*}
+The harmonic mean-value identities cancel every term involving \(r\) in
+\(4\pi\operatorname{Area}/L^2\).  Parseval and Bergman orthogonality give
+\begin{align*}
+ \int_\mathbb{D}(\operatorname{Re}Q)^2
+ &=\pi\widehat q_0^2
+   +2\pi\sum_{n\geq1}\frac{|\widehat q_n|^2}{n+1},\\
+ \int_\mathbb{S}^1 q^2
+ &=2\pi\widehat q_0^2+4\pi\sum_{n\geq1}|\widehat q_n|^2.
+\end{align*}
+Substitution yields \eqref{eq:J-hessian}.
+\end{proof}
+
+\subsection{All zeta Hessians form a moment basis}
+
+Put \(N=2m\).  The coefficient of \(t^2\) in \(Z_m(a_t)\) receives
+contributions only from paths with increments \(+k,-k\) and \(N-2\) zeros.
+
+\begin{theorem}[Quadratic zeta coefficients]\label{thm:zeta-hessian}
+For every \(m\geq1\),
+\begin{equation}\label{eq:Zm-hessian}
+ Z_m(a_t)=t^2\sum_{k\geq2}C_m(k)|\widehat q_k|^2+o(t^2),
+\end{equation}
+where
+\begin{equation}\label{eq:Cmk}
+ C_m(k)=2N
+ \sum_{\substack{1\leq d\leq N-1\\d\ \mathrm{odd}}}
+ \sum_{s=1}^{k-1}s^{N-d}(k-s)^d.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:C-polynomial}
+ C_m(k)=k(k^2-1)P_{m-1}(k^2),
+\end{equation}
+where \(P_{m-1}\) is a polynomial of degree \(m-1\) with positive leading
+coefficient.  In particular,
+\begin{align}
+ C_1(k)&=\frac23k(k^2-1),
+ \label{eq:C1}\\
+ C_2(k)&=\frac4{15}k(k^2-1)(3k^2-2),
+ \label{eq:C2}\\
+ C_3(k)&=\frac1{35}k(k^2-1)(23k^4-47k^2+30).
+ \label{eq:C3}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Fix the cyclic distance \(d\) from the \(+k\) increment to the \(-k\)
+increment.  There are \(N\) rotations.  The prefixes consist of \(d\) copies
+of \(k\) and \(N-d\) copies of zero.  At \(n=-s\),
+\(1\leq s\leq k-1\), the absolute and signed products differ precisely when
+\(d\) is odd, and the difference is
+\(
+ 2s^{N-d}(k-s)^d
+\).  Summing over odd \(d\) and over the \(N\) rotations gives
+\eqref{eq:Cmk}.  Terms involving the acceleration in
+\eqref{eq:log-path} cannot contribute: a path with only one nonzero increment
+cannot close.
+
+For odd positive integers \(p,q\), the Faulhaber polynomial extending
+\[
+ S_{p,q}(k)=\sum_{s=1}^{k-1}s^p(k-s)^q
+\]
+is odd.  Indeed, the polynomial summation identity for a negative upper limit
+and the substitution \(s\mapsto-s\) give
+\(
+ S_{p,q}(-k)=-S_{p,q}(k)
+\).  It vanishes at \(k=0,1,-1\), and hence is divisible by
+\(k(k^2-1)\).  Since its degree is \(p+q+1=2m+1\), the quotient is an even
+polynomial of degree \(2m-2\), hence a polynomial of degree \(m-1\) in
+\(k^2\).  Its leading coefficient is
+\(
+ \int_0^1x^p(1-x)^q\,dx>0
+\).  Summing the odd pairs
+\((p,q)=(N-d,d)\) proves \eqref{eq:C-polynomial}.  The first three explicit
+formulas follow from the elementary power sums.
+\end{proof}
+
+\begin{corollary}[Finite-band recovery]\label{cor:finite-band}
+Fix \(K\geq2\).  On perturbations supported in Fourier frequencies
+\(2,\ldots,K\), the quadratic parts of
+\(Z_1,\ldots,Z_{K-1}\) determine every number
+\(|\widehat q_k|^2\), \(2\leq k\leq K\).
+\end{corollary}
+
+\begin{proof}
+After division by the nonzero diagonal factor \(k(k^2-1)\), the coefficient
+matrix is
+\[
+ \mathcal M_K=\bigl(P_{m-1}(k^2)\bigr)_{
+ \substack{1\leq m\leq K-1\\2\leq k\leq K}}.
+\]
+The polynomials have successive degrees \(0,1,\ldots,K-2\) and nonzero
+leading coefficients.  Evaluation at the distinct nodes
+\(2^2,3^2,\ldots,K^2\) is therefore a Vandermonde matrix up to invertible
+triangular changes of basis.
+\end{proof}
+
+\begin{corollary}[Analytic recovery of the quadratic power spectrum]
+\label{cor:analytic-power}
+If \(q\) and \(\widetilde q\) are real analytic and
+\begin{equation}\label{eq:equal-zeta-hessians}
+ \sum_{k\geq2}C_m(k)|\widehat q_k|^2
+ =\sum_{k\geq2}C_m(k)|\widehat{\widetilde q}_k|^2
+ \quad\text{for every }m\geq1,
+\end{equation}
+then
+\begin{equation}\label{eq:equal-power}
+ |\widehat q_k|=|\widehat{\widetilde q}_k|
+ \quad(k\geq2).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Because the polynomials \(P_j\) have strictly increasing degrees, they span
+all polynomials.  With
+\(
+ w_k=k(k^2-1)(|\widehat q_k|^2-|\widehat{\widetilde q}_k|^2)
+\), equation \eqref{eq:equal-zeta-hessians} yields
+\(
+ \sum_{k\geq2}w_kk^{2j}=0
+\)
+for every \(j\geq0\).  Real analyticity gives exponential decay.  Hence
+\[
+ H(t)=\sum_{k\geq2}w_k\cosh(kt)
+\]
+is analytic in a strip, and all of its derivatives at zero vanish.  Thus
+\(H\equiv0\).  Uniqueness of Laurent coefficients in
+\(
+ \sum w_k(z^k+z^{-k})
+\)
+then gives \(w_k=0\) for every \(k\).
+\end{proof}
+
+\begin{theorem}[Second-order area audibility along disk deformations]
+\label{thm:second-order-audibility}
+Let \(\Omega_t\) and \(\widetilde\Omega_t\) be \(C^2\) families of smooth
+simply connected planar domains through the same disk.  Choose Riemann maps
+so that the corresponding conformal velocities \(q,\widetilde q\) are real
+analytic.  If
+\begin{equation}\label{eq:path-isospectral}
+ \operatorname{Spec}(\Omega_t)=\operatorname{Spec}(\widetilde\Omega_t)
+ \quad\text{for every sufficiently small }t,
+\end{equation}
+then
+\begin{equation}\label{eq:area-second-agree}
+ \operatorname{Area}(\Omega_t)-\operatorname{Area}(\widetilde\Omega_t)=o(t^2).
+\end{equation}
+For velocities supported in frequencies at most \(K\), it is enough that the
+perimeters and the jets of \(Z_1,\ldots,Z_{K-1}\) agree through order two.
+\end{theorem}
+
+\begin{proof}
+Isospectrality gives equality of perimeter and of every \(Z_m\).  Corollary
+\ref{cor:analytic-power} and Theorem~\ref{thm:area-hessian} show that the two
+normalized area ratios \(J(t)\) have the same quadratic expansion.  Since
+\(
+ \operatorname{Area}=JL^2/(4\pi)
+\)
+and the perimeters agree, \eqref{eq:area-second-agree} follows.  The finite
+band statement uses Corollary~\ref{cor:finite-band}.
+\end{proof}
+
+\begin{remark}[What this does and does not say]
+The theorem proves that area has no independent second-order variation along
+an analytic isospectral relation through the disk.  It does not construct the
+relation, prove that it is trivial, or control cubic and higher terms.  The
+follow-up cubic note shows that a jet-by-jet induction using only scalar zeta
+traces fails at the next order; matrix-valued splitting data inside the
+double disk clusters must also be used.
+\end{remark}
+
+\section{Near-miss identities and precise failed routes}
+\label{sec:near-misses}
+
+The following identities explain why area feels spectrally close while also
+showing exactly what ordinary eigenvalues omit.
+
+\subsection{Area is a derivative of an energy-dependent DtN map}
+
+For \(\lambda\geq0\), let \(u_\lambda\) solve
+\begin{equation}\label{eq:massive}
+ (-\Delta+\lambda)u_\lambda=0\quad\text{in }\Omega,
+ \qquad u_\lambda|_{\partial\Omega}=1,
+\end{equation}
+and let \(\Lambda_\lambda\) be the corresponding Dirichlet-to-Neumann map.
+Integration gives
+\begin{equation}\label{eq:dynamic-area}
+ \langle\Lambda_\lambda1,1\rangle_{L^2(\partial\Omega)}
+ =\lambda\int_\Omega u_\lambda\,dx.
+\end{equation}
+Therefore
+\begin{equation}\label{eq:dynamic-area-derivative}
+ \boxed{\operatorname{Area}(\Omega)=
+ \langle\Lambda_0'1,1\rangle_{L^2(\partial\Omega)}.}
+\end{equation}
+Area is thus a very simple invariant of the \emph{energy-dependent} boundary
+operator.  The ordinary Steklov spectrum supplies only the eigenvalues of
+\(\Lambda_0\); it does not supply \(\Lambda_0'\) or the position of the
+constant function in a moving eigenbasis.
+
+\subsection{Area is a matrix element of the static DtN map}
+
+Let \(z=x+iy\) denote the complex boundary coordinate.  Since \(x,y\) are
+harmonic,
+\begin{equation}\label{eq:coordinate-area}
+ \boxed{2\operatorname{Area}(\Omega)=
+ \langle\Lambda_\Omega z,z\rangle_{L^2(\partial\Omega)}.}
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:coordinate-normal}
+ \|\Lambda_\Omega z\|_{L^2(\partial\Omega)}^2
+ =\int_{\partial\Omega}|\nu_x+i\nu_y|^2\,ds=L.
+\end{equation}
+If \(z=\sum c_j\varphi_j\) in a Steklov eigenbasis, these become
+\begin{equation}\label{eq:coordinate-spectral-expansion}
+ 2\operatorname{Area}=\sum_{j\geq1}\sigma_j|c_j|^2,
+ \qquad
+ L=\sum_{j\geq1}\sigma_j^2|c_j|^2.
+\end{equation}
+The eigenvalues do not determine the coefficients \(|c_j|^2\).  Enhanced
+spectral data such as eigenfunction products or the full boundary operator
+would recover them, but the ordinary spectrum does not.
+
+\subsection{The shape-derivative span criterion}
+
+For a simple normalized Steklov eigenpair and a normal boundary velocity
+\(h\), the Hadamard formula is
+\begin{equation}\label{eq:shape-derivative}
+ \sigma_j'(h)=\int_{\partial\Omega}h
+ \left(|\nabla_\tau u_j|^2-\sigma_j^2u_j^2
+       -\sigma_j\kappa u_j^2\right)ds,
+\end{equation}
+while
+\begin{equation}\label{eq:area-shape}
+ \operatorname{Area}'(h)=\int_{\partial\Omega}h\,ds.
+\end{equation}
+At a multiple eigenvalue, one replaces the scalar density in
+\eqref{eq:shape-derivative} by the full symmetric matrix of polarized
+quadratic densities.  Thus infinitesimal area audibility at a domain would
+follow if the constant function belonged to the closed span of all these
+spectral shape densities.  No such completeness theorem is presently known.
+At the disk, the cluster derivative has a large kernel, but
+Section~\ref{sec:disk-hessian} shows that the second-order zeta data recover
+the area Hessian anyway.
+
+\subsection{Heat, determinant, and compactness do not close the argument}
+
+The leading Steklov asymptotics recover boundary lengths, not area.  This is
+consistent with the interior conformal invariance
+\eqref{eq:full-dtn-conformal}.  The zeta-regularized determinant is powerful
+on annuli because it recovers a conformal modulus \cite{JinWang2026}, but in
+the simply connected case it does not directly supply the outer Bergman norm.
+Finally, compactness of an isospectral family
+\cite{JollivetSharafutdinov2018} gives no uniqueness: a compact fiber may
+contain several isolated domains with different areas.
+
+\section{The remaining proof frontier}
+\label{sec:frontier}
+
+The work above narrows the smooth simply connected problem to two concrete
+programs.  Polygonal tests are owned by the separate polygonal document.
+
+\begin{openproblem}[Nonlinear zeta-to-area reconstruction]
+Prove that the complete sequence \(\{Z_m(a)\}_{m\geq1}\), together with
+\(L(a)\), determines the outer Bergman norm \eqref{eq:area-coeff} on geometric
+weights.  Theorem~\ref{thm:second-order-audibility} proves the quadratic jet
+of this statement at the disk, and Theorem~\ref{thm:global-one-mode} proves
+it exactly on a nontrivial global family.  The follow-up cubic note proves
+that the formal scalar-zeta germ does not determine the cubic area jet at the
+disk, so any global proof of this implication must be genuinely nonlinear
+and cannot proceed by the naive Taylor induction.
+\end{openproblem}
+
+\begin{openproblem}[Counterexample route]
+Construct two positive geometric weights with isospectral operators
+\(A_a\) but unequal outer Bergman norms.  Because univalence is open near the
+constant weight, a sufficiently small nontrivial isospectral construction in
+the weighted-circle problem would likely produce planar domains.  The disk
+zeta Hessians show that such a construction cannot branch from the disk at
+second order without preserving area.
+\end{openproblem}
+
+\noindent
+The positive route is nonlinear reconstruction: the zeta path polynomials are
+phase-sensitive at higher degree, exact on finite Fourier spaces, and already
+recover the full quadratic power spectrum.  The negative route can now start
+from the Hu--Shi--Tang isospectral weight pairs: compute their outer Bergman
+norms and determine whether the two areas agree.  Their theorem does not
+supply this comparison.  A distinct route is still to seek a genuine
+fixed-spectrum manifold of circle weights and test the outer area functional
+along it.
+
+\appendix
+
+\section{The positive polynomial in the one-mode separation theorem}
+\label{app:positive-poly}
+
+The polynomial \(P(k,\ell)\) in \eqref{eq:Vcross} is
+\begin{align*}
+P(k,\ell)={}&6304k^6\ell^4-7996k^6\ell^2+2065k^6
+ +3858k^5\ell^5-2867k^5\ell^3-245k^5\ell\\
+&+6304k^4\ell^6-22767k^4\ell^4+23043k^4\ell^2-5955k^4
+ -2867k^3\ell^5+1681k^3\ell^3+1690k^3\ell\\
+&-7996k^2\ell^6+23043k^2\ell^4-20510k^2\ell^2+5715k^2
+ -245k\ell^5+1690k\ell^3-1445k\ell\\
+&+2065\ell^6-5955\ell^4+5715\ell^2-1825.
+\end{align*}
+Set
+\(
+ x=k-2
+\)
+and
+\(
+ y=\ell-k-1
+\).
+For integers \(2\leq k<\ell\), one has \(x,y\geq0\).  Exact expansion gives
+\begin{equation}\label{eq:Qxy}
+ P(x+2,x+y+3)=\sum_{j=0}^6q_j(x)y^j,
+\end{equation}
+where
+\begin{align*}
+q_0(x)={}&(x+2)^2(x+3)^2
+(16466x^6+246990x^5+1493149x^4+4640240x^3\\
+&\hspace{3.4cm}+7791591x^2+6683080x+2284800),\\
+q_1(x)={}&2(x+2)(x+3)
+(41165x^7+706109x^6+5081477x^5+19846900x^4\\
+&\hspace{3.4cm}+45326218x^3+60361227x^2+43272208x+12846420),\\
+q_2(x)={}&170964x^8+3305052x^7+27541875x^6+129039249x^5
+ +371162047x^4\\
+&\hspace{1.6cm}+669854463x^3+739100674x^2+454693624x+119084304,\\
+q_3(x)={}&189876x^7+3138880x^6+21851271x^5+82843102x^4
+ +184208489x^3\\
+&\hspace{1.6cm}+239434890x^2+167815108x+48742896,\\
+q_4(x)={}&120154x^6+1650258x^5+9230858x^4+26806969x^3
+ +42417755x^2\\
+&\hspace{1.6cm}+34484501x+11203426,\\
+q_5(x)={}&41682x^5+454644x^4+1919029x^3+3889302x^2
+ +3755053x+1377040,\\
+q_6(x)={}&6304x^4+50432x^3+143300x^2+169744x+70945.
+\end{align*}
+Every coefficient is positive, so \(P(k,\ell)>0\) throughout the required
+integer region.  This is the only sign input in
+Theorem~\ref{thm:global-one-mode} that is not visually immediate.
+
+\section{Exact-computation audit}
+\label{app:audit}
+
+All new polynomial identities were checked independently with exact integer
+arithmetic.  The checks were:
+\begin{enumerate}
+ \item enumerate every closed path in \(\{0,k,-k\}^{2m}\) for \(m=2,3\),
+ evaluate its coefficient over the finite interval between prefix roots, and
+ group by path multiset;
+ \item substitute the resulting totals into the ordered path formula and verify
+ \eqref{eq:one-Z2}--\eqref{eq:one-Z3};
+ \item eliminate \(c,\varepsilon\) using \eqref{eq:one-L} and verify
+ \eqref{eq:Uk}--\eqref{eq:Vk};
+ \item solve \(U_k(T)=U_\ell(T)\) exactly, substitute \eqref{eq:Tkl} into
+ \(V_\ell-V_k\), and factor to obtain \eqref{eq:Vcross};
+ \item expand \(P(x+2,x+y+3)\) and verify the coefficient list in
+ \eqref{eq:Qxy};
+ \item substitute \eqref{eq:collision-parameters} and verify all rational
+ values in \eqref{eq:collision-invariants}--\eqref{eq:collision-Z3}.
+\end{enumerate}
+These calculations are finite algebraic checks.  They do not substitute for
+the operator-theoretic cited input that the \(Z_m\) are ordinary spectral
+invariants.
+
+\bibliographystyle{plain}
+\bibliography{../steklov-references}
+
+\end{document}

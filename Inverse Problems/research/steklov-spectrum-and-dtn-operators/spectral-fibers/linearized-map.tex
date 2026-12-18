@@ -1,0 +1,501 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conditional}[theorem]{Conditional statement}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The linearized weighted Steklov map\\
+and the local-isolation obstruction}
+\author{}
+\date{2 August 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+For
+\(
+  A_a=a^{1/2}|D|a^{1/2}
+\)
+on the circle, we compute the complete first variation under
+\(a_t=ae^{tq}\), including multiple eigenvalues.  At a constant disk weight
+the first-order block on
+\(E_n=\operatorname{span}\{e^{in\theta},e^{-in\theta}\}\)
+is explicit.  Its common kernel consists of all real anti-periodic
+perturbations, whereas the disk-automorphism gauge contributes only the first
+harmonics.  Thus infinitely many genuine shape directions are invisible at
+first order at the disk.  A precise conditional infinitesimal-rigidity lemma
+is recorded, together with the two independent reasons that a naive inverse
+function theorem at the disk fails: multiplicity makes the ordered spectral
+map nonsmooth, and its first-order data have an infinite-dimensional
+nongauge kernel.  No local or global rigidity theorem for arbitrary weights
+is claimed.
+\end{abstract}
+
+\section{Scope, spaces, and claim status}
+
+Put
+\[
+  D=-i\frac{d}{d\theta},\qquad
+  \Lambda=|D|,
+  \qquad
+  \Lambda e^{in\theta}=|n|e^{in\theta}.
+\]
+We work in the complex Hilbert space
+\(
+  \mathcal H=L^2(\mathbb{S}^1,d\theta/2\pi)
+\)
+with inner product linear in the second variable, and use the orthonormal
+basis \(e_n(\theta)=e^{in\theta}\).  For a positive real
+\(a\in C^\infty(\mathbb{S}^1)\), set
+\begin{equation}\label{eq:Aa}
+  A_a=M_{a^{1/2}}\Lambda M_{a^{1/2}},
+  \qquad \mathcal D(A_a)=H^1(\mathbb{S}^1).
+\end{equation}
+The operator is nonnegative, self-adjoint, and has compact resolvent.  It is
+unitarily equivalent to the weighted Steklov operator associated with a
+simply connected planar domain when \(a\) is a geometric conformal weight.
+The conformal reduction and gauge action originate in the inverse Steklov
+formulation used in \cite{MalkovichSharafutdinov2015,
+JollivetSharafutdinov2018}.
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.19\textwidth}
+                >{\raggedright\arraybackslash}p{0.71\textwidth}}
+\toprule
+\textsc{Proved here} & The operator derivative, all eigenvalue-block
+formulas, the exact disk kernel, and the disk gauge tangent.\\
+\textsc{Conditional} & Infinitesimal rigidity at a general weight, conditional
+on an explicitly stated completeness/kernel identity.\\
+\textsc{Open} & That kernel identity at a useful nonsymmetric geometric
+weight; a tame inverse theorem; and local or global spectral rigidity in the
+full smooth class.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The zero eigenvalue is kept in the operator but excluded from the rigidity
+test below: its eigenfunction is \(a^{-1/2}\), and the eigenvalue remains
+identically zero for every positive weight.
+
+\section{Exact variation of the operator}
+
+Let \(q\in C^\infty(\mathbb{S}^1;\mathbb{R})\) and
+\begin{equation}\label{eq:path}
+  a_t=ae^{tq}.
+\end{equation}
+Multiplication operators commute, so
+\begin{equation}\label{eq:congruence}
+  A_{a_t}=e^{tM_q/2}A_ae^{tM_q/2}.
+\end{equation}
+All operators in this family have the common domain \(H^1(\mathbb{S}^1)\).  In
+particular, differentiating as an operator \(H^1\to L^2\), or equivalently
+as a quadratic form on \(H^{1/2}\), gives the following exact formula.
+
+\begin{proposition}[First variation of \(A_a\)]
+\label{prop:operator-variation}
+Along \eqref{eq:path},
+\begin{equation}\label{eq:operator-variation}
+  \dot A
+  :=\left.\frac{d}{dt}\right|_{t=0}A_{a_t}
+  =\frac12\bigl(M_qA_a+A_aM_q\bigr).
+\end{equation}
+If instead \(a_t=a+t\dot a+o(t)\), the same formula holds with
+\(q=\dot a/a\).
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{eq:congruence} follows from
+\(a_t^{1/2}=a^{1/2}e^{tq/2}\).  Differentiating its two bounded
+multiplication factors proves \eqref{eq:operator-variation}.  Smooth positive
+multipliers preserve \(H^1(\mathbb{S}^1)\), so there is no domain variation hidden in
+the calculation.
+\end{proof}
+
+\section{Simple and multiple eigenvalues}
+
+The standard perturbation result used here is the finite-multiplicity
+self-adjoint eigenvalue perturbation theorem; see Kato
+\cite[Chapter~II]{Kato1976}.  In the present setting, its first-order matrix
+can also be read directly from Proposition~\ref{prop:operator-variation}.
+
+\begin{proposition}[Simple eigenvalue]
+\label{prop:simple}
+Let \(A_au=\lambda u\), where \(\lambda>0\) is simple and
+\(\|u\|_{L^2}=1\).  For the differentiable eigenvalue branch through
+\(\lambda\),
+\begin{equation}\label{eq:simple-slope}
+  \dot\lambda
+  =\langle u,\dot Au\rangle
+  =\lambda\langle u,M_qu\rangle
+  =\lambda\frac1{2\pi}\int_0^{2\pi}q(\theta)|u(\theta)|^2\,d\theta.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The first equality is the Hellmann--Feynman formula.  Self-adjointness and
+\(A_au=\lambda u\) turn \eqref{eq:operator-variation} into
+\[
+  \langle u,\dot Au\rangle
+  =\frac12\bigl(\lambda\langle u,M_qu\rangle
+    +\lambda\langle u,M_qu\rangle\bigr).
+\]
+\end{proof}
+
+\begin{proposition}[Multiple eigenvalue]
+\label{prop:multiple}
+Let \(\lambda>0\) be an eigenvalue of multiplicity \(d\), let
+\(E_\lambda=\ker(A_a-\lambda)\), and let \(P_\lambda\) be the orthogonal
+projection onto \(E_\lambda\).  The \(d\) first derivatives of the analytic
+eigenvalue branches through \(\lambda\), counted with multiplicity, are the
+eigenvalues of the Hermitian operator
+\begin{equation}\label{eq:block}
+  P_\lambda\dot A P_\lambda
+  =\lambda P_\lambda M_qP_\lambda.
+\end{equation}
+In an orthonormal basis \(u_1,\ldots,u_d\) of \(E_\lambda\), the matrix is
+\begin{equation}\label{eq:block-matrix}
+  \lambda\left(
+    \frac1{2\pi}\int_0^{2\pi}
+       q(\theta)\overline{u_i(\theta)}u_j(\theta)\,d\theta
+  \right)_{i,j=1}^d.
+\end{equation}
+Consequently all branches through \(\lambda\) have zero first derivative if
+and only if
+\begin{equation}\label{eq:block-zero}
+  P_\lambda M_qP_\lambda=0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Self-adjoint degenerate perturbation theory gives the first assertion with
+the compression of \(\dot A\).  If \(u,v\in E_\lambda\), then
+\[
+  \langle u,\dot Av\rangle
+  =\frac12\bigl(\lambda\langle u,M_qv\rangle
+                 +\lambda\langle u,M_qv\rangle\bigr),
+\]
+which is \eqref{eq:block}.  A Hermitian matrix has all eigenvalues zero if
+and only if the matrix itself is zero.
+\end{proof}
+
+\begin{remark}[Basis covariance]
+The individual entries in \eqref{eq:block-matrix} depend on the chosen
+orthonormal basis, but the compressed operator and its eigenvalues do not.
+Discarding the off-diagonal entries at a multiple eigenvalue loses genuine
+first-order spectral information.
+\end{remark}
+
+\section{The exact disk calculation}
+
+Let \(a\equiv c>0\).  Then \(A_c=c\Lambda\), and for every \(n\ge1\),
+\begin{equation}\label{eq:disk-space}
+  \lambda_n=cn,
+  \qquad
+  E_n=\operatorname{span}_{\mathbb{C}}\{e_n,e_{-n}\}.
+\end{equation}
+Use the Fourier convention
+\begin{equation}\label{eq:qhat}
+  \widehat q_j=\frac1{2\pi}\int_0^{2\pi}
+      q(\theta)e^{-ij\theta}\,d\theta.
+\end{equation}
+
+\begin{proposition}[Exact disk block]
+\label{prop:disk-block}
+In the ordered basis \((e_n,e_{-n})\) of \(E_n\),
+\begin{equation}\label{eq:disk-block}
+  P_n\dot AP_n
+  =cn
+  \begin{pmatrix}
+    \widehat q_0&\widehat q_{2n}\\
+    \widehat q_{-2n}&\widehat q_0
+  \end{pmatrix}.
+\end{equation}
+For real \(q\), the two slopes are
+\begin{equation}\label{eq:disk-slopes}
+  cn\bigl(\widehat q_0+|\widehat q_{2n}|\bigr),
+  \qquad
+  cn\bigl(\widehat q_0-|\widehat q_{2n}|\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since
+\(
+ \langle e_j,M_qe_k\rangle=\widehat q_{j-k}
+\), formula \eqref{eq:disk-block} follows from
+Proposition~\ref{prop:multiple}.  Reality gives
+\(\widehat q_{-2n}=\overline{\widehat q_{2n}}\), and diagonalizing the
+resulting \(2\times2\) Hermitian matrix gives \eqref{eq:disk-slopes}.
+\end{proof}
+
+\begin{theorem}[Full first-order kernel at the disk]
+\label{thm:disk-kernel}
+For a real \(q\in C^\infty(\mathbb{S}^1)\), every positive disk eigenvalue is stationary
+to first order, including all multiplicity splittings, if and only if
+\begin{equation}\label{eq:disk-kernel-fourier}
+  \widehat q_0=0,
+  \qquad
+  \widehat q_{2n}=0\quad(n\in\mathbb Z\setminus\{0\}).
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:anti-periodic}
+  q(\theta+\pi)=-q(\theta),
+\end{equation}
+so the kernel consists exactly of the smooth real functions with odd Fourier
+frequencies.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:disk-block}, all blocks vanish exactly when
+\(\widehat q_0=\widehat q_{\pm2n}=0\) for every \(n\ge1\).  These are exactly
+the Fourier conditions for \eqref{eq:anti-periodic}.
+\end{proof}
+
+This kernel is not merely gauge.  We now compute the gauge tangent precisely.
+
+\section{Gauge tangents versus genuine invisible directions}
+
+The disk automorphism action on weights is
+\begin{equation}\label{eq:gauge-action}
+  (\varphi\cdot a)(e^{i\theta})
+  =\frac{a(\varphi(e^{i\theta}))}{|\varphi'(e^{i\theta})|}.
+\end{equation}
+Let \(\varphi_t(e^{i\theta})=e^{i(\theta+t v(\theta)+o(t))}\) be a curve in
+\(\operatorname{Aut}(\mathbb{D})\).  Its boundary vector field satisfies
+\begin{equation}\label{eq:mobius-v}
+  v\in\operatorname{span}_{\mathbb{R}}\{1,\cos\theta,\sin\theta\}.
+\end{equation}
+Conversely these are exactly the infinitesimal boundary vector fields of
+\(\operatorname{Aut}(\mathbb{D})\).
+
+\begin{proposition}[Relative gauge tangent]
+\label{prop:gauge-tangent}
+At a general positive weight \(a\), the relative variation
+\(
+ q=a^{-1}\frac{d}{dt}|_0(\varphi_t\cdot a)
+\)
+is
+\begin{equation}\label{eq:general-gauge-tangent}
+  q=v(\log a)'-v',
+  \qquad
+  v\in\operatorname{span}_{\mathbb{R}}\{1,\cos\theta,\sin\theta\}.
+\end{equation}
+At \(a\equiv c\), the nonzero relative gauge tangent space is
+\begin{equation}\label{eq:disk-gauge}
+  \mathcal G_c
+  =\operatorname{span}_{\mathbb{R}}\{\cos\theta,\sin\theta\}.
+\end{equation}
+The rotation vector field \(v\equiv1\) fixes a constant weight and hence
+contributes the zero tangent.
+\end{proposition}
+
+\begin{proof}
+On the boundary,
+\(
+ |\varphi_t'|=1+t v'+o(t)
+\)
+in angular coordinates, while
+\(
+ a\circ\varphi_t=a+tva'+o(t)
+\).
+Differentiating \eqref{eq:gauge-action} gives
+\(
+ \dot a=va'-av'
+\), which proves \eqref{eq:general-gauge-tangent}.  For constant \(a\), this
+reduces to \(q=-v'\), and \eqref{eq:mobius-v} gives
+\eqref{eq:disk-gauge}.
+\end{proof}
+
+Euclidean translations and rotations of the image domain do not create
+additional weight directions: translations do not change \(f'\), and image
+rotations multiply \(f'\) by a constant phase without changing its modulus.
+Reflection is a discrete gauge and therefore has no infinitesimal tangent.
+
+\begin{corollary}[Infinite-dimensional nongauge obstruction]
+\label{cor:nongauge}
+At a constant disk weight,
+\begin{equation}\label{eq:quotient-kernel}
+  \frac{\{q:P_nM_qP_n=0\ \text{for all }n\ge1\}}
+       {\mathcal G_c}
+\end{equation}
+is infinite-dimensional.  For example, every
+\(
+ \cos((2j+1)\theta)
+\)
+and
+\(
+ \sin((2j+1)\theta)
+\)
+with \(j\ge1\) represents a genuine first-order invisible direction.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:disk-kernel} gives all odd modes, whereas
+Proposition~\ref{prop:gauge-tangent} removes only frequency one.  These are
+actual geometric tangents, not merely formal weight directions: for any real
+smooth (q), let
+\[
+  Q(z)=\widehat q_0+2\sum_{n\ge1}\widehat q_nz^n,
+  \qquad \operatorname{Re}Q(e^{i\theta})=q(\theta).
+\]
+The series defines a holomorphic function smooth on \(\overline{\mathbb{D}}\).  Set
+\[
+  f_t'(z)=c^{-1}e^{-tQ(z)},
+  \qquad
+  f_t(z)=\int_0^zf_t'(\zeta)\,d\zeta.
+\]
+For sufficiently small \(|t|\), one has \(\operatorname{Re}f_t'>0\), so the
+difference-quotient argument on the convex disk makes \(f_t\) univalent.
+Moreover,
+\[
+  |f_t'(e^{i\theta})|^{-1}=ce^{tq(\theta)}.
+\]
+Thus every direction in the displayed quotient is realized by a curve of
+smooth simply connected planar domains; modes of frequency at least three
+are not disk-automorphism tangents.
+\end{proof}
+
+\begin{remark}[First-order invisibility is not isospectrality]
+Corollary~\ref{cor:nongauge} does not construct an isospectral deformation.
+It says only that the first derivative of every eigenvalue cluster vanishes.
+Higher variations can, and generally do, detect a direction that is invisible
+to first order.
+\end{remark}
+
+\section{A correct conditional infinitesimal statement}
+
+For a positive weight \(a\), define its first-order spectral kernel by
+\begin{equation}\label{eq:Ka}
+  \mathcal K_a=
+  \left\{q\in C^\infty(\mathbb{S}^1;\mathbb{R}):
+    P_\lambda M_qP_\lambda=0
+    \text{ for every positive eigenvalue }\lambda\text{ of }A_a
+  \right\}.
+\end{equation}
+Let \(\mathcal G_a\) be the relative gauge tangent space in
+\eqref{eq:general-gauge-tangent}.
+
+\begin{lemma}[Infinitesimal isospectrality]
+\label{lem:infinitesimal-isospectrality}
+Let \(a_t\) be a \(C^1\) curve of positive smooth weights, differentiable in
+a topology strong enough for the preceding form perturbation, and suppose
+\[
+  \operatorname{Spec}(A_{a_t})=\operatorname{Spec}(A_{a_0})
+\]
+with multiplicities for all sufficiently small \(t\).  If
+\(
+ q=\dot a_0/a_0
+\), then \(q\in\mathcal K_{a_0}\).
+\end{lemma}
+
+\begin{proof}
+Fix a positive eigenvalue \(\lambda\) and a small circle containing no other
+point of the common spectrum.  The associated Riesz projection \(P(t)\) is
+differentiable and, because the spectrum is exactly constant with
+multiplicity,
+\[
+  A_{a_t}P(t)=\lambda P(t).
+\]
+Differentiate at zero and sandwich by \(P=P(0)\).  Since
+\(PA_{a_0}=A_{a_0}P=\lambda P\), the two terms containing \(\dot P\) cancel,
+leaving
+\[
+  P\dot AP=0.
+\]
+Proposition~\ref{prop:multiple} identifies this compression with
+\(\lambda P M_qP\), so \(P M_qP=0\).  Repeating the argument for every
+positive eigenvalue gives \(q\in\mathcal K_{a_0}\).
+\end{proof}
+
+\begin{conditional}[Conditional infinitesimal rigidity]
+\label{cond:rigidity}
+Suppose the completeness identity
+\begin{equation}\label{eq:kernel-hypothesis}
+  \mathcal K_a=\mathcal G_a
+\end{equation}
+holds at a positive weight \(a\).  Then every \(C^1\) isospectral curve
+through \(a\) is tangent at \(a\) to the disk-automorphism orbit.  Equivalently,
+on any genuine local slice transverse to that orbit, the tangent to an
+isospectral curve is zero.
+\end{conditional}
+
+\begin{proof}
+Lemma~\ref{lem:infinitesimal-isospectrality} puts the relative tangent in
+\(\mathcal K_a\), and the assumed identity \eqref{eq:kernel-hypothesis}
+identifies it as a gauge tangent.
+\end{proof}
+
+Condition \eqref{eq:kernel-hypothesis} is the first unproved step, not a
+technical consequence of ellipticity.  It is false at every constant weight
+by Corollary~\ref{cor:nongauge}.  Even where it holds, the conditional
+statement is only infinitesimal: it does not exclude an isospectral curve
+with zero first derivative, an isolated isospectral pair, or a competitor far
+from \(a\).
+
+\section{Why the naive inverse function theorem fails at the disk}
+
+There are two separate obstructions.
+
+\subsection{The ordered spectral map is not differentiable at a double cluster}
+
+For the disk cluster \((cn,cn)\), Proposition~\ref{prop:disk-block} gives the
+unordered first-order pair
+\[
+  cn\widehat q_0\pm cn|\widehat q_{2n}|.
+\]
+The absolute value shows that sorting the two perturbed eigenvalues does not
+produce a linear Fr\'echet derivative at \(q=0\).  This is a multiplicity
+issue, independently of the kernel obstruction.
+
+Analytic symmetric cluster quantities avoid branch labeling, but their
+linearization sees even less of the splitting.  If \(\lambda_{n,+}(t)\) and
+\(\lambda_{n,-}(t)\) are the two branches, then
+\begin{align*}
+  \left.\frac{d}{dt}\right|_0
+     (\lambda_{n,+}+\lambda_{n,-})
+     &=2cn\widehat q_0,\\
+  \left.\frac{d}{dt}\right|_0
+     (\lambda_{n,+}\lambda_{n,-})
+     &=2(cn)^2\widehat q_0.
+\end{align*}
+The splitting magnitude \(|\widehat q_{2n}|\) first appears quadratically,
+through the cluster discriminant.
+
+\subsection{After any first-order interpretation, the derivative is not injective}
+
+Even if the complete Hermitian blocks
+\(
+ P_nM_qP_n
+\)
+are treated as the first-order data, Theorem~\ref{thm:disk-kernel} and
+Corollary~\ref{cor:nongauge} give an infinite-dimensional kernel after gauge
+is removed.  Therefore no ordinary inverse function theorem based on the
+first derivative at a disk can recover all nearby weights.
+
+At a nonsymmetric weight with simple spectrum, one may instead study the
+linear functionals
+\(
+ q\mapsto\int q|u_j|^2
+\).
+But injectivity modulo gauge would still not suffice for an
+infinite-dimensional inverse theorem: one also needs a specified Banach or
+tame scale, a suitable smooth spectral coordinate map, closed-range or
+right-inverse estimates, and control of the superpolynomially small high
+frequency information.  None of these analytic estimates is proved here.
+
+\sloppy
+\raggedright
+\bibliographystyle{plain}
+\bibliography{../steklov-references}
+
+\end{document}

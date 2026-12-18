@@ -1,0 +1,688 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[left=1in,right=1in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\pa}{\partial}
+\newcommand{\La}{\Lambda}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\pair}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cP}{\mathcal{P}}
+
+\theoremstyle{plain}
+\newtheorem{target}{Target}[section]
+\newtheorem{proposed}[target]{Proposed lemma}
+\newtheorem{checkpoint}[target]{Checkpoint}
+
+\theoremstyle{definition}
+\newtheorem{established}[target]{Established result}
+\newtheorem{heuristic}[target]{Heuristic}
+\newtheorem{failure}[target]{Failure criterion}
+\newtheorem{warning}[target]{Warning}
+
+\title{05. Counterexample Programs for the Smooth Anisotropic Calder\'on Problem}
+\author{}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note isolates falsifiable counterexample routes for the full-data,
+zero-frequency anisotropic Calder\'on problem on smooth compact
+manifolds of dimension \(n\geq3\).  The primary program seeks an invisible
+scalar potential on a specially chosen curved background and converts it
+exactly into a conformal metric counterexample.  Two lower-priority
+counterexample probes, frequency lifting and regularized cloaking, are
+included with explicit obstructions.  Established results, proposed
+lemmas, heuristics, and failure criteria are marked as such throughout.
+The positive collar/DN-flow program is owned by Module~03, and the exact
+conformal identities are owned by Module~04.  No counterexample is
+claimed here.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope and acceptance criteria}
+
+The geometric formulation, weak DN map, and boundary-fixing
+diffeomorphism gauge are owned by Module~01; the current literature
+status is owned by Module~02.  This note asks only whether exact
+nonuniqueness can occur in the smooth uniformly elliptic anisotropic
+problem in dimension \(n\geq3\).
+
+A successful construction must give equality of the full
+zero-frequency DN operators under the prescribed boundary
+identification.  Equality of spectra, unitary conjugacy, equality at a
+nonzero frequency, or an arbitrarily small error is insufficient.  The
+two metrics must also be proved inequivalent under every smooth
+boundary-fixing diffeomorphism.  Proposed lemmas, heuristics, and failure
+criteria below are not asserted as theorems.
+
+\section{Primary counterexample route: an invisible potential}
+
+\subsection{The strategic reduction}
+
+Fix a smooth background \((M,g_0)\) and consider
+\[
+  L_q=-\Delta_{g_0}+q,
+\]
+where \(q\in C^\infty_c(M^\circ;\R)\) and zero is not a Dirichlet
+eigenvalue.  Write \(\La_{g_0,q}\) for its DN map.  The counterexample
+program begins with the following target.
+
+\begin{target}[Invisible potential]
+\label{target:invisible-q}
+Find a nonzero \(q\in C^\infty_c(M^\circ;\R)\) such that
+\begin{equation}\label{eq:invisible-q}
+  \La_{g_0,q}=\La_{g_0,0}
+\end{equation}
+as operators under the fixed boundary identification.
+\end{target}
+
+This problem is itself open on a general smooth background.  Its
+advantage is that the unknown is scalar and the conversion from a
+solution of Target~\ref{target:invisible-q} to a metric pair is exact.
+
+\subsection{Exact conversion to a metric counterexample}
+
+Module~04 records the conformal reduction with all sign and boundary
+normalization conventions.  The part needed here is the following.  If
+\(q\not\equiv0\) satisfies \eqref{eq:invisible-q} and there is a positive
+solution
+\[
+  (-\Delta_{g_0}+q)w=0,\qquad
+  w|_{\partial M}=1,\qquad
+  \partial_\nu w|_{\partial M}=0,
+\]
+then
+\begin{equation}\label{eq:conformal-metric}
+  \widetilde g=w^{4/(n-2)}g_0
+\end{equation}
+has the same DN map as \(g_0\).  This gives a genuine counterexample
+only after proving that \(\widetilde g\) is not related to \(g_0\) by a
+boundary-fixing diffeomorphism.  The existence of such \(q,w\) is open.
+
+\subsection{Linearization: products of harmonic functions}
+
+Define the nonlinear map
+\[
+  \cF(q)=\La_{g_0,q}-\La_{g_0,0}.
+\]
+If \(u_f,u_k\) are \(g_0\)-harmonic, the Schr\"odinger Alessandrini
+identity gives
+\begin{equation}\label{eq:q-linearization}
+  \pair{D\cF(0)[q_1]f}{k}
+  =
+  \int_M q_1u_fu_k\,dV_{g_0}.
+\end{equation}
+Thus the first obstruction space is
+\begin{equation}\label{eq:harmonic-product-kernel}
+  \cK_{g_0}
+  =
+  \left\{
+    q_1\in C^\infty_c(M^\circ):
+    \int_Mq_1u_fu_k\,dV_{g_0}=0
+    \text{ for all }f,k
+  \right\}.
+\end{equation}
+
+\begin{checkpoint}[A nongeneric curved kernel]
+\label{check:q-kernel}
+Find a smooth curved background \(g_0\) for which
+\(\cK_{g_0}\neq\{0\}\), and exhibit an exact nonzero element
+\(q_1\in\cK_{g_0}\).  Numerical small singular values in a truncated
+matrix do not meet this checkpoint.
+\end{checkpoint}
+
+At the Euclidean background, products of complex harmonic exponentials
+recover a scalar potential, so \(\cK_{g_{\mathrm{Euc}}}=0\).  More
+generally, many special geometries have completeness theorems for
+products of harmonic functions.  A successful perturbative
+counterexample therefore cannot start from a Euclidean, admissible/CTA,
+or other background on which an applicable scalar-potential uniqueness
+theorem holds.
+
+\subsection{Candidate backgrounds and representation blocks}
+
+A possible laboratory is a ball equipped with a smooth torus-action
+metric related to the Steklov-isospectral constructions of Gordon,
+Herbrich, and Webb \cite{GordonHerbrichWebb2021}.  Their ball examples
+exist in dimensions greater than five and can be arranged to agree with
+a standard metric near the boundary.  They do not give equality of DN
+operators, but their symmetry can decompose:
+\[
+  L^2(\pa M)=\widehat\bigoplus_{\chi}\mathcal H_\chi,
+  \qquad
+  C^\infty(M)=\widehat\bigoplus_{\chi}\mathcal V_\chi
+\]
+into torus characters.  Products of harmonic extensions obey exact
+selection rules
+\[
+  \mathcal H_\chi\cdot\mathcal H_\psi
+  \subseteq\mathcal V_{\chi+\psi}.
+\]
+The moment map in \eqref{eq:q-linearization} then splits into blocks.
+
+\begin{heuristic}[Why symmetry might help]
+\label{heur:symmetry}
+A representation block which is absent from every product
+\(u_fu_k\), or which occurs with a systematic multiplicity defect, would
+produce an exact element of \(\cK_{g_0}\).  Even if every character
+occurs, symmetry may reduce the problem to explicit radial moment
+families whose completeness can be decided.
+\end{heuristic}
+
+\begin{warning}[Symmetry is inspiration, not invisible data]
+\label{warn:isospectral}
+The metrics in \cite{GordonHerbrichWebb2021} have isospectral DN
+operators at every frequency.  Isospectrality means equality of
+eigenvalue multisets, and transplantation normally gives an intertwining
+relation
+\[
+  \La_{g_t}U=U\La_{g_s}.
+\]
+Neither statement implies
+\(\La_{g_t}=\La_{g_s}\) under the fixed pointwise boundary
+identification.  These examples are candidates only for constructing
+and analyzing the block moment map \eqref{eq:q-linearization}.
+\end{warning}
+
+The background design has two competing requirements.  It needs enough
+symmetry to create an exact linearized defect, but enough conformal
+rigidity to certify that the final pair is nongauge.  Both properties
+must be checked on the same metric; a generic perturbation used to kill
+conformal symmetries may also destroy the moment kernel.
+
+\subsection{Quadratic and higher compatibility equations}
+
+Let
+\[
+  G=(-\Delta_{g_0,D})^{-1}
+\]
+be the Dirichlet Green operator, and seek a formal curve
+\[
+  q(t)=tq_1+t^2q_2+t^3q_3+\cdots.
+\]
+For fixed boundary data \(f\), expand the solution as
+\[
+  u_f(t)=u_{f,0}+tu_{f,1}+t^2u_{f,2}+\cdots,
+  \qquad
+  u_{f,0}=u_f.
+\]
+The equation
+\[
+  u_f(t)=u_f-G(q(t)u_f(t))
+\]
+gives the recursion
+\begin{equation}\label{eq:solution-recursion}
+  u_{f,m}
+  =
+  -G\left(
+    \sum_{\ell=1}^m q_\ell u_{f,m-\ell}
+  \right).
+\end{equation}
+Using one perturbed and one unperturbed solution in the Alessandrini
+identity, the coefficient of \(t^m\) in \(\cF(q(t))\) is
+\begin{equation}\label{eq:compatibility-general}
+  \sum_{\ell=1}^m
+  \int_M q_\ell u_{f,m-\ell}u_k\,dV_{g_0}.
+\end{equation}
+At first order this is
+\[
+  \int_Mq_1u_fu_k\,dV_{g_0}=0.
+\]
+At second order it becomes
+\begin{equation}\label{eq:second-order}
+  \int_Mq_2u_fu_k\,dV_{g_0}
+  =
+  \int_M
+  q_1G(q_1u_f)u_k\,dV_{g_0}
+  \qquad\text{for all }f,k.
+\end{equation}
+Self-adjointness of \(G\) makes the right side symmetric in \(f,k\).
+
+\begin{checkpoint}[Quadratic range condition]
+\label{check:quadratic}
+For a nonzero \(q_1\in\cK_{g_0}\), prove that the bilinear form on the
+right of \eqref{eq:second-order} lies in the range of
+\(D\cF(0)\), and construct \(q_2\).  If it does not lie in the range,
+that linear direction cannot be the tangent to an analytic invisible
+curve.
+\end{checkpoint}
+
+The higher equations repeat this range problem with increasingly
+complicated Green-operator expressions.  A formal solution is still not
+an exact counterexample: one needs estimates proving convergence in a
+function space where \(q\mapsto\La_{g_0,q}\) is analytic.
+
+\subsection{Nonlinear closure}
+
+Because \(q\) is supported away from the boundary,
+\(\cF(q)\) is a smoothing operator on \(\pa M\).  The derivative
+\[
+  D\cF(0):
+  C^\infty_c(M^\circ)\longrightarrow
+  \Psi^{-\infty}(\pa M)
+\]
+is expected to have a nonclosed range in natural Fr\'echet topologies.
+An ordinary finite-dimensional Lyapunov--Schmidt theorem therefore
+cannot be invoked without proving a splitting and tame estimates.
+
+\begin{proposed}[Convergent invisible branch]
+\label{prop:invisible-branch}
+Choose Banach or tame Fr\'echet scales for interior potentials and
+smoothing boundary kernels such that:
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+  \item \(\cF\) is smooth tame, or analytic, on a neighborhood of zero;
+  \item the range equations complementary to
+        \(\ker D\cF(0)\) admit a tame right inverse;
+  \item the finite- or infinite-dimensional obstruction equations
+        vanish along a nonconstant curve.
+\end{enumerate}
+Then solve \(\cF(q(t))=0\) by Lyapunov--Schmidt reduction or a Nash--Moser
+iteration.
+\end{proposed}
+
+The most useful early calculation is not a large numerical search for
+nearly invisible potentials.  It is an exact blockwise description of
+the kernel, cokernel, and quadratic obstruction for one explicitly
+chosen curved metric.
+
+\subsection{Certifying that the conformal pair is nongauge}
+
+Suppose the invisible branch produces \(w\not\equiv1\) and
+\(\widetilde g=w^{4/(n-2)}g_0\).  If nevertheless
+\[
+  \widetilde g=F^*g_0,
+  \qquad F|_{\pa M}=\Id,
+\]
+then \(F\) is a conformal self-map of \(g_0\) fixing the boundary
+pointwise.  Define the relative conformal group
+\[
+  \operatorname{Conf}_0(M,g_0)
+  =
+  \left\{
+  F\in\Diff_0(M):
+  F^*g_0=e^{2\varphi}g_0
+  \text{ for some }\varphi
+  \right\}.
+\]
+
+The first nongauge test should be volume, which requires no
+classification of conformal maps:
+\begin{equation}\label{eq:volume-test}
+  \operatorname{Vol}(M,\widetilde g)
+  =
+  \int_M w^{2n/(n-2)}\,dV_{g_0}.
+\end{equation}
+If \eqref{eq:volume-test} differs from
+\(\operatorname{Vol}(M,g_0)\), then no diffeomorphism \(F\), boundary
+fixing or otherwise, can satisfy \(F^*g_0=\widetilde g\).
+
+\begin{checkpoint}[Volume separation]
+\label{check:volume}
+Compute the first nonzero coefficient of
+\[
+  \int_M w(t)^{2n/(n-2)}\,dV_{g_0}
+  -
+  \operatorname{Vol}(M,g_0)
+\]
+along the proposed invisible branch.  If it is nonzero, the resulting
+metrics are immediately certified to be nongauge.
+\end{checkpoint}
+
+\begin{checkpoint}[Relative conformal rigidity]
+\label{check:conformal-rigidity}
+If the volume test is inconclusive, prove for the same background used
+in Checkpoints \ref{check:q-kernel}--\ref{check:quadratic} that
+\[
+  \operatorname{Conf}_0(M,g_0)=\{\Id\}.
+\]
+Then \(\widetilde g=F^*g_0\) would force \(F=\Id\), hence \(w=1\) and
+\(q=0\), contradicting the nontrivial branch.  This certifies genuine
+nongauge nonuniqueness.
+\end{checkpoint}
+
+\subsection{Counterexample milestones and kill criteria}
+
+\begin{enumerate}
+  \item[\textbf{C1.}] Select an explicit curved background and compute its harmonic
+        product blocks.
+  \item[\textbf{C2.}] Prove Checkpoint~\ref{check:q-kernel}.
+  \item[\textbf{C3.}] Prove Checkpoint~\ref{check:quadratic} and solve the first several
+        compatibility equations.
+  \item[\textbf{C4.}] Establish the tame splitting needed for
+        Proposition~\ref{prop:invisible-branch}.
+  \item[\textbf{C5.}] Prove Checkpoint~\ref{check:volume}; if necessary, prove
+        Checkpoint~\ref{check:conformal-rigidity}.
+  \item[\textbf{C6.}] Apply the exact conversion from Module~04 and
+        certify that the resulting pair is nongauge.
+\end{enumerate}
+
+\begin{failure}[Completeness of harmonic products]
+\label{fail:products}
+If the span of \(u_fu_k\) is dense in the relevant scalar function space
+on the chosen background, then \(\cK_{g_0}=\{0\}\) and the perturbative
+counterexample route dies on that background.  A proof of universal
+completeness on all smooth backgrounds would kill the entire invisible
+potential program and supply strong evidence for the proof route.
+\end{failure}
+
+\begin{failure}[Higher-order obstruction]
+\label{fail:higher}
+If a nonzero \(q_1\) exists but the quadratic form in
+\eqref{eq:second-order} is outside the range of \(D\cF(0)\), or a later
+compatibility equation has a nonzero cokernel component, then that formal
+direction cannot produce an exact branch.
+\end{failure}
+
+\begin{failure}[Only approximate invisibility]
+\label{fail:approx-q}
+Matching a finite number of boundary modes, constructing a formal series
+without convergence, or making
+\(\|\La_{g_0,q}-\La_{g_0,0}\|\) extremely small does not meet
+Target~\ref{target:invisible-q}.  The endpoint is a nonzero smooth
+potential with exact equality of the full operators.
+\end{failure}
+
+\section{Secondary counterexample probes}
+
+\subsection{Probe I: lifting a fixed-frequency counterexample}
+
+Suppose two base metrics or conductivities have the same DN map for
+\[
+  (-\Delta_g+\lambda_*)u=0
+\]
+at one nonzero parameter \(\lambda_*\).  A tempting construction is to
+take a product with a closed manifold \(N\).  If
+\[
+  -\Delta_N\phi_k=\mu_k\phi_k,
+\]
+then a zero-frequency harmonic function of product form
+\(u(x)\phi_k(z)\) satisfies
+\[
+  (-\Delta_g+\mu_k)u=0
+\]
+on the base.  Equality of the full zero-frequency DN maps on the product
+would therefore require
+\begin{equation}\label{eq:mode-lift}
+  \La_{g_1}(\mu_k)=\La_{g_2}(\mu_k)
+  \qquad\text{for every }k,
+\end{equation}
+including multiplicities and all boundary-mode couplings.  Equality at
+one prescribed \(\lambda_*\) is insufficient.
+
+\begin{heuristic}[Weyl-function interpolation]
+\label{heur:weyl}
+The mode-lift problem is an interpolation problem for an
+operator-valued meromorphic or Nevanlinna function of the spectral
+parameter.  One could seek a fixed-frequency construction whose DN
+functions agree on the infinite set \(\{\mu_k\}\) but differ elsewhere.
+The transverse spectrum might be designed to match a prescribed zero
+set.
+\end{heuristic}
+
+\begin{failure}[Spectral-parameter uniqueness]
+\label{fail:weyl}
+In separated warped-product models, equality on a sufficiently rich
+sequence of spectral parameters can determine the Weyl--Titchmarsh
+function, and Borg--Marchenko theory then recovers the one-dimensional
+coefficient.  A Carlson-, M\"untz-, or Nevanlinna-type uniqueness theorem
+forcing equality of the complete DN family would kill
+\eqref{eq:mode-lift}.  This is why known fixed-frequency or disjoint-data
+warped-product counterexamples do not automatically lift to the full
+zero-frequency problem \cite{DaudeKamranNicoleau2019,
+DaudeKamranNicoleau2021}.
+\end{failure}
+
+\subsection{Probe II: correcting a regularized cloak}
+
+Transformation optics produces exact equality of boundary data by a
+singular change of variables which blows up a point or submanifold.
+The resulting conductivity is degenerate or unbounded at the cloaking
+interface \cite{GreenleafLassasUhlmann2003}.  Regularization produces a
+smooth uniformly elliptic coefficient, but only approximate invisibility
+\cite{KohnShenVogeliusWeinstein2008,GKLU2008}.
+
+Let \(g_\varepsilon\) be a smooth regularization and set
+\[
+  R_\varepsilon
+  =
+  \La_{g_\varepsilon}-\La_{g_{\mathrm{background}}}.
+\]
+The speculative correction problem is to find an interior tensor
+\(H_\varepsilon\) such that
+\[
+  \La_{g_\varepsilon+H_\varepsilon}
+  =
+  \La_{g_{\mathrm{background}}}
+\]
+exactly.  Linearization would require solving
+\[
+  D\La_{g_\varepsilon}[H_\varepsilon]
+  =
+  -R_\varepsilon
+\]
+with nonlinear errors subsequently removed.
+
+\begin{failure}[No exact smooth correction mechanism]
+\label{fail:cloak}
+The derivative from compactly supported tensors to smoothing boundary
+kernels is compact in natural Banach scales and is not expected to have
+a bounded right inverse onto arbitrary residuals.  Moreover, exact
+decoupling of a smooth uniformly elliptic region conflicts with unique
+continuation.  Unless the residual is proved to lie in a special
+integrable range, regularized cloaking remains an approximation scheme,
+not a counterexample route.
+\end{failure}
+
+\subsection{Why other spectral coincidences are insufficient}
+
+\begin{warning}[Spectrum and transplantation]
+\label{warn:spectrum}
+The Steklov spectrum is only the spectrum of \(\La_g\).  Sunada-type and
+transplantation constructions generally give isospectrality or
+\[
+  \La_{g_2}U=U\La_{g_1}
+\]
+for a nontrivial boundary unitary \(U\).  The Calder\'on datum includes
+the action of \(\La_g\) on each boundary function under a fixed geometric
+identification.  A single matrix element
+\[
+  \pair{\La_{g_1}f}{k}
+  \neq
+  \pair{\La_{g_2}f}{k}
+\]
+rules out exact equality even when all eigenvalues agree.
+\end{warning}
+
+\begin{warning}[A smooth change of variables is only gauge]
+\label{warn:smooth-cloak-gauge}
+A nonsingular smooth change of variables fixing the boundary gives
+precisely the accepted diffeomorphism gauge.  To obtain
+nongauge cloaking by change of variables, existing constructions must
+lose smooth uniform ellipticity.  Smoothing that loss restores the
+coefficient class but destroys exact invisibility.
+\end{warning}
+
+\section{Counterexample-side order of work}
+
+The primary route should proceed only through exact milestones:
+\[
+  \text{linear harmonic-product kernel}
+  \longrightarrow
+  \text{quadratic compatibility}
+  \longrightarrow
+  \text{convergent invisible branch}
+  \longrightarrow
+  \text{conformal conversion}
+  \longrightarrow
+  \text{nongauge certification}.
+\]
+A trivial kernel kills only the chosen background; a universal product
+completeness theorem would kill the entire invisible-potential route.
+A nonzero linear kernel is not evidence of nonlinear nonuniqueness until
+the higher compatibility equations are solved.  Frequency lifting and
+regularized cloaking remain secondary unless an exact interpolation or
+range theorem replaces their current approximate character.
+
+\section{Conclusion}
+
+The shortest credible counterexample program is to find a curved
+background whose harmonic-product transform has a defect that survives
+every nonlinear compatibility condition.  Spectral coincidence,
+unitary conjugacy of boundary operators, singular cloaking, and
+arbitrarily small DN error do not meet the target.  At present the first
+unjustified implication is already the existence of a nonzero exact
+invisible potential on a smooth background.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{LeeUhlmann1989}
+J.~M. Lee and G.~Uhlmann,
+\emph{Determining anisotropic real-analytic conductivities by boundary
+measurements},
+Comm. Pure Appl. Math. \textbf{42} (1989), no.~8, 1097--1112.
+\href{https://doi.org/10.1002/cpa.3160420804}
+{doi:10.1002/cpa.3160420804}.
+
+\bibitem{LassasUhlmann2001}
+M.~Lassas and G.~Uhlmann,
+\emph{On determining a Riemannian manifold from the
+Dirichlet-to-Neumann map},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{34} (2001), no.~5, 771--787.
+\href{https://doi.org/10.1016/S0012-9593(01)01076-X}
+{doi:10.1016/S0012-9593(01)01076-X}.
+
+\bibitem{LassasLiimatainenSalo2020}
+M.~Lassas, T.~Liimatainen, and M.~Salo,
+\emph{The Poisson embedding approach to the Calder\'on problem},
+Math. Ann. \textbf{377} (2020), 19--67.
+\href{https://doi.org/10.1007/s00208-019-01818-3}
+{doi:10.1007/s00208-019-01818-3}.
+
+\bibitem{JoshiLionheart2005}
+M.~S. Joshi and W.~R.~B. Lionheart,
+\emph{An inverse boundary value problem for harmonic differential
+forms},
+Asymptot. Anal. \textbf{41} (2005), 93--106.
+\href{https://doi.org/10.3233/ASY-2005-660}
+{doi:10.3233/ASY-2005-660}.
+
+\bibitem{GuillarmouSaBarreto2009}
+C.~Guillarmou and A.~S\'a Barreto,
+\emph{Inverse problems for Einstein manifolds},
+Inverse Probl. Imaging \textbf{3} (2009), no.~1, 1--15.
+\href{https://doi.org/10.3934/ipi.2009.3.1}
+{doi:10.3934/ipi.2009.3.1}.
+
+\bibitem{DSFKSU2009}
+D.~Dos Santos Ferreira, C.~E. Kenig, M.~Salo, and G.~Uhlmann,
+\emph{Limiting Carleman weights and anisotropic inverse problems},
+Invent. Math. \textbf{178} (2009), 119--171.
+\href{https://doi.org/10.1007/s00222-009-0196-4}
+{doi:10.1007/s00222-009-0196-4}.
+
+\bibitem{DSFKLS2016}
+D.~Dos Santos Ferreira, Y.~Kurylev, M.~Lassas, and M.~Salo,
+\emph{The Calder\'on problem in transversally anisotropic geometries},
+J. Eur. Math. Soc. \textbf{18} (2016), 2575--2629.
+\href{https://doi.org/10.4171/JEMS/649}
+{doi:10.4171/JEMS/649}.
+
+\bibitem{CarsteaFeizmohammadi2023}
+C.~I. C\^arstea and A.~Feizmohammadi,
+\emph{A density property for tensor products of gradients of harmonic
+functions and applications},
+J. Funct. Anal. \textbf{284} (2023), no.~2, Article 109740.
+\href{https://doi.org/10.1016/j.jfa.2022.109740}
+{doi:10.1016/j.jfa.2022.109740}.
+
+\bibitem{StefanovUhlmannVasy2021}
+P.~Stefanov, G.~Uhlmann, and A.~Vasy,
+\emph{Local and global boundary rigidity and the geodesic X-ray
+transform in the normal gauge},
+Ann. of Math. (2) \textbf{194} (2021), no.~1, 1--95.
+\href{https://doi.org/10.4007/annals.2021.194.1.1}
+{doi:10.4007/annals.2021.194.1.1}.
+
+\bibitem{GordonHerbrichWebb2021}
+C.~Gordon, P.~Herbrich, and D.~Webb,
+\emph{Steklov and Robin isospectral manifolds},
+J. Spectr. Theory \textbf{11} (2021), no.~1, 39--61.
+\href{https://doi.org/10.4171/JST/335}
+{doi:10.4171/JST/335}.
+
+\bibitem{GreenleafLassasUhlmann2003}
+A.~Greenleaf, M.~Lassas, and G.~Uhlmann,
+\emph{On nonuniqueness for Calder\'on's inverse problem},
+Math. Res. Lett. \textbf{10} (2003), no.~5--6, 685--693.
+\href{https://doi.org/10.4310/MRL.2003.v10.n5.a11}
+{doi:10.4310/MRL.2003.v10.n5.a11}.
+
+\bibitem{KohnShenVogeliusWeinstein2008}
+R.~V. Kohn, H.~Shen, M.~S. Vogelius, and M.~I. Weinstein,
+\emph{Cloaking via change of variables in electric impedance
+tomography},
+Inverse Problems \textbf{24} (2008), no.~1, 015016.
+\href{https://doi.org/10.1088/0266-5611/24/1/015016}
+{doi:10.1088/0266-5611/24/1/015016}.
+
+\bibitem{GKLU2008}
+A.~Greenleaf, Y.~Kurylev, M.~Lassas, and G.~Uhlmann,
+\emph{Isotropic transformation optics: approximate acoustic and quantum
+cloaking},
+\href{https://arxiv.org/abs/0806.0085}{arXiv:0806.0085}.
+
+\bibitem{DaudeKamranNicoleau2019}
+T.~Daud\'e, N.~Kamran, and F.~Nicoleau,
+\emph{Non-uniqueness results for the anisotropic Calder\'on problem with
+data measured on disjoint sets},
+Ann. Inst. Fourier (Grenoble) \textbf{69} (2019), no.~1, 119--170.
+\href{https://doi.org/10.5802/aif.3240}
+{doi:10.5802/aif.3240}.
+
+\bibitem{DaudeKamranNicoleau2021}
+T.~Daud\'e, N.~Kamran, and F.~Nicoleau,
+\emph{The anisotropic Calder\'on problem on 3-dimensional conformally
+St\"ackel manifolds},
+J. Spectr. Theory \textbf{11} (2021), no.~4, 1669--1726.
+\href{https://doi.org/10.4171/JST/384}
+{doi:10.4171/JST/384}.
+
+\bibitem{DEHKN2026}
+T.~Daud\'e, A.~Enciso, B.~Helffer, N.~Kamran, and F.~Nicoleau,
+\emph{A sharp regularity threshold for uniqueness in Riemannian
+Calder\'on-type problems},
+\href{https://arxiv.org/abs/2605.21705}{arXiv:2605.21705}, 2026.
+
+\bibitem{UhlmannZhai2024}
+G.~Uhlmann and J.~Zhai,
+\emph{On the anisotropic Calder\'on's problem},
+\href{https://arxiv.org/abs/2409.01583}{arXiv:2409.01583}, 2024,
+withdrawn; the arXiv record states that the argument is incorrect.
+
+\end{thebibliography}
+
+\end{document}

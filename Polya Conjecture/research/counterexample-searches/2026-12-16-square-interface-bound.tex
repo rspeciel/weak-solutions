@@ -1,0 +1,221 @@
+% Created: 2026-12-16
+% Edited: none
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\title{A bound on the interfaces needed in the square test}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+The square test permits arbitrarily fine alternation. We show that one
+can impose a fixed bound on the length of interfaces per unit area.
+The estimate applies to exact Dirichlet counts. It gives a convergence
+rate and a smaller class of sampled screens.
+
+\section{The restricted maximum}
+Write $N_U(E)$ for the inclusive Friedrichs Dirichlet count with
+multiplicities. Put $H(U)=4\pi N_U(1)-|U|$, with $H(\varnothing)=0$,
+and
+\[
+ C=\sup_{b>0,\ U\subseteq(0,b)^2\ {\rm open}} H(U)/b^2 .
+\]
+The square lattice bound gives $4\pi N_U(1)\le b^2$, hence $0\le C\le1$.
+As in the \href{2026-12-16-degenerate-square-equivalence.tex}{square equivalence},
+$C=0$ is exactly planar Dirichlet P\'olya by dilation.
+
+Divide $(0,L)^2$ into $J^2$ cells of side $h=L/J$. Mark any subset.
+Let $P$ be the interior of the union of the closed marked cells.
+Let $p$ be $h$ times the number of internal sides separating marked
+from unmarked cells. It does not count the outer wall.
+\begin{theorem}\label{result}
+For $0<h\le 1/128$, put $w_0=\int_0^{\pi/2}(h+\sin^2 v)^{-1/2}\,dv$.
+Then
+\[
+ 0\le C-\max_{p\le1024L^2} H(P)/L^2
+       \le 218h+16e w_0/L .
+\]
+Take $L=\pi\sqrt M$, $M=5^{2n-1}$, $J=M$, and let $D$ be the
+perforated square obtained by removing only the concentric closed
+cores of side $(1-1/M)h$ in the unmarked cells. The same bound
+for $H(D)$ holds with an additional $2/M$ on the right.
+Both errors are $O((\log L)/L)$ as $n\to\infty$.
+\end{theorem}
+
+\begin{proof}
+We use the torsion cutoff and circle estimate of the
+\href{../finite-tests/2026-10-19-finite-epsilon-check.tex}{finite test, Part 2},
+and the localization of the
+\href{../almost-polya/2026-11-24-perimeter-bounded-polya-test.tex}{perimeter test, Section 2}.
+We give the details because the normalization by enclosing area
+requires a simultaneous choice of good score and short interface.
+
+\paragraph{Start before localization.}
+Set $a=32h$ and $s^2=((1-a)(1-h))^{-1}$.
+For some integer $K$ there is a bounded open $U\subset(0,b)^2$,
+$b=KL/s$, with $H(U)\ge(C-h)b^2$. Indeed take any example within
+$h/2$ of the supremum and replicate it in disjoint equal boxes
+inside that square. As $K\to\infty$ their area fraction tends to one.
+Write $k=N_U(1)$.
+
+Let $w\in H^1_0(U)$ solve $-\Delta w=1$ and $V=\{x\in U:w(x)>a\}$,
+using the interior smooth version. The torsion function of $V$,
+extended by zero, is $(w-a)_+$. To see admissibility, approximate
+$w$ in $H^1_0(U)$ by compactly supported smooth $w_j$ and use
+$\min((w_j)_+,(w-a-\epsilon)_+)$. Each function has compact support
+in $V$. First send $j\to\infty$, then $\epsilon\downarrow0$, using
+continuity of truncations in $H^1$. The equation follows by tests in $V$.
+
+Write $T$ for the inverse Dirichlet Laplacian on $U$ minus that on $V$
+extended by zero. Weak comparison gives positivity preservation
+for $T$ (for nonnegative data test with the positive part of the
+smaller-domain solution minus the larger-domain solution, admissible
+by the same minimum approximation). Since $T1=w\wedge a\le a$,
+self-adjointness gives $\|T\|_{2\to2}\le a$ by interpolation of
+the $L^1$ and $L^\infty$ bounds. Inverse min--max gives
+$N_V((1-a)^{-1})\ge k$. Applying the definition of $C$ to
+$(1-a)^{-1/2}V$ yields
+\[
+ |U\setminus V|\le Cb^2-H(U)+4\pi k a\le 33h b^2 .
+\]
+These conclusions also hold for $k=0$, with empty counts allowed.
+Put $B=KL$, $W=sV$, so $N_W(1-h)\ge k$ and
+$|sU\setminus W|\le33hB^2$.
+
+\paragraph{Mark cells globally.}
+Use the mesh $h$ in $(0,B)^2$ and mark each cell whose closure
+meets $W$. Let $G$ be the union of these closed cells and their
+side neighbours in the box. We claim
+\[
+                 |G\setminus sU|\le 75h B^2 .                 \tag{1}
+\]
+The torsion $v$ of $sU$ is $s^2w(\cdot/s)$ there. Extend by zero.
+Distributionally $-\Delta v\le1$ on $\R^2$, by testing on $sU$
+with $\varphi v/(v+\epsilon)$ for nonnegative smooth compactly
+supported $\varphi$, dropping the nonnegative derivative term and
+passing to the limit. In particular the mean of $v$ on almost every
+circle of radius $\rho$ about $x\in W$ is at least $v(x)-\rho^2/4$.
+This follows by mollifying $v+|\cdot-x|^2/4$ and passing to the
+limit in polar coordinates.
+
+Choose one such centre $x\in W$ in each marked closed cell.
+Its ball of radius $3h$ covers the cell and all its side neighbours.
+Set $\beta=s^2a-9h^2/4\ge31h$, $z=\min(v,\beta)$. The trace
+of $\beta-z$ has a zero on almost every concentric circle of radius
+at most $3h$. Cutting the circle at this zero and using the interval
+Dirichlet inequality gives
+\[
+ \beta^2|B(x,3h)\setminus sU|
+ \le \int_{B(x,3h)}|\beta-z|^2
+ \le 36h^2\int_{B(x,3h)}|\nabla z|^2 .
+\]
+At any point the balls can come from at most eight cells in each
+coordinate direction. Since $\int|\nabla z|^2=\int_{sU}z\le\beta B^2$
+by the torsion equation, $36\cdot64/31<75$ proves (1).
+
+Every unmarked side neighbour of a marked cell lies in $G\setminus W$,
+and accounts for at most four mixed sides. Partition the big box into
+$K^2$ open tiles $Q$ of side $L$, and form $P_Q,p_Q$ in each tile.
+We have
+\[
+ \sum_Q p_Q\le 4|G\setminus W|/h\le432 B^2,\qquad
+ \sum_Q |P_Q|\le s^2|U|+75h B^2 .                           \tag{2}
+\]
+The low torsion area estimate is essential here. An estimate of
+added area alone does not bound the number of unmarked neighbours.
+
+\paragraph{Count after localization.}
+Let $d$ denote distance to the tiling lines, $S=W\cap\{d<w_0\}$.
+Take $\theta(0)=\pi/2$ and $\theta'=-\sqrt{h+\sin^2\theta}$ until
+zero is reached at $w_0$, continuing by zero. Use the multipliers
+$\chi=\cos\theta(d)$ and $\psi=\sin\theta(d)$. They take
+$H^1_0(W)$ into the direct sum of the $H^1_0(W\cap Q)$ and
+$H^1_0(S)$ respectively, by first using compactly supported inputs
+and truncating the multipliers from below. The combined map preserves
+squared mass. With $q_E(u)=\int(|\nabla u|^2-E|u|^2)$ the product
+rule gives
+\[
+  q_1(\chi u)+q_2(\psi u)\le q_{1-h}(u).
+\]
+Since $W\cap Q\subset P_Q$, inclusive min--max gives
+$k\le\sum_Q N_{P_Q}(1)+N_S(2)$. Free heat domination at time
+$1/2$ gives $4\pi N_S(2)\le2e|S|\le 8e w_0 B^2/L$.
+
+Combining with (2), the average of $H(P_Q)/L^2$ is at least
+\[
+ \frac{4\pi k}{s^2 b^2}-\frac{|U|}{b^2}-75h-8e w_0/L
+ \ge C-109h-8e w_0/L,
+\]
+using $1-s^{-2}\le33h$. Every score is at most $C$, and by (2)
+more than half the tiles have $p_Q\le1024L^2$. The mean shortfall
+on those tiles is at most twice the displayed error. This proves
+the first assertion without any assumption of attainment.
+
+Finally $P\subset D$ and $|D\setminus P|\le 2L^2/M$.
+Use monotonicity and $w_0\le(\pi/2)\operatorname{arsinh}(1/\sqrt h)$.
+\end{proof}
+
+\section{What remains for the screen argument}
+Let $P_t=P+(1,1+t)$, $m=\lceil L\rceil+2$ and
+$O_j(t)=\{x:(x,j)\in P_t\}$ for $1\le j<m$. Form $S_t$ from
+$(0,m)^2$ by deleting each integer row outside $O_j(t)$. For
+almost every $t\in[0,1)$ let $e(t)$ count all interval endpoints
+in these openings. Fubini on the vertical sides and on the material
+gives
+\[
+ \int_0^1 e(t)\,dt\le p+2L,\qquad
+ \int_0^1\sum_j|O_j(t)|\,dt=|P|.
+\]
+It would suffice to prove, uniformly over the masks and for almost
+every shift,
+\[
+  4\pi N_{S_t}(1)\le\sum_j|O_j(t)|+o(m^2)+o(1)e(t).
+\]
+Indeed $P_t\subset S_t$, so averaging gives $H(P)\le o(L^2)$
+when $p\le1024L^2$, and Theorem~\ref{result} gives $C=0$.
+A fixed positive cost per endpoint need not suffice. The endpoint estimate uses the solid cells. Narrow seams in
+$D$ can create many additional endpoints. The theorem selects a good
+mask and makes no assertion about the interfaces of all maximizing
+sequences.
+
+\paragraph{Literature check, 16 December 2026.}
+M.~van den Berg, \href{https://arxiv.org/pdf/1701.02172}{\emph{Spectral
+bounds for the torsion function}}, p.~3, recalls Dirichlet heat
+kernel domination and gives (8) for the representation of torsion.
+Here the ambient manifold is $\R^2$ and the Dirichlet set is bounded
+and open. Only free heat domination enters the count of the boundary
+layer. The two internal sources above give the cutoff and localization
+methods. No novelty claim is made for these ingredients or the estimate.
+
+\section*{Status and open questions}
+\begin{description}\raggedright
+\item[Question.] Theorem~\ref{result} bounds the error
+of the square maximum under a fixed cap on mixed side length per area.
+\item[Status.] Analytic estimate. The sign of $C$ remains open.
+\item[Hypotheses.]
+Inclusive counts, $L/J\le1/128$. The interface length counts
+changes of cell status, excluding the outer wall and the collars.
+\item[Inputs.]
+Square equivalence, finite tests, localization and the literature
+comparison above. The proof gives the estimates used here.
+\item[Conclusion.]
+The integrated endpoint count can be of order $L^2$. A uniform
+screen estimate at that scale remains open.
+\item[Obstructions.]
+An area bound on the added cells alone misses the material below
+the torsion threshold.
+\item[Checks and limitations.]
+A fresh review found no gap in the theorem or constants and
+requested an explicit screen budget. The revised implication
+above passed recheck. No computational certificates enter.
+\item[Next step.]
+Control the error of truncating the transverse modes by a vanishing
+multiple of the number of endpoints plus a subquadratic term.
+\end{description}
+\end{document}

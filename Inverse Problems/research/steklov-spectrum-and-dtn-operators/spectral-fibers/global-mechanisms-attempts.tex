@@ -1,0 +1,876 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{target}[theorem]{Research target}
+\theoremstyle{remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{attempt}[theorem]{Attempt}
+
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Sone}{\mathbb S^1}
+
+\title{Global mechanisms for planar Steklov finiteness:\\
+an attempt ledger and two finite-dimensional advances}
+\author{}
+\date{3 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note records every global mechanism tried in this branch of the project
+for the question whether a fixed ordinary Steklov spectrum has only finitely
+many smooth simply connected planar realizations.  The full question is not
+solved.  Two rigorous advances are obtained.  First, a nonzero Jacobian for a
+polynomial spectral-invariant map implies generic finiteness on the whole
+finite-dimensional parameter space, without properness.  Applied to the
+existing four-parameter frequencies-\(2,4\) model, this gives at most \(384\)
+complex parameter points, and at most \(192\) reflection classes, for zeta
+data outside a proper algebraic exceptional set.  Second, in a
+finite-dimensional analytic family, or for an analytic Fredholm map, compactness
+plus the absence of nonconstant analytic isospectral arcs implies finiteness by
+Lyapunov--Schmidt reduction and real-analytic curve selection.  This replaces
+pointwise local isolation by a deformation test, but only after a
+finite-dimensional analytic reduction has been justified.
+
+The principal negative conclusion is equally important.  Compactness, fixed
+perimeter, geometricity, analyticity of the domains, absence of continuous or
+analytic arcs, finite candidate sets at every truncation, and countably many
+analytic equations still do not imply finiteness in an infinite-dimensional
+space.  An explicit compact Cantor family of geometric weights with entire
+conformal derivatives proves this.  For the full Steklov problem the first missing input is therefore a
+local finite-dimensional (or uniformly finite-branch) reduction of the smooth
+isospectral fiber.  The ordinary spectral map is not Fredholm at the disk, so
+this input cannot be obtained from a naive first-derivative argument.
+\end{abstract}
+
+\section{Question, conventions, and status discipline}
+
+For a positive smooth real weight \(a\) on \(\Sone\), put
+\begin{equation}\label{eq:Aa}
+  A_a=a^{1/2}|D|a^{1/2},
+  \qquad |D|e^{in\theta}=|n|e^{in\theta}.
+\end{equation}
+If \(F:\mathbb D\to\Omega\) is conformal, then
+\(a=|F'|^{-1}|_{\Sone}\) gives the ordinary Steklov spectrum of
+\(\Omega\).  Disk automorphisms act by
+\begin{equation}\label{eq:gauge}
+  a\longmapsto \frac{a\circ\varphi}{|\varphi'|},
+  \qquad \varphi\in\operatorname{Aut}(\mathbb D),
+\end{equation}
+and reflection is an additional discrete ambiguity.
+
+The question is:
+\begin{quote}
+For a fixed ordinary Steklov spectrum, are there only finitely many bounded
+smooth simply connected planar domains up to Euclidean congruence and
+reflection?
+\end{quote}
+Jollivet--Sharafutdinov prove sequential \(C^\infty\) compactness of an
+isospectral family after choosing conformally equivalent representatives
+sequence by sequence \cite{JS}.  As proved in the companion note
+\texttt{global-finiteness.tex}, pointwise local isolation throughout the
+fiber then implies finiteness.  No fixed global gauge slice is silently
+assumed here.
+
+Hu--Shi--Tang have since constructed noncongruent strictly convex
+real-analytic isospectral pairs arbitrarily close to the disk
+\cite{HuShiTang2026}.  This refutes global and neighborhood injectivity, but
+not the question above: the theorem makes no cross-parameter isospectrality
+assertion and therefore does not produce an infinite fixed spectral fiber.
+
+Every conclusion below is tagged as follows.
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.18\textwidth}
+                >{\raggedright\arraybackslash}p{0.72\textwidth}}
+\toprule
+\textsc{Proved} & A complete argument is given, possibly using an explicitly
+cited theorem.\\
+\textsc{Conditional} & The implication is proved from a hypothesis not known
+for the full Steklov map.\\
+\textsc{Heuristic} & The mechanism is suggestive but no implication is
+claimed.\\
+\textsc{Gap} & The first unproved input is named.\\
+\textsc{Refuted} & The proposed implication is false; a counterexample is
+given.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Algebraic geometry: generic global finiteness on a finite chart}
+
+This section contains the strongest unconditional new conclusion of this
+note.  It is global on a fixed finite-dimensional chart and generic in the
+spectral-invariant values.  It is not a theorem about arbitrary smooth
+weights.
+
+\subsection{A polynomial full-rank point implies generic finite fibers}
+
+\begin{theorem}[Polynomial generic-finiteness mechanism]\label{thm:poly}
+Let
+\[
+  P=(P_1,\ldots,P_d):\mathbb C^d\longrightarrow\mathbb C^d
+\]
+be a polynomial map, with \(\deg P_j=e_j\geq1\).  If
+\(\det dP\) is not the zero polynomial, there is a nonempty Zariski-open set
+\(U\subset\mathbb C^d\) such that \(P^{-1}(y)\) is finite for every
+\(y\in U\).  Moreover,
+\begin{equation}\label{eq:bezout}
+  \#P^{-1}(y)\leq \prod_{j=1}^d e_j
+\end{equation}
+for every \(y\in U\), without multiplicity.  If the coefficients are real,
+the same bound applies to the real fiber.
+\end{theorem}
+
+\begin{proof}
+Choose a point where \(\det dP\ne0\).  The holomorphic inverse function
+theorem shows that the image of \(P\) contains a nonempty Euclidean-open
+set.  It is therefore Zariski dense, so \(P\) is dominant.
+
+Write \(x_1,\ldots,x_d\) for the source coordinates.  Dominance and equality
+of dimensions give
+\[
+  \operatorname{trdeg}_{\mathbb C}
+  \mathbb C(P_1,\ldots,P_d)
+  =\operatorname{trdeg}_{\mathbb C}
+  \mathbb C(x_1,\ldots,x_d)=d.
+\]
+Consequently the second field is algebraic, hence finite, over the first.
+After clearing the finitely many denominators in monic equations for the
+\(x_j\), there is a nonzero polynomial \(h\) in the target coordinates such
+that the localized source coordinate ring is finite over
+\(\mathbb C[P_1,\ldots,P_d,h^{-1}]\).  Thus \(P\) is a finite morphism over
+the nonempty principal open set \(D(h)\); in particular every fiber there is
+finite.  This is the standard generically-finite argument; see also
+\cite[Section~29.52]{Stacks}.
+
+The affine B\'ezout inequality bounds the number of isolated common zeros of
+\(P_j-y_j\), counted with multiplicity, by the product of their degrees.
+Every fiber over \(D(h)\) is zero-dimensional, so this gives
+\eqref{eq:bezout}.  A real fiber is a subset of its complexification.
+\end{proof}
+
+\paragraph{Status: Proved.}
+Properness is unnecessary for generic finiteness.  It would be needed for a
+global covering argument valid at every value, but algebraicity already
+controls the generic fiber.
+
+\subsection{Application to the frequencies 2 and 4 Steklov model}
+
+Consider the real four-parameter weights
+\begin{equation}\label{eq:slice}
+\begin{split}
+  a_{c,x,u,v}(\theta)={}&c+x(e^{2i\theta}+e^{-2i\theta})\\
+    &+(u+iv)e^{4i\theta}+(u-iv)e^{-4i\theta}.
+\end{split}
+\end{equation}
+For \(m\geq1\), the zeta invariant
+\[
+  Z_m(a)=\Tr\big((a|D|)^{2m}-(aD)^{2m}\big)
+\]
+is a homogeneous polynomial of degree \(2m\) on this slice.  The companion
+note \path{finite-fourier-models.tex} gives an exhaustive integer
+path-sum computation for
+\[
+  \cF=(Z_1,Z_2,Z_3,Z_4):\mathbb R^4\longrightarrow\mathbb R^4.
+\]
+At \(p=(10,1,1,1)\), it obtains
+\begin{equation}\label{eq:det}
+ \det d\cF_p=-8567570111408607080742912\ne0.
+\end{equation}
+
+\begin{corollary}[Generic global finiteness in the whole slice]
+\label{cor:24}
+There is a nonempty Zariski-open set
+\(U\subset\mathbb C^4\) such that, for every \(z\in U\),
+\begin{equation}\label{eq:384}
+  \#\{(c,x,u,v)\in\mathbb C^4:
+       (Z_1,Z_2,Z_3,Z_4)=z\}\leq 2\cdot4\cdot6\cdot8=384.
+\end{equation}
+After deleting one further proper algebraic subset of invariant space, no
+point of a fiber has \(v=0\), and the involution
+\(v\mapsto-v\) is free.  Hence there are at most \(192\) reflection orbits
+in such a fiber.
+
+In particular, for ordinary spectra whose first four zeta values belong to
+this generic set, there are at most \(192\) reflection classes of
+rotation-normalized positive geometric weights of the form
+\eqref{eq:slice}.  Competitors outside the slice are not excluded.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:poly}, using the degrees \(2,4,6,8\) and
+\eqref{eq:det}.  Reflection of the boundary parameter sends \(v\) to
+\(-v\), so every \(Z_m\), and hence \(\cF\), is invariant under this
+involution.  The image of the hyperplane \(\{v=0\}\) has Zariski closure of
+dimension at most three.  Remove that proper closed set from the generic
+target open set.  Every remaining fiber is then partitioned into free
+two-point reflection orbits, giving the bound \(384/2=192\).  Equality of
+ordinary spectra implies equality of all zeta invariants, so an ordinary
+isospectral subset is contained in the displayed finite zeta fiber.
+\end{proof}
+
+The conclusion is not vacuous on the geometric locus.  Along
+\[
+ a_c(\theta)=c+2\cos2\theta+2\cos4\theta-2\sin4\theta,
+\]
+the determinant of \(d\cF\) is a nonzero polynomial in \(c\), by
+\eqref{eq:det}.  For all sufficiently large \(c\), Fej\'er--Riesz
+factorization writes \(a_c=|P_c|^2\), with
+\(P_c/\sqrt c\to1\).  Then \(G_c=P_c^{-2}\) has positive real part and its
+primitive is univalent; hence \(a_c\) is a geometric weight.  At a large
+\(c\) outside the finite determinant zero set, \(\cF\) maps a neighborhood
+of a geometric point onto a real open set.  This open set meets the real
+points of the Zariski-open set in Corollary~\ref{cor:24}.
+
+\paragraph{Status: Proved, but restricted.}
+This upgrades the existing local inverse-function result to a generic
+global finite-to-one theorem on the entire affine slice.  It does not prove
+finiteness for exceptional zeta values, for arbitrary Fourier cutoffs, or
+against smooth competitors with infinitely many modes.
+
+\subsection{Noetherian finite determination of zeta levels}
+
+\begin{proposition}[Finite determination at a fixed Fourier cutoff]
+\label{prop:noether}
+Fix any finite-dimensional real Fourier space \(V\), choose real coordinates
+\(x_1,\ldots,x_d\), and fix target values \(z_m\in\mathbb R\) for all
+\(m\geq1\).  There is an integer \(M=M(V,(z_m))\) such that
+\begin{equation}\label{eq:noether}
+ \{x\in V:Z_m(x)=z_m\text{ for every }m\geq1\}
+ =\{x\in V:Z_m(x)=z_m\text{ for }1\leq m\leq M\}.
+\end{equation}
+The same statement holds after complexification.
+\end{proposition}
+
+\begin{proof}
+In \(\mathbb R[x_1,\ldots,x_d]\), let
+\[
+ I_M=(Z_1-z_1,\ldots,Z_M-z_M).
+\]
+The ascending chain \(I_1\subset I_2\subset\cdots\) stabilizes because the
+polynomial ring is Noetherian.  If \(I_M=I_{M+1}=\cdots\), every later
+\(Z_m-z_m\) lies in \(I_M\), so its vanishing follows from the first \(M\)
+equalities.  The reverse implication is immediate.
+\end{proof}
+
+\paragraph{Status: Proved.}
+The integer \(M\) is neither effective nor uniform in the cutoff or target.
+More importantly, the collection \(\{Z_m\}\) is not known to be complete:
+equality of all zeta invariants need not imply equality of ordinary spectra,
+and a positive-dimensional exceptional zeta fiber is not excluded.
+
+\section{Real-analytic geometry: replace isolation by exclusion of arcs}
+
+The topology ``compact and discrete implies finite'' asks for local
+isolation.  Real-analytic geometry offers a potentially weaker test: in a
+finite-dimensional analytic set, a nonisolated point produces an analytic
+arc.  One may therefore try to exclude isospectral deformations rather than
+prove a full neighborhood theorem.
+
+\subsection{Finite-dimensional analytic spectral families}
+
+\begin{proposition}[The isospectral germ is analytic in a finite family]
+\label{prop:analytic-germ}
+Let \(P\) be a finite-dimensional real-analytic manifold and suppose
+\(p\mapsto A_p\) is a real-analytic family of positive self-adjoint elliptic
+operators of order one on \(\Sone\), with common domain \(H^1(\Sone)\) and
+compact resolvent.  Then the germ at \(p_0\) of
+\[
+  \{p\in P:\Spec(A_p)=\Spec(A_{p_0})\}
+\]
+is a real-analytic set germ.
+\end{proposition}
+
+\begin{proof}
+For \(\tau>0\), define the convergent squared-resolvent trace
+\begin{equation}\label{eq:res-trace}
+  T_\tau(p)=\Tr(A_p+\tau)^{-2}
+           =\sum_{j=0}^\infty(\lambda_j(p)+\tau)^{-2}.
+\end{equation}
+It is real analytic in \(p\).  One direct trace-ideal verification is as
+follows.  Put \(Q=1+|D|\).  The operator
+\(C_p=Q(A_p+\tau)^{-1}\) is bounded and real analytic in operator norm,
+while \(Q^{-1}\) is Hilbert--Schmidt on the circle.  Thus
+\[
+  (A_p+\tau)^{-2}=Q^{-1}C_pQ^{-1}C_p
+\]
+is real analytic in trace norm, proving the claim about \(T_\tau\).
+This is also standard analytic perturbation theory \cite{Kato}.
+
+The collection \(T_\tau\), \(\tau>0\), determines the spectrum.  Indeed,
+its meromorphic continuation in \(\tau\) has double poles at
+\(-\lambda_j\), with coefficients equal to the multiplicities.  Therefore
+the isospectral germ is the common zero germ of the real-analytic functions
+\[
+  T_\tau(p)-T_\tau(p_0),\qquad \tau>0.
+\]
+The local ring of real-analytic germs on the finite-dimensional manifold
+\(P\) is Noetherian.  Hence the ideal generated by this family of germs is
+finitely generated, and the common zero germ is a real-analytic set germ.
+\end{proof}
+
+\begin{corollary}[Arc criterion in a finite family]
+\label{cor:finite-arc}
+Let \(K\) be a compact isospectral fiber in a finite-dimensional analytic
+family as in Proposition~\ref{prop:analytic-germ}.  If \(K\) contains no
+nonconstant real-analytic arc, then \(K\) is finite.
+\end{corollary}
+
+\begin{proof}
+If a point of \(K\) were nonisolated, the real-analytic curve-selection
+lemma would give a nonconstant real-analytic arc in the local isospectral
+set tending to that point; see \cite{BM}.  Thus every point is isolated.
+Compactness then makes \(K\) finite.
+\end{proof}
+
+\paragraph{Status: Proved in finite-dimensional analytic families.}
+This applies to every fixed finite Fourier family after one chooses an
+honest finite-dimensional gauge chart.  It does not supply compactness of
+that chart, nor does it exclude analytic isospectral arcs.  Its main value is
+logical: once finite-dimensional analytic structure is available, an
+isospectral-deformation calculation can replace a full local inverse
+theorem.
+
+\subsection{Analytic Fredholm maps and Lyapunov--Schmidt reduction}
+
+\begin{theorem}[Compact analytic Fredholm fiber with no arcs]
+\label{thm:fredholm-arc}
+Let \(X,Y\) be real-analytic Banach manifolds and
+\(S:X\to Y\) a real-analytic Fredholm map.  If a fiber
+\(K=S^{-1}(y)\) is compact and contains no nonconstant real-analytic arc,
+then \(K\) is finite.
+\end{theorem}
+
+\begin{proof}
+Fix \(x\in K\) and use analytic charts.  Since \(DS_x\) is Fredholm, choose
+splittings
+\[
+  T_xX=\Ker DS_x\oplus X_1,
+  \qquad
+  T_yY=\Ran DS_x\oplus C,
+\]
+where \(\Ker DS_x\) and \(C\) are finite-dimensional and the range is
+closed.  The range component of \(S-y\) has derivative in the \(X_1\)
+variable equal to an isomorphism.  The analytic implicit function theorem
+therefore solves that component as
+\(x_1=h(k)\), with \(k\in\Ker DS_x\).  The remaining equation is
+\[
+  g(k)=0,
+  \qquad g:\Ker DS_x\longrightarrow C
+\]
+with \(g\) real analytic.  Thus the fiber is locally analytically equivalent
+to a finite-dimensional real-analytic set.  Curve selection says that a
+nonisolated point would lie in the closure of a nonconstant analytic arc in
+the fiber.  By hypothesis this cannot occur.  Hence every point of \(K\) is
+isolated, and compactness gives finiteness.
+\end{proof}
+
+\begin{corollary}[Regular values of a proper index-zero map]
+If, in addition, \(S\) is proper of Fredholm index zero and \(y\) is a
+regular value, then \(S^{-1}(y)\) is finite.  The regular values are residual
+under the differentiability hypotheses of the Sard--Smale theorem
+\cite{Smale}.
+\end{corollary}
+
+\begin{proof}
+At a point over a regular value, \(DS\) is surjective.  Index zero makes its
+kernel zero, so the derivative is an isomorphism and the inverse function
+theorem makes the fiber locally discrete.  Properness makes the fiber
+compact.
+\end{proof}
+
+\paragraph{Status: Conditional for Steklov.}
+No analytic Fredholm realization of the full ordinary Steklov spectral map
+on normalized smooth weights is known.  Jollivet--Sharafutdinov compactness
+is a fixed-fiber, sequence-by-sequence statement modulo gauge; it is not a
+proof that a map into a chosen Banach spectral-data space is proper.
+
+There is also a direct obstruction at the disk.  For \(a\equiv c\), the
+first-order spectral block on
+\(E_n=\operatorname{span}\{e^{in\theta},e^{-in\theta}\}\) is
+\[
+  cn\begin{pmatrix}
+     \widehat q_0&\widehat q_{2n}\\
+     \widehat q_{-2n}&\widehat q_0
+  \end{pmatrix}.
+\]
+All odd Fourier modes are in the first-order kernel; after quotienting the
+frequency-one gauge, the kernel remains infinite-dimensional.  Therefore a
+spectral map whose derivative captures the ordinary cluster variations
+cannot be Fredholm at the disk.  Sorting eigenvalues is not differentiable
+there, while symmetric cluster coordinates have an even larger linear
+degeneracy.  A successful reduction would have to be nonlinear or
+stratified and use, for example, the quadratic coercivity of \(Z_1\) at the
+disk.
+
+\subsection{Properness and degree do not control singular fibers}
+
+\begin{proposition}[A proper polynomial map with an infinite compact fiber]
+\label{prop:proper-counter}
+Let \(h(x,y)=x^2+y^2-1\) and
+\[
+  \Phi:\mathbb R^2\longrightarrow\mathbb R^2,
+  \qquad \Phi(x,y)=(h(x,y),x h(x,y)).
+\]
+Then \(\Phi\) is a proper real-polynomial Fredholm map of index zero, but
+\[
+  \Phi^{-1}(0,0)=\{x^2+y^2=1\}
+\]
+is a circle.
+\end{proposition}
+
+\begin{proof}
+Since \(|h(x,y)|\to\infty\) as \(x^2+y^2\to\infty\), bounded subsets of the
+target have bounded preimages; closedness then gives properness.  Every map
+between two finite-dimensional manifolds of equal dimension is Fredholm of
+index zero.  The fiber identity is immediate.
+\end{proof}
+
+\paragraph{Status: Refuted.}
+Neither properness, Fredholm index zero, nor a topological degree implies
+finiteness at an exceptional singular value.  Notice that
+\(\det d\Phi=-2yh\) is not identically zero, so Theorem~\ref{thm:poly}
+correctly gives finite generic fibers while allowing this exceptional
+circle.
+
+\section{Topology and inverse limits: explicit obstructions}
+
+\subsection{Compactness plus absence of paths is false in smooth geometry}
+
+Countability does not help: \(\{0\}\cup\{1/n:n\geq1\}\) is an infinite
+compact countable set.  Absence of paths, total disconnectedness, and empty
+interior do not help either: a Cantor set is compact and infinite.  The next
+construction shows that this pathology occurs inside the geometric weight
+space, even with entire conformal maps and fixed perimeter.
+
+\begin{proposition}[A compact Cantor family with entire conformal derivatives]
+\label{prop:cantor}
+Fix \(L_0>0\).  There is a compact subset \(\mathfrak C\) of positive
+real-analytic geometric weights such that:
+\begin{enumerate}
+  \item every \(a\in\mathfrak C\) is induced by a conformal map that is
+  univalent on a neighborhood of \(\overline{\mathbb D}\);
+  \item \(\int_0^{2\pi}a^{-1}\,d\theta=L_0\) for every
+  \(a\in\mathfrak C\);
+  \item \(\mathfrak C\) is homeomorphic to the Cantor space
+  \(\{0,1\}^{\mathbb N}\), hence is infinite and contains no nonconstant
+  continuous arc;
+  \item the first \(N\) nonconstant Fourier coefficients of \(\log a\)
+  take only finitely many values on \(\mathfrak C\).
+\end{enumerate}
+This is not an isospectral family.
+\end{proposition}
+
+\begin{proof}
+Put \(\varepsilon_n=e^{-n^2}\), \(n\geq2\), and choose \(\delta>0\) so
+small that
+\[
+  \delta\sum_{n=2}^\infty 2^n\varepsilon_n<\log2.
+\]
+For \(\omega=(\omega_n)_{n\geq2}\in\{0,1\}^{\mathbb N}\), define entire
+functions
+\[
+  H_\omega(z)=\delta\sum_{n=2}^\infty
+       \omega_n\varepsilon_nz^n,
+  \qquad
+  G_\omega(z)=e^{H_\omega(z)},
+  \qquad
+  f_\omega(z)=\int_0^zG_\omega(\zeta)\,d\zeta.
+\]
+For \(|z|\leq2\),
+\[
+  |G_\omega(z)-1|
+  \leq e^{|H_\omega(z)|}-1<1,
+\]
+so \(\operatorname{Re}G_\omega>0\).  The line-segment difference quotient
+then proves that \(f_\omega\) is univalent on \(2\mathbb D\).
+
+Let
+\[
+  \ell_\omega=\int_0^{2\pi}
+      |G_\omega(e^{i\theta})|\,d\theta,
+  \qquad s_\omega=\frac{L_0}{\ell_\omega},
+  \qquad
+  a_\omega(\theta)=
+      |s_\omega G_\omega(e^{i\theta})|^{-1}.
+\]
+Then \(a_\omega\) is the geometric weight of
+\(s_\omega f_\omega\), and
+\[
+  \int_0^{2\pi}a_\omega^{-1}\,d\theta
+  =s_\omega\ell_\omega=L_0.
+\]
+Superexponential decay makes \(\omega\mapsto a_\omega\) continuous from the
+product topology into every \(C^k\) norm.  It is injective because
+\begin{equation}\label{eq:log-cantor}
+  \log a_\omega(\theta)
+  =-\log s_\omega
+   -\delta\sum_{n=2}^\infty
+      \omega_ne^{-n^2}\cos(n\theta),
+\end{equation}
+and the nonconstant Fourier coefficients recover every \(\omega_n\).
+Compactness of the Cantor space and Hausdorffness of \(C^\infty\) show that
+the map is a homeomorphism onto its compact image.  Formula
+\eqref{eq:log-cantor} also proves the finite-coordinate assertion.
+\end{proof}
+
+\paragraph{Status: Refuted as a general implication.}
+Even geometricity, fixed perimeter, a uniform holomorphic extension, smooth
+compactness, and the absence of all continuous deformations do not force a
+compact set of weights to be finite.  Proposition~\ref{prop:cantor} makes no
+isospectral claim and no claim about pairwise gauge inequivalence; it is a
+counterexample to the proposed topological inference, not to global Steklov
+finiteness.
+
+\subsection{Finite at every truncation is not enough}
+
+\begin{lemma}[The uniform inverse-limit criterion]\label{lem:uniform}
+Let \(K\) be a set and let \(\pi_N:K\to K_N\) be nested coordinate
+projections that separate points.  If
+\[
+  \sup_N\#K_N\leq B<\infty,
+\]
+then \(\#K\leq B\).
+\end{lemma}
+
+\begin{proof}
+If \(K\) contained \(B+1\) distinct points, then for each pair some
+coordinate projection would separate them.  Taking the maximum of the
+finitely many required indices gives one \(N\) at which all \(B+1\) images
+are distinct, a contradiction.
+\end{proof}
+
+\paragraph{Status: Proved.}
+Uniform finite branching would solve the set-theoretic inverse-limit
+problem.  Merely knowing \(\#K_N<\infty\) for each \(N\) does not: the
+inverse system \(K_N=\{0,1\}^N\) has Cantor inverse limit and
+\(\#K_N=2^N\).  Proposition~\ref{prop:cantor} realizes precisely this
+phenomenon in Fourier coordinates of geometric weights.
+
+There is a second, Steklov-specific obstruction.  If \(P_Na\) denotes a
+Fourier truncation of a genuinely isospectral smooth weight, then generally
+\[
+  Z_m(P_Na)\ne Z_m(a).
+\]
+The zeta path sums couple retained and discarded modes.  Thus the projection
+of the true smooth isospectral fiber is not contained in the exact algebraic
+fiber of the truncated model.  Smooth compactness gives superpolynomial tail
+bounds, but without a uniform separation or transversality estimate an
+approximate algebraic fiber can split into arbitrarily many branches.
+
+\paragraph{Status: Gap.}
+A valid inverse-limit proof needs exact compatible candidate sets together
+with a cardinal bound independent of the cutoff, or an analytic tail theorem
+showing that only uniformly many high-frequency completions correspond to
+each low-frequency candidate.  No such estimate is known.
+
+\section{Noetherianity and o-minimality: where tameness stops}
+
+\subsection{Why finite-dimensional Noetherianity does not pass to smooth weights}
+
+The polynomial ring in finitely many Fourier coefficients is Noetherian,
+which proves Proposition~\ref{prop:noether}.  The infinite-coordinate ring
+is not: in
+\[
+  \mathbb R[x_2,x_3,x_4,\ldots]
+\]
+the ideal \((x_2,x_3,x_4,\ldots)\) is not finitely generated.  More
+geometrically, for a rapidly decreasing positive sequence \(\eta_n\), the
+countably many polynomial equations
+\[
+  x_n(x_n-\eta_n)=0,\qquad n\geq2,
+\]
+cut out a compact Cantor set in a rapidly decreasing sequence space.  Each
+equation is analytic and each finite subsystem has finitely many coordinate
+choices, yet their common zero set is infinite and has no arcs.
+
+\paragraph{Status: Refuted.}
+Countably many analytic spectral equations do not acquire finite
+determinacy merely because every finite Fourier restriction is polynomial.
+Some additional coherence or Fredholm reduction is essential.
+
+\subsection{The o-minimal route}
+
+In a fixed o-minimal expansion of the real field, every definable set has a
+finite cell decomposition \cite{vddm}.  Consequently an infinite definable
+subset of \(\mathbb R^d\) has positive dimension and contains a nonconstant
+definable arc.  Thus:
+\begin{quote}
+If a compact isospectral fiber had a finite-dimensional definable model and
+contained no nonconstant definable arc, it would be finite.
+\end{quote}
+
+\paragraph{Status: Conditional.}
+The full space of unrestricted smooth weights is not a finite-dimensional
+definable set, equality of an infinite spectral sequence is an infinite
+conjunction, and no o-minimal parameterization of the normalized fiber is
+known.  Even real analyticity is insufficient: the Cantor family in
+Proposition~\ref{prop:cantor} has entire conformal derivatives.  It is an
+inverse limit of finite definable sets but is not itself o-minimal.  Hence
+o-minimality becomes useful only after essentially the same missing
+finite-dimensional reduction as in Theorem~\ref{thm:fredholm-arc}.
+
+\section{Lax equations and integrable systems}
+
+\subsection{The exact formal Lax solution}
+
+Suppose \(a_t=ae^{tq+O(t^2)}\).  Then
+\begin{equation}\label{eq:dA}
+  \dot A=\frac12(M_qA_a+A_aM_q).
+\end{equation}
+If an isospectral deformation is differentiably implemented by unitaries
+\(U_t\), with \(B=\dot U_0U_0^*\), then
+\begin{equation}\label{eq:lax}
+  \dot A=[B,A_a],\qquad B^*=-B.
+\end{equation}
+Let \(P_\lambda\) be the eigenspace projections.  Comparing blocks gives the
+necessary condition
+\begin{equation}\label{eq:block}
+  P_\lambda M_qP_\lambda=0
+  \qquad(\lambda>0),
+\end{equation}
+and, for \(\lambda\ne\mu\), the only possible off-diagonal block is
+\begin{equation}\label{eq:Bformal}
+  P_\mu BP_\lambda
+  =\frac{\mu+\lambda}{2(\lambda-\mu)}
+     P_\mu M_qP_\lambda.
+\end{equation}
+The formula is formally skew-adjoint when \(q\) is real.
+
+\paragraph{Status: Proved as an algebraic compatibility calculation.}
+Condition \eqref{eq:block} is precisely the multiple-eigenvalue
+first-variation condition in \texttt{linearized-map.tex}.  Formula
+\eqref{eq:Bformal} does not prove that \(B\) is bounded, densely defined on
+an invariant domain, or integrable to a unitary flow.  Those are substantive
+conditions.
+
+For a connected smooth boundary, the Steklov eigenvalues occur in pairs
+modulo \(O(n^{-\infty})\) around the arithmetic progression determined by
+the boundary length \cite{GPPS}.  Consequently the denominator in
+\eqref{eq:Bformal} can be superpolynomially small within a pair, while its
+numerator is of order \(n\).  Unless the corresponding matrix element of
+\(M_q\) has matching decay, the formal \(B\) is unbounded.  This is the first
+analytic obstruction to turning the block condition into a Lax flow.
+
+At the disk, the block condition has infinitely many nongauge odd-frequency
+solutions, yet the exact nonnegative invariant
+\[
+  Z_1(a)=\frac23\sum_{n=2}^\infty(n^3-n)|\widehat a_n|^2
+\]
+shows that no such direction integrates to an isospectral deformation
+through the disk.  Thus first-order Lax compatibility is far from
+sufficient.
+
+\subsection{What the integrable-systems analogy says, and what it does not}
+
+Classical Lax systems frequently have positive-dimensional isospectral
+manifolds; the Toda and Calogero--Moser mechanisms are standard examples
+\cite{Moser}.  The lesson is negative for the present goal: trace invariants
+and a Lax representation do not, by themselves, favor finite fibers.
+Additional norming data often parameterize motion inside a fixed spectral
+set.
+
+\paragraph{Status: Heuristic and falsification-oriented.}
+No Steklov Lax flow preserving the multiplicative submanifold
+\(\{a^{1/2}|D|a^{1/2}\}\) has been found.  The correct use of
+\eqref{eq:Bformal} is to test a proposed local-rigidity statement: first
+solve the diagonal block conditions, then test boundedness of \(B\), closure
+of the vector field on weights, and second-order spectral constraints.  It
+is not a finiteness proof.
+
+\section{Quasianalytic and current wave-trace routes}
+
+Jollivet--Sharafutdinov use the zeta invariants to obtain, for each Sobolev
+order, the estimates needed for \(C^\infty\) precompactness \cite{JS}.  It is
+tempting to infer a common analytic or Denjoy--Carleman class and then use
+quasianalytic continuation.
+
+\paragraph{Status: Refuted inference; remaining route is a gap.}
+Separate bounds in every \(C^k\) or Sobolev norm do not imply a positive
+analytic radius; the growth of the bounds with \(k\) must be controlled.
+No Carleman divergence condition has been derived from a fixed spectrum.
+The explicit family in Proposition~\ref{prop:cantor} also shows that even a
+uniform entire extension of the conformal derivatives does not create
+finite-dimensional curve selection.  Quasianalyticity could help identify a
+weight once all of its local jets were known, but the ordinary spectrum is
+not currently known to recover those jets in the planar conformal-weight
+problem.
+
+A current wave-trace result of Florentin proves boundary-jet recovery for
+conformal metrics under Anosov and simple-length-spectrum hypotheses in
+dimension at least three \cite{Florentin}.  The paper explicitly isolates
+dimension two as exceptional because of conformal invariance; its Anosov
+boundary mechanism does not apply to the one-dimensional boundary circle.
+Thus it supplies an instructive imported method, but not the missing planar
+input.
+
+\section{Final synthesis and the first missing implication}
+
+\subsection{What has actually been proved}
+
+\begin{enumerate}
+  \item \textsc{Proved:} On any \(d\)-dimensional polynomial spectral chart,
+  one full-rank point makes a square invariant map generically finite on the
+  whole chart, with a B\'ezout bound.
+
+  \item \textsc{Proved:} On the frequencies-\(2,4\) chart, generic values of
+  \((Z_1,Z_2,Z_3,Z_4)\) have at most \(384\) complex parameter points and at
+  most \(192\) reflection orbits.  This is a global-in-the-slice advance over
+  the previously recorded local result.
+
+  \item \textsc{Proved:} At a fixed finite Fourier cutoff, the common level
+  of all zeta invariants is determined by finitely many of them, although no
+  effective or uniform number is obtained.
+
+  \item \textsc{Proved:} In a finite-dimensional analytic spectral family,
+  or in a compact fiber of an analytic Fredholm map, absence of nonconstant
+  analytic isospectral arcs implies finiteness.
+
+  \item \textsc{Refuted:} In the full infinite-dimensional setting,
+  compactness plus no isospectral paths is not a valid abstract finiteness
+  argument.  Neither countable analyticity, finite truncation fibers,
+  properness at a singular value, nor real analyticity of the domains repairs
+  it.
+\end{enumerate}
+
+\subsection{Why Question 5 remains open}
+
+The missing implication is not merely ``exclude smooth isospectral flows.''
+It is:
+\begin{equation}\label{eq:missing}
+\boxed{
+\begin{minipage}{0.82\textwidth}
+Show that the normalized smooth isospectral germ has a local
+finite-dimensional real-analytic reduction, or at least a uniformly finite
+number of high-frequency branches over finitely many low Fourier
+coordinates.
+\end{minipage}}
+\end{equation}
+Once such a reduction exists, curve selection turns any infinite compact
+fiber into an analytic isospectral arc, and finite-order variation or Lax
+obstructions can be used to rule that arc out.  Without
+\eqref{eq:missing}, an infinite compact fiber can be Cantor-like and have no
+curves at all.
+
+\begin{target}[A precise tail-reduction target]\label{target:tail}
+On the normalized compact isospectral class \(K_\sigma\), prove that for
+every \(a\in K_\sigma\) there are an integer \(N\), a neighborhood \(U_a\),
+finitely many real-analytic maps
+\[
+  \Psi_j:V_j\subset P_NC^\infty(\Sone)
+       \longrightarrow (I-P_N)C^\infty(\Sone),
+  \qquad 1\leq j\leq B,
+\]
+such that every \(b\in K_\sigma\cap U_a\) lies on one of the graphs
+\[
+  b=P_Nb+\Psi_j(P_Nb),
+\]
+with a branch bound \(B\) uniform on \(K_\sigma\).
+\end{target}
+
+Compactness would make the local data finite in number.  Each branch would
+reduce the fiber to finite-dimensional analytic geometry, where
+Corollary~\ref{cor:finite-arc} applies.  A still stronger uniform bound on
+the finite-coordinate candidate sets would invoke Lemma~\ref{lem:uniform}
+directly.
+
+The first obstruction to Target~\ref{target:tail} is the lack of a closed-
+range high-frequency linearization.  At the disk the first derivative has
+an infinite-dimensional nongauge kernel, and paired high eigenvalues make
+the formal inverse in \eqref{eq:Bformal} badly small-divisor dominated.
+Any plausible proof must therefore use nonlinear coercivity, probably the
+positive quadratic zeta terms at singular symmetric weights, together with
+uniform tail estimates.  No such nonlinear tail theorem is presently
+available.
+
+\begin{warning}[Final status]
+The full global-finiteness question is open.  Corollary~\ref{cor:24} is a
+genuine finite-dimensional global result, not a solution of the smooth
+problem.  Hu--Shi--Tang prove that some fibers have at least two points, but
+do not decide whether every fiber is finite \cite{HuShiTang2026}.  The first
+unjustified implication in every attempted full proof is the passage from
+compact smooth spectral fibers to a finite-dimensional, Noetherian,
+definable, or uniformly finite-branch model.
+\end{warning}
+
+\begin{thebibliography}{99}
+
+\bibitem{BM}
+E.~Bierstone and P.~D. Milman,
+\emph{Semianalytic and subanalytic sets},
+Publ. Math. Inst. Hautes \`Etudes Sci. \textbf{67} (1988), 5--42,
+\href{https://doi.org/10.1007/BF02699126}{doi:10.1007/BF02699126}.
+
+\bibitem{Florentin}
+B.~Florentin,
+\emph{Steklov isospectrality of conformal metrics},
+arXiv:2501.15535 (2025),
+\url{https://arxiv.org/abs/2501.15535}.
+
+\bibitem{GPPS}
+A.~Girouard, L.~Parnovski, I.~Polterovich, and D.~A. Sher,
+\emph{The Steklov spectrum of surfaces: asymptotics and invariants},
+Math. Proc. Cambridge Philos. Soc. \textbf{157} (2014), 379--389,
+\href{https://doi.org/10.1017/S030500411400036X}
+{doi:10.1017/S030500411400036X}.
+
+\bibitem{HuShiTang2026}
+T.~Hu, J.~Shi, and Q.~Tang,
+\emph{Strictly convex Steklov-isospectral plane domains},
+arXiv:2608.10557v2 (2026).
+
+\bibitem{JS}
+A.~Jollivet and V.~Sharafutdinov,
+\emph{Steklov zeta-invariants and a compactness theorem for isospectral
+families of planar domains},
+J. Funct. Anal. \textbf{275} (2018), 1712--1755,
+\href{https://doi.org/10.1016/j.jfa.2018.06.019}
+{doi:10.1016/j.jfa.2018.06.019}.
+
+\bibitem{Kato}
+T.~Kato,
+\emph{Perturbation Theory for Linear Operators}, second edition,
+Springer, Berlin, 1976.
+
+\bibitem{Moser}
+J.~Moser,
+\emph{Three integrable Hamiltonian systems connected with isospectral
+deformations},
+Adv. Math. \textbf{16} (1975), 197--220,
+\href{https://doi.org/10.1016/0001-8708(75)90151-6}
+{doi:10.1016/0001-8708(75)90151-6}.
+
+\bibitem{Smale}
+S.~Smale,
+\emph{An infinite dimensional version of Sard's theorem},
+Amer. J. Math. \textbf{87} (1965), 861--866.
+
+\bibitem{Stacks}
+The Stacks Project Authors,
+\emph{Generically finite morphisms}, Section 29.52,
+\url{https://stacks.math.columbia.edu/tag/02NV}, accessed 3 August 2026.
+
+\bibitem{vddm}
+L.~van den Dries and C.~Miller,
+\emph{Geometric categories and o-minimal structures},
+Duke Math. J. \textbf{84} (1996), 497--540,
+\href{https://doi.org/10.1215/S0012-7094-96-08416-1}
+{doi:10.1215/S0012-7094-96-08416-1}.
+
+\end{thebibliography}
+
+\end{document}

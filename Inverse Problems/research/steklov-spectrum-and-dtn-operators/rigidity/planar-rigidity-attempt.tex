@@ -1,0 +1,1280 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,longtable}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{conditional}[theorem]{Conditional theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{target}[theorem]{Research target}
+\newtheorem{computation}[theorem]{Exact computation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb S^1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Length}{\operatorname{Length}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\status}[1]{\textsc{#1}}
+
+\title{Planar Steklov Non-Rigidity and the Remaining Inverse Problems\\
+The new counterexample, cubic phase recovery, and two exact triangle separations}
+\author{}
+\date{3 September 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Let \(\Omega\subset\R^2\) be a bounded connected Euclidean domain and let
+\(0=\sigma_0<\sigma_1\leq\sigma_2\leq\cdots\) be its ordinary Steklov
+spectrum.  The universal question whether this spectrum determines \(\Omega\)
+up to rigid motion and reflection now has a negative answer.  Hu--Shi--Tang
+construct noncongruent isospectral pairs which are simply connected, strictly
+convex, have real-analytic boundary, and may be chosen arbitrarily close to
+the disk in the \(C^\infty\) topology \cite{HuShiTang2026}.  This September
+revision records the effect of that theorem on an earlier positive proof
+attempt.
+
+For smooth simply connected domains, the problem reduces exactly to
+injectivity, modulo disk automorphisms and reflection, of
+\[
+  a\longmapsto\Spec\bigl(a^{1/2}|D|a^{1/2}\bigr),
+  \qquad a=|f'|^{-1}.
+\]
+The Hu--Shi--Tang theorem shows that this map is not injective on any
+neighborhood of the constant weight.  The source calculations nevertheless
+show that scalar zeta invariants lose traceless
+information in the double disk clusters.  The new proposed mechanism is
+therefore \emph{cluster-word recovery}: the characteristic data of all
+\(2\times2\) clusters should recover the real balanced Fourier words, which
+are precisely the polynomial invariants separating rotation-and-reflection
+orbits at finite Fourier cutoff.  This mechanism can still separate
+restricted families or help describe finite fibers, but it cannot yield
+global or neighborhood injectivity on the full geometric locus.
+
+Two rigorous advances are proved.  First, for the affine analytic path
+\(a_t=1+tq\), with Fourier support in
+\(\{\pm2,\pm3,\pm4,\pm5\}\), the cubic coefficients of the sums of the two
+clusters issuing from the disk eigenvalues \(1\) and \(2\) recover both real
+bispectra
+\(\Real(q_2^2\overline{q_4})\) and
+\(\Real(q_2q_3\overline{q_5})\).  Consequently they recover the complete
+cubic coefficient of normalized Euclidean area.  This is the first exact
+calculation in the project in which individual cluster data repair the
+cutoff-five failure of scalar zeta data.
+
+Second, a Rellich--Wirtinger lower bound for \(\sigma_1\) on a star-shaped
+polygon, combined with exact-rational interval evaluation of elementary
+Rayleigh quotients, proves that both explicit two-element triangular
+characteristic-polynomial collision pairs isolated in the project are not
+Steklov isospectral.  These are genuine static spectral separations, though
+they do not settle all exceptional triangle fibers.  The final sections
+retain the former conditional completion argument in order to identify which
+conjunction of uniform cluster-word and tail estimates is now known to be
+impossible.  The principal surviving questions are area audibility, global
+finiteness of each fixed spectral fiber, and classification of the new
+isospectral pairs.
+\end{abstract}
+
+\tableofcontents
+
+\section{Problem, conventions, and definitive status}
+\label{sec:status}
+
+For a bounded connected planar domain \(\Omega\) with sufficiently regular
+boundary, the ordinary Steklov problem is
+\begin{equation}\label{eq:steklov}
+  \Delta u=0\quad\text{in }\Omega,
+  \qquad
+  \partial_\nu u=\sigma u\quad\text{on }\partial\Omega,
+\end{equation}
+where \(\nu\) is the outward unit normal.  Its spectrum, counted with
+multiplicity, is
+\[
+  0=\sigma_0<\sigma_1\leq\sigma_2\leq\cdots\uparrow\infty.
+\]
+Congruence below permits translations, rotations, and reflections.
+
+\begin{theorem}[Hu--Shi--Tang]\label{thm:HST}
+There exist pairs of noncongruent bounded Euclidean planar domains with the
+same ordinary Steklov spectrum, including multiplicities.  The domains may
+be chosen simply connected and strictly convex, with real-analytic boundary,
+and arbitrarily close to the disk in the \(C^\infty\) topology.
+\end{theorem}
+
+\noindent
+\textsc{Cited theorem}; see \cite[Theorem~1.1.2]{HuShiTang2026}.  The
+construction fixes the boundary length at \(2\pi\).  The paper does not assert
+that the two Euclidean areas are different.
+
+The natural smooth simply connected, multiply connected, and polygonal
+versions are logically distinct.  Corners contribute scattering data absent
+for smooth boundaries, while a multiply connected conformal reduction has
+several coupled boundary components.  No result below silently identifies
+these settings.
+
+\begin{warning}[Status as of 3 September 2026]\label{warn:status}
+Universal planar Steklov rigidity and its smooth simply connected version are
+refuted by Theorem~\ref{thm:HST}.  Universal rigidity for Euclidean polygons
+remains open.  The weaker assertion that the ordinary spectrum determines
+Euclidean area also remains open for arbitrary smooth simply connected
+domains, because \cite{HuShiTang2026} does not compare the areas of its pairs.
+The earlier examples of Gordon--Herbrich--Webb concern abstract flat surfaces,
+mixed planar sloshing problems, or non-Euclidean metrics on balls; they remain
+distinct from the ordinary Euclidean counterexamples of Hu--Shi--Tang.
+\end{warning}
+
+There are substantial positive results.  The spectrum determines the number
+of boundary components and their individual lengths as an unordered multiset
+\cite{GPPS2014}.  The disk is spectrally rigid among smooth simply connected
+planar domains by the equality case in Weinstock's inequality, equivalently
+by the sharp zeta inequality \cite{Weinstock1954,JSZeta2018}.  Almost every
+triangle is determined among triangles, and several polygonal subclasses are
+rigid within specified comparison classes \cite{DrydenEtAl2025,DrydenEtAl2026}.
+Jin--Wang prove that a circular annulus is determined among all smooth planar
+domains \cite{JinWang2026}.  None of these results implies the universal
+statement refuted by Theorem~\ref{thm:HST}.
+
+\subsection{Audit of the project sources}
+
+Every supplied source was inspected before the present attempt.  The paths
+below are relative to the directory containing \texttt{survey.tex}. Their roles are as
+follows.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.29\textwidth}
+                  >{\raggedright\arraybackslash}p{0.63\textwidth}}
+\toprule
+Source & Material imported or tested here\\
+\midrule
+\endfirsthead
+\toprule
+Source & Material imported or tested here\\
+\midrule
+\endhead
+\path{boundary-data/planar-weight-tools.tex}
+& Exact Riemann-map reduction to \(A_a=a^{1/2}|D|a^{1/2}\), disk-automorphism
+and reflection gauge, scale, perimeter, and reconstruction of a domain from
+a geometric weight orbit.\\
+\path{boundary-data/planar-area.tex}
+& Outer-function formula for area, one-mode recovery, disk area Hessian,
+zeta Hessians, and second-order area audibility along analytic isospectral
+deformations through the disk.\\
+\path{boundary-data/area-cubic-zeta-obstruction.tex}
+& Cubic real-bispectrum formula for area; an all-zeta cubic collision with
+different area; exact separation of that collision by the fifth cluster;
+massive-DtN and Grunsky representations of area.\\
+\path{spectral-fibers/linearized-map.tex},
+\path{spectral-fibers/local-rigidity-attempts.tex}
+& First variation, the disk cluster blocks, the infinite-dimensional
+half-turn-symmetry kernel, and the precise failure of naive infinitesimal
+rigidity.\\
+\path{spectral-fibers/finite-fourier-models.tex},
+\path{spectral-fibers/invariant-algebra-attempts.tex}
+& Exact finite-path formulas, invariant algebra, and global uniqueness of one
+geometric weight within the complete \(\{0,\pm2,\pm4\}\) Fourier family.\\
+\path{spectral-fibers/finite-spectral-bifurcation-attempts.tex},
+\path{spectral-fibers/tail-coercivity-attempts.tex}
+& Exact analytic deformations preserving arbitrary finite spectral windows
+under finite Gram hypotheses, and exact curves preserving arbitrary finite
+lists of zeta invariants plus perimeter.\\
+\path{spectral-fibers/secant-tail-attempts.tex},
+\path{spectral-fibers/second-order-cokernel-attempts.tex},
+\path{spectral-fibers/heat-density-moment-attempts.tex}
+& Failure of absolute compactness to control normalized secants, positive
+second-order functionals that do not annihilate corrections, and the
+remaining squared-eigenfunction moment/tame-inverse problem.\\
+\path{spectral-fibers/global-mechanisms-attempts.tex},
+\path{spectral-fibers/global-finiteness.tex},
+\path{spectral-fibers/research-frontier.tex}
+& Finite-dimensional Noetherian mechanisms, counterexamples to invalid
+inverse-limit arguments, compactness-to-finiteness reductions, and the final
+source claim ledger.\\
+\path{rigidity/polygonal-domains.tex}
+& Characteristic polynomial, finite triangle fibers, two explicit collision
+pairs, strict area ordering in two-odd fibers, and the Green-kernel formula
+for \(\zeta_\Omega(2)\).\\
+\path{rigidity/conformal-type.tex}
+& Boundary-component data and the distinction between the annular result and
+the unresolved higher-connectivity inverse problem.\\
+\path{rigidity/ball-rigidity.tex},
+\path{boundary-data/volume-audibility.tex}
+& Read as consistency checks on claim scope; their higher-dimensional
+arguments do not transfer to planar domain reconstruction.\\
+\bottomrule
+\end{longtable}
+
+The source conclusions are not treated as assumptions beyond the statements
+proved there or cited from the literature.  In particular, finite Fourier
+uniqueness is never promoted to smooth uniqueness, scalar zeta equality is
+never promoted to full isospectrality, and characteristic-polynomial equality
+for polygons is never promoted to equality of exact spectra.
+
+\section{The exact smooth simply connected reduction}
+\label{sec:reduction}
+
+Let \(\Omega\) be a bounded simply connected domain with \(C^\infty\) Jordan
+boundary.  Choose a conformal diffeomorphism
+\(f:\D\to\Omega\), smooth on the closures, and define
+\begin{equation}\label{eq:weight}
+  a(e^{i\theta})=|f'(e^{i\theta})|^{-1}.
+\end{equation}
+On \(\T\), set
+\[
+  D=-i\frac{d}{d\theta},
+  \qquad |D|e^{in\theta}=|n|e^{in\theta}.
+\]
+
+\begin{proposition}[Weighted-circle model]\label{prop:weighted-circle}
+The Dirichlet-to-Neumann operator of \(\Omega\) is unitarily equivalent to
+\begin{equation}\label{eq:Aa}
+  A_a=a^{1/2}|D|a^{1/2}
+  \quad\text{on }L^2(\T,d\theta).
+\end{equation}
+Consequently
+\(
+  \Spec(\Lambda_\Omega)=\Spec(A_a)
+\)
+with multiplicities, including zero.
+\end{proposition}
+
+\begin{proof}
+If \(u\) is harmonic on \(\Omega\) and \(v=u\circ f\), conformal covariance of
+the normal derivative gives
+\[
+  |D|v=|f'|\,(\Lambda_\Omega u)\circ f.
+\]
+Thus the pulled-back eigenvalue equation is
+\(a|D|v=\sigma v\) on
+\(L^2(\T,a^{-1}d\theta)\).  Multiplication by \(a^{-1/2}\) is a unitary map
+from that weighted space to ordinary \(L^2(d\theta)\) and conjugates
+\(a|D|\) to \eqref{eq:Aa}.
+\end{proof}
+
+A different Riemann map does not give the same function \(a\).  For
+\(\varphi\in\Aut(\D)\), the action is
+\begin{equation}\label{eq:gauge}
+  (\varphi\cdot a)(\zeta)
+  =\frac{a(\varphi(\zeta))}{|\varphi'(\zeta)|}.
+\end{equation}
+Reflection sends \(a(e^{i\theta})\) to \(a(e^{-i\theta})\), after allowing an
+antiholomorphic disk automorphism.  Both operations preserve the spectrum.
+The perimeter is
+\begin{equation}\label{eq:perimeter}
+  L=\Length(\partial\Omega)
+  =\int_0^{2\pi}a(e^{i\theta})^{-1}\,d\theta,
+\end{equation}
+and is spectral by the Weyl law.
+
+\begin{theorem}[Weight orbit and domain congruence]\label{thm:orbit-domain}
+Let \(a_1,a_2\) be geometric weights of smooth simply connected planar
+domains.  Their full holomorphic/antiholomorphic disk-gauge orbits agree if
+and only if the domains are Euclidean congruent.
+\end{theorem}
+
+\begin{proof}
+Suppose
+\(a_2=(a_1\circ\varphi)/|\varphi'|\).  Then
+\(|f_2'|=|(f_1\circ\varphi)'|\) on \(\T\).  The quotient of the two zero-free
+holomorphic derivatives has boundary modulus one; the maximum principle
+applied to the quotient and its reciprocal makes it a constant phase.
+Integration gives
+\(f_2=e^{i\gamma}f_1\circ\varphi+b\).  The antiholomorphic case reduces to
+this one after a Euclidean reflection.  The converse follows by reversing
+the calculation.
+\end{proof}
+
+\begin{corollary}[Equivalent inverse problem]\label{cor:equivalent}
+Smooth simply connected planar Steklov rigidity is equivalent to the
+following statement:
+\begin{quote}
+If \(a,b\) are geometric positive smooth weights and
+\(\Spec(A_a)=\Spec(A_b)\), then \(a\) and \(b\) lie in the same
+holomorphic/antiholomorphic disk-gauge orbit.
+\end{quote}
+\end{corollary}
+
+This formulation is exact.  It also identifies why an abstract surface
+argument is insufficient: an interior conformal change equal to one at the
+boundary preserves the full static Dirichlet-to-Neumann operator on a
+Riemannian surface while changing its area.  Planar rigidity must use the
+flatness and global univalence encoded by the geometric-weight condition.
+
+\section{Why scalar spectral invariants do not close the problem}
+\label{sec:obstructions}
+
+For a smooth weight, the high Steklov eigenvalues form asymptotically double
+clusters.  At the disk,
+\[
+  \Spec(|D|)=\{0,1,1,2,2,3,3,\ldots\},
+  \qquad E_n=\Span\{e_n,e_{-n}\}.
+\]
+The negative-even zeta invariants and relative heat coefficients are traces
+of functions of \(A_a\).  They see sums of closed Fourier paths, but not all
+matrix information within each \(E_n\).
+
+Theorem~\ref{thm:HST} supplies the decisive nonlinear obstruction: every
+\(C^\infty\) neighborhood of the disk contains two mutually isospectral
+geometric weights in distinct gauge-and-reflection orbits.  It does not say
+that either domain is isospectral to the disk, so pointwise isolation of the
+disk's own spectral fiber remains compatible with the theorem.  The source
+calculations establish four additional obstructions that any analysis of the
+fibers must respect.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\item At the disk, the first spectral derivative sees the Fourier modes
+\(q_{2n}\) through the \(2\times2\) block
+\[
+  n\begin{pmatrix}q_0&q_{2n}\\q_{-2n}&q_0\end{pmatrix}.
+\]
+All odd modes are invisible to first order, whereas only the first harmonic
+is infinitesimal disk gauge.
+
+\item Every half-turn-periodic geometric weight has an infinite-dimensional
+nongauge first-order kernel.  Thus local rigidity cannot be obtained from a
+simple injective differential on all strata.
+
+\item For every finite list of zeta invariants and perimeter, the project
+constructs non-gauge analytic curves on which those finitely many data are
+exactly constant.  Under a finite squared-eigenfunction independence
+hypothesis, the same is true for every finite window of actual simple
+eigenvalues.  No finite spectral truncation can prove smooth rigidity.
+
+\item Most decisively for area, two analytic disk deformations have identical
+scalar spectral-zeta germs through cubic order while their normalized areas
+have different cubic coefficients.  The fifth double cluster separates the
+same paths at that order.  Therefore the missing information is not another
+scalar trace of the same kind; it is traceless cluster information.
+\end{enumerate}
+
+Sequential compactness of normalized isospectral families
+\cite{JollivetSharafutdinov2018} does not repair these defects.  Compactness
+plus finite-cutoff injectivity does not imply injectivity in the inverse
+limit, and the project contains explicit fixed-invariant sequences whose
+normalized Fourier secants escape through arbitrarily high modes.
+
+\section{A new mechanism: closed cluster words}
+\label{sec:cluster-words}
+
+The natural replacement for scalar zeta data in the former rigidity attempt
+was the characteristic data of each double cluster.  This section gives the
+algebraic reason it remains useful at finite cutoff.  Theorem~\ref{thm:HST}
+shows that it cannot be a complete invariant on the full geometric locus,
+because the exact cluster characteristic data are already contained in the
+ordinary spectrum.
+
+\subsection{Balanced Fourier words}
+
+Let
+\[
+  q(\theta)=\sum_{k=-K}^Kq_ke^{ik\theta},
+  \qquad q_{-k}=\overline{q_k}.
+\]
+Rotation by \(\theta_0\) acts on the positive coefficients by
+\begin{equation}\label{eq:rotation-action}
+  q_k\longmapsto e^{ik\theta_0}q_k,
+\end{equation}
+and reflection acts by complex conjugation.  For multi-indices
+\(\alpha,\beta\in\N^K\), the monomial
+\(
+ q^\alpha\overline q^{\,\beta}
+\)
+is called \emph{balanced} if
+\begin{equation}\label{eq:balance}
+  \sum_{k=1}^Kk(\alpha_k-\beta_k)=0.
+\end{equation}
+These are exactly the rotation-invariant complex monomials.
+
+\begin{theorem}[Balanced words separate the geometric finite quotient]
+\label{thm:invariant-separation}
+Let \(q,p\in\C^K\).  Suppose
+\begin{equation}\label{eq:balanced-equality}
+ \Real(q^\alpha\overline q^{\,\beta})
+ =\Real(p^\alpha\overline p^{\,\beta})
+\end{equation}
+for every balanced pair \((\alpha,\beta)\).  Then \(q\) and \(p\) differ by a
+rotation \eqref{eq:rotation-action}, possibly followed by reflection.
+\end{theorem}
+
+\begin{proof}
+Let \(G=O(2)\) act on \(\C^K\) by rotations and conjugation as above.  The
+real polynomial invariants of the rotation subgroup are linear combinations
+of balanced monomials and their conjugates.  Taking the reflection-fixed
+part leaves the real parts appearing in \eqref{eq:balanced-equality}; hence
+these real balanced words generate \(\R[\C^K]^G\).
+
+It remains to recall why invariant polynomials separate compact-group
+orbits.  Distinct \(G\)-orbits are disjoint compact subsets.  A continuous
+function can separate them; averaging over \(G\) makes it invariant.  By
+Stone--Weierstrass, a polynomial approximates this function uniformly on the
+union of the two orbits, and averaging that polynomial over \(G\) gives an
+invariant polynomial with different values on the two orbits.  Therefore
+equality of all invariant polynomials implies equality of the \(G\)-orbits.
+\end{proof}
+
+A balanced monomial can be represented by a closed walk on the Fourier
+lattice.  If \(j_1+\cdots+j_m=0\), then
+\begin{equation}\label{eq:word}
+  W(j_1,\ldots,j_m)=q_{j_1}\cdots q_{j_m}
+\end{equation}
+is balanced, with negative indices interpreted as conjugates.  The partial
+sums of the \(j_r\) form a closed path in \(\mathbb Z\).
+
+\subsection{Why cluster perturbation produces closed words}
+
+For the affine path
+\begin{equation}\label{eq:affine-path-general}
+  A(t)=(1+tq)^{1/2}|D|(1+tq)^{1/2},
+\end{equation}
+the Fourier matrix element of the first perturbation is
+\begin{equation}\label{eq:V-matrix}
+  V_{rs}=\frac{|r|+|s|}{2}\,q_{r-s}.
+\end{equation}
+Every term in a cluster trace is obtained by multiplying matrix elements
+around a closed index cycle.  The increments telescope to zero, so the
+associated Fourier product is exactly a balanced word.  Resolvent factors
+supply rational weights depending on the intermediate lattice points.  The
+cluster anchor \(n\) changes those weights, especially when a path crosses
+the origin where the symbol \(|k|\) changes slope.
+
+This gives a concrete proposed replacement for the failed scalar-zeta route.
+
+\begin{target}[Finite cluster-word completeness]\label{target:finite-CW}
+Fix \(K\).  On the real trigonometric polynomials with Fourier support in
+\(\{\pm1,\ldots,\pm K\}\), prove that the algebra generated by the Taylor
+coefficients of the trace and determinant of every disk-cluster effective
+matrix contains the full \(O(2)\)-invariant polynomial algebra; equivalently,
+it separates rotation-and-reflection orbits.
+\end{target}
+
+The source cutoff-four calculation and Theorem~\ref{thm:cubic-cutoff-five}
+below verify nontrivial low-degree pieces of this target.  Scalar zeta
+invariants alone fail at cutoff five because they sum over the cluster anchor
+and lose a traceless direction.  Retaining individual clusters restores that
+direction.
+
+\begin{target}[Uniform nonlinear tail estimate]\label{target:tail}
+For smooth geometric weights near a normalized reference weight, prove a
+quantitative estimate that controls the first Fourier invariant on which two
+weights differ by the corresponding difference of exact cluster
+characteristic data, with a remainder summable uniformly over the high
+Fourier tail.
+\end{target}
+
+Target~\ref{target:finite-CW} is algebraic and finite-dimensional.
+Target~\ref{target:tail} is the genuinely microlocal/Fr\'echet step.  The
+project's secant examples show that ordinary absolute zeta coercivity is too
+weak for it.
+
+\begin{conditional}[Conditional local rigidity from cluster words]
+\label{thm:conditional-rigidity}
+Assume Targets~\ref{target:finite-CW} and \ref{target:tail} in a
+neighborhood of the disk, after fixing scale and a local disk-automorphism
+slice.  Then the ordinary Steklov spectrum is locally injective on geometric
+weights modulo reflection.  Consequently the corresponding smooth simply
+connected planar domains are locally spectrally rigid.
+\end{conditional}
+
+\begin{proof}
+Suppose \(a\) and \(b\) are isospectral and lie in the chosen slice.  If
+their finite Fourier jets differ, choose the first invariant degree/cutoff at
+which their \(O(2)\)-orbits differ.  By
+Theorem~\ref{thm:invariant-separation} and
+Target~\ref{target:finite-CW}, some cluster characteristic coefficient
+detects this difference.  Target~\ref{target:tail} prevents higher Fourier
+modes and higher nonlinear orders from cancelling its leading contribution.
+This contradicts equality of the exact cluster spectra.  Hence every finite
+Fourier jet agrees.  Smoothness then gives \(a=b\) in the slice.  Restoring
+the gauge and using Theorem~\ref{thm:orbit-domain} proves domain congruence.
+\end{proof}
+
+The proof is conditional precisely at the two targets; no hidden
+finite-dimensional reduction is being used.  Theorem~\ref{thm:HST} now shows
+that these targets cannot both hold with the stated uniformity on any full
+neighborhood of the disk.  The finite algebraic target may remain true on a
+fixed cutoff; the counterexample forces failure in the passage to the exact
+smooth problem, but does not by itself identify the first cutoff or estimate
+at which that failure occurs.
+
+\section{Exact cubic recovery from the first two clusters}
+\label{sec:cubic-recovery}
+
+This section proves a finite but genuinely matrix-valued instance of the
+cluster-word mechanism.
+
+Let
+\begin{equation}\label{eq:q-cutoff5}
+ q(\theta)=\sum_{k=2}^5
+ \bigl(q_ke^{ik\theta}+\overline{q_k}e^{-ik\theta}\bigr),
+ \qquad a_t=1+tq.
+\end{equation}
+For small real \(t\), \(a_t>0\).  Let
+\(\lambda_{n,+}(t),\lambda_{n,-}(t)\) denote the two eigenvalues of
+\(A_{a_t}\) converging to the disk eigenvalue \(n\), and put
+\begin{equation}\label{eq:tau-n}
+  \tau_n(t)=\lambda_{n,+}(t)+\lambda_{n,-}(t).
+\end{equation}
+Define the two real bispectra
+\begin{equation}\label{eq:B22B23}
+  B_{22}=\Real(q_2^2\overline{q_4}),
+  \qquad
+  B_{23}=\Real(q_2q_3\overline{q_5}).
+\end{equation}
+
+\subsection{A cluster-trace perturbation formula}
+
+\begin{lemma}[Cubic sum of an isolated cluster]\label{lem:cluster-trace}
+Let \(H\) be self-adjoint and let \(n\) be an isolated eigenvalue of finite
+multiplicity with spectral projection \(P\).  Set \(Q=I-P\) and
+\[
+  R=Q(n-H)^{-1}Q.
+\]
+Suppose
+\[
+  A(t)=H+tV+t^2W+t^3X+O(t^4)
+\]
+is a real-analytic self-adjoint family, and let \(\lambda_j(t)\) be the
+eigenvalues in the cluster issuing from \(n\).  Define
+\begin{align*}
+ K_1&=PVP,\\
+ K_2&=P(W+VRV)P,\\
+ K_3&=P(X+WRV+VRW+VRVRV)P,\\
+ S&=PVR^2VP.
+\end{align*}
+Then
+\begin{equation}\label{eq:cluster-trace-formula}
+ \sum_j\lambda_j(t)
+ =n\,\operatorname{rank}P
+ +t\Tr K_1+t^2\Tr K_2
+ +t^3\bigl(\Tr K_3-\Tr(K_1S)\bigr)+O(t^4).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write an eigenvalue as \(n+\delta\) and eliminate the \(Q\)-component in the
+block eigenvalue equation.  Expanding the \(Q\)-resolvent gives the Feshbach
+operator
+\[
+ -\delta I+tK_1+t^2K_2+t^3K_3-t^2\delta S+O(t^4)=0.
+\]
+The coefficient of \(t^3\) in the sum of its roots is the trace of \(K_3\)
+minus the sum of
+\(\mu\langle v,Sv\rangle\) over the first-order eigenpairs
+\((\mu,v)\) of \(K_1\).  That sum is \(\Tr(K_1S)\).  The formula extends
+across multiplicities by continuity, or directly by taking the trace of the
+Riesz-projected operator.
+\end{proof}
+
+For \eqref{eq:q-cutoff5},
+\begin{equation}\label{eq:sqrt-expansion}
+  a_t^{1/2}=1+\frac t2q-\frac{t^2}{8}q^2+\frac{t^3}{16}q^3+O(t^4).
+\end{equation}
+Writing \(M_h\) for multiplication by \(h\), one has
+\begin{align}
+ V&=M_{q/2}|D|+|D|M_{q/2},\label{eq:V}\\
+ W&=-M_{q^2/8}|D|-|D|M_{q^2/8}
+       +M_{q/2}|D|M_{q/2},\label{eq:W}\\
+ X&=M_{q^3/16}|D|+|D|M_{q^3/16}
+   -M_{q/2}|D|M_{q^2/8}-M_{q^2/8}|D|M_{q/2}.
+\label{eq:X}
+\end{align}
+All sums below are finite.
+
+\begin{theorem}[Cutoff-five cubic cluster recovery]
+\label{thm:cubic-cutoff-five}
+For the path \eqref{eq:q-cutoff5},
+\begin{align}
+ [t^3]\tau_1(t)
+ &=\frac92 B_{22}+\frac{1552}{45}B_{23},
+ \label{eq:T1}\\
+ [t^3]\tau_2(t)
+ &=24B_{22}+\frac{16}{15}B_{23}.
+ \label{eq:T2}
+\end{align}
+The coefficient matrix has determinant
+\begin{equation}\label{eq:det-cluster}
+ \det\begin{pmatrix}
+  9/2&1552/45\\
+  24&16/15
+ \end{pmatrix}
+ =-\frac{12344}{15}\ne0.
+\end{equation}
+Hence these two cluster sums recover \(B_{22}\) and \(B_{23}\) exactly.
+\end{theorem}
+
+\begin{proof}
+Use the orthonormal Fourier basis \(e_k=(2\pi)^{-1/2}e^{ik\theta}\).  Formula
+\eqref{eq:V-matrix} gives, in the ordered bases \((e_n,e_{-n})\),
+\[
+ K_1^{(1)}=\begin{pmatrix}0&q_2\\\overline{q_2}&0\end{pmatrix},
+ \qquad
+ K_1^{(2)}=\begin{pmatrix}0&2q_4\\2\overline{q_4}&0\end{pmatrix}.
+\]
+A direct substitution of \eqref{eq:V}--\eqref{eq:X} into
+Lemma~\ref{lem:cluster-trace} gives, for the cluster at \(1\),
+\begin{align*}
+ \Tr K_3^{(1)}
+ &=\frac{17}{2}B_{22}+\frac{559}{15}B_{23},\\
+ \Tr\bigl(K_1^{(1)}S^{(1)}\bigr)
+ &=4B_{22}+\frac{25}{9}B_{23}.
+\end{align*}
+For reference, the entries responsible for the correction are
+\[
+ (S^{(1)})_{1,-1}
+ =2\overline{q_2}q_4+\frac{25}{18}\overline{q_3}q_5.
+\]
+Subtracting gives \eqref{eq:T1}.
+
+At the cluster \(2\), the corresponding finite sums are
+\begin{align*}
+ \Tr K_3^{(2)}
+ &=25B_{22}+\frac{16}{15}B_{23},\\
+ \Tr\bigl(K_1^{(2)}S^{(2)}\bigr)&=B_{22},
+ \qquad
+ (S^{(2)})_{2,-2}=\frac14q_2^2.
+\end{align*}
+This gives \eqref{eq:T2}.  Finally, exact row reduction yields
+\eqref{eq:det-cluster}.
+\end{proof}
+
+\subsection{The cubic coefficient of area}
+
+For a geometric weight \(a=|f'|^{-1}\), define the scale-invariant normalized
+area
+\begin{equation}\label{eq:J}
+  J(a)=\frac{4\pi\Area(\Omega_a)}{L(a)^2}.
+\end{equation}
+The disk has \(J=1\).  The outer-function calculation in the project gives,
+for the affine path \eqref{eq:q-cutoff5},
+\begin{equation}\label{eq:J-cubic}
+ [t^3]J(a_t)
+ =\frac{44}{15}B_{22}+\frac{22}{3}B_{23}.
+\end{equation}
+Combining this with Theorem~\ref{thm:cubic-cutoff-five} gives the following
+fully spectral formula.
+
+\begin{corollary}[Cubic area from two cluster sums]
+\label{cor:cubic-area}
+Let
+\(T_n=[t^3]\tau_n(t)\).  Then
+\begin{equation}\label{eq:area-from-clusters}
+ [t^3]J(a_t)
+ =\frac{4862}{23145}T_1
+  +\frac{46013}{555480}T_2.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The inverse of the matrix in \eqref{eq:det-cluster} is
+\[
+ \begin{pmatrix}
+ -2/1543&194/4629\\
+ 45/1543&-135/24688
+ \end{pmatrix}.
+\]
+Multiplying the area row \((44/15,22/3)\) by this inverse gives the two
+coefficients in \eqref{eq:area-from-clusters}.
+\end{proof}
+
+\begin{remark}[Geometric realization]
+For sufficiently small \(|t|\), every weight \(a_t\) in
+\eqref{eq:q-cutoff5} is geometric.  Indeed, the normalized outer function
+with boundary modulus \(a_t^{-1}\) converges to \(1\) in \(C^1(\overline\D)\).
+Its real part is therefore positive, and the primitive is univalent by the
+Noshiro--Warschawski criterion.  Thus
+Corollary~\ref{cor:cubic-area} concerns genuine analytic planar domains, not
+only abstract weights.
+\end{remark}
+
+\begin{remark}[What this repairs and what it does not]
+At Fourier cutoff five, the cubic parts of all scalar negative-even zeta
+invariants have a nontrivial common kernel that is not annihilated by the
+area row.  The two individual cluster sums above remove the two relevant
+bispectral unknowns for an affine path.  This is evidence for
+Target~\ref{target:finite-CW}.  It is not a nonlinear local rigidity theorem:
+a general analytic deformation has an independent quadratic acceleration,
+and a static spectrum at one nonzero parameter does not automatically reveal
+all Taylor coefficients of a chosen homotopy.
+\end{remark}
+
+The exact symbolic audit is contained in the accompanying file
+\path{certificates/affine_cluster_certificate.py}.  It uses a Fourier range larger
+than every possible cubic walk and checks \eqref{eq:T1}--\eqref{eq:det-cluster}
+with rational arithmetic in SymPy.
+
+\section{A Rellich--Wirtinger bound for polygons}
+\label{sec:rellich}
+
+The polygonal source isolates explicit finite characteristic-polynomial
+fibers but leaves exact spectral separation open.  We now separate its two
+first concrete pairs using only \(\sigma_1\).
+
+\subsection{A star-shaped lower bound}
+
+Let \(\Omega\) be a bounded star-shaped planar Lipschitz domain, and choose a
+star center \(x_0\).  On each smooth boundary arc, write
+\begin{equation}\label{eq:h-t}
+  h=(x-x_0)\cdot\nu,
+  \qquad
+  t=(x-x_0)\cdot\tau,
+\end{equation}
+where \(\tau\) is the positively oriented unit tangent.  Set
+\[
+ h_0=\operatorname*{ess\,inf}_{\partial\Omega}h,
+ \quad
+ h_1=\operatorname*{ess\,sup}_{\partial\Omega}h,
+ \quad
+ T=\operatorname*{ess\,sup}_{\partial\Omega}|t|.
+\]
+
+\begin{theorem}[Rellich--Wirtinger lower bound]
+\label{thm:rellich-wirtinger}
+Assume \(h_0>0\).  Then
+\begin{equation}\label{eq:RW}
+  \sigma_1(\Omega)
+  \geq
+  \frac{2\pi}{L}
+  \frac{\sqrt{T^2+h_0h_1}-T}{h_1},
+  \qquad L=\Length(\partial\Omega).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let \(u\) be a first Steklov eigenfunction.  Its boundary mean is zero.  The
+planar Rellich identity, obtained by applying the multiplier
+\(x-x_0\) to the harmonic equation, is
+\begin{equation}\label{eq:rellich-id}
+ \int_{\partial\Omega}h\bigl(|u_s|^2-\sigma_1^2u^2\bigr)\,ds
+ =2\sigma_1\int_{\partial\Omega}t\,u_su\,ds.
+\end{equation}
+For polygons, this identity follows by truncating the vertices and passing to
+the limit; convex-corner Robin regularity makes the boundary terms
+integrable.  Equivalently, it is the standard weak Rellich identity on a
+star-shaped Lipschitz domain.
+
+Set
+\[
+  X=\|u_s\|_{L^2(\partial\Omega)},
+  \qquad U=\|u\|_{L^2(\partial\Omega)}.
+\]
+Equation \eqref{eq:rellich-id} and Cauchy--Schwarz imply
+\[
+  h_0X^2\leq h_1\sigma_1^2U^2+2T\sigma_1XU.
+\]
+Since \(u\) has boundary mean zero, the sharp Wirtinger inequality on the
+circle of length \(L\) gives \(X/U\geq2\pi/L\).  Solving the quadratic
+inequality for \(\sigma_1\) yields \eqref{eq:RW}.
+\end{proof}
+
+Every triangle is tangential.  Taking \(x_0\) to be the incenter gives
+\(h_0=h_1=r\), the inradius.  If \(s=L/2\) and \(a_{\min}\) is the shortest
+side, then
+\begin{equation}\label{eq:T-triangle}
+  T=s-a_{\min}.
+\end{equation}
+Indeed, on each side the tangency point divides the side into the standard
+tangent lengths \(s-a,s-b,s-c\).
+
+\begin{corollary}[Isosceles triangle bound]\label{cor:isosceles-bound}
+Let an isosceles triangle have perimeter \(L\) and equal base angles
+\(\alpha\in(0,\pi/3]\).  Then
+\begin{equation}\label{eq:isosceles-lower}
+  \sigma_1L\geq2\pi\tan\frac{\alpha}{4}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For equal side length \(\ell\), the base is \(2\ell\cos\alpha\).  Thus
+\(T=\ell\cos\alpha\), while
+\[
+  r=\frac{\ell\sin\alpha\cos\alpha}{1+\cos\alpha}.
+\]
+Hence \(T/r=\cot(\alpha/2)\).  Substituting \(h_0=h_1=r\) into
+\eqref{eq:RW} and using
+\[
+ \sqrt{1+\cot^2x}-\cot x=\tan(x/2)
+\]
+gives \eqref{eq:isosceles-lower}.
+\end{proof}
+
+\subsection{Exact Rayleigh upper bounds}
+
+A perimeter-one triangle with angles \((A,B,C)\) has opposite side lengths
+\begin{equation}\label{eq:sides}
+  (a,b,c)=
+  \frac{(\sin A,\sin B,\sin C)}{\sin A+\sin B+\sin C}
+\end{equation}
+and the coordinate realization
+\begin{equation}\label{eq:coords}
+  P_0=(0,0),\qquad P_1=(c,0),\qquad
+  P_2=(b\cos A,b\sin A).
+\end{equation}
+For any \(p\in H^1(\Omega)\), subtracting its boundary mean gives the trial
+bound
+\begin{equation}\label{eq:rayleigh}
+  \sigma_1(\Omega)
+  \leq
+  \frac{\int_\Omega|\nabla p|^2\,dx}
+       {\int_{\partial\Omega}(p-\overline p_{\partial})^2\,ds}.
+\end{equation}
+
+For an edge of length \(\ell\) whose endpoint \(x\)-coordinates are \(x_i\) and \(x_j\),
+\begin{equation}\label{eq:edge-moment}
+  \int_e x^m\,ds
+  =\frac{\ell}{m+1}\sum_{r=0}^m x_i^{m-r}x_j^r.
+\end{equation}
+If \(X_0,X_1,X_2\) are the vertex values of the affine coordinate \(x\), then
+\begin{equation}\label{eq:interior-x2}
+  \int_\Omega x^2\,dx
+  =\frac{\Area(\Omega)}6
+   \left(\sum_iX_i^2+\sum_{i<j}X_iX_j\right).
+\end{equation}
+Equations \eqref{eq:sides}--\eqref{eq:interior-x2} reduce the relevant
+Rayleigh quotients to elementary trigonometric expressions.
+
+\begin{computation}[Certified trial bounds]\label{comp:triangle-trials}
+Let
+\[
+ T_{3,15}:\quad
+ \left\{\frac{\pi}{3},\frac\pi{15},\frac{3\pi}{5}\right\},
+ \qquad
+ T_{5,45}:\quad
+ \left\{\frac{\pi}{5},\frac\pi{45},\frac{7\pi}{9}\right\},
+\]
+with perimeter one.  Using \(p=x^2\) for \(T_{3,15}\) and \(p=x\) for
+\(T_{5,45}\), exact-rational interval arithmetic gives
+\begin{align}
+  \cR_{T_{3,15}}[x^2]
+  &\in
+  [0.789735817905421,\,0.789735823287733]
+  <\frac{79}{100},
+  \label{eq:R1-cert}\\
+  \cR_{T_{5,45}}[x]
+  &\in
+  [0.377071480694171,\,0.377071486060060]
+  <\frac{19}{50}.
+  \label{eq:R2-cert}
+\end{align}
+The enclosure uses only
+\[
+ \frac{103993}{33102}<\pi<\frac{104348}{33215}
+\]
+and alternating Taylor bounds for sine and cosine on \([0,\pi/2]\).  All
+subsequent operations are exact rational interval operations.  The complete
+certificate is the accompanying file
+\path{certificates/triangle_interval_certificate.py}.
+\end{computation}
+
+\subsection{Separation of the two explicit characteristic fibers}
+
+The polygonal characteristic polynomial from
+\cite{KLPPS2021,LPPS2022,DrydenEtAl2026} has the two exact collisions
+\begin{align}
+ T_{3,15}&:\left\{\frac{\pi}{3},\frac\pi{15},\frac{3\pi}{5}\right\},
+ &T_{5,5}&:\left\{\frac{\pi}{5},\frac{\pi}{5},\frac{3\pi}{5}\right\},
+ \label{eq:pair1}\\
+ T_{5,45}&:\left\{\frac{\pi}{5},\frac\pi{45},\frac{7\pi}{9}\right\},
+ &T_{9,9}&:\left\{\frac{\pi}{9},\frac{\pi}{9},\frac{7\pi}{9}\right\}.
+ \label{eq:pair2}
+\end{align}
+Within the two-odd-angle class, the first is a two-element fiber for
+\(P(t)=\cos t-1/2\); the second pair has the common characteristic polynomial
+\(P(t)=\cos t-\sin(9\pi/14)\).  Equality of these polynomials gives only
+asymptotic spectral agreement, not exact isospectrality.
+
+\begin{theorem}[Both displayed triangle collisions are spectrally separated]
+\label{thm:triangle-separation}
+After normalizing all four triangles in \eqref{eq:pair1}--\eqref{eq:pair2}
+to perimeter one,
+\begin{align}
+ \sigma_1(T_{3,15})&<\sigma_1(T_{5,5}),
+ \label{eq:sep1}\\
+ \sigma_1(T_{5,45})&<\sigma_1(T_{9,9}).
+ \label{eq:sep2}
+\end{align}
+Consequently neither displayed pair is Steklov isospectral.
+\end{theorem}
+
+\begin{proof}
+For \(T_{5,5}\), Corollary~\ref{cor:isosceles-bound} with
+\(\alpha=\pi/5\) gives
+\[
+ \sigma_1(T_{5,5})
+ \geq2\pi\tan\frac\pi{20}
+ >\frac{\pi^2}{10}
+ >\frac9{10}.
+\]
+Here \(\tan x>x\) and \(\pi>3\).  On the other hand,
+Computation~\ref{comp:triangle-trials} and the Rayleigh principle give
+\[
+ \sigma_1(T_{3,15})<\frac{79}{100}<\frac9{10},
+\]
+proving \eqref{eq:sep1}.
+
+Likewise, for \(T_{9,9}\),
+\[
+ \sigma_1(T_{9,9})
+ \geq2\pi\tan\frac\pi{36}
+ >\frac{\pi^2}{18}
+ >\frac12,
+\]
+whereas
+\[
+ \sigma_1(T_{5,45})<\frac{19}{50}<\frac12.
+\]
+This proves \eqref{eq:sep2}.
+\end{proof}
+
+\begin{remark}[Significance]
+Theorem~\ref{thm:triangle-separation} closes the two first concrete
+finite-candidate tests in the polygonal source without computing the full
+spectrum or \(\zeta_\Omega(2)\).  It also confirms that equality of the
+corner characteristic polynomial is substantially weaker than exact
+Steklov isospectrality.  The argument does not prove that every exceptional
+triangle fiber is separated: for large denominators, distinct unit-fraction
+solutions can be arbitrarily close to the isosceles one, and the present
+coarse lower/upper bounds need not remain disjoint.
+\end{remark}
+
+\section{Why the former smooth completion route cannot be universal}
+\label{sec:attempt-completion}
+
+The preceding calculations suggested the following proof architecture before
+Theorem~\ref{thm:HST}.  It is retained as an audit of the failed universal
+route and as a possible scheme for restricted comparison classes.
+
+\subsection{Step 1: recover the finite invariant quotient}
+
+At a fixed Fourier cutoff \(K\), form the exact characteristic polynomial of
+each two-dimensional cluster.  Expand it in the Fourier coefficients of the
+weight.  Every coefficient is an \(O(2)\)-invariant sum of closed words.  One
+then tries to order words by length and by maximal excursion of their Fourier
+walk.  Low cluster anchors detect crossings of the singular point of
+\(|k|\), producing weights not available from the high-frequency scalar
+trace.  The desired triangular statement is that, after lower words are
+known, a finite collection of anchors isolates each new balanced word.
+
+At degree two, the disk zeta Hessians already recover every Fourier modulus
+at a fixed cutoff by a polynomial-moment/Vandermonde argument.  At degree
+three, scalar zeta data recover cutoff four but fail at cutoff five; the two
+cluster sums in Theorem~\ref{thm:cubic-cutoff-five} restore the missing
+bispectral coordinates.  These facts are consistent with triangular
+cluster-word recovery, but they do not prove it at arbitrary degree.
+
+\subsection{Step 2: turn formal separation into static local separation}
+
+Even complete knowledge of all Taylor coefficients along an artificially
+chosen homotopy is not automatically encoded by the endpoint spectrum.  A
+valid proof must work with the exact analytic map
+\[
+  a\longmapsto
+  \bigl\{\text{trace and determinant of each exact cluster}\bigr\}
+\]
+and show that its invariant Taylor algebra gives a quantitative local
+coordinate system on the quotient.  In a finite Fourier family,
+Noetherianity and analytic geometry make this plausible and, at the
+\(\{0,\pm2,\pm4\}\) weight studied in the sources, exact global finite-family
+uniqueness is already proved.  The missing statement is uniform in the
+cutoff.
+
+\subsection{Step 3: control smooth tails}
+
+For smooth weights in arclength coordinates, the difference between the
+Dirichlet-to-Neumann operator and its model \(|D|\) is smoothing.  This is
+both an advantage and the central obstruction: high Fourier changes produce
+superpolynomially small spectral effects.  The project proves that absolute
+zeta bounds do not control normalized secants and that every finite list of
+invariants admits exact tail deformations.  Therefore one needs a relative
+estimate of the schematic form
+\begin{equation}\label{eq:relative-tail}
+ \|\Pi_{>K}(a-b)\|_{H^s}
+ \leq C_s\,
+ \bigl\|\text{high-cluster data of }A_a-A_b\bigr\|_{\mathcal Y_{s+\mu}}
+ +o\bigl(\|a-b\|_{H^s}\bigr),
+\end{equation}
+with finite derivative loss \(\mu\), uniformly on a normalized compact
+spectral fiber.  No estimate of this strength is presently known.  Naive
+polynomial sequence spaces are too large because the paired high clusters
+satisfy superpolynomial compatibility relations.
+
+\subsection{Step 4: globalize}
+
+Jollivet--Sharafutdinov compactness supplies sequential compactness modulo
+conformal gauge for normalized smooth simply connected isospectral families
+\cite{JollivetSharafutdinov2018}.  If local isolation with uniform constants
+were established on every symmetry stratum, the compact fiber would be
+finite.  To obtain uniqueness rather than finiteness, one would still need a
+global separation principle, a connectedness theorem for a suitable
+spectral sublevel, or a monotone deformation whose equality case is rigid.
+No such final global mechanism is currently available.
+
+\begin{warning}[Failure forced by the counterexample]
+The present smooth argument cannot yield neighborhood injectivity near the
+disk.  Theorem~\ref{thm:HST} proves that the proposed uniform static
+cluster-word completeness and relative tail control cannot both hold on the
+full geometric locus with the strength used above.  The theorem does not
+identify which analytic estimate fails, and finite calculations can still
+be valid on restricted families.  For global finiteness, the relevant target
+is pointwise isolation of each member of a fixed fiber, not pairwise
+injectivity on one neighborhood containing many different spectra.
+\end{warning}
+
+\section{Multiply connected domains and counterexample audit}
+\label{sec:multi}
+
+For a smooth planar domain with several boundary components, the spectrum
+hears their number and lengths \cite{GPPS2014}.  The conformal model involves
+a multiply connected reference domain together with coupled boundary
+weights.  Jin--Wang's annular determinant calculation recovers the annular
+conformal class and proves circular-annulus rigidity
+\cite{JinWang2026}.  Arbitrary doubly connected weights, and all triply
+connected conformal moduli, remain outside the simply connected
+cluster-word reduction above.
+
+The standard transplantation route was also checked as a possible
+counterexample mechanism.  Known planar Laplace-isospectral drums are
+isospectral for certain mixed Steklov--Neumann or Steklov--Dirichlet problems,
+and Gordon--Herbrich--Webb construct Steklov-isospectral abstract surfaces and
+metrics \cite{GordonHerbrichWebb2021}.  Hu--Shi--Tang overcome the pure
+Euclidean obstruction by a reflector-free Sunada construction on disk-type
+orbifold quotients, removal of the interior cone points, and realization of
+the resulting near-constant analytic boundary weights by univalent maps
+\cite{HuShiTang2026}.  Their construction gives exact ordinary Steklov
+isospectrality and noncongruence; it does not produce a fixed-spectrum
+continuous family or decide area audibility.
+
+\section{Claim ledger}
+\label{sec:ledger}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.37\textwidth}
+                  >{\raggedright\arraybackslash}p{0.16\textwidth}
+                  >{\raggedright\arraybackslash}p{0.37\textwidth}}
+\toprule
+Claim & Status & Evidence or first missing step\\
+\midrule
+\endfirsthead
+\toprule
+Claim & Status & Evidence or first missing step\\
+\midrule
+\endhead
+The ordinary Steklov spectrum determines every bounded Euclidean planar
+domain.
+& \status{Refuted}
+& Hu--Shi--Tang's strictly convex real-analytic simply connected pairs
+\cite{HuShiTang2026}.\\
+Smooth simply connected rigidity is equivalent to injectivity of
+\(a\mapsto\Spec(A_a)\) modulo disk gauge and reflection.
+& \status{Proved}
+& Proposition~\ref{prop:weighted-circle},
+Theorem~\ref{thm:orbit-domain}, and Corollary~\ref{cor:equivalent}.\\
+Real balanced Fourier words separate finite rotation/reflection orbits.
+& \status{Proved}
+& Theorem~\ref{thm:invariant-separation}.\\
+Exact cluster characteristic data recover every balanced word at every finite
+cutoff.
+& \status{Open}
+& Target~\ref{target:finite-CW}; verified only in selected low-degree models.\\
+The first two disk cluster sums recover all cutoff-five affine cubic area
+data.
+& \status{Proved}
+& Theorem~\ref{thm:cubic-cutoff-five} and
+Corollary~\ref{cor:cubic-area}; exact symbolic certificate supplied.\\
+This cubic calculation proves nonlinear local rigidity near the disk.
+& \status{False as stated}
+& General paths have acceleration terms; endpoint spectra do not reveal the
+Taylor series of an arbitrary homotopy; smooth tails remain uncontrolled.\\
+The two explicit triangular characteristic-collision pairs are exactly
+Steklov isospectral.
+& \status{False}
+& Theorem~\ref{thm:triangle-separation} separates each pair already by
+\(\sigma_1\).\\
+Every triangle is determined among triangles by its Steklov spectrum.
+& \status{Open}
+& Almost-everywhere and subclass results are known; exceptional finite fibers
+remain \cite{DrydenEtAl2026}.\\
+A circular annulus is determined among smooth planar domains.
+& \status{Cited theorem}
+& Jin--Wang \cite{JinWang2026}.\\
+Compactness of a normalized isospectral class implies uniqueness.
+& \status{False}
+& Compactness gives no local or global separation; normalized secant control
+is missing.\\
+Targets~\ref{target:finite-CW} and \ref{target:tail} imply local smooth
+simply connected rigidity near the disk.
+& \status{Valid conditional; hypotheses impossible jointly}
+& Theorem~\ref{thm:conditional-rigidity} gives the implication, while the
+Hu--Shi--Tang pairs in every neighborhood of the disk refute its conclusion
+and hence the conjunction of its hypotheses.\\
+Proposed inference: the Hu--Shi--Tang construction disproves planar area
+audibility.
+& \status{Not established}
+& The cited theorem proves noncongruence but makes no assertion that the two
+Euclidean areas differ.\\
+\bottomrule
+\end{longtable}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Universal planar Steklov rigidity is refuted by Hu--Shi--Tang.  The source
+corpus explains why several simpler positive routes fail: neither heat
+coefficients, negative-even zeta invariants, finite eigenvalue windows, nor
+compactness alone can determine a smooth planar domain.  Cluster
+characteristic data remain stronger than scalar traces and useful on
+restricted Fourier families.  Closed cluster walks produce the balanced
+Fourier words whose real parts separate the finite quotient, and the
+cutoff-five calculation recovers cubic area data precisely where scalar zeta
+invariants fail.  Exact cluster data nevertheless cannot separate all smooth
+geometric weights, because the Hu--Shi--Tang pairs have identical full
+spectra.
+
+On the polygonal side, the Rellich--Wirtinger estimate gives an unexpectedly
+simple exact separator for the two principal exceptional candidate pairs.
+This removes two possible counterexample tests and supplies a reusable
+screening tool for future finite fibers.
+
+The central surviving problems are weaker and more sharply posed.  Determine
+whether the Hu--Shi--Tang partners have the same Euclidean area; determine
+whether every fixed smooth planar spectral fiber is finite; and locate the
+precise failure of cluster-word separation in the smooth limit.  Uniform
+tail estimates may still prove pointwise isolation or finiteness, but no such
+estimate can imply pairwise injectivity on a full neighborhood of the disk.
+
+\appendix
+
+\section{Algebraic audit of the cutoff-five cluster calculation}
+\label{app:cluster-audit}
+
+For reproducibility, write independent symbols \(z_k=q_k\) and
+\(w_k=q_{-k}\), \(2\leq k\leq5\).  Before imposing
+\(w_k=\overline{z_k}\), the exact Fourier-matrix calculation gives
+\begin{align*}
+ [t^3]\tau_1(t)
+ &=\frac{1}{180}\bigl[
+ 405(w_2^2z_4+w_4z_2^2)
+ +3104(w_2w_3z_5+w_5z_2z_3)\bigr],\\
+ [t^3]\tau_2(t)
+ &=\frac4{15}\bigl[
+ 45(w_2^2z_4+w_4z_2^2)
+ +2(w_2w_3z_5+w_5z_2z_3)\bigr].
+\end{align*}
+Each parenthesis is twice the corresponding real bispectrum, yielding
+\eqref{eq:T1}--\eqref{eq:T2}.  Enlarging the Fourier truncation from
+\([-20,20]\) to \([-30,30]\) leaves the expressions unchanged; cubic paths
+from clusters \(1\) and \(2\) cannot reach the artificial boundary.
+
+The exact verification script additionally checks
+\[
+ \det M=-\frac{12344}{15},
+ \qquad
+ (44/15,22/3)M^{-1}
+ =\left(\frac{4862}{23145},\frac{46013}{555480}\right).
+\]
+No floating-point decision enters this calculation.
+
+\section{Audit of the triangle interval certificate}
+\label{app:triangle-audit}
+
+For \(p=x\), the numerator in \eqref{eq:rayleigh} is \(\Area(\Omega)\), and
+the denominator is
+\[
+ \int_{\partial\Omega}x^2\,ds
+ -\frac1L\left(\int_{\partial\Omega}x\,ds\right)^2.
+\]
+For \(p=x^2\), the numerator is
+\(4\int_\Omega x^2\,dx\), and the denominator is
+\[
+ \int_{\partial\Omega}x^4\,ds
+ -\frac1L\left(\int_{\partial\Omega}x^2\,ds\right)^2.
+\]
+All moments are evaluated by \eqref{eq:edge-moment} and
+\eqref{eq:interior-x2}.  Sine and cosine are bounded by alternating Taylor
+polynomials after reducing every angle to \([0,\pi/2]\).  Because all
+quantities entering the final denominators are enclosed away from zero,
+ordinary rational interval arithmetic is valid.  The script asserts the
+strict rational inequalities
+\[
+ \cR_{T_{3,15}}[x^2]<\frac{79}{100},
+ \qquad
+ \cR_{T_{5,45}}[x]<\frac{19}{50},
+\]
+so the proof of Theorem~\ref{thm:triangle-separation} does not depend on
+rounded decimal output.
+
+\section{Potential next calculations}
+\label{app:next}
+
+The following tasks are concrete and falsifiable.  Their order agrees with
+the corpus-level ranking in \texttt{../survey.tex}: the first two feed the two
+active projects, while the remaining calculations support longer routes.
+
+\begin{enumerate}
+\item Apply Theorem~\ref{thm:rellich-wirtinger} uniformly to every two-odd
+triangle fiber in \cite{DrydenEtAl2026}.  Where the lower and trial upper
+intervals overlap, use the exact Green-kernel formula for \(\zeta_\Omega(2)\)
+from the polygonal source.  The target is a theorem for the entire two-odd
+class, not another finite list of examples.
+
+\item Reconstruct the degree-seven point--line Belyi maps and the two
+normalized Hu--Shi--Tang Blaschke products.  Factor their derivatives into
+inner and outer parts and compare the Bergman norms of the outer factors.
+Equality would leave planar area audibility open; inequality would furnish
+the first planar counterexample.  No conclusion about area may be inferred
+from noncongruence alone.  The cited paper proves smooth convergence as
+\(\varepsilon\to0\), not smooth dependence at \(\varepsilon=0\); do not use
+the disk jet theorems until a regular or Puiseux parameterization is proved.
+
+\item Seek a relative version of the smoothing normal form in which the
+cross-Hardy block is represented by a weighted Grunsky operator.  Area is the
+first Grunsky minor, whereas ordinary determinants encode global singular
+values.  The desired planar sum rule must recover the marked first minor from
+the symplectically constrained cluster data.
+
+\item Compute, for Fourier cutoffs \(K=6,7,8\), the joint rank of the cubic
+cluster traces and cubic coefficients of squared cluster gaps.  Preliminary
+exact experiments show that cluster traces alone cease to span all cubic
+bispectra at cutoff eight, while one gap coefficient repairs that cutoff.
+This indicates that both trace and determinant are genuinely needed.
+
+\item Formulate the finite cluster-word map as a morphism from the Hilbert
+quotient \(\C^K/O(2)\) to the product of cluster characteristic spaces.
+Use elimination to test whether it is generically finite and whether its
+exceptional locus is exactly the expected symmetry strata.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{../steklov-references}
+
+\end{document}

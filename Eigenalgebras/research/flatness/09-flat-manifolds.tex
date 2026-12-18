@@ -1,0 +1,366 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{9}
+
+\title{09. The converse: which flat manifolds have an $N$-product basis}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Depends on:} note~1 only.  \emph{Independent of notes 2--8}: this note
+is pure Fourier analysis on a torus.\qquad
+\textbf{Used in:} note~0, to turn the main theorem into a classification, and
+note~14, for the flat-model quantum-limit contrast.
+\end{center}
+
+\medskip
+
+Note~8 shows that admitting an $N$-product basis forces flatness.  This note
+settles the converse, determines the optimal complex constant, and gives
+two-sided bounds for the optimal real constant.  The complex answer depends
+only on the holonomy order; the exact real answer is open in general and can
+also reflect affine phase data.
+
+\begin{theorem}[Exact complex constant and real bounds]
+\label{thm:flat-constants}
+Let $M=\R^n/\Gamma$ be a positive-dimensional compact flat manifold with
+Bieberbach sequence $1\to\Lambda\to\Gamma\to H\to1$, so that $T=\R^n/\Lambda$ is
+a flat torus cover with deck group $F=\Gamma/\Lambda\cong H$, the holonomy
+group.  Let $\nu_\C(M)$ and $\nu_\R(M)$ be the least $N$ for which
+$L^2(M;\C)$, respectively $L^2(M;\R)$, admits an orthonormal Laplace eigenbasis
+whose pairwise products use at most $N$ basis elements.  Then
+\[
+    \nu_\C(M)=\abs H,
+    \qquad
+    2\abs H\le\nu_\R(M)\le4\abs H .
+\]
+In particular every compact flat manifold admits an $N$-product basis for some
+finite $N$.
+\end{theorem}
+
+\begin{idea}
+On the torus cover, multiplication of characters is addition of frequencies:
+one term, always.  Passing to $M$ replaces a character by the average of its
+holonomy orbit, and a product of two orbit sums is a sum over the orbit of one
+factor --- so $\abs H$ terms.  Passing from complex to real doubles the count
+twice over, once because $\pm\xi$ must be paired to make a real function and
+once because a complex product must be split into real and imaginary parts.
+The lower bounds say that no cleverer basis can do better.
+\end{idea}
+
+\section{The upper bound}
+
+\begin{proof}[Proof of $\nu_\C(M)\le\abs H$]
+Write a deck transformation as $g(x)=A_gx+b_g$ with $A_g\in H$.  For
+$\xi\in\Lambda^*$ set $e_\xi(x)=e^{2\pi i\ip{\xi}{x}}$ and let
+\[
+    Pf=\frac1{\abs F}\sum_{g\in F}f\circ g,
+    \qquad u_\xi=Pe_\xi .
+\]
+Then
+\begin{equation}\label{eq:affine-action}
+    e_\xi\circ g=e^{2\pi i\ip{\xi}{b_g}}e_{A_g^*\xi},
+\end{equation}
+so $F$ acts on the Fourier modes lying over a fixed $H$-orbit by monomial
+matrices.  Since the induced permutation action on that orbit is transitive,
+the invariant subspace of $\Span_\C\{e_\eta:\eta\in H\xi\}$ has dimension at
+most one, and is spanned by $u_\xi$ when $u_\xi\ne0$.  Choosing one
+representative per orbit with $u_\xi\ne0$ and normalising gives an orthogonal
+complex Laplace eigenbasis of $L^2(M;\C)=L^2(T;\C)^F$; note $\overline{u_\xi}
+=u_{-\xi}$.  All members of an $H$-orbit have the same length, hence the same
+Laplace eigenvalue, so this is indeed an eigenbasis.
+
+Because $u_\eta$ is $F$-invariant, $(Pf)u_\eta=P(fu_\eta)$.  Hence
+\begin{equation}\label{eq:product}
+    u_\xi u_\eta
+    =P(e_\xi u_\eta)
+    =\frac1{\abs F}\sum_{g\in F}e^{2\pi i\ip{\eta}{b_g}}u_{\xi+A_g^*\eta},
+\end{equation}
+which involves at most $\abs F=\abs H$ basis lines.
+\end{proof}
+
+\begin{proof}[Proof of $\nu_\R(M)\le4\abs H$]
+Take the complex orbit basis above, which is closed under conjugation.  From
+each pair $u,\overline u$ take the normalised $\Re u,\Im u$; from a
+conjugation-fixed line take one real unit vector.  This is a real orthonormal
+Laplace eigenbasis, and products of its members are controlled by the two
+complex products $uv$ and $u\overline v$, e.g.
+\[
+    \Re u\,\Re v=\tfrac12\Re(uv)+\tfrac12\Re(u\overline v),
+    \qquad
+    \Re u\,\Im v=\tfrac12\Im(uv)-\tfrac12\Im(u\overline v).
+\]
+Each of $uv,u\overline v$ has at most $\abs H$ complex orbit terms by
+\eqref{eq:product}, and the real or imaginary part of a single complex orbit
+term uses at most two real basis elements.
+\end{proof}
+
+\section{The lower bounds}
+
+Both lower bounds come from one separation mechanism.
+
+\begin{lemma}[Separation]\label{lem:separation}
+Let $G\le\OO(n)$ be finite and preserve $\Lambda^*$.  Let $\phi,\psi$ be torus
+eigenfunctions with Fourier supports $\Xi,\Sigma$.  Suppose
+$\wh\phi(\xi_0)\ne0$ and $\norm\xi=\norm{\xi_0}$ for all $\xi\in\Xi$; suppose
+$\wh\psi(B^*\eta_0)\ne0$ for every $B\in G$ and $\norm\eta=\norm{\eta_0}$ for
+all $\eta\in\Sigma$.  Suppose finally that the numbers $\ip{\xi_0}{B^*\eta_0}$,
+$B\in G$, are pairwise distinct and that
+\[
+    \ip{\xi-\xi_0}{\xi_0+B^*\eta_0}\ne0
+    \qquad(\xi\in\Xi\setminus\{\xi_0\},\ B\in G).
+\]
+Then $\phi\psi$ has nonzero projection onto at least $\abs G$ distinct Laplace
+eigenspaces.
+\end{lemma}
+
+\begin{proof}
+Put $\kappa_B=\xi_0+B^*\eta_0$.  The Fourier coefficient of $\phi\psi$ at
+$\kappa_B$ can only come from the pair $(\xi_0,B^*\eta_0)$: if $\xi+\eta=
+\kappa_B$ with $\xi\in\Xi$, $\eta\in\Sigma$, then equality of the radii
+$\norm\xi=\norm{\xi_0}$ and $\norm\eta=\norm{\eta_0}$ forces
+$\ip\xi\eta=\ip{\xi_0}{B^*\eta_0}$, whence
+$\ip{\xi-\xi_0}{\xi_0+B^*\eta_0}=0$ and therefore $\xi=\xi_0$,
+$\eta=B^*\eta_0$.  Thus $\widehat{\phi\psi}(\kappa_B)=
+\wh\phi(\xi_0)\wh\psi(B^*\eta_0)\ne0$.  The numbers $\norm{\kappa_B}^2$ are
+distinct because the inner products $\ip{\xi_0}{B^*\eta_0}$ are, so these
+coefficients lie in $\abs G$ distinct eigenspaces.
+\end{proof}
+
+\begin{proof}[Proof of $\nu_\C(M)\ge\abs H$]
+Choose $\xi_0\in\Lambda^*$ with trivial $H$-stabiliser; such points exist since
+a lattice is not contained in the finite union of fixed hyperplanes of the
+nonidentity elements of $H$.  Then $u_{\xi_0}\ne0$, so any complex
+$N$-product eigenbasis contains some $\phi$ with $\wh\phi(\xi_0)\ne0$.  Choose
+$\eta_0\in\Lambda^*$ with trivial $H$-stabiliser satisfying the two genericity
+conditions of Lemma~\ref{lem:separation} with $G=H$; this excludes only
+finitely many proper affine hyperplanes and linear subspaces.  Since
+$u_{\eta_0}\ne0$, some basis element $\psi$ has $\wh\psi(\eta_0)\ne0$, and
+$F$-invariance with \eqref{eq:affine-action} gives $\wh\psi(A^*\eta_0)\ne0$ for
+all $A\in H$.  Lemma~\ref{lem:separation} makes $\phi\psi$ meet at least
+$\abs H$ eigenspaces; a combination of fewer than $\abs H$ eigenbasis elements
+cannot.
+\end{proof}
+
+\begin{proof}[Proof of $\nu_\R(M)\ge2\abs H$]
+First, $-\Id\notin H$: an affine isometry $x\mapsto-x+b$ fixes $b/2$,
+contradicting freeness of the $\Gamma$-action.  So $K=\langle H,-\Id\rangle$ has
+order $2\abs H$.  Choose $\xi_0$ with trivial $K$-stabiliser.  Then
+$u_{\xi_0}\ne0$ and $-\xi_0\notin H\xi_0$, so a real or imaginary part of
+$u_{\xi_0}$ has nonzero coefficient at $\xi_0$; expanding it in a real
+$N$-product eigenbasis produces $\phi$ with $\wh\phi(\xi_0)\ne0$.  Choose
+$\eta_0$ generically for $G=K$ and a real basis element $\psi$ with
+$\wh\psi(\eta_0)\ne0$.  Invariance gives nonzero coefficients at $A^*\eta_0$
+for $A\in H$, and reality gives them at the negatives; so
+Lemma~\ref{lem:separation} applies with $G=K$ and $\phi\psi$ meets at least
+$\abs K=2\abs H$ eigenspaces.
+\end{proof}
+
+\section{When the real bound is sharp}
+
+\begin{proposition}[Termwise phase refinement]\label{prop:phase-refinement}
+Suppose the complex orbit basis can be rephased so that, after each summand of
+\eqref{eq:product} is rewritten in the chosen orbit representative, every
+summand coefficient is real or purely imaginary.  Then $\nu_\R(M)=2\abs H$.
+\end{proposition}
+
+\begin{proof}
+Use the real basis of real and imaginary parts.  In the product formulas, each
+of $uv$ and $u\overline v$ has at most $\abs H$ summands, and by hypothesis the
+real or imaginary part of each summand is a multiple of a \emph{single} real
+basis vector.  So every real product uses at most $2\abs H$ real basis
+elements.  The lower bound is Theorem~\ref{thm:flat-constants}.
+\end{proof}
+
+\begin{corollary}[Quarter phases]\label{cor:quarter}
+If, after translating the affine origin, every deck transformation has
+$b_g\in\tfrac14\Lambda/\Lambda$, then $\nu_\R(M)=2\abs H$.
+\end{corollary}
+
+\begin{proof}
+In that normalisation all Fourier phases in \eqref{eq:affine-action} are fourth
+roots of unity, as is the scalar relating $u_\zeta$ to the chosen
+representative of its $H$-orbit.  Hence each summand of \eqref{eq:product},
+rewritten in the chosen basis, has coefficient in $\R\cup i\R$, and
+Proposition~\ref{prop:phase-refinement} applies.
+\end{proof}
+
+\section{The case \texorpdfstring{$N=2$}{N=2}}
+
+\begin{corollary}[Classification of $2$-product bases]\label{cor:2PP}
+A closed connected Riemannian manifold admits a $2$-product basis if and only
+if it is a flat torus.
+\end{corollary}
+
+\begin{proof}
+A flat torus has the sine--cosine $2$-product basis (note~1, \S4).  Conversely,
+a $2$-product basis forces flatness by Theorem~8.3, and then
+Theorem~\ref{thm:flat-constants} gives $2\abs H\le\nu_\R(M)\le2$, so $H$ is
+trivial and $M$ is a flat torus.
+\end{proof}
+
+\end{document}

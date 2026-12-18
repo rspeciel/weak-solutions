@@ -1,0 +1,927 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{target}[theorem]{Research target}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{attempt}[theorem]{Attempt}
+
+\newcommand{\Sone}{\mathbb S^1}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\widehatp}[1]{\widehat{#1}}
+
+\title{Zeta coercivity versus escaping secants:\\
+what the compactness estimates do and do not prove}
+\author{}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note tests whether the exact lower bounds of
+Jollivet--Sharafutdinov can supply the missing relative Fourier-tail estimate
+in the global-finiteness problem for the ordinary planar Steklov spectrum.
+They cannot do so by themselves.  Their argument gives absolute bounds in
+every Sobolev norm for a normalized isospectral class.  After a difference is
+divided by its vanishing size, those bounds acquire the reciprocal of that
+size and give no compactness of normalized secants.
+
+This loss is genuine.  We construct geometric weights \(a_N\to a^{(r)}\), all
+with the same perimeter and the same exact value of \(Z_1\), all satisfying
+the standard normalization \(\widehat{a_N}_1=0\), for which the normalized
+differences converge weakly to zero through mutually orthogonal high Fourier
+modes.  The construction even converges in the topology of entire periodic
+functions.  Using the existing full-rank frequencies-\(2,4\) chart, we also
+construct a sequence with the same exact values of
+\(Z_1,Z_2,Z_3,Z_4\) and escaping normalized secants.  Finally, an abstract
+Schwartz-space model has a compact Cantor common level of an entire countable
+family of analytic coercive invariants while its normalized secants escape.
+Thus choosing the zeta order as a function of frequency, or imposing an
+absolute analytic/Denjoy--Carleman bound, does not close the gap.
+
+The strongest positive conclusion is an exact criterion.  In a Sobolev
+space, normalized secants are precompact if and only if their Fourier tails
+vanish uniformly \emph{relative} to the size of the difference.  A relative
+Sobolev-gain estimate implies this criterion and, together with injectivity
+of the common linearized zeta map modulo conformal gauge, gives local
+isolation and hence global finiteness by compactness.  No such relative
+estimate is currently proved.  Equality of all actual zeta invariants may
+contain phase-coupled information beyond the lower bounds; whether that extra
+information rules out escaping secants remains open.
+\end{abstract}
+
+\section{Question, conventions, and status}
+
+For a positive real weight \(a\in C^\infty(\Sone)\), let
+\[
+  A_a=a^{1/2}|D|a^{1/2},
+  \qquad |D|e^{in\theta}=|n|e^{in\theta}.
+\]
+If \(F:\mathbb D\to\Omega\) is conformal and smooth up to the boundary,
+then \(a=|F'|^{-1}|_{\Sone}\), and the spectrum of \(A_a\) is the ordinary
+Steklov spectrum of \(\Omega\).  We use the zeta invariants
+\begin{equation}\label{eq:zeta-def}
+ Z_m(a)=\Tr\big((a|D|)^{2m}-(aD)^{2m}\big),
+ \qquad m\geq1.
+\end{equation}
+The boundary length is
+\begin{equation}\label{eq:length}
+ \ell(a)=\int_0^{2\pi}\frac{d\theta}{a(\theta)}.
+\end{equation}
+
+The question tested here is the following missing step in Question~5:
+\begin{quote}
+Can equality of all ordinary spectral data, or already equality of all
+\(Z_m\), prevent a sequence of normalized differences
+\[
+  q_j=\frac{a_j-a}{\|a_j-a\|_{H^s}}
+\]
+from moving to higher and higher Fourier frequencies?
+\end{quote}
+The distinction between absolute compactness of the \(a_j\) and relative
+compactness of the \(q_j\) is the central point.
+
+Conformal automorphisms of the disk act on weights.  Following the published
+compactness proof, we use representatives satisfying
+\begin{equation}\label{eq:gauge}
+  \widehat a_1=0.
+\end{equation}
+This is sufficient for the estimates below; uniqueness of this normalization
+is neither asserted nor needed.
+
+Every conclusion is labelled as follows.
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.18\textwidth}
+                >{\raggedright\arraybackslash}p{0.72\textwidth}}
+\toprule
+\textsc{Proved} & A complete argument is supplied, possibly using a cited
+published theorem.\\
+\textsc{Conditional} & The implication is proved from a hypothesis not
+known for the full Steklov map.\\
+\textsc{Refuted route} & The proposed inference is false; a counterexample
+to that inference is supplied.\\
+\textsc{Open} & The first missing implication is explicitly identified.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The exact Jollivet--Sharafutdinov input}
+
+We first reconstruct the coercive estimate and the compactness argument in
+the form relevant to secants.
+
+\subsection{The lower bound}
+
+Jollivet--Sharafutdinov prove the following theorem for every real smooth
+weight, without a positivity assumption \cite{JS}.
+
+\begin{theorem}[Jollivet--Sharafutdinov]\label{thm:JS}
+For every integer \(m\geq1\), there is a constant \(\kappa_m>0\), depending
+only on \(m\), such that, with \(b=a^m\),
+\begin{equation}\label{eq:JS}
+ Z_m(a)\geq \kappa_m
+   \sum_{n=m+1}^{\infty}n^{2m+1}|\widehat b_n|^2.
+\end{equation}
+Moreover, for a real weight,
+\begin{equation}\label{eq:Z1}
+ Z_1(a)=\frac23\sum_{n=2}^{\infty}(n^3-n)|\widehat a_n|^2,
+\end{equation}
+and \(Z_m(a)=0\) if and only if \(a\) has Fourier support in
+\(\{-1,0,1\}\).
+\end{theorem}
+
+The constant in \eqref{eq:JS} is obtained in \cite{JS} from the smallest
+eigenvalue of a family of \(m\)-dimensional positive Hermitian forms.  The
+proof establishes positivity for each fixed \(m\); it does not provide a
+growth estimate in \(m\) suited to an optimization \(m=m(n)\).
+
+\subsection{What the compactness proof actually yields}
+
+Let \(a_j\) be an ordinary isospectral sequence, normalized by
+\(\widehat{a_j}_1=0\).  Edward's estimates, as used in
+\cite{Edward,JS}, give
+constants \(c,C_0>0\) such that
+\begin{equation}\label{eq:Edward}
+  a_j(\theta)\geq c,
+  \qquad |\widehat{a_j}_0|\leq C_0.
+\end{equation}
+Since \(Z_1(a_j)\) is fixed, \eqref{eq:Z1} gives
+\[
+ Z_1(a_j)\geq \frac{2}{9}
+ \big(\|a_j\|_{\mathcal H^{3/2}}^2-|\widehat{a_j}_0|^2\big),
+\]
+where the norm \(\mathcal H^s\) is defined below.  Thus the \(a_j\) are
+uniformly bounded in \(H^{3/2}\), hence uniformly
+bounded above.  In combination with \eqref{eq:Edward},
+\begin{equation}\label{eq:pointwise}
+  0<c\leq a_j(\theta)\leq C.
+\end{equation}
+
+For fixed \(m\), the low Fourier coefficients of \(a_j^m\) are at most
+\(C^m\), while \eqref{eq:JS} controls the high coefficients.  With the
+equivalent Sobolev norm used in \cite{JS},
+\[
+ \|u\|_{\mathcal H^s}^2
+ =\sum_{n\in\mathbb Z}(1+|n|^{2s})|\widehat u_n|^2,
+\]
+their explicit estimate is
+\begin{equation}\label{eq:power-bound}
+ \|a_j^m\|_{\mathcal H^{m+1/2}}^2
+ \leq (2m+1)(1+m^{2m+1})C^{2m}
+      +4\kappa_m^{-1}Z_m(a_j).
+\end{equation}
+Composition with the logarithm on the fixed interval \([c,C]\), followed
+by
+\(\log a_j=m^{-1}\log(a_j^m)\), gives
+\begin{equation}\label{eq:absolute}
+  \|a_j\|_{H^r}\leq C_r
+  \qquad\text{for every fixed }r.
+\end{equation}
+Here and below, unqualified \(H^r\) denotes the standard equivalent norm
+\(\sum_n(1+n^2)^r|\widehat u_n|^2\).
+Rellich compactness and a diagonal argument prove subsequential
+\(C^\infty\) convergence.
+
+\paragraph{Status: Proved, published.}
+The estimate is absolute.  If \(a_j\to a\) and
+\(\delta_j=\|a_j-a\|_{H^s}\to0\), then \eqref{eq:absolute} gives only
+\begin{equation}\label{eq:baddivision}
+ \left\|\frac{a_j-a}{\delta_j}\right\|_{H^r}
+ \leq \frac{C_r+\|a\|_{H^r}}{\delta_j}.
+\end{equation}
+The right side diverges.  This is the exact point at which the published
+compactness proof stops being useful for normalized secants.
+
+\section{The exact relative-tail criterion}
+
+Let \(P_N\) denote Fourier projection onto \(\{|n|\leq N\}\).  Fix a
+subset \(K\subset H^s(\Sone)\), a point \(a\in K\), and a neighborhood
+radius \(\rho>0\).  Define the set of normalized local secants
+\begin{equation}\label{eq:Q}
+ \cQ_{a,\rho}(K)=
+ \left\{\frac{b-a}{\|b-a\|_{H^s}}:
+ b\in K,\ 0<\|b-a\|_{H^s}<\rho\right\}.
+\end{equation}
+
+\begin{proposition}[Relative Fourier tails are exactly secant compactness]
+\label{prop:tail-equivalence}
+The set \(\cQ_{a,\rho}(K)\) is relatively compact in \(H^s\) if and only if
+\begin{equation}\label{eq:relative-tail}
+ \lim_{N\to\infty}
+ \sup_{\substack{b\in K\\0<\|b-a\|_{H^s}<\rho}}
+ \frac{\|(I-P_N)(b-a)\|_{H^s}}{\|b-a\|_{H^s}}=0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If \eqref{eq:relative-tail} holds, then for every \(\varepsilon>0\) one can
+choose \(N\) so that every element of \(\cQ_{a,\rho}(K)\) lies within
+\(\varepsilon\) of its \(P_N\)-projection.  The projected set is bounded in
+a finite-dimensional space, hence has a finite \(\varepsilon\)-net.  Thus
+\(\cQ_{a,\rho}(K)\) is totally bounded.
+
+Conversely, \(I-P_N\to0\) strongly on \(H^s\), and the operators have norm
+at most one.  Strong convergence is uniform on every compact subset: cover
+the compact closure of \(\cQ_{a,\rho}(K)\) by a finite small net and use the
+uniform operator bound.  This is precisely \eqref{eq:relative-tail}.
+\end{proof}
+
+This criterion is weaker than gaining a derivative, but a relative Sobolev
+gain is a convenient sufficient condition.
+
+\begin{corollary}[Relative Sobolev gain]\label{cor:gain}
+If some \(r>0\) and \(C<\infty\) satisfy
+\begin{equation}\label{eq:relative-gain}
+ \|b-a\|_{H^{s+r}}\leq C\|b-a\|_{H^s}
+\end{equation}
+for every \(b\in K\) sufficiently close to \(a\), then
+\eqref{eq:relative-tail} holds, quantitatively, with upper bound
+\(C(1+N^2)^{-r/2}\).
+\end{corollary}
+
+\begin{proof}
+For \(|n|>N\),
+\((1+n^2)^s\leq(1+N^2)^{-r}(1+n^2)^{s+r}\).  Sum the Fourier coefficients
+and take square roots.
+\end{proof}
+
+There is also a direct conditional isolation theorem using only zeta
+invariants, not a differentiable enumeration of eigenvalues.
+
+\begin{theorem}[Conditional local and global conclusion]
+\label{thm:conditional}
+Let \(\cS\) be a smooth local slice for conformal gauge through \(a\), and
+let
+\[
+ K_a=\{b\in\cS:Z_m(b)=Z_m(a)\text{ for every }m\geq1\}.
+\]
+Assume:
+\begin{enumerate}
+ \item for every \(r\geq0\), there is \(C_r\) such that
+ \begin{equation}\label{eq:allrelative}
+   \|b-a\|_{H^{s+r}}\leq C_r\|b-a\|_{H^s}
+ \end{equation}
+ for all \(b\in K_a\) sufficiently close to \(a\);
+ \item the common linearized zeta kernel on the slice is trivial:
+ \begin{equation}\label{eq:linear-kernel}
+  T_a\cS\cap\bigcap_{m\geq1}\Ker dZ_m(a)=\{0\}.
+ \end{equation}
+\end{enumerate}
+Then \(a\) is locally isolated in \(K_a\).  If these hypotheses hold at
+every point of a compact normalized ordinary-isospectral class, that class
+is finite modulo the residual discrete symmetries.
+\end{theorem}
+
+\begin{proof}
+If \(a\) were not isolated, choose \(b_j\to a\) in \(K_a\), \(b_j\ne a\),
+and normalize \(q_j=(b_j-a)/\|b_j-a\|_{H^s}\).  Estimates
+\eqref{eq:allrelative}, Rellich compactness, and a diagonal argument give a
+subsequence converging in every Sobolev norm to a smooth \(q\), with
+\(\|q\|_{H^s}=1\).  The secants of a smooth slice have limit
+\(q\in T_a\cS\).  Since every \(Z_m\) is a continuous polynomial on
+\(C^\infty\),
+\[
+ 0=\frac{Z_m(b_j)-Z_m(a)}{\|b_j-a\|_{H^s}}
+   \longrightarrow dZ_m(a)[q]
+\]
+for each fixed \(m\).  This contradicts \eqref{eq:linear-kernel}.
+
+The last statement follows because every point is isolated in the compact
+fiber; a compact discrete space is finite.
+\end{proof}
+
+\begin{warning}
+Hypothesis \eqref{eq:linear-kernel} is false at important symmetric weights:
+the half-turn-symmetry calculation in
+\path{local-rigidity-attempts.tex} gives an infinite-dimensional nongauge
+first-order kernel.  At such a point, relative secant compactness would still
+produce a limiting kernel vector, but isolation would require a quantitative
+second- or higher-jet obstruction.  Theorem~\ref{thm:conditional} is therefore
+a complete mechanism only on a stratum where the common first derivative is
+injective modulo gauge.
+\end{warning}
+
+\section{Why the lower bound does not become relative}
+
+This section records the direct manipulations tried on \eqref{eq:JS}.
+
+\begin{attempt}[Subtract the two lower bounds]
+For isospectral \(a,b\), one has
+\[
+ Z_m(a)=Z_m(b),
+ \]
+and \eqref{eq:JS} bounds both weighted tails of \(a^m\) and \(b^m\).
+It is tempting to subtract the inequalities and estimate \(b^m-a^m\).
+This is invalid: from \(X\leq Z\) and \(Y\leq Z\) one obtains no bound on
+\(X-Y\), still less on the norm of the difference of the underlying
+vectors.  The proof of \eqref{eq:JS} has discarded nonnegative terms, and
+those discarded terms depend on the weight.
+\end{attempt}
+
+\begin{attempt}[Apply \(Z_m\) to the difference]
+The same theorem gives coercivity for \(Z_m(b-a)\), but the ordinary spectrum
+of \(a\) and \(b\) does not determine \(Z_m(b-a)\).  For \(m>1\), \(Z_m\) is
+a degree-(2m) polynomial rather than a quadratic norm, and there is no
+triangle inequality that controls \(Z_m(b-a)\) by
+\(Z_m(a)\) and \(Z_m(b)\).  Even for the genuinely quadratic invariant
+\(Z_1\), equality of two norms does not control the distance between their
+points on the level sphere.
+\end{attempt}
+
+\begin{attempt}[Choose \(m=m(N)\)]
+The absolute estimates imply, for every fixed \(m\),
+\begin{equation}\label{eq:coefficient-envelope}
+ |\widehat{(b-a)}_N|
+ \leq \big(C_m+\|a\|_{H^m}\big)(1+N^2)^{-m/2}.
+\end{equation}
+Choosing \(m\) as a function of \(N\) improves an \emph{absolute} Fourier
+envelope.  It never inserts the factor \(\|b-a\|_{H^s}\) required by
+\eqref{eq:relative-tail}.  After normalization, the right side of
+\eqref{eq:coefficient-envelope} is divided by an arbitrarily small number.
+
+There are two additional quantitative gaps.  The proof of
+Theorem~\ref{thm:JS} does not control the growth of \(\kappa_m^{-1}\), and
+\eqref{eq:power-bound} also contains \(C^{2m}\) and \(Z_m(a)\).  Thus the
+available theorem does not even yield a useful optimized analytic radius.
+More importantly, an arbitrarily strong nonzero absolute envelope still
+allows a perturbation whose amplitude lies far below that envelope.  The
+examples in Sections~\ref{sec:Z1example} and \ref{sec:model} make both
+failures rigorous.
+\end{attempt}
+
+\begin{attempt}[Uniform analytic or Denjoy--Carleman bounds]
+An absolute analytic bound gives
+\(|\widehat b_N|\leq Ce^{-\rho N}\), or an analogous Denjoy--Carleman
+envelope.  A perturbation of size \(e^{-N^2}\) in frequency \(N\) respects
+such a bound, but after division by its own \(H^s\)-norm it becomes a unit
+high-frequency vector.  Therefore absolute quasianalyticity is not a
+relative compactness statement.  Only an estimate for the
+\emph{differences}, proportional to their low norm, or a genuine finite
+Fourier cutoff could close this route.
+\end{attempt}
+
+\section{An exact first-zeta-and-perimeter obstruction}
+\label{sec:Z1example}
+
+The preceding objections are not merely logical.  They occur within the
+space of normalized geometric Steklov weights.
+
+\subsection{A geometric neighborhood of the constant weight}
+
+\begin{lemma}\label{lem:geometric-open}
+There is a \(C^{1,\alpha}\)-neighborhood of the constant weight \(1\) such
+that every positive smooth weight in this neighborhood is geometric: it is
+\(|F'|^{-1}|_{\Sone}\) for a smooth univalent holomorphic map
+\(F:\mathbb D\to\mathbb C\).
+\end{lemma}
+
+\begin{proof}
+Given a positive \(a\), let \(u\) be the harmonic extension of
+\(-\log a\) and let \(v\) be its harmonic conjugate, with one fixed additive
+normalization.  Then
+\(G_a=\exp(u+iv)\) is holomorphic and nonvanishing, and
+\(|G_a|=a^{-1}\) on the circle.  Harmonic extension and conjugation are
+continuous in Hölder spaces.  Hence, for \(a\) sufficiently close to \(1\)
+in \(C^{1,\alpha}\),
+\[
+ \Re G_a>0\quad\text{on }\overline{\mathbb D}.
+\]
+Define \(F(z)=\int_0^zG_a(w)\,dw\).  For \(z\ne w\), convexity of the disk
+gives
+\[
+ \frac{F(z)-F(w)}{z-w}
+ =\int_0^1G_a(w+t(z-w))\,dt,
+\]
+whose real part is positive.  Thus \(F\) is univalent.  Smooth boundary
+regularity follows from smoothness of \(a\), and
+\(|F'|^{-1}=a\) on \(\Sone\).
+\end{proof}
+
+\subsection{The escaping sequence}
+
+\begin{proposition}[Fixed \(Z_1\), fixed perimeter, escaping secants]
+\label{prop:Z1escape}
+Choose \(r>0\) sufficiently small and set
+\begin{equation}\label{eq:base}
+ a^{(r)}(\theta)=1+2r\cos2\theta.
+\end{equation}
+For all sufficiently large odd integers \(N\), there are positive geometric
+weights
+\begin{equation}\label{eq:bN}
+ a_N(\theta)=c_N+2r_N\cos2\theta+2t_N\cos N\theta,
+ \qquad t_N=e^{-N^2},
+\end{equation}
+such that
+\begin{equation}\label{eq:fixed-data}
+ \widehat{a_N}_1=0,
+ \qquad \ell(a_N)=\ell(a^{(r)}),
+ \qquad Z_1(a_N)=Z_1(a^{(r)}).
+\end{equation}
+Moreover \(a_N\to a^{(r)}\) in \(C^\infty\), indeed uniformly with all
+derivatives on every fixed complex strip.  For every fixed \(s\in\mathbb R\),
+the normalized secants
+\begin{equation}\label{eq:qN}
+ q_N=\frac{a_N-a^{(r)}}{\|a_N-a^{(r)}\|_{H^s}}
+\end{equation}
+have no strongly convergent subsequence in \(H^s\).
+\end{proposition}
+
+\begin{proof}
+Set
+\begin{equation}\label{eq:rN}
+ r_N=\left(r^2-\frac{N^3-N}{6}t_N^2\right)^{1/2}.
+\end{equation}
+This is positive for all large \(N\), and
+\begin{equation}\label{eq:r-est}
+ r_N-r=O(N^3t_N^2).
+\end{equation}
+Formula \eqref{eq:Z1} and the Fourier coefficients of \eqref{eq:bN} give
+\[
+ Z_1(a_N)=\frac23\big(6r_N^2+(N^3-N)t_N^2\big)
+          =4r^2=Z_1(a^{(r)}),
+\]
+independently of the constant coefficient \(c_N\).
+
+It remains to choose \(c_N\) to preserve perimeter.  First hold the constant
+coefficient equal to \(1\).  Because \(N\) is odd, translation by \(\pi\)
+fixes \(\cos2\theta\) and reverses \(\cos N\theta\).  Pairing the two halves
+of the perimeter integral gives, with
+\(A_N(\theta)=1+2r_N\cos2\theta\),
+\begin{align*}
+ &\int_0^{2\pi}\frac{d\theta}
+ {A_N(\theta)+2t_N\cos N\theta}\\
+ &\qquad=\int_0^\pi
+ \left(\frac1{A_N+2t_N\cos N\theta}
+       +\frac1{A_N-2t_N\cos N\theta}\right)d\theta\\
+ &\qquad=\int_0^\pi
+ \frac{2A_N}{A_N^2-4t_N^2\cos^2N\theta}\,d\theta.
+\end{align*}
+Uniform positivity of \(A_N\) therefore shows that the high-mode change in
+perimeter is \(O(t_N^2)\).  The change from \(r\) to \(r_N\) is
+\(O(N^3t_N^2)\) by \eqref{eq:r-est}.  On the other hand, differentiating the
+perimeter with respect to the constant coefficient gives
+\[
+ -\int_0^{2\pi}\frac{d\theta}{a(\theta)^2},
+\]
+which is bounded away from zero in a fixed positive neighborhood of
+\(a^{(r)}\).  The implicit function theorem, or strict monotonicity and the mean
+value theorem, gives a unique \(c_N\) near \(1\) with the required perimeter
+and
+\begin{equation}\label{eq:c-est}
+ c_N-1=O(N^3t_N^2).
+\end{equation}
+
+The first Fourier coefficient is zero because only the frequencies
+\(0,2,N\) occur.  Choose \(r\) so small that \(a^{(r)}\) lies in the geometric
+neighborhood of Lemma~\ref{lem:geometric-open}.  Equations
+\eqref{eq:r-est} and \eqref{eq:c-est}, together with
+\(N^kt_N\to0\) for every \(k\), imply \(a_N\to a^{(r)}\) in \(C^\infty\).
+Hence all sufficiently large \(a_N\) remain positive and geometric.
+
+The low-frequency part of \(a_N-a^{(r)}\) has \(H^s\)-norm
+\(O(N^3t_N^2)\).  Its frequency-\(N\) part has norm
+\[
+ \|2t_N\cos N\theta\|_{H^s}
+ =\sqrt{2}\,(1+N^2)^{s/2}t_N.
+\]
+Their ratio is
+\(O(N^{3-s}t_N)\to0\).  Consequently \(q_N\) differs by \(o(1)\) in
+\(H^s\) from the normalized cosine at frequency \(N\).  These normalized
+cosines are mutually orthonormal in \(H^s\), so \(q_N\) has no strongly
+convergent subsequence.
+
+Finally, for every strip \(|\Im z|\leq\rho\) and derivative order \(k\),
+\[
+ \big|\partial_z^k(t_N\cos Nz)\big|
+ \leq N^ke^{-N^2+\rho N},
+\]
+which tends to zero.  Thus the convergence holds in the Fr\'echet topology
+of entire periodic functions.
+\end{proof}
+
+\paragraph{What this proves.}
+Even after the Jollivet--Sharafutdinov normalization, exact perimeter,
+positivity, geometricity, and an absolute entire-function bound, a positive
+level of \(Z_1\) admits escaping normalized secants.  Hence neither the
+quadratic coercivity of \(Z_1\) nor the first step of the compactness proof
+can provide \eqref{eq:relative-tail}.
+
+\paragraph{What this does not prove.}
+The weights \(a_N\) are not claimed to be Steklov isospectral, nor to have
+equal \(Z_m\) for \(m\geq2\).  Higher zeta invariants contain nonlinear
+Fourier-phase couplings that may detect the construction.
+
+\begin{remark}[The zero level is different]
+If \(Z_m(a)=0\), Theorem~\ref{thm:JS} and its null-space theorem force
+Fourier support in \(\{-1,0,1\}\).  Positive such weights are conformally
+equivalent to a constant.  Thus zeta positivity completely controls the
+minimum level, which includes the disk case.  Proposition~\ref{prop:Z1escape}
+shows why this minimum argument does not extend to positive levels: there a
+high-frequency quadratic cost can be paid by a much smaller displacement in
+an already occupied low mode.
+\end{remark}
+
+\begin{lemma}[Exact tail recovery after fixing all low \(Z_1\)-coordinates]
+\label{lem:low-fixed}
+Suppose \(a\) has Fourier support in \(\{|n|\leq M\}\), and \(b\) is real
+with \(\widehat b_n=\widehat a_n\) for \(2\leq n\leq M\).  If
+\(Z_1(b)=Z_1(a)\), then \(\widehat b_n=0\) for every \(n>M\).
+\end{lemma}
+
+\begin{proof}
+Subtract the exact identity \eqref{eq:Z1}.  All terms through \(M\) cancel,
+and every remaining term is nonnegative with a strictly positive weight.
+\end{proof}
+
+This lemma is a genuine tail-vanishing statement, but its hypothesis fixes
+all relevant low Fourier coordinates exactly.  If those coordinates are
+allowed to move, Proposition~\ref{prop:Z1escape} shows that one scalar energy
+constraint leaves an infinite-dimensional sphere of possible tails.
+
+\section{Four exact zeta levels still allow escaping secants}
+\label{sec:four-zeta}
+
+The previous section might suggest that adding a few higher zeta invariants
+restores relative compactness.  The existing exact finite-chart computation
+shows that this also fails for the first four invariants.
+
+Consider the half-turn-invariant four-parameter family
+\begin{equation}\label{eq:24slice}
+\begin{split}
+ a_p(\theta)={}&c+x(e^{2i\theta}+e^{-2i\theta})\\
+ &+(u+iv)e^{4i\theta}+(u-iv)e^{-4i\theta},
+ \qquad p=(c,x,u,v).
+\end{split}
+\end{equation}
+The exact computation in \path{finite-fourier-models.tex} proves that the
+Jacobian of
+\begin{equation}\label{eq:F4}
+ \mathcal F=(Z_1,Z_2,Z_3,Z_4)
+\end{equation}
+is invertible at \(p=(10,1,1,1)\); its determinant there is
+\[
+ -8567570111408607080742912.
+\]
+Along the line \(p=(c,1,1,1)\), its
+determinant is therefore a nonzero polynomial in \(c\).  Choosing \(c\)
+sufficiently large outside its finite zero set gives a positive geometric
+full-rank point \(p_*\).  Indeed, \(a_p/c\to1\) in every smooth norm, so
+Lemma~\ref{lem:geometric-open} makes \(a_p/c\) geometric for large \(c\).
+If \(a_p/c=|F'|^{-1}\), then
+\(a_p=|(F/c)'|^{-1}\), so scaling preserves geometricity.
+
+\begin{proposition}[First four zetas do not give relative secant compactness]
+\label{prop:fourescape}
+For every fixed \(s\in\mathbb R\), there are positive geometric weights
+\(b_N\to a_{p_*}\) in \(C^\infty\), indexed by odd \(N\to\infty\), such that
+\begin{equation}\label{eq:fourfixed}
+ Z_m(b_N)=Z_m(a_{p_*})\qquad(1\leq m\leq4),
+\end{equation}
+while
+\[
+ \frac{b_N-a_{p_*}}{\|b_N-a_{p_*}\|_{H^s}}
+\]
+has no strongly convergent subsequence in \(H^s\).
+\end{proposition}
+
+\begin{proof}
+For odd \(N\), put \(e_N(\theta)=2\cos N\theta\) and consider
+\[
+ \Phi_N(p,t)=\mathcal F(a_p+t e_N).
+\]
+The \(p\)-Jacobian at \((p_*,0)\) is invertible.  The analytic implicit
+function theorem therefore gives, for each fixed \(N\), an analytic curve
+\(p_N(t)\) with \(p_N(0)=p_*\) and
+\begin{equation}\label{eq:IFT-level}
+ \Phi_N(p_N(t),t)=\mathcal F(a_{p_*}).
+\end{equation}
+Translation by \(\pi\) fixes every \(a_p\) and sends \(e_N\) to \(-e_N\).
+Every zeta invariant is invariant under this translation, so
+\(\Phi_N(p,t)=\Phi_N(p,-t)\).  Uniqueness in the implicit function theorem
+then gives \(p_N(t)=p_N(-t)\), and hence
+\begin{equation}\label{eq:pquadratic}
+ p_N(t)-p_*=O_N(t^2).
+\end{equation}
+
+The constant implicit in \eqref{eq:pquadratic} and the radius of the
+implicit curve may depend badly on \(N\).  This causes no problem for the
+present negative conclusion.  Choose \(t_N>0\) so small that:
+\begin{enumerate}
+ \item \(t_N\) lies in the implicit-function interval and the resulting
+ weight is positive and geometric;
+ \item \(t_NN^k\to0\) for every fixed \(k\);
+ \item
+ \begin{equation}\label{eq:dominate}
+  \|a_{p_N(t_N)}-a_{p_*}\|_{H^s}
+  \leq N^{-1}\|t_Ne_N\|_{H^s}.
+ \end{equation}
+\end{enumerate}
+Such a choice is possible for each \(N\) because the left side of
+\eqref{eq:dominate} is \(O_N(t_N^2)\), whereas the right side is a positive
+multiple of \(t_N\).  It can also be made recursively small enough to give
+all the stated \(C^\infty\) convergence.  Set
+\[
+ b_N=a_{p_N(t_N)}+t_Ne_N.
+\]
+Equation \eqref{eq:IFT-level} gives \eqref{eq:fourfixed}.  Estimate
+\eqref{eq:dominate} shows that the normalized secant differs by \(o(1)\)
+from the normalized frequency-\(N\) cosine.  These cosines are orthonormal in
+\(H^s\), proving the claim.
+\end{proof}
+
+\paragraph{Status: Proved, but only for four necessary invariants.}
+This construction is stronger than an approximate high-frequency test: the
+first four zeta values are exactly constant.  It proves that no argument
+using a fixed quartet of zeta lower bounds can establish the missing
+relative estimate.  It does not fix perimeter and does not keep
+\(Z_m\) constant for \(m\geq5\), so it is not an isospectral family.
+
+The same diagonal construction works conditionally for any fixed finite
+list of analytic invariants whenever one has an invertible finite-dimensional
+compensator and a symmetry that makes the high direction invisible to first
+order.  Extending the compensator to all \(m\) would require an
+infinite-dimensional implicit-function theorem with a tame inverse.  The
+near-double high Steklov clusters and the absence of a finite-loss inverse,
+recorded in \path{local-rigidity-attempts.tex}, are precisely the obstruction
+to that extension.
+
+\section{A countable coercive model with a Cantor common level}
+\label{sec:model}
+
+One could hope that, although every fixed finite set of zeta invariants
+fails, the entire countable family of coercive estimates forces relative
+compactness.  The following model shows that this conclusion cannot be
+deduced from countable coercivity alone.
+
+Let \(\mathfrak s\) be the Fr\'echet space of real rapidly decreasing
+sequences \(x=(x_n)_{n\geq1}\), and define continuous quadratic polynomials
+\begin{equation}\label{eq:Im}
+ I_m(x)=\sum_{n=1}^{\infty}n^{2m+1}x_n^2,
+ \qquad m\geq1.
+\end{equation}
+These are stronger, in this model, than lower bounds of the form
+\eqref{eq:JS}: they are the complete weighted energies themselves.
+
+\begin{theorem}[Countably many coercive analytic invariants do not control
+secants]\label{thm:Cantor}
+Let \(d_n=e^{-n^2}\), and set
+\begin{equation}\label{eq:Cantor}
+ K=\{(\varepsilon_nd_n)_{n\geq1}:\varepsilon_n\in\{-1,1\}\}
+ \subset\mathfrak s.
+\end{equation}
+Then:
+\begin{enumerate}
+ \item \(K\) is a compact Cantor set in \(\mathfrak s\);
+ \item every \(I_m\) is constant on \(K\);
+ \item at every point of \(K\), there are normalized secants escaping to
+ arbitrarily high coordinates in every weighted \(\ell^2_s\) norm.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The product \(\{-1,1\}^{\mathbb N}\) is compact.  The map sending a sign
+sequence to \((\varepsilon_ne^{-n^2})\) is continuous into \(\mathfrak s\):
+for each Schwartz seminorm the tail
+\(\sup_{n>N}n^ke^{-n^2}\) tends to zero uniformly in the signs.  The map is
+injective, so its image is a compact Cantor set.
+
+Every \(I_m\) depends only on \(x_n^2=d_n^2\), proving constancy.  Fix the
+all-positive point \(x_*=(d_n)\), and let \(x^{(N)}\) be obtained by reversing
+the sign of its \(N\)-th coordinate.  Then \(x^{(N)}\to x_*\) in
+\(\mathfrak s\), while
+\[
+ \frac{x^{(N)}-x_*}{\|x^{(N)}-x_*\|_{\ell^2_s}}
+ =-\frac{e_N}{(1+N^2)^{s/2}}.
+\]
+These are mutually orthonormal in \(\ell^2_s\), hence have no strongly
+convergent subsequence.  The same argument works at any sign point.
+\end{proof}
+
+\begin{corollary}[Arbitrarily strong absolute envelopes still fail]
+Suppose \(E_N>0\) for infinitely many \(N\).  There is a rapidly decreasing
+positive sequence \(d_N\leq E_N\) on an infinite subsequence such that the
+sign family \eqref{eq:Cantor}, with these \(d_N\), lies below the prescribed
+coordinate envelope and still has escaping normalized secants.
+\end{corollary}
+
+\begin{proof}
+On an infinite subsequence choose
+\(0<d_N\leq\min(E_N,e^{-N^2})\), and set all unused coordinates to zero.
+The proof of Theorem~\ref{thm:Cantor} applies on the chosen coordinates.
+\end{proof}
+
+\paragraph{Interpretation.}
+No choice \(m=m(N)\), even one using the whole family \(I_m\), sees the sign
+flips: all invariant equalities hold exactly.  No absolute analytic scale
+sees them either, because the amplitudes are superexponentially small.
+Therefore countably many coercive analytic equations plus compactness do not
+imply a finite-dimensional germ or relative secant compactness.
+
+\paragraph{Limitation.}
+The \(I_m\) are not the Steklov zeta invariants.  Actual \(Z_m\) involve the
+Fourier coefficients of \(a^m\) and phase-coupled path sums; they need not be
+blind to independent sign changes.  The theorem refutes an inference from
+the \emph{coercive inequalities alone}; it does not refute the possibility
+that the exact joint zeta algebra rules out such a common level.
+
+\section{Scale arguments: the strongest conclusion available}
+
+The preceding results separate three logically different levels of
+information.
+
+\subsection{Absolute scale compactness}
+
+The published estimates prove
+\[
+ \sup_{b\in K_\sigma}\|b\|_{H^m}<\infty
+ \qquad\text{for every fixed }m
+\]
+on a normalized ordinary-isospectral class.  Choosing \(m=m(N)\) gives a
+uniform rapidly decreasing absolute tail envelope after a standard diagonal
+choice of orders.  This is exactly what is needed for compactness of the
+weights themselves.
+
+\subsection{Absolute analytic or Denjoy--Carleman compactness}
+
+Even a uniform bound in every complex strip is insufficient for normalized
+secants.  Proposition~\ref{prop:Z1escape} already converges in the topology
+of entire periodic functions, but its normalized secants are high Fourier
+basis vectors.  The abstract sign model gives the same phenomenon on a
+common level of all its invariants.  Thus upgrading \(C^\infty\) compactness
+to analytic or quasianalytic compactness would not, by itself, solve the
+local-finiteness problem.
+
+There is one exceptional analytic scenario that would help: a uniform
+finite exponential type for periodic entire functions forces a common
+finite Fourier cutoff.  That is a tail-vanishing theorem, much stronger than
+ordinary analyticity and not a consequence of \eqref{eq:JS}.
+
+\subsection{Relative scale compactness}
+
+What is needed is one of the following genuinely relative statements:
+\begin{align}
+ &\|b-a\|_{H^{s+r}}\leq C\|b-a\|_{H^s},
+ \tag{R1}\label{eq:R1}\\
+ &\sup_{b\in K_a\setminus\{a\}}
+ \frac{\|(I-P_N)(b-a)\|_{H^s}}{\|b-a\|_{H^s}}
+ \longrightarrow0,
+ \tag{R2}\label{eq:R2}\\
+ &\|b-a\|_{H^{s+r}}
+ \leq C\left(\|b-a\|_{H^s}
+ +\sum_{m=1}^M|Z_m(b)-Z_m(a)|^{\alpha_m}\right)
+ \tag{R3}\label{eq:R3}
+\end{align}
+for some \(r>0\), positive exponents \(\alpha_m\), and weights in a local
+gauge slice.  Statement \eqref{eq:R1} implies \eqref{eq:R2}; statement
+\eqref{eq:R3} implies \eqref{eq:R1} on the common zeta level.  The exact
+criterion is \eqref{eq:R2}.
+
+\begin{target}[Difference coercivity]
+Prove \eqref{eq:R2}, or a structural estimate such as \eqref{eq:R3}, for
+the full ordinary-isospectral germ near each normalized geometric weight.
+At nonsymmetric simple weights, combine it with a quantitative
+linearized-injectivity theorem.  At symmetric weights, combine it with a
+cokernel-valued second-jet coercivity theorem.
+\end{target}
+
+The key new word is \emph{difference}.  The right side of
+\eqref{eq:JS} controls \(a^m\) absolutely.  None of the published inequalities
+controls \(b^m-a^m\), or \(b-a\), by the difference of spectral data.
+
+\subsection{A conditional spectral Morse certificate}
+
+There is a second, potentially simpler, route at special points.  Suppose a
+finite linear combination of spectral invariants
+\[
+ \mathcal E(b)=\sum_{m=1}^M\lambda_m
+   \big(Z_m(b)-Z_m(a)\big)
+\]
+satisfies, on a local slice,
+\begin{equation}\label{eq:Morse}
+ \mathcal E(b)\geq c\|b-a\|_{H^s}^2
+\end{equation}
+for \(b\) close to \(a\).  Then the common zeta fiber is locally the single
+point \(a\).  At the linearized disk model, after fixing scale and removing
+the conformal gauge modes \(\pm1\), the exact formula for \(Z_1\) is such a
+quadratic certificate on the remaining Fourier modes.  (Mode \(0\) is scale,
+not conformal gauge.)  At a general positive zeta level, the construction in
+Proposition~\ref{prop:Z1escape} shows that \(Z_1\) alone is not such a
+certificate.  No combination satisfying \eqref{eq:Morse} is currently known
+at a nonconstant weight.
+
+\section{Attempt ledger}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.07\textwidth}
+                >{\raggedright\arraybackslash}p{0.27\textwidth}
+                >{\raggedright\arraybackslash}p{0.56\textwidth}}
+\toprule
+ID & Attempt & Exact conclusion\\
+\midrule
+S1 & Reconstruct the Jollivet--Sharafutdinov compactness proof &
+\textsc{Proved:} equality of the ordinary spectrum gives absolute bounds in
+all Sobolev norms after normalization.  Division by the secant size destroys
+the bounds.\\
+S2 & Subtract the two zeta lower bounds &
+\textsc{Invalid:} two upper bounds by the same scalar give no norm estimate
+for the difference.\\
+S3 & Apply \(Z_m\) to \(b-a\) &
+\textsc{Blocked:} the two spectra do not determine \(Z_m(b-a)\); for
+\(m>1\) there is no norm inequality.\\
+S4 & Let the zeta order grow with frequency &
+\textsc{Refuted as an inference from existing estimates:} this only improves
+an absolute envelope.  It does not produce the factor
+\(\|b-a\|_{H^s}\).\\
+S5 & Use analytic, Gevrey, or Denjoy--Carleman regularity &
+\textsc{Refuted as an absolute mechanism:} the exact \(Z_1\)-perimeter
+sequence converges even in the entire-function topology while normalized
+secants escape.\\
+S6 & Exploit exact quadratic coercivity of \(Z_1\) &
+\textsc{Proved only at the minimum:} \(Z_1=0\) kills all modes
+\(|n|\geq2\).  At positive levels, Proposition~\ref{prop:Z1escape} gives an
+exact counterexample to relative compactness.\\
+S7 & Add \(Z_2,Z_3,Z_4\) &
+\textsc{Still insufficient:} a high odd mode can be compensated by the
+full-rank even chart, keeping all four values exactly fixed.\\
+S8 & Use countably many coercive analytic invariants &
+\textsc{Abstractly insufficient:} Theorem~\ref{thm:Cantor} has a compact
+Cantor common level and escaping secants.  Actual zeta phase couplings remain
+unresolved.\\
+S9 & Seek a relative tail theorem &
+\textsc{Conditional success:} Proposition~\ref{prop:tail-equivalence} and
+Theorem~\ref{thm:conditional} show that relative tails plus linearized
+injectivity modulo gauge imply isolation and global finiteness.\\
+S10 & Seek a coercive spectral combination &
+\textsc{Conditional success:} \eqref{eq:Morse} would isolate the point.  It
+is known at the disk through \(Z_1\), not at a nonconstant weight.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Conclusion and first remaining gap}
+
+The relative-tail route does not presently solve Question~5.  The exact
+Jollivet--Sharafutdinov lower bounds prove smooth compactness of normalized
+isospectral weights but do not control the projectivized differences.  This
+is not repaired by choosing \(m\) according to frequency or by imposing an
+absolute analytic scale.  Exact counterexamples using \(Z_1\), perimeter,
+and the first four zeta levels show that every fixed finite version of this
+idea fails.  The Schwartz model shows that countably many coercive analytic
+levels can fail as well unless one uses the particular phase-coupled algebra
+of the true zeta invariants.
+
+The strongest rigorous target is therefore
+\begin{equation}\label{eq:boxed}
+\boxed{
+ \lim_{N\to\infty}
+ \sup_{\substack{b\text{ locally isospectral to }a\\b\ne a}}
+ \frac{\|(I-P_N)(b-a)\|_{H^s}}{\|b-a\|_{H^s}}=0.}
+\end{equation}
+It is exactly equivalent to compactness of normalized secants.  The first
+unjustified implication in the proposed proof is the passage from the
+absolute estimates \eqref{eq:JS}--\eqref{eq:absolute} to
+\eqref{eq:boxed}.  Closing it requires new information about
+\emph{differences of weights on the same full spectral fiber}: a relative
+zeta coercivity estimate, a finite-branch tail equation, or a new use of the
+full phase-coupled zeta algebra.  No such theorem is currently established.
+
+\begin{thebibliography}{99}
+
+\bibitem{Edward}
+J.~Edward,
+\emph{Pre-compactness of isospectral sets for the Neumann operator on planar
+domains},
+Comm. Partial Differential Equations \textbf{18} (1993), 1249--1270,
+\href{https://doi.org/10.1080/03605309308820973}
+{doi:10.1080/03605309308820973}.
+
+\bibitem{JS}
+A.~Jollivet and V.~Sharafutdinov,
+\emph{Steklov zeta-invariants and a compactness theorem for isospectral
+families of planar domains},
+J. Funct. Anal. \textbf{275} (2018), 1712--1755,
+\href{https://doi.org/10.1016/j.jfa.2018.06.019}
+{doi:10.1016/j.jfa.2018.06.019}.
+
+\end{thebibliography}
+
+\end{document}

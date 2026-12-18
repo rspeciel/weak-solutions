@@ -1,0 +1,1611 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15
+% Merged from: 2026-11-20-transport-of-heat-spectra.tex, 2026-11-20-spatial-variance-of-survival.tex, 2026-11-20-three-paths-and-dirichlet-counts.tex, 2026-11-20-bound-states-and-bridge-observations.tex, 2026-11-20-moving-dirichlet-loops.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{partAtheorem}{Theorem}
+\newtheorem{partAcorollary}{Corollary}
+\theoremstyle{plain}
+\newtheorem{partBtheorem}{Theorem}
+\newtheorem{partBlemma}{Lemma}
+\theoremstyle{plain}
+\newtheorem{partCtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partDtheorem}{Theorem}
+\newtheorem{partDlemma}{Lemma}
+\theoremstyle{plain}
+\newtheorem{partEtheorem}{Theorem}
+\newtheorem{partEcorollary}{Corollary}
+\begin{document}
+\section*{What heat survival observations recover}
+Common-time observations can miss weakly bound states. Keep the distinction between recovering a limiting density and controlling a finite-domain count at one energy.
+
+\textbf{Reading guide.} Each part uses its own notation and numbering. Checks refer to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{A single bridge time controls an unsmoothed Dirichlet counting error}
+\item \hyperlink{part-2}{The spatial variance of ordinary Brownian survival controls Dirichlet occupation}
+\item \hyperlink{part-3}{Three Brownian paths, a Wronskian, and the Dirichlet counting function}
+\item \hyperlink{part-4}{Bound states invisible to local killing-rate counts at every macroscopic time}
+\item \hyperlink{part-5}{Moving a Dirichlet domain during a Brownian bridge}
+\end{enumerate}
+
+% ==== Part 1: 2026-11-20-transport-of-heat-spectra.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\RR}{\mathbb R}\newcommand{\E}{\mathbb E}
+\hypertarget{part-1}{}
+\section*{1\quad A single bridge time controls an unsmoothed Dirichlet counting error}
+{\small\textit{2026-11-20}}\par
+
+Let $U\subset\RR^2$ be nonempty, bounded and open, $A=|U|$,
+$\lambda_j$ its Friedrichs Dirichlet eigenvalues with multiplicity,
+and $N(E)=\#\{j:\lambda_j\le E\}$. Write $k_h(x,y)$ for its
+zero-extended heat kernel and $p_h(x-y)$ for the free heat
+kernel with generator $\Delta$. Fix $h>0$, set $c=4\pi h/A$, and
+take the probability law
+\[
+       \frac{\mathbf1_U(x)p_h(x-y)^2}{A p_{2h}(0)}\,dx\,dy,\qquad
+       f(x,y)=k_h(x,y)/p_h(x-y).
+\]
+These are the root and midpoint of a free rooted loop of duration
+$2h$. Given the endpoints, its two halves survive independently
+with probability $f$. Thus $a=(\E f^2)^{1/2}\in(0,1]$ and
+$e=\E(1-f)^2-(1-a)^2$ are determined by the total and joint
+boundary-hit probabilities, and $\E(f-a)^2=ae$. The
+\href{2026-12-15-bridge-gamma-bounds.tex}{Part~5, optimal overlap theorem}
+identifies the best lower bound $(1-a)^2$ for the two hits at fixed
+total loss. Here a quantitative estimate on the actual count is
+available even when $e>0$.
+
+Define the strictly increasing function
+\[
+  \Phi(v)=\int_0^v(1-e^{-w})^2\,dw
+         =v-\tfrac32+2e^{-v}-\tfrac12e^{-2v},\qquad v\ge0.
+\]
+\begin{partAtheorem}\label{p1-global}
+For all $E\ge0$ and $\tau=hE$,
+\[
+ \Phi\left(\left|cN(E)-(\tau+\log a)_+\right|\right)
+              \le \tfrac12 e^{2\tau}ae .
+\]
+The underlying comparison of the full ordered spectra is
+\begin{equation}\label{p1-quantile}
+  \int_0^\infty
+   \big(e^{-h\lambda_{\lceil r\rceil}}-a e^{-cr}\big)^2\,dr
+                          \le \frac{ae}{2c}.
+\end{equation}
+In particular a strict counting excess at energy $E>0$ requires
+\[
+ ae> 2 e^{-2\tau}\Phi\big(\min(\tau,-\log a)\big).
+\]
+If the relative excess equals $\delta=4\pi N(E)/(AE)-1>0$,
+the same bound holds nonstrictly with the argument increased by
+$\tau\delta$. Since $\Phi(v)\sim v^3/3$ at zero, this yields a
+uniform cubic lower bound at each fixed wavelength time.
+\end{partAtheorem}
+\begin{proof}
+Let $u_j$ be orthonormal Dirichlet eigenfunctions extended by
+zero, with unitary Fourier transforms $\widehat u_j$.
+The positive measure on $(j,p)$ giving $|\widehat u_j(p)|^2dp$
+in row $j$ has mass one in every row and its momentum marginal
+is $A\,dp/(2\pi)^2$ by completeness. On these two factors put
+$b_j=e^{-h\lambda_j}$ and $z_p=a e^{-h|p|^2}$. Plancherel and
+the Hilbert--Schmidt formula give the exact identity
+\[
+ \sum_j\int |b_j-z_p|^2|\widehat u_j(p)|^2\,dp
+  =\|e^{-hH_U}-a P_h\mathbf1_U\|_{\rm HS}^2
+  =A p_{2h}(0)\E(f-a)^2.
+\]
+The extended Dirichlet operator and $P_h\mathbf1_U$ vanish on the
+orthogonal complement of $L^2(U)$; in the kernel integral use
+symmetry to put the root at $x$. For any coupling of these marginals,
+the integral of the product is at most that for decreasingly
+ordered values. Indeed in the layer-cake integral of their product
+the mass of every intersection of upper levels is at most the
+smaller marginal mass, and pairing the ordered lists realizes
+the minimum for every pair of levels. The ordered functions are
+$b_{\lceil r\rceil}$ and $a e^{-cr}$, since the momentum marginal
+below energy $E$ is $AE/(4\pi)$. The two squared marginal integrals
+are finite. Expanding the square proves \eqref{p1-quantile}.
+
+Write $u=cN(E)$ and $v=(\tau+\log a)_+$. If $u>v$, for ranks
+$v<cr<u$ the Dirichlet multiplier is at least $e^{-\tau}$ and
+the free multiplier is at most $e^{-\tau}e^{-(cr-v)}$.
+If $v>u$, in $u<cr<v$ the free multiplier equals
+$e^{-\tau}e^{v-cr}$ and the Dirichlet multiplier is at most
+$e^{-\tau}$. Use $e^s-1\ge1-e^{-s}$ and integrate in rank.
+In either case the left of \eqref{p1-quantile} is at least
+$c^{-1}e^{-2\tau}\Phi(|u-v|)$. This includes spectral thresholds.
+\end{proof}
+
+The integer steps alone give a finite-area correction to the
+optimal overlap law:
+\[
+       e\ge 2a\left[1-\sqrt{\,2\tanh(c/2)/c\,}\right].
+\]
+Indeed in the product integral of \eqref{p1-quantile} replace the
+free function on each unit rank interval by its mean. The squared
+norm of this step approximation divided by the free squared norm
+is $2\tanh(c/2)/c$, by a geometric series. Cauchy--Schwarz
+and the equal marginal squared norms $a^2/(2c)$ give the claim.
+One may replace unit intervals by the full multiplicity blocks,
+which decreases the squared norm of the approximation.
+
+\section*{Spatially varying attenuation}
+Fix any real smooth compactly supported $\varphi$ of $L^2$ norm
+one and let $\varphi_L(x)=L^{-1}\varphi(x/L)$ with $L>0$.
+After sampling the root and midpoint above, give a third point
+$z$ conditional density $\varphi_L(x-z)^2$. Put
+\[
+ m(z)=\int_U\varphi_L(x-z)^2dx,\quad
+ \alpha(z)=\E(f\mid z),\quad
+ v_L=\E\big[(f-\alpha(z))^2\big],
+\]
+and define the comparison count by
+\[
+ n_L(E)=\frac{1}{4\pi h}\int m(z)(hE+\log\alpha(z))_+\,dz.
+\]
+Use zero for the positive part at $\alpha=0$ and assign any
+value to $\alpha$ where $m=0$. The function $n_L(E)$ is at
+most the Weyl count $AE/(4\pi)$. It retains variation in the
+local return probability between different parts of the domain.
+
+\begin{partAtheorem}\label{p1-local}
+Uniformly in $U,E,h,L$, one has
+\[
+  \Phi\!\left(c\,|N(E)-n_L(E)|\right)
+    \le \frac{e^{2hE}}2
+       \left(v_L+\frac{h}{L^2}\|\nabla\varphi\|_2^2\right).
+\]
+\end{partAtheorem}
+\begin{proof}
+Use packets $\psi_{z,p}(x)=\varphi_L(x-z)e^{ip\cdot x}$.
+Couple $j$ to $(z,p)$ with weights
+$|\langle u_j,\psi_{z,p}\rangle|^2\,dz\,dp/(2\pi)^2$.
+Plancherel and the translated window normalization give unit row
+mass. Completeness gives marginal $m(z)\,dz\,dp/(2\pi)^2$.
+Compare $b_j$ with $\alpha(z)e^{-h|p|^2}$. Integrating over $p$
+and summing the basis, the squared comparison cost is precisely
+\[
+ \int_{U\times\RR^2\times\RR^2}
+ \left| k_h(x,y)\varphi_L(y-z)
+       -\alpha(z) p_h(x-y)\varphi_L(x-z)\right|^2\,dx\,dy\,dz .
+\]
+Indeed apply the Dirichlet operator to $\mathbf1_U\psi_{z,p}$
+and subtract $\alpha(z)e^{-h|p|^2}\mathbf1_U\psi_{z,p}$,
+then Fourier transform in $p$ at each output $x$.
+Put $\phi_x=\varphi_L(x-z)$. Replacing $\phi_y$ by $\phi_x$ in
+the first term gives cost $Ap_{2h}(0)v_L$. The integrals of the
+squared first terms agree after translation in $z$. Symmetrizing
+the cross term in $x,y$ therefore identifies the increase as
+$\int\alpha(z)k_h(x,y)p_h(x-y)(\phi_x-\phi_y)^2\,dx\,dy\,dz$.
+It is at most $Ap_{2h}(0)h\|\nabla\varphi\|_2^2/L^2$.
+Indeed, retain the restriction $x\in U$, use $k_h\le p_h$, and
+compute the window difference under the Gaussian displacement
+of covariance $hI$. Plancherel gives
+$2\int|\widehat\varphi(\xi)|^2(1-e^{-h|\xi|^2/(2L^2)})d\xi$,
+which has the claimed bound.
+
+In the packet marginal the count below effective energy
+$|p|^2-h^{-1}\log\alpha(z)$ equals $n_L(E)$. Its mass on every
+interval of length $d$ is at most $Ad/(4\pi)$. If $N(E)>n_L(E)$,
+at least $N(E)-n_L(E)$ of the occupied mass is paired to
+effective energies above $E$. Its squared multiplier distance
+from $e^{-hE}$ costs least if the excess fills the interval
+immediately above $E$ at the maximum allowed density. The bound
+follows by integrating the increasing cost there as in
+Theorem~\ref{p1-global}. Mass with zero multiplier can only increase
+this cost. For the opposite count difference, count the unoccupied
+mass paired below $E$ and fill from the right. This gives the same
+lower bound by $e^s-1\ge1-e^{-s}$.
+\end{proof}
+
+For example, along any sequence and at fixed $\tau=hE>0$,
+$v_L\to0$ and $\sqrt h/L\to0$ imply $c(N(E)-n_L(E))\to0$.
+If $\alpha(z)\le1-\epsilon$ on a set of $m(z)\,dz/A$ mass
+at least $\epsilon>0$, then $\tau-cn_L(E)$ is at least
+$\epsilon\min(\tau,-\log(1-\epsilon))$. The hypotheses therefore
+give strict unsmoothed P\'olya at the tested energies eventually,
+even when the local attenuations have no single limit. Conversely
+a surplus of at least a fraction $\delta$ forces
+\[
+ v_L+\frac{h}{L^2}\|\nabla\varphi\|_2^2
+        \ge 2e^{-2\tau}\Phi(\tau\delta)
+\]
+at every observation length $L$. These tests require no boundary
+regularity and detect internal positive-capacity slits through the
+killed kernel.
+
+There is also an exact choice of attenuation, including for hard
+spatial partitions. Take nonnegative real windows $\phi_z$ with
+$\int\phi_z(x)^2 dz=1$ for almost every $x$ (a discrete sum is
+allowed). Set $m(z)=\int_U\phi_z^2$ and, wherever $m(z)>0$, put
+\[
+ \beta(z)=\frac{\int k_h(x,y)p_h(x-y)\phi_z(x)\phi_z(y)\,dx\,dy}
+                   {p_{2h}(0)m(z)}.
+\]
+By $2uv\le u^2+v^2$ and symmetry, $0\le\beta\le\alpha=\E(f\mid z)$.
+Expansion of the packet cost for a real multiplier $\gamma(z)$ now
+gives exactly
+\[
+ a^2-\int\beta^2\,d\nu+\int(\gamma-\beta)^2\,d\nu,
+ \qquad d\nu=m(z)\,dz/A,
+\]
+after normalization by $Ap_{2h}(0)$. In particular Theorem~\ref{p1-local}
+holds with $\beta$ in the comparison count and
+$a^2-\int\beta^2d\nu$ in the error parentheses, without a
+smoothness assumption on the windows.
+
+\section*{All limits when the local variance vanishes}
+\begin{partAcorollary}
+At fixed $h>0$, consider domains and observation lengths for which
+$L\to\infty$ and $v_L\to0$. The possible locally uniform limits
+of $N(E)/A$ on $E\ge0$ are precisely
+\[
+       \frac1{4\pi}\int_{[0,\infty]}(E-b)_+\,d\mu(b)
+\]
+for arbitrary probability measures $\mu$ on the one-point
+compactification, with the integrand zero at infinity.
+Every law occurs on connected squares with finitely many round holes.
+\end{partAcorollary}
+\begin{proof}
+The laws of $-h^{-1}\log\alpha$ under $\nu$ have subsequential
+limits on that compact space. The test functions $(E-b)_+$ are
+continuous there and uniformly Lipschitz in $E$. Theorem~\ref{p1-local}
+then gives the assertion in the forward direction on every bounded
+energy interval.
+
+For the converse first prescribe $q^2$ finite killing rates, with
+repetitions allowed. Tile a square by $q^2$ squares of side $R$.
+In each tile of rate $b>0$ use the interior circular holes of the
+\href{2026-12-15-bridge-gamma-bounds.tex}{Part~5, critical perforation
+construction}; for $b=0$ use no holes. Initially impose Dirichlet
+conditions along the tile edges. At fixed $R$, the cut heat operator
+converges in Hilbert--Schmidt norm, as the pitches decrease, to the
+direct sum of $e^{-hb}$ times the ordinary square heat operators.
+The holes have vanishing area at this stage. For $R\to\infty$ at
+fixed $q,h$, the resulting normalized squared error compared with
+$e^{-hb(x)}p_h(x-y)$ at a root $x$ in a tile tends to zero.
+Indeed for that tile $Q$, with its heat kernel extended by zero,
+\[
+   \int_{Q\times\RR^2}(p_h-k_h^Q)^2
+       \le\int_{Q\times\RR^2}p_h(p_h-k_h^Q)=O_h(R).
+\]
+The last difference counts free loops of duration $2h$ hitting a
+side before time $h$, multiplied by $p_{2h}(0)$; a Gaussian tail
+in the distance of the root to the nearest side gives the bound.
+
+Now remove all interior tile walls, keeping the circular holes.
+The difference of the resulting and cut kernels is nonnegative
+and at most $p_h$. Its squared root integral is at most its
+integral against $p_h$. The latter is bounded by $p_{2h}(0)$
+times the root integral of the free loop probability of hitting
+a tile edge by $h$. The same $O_h(q^2R)$ bound applies, regardless
+of pitch. Thus after normalization the joined-domain variable $f$
+approaches $e^{-hb(x)}$ in squared mean. For $\sqrt h\ll L\ll R$
+the packet center belongs to the same tile as the root outside an
+$O_\varphi(L/R)$ fraction of the roots; assign any value outside
+the tiled square. The candidate $e^{-hb(z)}$ consequently
+approximates $f$ in squared mean. Orthogonal projection onto
+functions of $z$ gives $v_L\to0$ and also convergence of $\alpha$
+in squared mean to this candidate. Its law tends to the prescribed
+equally weighted distribution, since each tile has the same area
+and the holes have vanishing relative area.
+
+Atomic laws of this type with finite rates are dense in probability
+laws on $[0,\infty]$ (approximate infinite rates by finite ones).
+A diagonal choice of $q,L,R$ and then sufficiently small pitches
+gives $L\to\infty$, vanishing variance, and the required limiting
+law. All holes lie strictly inside their tile, so each final
+finite perforated square is connected.
+\end{proof}
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Both theorems and the classification are proved. The general sign when the survival variance is large remains open.
+\par\textbf{Inputs.} \href{../overview/strategy.tex}{Strategy}, \href{../overview/failed-approaches.tex}{failure register}, \href{2026-12-15-angular-crossings.tex}{Part~6, momentum marginals}, \href{2026-12-15-bridge-gamma-bounds.tex}{Part~5, overlap law}.
+\par\textbf{Limit.} The scalar lower envelope for two hits has unavoidable finite-rank
+steps. Its saturation alone does not establish the required variance
+bound on domains with fluctuating local survival.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-11-20-spatial-variance-of-survival.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}\newcommand{\one}{\mathbf1}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\hypertarget{part-2}{}
+\section*{2\quad The spatial variance of ordinary Brownian survival controls Dirichlet occupation}
+{\small\textit{2026-11-20}}\par
+
+Let $U\subset\R^2$ be nonempty, bounded and open, $A=|U|$,
+$H=-\Delta_U$ its Friedrichs Dirichlet Laplacian,
+$P_E=\one_{[0,E]}(H)$ and $N(E)=\Tr P_E$. For Brownian motion
+with generator $\Delta$ define
+\[
+ q_t(x)=(e^{-tH}\one)(x)=\PP_x(\tau_U>t),\qquad
+ a_t=\frac1A\int_U q_t,\qquad
+ \sigma_t^2=\frac1A\int_U(q_t-a_t)^2 .
+\]
+These observables require only the ordinary survival probabilities
+from individual roots. In the
+\href{2026-12-15-bridge-gamma-bounds.tex}{Part~5, two-hit overlap theorem}
+the observable was the conditional survival of a Brownian bridge
+with two prescribed endpoints.
+
+\begin{partBtheorem}\label{p2-rigidity}
+Suppose along any sequence of such domains, at a single fixed
+$t>0$, that $\sigma_t\to0$ and $a_t\to a\in[0,1]$. For $a>0$
+put $m=-t^{-1}\log a$. For every fixed $E>0$,
+\[
+ \frac{N(E)}A\longrightarrow\frac{(E-m)_+}{4\pi}.
+\]
+The count convergence is uniform on compact energy intervals. For
+every unit vector $e$, define the occupied momentum per unit angle by
+\[
+ D_E(e)=\int_0^\infty r\sum_{\lambda_j\le E}|\widehat u_j(re)|^2dr ,
+\]
+using the unitary Fourier transform of zero-extended orthonormal
+Dirichlet modes. Then $8\pi^2D_E(e)/A\to(E-m)_+$ uniformly in $e$.
+For $a=0$ all these normalized limits are zero.
+\end{partBtheorem}
+
+\begin{partBtheorem}\label{p2-quantitative}
+For any $E>0$, write $a=a_{1/E}>0$, $\sigma=\sigma_{1/E}$ and
+$B=5+2\sqrt3$. Uniformly in $e$ one has
+\[
+ \frac{8\pi^2D_E(e)}{AE}
+ \le (1+\log a)_++\frac{6B}{a}\,\sigma .
+\]
+The same bound holds for $4\pi N(E)/(AE)$. In particular if the
+latter ratio is $1+\delta$, $\delta>0$, then
+\[
+ \sigma_{1/E}\ \ge\ \frac{a_{1/E}}{6B}
+  \big[\delta+\min(1,-\log a_{1/E})\big]
+ \ \ge\ \frac{e^{-2}}{6B}\,\delta .
+\]
+\end{partBtheorem}
+
+\section*{A constant-coefficient equation from one scalar spectral law}
+For $p\in\R^2$ set $b=|p|^2$, $f_p(x)=e^{ip\cdot x}$ on $U$,
+and let $\mu_p$ be the probability spectral measure of $f_p/\sqrt A$
+for $H$. Then
+\[
+ a_t=\int e^{-t\lambda}d\mu_0,\qquad
+ \sigma_t^2=\int(e^{-t\lambda}-a_t)^2\,d\mu_0 .
+\]
+Under the hypotheses of Theorem~\ref{p2-rigidity} with $a>0$,
+the law of $e^{-t\lambda}$ under $\mu_0$ consequently converges
+to $\delta_a$. Let $w=(m+1)(H+1)^{-1}\one$ and $\epsilon=w-\one$
+on $U$. We have
+\begin{equation}\label{p2-w}
+ \frac{\|\epsilon\|_2^2}{A}=
+ \int\left(\frac{\lambda-m}{\lambda+1}\right)^2d\mu_0
+ =:\eta^2\ \longrightarrow0,\qquad
+ (H-m)w=-(m+1)\epsilon .
+\end{equation}
+The spectral integrand is bounded and continuous in the compactified
+variable $e^{-t\lambda}\in[0,1]$, with value one at zero.
+
+Multiplication by $f_p$ preserves $\operatorname{Dom}H$: it
+preserves $H^1_0(U)$, and the distributional product Laplacian lies
+in $L^2(U)$. The residual of the modulated trial is
+\begin{equation}\label{p2-residual}
+ R_p=(H-m-b)(f_pw)=-(m+1)f_p\epsilon-2if_p\,p\cdot\nabla\epsilon .
+\end{equation}
+For every $\varphi\in H^1_0(U)$ integrate the last gradient off
+$\epsilon$ against $f_p\bar\varphi$. This is legitimate since the
+test is in $H^1_0(U)$ and $\epsilon\in H^1(U)$. Cauchy--Schwarz gives
+\[
+ \|(H+1)^{-1/2}R_p\|_2
+ \le (m+1+2b+2\sqrt b)\|\epsilon\|_2 .
+\]
+For any fixed $b$ this is $o(\sqrt A)$ uniformly over all directions.
+The spectral multiplier $(\lambda-m-b)^2/(1+\lambda)$ is bounded
+below by a positive constant outside every fixed neighborhood
+of $m+b$ in $[0,\infty)$. Hence the normalized squared spectral
+mass of $f_pw$ outside that neighborhood tends to zero, including
+the high-energy tail. Since $\|f_pw-f_p\|_2=\sqrt A\,\eta$,
+$\mu_p$ concentrates at $m+b$. In particular, whenever $m+b\ne E$,
+\[
+ \mu_p([0,E])\longrightarrow \one_{\{m+b<E\}}
+\]
+for any sequence of directions at the fixed radius $|p|=\sqrt b$.
+
+\section*{Convergence and domination on rays}
+The harmonic extension bound in the
+\href{2026-12-15-angular-crossings.tex}{Part~2, momentum-ray investigation}
+gives the integrable envelope
+\begin{equation}\label{p2-harmonic}
+ \mu_p([0,E])\le\frac{E^2}{(b-E)^2}\qquad (b>E).
+\end{equation}
+Indeed $v=f_p-bH^{-1}f_p$ is weakly harmonic with $v-f_p\in H^1_0(U)$
+and $|v|\le1$. One proof projects $v$ onto the closed complex unit
+disk: the projection decreases Dirichlet energy, and preserves the
+boundary data. For the latter assertion approximate $v-f_p$ by
+compactly supported smooth functions, compose with the Lipschitz
+projection fixing $f_p$, and pass to a weak $H^1$ limit of the
+compactly supported differences. Uniqueness of the harmonic
+energy minimizer now yields the bound. Therefore
+$\int(1-b/\lambda)^2d\mu_p=\|v\|_2^2/A\le1$, proving \eqref{p2-harmonic}.
+
+The definitions and polar coordinates give the exact identity
+\[
+ \frac{8\pi^2}{A}D_E(e)=\int_0^\infty
+                    \mu_{\sqrt b e}([0,E])\,db .
+\]
+Integrate the preceding convergence of the probabilities, using
+the bound one on $0\le b\le 2E$ and \eqref{p2-harmonic} on $b>2E$.
+The exceptional radius $b=E-m$ has zero measure. Taking any
+sequence of directions proves uniform ray convergence. Integrating
+in angle gives the count convergence by Plancherel and monotonicity
+in energy gives compact uniform convergence to the continuous limit.
+If $a=0$, positivity of the killed kernel gives
+$\int e^{-t\lambda}d\mu_p\le a_t\to0$ uniformly in $p$ by taking
+absolute values in the two-endpoint integral. The same domination
+proves the zero limits. This completes Theorem~\ref{p2-rigidity}.
+
+\section*{A quantitative unsmoothed upper bound}
+Dilate the domain by $\sqrt E$ to reduce to $E=t=1$. This preserves
+the tested ratio, the normalized ray density and the ordinary
+survival distribution at corresponding times. Put $m=-\log a$.
+In \eqref{p2-w} one now has
+\[
+ \eta\le 2\sigma/a.
+\]
+In fact on $e^{-\lambda}\ge a/2$ the logarithm is $2/a$-Lipschitz
+between $e^{-\lambda}$ and $a$, and $\lambda+1\ge1$. On
+$e^{-\lambda}<a/2$ one has $\lambda>m$ and the absolute spectral
+ratio is at most $1\le2|e^{-\lambda}-a|/a$.
+
+Let the $u_j$ be real, and use integrals of $f_p$ times these
+real functions for their coefficients. Testing \eqref{p2-residual}
+against each occupied mode and then subtracting its $\epsilon f_p$
+coefficient gives
+\[
+ (\lambda_j-m-b)\int_U f_pu_j
+ =-(\lambda_j+1+b)\int_U\epsilon f_pu_j
+       +2i\int_U \epsilon f_p\,p\cdot\nabla u_j .
+\]
+For $b+m>1$, Bessel's inequality in the scalar eigenbasis and in the
+orthonormal family of vector fields $\nabla u_j/\sqrt{\lambda_j}$
+therefore gives
+\[
+ \mu_p([0,1])^{1/2}
+ \le\eta\frac{b+2+2\sqrt b}{b+m-1}.
+\]
+Here $\lambda_j\le1$ bounds both the scalar coefficient and the
+square root of the energy in the vector-field term.
+
+Set $b_0=(1-m)_+$. Below $b_0$ use probability at most one.
+For $b_0<b\le3$ the numerator is at most $B$ and the denominator
+at least $b-b_0$. The integral of the probability on this range
+is at most
+$\int_0^\infty\min(1,(B\eta/u)^2)\,du=2B\eta$.
+For $b\ge3$ the ratio $(b+2+2\sqrt b)/(b-1)$ decreases, and
+is $B/2$ at $3$. Integrating the smaller of $(B\eta/2)^2$ and
+the envelope $(b-1)^{-2}$ gives at most $B\eta$, by extending
+the integral in $b-1$ down to zero. Thus the total normalized
+ray mass is at most $b_0+3B\eta$, proving the first inequalities.
+Finally, in these units
+\[
+ Z(2)=\int_{U\times U}k_1(x,y)^2dxdy
+ \le p_1(0)\int_{U\times U}k_1(x,y)dxdy=Aa/(4\pi),
+ \qquad Z(2)\ge e^{-2}N(1).
+\]
+This gives $a\ge e^{-2}$ whenever the counting ratio exceeds one
+and proves the variance obstruction.
+
+\section*{Local survival at one time determines the bridge at every time}
+
+Fix a nonnegative $\varphi\in C^\infty_c(\mathbb R^2)$ of $L^2$ norm one.
+Let $U$ vary over arbitrary nonempty bounded open planar sets, with
+area $A$ and Dirichlet Laplacian $H$. Take $L\to\infty$ along the
+sequence, write $\varphi_z(x)=L^{-1}\varphi((x-z)/L)$ and
+$M_z=\|\varphi_z\|_{L^2(U)}^2$. Thus $d\nu(z)=M_z\,dz/A$
+is a probability measure. At one fixed $t>0$ write $q_t=e^{-tH}1$,
+and set $\alpha_z=M_z^{-1}\int_U\varphi_z^2 q_t$ whenever $M_z>0$,
+zero otherwise. Suppose
+\[
+                  v=A^{-1}\int\|\varphi_z(q_t-\alpha_z)\|_2^2\,dz
+                         \longrightarrow0 .
+\]
+No limit for the distribution of $\alpha_z$ is required. Set
+$m_z=-t^{-1}\log\alpha_z$, with $m_z=+\infty$ at zero.
+
+For every fixed $s>0$, let $p_s$ be the free heat kernel, $k_s$
+the killed one extended by zero, and put
+\[
+ d\Pi_s(x,y,z)=
+ \frac{\mathbf1_U(x)\varphi_z(x)^2p_s(x-y)^2}{A p_{2s}(0)}
+                       \,dx\,dy\,dz .
+\]
+Then for every fixed energy in the ranges indicated,
+\begin{align}
+ &\int\left|\frac{k_s(x,y)}{p_s(x-y)}-\alpha_z^{s/t}\right|^2
+                         d\Pi_s\longrightarrow0,\label{p2-localbridge}\\
+ &\frac{N_U(E)}{A}-\frac1{4\pi}\int(E-m_z)_+\,d\nu(z)
+                         \longrightarrow0,\qquad E\ge0,\label{p2-localcount}\\
+ &\sup_{|e|=1}\left|\frac{D_U(e)}A-
+       \frac1{8\pi^2}\int(E-m_z)_+\,d\nu(z)\right|
+                         \longrightarrow0,\qquad E>0.\label{p2-localray}
+\end{align}
+Here $D_U$ denotes the ray density of the inclusive projector at $E$
+with the unitary Fourier convention of the
+\href{2026-12-15-angular-crossings.tex}{Part~2, angular crossing note}.
+Conversely, mean-square approximation of $k_t/p_t$ in $\Pi_t$ by
+any $[0,1]$-valued function of $z$ implies $v\to0$.
+
+\begin{proof}
+All unmarked norms below are on $U$. The commutator with the window
+satisfies
+\[
+ A^{-1}\int\|e^{-tH}\varphi_z-q_t\varphi_z\|_2^2\,dz
+             \le 2t L^{-2}\|\nabla\varphi\|_2^2 .
+\]
+Indeed Jensen bounds its squared kernel integral by the integral of
+$|\varphi_z(y)-\varphi_z(x)|^2$ against $k_t(x,y)\,dy$ of mass at
+most one. Replace $k_t$ by $p_t$ and integrate $z$. Translation
+and the free heat multiplier give the stated bound via
+$2(1-e^{-t|\xi|^2})\le 2t|\xi|^2$. Thus
+$A^{-1}\int\|(e^{-tH}-\alpha_z)\varphi_z\|^2dz\to0$.
+For any continuous $F$ on $[0,1]$, the same holds with
+$F(e^{-tH})-F(\alpha_z)$ in place of $e^{-tH}-\alpha_z$.
+This follows by uniform approximation by polynomials, using the
+probability normalization of $\nu$. Apply it to
+$F(u)=(1-t^{-1}\log u)^{-1}$, $F(0)=0$, and write
+$R=(H+1)^{-1}$, $\gamma_z=F(\alpha_z)$. Then
+\[
+  w_z=R\varphi_z,\qquad d_z=w_z-\gamma_z\varphi_z,\qquad
+                  A^{-1}\int\|d_z\|^2\,dz\longrightarrow0.
+\]
+
+Put $f_p(x)=e^{ip\cdot x}$, $b=|p|^2$. Multiplication by $f_p$
+preserves $H^1_0(U)$ and the operator domain of $H$.
+The product rule gives
+\[
+ (1+b\gamma_z)R(f_p\varphi_z)-\gamma_z f_p\varphi_z
+       =(I-bR)f_p d_z+2iR(f_p\,p\cdot\nabla w_z).
+\]
+In the last term split $\nabla w_z=\nabla d_z+\gamma_z\nabla\varphi_z$.
+Testing against $R\psi\in H^1_0(U)$ and integrating by parts gives
+\[
+  \|R(f_p\,p\cdot\nabla d_z)\|
+       \le (|p|/2+b)\|d_z\|,
+\]
+since $\|\nabla R\|\le1/2$ and $\|R\|\le1$. This step requires no
+Dirichlet boundary condition on $d_z$. Also
+$A^{-1}\int\|\nabla\varphi_z\|_{L^2(U)}^2 dz
+=L^{-2}\|\nabla\varphi\|_{L^2(\mathbb R^2)}^2$. We conclude,
+uniformly for bounded $p$, that $R$ on $f_p\varphi_z$ has
+mean-square deviation $o(A)$, after integrating over $z$, from
+the scalar $\gamma_z/(1+b\gamma_z)$. The preceding continuous
+functional calculus now applies also to these vectors and
+scalars. In particular for each $s>0$,
+\[
+ A^{-1}\int\|e^{-sH}(f_p\varphi_z)
+                -\alpha_z^{s/t}e^{-sb} f_p\varphi_z\|^2dz
+                          \longrightarrow0.                    \tag{*}
+\]
+
+This convergence can be integrated over all $p$. In fact the
+two harmonic replacement moment bounds give
+$\int(b/\lambda)^2d\mu_p\le2\int(b/\lambda)d\mu_p\le2$, hence
+\[
+       A^{-1}\|e^{-sH}f_p\|^2
+             \le \min(1,2e^{-2}s^{-2}|p|^{-4}).
+\]
+Inserting the windows and integrating in $z$ convolves the
+left side as a function of $p$ with the probability density
+$|\widehat{\varphi_L}|^2$, where
+$\varphi_L=L^{-1}\varphi(\cdot/L)$ and the Fourier transform
+is unitary. This identity follows by expansion in the eigenbasis
+and Plancherel in $z$. The convolution tails are uniformly
+integrable as $L\to\infty$, since these densities concentrate at
+zero and the displayed majorant is integrable in two dimensions.
+The second squared norm in (*) has Gaussian tails. Integrate (*)
+in $dp/(2\pi)^2$ and use Plancherel in $p$. The result is
+\[
+ A^{-1}\int\left|k_s(x,y)\varphi_z(y)
+  -\alpha_z^{s/t}p_s(x-y)\varphi_z(x)\right|^2\,dx\,dy\,dz=o(1),
+\]
+where $x\in U$ and $y\in\mathbb R^2$. Replacing $\varphi_z(y)$ by
+$\varphi_z(x)$ in the first term costs at most
+$A p_{2s}(0)sL^{-2}\|\nabla\varphi\|_2^2$ in squared norm before
+the division by $A$, using $k_s\le p_s$ and the Gaussian law of
+covariance $sI$ with density $p_s^2/p_{2s}(0)$. This proves
+\eqref{p2-localbridge}.
+
+For \eqref{p2-localray} first take a continuous spectral test $G$
+on $[0,\infty]$. The difference between
+$A^{-1}\langle f_p,G(H)f_p\rangle$ and its windowed version
+$A^{-1}\int\langle f_p\varphi_z,G(H)f_p\varphi_z\rangle dz$
+is $o(1)$ uniformly in $p$. For $G=e^{-s\lambda}$ its absolute
+value is bounded by $sL^{-2}\|\nabla\varphi\|^2$ by the same
+translation bound and the identity
+$1-\int\varphi_z(x)\varphi_z(y)dz=
+\frac12\int|\varphi_z(x)-\varphi_z(y)|^2dz$.
+The constant test gives equality and polynomials in $e^{-\lambda}$
+are uniformly dense. The resolvent comparison thus identifies
+$A^{-1}\langle f_p,G(H)f_p\rangle$ up to $o(1)$ with
+$\int G(m_z+b)d\nu$, uniformly for bounded $p$.
+Sandwich $\mathbf1_{[0,E]}$ between continuous tests differing
+only on $[E-\epsilon,E+\epsilon]$, then integrate $db$ from zero
+to a fixed upper limit along each ray. The integrated width of the
+model transition region is at most $2\epsilon$ for every $m_z$.
+Beyond an upper limit $B>2E$, the true tail in $db$ is at most
+$E^2/(B-E)$ by harmonic replacement; the model tail is zero.
+Take the sequence limit, $B\to\infty$ and $\epsilon\downarrow0$.
+The factor $1/(8\pi^2)$ follows from $r\,dr=db/2$ and the Fourier
+normalization. Angular integration gives \eqref{p2-localcount};
+at $E=0$ both sides vanish.
+
+For the converse let $\beta_z\in[0,1]$ have squared error $\eta$ under
+$\Pi_t$. Integrate $k_t/p_t-\beta_z$ in $y$ against $p_t$ to get
+$q_t(x)-\beta_z$. On $|x-y|\le B$ use Cauchy--Schwarz in $dy$,
+with disk area $\pi B^2$, then integrate in $x,z$. Outside use
+the free Gaussian tail. Thus
+\[
+ \left(A^{-1}\int\|\varphi_z(q_t-\beta_z)\|^2dz\right)^{1/2}
+        \le B\sqrt{\eta/(8t)}+e^{-B^2/(4t)}.
+\]
+Conditional means minimize squared error. Taking first $\eta\to0$
+and then $B\to\infty$ proves the claim.
+\end{proof}
+
+A fixed square repeated as the constant sequence of domains has
+strictly positive limiting local variance at every fixed $t>0$.
+Its survival function is continuous, positive in the interior, and
+tends to zero at the boundary. For any chosen $x_0$ in that square,
+$\int|\varphi_z(x)^2-\varphi_z(x_0)^2|dz
+\le 2|x-x_0|\|\nabla\varphi\|_2/L$. Replacing the joint law of
+$x,z$ by independent uniform $x$ and $z$ of density
+$\varphi_z(x_0)^2$ therefore changes the least squared prediction
+error by $o(1)$, since the predictors take values in $[0,1]$.
+Under the product law the error is exactly the spatial variance
+of $q_t$.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorems~\ref{p2-rigidity} and \ref{p2-quantitative}, local
+mixture laws \eqref{p2-localcount}--\eqref{p2-localray}, and the equivalence
+of one-time ordinary and all-time bridge homogeneity are proved.
+The unrestricted sign remains open.
+\par\textbf{Inputs.} Project strategy, failure register, \href{2026-12-15-angular-crossings.tex}{Part~6, momentum marginals}, \href{2026-12-15-bridge-gamma-bounds.tex}{Part~5, bridge overlap}, \hyperlink{part-1}{Part~1, localized bridge comparison} and the \href{2026-12-15-angular-crossings.tex}{Part~2, ray bound}.
+\par\textbf{Limit.} An ordinary survival profile tending to a constant cannot support
+a fixed positive surplus. The variance criterion does not establish
+the sign on domains with persistent spatial variation.
+\par\textbf{Checks.} The form-dual residual, high-energy tails, scaling, frequency
+marginals and numerical factors were derived analytically.
+The local proof checks unbounded effective shifts, inclusivity,
+high-momentum integrability and the Gaussian law in both directions.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-11-20-three-paths-and-dirichlet-counts.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}\newcommand{\av}[1]{\langle #1\rangle}
+\hypertarget{part-3}{}
+\section*{3\quad Three Brownian paths, a Wronskian, and the Dirichlet counting function}
+{\small\textit{2026-11-20}}\par
+
+Let $U\subset\R^2$ be nonempty, bounded and open, $A=|U|$,
+$H=-\Delta_U^D$, and $N(E)=\operatorname{Tr}{\bf1}_{[0,E]}(H)$.
+Write $\av{g}=A^{-1}\int_U g$, $T_t=e^{-tH}$ and $q_t=T_t1$.
+The Brownian generator is $\Delta$. Compare three independent killed
+paths of duration $t$ from a common uniform starting point with one
+path of duration $3t$. Their difference in survival probabilities is
+\begin{equation}\label{p3-star}
+ G(t)=\av{q_t^3}-\av{q_{3t}}
+ =\frac1{2A}\int_{U\times U} k_t(x,y)(q_t(x)-q_t(y))^2\,dx\,dy .
+\end{equation}
+The row sum of $T_t$ is $q_t$ and
+$\langle q_t,T_t q_t\rangle_{L^2(U)}=\int_U q_{3t}$.
+Thus $G(t)\ge0$. It is strictly positive on each fixed bounded
+nonempty open set. The heat kernel is strictly positive between
+interior points in a connected component by comparison with a chain
+of interior balls. Equality would make $T_t1$ constant there,
+positive by the same argument. Functional calculus on the component
+would put its constant function in a finite eigenspace of $H$,
+contrary to Dirichlet Poincar\'e for a function of zero gradient.
+
+\begin{partCtheorem}\label{p3-heat}
+Along any sequence of these domains suppose $G(t)\to0$ at one
+fixed time $t>0$. For every fixed $E>0$ put
+$m(x)=-t^{-1}\log q_t(x)$. Then
+\[
+ \frac{N(E)}A-\frac1{4\pi}\av{(E-m)_+}\longrightarrow0 .
+\]
+For $D_E(e)=\int_0^\infty r\sum_{\lambda_j\le E}
+|\widehat u_j(re)|^2\,dr$ with unitary Fourier convention,
+$8\pi^2D_E(e)/A-\av{(E-m)_+}\to0$ uniformly over unit vectors $e$.
+At every fixed $s>0$ the conditional bridge survival $k_s(x,y)/p_s(x-y)$
+also approaches $q_t(x)^{s/t}$ in squared mean under the free law
+$\mathbf1_U(x)p_s(x-y)^2\,dx\,dy/(A p_{2s}(0))$.
+\end{partCtheorem}
+
+The hypothesis allows order-one spatial variance of $q_t$.
+It is equivalent to vanishing conditional variance of $q_t$ in
+observation windows of some growing size, as specified below.
+
+\section*{A cancellation on the whole plane}
+For a positive self-adjoint integral operator $S$ with nonnegative
+kernel and $q=S1\le1$, put
+$G_S=\av{q^3}-A^{-1}\langle q,Sq\rangle_{L^2(U)}$. For Lipschitz
+$g$ on $[0,1]$, Cauchy--Schwarz with the row of mass $q(x)\le1$
+and the identity corresponding to \eqref{p3-star} give
+\begin{equation}\label{p3-comm}
+ A^{-1}\|Sg(q)-qg(q)\|_2^2\le 2\,\operatorname{Lip}(g)^2 G_S .
+\end{equation}
+For $S=T_t$, $G_S=G(t)$. If this tends to zero, induction gives
+$A^{-1/2}\|T_t^j1-q_t^j\|_2\to0$ for each fixed $j$. Polynomial
+approximation then gives
+$A^{-1/2}\|F(T_t)1-F(q_t)\|_2\to0$ for continuous $F$ on
+$[0,1]$. Set $R=(1+H)^{-1}$, $w=R1$, $v=R^21$, and $d=v-w^2$.
+These functions are extended by zero to the plane. With
+$B(u)=(1-t^{-1}\log u)^{-1}$ and $B(0)=0$, choose $F=B,B^2$
+to find $w\sim B(q_t)$ and $v\sim B(q_t)^2$ in normalized $L^2$.
+In particular $\eta:=\|d\|_2/\sqrt A\to0$.
+
+There is a physical-space consequence on every such $U$:
+\begin{equation}\label{p3-wronskian}
+       \Delta(w^3/3+w d)=d+2\operatorname{div}(d\nabla w)
+                  \quad\text{in }\mathcal D'(\R^2).
+\end{equation}
+Indeed $w,v\in H^1_0(U)$ and $0\le w,v\le1$. Test their resolvent
+equations with $v\phi,w\phi$ for any smooth compactly supported
+$\phi$ on the plane. The gradient cross terms cancel and give
+$\operatorname{div}(w\nabla v-v\nabla w)=v-w^2$ on the whole
+plane. Now substitute $v=w^2+d$. The test functions carry the
+Dirichlet condition at every boundary component.
+
+Write $P_T=e^{T\Delta}$ for the free heat operator. Since
+$\|\nabla w\|_2^2=\int_U(w-w^2)\le A/4$, integrating
+\eqref{p3-wronskian} under $P_T$ gives
+\begin{align}
+ A^{-1}\|P_Tw^3-w^3\|_1
+      &\le C\eta(1+T+\sqrt T),                                    \label{p3-smooth}\\
+ A^{-1}\|w^3(\cdot+h)-w^3\|_1
+      &\le C\{\eta(1+T+\sqrt T)+|h|/\sqrt T\}.                    \label{p3-translate}
+\end{align}
+For \eqref{p3-smooth} bound $\|d\|_1,\|wd\|_1\le A\eta$,
+$\|d\nabla w\|_1\le A\eta/2$ and $\|\nabla p_s\|_1\le C/\sqrt s$.
+The integral from zero follows by $L^1$ continuity on the left
+and integrability of the right-hand bounds.
+For \eqref{p3-translate} use $\|w^3\|_1\le A$ and translation of the
+Gaussian. Taking first the domain limit and then $T\to\infty$
+gives translation invariance in normalized $L^1$, uniformly on
+bounded sets of displacements.
+
+Extend $q_t$ by zero as well. It is approximated in normalized
+$L^1$ by the globally Lipschitz function
+$u\mapsto\exp(t(1-u^{-1/3}))$ of $w^3$ on $[0,1]$, with value zero
+at zero, since $w\sim B(q_t)$. It inherits the asymptotic
+translation invariance. Let $\varphi$ be a nonnegative $L^2$-normalized
+smooth compactly supported window, $\varphi_z(x)=L^{-1}\varphi((x-z)/L)$.
+For each fixed $L$,
+\[
+ \frac1A\int_{\R^2}dz\int_U \varphi_z(x)^2
+                         |q_t(x)-q_t(z)|^2 dx\longrightarrow0 .
+\]
+Here $|q_t(x)-q_t(z)|^2\le |q_t(x)-q_t(z)|$ and the displacements
+are bounded. A diagonal choice gives the same conclusion at
+some $L\to\infty$. Conditional means $\alpha_z$ with density
+$\varphi_z^2$ on $U$ minimize the squared error. The
+\hyperlink{part-2}{Part~2, local theorem for ordinary survival}
+gives the asserted count, ray and bridge statements with $\alpha_z$
+in their local model. The mean-square distance between
+$\alpha_z$ and $q_t(x)$ vanishes under
+$\varphi_z(x)^2{\bf1}_U(x)\,dx\,dz/A$. Uniform continuity of
+$u^{s/t}$ and $(E+t^{-1}\log u)_+$ on $[0,1]$, with value zero
+at zero, permits the replacement, including in the bridge law,
+whose $x,z$ marginal is precisely this probability.
+
+Conversely, suppose the squared conditional error $V_L$ of $q_t$ tends
+to zero with $L\to\infty$. In \eqref{p3-star} insert
+$\int\varphi_z(x)^2 dz=1$. Write
+\begin{align*}
+ \varphi_z(x)(q_t(x)-q_t(y))
+  &=\varphi_z(x)(q_t(x)-\alpha_z)-\varphi_z(y)(q_t(y)-\alpha_z)\\
+  &\quad+(\varphi_z(y)-\varphi_z(x))(q_t(y)-\alpha_z).
+\end{align*}
+The first two squared terms integrate against $k_t/A$ to at most
+$V_L$ each. In the last use $k_t\le p_t$, $|q_t(y)-\alpha_z|\le1$,
+and the Gaussian translation bound $2t\|\nabla\varphi\|_2^2/L^2$.
+This proves the converse and completes Theorem~\ref{p3-heat}.
+
+\section*{An estimate at a fixed energy using exponential clocks}
+With $R,w$ as above consider
+\[
+ G_R=\av{w^3}-\av{R^31}.
+\]
+This is the same comparison between a three-arm star and a chain
+when each edge has an independent exponential duration of mean one.
+In particular $\eta\le\sqrt{2G_R}$ by \eqref{p3-comm} with $g(u)=u$.
+
+\begin{partCtheorem}\label{p3-rate}
+For fixed $E>0$ there exists $C_E<\infty$, independent of $U$, such that
+\[
+ \left|\frac{4\pi N(E)}A-\av{(E+1-1/w)_+}\right|
+                      \le C_E G_R^{1/44}.
+\]
+The integrand is assigned value zero at zero. Equivalently at
+energy $\Lambda>0$ one can use exponential edges of mean
+$1/\Lambda$, put $w=(I+H/\Lambda)^{-1}1$, and compare
+$4\pi N(\Lambda)/(A\Lambda)$ with $\av{(2-1/w)_+}$
+using the absolute constant $C_1$.
+\end{partCtheorem}
+
+\begin{proof}
+Write $h=\sqrt{2G_R}$ and first take $0<h<1$. Choose one fixed
+window $\varphi$ as above supported in the unit disk and set
+$L=h^{-1/11}$, $T=h^{-8/11}$. By \eqref{p3-translate}, for
+$|y|\le L$ the normalized $L^1$ displacement of $w^3$ is
+$O(h^{3/11})$. Since $|u-v|^3\le |u^3-v^3|$ for $0\le u,v\le1$,
+H\"older on the union of two translates of $U$, of area at most $2A$,
+gives
+\[
+ A^{-1}\int dz\int_U\varphi_z(x)^2 |w(x)-w(z)|^2dx
+                 \le C h^{2/11}.
+\]
+The row sum of the resolvent kernel is $w$. Its domination by
+$\int_0^\infty e^{-s}p_sds$ and the Gaussian displacement inequality
+give $A^{-1}\int\|R\varphi_z-w\varphi_z\|_2^2 dz\le C/L^2$,
+using Jensen for its rows as in \eqref{p3-comm}. Put $\beta_z=w(z)$,
+$b=|p|^2$, $f_p(x)=e^{ip\cdot x}$, $d_z=R\varphi_z-\beta_z\varphi_z$,
+and $\epsilon=h^{1/11}$. Thus $A^{-1}\int\|d_z\|_2^2dz\le C\epsilon^2$.
+The product rule with the resolvent gives
+\[
+ (1+b\beta_z) R(f_p\varphi_z)-\beta_z f_p\varphi_z
+   =(I-bR)f_p d_z+2iR\big(f_p\,p\cdot\nabla R\varphi_z\big).
+\]
+To estimate the gradient, split $R\varphi_z=d_z+\beta_z\varphi_z$.
+Integration by parts against $R\psi\in H_0^1(U)$, using
+$\|\nabla R\|\le1/2$, gives
+$\|R(f_p p\cdot\nabla d_z)\|\le(|p|/2+b)\|d_z\|$.
+Also $A^{-1}\int\|\nabla\varphi_z\|_{L^2(U)}^2dz
+=L^{-2}\|\nabla\varphi\|_{L^2(\R^2)}^2$. Consequently
+\begin{equation}\label{p3-shift}
+ \frac1A\int\left\|\left(R-\frac{\beta_z}{1+b\beta_z}\right)
+                         f_p\varphi_z\right\|^2 dz
+                      \le C(1+b)^2\epsilon^2 .
+\end{equation}
+
+Compare spectral energies in each packet with the model energy
+$l_z=b+\beta_z^{-1}-1$ (infinite if $\beta_z=0$).
+In $0\le b\le M$, the normalized integrated error in replacing
+the inclusive spectral test by $\mathbf1_{\{l_z\le E\}}$ is at most
+\[
+               2\gamma+C_E\epsilon^2/\gamma^2
+                         +C_E(1+M)^3\epsilon^2,\qquad 0<\gamma\le1.
+\]
+Here the angular integration is normalized probability and the
+radial integration is $db$. On $|E-l_z|\le\gamma$ both masses
+are bounded by $\|\varphi_z\|_2^2$ and the $b$ interval has length
+at most $2\gamma$ per $z$. Else a mismatched spectral value has
+resolvent coordinate at distance at least $c_E\gamma$ from
+$(1+l_z)^{-1}$, so \eqref{p3-shift} bounds its squared mass. Use
+this gap on $b\le E+1$. On $b>E+1$ we have $l_z\ge b>E+1$,
+giving the fixed gap $(1+E)^{-1}-(2+E)^{-1}$ for every
+mismatched state. Integrating \eqref{p3-shift} separately on these
+two ranges gives the displayed error.
+The exact integrated mass for all $b$ is $4\pi N(E)/A$ by Plancherel
+and $\int\varphi_z(x)^2 dz=1$.
+
+The true packet tail at $b>M>4(1+2E)$ is $O_E(M^{-1})$.
+Indeed $A^{-1}\int\|\mathbf1_{[0,E]}(H) f_p\varphi_z\|^2dz$
+is the convolution in $p$ of $A^{-1}\|\mathbf1_{[0,E]}(H)f_p\|^2$
+with the probability density $|\widehat{\varphi_L}|^2$.
+This follows by expansion in the occupied eigenbasis and Plancherel
+in $z$. The \href{2026-12-15-angular-crossings.tex}
+{Part~2, harmonic replacement bound} majorizes the unwindowed momentum
+law by $1$ everywhere and $E^2/(b-E)^2$ for $b>E$.
+Split the convolution at $|q|=\sqrt M/2$. For the small shifts
+integrate the unwindowed tail past $\sqrt M/2$; for large shifts
+use its bounded total integral and
+$\int_{|q|\ge\sqrt M/2}|\widehat{\varphi_L}(q)|^2dq
+\le 4\|\nabla\varphi\|^2/(L^2M)$. The model tail is zero.
+Take $\gamma=\epsilon^{2/3}$ and $M=8(1+2E)\epsilon^{-1/2}$.
+The integrated error is $O_E(\epsilon^{1/2})$. Finally the model
+total is the average of $(E+1-1/\beta_z)_+$ with weights
+$\|\varphi_z\|_2^2dz/A$. This Lipschitz function on $[0,1]$ may
+be evaluated at $w(x)$ instead at cost $O_E(\epsilon)$ by the
+first window estimate. This proves the claimed exponent. Large $h$
+is covered by the same integrable harmonic bound. The case $h=0$
+is impossible on a fixed nonempty bounded open set by the strict
+positivity argument following \eqref{p3-star}, now applied to $R$.
+Dilation proves the final statement.
+\end{proof}
+
+\section*{What one or two paths can distinguish}
+Fix a bounded open $D$ of area $A_0$ and let $\mu$ be the
+probability spectral measure of $1/\sqrt{A_0}$ for $H_D$.
+There is a sequence of connected round-perforated squares $U_n$
+on which, for every $s,t>0$, both $\av{q_t}$ and $\av{q_s q_t}$
+converge to their exact values on $D$, while
+\begin{equation}\label{p3-surrogate}
+        N_{U_n}(E)/|U_n|\longrightarrow
+                         (4\pi)^{-1}\int(E-\lambda)_+\,d\mu(\lambda)
+                  \quad(E\ge0).
+\end{equation}
+To see this, use the \hyperlink{part-1}
+{Part~1, realization by regions of constant killing rate} with mixing law
+$\mu$. At some fixed $h>0$ its killed bridge kernels approach
+attenuations $e^{-hb}$ with rate law approaching $\mu$.
+The converse and propagation parts of the
+\hyperlink{part-2}{Part~2, ordinary survival theorem}
+give ordinary survival approaching $e^{-tb}$ in local squared mean
+at every fixed $t$. Thus the means converge to the Laplace transform
+of $\mu$, equal to $\av{q_t}$ on $D$. For every domain
+$\av{q_s q_t}=\av{q_{s+t}}$ by self-adjointness. The same realization
+gives \eqref{p3-surrogate} and $\av{q_t^3}\to\av{q_{3t}}_D$.
+In fact the one-path matching is uniform on $0\le t<\infty$.
+Each heat content mean decreases from one to zero, and the
+limiting mean on $D$ is continuous on $[0,\infty]$.
+Subdivide this compactified interval so that its oscillation
+on every piece is small. Monotonicity bounds each approximant
+between its values at the two endpoints. The identity at $s+t$
+then gives uniform matching over all pairs of durations.
+In particular $G(t)$ separates this sequence from the fixed $D$
+for every $t>0$.
+
+At $E=\lambda_1(D)$ the limit in \eqref{p3-surrogate} vanishes
+whereas $N_D(E)/A_0\ge1/A_0$. The discrepancy persists on an
+open interval of regular energies immediately above $\lambda_1$,
+since the right side is at most $(E-\lambda_1)/(4\pi)$ there.
+Thus all one- and two-path survival probabilities at all durations
+can agree in the limit despite a fixed difference in the normalized
+count. This excludes stable reconstruction of that count from
+these data. It does not exclude upper estimates based on them.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorems~\ref{p3-heat} and \ref{p3-rate}, and the
+two-path comparison \eqref{p3-surrogate}, are proved. Full P\'olya is open.
+\par\textbf{Limit.} One- and
+two-arm ordinary survival data at all times have the stated
+indistinguishability under limits, already for a fixed square.
+\par\textbf{Test.} A
+\href{2026-12-15-drilling-and-lattice-counts.tex}{Part~7, Bragg construction}
+excludes powers above $1/3$ in the one-sided error, and above $3/4$
+even near ordinary saturation. Bound the signed count
+error by the unused shifted-model area in the positive-discrepancy
+regime. The fractional power in Theorem~\ref{p3-rate} is too weak.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-11-20-bound-states-and-bridge-observations.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\RR}{\mathbb R}\newcommand{\E}{\mathbb E}
+\hypertarget{part-4}{}
+\section*{4\quad Bound states invisible to local killing-rate counts at every macroscopic time}
+{\small\textit{2026-11-20}}\par
+
+Let $U$ be a nonempty bounded planar open set, $A=|U|$, $H$ its
+Friedrichs Dirichlet Laplacian and $N(E)=\#\{j:\lambda_j\le E\}$.
+Use the zero-extended heat kernel $k_h$ and the free heat kernel
+$p_h(z)=(4\pi h)^{-1}e^{-|z|^2/(4h)}$. Draw the root $x$ and
+midpoint $y$ of a free loop of duration $2h$ with probability density
+$\mathbf1_U(x)p_h(x-y)^2/(Ap_{2h}(0))$. Put $f=k_h(x,y)/p_h(x-y)$.
+For any observation $\mathcal G$ of this pair, possibly randomized,
+let $\alpha=\E(f\mid\mathcal G)$ and define
+\[
+       n_{\mathcal G}(h,E)
+         =\frac{A}{4\pi h}\E(hE+\log\alpha)_+ .
+\]
+At $\alpha=0$ the positive part is zero. The
+\hyperlink{part-1}{Part~1, one-energy transport
+estimate} uses this expression for spatial observations, as the
+Weyl count of a mixture of killing rates $-h^{-1}\log\alpha$.
+Allowing the entire pair as an observation gives it considerably
+more information.
+
+\begin{partDtheorem}\label{p4-hidden}
+Fix $b,h_0,\eta>0$. For all sufficiently large integers $k$
+there is a connected square with finitely many disjoint closed
+round holes strictly inside it such that
+\[
+       N_U(b)\ge k,\qquad
+       \sup_{h\ge h_0}\ \sup_{\mathcal G}
+                n_{\mathcal G}(h,b)<\eta k .
+\]
+The observation may depend on the domain, energy and time. Each
+count in the supremum uses one common heat time throughout the
+domain.
+\end{partDtheorem}
+
+There are two qualifications important for the original conjecture.
+At each fixed domain arbitrarily short times recover the entire Weyl
+budget by observing just the root. At a fixed nonzero wavelength
+time, a count exceeding that budget must leave a detectable signal
+in the full pair. In particular the domains in Theorem~\ref{p4-hidden}
+can have a large spectral surplus over the mixture while using
+only a small fraction of the material Weyl budget.
+
+\section*{What a genuine excess would force}
+Write $C=Ab/(4\pi)$ and $n_{\rm pair}$ for observation of $(x,y)$.
+For every $h>0$, $s=2hb$,
+\begin{equation}\label{p4-detection}
+   n_{\rm pair}(h,b)\ge \frac{sN_U(b)-C}{e^s-1}.
+\end{equation}
+In fact $\E f^2=Z(2h)/(A p_{2h}(0))\ge s e^{-s}N_U(b)/C$
+by semigroup composition, where $Z$ is the heat trace. For
+$Y=(hb+\log f)_+/(hb)\in[0,1]$, convexity gives
+$e^s f^2\le e^{sY}\le1+(e^s-1)Y$. Since $\E Y=n_{\rm pair}/C$,
+this proves \eqref{p4-detection}.
+In particular if $\sup_{h\ge h_0}n_{\rm pair}\le\epsilon N_U(b)$
+with $N_U(b)>0$ and $0<\epsilon\le e^{-2h_0 b}$, then
+\begin{equation}\label{p4-reserve}
+     \frac{C}{N_U(b)}\ge\log(1/\epsilon)-1+\epsilon .
+\end{equation}
+Take $s=\log(1/\epsilon)$ in \eqref{p4-detection}. A strict
+P\'olya violation requires $n_{\rm pair}/C>c$ at time
+$(2-c)/(2b)$, where $c\in(0,1)$ solves $-\log c+c=2$
+($c$ is about $0.159$). The scalar bound \eqref{p4-detection} alone
+leaves the case of large observed signal open.
+
+For each fixed $U$, observing $x$ gives
+$\lim_{h\downarrow0}n_{\sigma(x)}(h,b)=C$. Indeed if
+$d=\mathrm{dist}(x,U^c)>0$, the free loop's chance of exit in
+its first half is at most twice the probability of ordinary
+Brownian motion traveling distance $d$ by $h$; on the first half
+the bridge density with respect to motion is bounded by two.
+The reflection bound on Cartesian coordinates gives
+$1-\E(f\mid x)\le C_1e^{-d^2/(C_2h)}$ for absolute constants.
+Apply dominated convergence to $(1+(hb)^{-1}\log\E(f\mid x))_+$.
+Consequently the supremum over \emph{all} $h>0$ and observations
+always equals $C$.
+
+\section*{The cost in area of a weak well}
+Let $D$ be any bounded planar open set, $H_D=-\Delta_D$ and
+$0\le W\in L^\infty(D)$, with mass $w=\int_D W>0$ and
+$M=\|W\|_\infty$. If $k=\#\{\lambda_j(H_D-W)\le0\}\ge1$, then
+\begin{equation}\label{p4-area}
+       |D|M\ \ge\ \frac{w}{e^3 k}\exp(4\pi k/w).
+\end{equation}
+Here the leading exponential coefficient $4\pi$ is sharp for
+each fixed prescribed number of bound states as the mass per
+state tends to zero.
+
+To prove this, the compact positive Birman--Schwinger operator
+$W^{1/2}H_D^{-1}W^{1/2}$ has $k$ eigenvalues at least one.
+Indeed conjugation of the shifted form by $H_D^{-1/2}$ gives
+$I-H_D^{-1/2}WH_D^{-1/2}$, and the two compact products have
+the same positive eigenvalues with multiplicity. Write
+$\lambda=\lambda_1(H_D)\le M$. For $0<a<1$, times up to $a/M$
+in the heat integral for $H_D^{-1}$ contribute an operator of
+norm at most $a$. Above that time use the free on-diagonal
+kernel bound to time $1/\lambda$, and thereafter use
+$k_t(x,x)\le e^{-(t-1/\lambda)\lambda}\lambda/(4\pi)$ by spectral
+expansion. The trace of the latter two parts is at most
+$w[1+\log(M/(a\lambda))]/(4\pi)$, so this bounds $k(1-a)$.
+Take $a=w/(4\pi k)$ if this is less than one. The trace inequality
+$e^{-t\lambda}\le |D|/(4\pi t)$ at $t=e|D|/(4\pi)$ gives
+$\lambda\ge4\pi/(e|D|)$ and proves \eqref{p4-area}. For
+$w/(4\pi k)\ge1$, use $|D|M\ge w$.
+
+For sharpness choose a unit disk well of mass $v$ and a trial equal
+to one on it, tapering linearly in $\log r$ to zero at radius $R$.
+Its kinetic energy is $2\pi/\log R$ and its potential energy $v$.
+Take $\log R=2\pi/v+1$, so the form is strictly negative.
+Place $k$ such wells in disjoint large disks inside a square of
+side $O_k(R)$. With $w=kv$, $M=v/\pi$, there are at least $k$
+negative levels and $\log(|D|M)=4\pi/v+O_k(1+|\log v|)$.
+Inequality \eqref{p4-area} precludes $k+1$ levels for small enough
+$v$ at fixed $k$.
+
+\section*{A uniform bound over observations and times}
+For any probability space as above, conditional Jensen gives
+\begin{equation}\label{p4-major}
+ n_{\mathcal G}(h,b)\le
+ \frac{1}{4\pi h p_{2h}(0)}
+  \int_{U\times\RR^2} p_h(x-y)
+       \big(e^{hb} k_h(x,y)-p_h(x-y)\big)_+\,dx\,dy .
+\end{equation}
+Use $(\log z)_+\le(z-1)_+$ followed by convexity of the
+positive part. There is also a uniform large-time bound
+\begin{equation}\label{p4-tail}
+ n_{\mathcal G}(h,b)\le\frac{A}{4\pi}
+          \big((b-\lambda_1)_++2/h\big).
+\end{equation}
+Indeed $\E f\le 2\langle1,e^{-hH}1\rangle/A\le2e^{-h\lambda_1}$,
+using $p_h(x-y)/p_{2h}(0)\le2$. Split the exponent at
+$\lambda_1$ and apply $(\log z)_+\le z$.
+
+Build a prototype in a disk $D$ with a weak unit disk well $W$
+as above. Let $-g=\lambda_1(H_D-W)<0$ and
+$K_s=e^{-s(H_D+g-W)}$, zero extended. Its ground energy is zero.
+Write $B(s)$ for the right side of \eqref{p4-major} with $U=D$,
+$k_s=K_s$ and $b=0$. Then
+\begin{equation}\label{p4-prototype}
+       B(s)\le \min\{ e^{sM}w/(4\pi),\ |D|/(2\pi s)\}.
+\end{equation}
+For the first bound apply Duhamel's formula on $D$ to the difference
+of the heat kernels of $H_D-W$ and $H_D$.
+Since $g>0$ and $e^{-u(H_D-W)}(x,y)\le e^{uM}p_u(x-y)$,
+the positive difference $(K_s-p_s)_+$ is at most
+$e^{sM}\int_0^s(p_r W p_{s-r})(x,y)\,dr$ with free kernels.
+Integration against $p_s(x-y)$ over both endpoints gives exactly
+$s p_{2s}(0)w$ for the last time integral, by convolution on
+the whole plane. The restriction $x\in D$ only lowers it. For
+the second bound drop the subtracted free term and use the
+ground energy zero in the argument of \eqref{p4-tail}.
+
+\begin{proof}[Proof of Theorem~\ref{p4-hidden}]
+Choose $w$ so small that the first estimate of
+\eqref{p4-prototype} is below $\eta/8$ near zero. The second is
+below $\eta/8$ near infinity. Hence $B$ is bounded by some finite
+$K$ everywhere, and by $\eta/8$ outside a compact interval
+$[s_-,s_+]\subset(0,\infty)$. The estimates supply these constants
+without any regularity of $B$. Choose $k$ large enough that $K<k\eta/8$.
+Inside a large fixed square $Q$ put disjoint, positively separated
+translates of $R_jD$, $1\le j\le k$. Take successive ratios so
+large that the intervals $R_j^2[s_-,s_+]$ are pairwise disjoint.
+On each room prescribe a potential
+\[
+        b+R_j^{-2}(g-W((x-x_j)/R_j)),
+\]
+where $x_j$ is its center and $D$ is centered at zero. Start with
+$R_1$ large enough that all these potentials are nonnegative.
+Impose Dirichlet conditions at the room walls for now and use
+the zero operator as the extended heat semigroup on the
+unused part of $Q$. Each room has exactly the same ground energy
+$b$. Evaluate \eqref{p4-major} with roots in all of $Q$. Pairs
+away from a single room have zero positive part, and by scaling
+the contribution of room $j$ is $B(h/R_j^2)$. At all times their
+sum is less than $\eta k/4$.
+
+Here are the approximation details needed to pass to a single
+ordinary connected domain. Give $Q$ Dirichlet outer boundary and
+a constant barrier $m$ outside the closed rooms. As $m\to\infty$
+the low eigenvalues and the positive-time heat operators converge
+to those of the direct sum, the latter in Hilbert--Schmidt norm.
+Indeed bounded-energy sequences are compact in $L^2(Q)$ with
+limits vanishing off the rooms. Since their separated boundaries
+are smooth the limits restrict to $H^1_0$ on each room.
+The zero extensions give recovery. Min--max and the same compactness
+give eigenvalue convergence, including multiplicities. Strong
+heat convergence at positive time follows by the form resolvent
+argument, and the squared Hilbert--Schmidt norms converge by
+domination of the trace sums by the free Dirichlet square eigenvalues.
+These statements also follow from the elementary variational argument
+in the \href{2026-12-15-bridge-gamma-bounds.tex}{Part~5, perforation proof}.
+
+For fixed $m$, realize this bounded nonnegative, piecewise constant
+potential $V$ in $Q$ by a fine square grid with a round hole at the
+center of each tile. For pitch $\ell$ and tile-average value $v>0$,
+use radius $\ell^2\exp[-2\pi/(\ell^2v)]$; skip a zero value.
+The logarithmic corrector from that same proof has energy $\ell^2v$
+in the annulus with outer radius $\ell^2$. For bounded-energy
+sequences its outer circle means and the tile means differ by
+$o(1)$ in the squared norm weighted by tile area, independently
+of $v$. Multiplying by the bounded tile potentials preserves this
+error. The tile means converge strongly in $L^2$ to the limit
+function; the bounded tile-average potentials converge almost
+everywhere to $V$. Thus the limiting lower bound adds $\int V|u|^2$,
+and multiplying smooth trials by the logarithmic correctors gives
+the matching recovery. This gives the same eigenvalue and
+Hilbert--Schmidt convergence, with area tending to $|Q|$. In both
+approximations the convergence is uniform in $h$ on compact
+positive-time intervals: the Hilbert--Schmidt norms of the heat
+derivatives are bounded uniformly there by the enclosing square
+heat sum at a smaller positive time.
+
+Choose $T$ large enough that $2|Q|/(4\pi T)<\eta k/4$.
+On $[h_0/2,T]$ the integral on the right of \eqref{p4-major} is
+continuous uniformly in these approximations. For differences
+use the Lipschitz positive part, Cauchy--Schwarz against $p_h$
+on $Q\times\RR^2$, and $\int p_h^2dy=p_{2h}(0)$; replacing $U$
+by $Q$ adds zero whenever the zero-extended kernel vanishes at
+an extra root. First take the barrier and then the pitch so
+that this error is below $\eta k/4$ and the first and $k$th
+eigenvalues of the perforated square are arbitrarily close to $b$.
+Write $b'=\lambda_k(U)$. Replacing $b$ by $b'$ changes each
+$n_{\mathcal G}$ by at most $|Q|\,|b'-b|/(4\pi)$.
+Choose the approximations close enough that this quantity and
+$|Q|(b'-\lambda_1)/(4\pi)$ are each below $\eta k/4$. The
+compact interval and \eqref{p4-tail} beyond $T$ now prove the
+desired strict estimate at $b'$ for every $h\ge h_0/2$.
+Dilate by $\sqrt{b'/b}$, chosen with squared ratio in $(1/2,2)$.
+The new energy $b$ corresponds to $b'$ before dilation and the
+old time is $hb/b'\ge h_0/2$. Counts and the entire normalized
+observation formula transform exactly. The square and its
+finite interior holes remain connected in their material part.
+\end{proof}
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} The theorem, area price and necessary signal bound are proved. The unrestricted Dirichlet counting bound is open.
+\par\textbf{Inputs.} \href{../overview/strategy.tex}{Strategy}, \href{../overview/failed-approaches.tex}{failed approaches}, \hyperlink{part-1}{Part~1, local spectral transport}, \href{2026-12-15-bridge-gamma-bounds.tex}{Part~5, critical circular holes}.
+\par\textbf{Gap.} Weak wells at widely separated spatial scales can share the same
+threshold while defeating every common macroscopic observation
+time. The necessary signal \eqref{p4-detection} quantifies how
+much material area then remains available to pay for these states.
+\par\textbf{Limit.} Counting by a fixed multiple of the local killing-rate prediction
+fails on actual domains uniformly over even optimized common times
+bounded below. Sending time to zero recovers the original Weyl
+budget. The theorem makes no assertion about spatially adaptive times.
+\par\textbf{Test.} Control the signed crossings
+using the material area left over from the local killing-rate count
+when the pair signal in \eqref{p4-detection} is appreciable.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 5: 2026-11-20-moving-dirichlet-loops.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\RR}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\hypertarget{part-5}{}
+\section*{5\quad Moving a Dirichlet domain during a Brownian bridge}
+{\small\textit{2026-11-20}}\par
+
+Let $U$ be a nonempty bounded open set in $\RR^2$, $A=|U|$,
+$H$ its Friedrichs Dirichlet Laplacian, $k_t$ its zero-extended
+heat kernel and $Z(t)=\operatorname{Tr}e^{-tH}$. Write
+$p_t(z)=(4\pi t)^{-1}e^{-|z|^2/(4t)}$ and let $B_s$ be a
+free bridge from zero to zero on $[0,t]$ with Brownian generator
+$\Delta$. For continuous Euclidean isometries $g_s$, put
+\[
+ S(g)=\int_{\RR^2}\Prob\big(x+B_s\in g_sU\text{ for every }
+                         0\le s\le t\big)\,dx .
+\]
+There is no endpoint restriction on the motion.
+
+\begin{partEtheorem}\label{p5-stationary}
+For every continuous motion, $S(g)\le S(\mathrm{id})=4\pi tZ(t)$.
+More generally, if $s_1+\cdots+s_m=t$, and the bridge must stay
+in $U_i$ on the $i$th closed interval of length $s_i>0$, its
+integrated survival is at most
+\[
+    4\pi t\prod_i Z_{U_i}(t)^{s_i/t}.
+\]
+\end{partEtheorem}
+\begin{proof}
+Multiply the free bridge probability by $p_t(0)$ and integrate
+its root. The Markov kernel composition gives the cyclic trace
+of the product of the $m$ zero-extended killed heat operators
+$K_i=e^{-s_iH_{U_i}}$ on $L^2(\RR^2)$. The representation
+holds for arbitrary open sets by increasing smooth interior
+exhaustion and monotone convergence of the killed kernels.
+H\"older's trace inequality with Schatten exponents $t/s_i$
+gives the bound, since $\|K_i\|_{t/s_i}=Z_{U_i}(t)^{s_i/t}$.
+For a continuous motion approximate $g$ uniformly by step
+motions on partitions of vanishing mesh. For each allowed
+continuous path, $\{g_s^{-1}(x+B_s):0\le s\le t\}$ is a
+compact subset of $U$; hence every sufficiently fine piecewise
+constant approximation also allows it, even when both memberships
+are required at a jump. Fatou and invariance of $Z$ under
+isometries prove the result. Stationarity gives equality by the
+semigroup property.
+\end{proof}
+
+\begin{partEcorollary}\label{p5-open}
+With $Q(t)=\langle1,e^{-tH}1\rangle$ and $K_t(z)=\int k_t(x,x+z)dx$,
+\[
+   K_t(z)\le e^{-|z|^2/(4t)}Z(t),\qquad
+   Q(t)\le 4\pi t Z(t).
+\]
+In particular the integrated probability $L(t)=A-4\pi tZ(t)$
+of a bridge exit is at most the ordinary Brownian exit integral
+$J(t)=A-Q(t)$. The constant one in $L\le J$ is sharp.
+\end{partEcorollary}
+\begin{proof}
+A free bridge from $x$ to $x+z$ has path
+$x+B_s+sz/t$. The integrated probability that it stays in $U$
+is $K_t(z)/p_t(z)$; this is $S(g)$ for $g_sU=U-sz/t$.
+Theorem~\ref{p5-stationary} gives the first assertion. Integration
+in $z$ gives the others. The connected critically perforated
+squares in the \href{2026-12-15-bridge-gamma-bounds.tex}
+{Part~5, overlap construction} approximate constant killing $b>0$.
+At fixed $t$, both $Q(t)/A$ and $4\pi tZ(t)/A$ tend to
+$e^{-bt}$ by the fixed-box heat convergence followed by the
+expanding-box limit. In particular $L(t)/J(t)\to1$.
+\end{proof}
+
+\section*{The surviving loop as a measure on paths}
+Sample its root and path according to the finite measure
+$dx\,d\Prob(B)\,\mathbf1_{\{x+B\subset U\}}$, divided by
+$4\pi tZ(t)$. For $0=t_0<\cdots<t_n=t$, let $d_i=t_i-t_{i-1}$
+and $v_i\in\RR^2$. Write $\bar v=t^{-1}\sum_i d_i v_i$. Then
+\begin{equation}\label{p5-mgf}
+  \E_{\rm surv}\exp\left(\sum_i v_i\cdot(B_{t_i}-B_{t_{i-1}})\right)
+       \le \exp\left(\sum_i d_i|v_i-\bar v|^2\right).
+\end{equation}
+In fact exponential tilting of the free Gaussian bridge changes
+its mean on each subinterval to the continuous piecewise linear
+path with derivative $2(v_i-\bar v)$, and leaves its centered
+covariance unchanged. This follows by multiplying the finite
+increment Gaussian densities and completing the square on their
+zero-sum hyperplane. Conditional on these increments, the
+centered within-interval bridges are independent with their
+original laws. The tilt normalizer is the right side of
+\eqref{p5-mgf}. The residual factor is the survival integral for
+a continuous translate divided by the static one, at most one.
+In particular every such scalar functional has conditional mean
+zero and variance bounded by its free variance. Differentiating
+at the origin is justified by domination by the free Gaussian
+moments times $A/(4\pi tZ(t))$.
+
+There is also a Fourier bound for a two-time displacement. For
+$0<s<t$, $p\in\RR^2$, write $H_p=e^{ip\cdot x}He^{-ip\cdot x}$.
+The form sum satisfies
+$sH_p+(t-s)H=tH_{sp/t}+s(t-s)|p|^2/t$ on the common form domain
+$H^1_0(U)$. The Golden--Thompson trace inequality yields
+\[
+ \E_{\rm surv}\cos(p\cdot B_s)
+  =\frac{\operatorname{Tr}(e^{-sH_p}e^{-(t-s)H})}{Z(t)}
+  \ \ge\ e^{-s(t-s)|p|^2/t}.
+\]
+One can use the semibounded form version directly, or compress
+both forms to the increasing spans of Dirichlet modes, which
+are a common form core. The compressed eigenvalues converge by
+min--max and dominate the respective full eigenvalues. Strong
+heat convergence and convergence of squared Hilbert--Schmidt norms
+give convergence of the products in trace norm. Subtracting the
+survivor and free characteristic functions shows that on loops
+that exit, the conditional expectation of $1-\cos(p\cdot B_s)$
+is at least its free value.
+
+\section*{A failed Gaussian deconvolution on a rectangle}
+One possible route from the endpoint bound to a momentum counting
+inequality would be to show the ratio $e^{|z|^2/(4t)}K_t(z)/Z(t)$
+is positive definite. This fails even on a rectangle. In one
+dimension take $(0,\pi)$ with normalized modes $u_j$ proportional
+to $\sin(jx)$. The Fourier transform of $K_t$ is proportional to
+\[
+                 M_t(p)=\sum_{j\ge1} e^{-tj^2}|\widehat u_j(p)|^2 .
+\]
+If the ratio were positive definite, Bochner's theorem would make
+$M_t$ a positive mixture of translates of $e^{-tp^2}$. Consequently
+$e^{tp^2}M_t(p)$ would be log-convex, implying
+$M_t(p)^2\le e^{2td^2}M_t(p-d)M_t(p+d)$ for every $p,d$.
+But $\widehat u_1$ has a simple zero at $p=3$ and
+$\widehat u_2(3)\ne0$, by integration of the sines.
+Take $d=e^{-t}$ and $p=3+d$. As $t\to\infty$,
+$M_t(3)\asymp e^{-4t}$ whereas both $M_t(3+d)$ and
+$M_t(3+2d)$ are comparable to $e^{-3t}$. Indeed the ground
+term is of order $e^{-t}d^2$ at these last two points, and
+all remaining terms are $O(e^{-4t})$ by Cauchy--Schwarz on
+the fixed interval. This contradicts log-convexity. Tensoring
+with a second interval and fixing its momentum transfers the
+contradiction to a bounded planar rectangle. Thus a pointwise
+Gaussian envelope at every displacement does not justify division
+by the free Gaussian in the cone of positive definite functions.
+
+The quadratic part of the path comparison also has a precise
+limitation. For the stationary rooted surviving process
+$X_s=x+B_s$, fix a unit coordinate direction, still denoted $X$.
+For $\omega=2\pi n/t\ne0$, its temporal covariance Fourier
+coefficient (integration in $s$, without a $1/t$ prefactor) is
+\[
+ \frac1{Z(t)}\sum_{i,j}
+  \frac{(e^{-t\lambda_i}-e^{-t\lambda_j})(\lambda_j-\lambda_i)}
+       {(\lambda_j-\lambda_i)^2+\omega^2}
+       |\langle u_i,Xu_j\rangle|^2\ \le\ \frac2{\omega^2}.
+\]
+Indeed, integrate the two-time semigroup trace against
+$e^{-i\omega s}$ and pair conjugate summands. Every numerator is
+nonnegative. Replacing the denominator by $\omega^2$ and using
+$\sum_j(\lambda_j-\lambda_i)|\langle u_j,Xu_i\rangle|^2=1$
+proves the bound. The sum rule follows directly by expanding the
+Dirichlet energy of $Xu_i$ and testing the eigenfunction equation
+against $X^2u_i$. Real eigenfunctions can be chosen, so the
+matrix-valued version follows by polarization and also controls
+complex Fourier modes. The difference of two static mean terms
+affects only the zero mode. This recovers the free bound at all
+nonzero frequencies from the coordinate commutator alone.
+
+\section*{Why the open-path analogue fails}
+While $L\le J$, stationary domains need not maximize ordinary
+open-path survival. Take the triangle $0<y<x<\pi$ and its
+Dirichlet Laplacian $H$. For a smooth horizontal translation
+$\epsilon a(s)$ with $a(0)=a(t)=0$, passing to comoving coordinates
+adds the velocity term $\pm\epsilon a'(s)\partial_x$ to the heat
+equation. The derivative of the total heat content at zero is
+therefore, up to that orientation sign,
+\[
+  \int_0^t a'(s)\,\langle e^{-(t-s)H}1,\partial_xe^{-sH}1\rangle ds.
+\]
+For velocities compactly supported inside $(0,t)$ this follows by
+Duhamel expansion; the derivative bound
+$\|\nabla e^{-rH}\|\le C r^{-1/2}$ makes the iterated time
+integrals converge near zero perturbation. The displayed inner
+product $j(s)$ satisfies $j(t-s)=-j(s)$ by integration by parts.
+It is nonzero at a suitable $s$ and $t$. In fact the Dirichlet
+modes are $u_{mn}=\sin(mx)\sin(ny)-\sin(nx)\sin(my)$,
+$1\le m<n$, by antisymmetric reflection in the square diagonal.
+The means of $u_{12},u_{13},u_{23}$ are $8/3,0,8/15$, respectively,
+and direct integration gives
+$\langle u_{12},\partial_xu_{23}\rangle=-21\pi/32$.
+These are the first three levels $5,10,13$. The derivative of
+$u_{12}$ pairs to zero with $u_{12}$, so for sufficiently large
+fixed $s$ the first nonzero term in
+$\langle u_{12},\partial_x e^{-sH}1\rangle$ is the nonzero one
+at energy $13$. Now take $t-s$ large to project the other heat
+factor onto $u_{12}$. Opposite smooth velocity bumps near $s$
+and $t-s$ then give a positive first variation after choosing
+the translation direction. The loop trace and the open-path
+matrix element behave differently already on a convex polygon.
+
+\section*{The complete increment bound on a flat cover}
+Let $\Pi:Y\to U$ be a finite unbranched cover of a bounded planar
+domain with piecewise smooth Lipschitz boundary, with pullback
+Euclidean metric and Dirichlet Laplacian $H_Y$. Write $X=\Pi$ for
+the pair of globally defined coordinate functions on $Y$. The
+killed loop of duration $t$ on $Y$ is sampled with diagonal heat
+kernel root density divided by $Z_Y(t)=\operatorname{Tr}e^{-tH_Y}$;
+conditionally on the root it returns to that same point of $Y$.
+Then the entire nonlinear estimate \eqref{p5-mgf} holds with
+$B_{t_i}-B_{t_{i-1}}$ replaced by $X_{t_i}-X_{t_{i-1}}$ for this
+process, for every partition and all real vectors $v_i$.
+
+Indeed replace $v_i$ by $w_i=v_i-\bar v$ since the increments sum
+to zero. For a single vector $w$, let $M_w$ be multiplication by
+$e^{w\cdot X}$ and, for $r>0$, put
+\[
+   T_w(r)=e^{-r|w|^2}M_w^{-1}e^{-rH_Y}M_w .
+\]
+These multipliers and their inverses are bounded and preserve the
+Dirichlet form domain. In the flat charts the generator of $T_w$
+is $-H_Y+2w\cdot\nabla$, since the coordinates are harmonic with
+orthonormal gradients. The drift is skew-symmetric in the form
+pairing by Dirichlet integration by parts. For each integer $k\ge1$,
+$\bigwedge^kT_w(r)$ acts on the antisymmetric subspace of $L^2(Y^k)$.
+Its generator sums the $k$ single-particle generators. On that
+space the symmetric energy is at least
+$\Lambda_k=\lambda_1(H_Y)+\cdots+\lambda_k(H_Y)$, by expansion in
+antisymmetric products of eigenfunctions. Differentiating the squared
+norm along the evolution gives
+$\|\bigwedge^kT_w(r)\|\le e^{-r\Lambda_k}$. The energy computation
+holds first for form-domain data at positive times by the displayed
+similarity and heat regularization, then for all data by density.
+
+Let $T=T_{w_1}(d_1)\cdots T_{w_n}(d_n)$. Taking exterior powers
+of the product proves $\prod_{j\le k}s_j(T)\le e^{-t\Lambda_k}$
+for every $k$, with singular values in decreasing order.
+In particular $\|T\|_1\le Z_Y(t)$. Explicitly, for each $N$ and
+real $v$, the sum of the first $N$ terms $(\log s_j(T)-v)_+$ is
+the maximum of the first $k$ partial sums of $\log s_j(T)-v$ for
+$0\le k\le N$. It is bounded by the corresponding maximum for
+$-t\lambda_j(H_Y)-v$. Integrate against $e^v\,dv$ and let
+$N\to\infty$, with zero singular values contributing zero.
+The kernel of $T_w(r)$ multiplies the killed heat kernel
+$k_r(y,y')$ by $\exp[w\cdot(X(y')-X(y))-r|w|^2]$.
+Composition on the diagonal identifies
+\[
+  \frac{\operatorname{Tr}T}{Z_Y(t)}
+  =\E_{Y,\mathrm{loop}}\exp\left(
+       \sum_i w_i\cdot(X_{t_i}-X_{t_{i-1}})
+                    -\sum_i d_i|w_i|^2\right)\le1 ,
+\]
+as asserted. The two-time cosine bound above also transfers, since
+the unitary coordinate gauges and their form-sum identity hold on $Y$.
+
+The \href{../general-routes/2026-12-15-covers-and-cuts.tex}
+{Part~1, cyclic-cover theorem}, using its linked clock-cell certificate,
+exhibits a connected degree-three cover of a perforated square
+with $N^<_{H_Y}(83/20)>|Y|(83/20)/(4\pi)$. Thus all the intrinsic
+increment tests just proved hold on a scalar flat surface with
+a strict counting excess. The planar moving-domain comparison
+also uses an ambient area integral over Euclidean roots. Its
+open-endpoint corollary identifies a unique terminal point $x+z$
+for each root $x$ and displacement $z$. The cover has several points
+over that projected endpoint; summing over them in open heat content
+and imposing a return to the original sheet in the loop trace are
+different operations. The countermodel concerns the intrinsic
+loop tests and supplies no counterexample to the planar moving-domain
+or open-endpoint inequalities.
+
+\section*{A pathwise dilation obstruction on actual planar domains}
+Brownian scaling makes the shape-three condition equivalent to
+monotonic decrease of $r^{-4}L(r^2)$ in the spatial scale $r$.
+One could try to prove this separately for each loop range,
+after integrating over its root and a uniform random rotation.
+In fact every fixed finite exponent in place of four fails in
+this proposal, even on a set of Brownian loop samples of positive
+probability.
+
+To see this, take the connected three-segment set $P$ formed by
+$[0,3]\times\{0,1\}$ and $\{0\}\times[0,1]$. Traverse it along
+the polygonal arc and back to get a continuous loop based at
+the origin. A pair of closed obstacles consists of disks of
+radius $\epsilon$ centered at zero and at $(0,1)$. At scale $r$
+the plane area of roots that encounter an obstacle, averaged
+over rotation and including the obstacles themselves, is
+\[
+    2|S_r|-\E_\theta\,|S_r\cap(S_r+(\sin\theta,\cos\theta))|,
+       \qquad S_r=rP+\overline B_\epsilon(0).
+\]
+This follows by translating the forbidden sets for the roots,
+then rotating back; a sign reversal preserves their areas.
+Subtract $2\pi\epsilon^2$ to count only roots outside the disks.
+Write the resulting loss as $\ell(r)$. Uniformly near $r=1$,
+$|S_r|=14r\epsilon+O(\epsilon^2)$: add the three segment
+capsules, whose two successive intersections have area
+$O(\epsilon^2)$.
+
+At $r=1$ and $|\theta|\le\sqrt\epsilon$, the upper horizontal
+strip and the translated lower strip overlap in a rectangle of
+area at least $c\epsilon$.
+Indeed their height separation is $1-\cos\theta\le\epsilon/2$
+and their longitudinal overlap is at least two. Hence the mean
+intersection area is at least $c'\epsilon^{3/2}$. At
+$r=1+3\epsilon$ the horizontal strips at opposite heights cannot
+overlap, since their centerlines are separated by at least
+$3\epsilon$. Strips at the same height can overlap only when
+$|\cos\theta|\le2\epsilon$, a set of angles of measure
+$O(\epsilon)$; their intersection area is $O(\epsilon)$.
+The two vertical strips contribute $O(\epsilon^2)$ in mean by
+the same reasoning with $\sin\theta$. Each horizontal--vertical
+intersection has area $O(\epsilon^2)$ even without averaging.
+These upper bounds hold for the capsules by enclosing them in
+rectangles enlarged by $\epsilon$ at both ends. Thus the mean
+intersection at the later scale is $O(\epsilon^2)$. For every
+fixed $b\ge0$ it follows, since $\ell(1)=O(\epsilon)$, that
+\[
+       \ell(1+3\epsilon)-(1+3\epsilon)^b\ell(1)
+                      \ge c'\epsilon^{3/2}-O_b(\epsilon^2)>0
+\]
+for all sufficiently small $\epsilon$.
+
+To obtain a bounded connected open domain, repeat the pairs
+at centers of square cells of side $30$ in a large square,
+all at distance at least $14$ from its boundary. The pairwise
+forbidden-root sets and the outer-wall loss region are disjoint
+for all these paths and scales. The wall loss is $O(R)$ for an
+outer square of side $R$, whereas the number of pairs has order
+$R^2$. For each fixed small $\epsilon$, a sufficiently large
+finite square therefore gives the same strict reversal.
+
+The reversal persists for loop templates uniformly close to the
+chosen parametrized loop. If their sup distance is $\eta$, their
+forbidden-root sets for the holes are trapped between those of
+the polygon with radii $\epsilon-r\eta$ and $\epsilon+r\eta$.
+The areas of these finite unions of capsules converge as
+$\eta\downarrow0$ at both tested scales, including after averaging
+over angles. The outer-wall loss satisfies the same $O(R)$
+bound uniformly. The Brownian bridge gives positive probability
+to any such uniform neighborhood: place its finite vertices in
+small balls around the polygonal vertices, then require all
+independent centered bridges on the intervening intervals to
+stay in a sufficiently small ball, each an event of positive
+probability. Thus passing to single path shapes up to rotation
+can lose the sign on a set of positive bridge measure. No reversal of the
+\emph{unconditional} Brownian inequality follows.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} The stationary inequality, both displacement estimates and $L\le J$ are proved. The pointwise counting sign is open.
+\par\textbf{Inputs.} \href{../overview/strategy.tex}{Strategy}, \href{../overview/failed-approaches.tex}{failed mechanisms}, \href{2026-12-15-bridge-gamma-bounds.tex}{Part~3, first-exit lower kernel} and \href{2026-12-15-bridge-gamma-bounds.tex}{Part~5, critical perforations}.
+\par\textbf{Limit.} A simple
+Fourier zero of the first interval mode refutes positive Gaussian
+deconvolution on a rectangle. A pointwise counting sign does not
+follow by taking the Fourier transform of the endpoint ordering.
+The full intrinsic exponential increment bounds and the two-time
+cosine bound hold on the counting-violating cyclic triple cover;
+the identification of ambient endpoints requires separate information.\par\endgroup
+
+\par\clearpage\endgroup
+\end{document}

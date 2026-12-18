@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\mathbb B}
+\renewcommand{\S}{\mathbb S}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\e}{\epsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\tn}[1]{\textnormal{#1}}
+\renewcommand{\d}{\, d}
+\renewcommand{\l}{\left}
+\renewcommand{\r}{\right}
+\renewcommand{\b}[1]{\l( #1 \r)}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ip}[1]{\l\langle #1 \r\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\eq}[1]{\begin{equation} #1 \end{equation}}
+\newcommand{\aeq}[1]{\begin{align}\begin{split} #1 \end{split}\end{align}}
+\newcommand{\II}{\mathrm{I\!I}}
+
+\counterwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{thm}[equation]{Theorem}
+\newtheorem{lem}[equation]{Lemma}
+\newtheorem{conj}[equation]{Conjecture}
+\newtheorem{prop}[equation]{Proposition}
+\newtheorem{cor}[equation]{Corollary}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{corollary}[equation]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[equation]{Definition}
+\newtheorem{exa}[equation]{Example}
+\newtheorem{rmk}[equation]{Remark}
+\newtheorem{opr}[equation]{Open Problem}
+\newtheorem{remark}[equation]{Remark}
+
+\title{Gohberg's Lemma for Classical Pseudodifferential Operators}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Gohberg's Lemma, which supplies the microlocal input for Document 12, provides a bound on the symbol of a pseudodifferential operator in terms of its norm. Results of this form originally appeared in \cite{G60}, but the modern literature does not seem to have an accessible account of the result. We therefore provide here a detailed exposition. Throughout this section, we take $(M,g)$ to be a closed Riemannian manifold and denote by $\Psi^k_\tn{cl}(M)$ the space of classical pseudodifferential operators of order $k$ on $M$. For the technical definition of these spaces and, more generally, an introduction to microlocal analysis, consult Chapter 18 of \cite{H85}.
+
+
+Let $A\in \Psi^0_\tn{cl}(M)$ and denote its principal symbol by $\sigma_0(A)$. Observe that while $\sigma_0(A+B)=\sigma_0(A)$ for any $B\in \Psi^{-1}_\tn{cl}$, the norm $\norm{A+B}_2$ may be made arbitrarily large since smoothing operators have arbitrary norm on $L^2(M)$. However, one may hope for a lower bound on $\norm{A+B}_2$ in terms of the principal symbol, since $A$ cannot be ``corrected'' by a lower order operator to have arbitrarily small norm. Noting that all negative order pseudodifferential operators are compact by the Sobolev embedding theorem, this intuition leads precisely to Gohberg's lemma:
+
+\begin{lem}[Gohberg's lemma]
+\label{lem: Gohberg}
+	For $A\in \Psi^0_\tn{cl}(M)$ we have
+	\eq{
+		\norm{\sigma_0(A)}_\infty\leq \norm{A}_\tn{ess},
+	}
+	where $\norm{A}_\tn{ess}$ is the \tn{essential norm} defined by
+	\eq{
+		\norm{A}_\tn{ess}\coloneqq \inf\{\,\norm{A-K}_2\tn{among all compact operators $K:L^2(M)\to L^2(M)$}\}.
+	 }
+\end{lem}
+
+We begin by investigating the model case in $\R^n$. To this end, let $a(x,\xi)\in C^\infty(\R^n\times (\R^n \setminus\{0\}))$ be compactly supported in $x$ and homogeneous of degree zero in $\xi$. Recall that its quantization $A=\tn{Op}(a)$ is initially defined for Schwartz functions $u\in \mc{S}(\R^n)$ by
+\eq{
+	Au(x)=\frac{1}{(2\pi )^n}\iint e^{i(x-y)\cdot \xi}a(x,\xi)u(y)\d y\d \xi
+}
+and extends by continuity to $L^2(\R^n)$.
+
+
+\begin{prop}
+\label{prop: mult op limit}
+	Fix $\xi_0\in \R^n\setminus \{0\}$ and $f\in C^\infty_c(\R^n)$, and define $u_\lambda(x)=e^{i\lambda x\cdot \xi_0}f(x)$. Then
+	\eq{
+		\lim_{\lambda\to\infty}\norm{Au_\lambda-a(\cdot, \xi_0)u_\lambda}_2= 0.
+	}
+\end{prop}
+
+\begin{proof}
+	The result is trivial if $f$ or $a$ is identically zero, so assume this is not the case. Compute first that
+	\aeq{
+		Au_\lambda(x)&=\frac{1}{(2\pi )^n}\int e^{ix\cdot \xi}a(x,\xi)\int e^{-iy\cdot (\xi-\lambda\xi_0)}f(y)\d y\d \xi\\
+		&=\frac{1}{(2\pi )^n}\int e^{ix\cdot \xi}a(x,\xi)\widehat{f}(\xi-\lambda \xi_0)\d \xi\\
+		&=e^{i\lambda x\cdot \xi_0}\frac{1}{(2\pi)^n}\int e^{ix\cdot \xi}a(x,\xi/\lambda+\xi_0)\widehat{f}(\xi)\d \xi,
+	}
+	where the last line is obtained by changing variables and applying the homogeneity property of $a$. Writing
+	\eq{
+		a(x,\xi_0)u_\lambda(x)=e^{i\lambda x\cdot \xi_0}\frac{1}{(2\pi)^n}\int e^{ix\cdot \xi}a(x,\xi_0)\widehat{f}(\xi)\d \xi
+	}
+	by taking the inverse Fourier transform of the Fourier transform of $f$, it follows that
+	\eq{
+	\label{eq:first bound}
+	\abs{Au_\lambda(x)-a(x,\xi_0)u_\lambda(x)} \leq \frac{1}{(2\pi)^n}\int \abs{a(x,\xi/\lambda+\xi_0)-a(x,\xi_0)}\cdot \abs{\widehat{f}(\xi)}\d \xi.
+	}
+	We show that the right hand side may be made uniformly arbitrarily small for $\lambda$ sufficiently large. To this end, let $\epsilon>0$ and note that since $f$ is nonzero, compactly supported and smooth, there exists $R>0$ such that
+	\eq{
+		\int_{\abs{\xi}\leq R} \abs{\widehat f(\xi)}\d \xi\neq 0\quad \tn{and}\quad\int_{\abs{\xi}>R} \abs{\widehat f(\xi)}\d \xi <\frac{\epsilon}{4\norm{a}_{\infty}}.
+	}
+	Note that $0< \norm{a}_\infty<\infty$ since $a$ is nonzero, compactly supported in $x$ and homogeneous of degree zero in $\xi$.
+	Next, apply the uniform continuity of $a$ to pick $L$ sufficiently large so that for $\lambda>L$, we have for every $x$ and $\abs{\xi}\leq R$ that 
+	\eq{
+		|a\b{x,\xi/\lambda+\xi_0}-a(x,\xi_0)|<\epsilon\b{2\int_{\abs{\xi}\leq R} \abs{\widehat f(\xi)}\d \xi}^{-1}.
+	}
+	Conclude that for $\lambda>L$, the bound in Equation (\ref{eq:first bound}) becomes
+	\aeq{
+		(2\pi)^n\abs{A u_\lambda(x)-a(x,\xi_0)u_\lambda(x)}&<\int_{\abs{\xi}\leq R}\epsilon\b{2\int_{\abs{\xi}\leq R} \abs{\widehat f(\xi)}\d \xi}^{-1}\abs{\widehat f(\xi)}\d \xi\\
+		&\qquad+\int_{\abs{\xi}>R}2\norm{a}_\infty\cdot \abs{\widehat f(\xi)}\d \xi\\
+		&< \epsilon/2+\epsilon/2=\epsilon
+	}
+	as desired. The result follows after noting that the support of $Au_\lambda-a(\cdot, \xi_0)u_\lambda$ is contained in a compact set independent of $\lambda$.
+\end{proof}
+
+We apply this proposition to obtain a lower bound on the norm of $A$ as an operator on $L^2(\R^n)$.
+
+\begin{prop}
+\label{prop: coordinate norm bound}
+	With $A$ as above,
+	\eq{
+		\norm{a}_\infty\leq \norm{A}_2.
+	}
+\end{prop}
+
+\begin{proof}
+	Without loss of generality, let $(0,\xi_0)$ be a point where $\abs{a}$ is maximized. Take $\chi\in C^\infty_c(\R^n)$ a bump function with $\chi(0)=1$ and $\norm{\chi}_2=1$, and set 
+	\eq{
+		v_k(x)=k^{n/2}\chi(kx)e^{i\lambda_kx\cdot \xi_0},
+	}
+	where $\lambda_k$ is chosen so that $\norm{Av_k-a(\cdot, \xi_0)v_k}_2<1/k$ by Proposition \ref{prop: mult op limit}. Note that $\norm{v_k}_2=1$ by construction and that
+	\aeq{
+    \label{eq: norm as v_k to infinity}
+		\norm{Av_k-a(0,\xi_0)v_k}_2&\leq \norm{Av_k-a(\cdot, \xi_0)v_k}_2\\
+		&\qquad \qquad +\b{\sup_{x\in \tn{supp}(v_k)}\abs{a(x,\xi_0)-a(0,\xi_0)}}\norm{v_k}_2\\
+		&\to 0
+	}
+	as $k$ tends to infinity, since the support of $v_k$ shrinks to $0$. However, 
+    \eq{
+        \norm{a}_\infty=\norm{a}_\infty \norm{v_k}_2=\norm{a(0,\xi_0) v_k}_2
+    }
+    so Equation \eqref{eq: norm as v_k to infinity} implies $\norm{Av_k}_2\to \norm{a}_\infty$. It follows that
+    \eq{
+		\norm{A}_2=\norm{A}_2\norm{v_k}_2\geq \norm{Av_k}_2\xrightarrow{k\to\infty}\norm{a}_\infty,
+	}
+	as desired.
+\end{proof}
+
+This establishes the desired bound for operators in $\Psi^0_\tn{cl}(\R^n)$ whose symbol has compact support in the spatial variable. To obtain Gohberg's lemma, we generalize this to closed manifolds by a standard gluing procedure.
+
+
+
+	
+
+
+
+\begin{proof}[Proof of Lemma \ref{lem: Gohberg}]
+    We aim to reduce to the model case by considering our problem in coordinates. To this end, fix $(x_0,\xi_0)\in T^*M\setminus\{0\}$ such that, with $a=\sigma_0(A)$, we have $\abs{a(x_0,\xi_0)}=\norm{a}_\infty$. Then, pick a finite coordinate cover $\{U_j\}$ with diffeomorphisms $F_j\colon U_j\to \R^n$ and a partition of unity $\{\phi_j\}$ subordinate to $\{U_j\}$, ensuring that $x_0\in U_1$ with $F_1(x_0)=0$ and $\phi_1\equiv 1$ in a neighborhood of $x_0$. 
+
+	For $y\in \R^n$ and $\eta\neq 0$, set
+	\eq{
+		a_j(y,\eta)=
+		\phi_j(F_j^{-1}(y))
+		\, a\Big(F_j^{-1}(y),(dF_j)_{F_j^{-1}(y)}^T\eta\Big)
+	}
+    and let $C_j=\tn{Op}(a_j)$. Fixing $\chi_j\in C_c^\infty(U_j)$ with $\chi_j\equiv 1$ in a neighborhood of $\tn{supp}\phi_j$, define for $u\in C^\infty(M)$ the operator
+	\eq{
+		B_j u=F_j^*C_j\big((\chi_j u)\circ F_j^{-1}\big),
+	}
+	where the pullback is viewed as a function on $M$ after extending by zero away from $U_j$, noting $C_j((\chi_j u)\circ F_j^{-1})$ is supported in $F_j(\tn{supp}(\phi_j))$. Finally, set $B=\sum_jB_j$. This operator will have symbol
+	\eq{
+		\sigma_0(B)=\sum_j\phi_j a=a
+	}
+    since $\chi_j\equiv 1$ near $\tn{supp}(\phi_j)$. It therefore suffices to prove that
+	$\norm{B}_\tn{ess}\geq \norm{a}_\infty$.
+    
+    We may now proceed exactly as in the proof of Proposition \ref{prop: coordinate norm bound} within the $U_1$ coordinate chart. We construct a sequence of functions $v_k$ with support in $\{\phi_1=1\}$ such that
+	\eq{  
+		\norm{Bv_k-a(x_0,\xi_0)v_k}_2\to 0,
+	}
+    using the fact that Proposition \ref{prop: mult op limit} applies directly to $C_j$ since the symbol $a_j$ is compactly supported in space. The result follows after noting that $v_k\rightharpoonup 0$ weakly in $L^2$, hence $Kv_k\to 0$ for any compact $K$. We conclude
+	\eq{
+		\norm{B-K}_2\geq \norm{(B-K)v_k}_2\xrightarrow{k\to\infty} \norm{a}_\infty,
+	}
+	completing the proof.
+\end{proof}
+
+
+
+
+
+
+
+To complete our discussion of Gohberg's lemma, we state the following easy consequence, which establishes a similar bound for classical pseudodifferential operators of any order.
+
+\begin{cor}
+\label{cor: Gohberg for any order}
+	For $A\in \Psi^k_\tn{cl}(M)$ we have
+	\eq{
+		\norm{\,\abs{\xi}^{-k}\sigma_k(A)(x,\xi)}_\infty\leq \norm{A}_{H^k(M)\to L^2(M)}.
+	}
+\end{cor}
+\begin{proof}
+	The operator $A(\Delta+1)^{-k/2}$ is a classical pseudodifferential operator of order zero so, by Lemma \ref{lem: Gohberg},
+	\eq{
+		\norm{\sigma_0\b{A(\Delta+1)^{-k/2}}}_\infty \leq \norm{A(\Delta+1)^{-k/2}}_\tn{ess}.
+	}
+	The result follows after noting that
+	\eq{
+		\sigma_0\b{A(\Delta+1)^{-k/2}}=\sigma_k(A)\sigma_{-k}\b{(\Delta+1)^{-k/2}}=\abs{\xi}^{-k}\sigma_k(A)
+	}
+	since principal symbols are multiplicative, and that
+	\eq{
+		\norm{A(\Delta+1)^{-k/2}}_\tn{ess}\leq \norm{A(\Delta+1)^{-k/2}}_2\leq \norm{A}_{H^k(M)\to L^2(M)}
+	}
+	since $(\Delta+1)^{-k/2}$ is definitionally an isometry from $L^2(M)$ to $H^k(M)$.
+\end{proof}
+\bibliographystyle{plain}
+\bibliography{bib}
+
+\end{document}

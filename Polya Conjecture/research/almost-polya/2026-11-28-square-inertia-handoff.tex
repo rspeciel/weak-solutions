@@ -1,0 +1,199 @@
+% Created: 2026-11-28
+% Edited: 2026-12-16
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[margin=.9in]{geometry}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\idcode}{\texttt{square-inertia-2026-11-28-01}}
+\setlength{\emergencystretch}{2em}
+\title{Joint spectral inertia in a side-128 square\\
+\large A four-disk certificate and the unrestricted local count}
+\author{}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+Let $H_D$ be the Friedrichs Dirichlet Laplacian on a nonempty bounded
+open $D\subset\R^2$. Write $N_D(E)$ for its inclusive count with
+multiplicities, $N_\varnothing(E)=0$, and $R_D(E)=4\pi N_D(E)/(E|D|)$.
+The full target is $R_D(E)\le1$. The immediate objective is the
+one-percent bound $R_D(E)\le100/99$, with no geometric restriction on
+$D$. This assignment starts with a reproducible, sharply specified
+finite-square benchmark. A successful certificate there would establish
+the direction of the numerical comparison and provide a test for the joint
+inertia method. The unrestricted implications below remain open.
+
+\section{Geometry and first task}
+
+Put $Q=(0,\ell)^2$, $0<\ell\le128$, and
+$V=Q\setminus\bigcup_{i=1}^m B_i$, where $0\le m\le4$ and the $B_i$
+are pairwise disjoint closed disks of radii $r_i>0$ strictly inside
+$Q$. No common positive lower bound on the gaps is assumed. On
+$\bigoplus_i L^2(\partial B_i,ds)$ let $\Pi$ project onto the modes
+$|n|\le128$ on each circle and let $\gamma$ be the joint trace from
+$H_0^1(Q)$. For $1.002<E<1.0021$ off the square spectrum set
+\[
+ G_\Pi(E)=\Pi\gamma(H_Q-E)^{-1}\gamma^*\Pi,
+ \qquad b(E)= N_Q(E)-\sum_i N_{\operatorname{int}B_i}(E)
+                    -\frac{1.001E|V|}{4\pi}.
+\]
+Here the resolvent is the inverse shifted form on the form dual.
+$n_-$ is the number of strictly negative eigenvalues. The closed
+condition for this geometry is $n_-(G_\Pi(E))\ge b(E)$. An empty family
+has an empty trace matrix. The original conjecture asks for the condition
+for every geometry and every regular $E$ in the interval.
+
+The first task is to certify or refute the two supplied near-pole
+checks at $E=1.00205$. For $\epsilon=\pm10^{-8}$ take
+\[
+ \ell=\pi\sqrt{\frac{1658}{E+\epsilon}},\qquad r=\ell/4-0.01,
+ \qquad (c_x,c_y)\in\{\ell/4,3\ell/4\}^2.
+\]
+The adjacent disk gaps are $0.02$ and the nearest outer gaps are
+$0.01$. The pole at $E+\epsilon$ is double, from $(17,37)$ and
+$(37,17)$. Take $T=9$ and use only $|n|\le40$ to start. The reported
+square counts $1260,1262$ for the positive and negative signs,
+respectively, were checked by exact lattice enumeration. The reported
+disk count is $240$ per disk. The
+required negative indices are $20,22$. Floating-point calculations
+gave $49,51$ eigenvalues below $-c_T$, where $c_T$ is defined below.
+The eigenvalue at the required index was about $-2.245$ in each case,
+with $c_T\simeq0.758022$. These are diagnostic values. Certify the
+counts and enough strictly negative directions, with rigorous bounds
+on the two pole contributions and the Bessel evaluations. Success
+would certify these configurations only. An insufficient lower
+bound leaves the test unresolved. A refutation of the conjectured
+certificate requires an upper bound on the full index, retaining all
+the allowed angular modes.
+
+\section{One-sided bounds and how to form the matrix}
+
+The supplied analysis gives the following identities and estimates.
+The joint Green matrix has order at most $1028$. If $N_\Pi(E)$ counts
+the form restricted by $\Pi\gamma u=0$, then
+$N_\Pi(E)=N_Q(E)-n_-(G_\Pi(E))$, including when the compressed matrix
+is singular. To see the endpoint correction, a radical of dimension
+$d$ in the lifted source form consumes $d$ negative directions of the
+ambient form in a block of signature $(d,d)$. The same $d$ directions
+are counted as zero modes in the constrained form. Full zero traces
+give the exterior and disk forms, so
+\[
+ N_V(E)\le N_Q(E)-\sum_i N_{\operatorname{int}B_i}(E)-n_-(G_\Pi(E)).
+\]
+The last quantity is also the exact nonpositive index of the shifted
+exterior form with low angular traces zero and the disk interiors
+eliminated. The resulting diagonal boundary term on $|n|\ge129$ is
+$\sqrt E J'_{|n|}(\sqrt E r_i)/J_{|n|}(\sqrt E r_i)$ in the
+arc-length normalized basis. It is at least $\sqrt{n^2/r_i^2-E}$.
+This coercivity is independent of separation. The supplied comparison
+with holes shrunk by $\rho=0.96$ raises the energy by at most a factor
+$1.000215$, but adds $ (1-\rho^2)\sum_i|B_i|$ to the material area.
+This area cost can exceed the count budget.
+
+For the numerical representation let $(\lambda_j,\phi_j)$ be the
+normalized Dirichlet eigensystem of $Q$, and retain $\lambda_j\le T$ in
+\[
+ G_{\Pi,T}(E)=\sum_{\lambda_j\le T}
+ \frac{(\Pi\gamma\phi_j)(\Pi\gamma\phi_j)^*}{\lambda_j-E},
+ \qquad c_T=\frac{2\sqrt T+2/r_{\min}}{T-E},\quad T>E.
+\]
+For $m\ge1$ the omitted term satisfies
+$0\preccurlyeq G_\Pi(E)-G_{\Pi,T}(E)\preccurlyeq c_T I$.
+The bound follows from the disk divergence estimate
+$\|\gamma u\|^2\le(2/r_{\min})\|u\|^2+2\|u\|\|\nabla u\|$
+and the shifted energy on square modes above $T$. Consequently a
+negative space of $G_{\Pi,T}+c_T I$ certifies at least its dimension
+for $G_\Pi$. This applies to the $|n|\le40$ compression as well.
+The $r_{\min}$ dependence remains a problem for uniform certification
+as a radius tends to zero.
+
+For $a,b\in\mathbb N_{\ge1}$ let $k_x=\pi a/\ell$, $k_y=\pi b/\ell$,
+$k=(k_x^2+k_y^2)^{1/2}$. The square eigenvalues are $k^2$ with
+normalized modes $(2/\ell)\sin(k_x x)\sin(k_y y)$. The coefficient
+of the trace of this mode on $(2\pi r)^{-1/2}e^{in\vartheta}$ at
+center $(c_x,c_y)$ is
+\[
+ -\frac{\sqrt{2\pi r}}{2\ell}i^nJ_n(kr)
+ \sum_{s,t\in\{-1,1\}}st\,
+ e^{i(sk_xc_x+tk_yc_y)}e^{-in\arg(sk_x+itk_y)}.
+\]
+Use the positive zeros of $J_n$ through $r\sqrt E$ to count disk
+modes, with multiplicity two for $n>0$ and one for $n=0$.
+Keep the off-diagonal blocks and the signs of the pole terms.
+Negative directions of different diagonal blocks alone give no
+lower bound on the joint index.
+
+\section{How the local problem connects to the unrestricted target}
+
+Define $Q_0=(0,128)^2$, $e=1.001$. The square count is exactly $1262$
+at $e$, and the desired local estimate is
+$N_U(e)\le1.003 e|U|/(4\pi)$ for all open $U\subset Q_0$. The
+four-hole conjecture would send any strict violation of this estimate
+to a $V$ as above with $R_V(1.002)>1.001$. The uniform trace
+certificate would exclude the latter by taking square-regular energies
+down to $1.002$. The replacement result presently gives only some
+finite uniform number of disks. More precisely, for fixed $Q_0$,
+$E_0<E_1$ and $\varepsilon>0$, one may use at most $N_{Q_0}(E_0)$
+preselected disk-punctured domains, with an unspecified finite disk
+count in each, to preserve rank and spend an area factor
+$1+\varepsilon$. It gives neither a four-hole cap nor a feasible
+search. Five radius-$20$ disks in the side-$128$ square force more than
+$12\%$ area inflation in any four-disk outer approximation. This
+obstructs non-spectral outer approximation. The unshifted raw loss
+under holes has both signs of submodularity defect.
+
+An alternate direct local test for nonempty open $U$ uses
+$q_E=H_{Q_0}-E$ in form notation at a square-regular energy.
+On the negative space $X_-$ with inner
+product $-q_E$, let $Y_Ux$ be the positive-space correction minimizing
+$q_E(y,y)$ subject to $x+y\in H^1_0(U)$. Then $M_U=Y_U^*Y_U$
+is a positive matrix with $N_U(E)=n_{\le1}(M_U)$. The supplied
+finite volume tests on $K=Q_0\setminus U$ give $M_U\succeq CB^{-1}C$:
+in a real square eigenbasis $\psi_j$ of $X_-$, normalized for $-q_E$, set
+$C_{ij}=\int_K\psi_i\psi_j$ and
+$B_{ij}=\langle 1_K\psi_i,R_+1_K\psi_j\rangle$, where $R_+$ is the
+positive spectral part of $(H_{Q_0}-E)^{-1}$. This comparison applies
+when $U$ and $K$ have positive area. The uniform local count for this
+relaxation is open. A separate exact Bloch formulation embeds
+$H^1_0(U)$ in the square form space with $u(x+128 e_j)=e^{i\theta_j}u(x)$
+and averages the negative resolvent inertia on the form-dual annihilator
+of $H^1_0(U)$ over normalized uniform $\theta\in[0,2\pi)^2$.
+At $E\notin\sigma(H_U)$ the ambient resolvent is regular at almost every
+twist. The desired mean index is at least $E(|K|-0.003|U|)/(4\pi)$.
+For an inclusive threshold take regular energies down to it. Volume
+sources alone can miss positive-capacity slits. Neither finite matrix
+removes the dependence on the obstacle geometry.
+
+Finally, the still-open planar cut bound at $L=128$ is
+\[
+ (4\pi N_D(1)-e|D|)_+
+ \le \E_\tau\sum_Q (4\pi N_{D\cap Q}(e)-e|D\cap Q|)_+
+        +96|D|/128^2,
+\]
+where the sum is over open tiles with a uniform translation and new
+Dirichlet cuts. Together with the local estimate it gives
+$R_D(1)\le1.001\cdot1.003+96/128^2=1.009862375<100/99$.
+At these parameters on growing filled squares, the normalized raw
+count loss tends to about $0.03206$, above $96/128^2$. An independent
+charge of the piecewise-harmonic interface alone also exceeds the
+error budget, with a lower bound $56\pi/128^2$. A successful transfer
+must retain the joint cancellation with local deficits. Even success
+for all four-hole geometries leaves the geometric and localization
+steps, and a one-percent bound would still leave the sharp endpoint.
+
+\section*{Status and open questions}
+\begin{description}
+\item[Question.] Rigorously certify the two near-pole
+tests, or identify a certified failure. Then seek a joint index
+comparison that extends to variable geometry.
+\item[Status.] Supplied analytic reductions with bounded integration
+checks. The benchmark margins are floating point. The uniform circle
+certificate, four-hole replacement and positive-excess cut bound are open.
+\item[Checks and evidence needed.] Echo \idcode. Return the exact
+claims, one-sided error bounds, input geometry, scripts and certificate
+for any computed sign. Specify which degenerations are controlled and
+identify the first unsupported comparison in an attempted proof.
+\end{description}
+\end{document}

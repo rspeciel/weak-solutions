@@ -1,0 +1,716 @@
+% Created: 2026-09-11
+% Edited: 2026-09-12, 2026-09-13, 2026-09-14, 2026-09-15, 2026-09-19, 2026-09-20, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-26, 2026-10-04, 2026-10-05, 2026-10-07, 2026-10-09, 2026-10-12, 2026-10-14, 2026-10-15, 2026-10-16, 2026-10-18, 2026-10-19, 2026-10-20, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-24, 2026-11-27, 2026-11-28, 2026-12-04, 2026-12-07, 2026-12-11, 2026-12-15, 2026-12-16, 2026-12-17
+% Merged from: docs/SOURCE_MAP.md; research/all-domains/README.md; research/circular-holes/README.md; research/counterexample-searches/README.md; research/early-investigations/README.md; research/eccentric-annuli/README.md; research/expositions/README.md; research/finite-tests/README.md; research/general-routes/README.md; research/simply-connected/README.md; and 1 more
+% Purpose: Maintained. Map from each result to its canonical file, with status and evidence type.
+% \AD{x} links ../all-domains/x.tex; likewise \CH circular-holes, \EA eccentric-annuli, \SC simply-connected,
+% \GR general-routes, \FT finite-tests, \AP almost-polya, \CS counterexample-searches, \EI early-investigations, \MA matrix-area. Grep a basename.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+\newenvironment{entries}[1][1.3em]
+  {\begin{list}{\labelitemi}{\setlength{\leftmargin}{#1}%
+     \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
+     \setlength{\parsep}{0pt}\setlength{\itemsep}{0pt}}}
+  {\end{list}}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\newcommand{\lk}[2]{\href{../#1/#2.tex}{\nolinkurl{#2}}}
+\newcommand{\AD}[1]{\lk{all-domains}{#1}}
+\newcommand{\CH}[1]{\lk{circular-holes}{#1}}
+\newcommand{\EA}[1]{\lk{eccentric-annuli}{#1}}
+\newcommand{\SC}[1]{\lk{simply-connected}{#1}}
+\newcommand{\GR}[1]{\lk{general-routes}{#1}}
+\newcommand{\FT}[1]{\lk{finite-tests}{#1}}
+\newcommand{\AP}[1]{\lk{almost-polya}{#1}}
+\newcommand{\MA}[1]{\lk{matrix-area}{#1}}
+\newcommand{\CS}[1]{\lk{counterexample-searches}{#1}}
+\newcommand{\EI}[1]{\lk{early-investigations}{#1}}
+\newcommand{\st}[1]{\textsf{[#1]}}
+\begin{document}\sloppy
+\section*{Research map: result $\to$ canonical file}
+For work in progress use \href{../frontier/active-questions.tex}{the active questions}.
+The \href{../frontier/problem.tex}{problem}, \href{../frontier/strategy.tex}{strategy},
+\href{../frontier/decisive-lemmas.tex}{decisive lemmas} and
+\href{../frontier/obstructions.tex}{obstructions} frame those questions.
+
+The target is $\lambda_k(\Omega)\ge4\pi k/|\Omega|$ for every nonempty bounded open
+$\Omega\subset\mathbb R^2$, with Friedrichs Dirichlet conditions and multiplicity.
+It remains open in this project. Write $A=|\Omega|$ and
+$\Gamma=\sup_{D,\,E>0}4\pi N_D(E)/(E|D|)$, with the supremum over such
+$D$ and positive energies. P\'olya is equivalent to $\Gamma=1$.
+Use $\Gamma_h$ for at most $h$ holes. Counts are inclusive except where specified.
+
+\textbf{Reference guides.} \href{model-handoff.tex}{Cross-topic survey},
+\href{strategy.tex}{other routes}, \href{failed-approaches.tex}{failed approaches},
+\href{argument-audit.tex}{audit ledger}, \href{reproduction-guide.tex}{reproduction},
+\href{literature.tex}{literature} and
+\href{../README.md}{topic catalogues with evidence directories}.
+
+\textbf{Tags.} \st{proved} complete argument in the file; \st{CA} computer-assisted proof; \st{cond} proved implication from an unproved hypothesis (often: a violation exists); \st{ext} external theorem, not reproved; \st{supplied} argument from an external model-generated draft, integrated with complete reading and bounded checks only; \st{refuted} a proposed statement, target or method is false (never P\'olya itself); \st{gap}, \st{heuristic}, \st{open}; \st{num} floating point only, no certificate, no continuum exclusion.
+\textbf{Evidence default.} A November 2026 entry has only the checks recorded in its file and in argument-audit.tex: no independent full audit, no Lean. ``Exact checker'': exact-arithmetic verifier in the run's data folder; ``run'' is said only where execution is recorded; ``audited'': an independent audit is recorded, at its original date. This map performs no new audit.
+
+\textbf{Reading a merged source.} A part number selects one argument,
+with local hypotheses and equation numbers. Consult the audit ledger
+for the scope of verification. Search for
+\texttt{Part} and the number in the TeX source. To locate an older file, search
+for its filename in the part markers. The date on a topical document is the date of
+consolidation. The evidence dates belong to its parts.
+
+\section{Headline results}
+The labels H1--H32 identify these results throughout the map.
+\begin{entries}[2.4em]
+\item[H1] Gamma-averaged energies: the normalized count averaged at a gamma-distributed energy has sharp bound $1$ through shape $19/7$ on every bounded open set; the optimal constants tend monotonically to $\Gamma$ as the shape grows. \AD{2026-12-15-bridge-gamma-bounds} (part~1), \AD{2026-12-15-weyl-excess} (part~5). \st{proved} Exact rational verifier (scalar part) run 20 Nov. \st{supplied} The separate commutator argument through shape six received intake algebra checks; independent audit is pending. \AD{2026-11-24-sharp-gamma-shape-six}.
+\item[H2] Tangent disk assemblies: strict P\'olya at every rank, with explicit deficit, on finite or bounded countable disk packings joined by small disks, when the joining radii at each room sum to a small multiple of its radius. \GR{2026-12-15-chamber-contacts} (part~1). \st{proved} Imports a uniform linear Weyl remainder on rescaled blocks (not re-proved); admissible aperture not evaluated.
+\item[H3] Individual energies: an excess forces spatial variation of ordinary Brownian survival at one wavelength time; if local variation $\to0$ on growing scales, one-time survival determines the limiting count and all-time bridge survival (zero-variance limits on perforated squares = shifted-free mixtures). Weakly bound states on separated scales defeat a common-time local count. \AD{2026-12-15-survival-observations} (parts~2, 1, 4). \st{proved}
+\item[H4] Momentum crossings: any prescribed finite set of Fourier rays, or of angular probabilities with an atom, can all exceed their Weyl budgets on one connected round-perforated square whose total count is strictly below Weyl. Always: ray density $\le(1+\log2+\pi/4)\times$Weyl. \AD{2026-12-15-angular-crossings} (parts~3, 1, 2). \st{proved} Square-diagonal verifier run at 12623 thresholds through 51200.
+\item[H5] Three paths: if three-path survival from one root minus one-path survival at triple time $\to0$ at a single time, the count per area tends to the spatial mixture of shifted Weyl counts, even with order-one survival variation. \AD{2026-12-15-survival-observations} (part~3). \st{proved}
+\item[H6] Earlier all-domain bound (see H29 for the later coefficient): $\lambda_k>\frac{6596868440064}{2150618428331}\frac{\pi k}{|\Omega|}\approx3.0674\frac{\pi k}{|\Omega|}$. \AD{2026-10-12-doppler-coefficient-improvement} (proof), \AD{2026-10-12-doppler-optimization} (43-shift witness). \st{CA} Under the checker's stated binary64 and square-root assumptions; artifact audit of all 55 columns; no Lean; signed gains uncertified.
+\item[H7] $|\Omega|\lambda_3\ge37.3701$ ($>99\%$ of $12\pi$): rotating a double eigenfunction balances the second eigenvalues of its two nodal domains. \AD{2026-12-15-rank-three-estimates} (part~1). \st{proved} Exact rational heat certificate.
+\item[H8] External: L.~Song's unrefereed preprint (22 Oct 2026) claims $|\Omega|\lambda_3>12\pi$ for every planar open set of finite area. \AD{2026-11-20-song-third-eigenvalue-review}. \st{ext} Analytic reductions checked at source level, no error found; certificates B, T, S, N not replayed, verifier code not read. If correct, supersedes H7 and \S2.2.
+\item[H9] If P\'olya fails, at each strict increase of $\Gamma_h$ in $h$ (first violating topology) the optimum is attained by a bounded connected open set at finite rank. \GR{2026-12-15-first-topology-jump} (part~1). \st{proved} (hypothesis: a violation). Excluding it when $\Gamma_h>1$: \st{open}.
+\item[H10] That optimizer: perimeter $<$ area $\times\sqrt{\text{tested eigenvalue}}$; every hole contains a disk of radius proportional to the relative increase, in wavelength units. \GR{2026-12-15-first-topology-jump} (part~4). \st{proved}
+\item[H11] For each $k\ge3$, $\inf|\Omega|\lambda_k$ over all domains equals its infimum over smooth connected domains with circular outer boundary and a transverse double level ending at $k$. \GR{2026-12-15-conformal-instability} (parts~6, 7). \st{proved}
+\item[H12] A strict violation persists across a whole higher band on a connected round-hole domain; in its faithful doublets a half-turn exchanges the sign sets of every real eigenfunction. Rank three: a second double level with $A\lambda_3\le37.7$ has third angular moment $>0.08$ in modulus (definite nodal-mass imbalance). \CH{2026-12-15-obstacle-interactions} (part~3), \AD{2026-12-15-rank-three-estimates} (part~7). \st{proved; cond} (band transfer assumes a violation).
+\item[H13] Simply connected domains and their disjoint unions: strict P\'olya (Tang--Wang preprints). \SC{2026-10-09-simply-connected-preprints}; \S5. \st{ext} Project analytic review 9 Oct; no peer review or Lean.
+\item[H14] Disks with finitely many disjoint round holes suffice for the full conjecture (proof and counterexample). \CH{2026-10-14-circular-counterexample-reduction}. \st{proved} Bounded internal review.
+\item[H15] One round hole: $\lambda_j>4j/(1-r^2)$ for all $j$ on $B(0,1)\setminus\overline{B((d,0),r)}$, $0\le d<1-r$. \EA{2026-10-19-eccentric-verification}; proof \EA{2026-10-18-eccentric-proof-simplification}. \st{CA, audited} 19 Oct full audits and fresh regeneration of every finite certificate, with an exact low-phase-lift correction. No computer-free proof or Lean.
+\item[H16] Full P\'olya $\iff$ a Weyl-excess bound of order $E/\log\log E$ on one computably specified connected perforated square (file: positive excess integrable against $dE/E^2$; finiteness with a log-star weight $\iff$ P\'olya). \CH{2026-12-15-periodic-disk-tests} (part~6). \st{proved} equivalence; bound \st{open}.
+\item[H17] Full P\'olya $\iff$ a one-sided little-$o$ bound at scale $\sqrt E\log\log E$ on one connected square with holes accumulating at one point. \AD{2026-12-15-incomplete-geometric-data} (part~7). \st{proved} equivalence; bound \st{open}.
+\item[H18] For each integer $L\ge32$, every bounded open set satisfies strict P\'olya at a rank $n^2$ with $L\le n\le\lceil20L^2\sqrt{\log L}\rceil$. \AD{2026-12-15-weyl-excess} (part~2). \st{proved}
+\item[H19] Isotropic half-area square grid: every finite set of full crossing cells satisfies strict P\'olya at every rank. \AD{2026-12-15-grids-and-assemblies} (part~1), tail \AD{2026-12-15-grids-and-assemblies} (part~2). \st{CA} Exact checker plus analytic tail.
+\item[H20] $\Gamma\ge100/99$ forces an ordinary violation at energy $10^{56}$ on a half-area square with six prescribed radii and triangular grids of possible centers; the maximum over these is unknown. \CH{2026-12-15-periodic-disk-tests} (part~4) (exact checker); \S7. \st{cond}
+\item[H21] Poisson centers, exponential radii: mean spectral measure per unit ambient area $\le$ vacant fraction $\times$ free measure on every energy interval; with periodic cavities the cumulative extension $\iff$ full P\'olya. \CH{2026-12-15-random-obstacles} (part~1). \st{proved}
+\item[H22] An excess $\delta$ on any domain gives an excess $>\delta/2$ on a connected piece of it at rank $O(\delta^{-2}\log^2(1/\delta))$ as $\delta\to0$. \AD{2026-12-15-cuts-and-localization} (part~1). \st{proved}
+\item[H23] On every bounded open set, the sum over $k$ of the largest positive relative Weyl excess on $[4^k,4^{k+1}]$ is at most an absolute constant. \AD{2026-12-15-weyl-excess} (part~1). \st{proved}
+\item[H24] Strict P\'olya at every rank on sufficiently thin confocal rings outside a fixed nondegenerate ellipse, and on stadium rings of inner radius $a>0$, width $h$ and straight length $L\ge(4+2\pi/j_{0,1})h$. \GR{2026-12-06-one-hole-angular-counts}. \st{proved} The run records independent reviews of both arguments.
+\item[H25] \st{supplied} The one-direction Riccati sweep in
+\AD{2026-12-11-transverse-riccati-bound} uses a common Fourier multiplier
+and gives $0.93098375369\cdot4\pi k$ as a lower bound for $A\lambda_k$.
+\AD{2026-12-11-transverse-translation-bound} raises this to
+$0.93439450887\cdot4\pi k$. Only arithmetic spot checks were made at filing.
+H29 records a subsequent review of the shared conditional sweep and
+an independent certificate for the stronger coefficient.
+\item[H26] \st{supplied, unaudited} Periodic disks with centre distances
+$\ge C(r_i+r_j)$ including lattice images, for unspecified absolute
+$C>1$. At every energy the inclusive twist mean is below the material
+Weyl budget by at least $c\sum_i\min(Er_i^2,\sqrt E\,r_i)$ for some
+$c>0$. Tile corollary with enlarged disks inside the tile.
+\CH{2026-12-12-separated-disks}.
+\item[H27] \st{supplied, unaudited} For a closed obstacle $K$ on a square
+torus of area $A$, the inclusive mean satisfies
+$A-4\pi\mathcal N_K(E)/E\ge .05672|K|$. The claimed coefficient is one
+if every axis-parallel square of side $l_\theta/\sqrt E$ has obstacle
+fraction $\le\theta$, for $0<\theta<.05672$ and some $l_\theta>0$.
+For disks, factor $4.2$ requires sufficiently small $\sqrt E\max r_i$.
+\CH{2026-12-12-fine-perforations}.
+\item[H28] \st{supplied, unaudited} Sharp inclusive count at $E$ if
+almost every transverse section in one fixed direction has diameter
+$\le3\pi/\sqrt E$. \AD{2026-12-12-transverse-diameter}.
+For H26--H28 only the supplied finite checks were replayed (15 December).
+\item[H29] \st{CA, audited} All domains and all ranks give
+$A\lambda_k\ge(\pi/(4J))\,4\pi k>0.94816\cdot4\pi k$,
+$J=339287602119/409600000000$.
+\AD{2026-12-15-multiple-translations} reports independent checks of the
+conditional sweep, the two theorems and an integer certificate replay.
+The bound is stronger than H6 and H25. Even an optimized universal
+multiplier under this comparison cannot reach $0.9983\cdot4\pi k$
+by the same trace estimate.
+\item[H30] \st{CA, audited} Strict P\'olya at every rank for a square
+with a single interior parallel-sided square hole at any offset, with
+positive clearance. \CS{2026-12-16-collective-masks} records three
+proof checks and a separate set of numerical searches.
+\item[H31] \st{proved implication, open hypothesis} For rows of
+Dirichlet screens at spacing one, a loss in the inclusive count at
+energy one, averaged over both Bloch twists, of at least the total
+screen length per cell divided by $4\pi$ for all periods and all
+finite interval patterns would imply the full conjecture.
+\CH{2026-12-16-parallel-screens} gives the sampling reduction and
+the coupled trace form. A failure of this sufficient estimate would
+leave the original conjecture open.
+\item[H32] \st{proved, audited} \CS{2026-12-16-degenerate-square-equivalence}.
+For $M=5^{2n-1}$, $L=\pi\sqrt M$, allow any subset of the $M^2$
+square cells to lose a concentric closed square of side $(1-1/M)L/M$.
+The maximum of $(4\pi N_D(1)-|D|)/L^2$ converges to the supremum
+over all bounded open sets and enclosing squares with the same
+normalization. A zero limit is equivalent to planar Dirichlet
+P\'olya. The bounded screen test needs only uniform $o(L^2)$
+error on the sampled masks.
+\CS{2026-12-16-square-interface-bound} preserves this limit under a
+cap $1024L^2$ on the length of internal sides separating the two
+cell types. The error is $O((\log L)/L)$, including the version
+with entire cells omitted.
+
+\end{entries}
+
+\section{All bounded open sets (\texttt{all-domains/})}
+\subsection{\texorpdfstring{Universal coefficient $\lambda_k\ge c\,\pi k/|\Omega|$}{Universal eigenvalue coefficient}}
+\begin{entries}
+\item \st{proved} \AD{2026-12-15-reachable-riccati-data} approximates
+each smooth-range compactly supported real symmetric finite-rank test
+by genuine Neumann-to-Dirichlet maps on a fixed transverse section.
+A pointwise rate estimate still requires the full transverse inequality.
+A complete hole can have positive net phase excess.
+\AD{2026-12-15-one-sided-phase-reserve} gives a strict remainder
+for nested initial strips with positive mixed form and a continuation
+satisfying the stated transverse inequality.
+\item \st{proved} \AD{2026-12-15-one-sided-square-roots} gives a
+strict estimate for sections of bounded width or the specified
+well-separated clusters with small missing length. No fixed gap
+suffices for arbitrarily long intervals.
+\AD{2026-12-15-cylindrical-sections} treats a cylinder of circumference
+$L\le3\pi/2$ at energy one. The corresponding torus mean over both
+twists has the sharp area bound for arbitrary open material. The
+proof check takes the stated finite sweep as input.
+\item See H29 for the strongest recorded unrestricted coefficient, with
+$c>4(0.94816)$. H6 uses the earlier Doppler method.
+\st{CA} $c=\frac{2198486384640}{716879970431}\approx3.066742656$; owns the analytic reduction H6 uses. \AD{2026-10-02-doppler-frames}. Analytic audit attributed to a separate model instance; three verifier runs. Flat Doppler relaxation ceiling $8\pi/y\approx3.1836\pi$, $y=2\log(1+y)$.
+\item H28 gives a restricted sharp claim using the sweep of H25.
+For the scope of the later review see H29.
+\st{proved; supplied} A common transverse operator cannot reach the sharp constant, even chosen per domain (Besicovitch obstruction, no explicit loss): \AD{2026-12-11-besicovitch-transverse-obstruction}. Scalar weights with both Fourier moments, all nonnegative-shift resolvent caps, the full Doppler identity and finite wave speed can exceed the sharp count at $E=2$: \AD{2026-12-11-scalar-fourier-countermodel}.
+\item \st{cond; num} $N(E)-N(E/4)\le\theta AE/(4\pi)$ would give $c\approx3.5$ near $\theta=0.8937$ (sampled LP); small-rank P\'olya for $\theta\le1$. \AD{2026-10-02-dyadic-window-reduction}.
+\item \st{CA, audited} $c=\frac{64405182087168}{21383538733075}\approx3.011904759596654$ ($\rho=9997/10000$): \AD{2026-09-26-coefficient-improvement}. Multishift $c=\frac{12859132084224}{4276707746615}\approx3.006782985$, no AFJP: \AD{2026-09-11-proof-synthesis}, which also has the all-energy two-rectangle theorem, exterior reduction to finite disk collections and disk-phase results (outside the audit). Audit: \AD{2026-09-12-multishift-verification} (no gap; 116 supporting Lean lemmas; final Lean assembly \st{open}).
+\item \st{refuted method} Flat shifted-cap optimum $B=1.292711391558357\ldots$; ceiling $4\pi/B\approx3.094271487\pi$ for that scalar method; original-dual $C_{\rm opt}=y/2$ false. \AD{2026-09-10-shifted-cap-obstruction}.
+\item \st{supplied} Full-spectrum Doppler dual, singular caps, matrix obstruction; no coefficient; companions absent: \AD{2026-10-06-full-spectrum-doppler}. Constraints on signed certificates: \AD{2026-10-06-openai-release}.
+\item \st{supplied} Full-shadow hypothesis refuted (square with 3000 disks, rank 34207); no universal $c>0$ in $E\mathcal R_k\ge c\mathcal B_k$; convex sets satisfy P\'olya when $W\sqrt E\le A/(9W^2)+2/3$. \AD{2026-10-04-shadow-perforation-convex}.
+\item \st{proved, unaudited; heuristic} Conformal area-trace identity; rank-3 violation $\Rightarrow$ two nearly minimizing nodal partitions; shadow law heuristic; criterion $(C_B)$ \st{open}. \AD{2026-09-27-bergman-shadow-and-first-open-rank}.
+\item \st{proved; refuted} Counterexample $\Rightarrow$ connected analytic penalized optimizer (outer-area estimate open); negative-shift Gram inequality; concentration and interface shortcuts refuted. \AD{2026-09-26-new-endpoint-ingredients}.
+\end{entries}
+
+\subsection{\texorpdfstring{Rank three (target $A\lambda_3>12\pi\approx37.699$)}{Rank three and the sharp target}}
+\begin{entries}
+\item H7, H8. \st{proved} $9A\lambda_3-5A\lambda_1\ge12\pi j_{0,1}^2$, $A\lambda_3>37$: \AD{2026-12-15-rank-three-estimates} (part~4). $25A\lambda_3-9A\lambda_1\ge40\pi j_{0,1}^2$, $A\lambda_3>37.25$: \AD{2026-12-15-rank-three-estimates} (part~3). $A\lambda_3>37.268$: \AD{2026-12-15-rank-three-estimates} (part~2). Exact checkers.
+\item \st{refuted route} Abstract spectra with third level $37.5$ (six-sector, all Yang, disk heat bounds): \AD{2026-12-15-rank-three-estimates} (part~5); $37.278$ (fan, disk heat, Yang): yang-heat-window above.
+\item \st{cond} At a second doublet, a five-mode angular mass matrix $\ge(39/40)I$ gives $A\lambda_3>37.7$: \AD{2026-12-15-rank-three-estimates} (part~6). See also H12.
+\item \st{proved} At a second double level the common nonzero set is connected with primitive winding: \AD{2026-12-15-rank-three-estimates} (part~8). Opposite half-turn sectors: $O(h^{-2})$ exceptional ranks after an energy shift; either can lead extensively at fixed energy: \AD{2026-12-15-angular-crossings} (part~7).
+\end{entries}
+
+\subsection{Heat, Brownian paths, gamma averages}
+\begin{entries}
+\item \AD{2026-11-24-gamma-heat-deficit-obstructions} treats
+convex-domain bridge concavity, an obstruction to finite iteration
+of gamma bounds on abstract spectra and an exact dyadic refinement
+identity.
+\item H1, H3, H5. \st{proved} Shape $7/3$: \AD{2026-12-15-bridge-gamma-bounds} (part~2); shape $5/2$: \AD{2026-12-15-bridge-gamma-bounds} (part~3).
+\item \st{proved} Loop survival decreases under motion; bridge loss $L\le J$ (heat-content loss): \AD{2026-12-15-survival-observations} (part~5). Three times give an exact concavity identity, four suffice for the shape-3 test (mesh uniformity open): \AD{2026-12-15-bridge-gamma-bounds} (part~4). Boundary-visit Fourier constraints; the disk ground mode alone fails shape 3: \AD{2026-12-15-angular-crossings} (part~6). R\'enyi order $q$ recovers $\Gamma$ to $O(q)$; two squares block sharpness: \AD{2026-12-15-projector-transport} (part~6).
+\item \st{proved} One-level 99\% gamma test: exact optimal shape $116784$ (verifier run): \AD{2026-12-15-weyl-excess} (part~4). Circular perforations attain the optimal two-piece hit overlap: \AD{2026-12-15-bridge-gamma-bounds} (part~5). Three-path error on connected perforated squares is at least cube-root order; no power above $3/4$: \AD{2026-12-15-drilling-and-lattice-counts} (part~7). Torsion landscape pays the first Riesz sum plus a term quadratic in occupied dimension: \AD{2026-12-15-projector-transport} (part~7).
+\end{entries}
+
+\subsection{Momentum, directions, translations}
+\begin{entries}
+\item H4. \st{proved} All-angle paired deficit in the long-rectangle limit: \AD{2026-12-15-angular-crossings} (part~4). A positive fraction of an occupied subspace can sit in a narrow exterior momentum sector: \AD{2026-12-15-angular-crossings} (part~5).
+\item \st{proved} Strict P\'olya at $E$ if every chord in one direction has length $\le\pi\sqrt{15/(8E)}$: \AD{2026-12-15-cuts-and-localization} (part~7). Chord-mode bounds: \AD{2026-12-15-cuts-and-localization} (part~6).
+\item \st{proved} An excess forces loss under each pair of incommensurate translations in a direction: \AD{2026-12-15-translations-and-diffraction} (part~3); material and projector translation losses in every direction: \AD{2026-12-15-translations-and-diffraction} (part~2); material Fourier intensity: \AD{2026-12-15-translations-and-diffraction} (part~1); Fermi number variance: \AD{2026-12-15-translations-and-diffraction} (part~4). Slater nodal cells lose a factor $4$; rectangle momentum at cutoff $k$ has scale $k^{4/3}$: \AD{2026-12-15-translation-frames} (part~5).
+\end{entries}
+
+\subsection{Translates and clock-and-shift templates}
+\begin{entries}
+\item \st{proved} Translation energy $\to4\pi k/A$ for unitaries commuting up to phase: \AD{2026-12-15-translation-frames} (part~2); compact templates reach any margin with free support: \AD{2026-12-15-translation-frames} (part~3); fixed-rank obstruction on smooth connected rooms, localization on lattice tiles: \AD{2026-12-15-translation-frames} (part~4); commuting motions $\iff$ multiple disk covering with strict premium: \AD{2026-12-15-translation-frames} (part~1); strict P\'olya on triangular-lattice windows: \AD{2026-12-15-packing-and-overlap} (part~6).
+\end{entries}
+
+\subsection{Packing, overlaps, drilling, filling}
+\begin{entries}
+\item \st{proved with H13 as input}
+\AD{2026-12-16-cutting-a-tree} cuts between complementary components
+and gives $N_\Omega(k^2)\le Ak^2/(4\pi)+O(k\sqrt{mA})$
+for $m\ge1$ bounded complementary components, with no separation
+assumption. The error has no favorable sign. For the actual
+regluing index see \GR{2026-12-16-slit-phase-index}.
+\item \st{proved} Sharp overlap coefficient $\iff$ P\'olya: \AD{2026-12-15-packing-and-overlap} (part~3); linear overlap cost on any lattice: \AD{2026-12-15-packing-and-overlap} (part~1); overlap cost $52$, local density $8$ for odd maps: \AD{2026-12-15-packing-and-overlap} (part~2); small overlaps: \AD{2026-12-15-packing-and-overlap} (part~5); intersection spectrum: \AD{2026-12-15-packing-and-overlap} (part~4).
+\item \st{proved; refuted} A small disk forces logarithmic loss when lower modes are discarded (linear-area positive-side rank bound false): \AD{2026-12-15-green-function-tests} (part~3).
+\item \st{proved} Small drillings improve all ranks of a multiple eigenvalue below the last: \AD{2026-12-15-drilling-and-lattice-counts} (part~4); distributed drilling cost: \AD{2026-12-15-drilling-and-lattice-counts} (part~5); price of joining holes: \AD{2026-12-15-cuts-and-localization} (part~5); modes surviving small filling: \AD{2026-12-15-area-profiles} (part~6); near-extremizers: \AD{2026-12-15-area-profiles} (parts~4, 5).
+\item \st{proved} Sharp counting at one material fraction $\iff$ P\'olya: \AD{2026-12-15-area-profiles} (part~1). Sparse-slab compaction; six radii at 99\% \st{cond}: \AD{2026-12-15-area-profiles} (part~2). Clearing cost of low states: \AD{2026-12-15-area-profiles} (part~3). Dilute conductivity slopes: \AD{2026-12-15-drilling-and-lattice-counts} (part~6). Removal times match occupied gaps: \AD{2026-12-15-drilling-and-lattice-counts} (parts~3, 2).
+\end{entries}
+
+\subsection{Transport of spectral mass}
+\begin{entries}
+\item \st{proved} With $\delta=1-\sum_{i\le k}\lambda_i/(k\lambda_k)$,
+\AD{2026-12-16-spectral-directions} gives
+$A\lambda_k/(4\pi k)\ge j_{0,1}^2/4-O(\delta^{1/4})$ uniformly as
+$\delta\downarrow0$. It gives strict P\'olya for $\delta\le10^{-5}$.
+No argument establishes this condition for a hypothetical excess.
+\item \st{proved} Transport over $R$ wavelengths recovers $\Gamma$ to $O(\log R/R)$; one ball on a P\'olya tile tests the conjecture: \AD{2026-12-15-projector-transport} (part~1). Sharp cap within $100/\sqrt E$ on rectangles: \AD{2026-12-15-projector-transport} (part~2); $C/\sqrt E$ on reflection triangles: \AD{2026-12-15-projector-transport} (part~3). Half-area squares with order-$E$ holes: $5/6$ Weyl cap within $301/\sqrt E$: \AD{2026-12-15-projector-transport} (part~4); multiband: \AD{2026-12-15-projector-transport} (part~5). One-point local Weyl interval $[0,2f(1/2)]$: \AD{2026-12-15-incomplete-geometric-data} (part~6). Rank truncation $O(n^{-1/3})$: \AD{2026-12-15-cuts-and-localization} (part~2).
+\end{entries}
+
+\subsection{Grids, lattices, approximations of \texorpdfstring{$\Gamma$}{Gamma}}
+\begin{entries}
+\item H17--H19, H22, H23. \st{CA} Square-junction networks under a total-length condition: \AD{2026-12-15-grids-and-assemblies} (part~3).
+\item \st{proved} Perimeter and sampled counts: \AD{2026-12-15-weyl-excess} (part~3). $\Gamma$ approximated by killed lattices ($O(t^{1/4})$): \AD{2026-12-15-drilling-and-lattice-counts} (part~1); exterior Green corrections ($O(m^{-2/5})$): \AD{2026-12-15-green-function-tests} (part~1); point Green matrices: \AD{2026-12-15-green-function-tests} (part~2).
+\item \st{proved} Every translated square grid cut loses $\ge c\,\mathrm{area}\min(1,\sqrt{\log(1/s)}/L)$ at $E=1$: \AD{2026-12-15-cuts-and-localization} (part~4); matching upper bounds: \AD{2026-12-15-cuts-and-localization} (part~3). Strict P\'olya for short-window assemblies of strictly P\'olya polygonal rooms: \AD{2026-12-15-grids-and-assemblies} (part~4).
+\end{entries}
+
+\subsection{Sampling and symmetrization}
+\begin{entries}
+\item \st{proved} Moving hole groups realize any Boolean count response: \AD{2026-12-15-incomplete-geometric-data} (part~3). Two- and three-point tests: \AD{2026-12-15-translations-and-diffraction} (part~6). Equal covariogram, contrast $\Gamma$: \AD{2026-12-15-incomplete-geometric-data} (part~1). Finite curve sections can hide $\Gamma$: \AD{2026-12-15-incomplete-geometric-data} (part~2). Steiner symmetrization can lose nearly half the count: \AD{2026-12-15-incomplete-geometric-data} (part~5). Occupied-density sublevels: \AD{2026-12-15-translations-and-diffraction} (part~5).
+\item \st{proved; cond} Complementary round-hole phases alternate preference; alternating genuine violations $\iff$ a counterexample: \AD{2026-12-15-incomplete-geometric-data} (part~4).
+\end{entries}
+
+\subsection{Numbered notes}
+\begin{entries}
+\item 02 \st{proved} strict $4\pi/L_*$ bound with remainder (same cap as Wang--Xie v1): \AD{2026-09-11-note-02-complex-gradient-bound}. 03--04 \st{proved; open} endpoint reductions, factor-two Fourier obstruction: \AD{2026-09-11-note-03-04-fourier-and-riesz-obstructions}. 12 \st{proved, ext input} $\lambda_k\ge8\pi k/(3|\Omega|)$ via AFJP: \AD{2026-09-11-note-12-three-halves-polya-bound}. 13 \st{proved; open} refined average, $r\le3/4$ criterion, deficit root stays below $4\pi k/A$: \AD{2026-09-11-note-13-oscillator-transport-extensions}.
+\item 16 \st{proved modules; refuted} local-model premises inconsistent, multiplicative Friedrichs comparison false: \AD{2026-09-08-note-16-flat-matrix-tensorization-attempt}. 24 \st{proved} three-level contradiction, third-moment divergence: \AD{2026-09-11-note-24-coordinate-tails-and-local-model-obstruction}. 20 \st{proved; open} unsmoothing criterion: \AD{2026-09-08-note-20-wavelength-unsmoothing-attempt}. 21 \st{proved; open} near-minimizer geometry: \AD{2026-09-04-note-21-wavelength-geometry-attempt}.
+\end{entries}
+
+\section{Disks with round holes (\texttt{circular-holes/})}
+\subsection{Reductions, hole counts, single holes}
+\begin{entries}
+\item \CH{2026-11-23-boundary-transport} gives dilation identities
+and a disk-host circle-charge test. For the relative determinant and
+finite coupled estimates see \CH{2026-11-24-coupled-boundary-determinants}.
+\st{refuted} The proposed two-input relative-zero budget fails in an
+eccentric configuration in \CH{2026-11-24-relative-zero-obstruction}.
+\item H12, H14, H16. \st{supplied} $m<1+\frac{\pi}{2\sqrt3-\pi}\frac{1-\delta}{\delta}\min\{1,\frac4{k\delta}\}$ holes ($k=N(E)$, surplus $k\delta$, $m\ge2$, no surviving single filling); no universal cap: \CH{2026-10-14-hole-count-reduction}. Attainment at minimum hole count \st{cond}: \CH{2026-10-19-uniform-hole-cap}. Free-radius fixed-rank minimization: \CH{2026-10-14-radius-free-circular}. Strict P\'olya if $\sum r_i/R\le0.1437762132\ldots$ (e.g.\ $\le1/7$): \CH{2026-10-14-circular-polya}.
+\item \st{proved} Holes in $B_{C\sqrt R}\subset B_R$: leading remainder$/R=-1/2+C^2b/4$, $b=0\iff$ P\'olya, unconditional for $C<2$: \CH{2026-11-17-critical-hole-concentration}. One circular array tests the conjecture: \CH{2026-12-15-periodic-disk-tests} (part~5). Note 30, IDS loss of shrinking holes: \CH{2026-09-11-note-30-dilute-hole-ids-obstruction}.
+\item \st{proved} Radius classes: \CH{2026-12-15-periodic-disk-tests} (part~3); strict-P\'olya approximation in area and perimeter: \CH{2026-12-15-hole-variation} (part~4); infinite radius sum: \CH{2026-12-15-periodic-disk-tests} (part~7); boundary tangency cost $\pi^2/3$: \CH{2026-12-15-hole-variation} (part~2); drilling: \CH{2026-12-15-hole-variation} (part~1); two-hole response: \CH{2026-12-15-hole-variation} (part~3).
+\end{entries}
+
+\subsection{Periodic obstacles and charges}
+See H26 and H27 for the distinct separation and scale hypotheses of the
+December drafts and F-PF-08 in the failure register for the scalar limit.
+\begin{entries}
+\item \st{audited} \CH{2026-12-16-dirichlet-screen-chain}.
+In Dirichlet boxes, cutoff three suffices if the rows can be
+made constant on growing horizontal blocks by changing $o(m^2)$
+total length. Cutoff one fails on sampled masks in the mean.
+The height-four estimate and tests in heights five and six use
+a replayed rational certificate.
+\item \st{open} The unit-spacing hypothesis of H31 for partial rows.
+\st{proved} It holds for rows each entirely open or closed. For fixed partial
+screens with lengths $g_r$, the limiting lower bound on the loss as
+spacing tends to infinity is $32\sum g_r/(33\pi^2)$.
+The argument in \CH{2026-12-16-parallel-screens} supplies no
+uniform return to spacing one. Complete rows already refute the
+corresponding sufficient test at spacing two.
+\item \st{CA, audited} \CH{2026-12-15-lattice-interstices} proves
+strict counting for finite square-grid assemblies with centered disks
+of radii $2499/5000\le r_i/a<1/2$, grid side $a$ and $0<sa\le64$
+at frequency $s$. The lifted phase has an extensive surplus on large
+patches including the repeated four-disk motif under the cited exterior
+trace formula and disk asymptotic. \CS{2026-12-16-collective-bands}
+gives a comparison with the twist mean for fixed repeated disk
+motifs, retaining distinct strict and inclusive endpoints.
+\item \st{CA} Sharp mean count for every closed square-periodic obstacle through $2\pi^2$ (unit period): \CH{2026-12-15-bragg-counts} (part~1) (two certificates replayed); through $32\pi^2/25$: \CH{2026-12-15-bragg-counts} (part~2). \st{proved} Band motion: \CH{2026-12-15-bragg-counts} (part~4).
+\item \st{CA} Single-charge test at screening $=E$ is below budget at $2\pi^2$ through material fraction $11/25$: \CH{2026-12-15-bragg-counts} (part~7); $17/25$: \CH{2026-12-15-bragg-counts} (part~8). \st{proved} Through the first Bragg overlap: \CH{2026-12-15-bragg-counts} (part~6); small material: \CH{2026-12-15-screened-charge-tests} (part~3). \st{refuted} Testing all occupied free waves can overcount (mean $>6.43666$, hard count $0$): \CH{2026-12-15-screened-charge-tests} (part~6) (verifier run).
+\item \st{proved} One equilibrium charge recovers Dirichlet resolvents uniformly at fixed energy, with an inverse-logarithmic rate, and the leading count at one-wavelength cutoff: \CH{2026-12-15-screened-charge-tests} (part~1); one source per free wave, two charges see boundary splitting: \CH{2026-12-15-screened-charge-tests} (part~2); exact count on parallel strips: \CH{2026-12-15-screened-charge-tests} (part~5); cube-root transition on a slab: \CH{2026-12-15-screened-charge-tests} (part~4); arc-coverage fraction of dilute loss: \CH{2026-12-15-capacity-and-charge-localization} (part~3). Cantor traps invisible to squared-kernel samplers: \CH{2026-12-15-screened-charge-tests} (part~7); small-area comparison at every twist below any ceiling $<2\pi^2$: \CH{2026-12-15-bragg-counts} (part~3); obstacle diffraction, slits: \CH{2026-12-15-capacity-and-charge-localization} (part~5).
+\item \st{proved} Uniform small-area loss gives strict P\'olya in a periodic-array range; first-order loss $=$ capacity$/4\pi$: \CH{2026-11-17-signed-frequency-tests}. Disk at a two-band crossing: \CH{2026-12-15-bragg-counts} (part~5); separated periodic disks: \CH{2026-12-15-periodic-disk-tests} (part~1); large local capacity, many bands: \CH{2026-12-15-capacity-and-charge-localization} (part~2); resolvent Jacobian gain: \CH{2026-12-15-capacity-and-charge-localization} (part~4); shortest tour gives the wave-support edge: \CH{2026-12-15-obstacle-interactions} (part~2); finitely many heat-derivative signs for well-separated disks: \CH{2026-12-15-obstacle-interactions} (part~1). \st{CA} Bernoulli square masks, probability $\le0.35842$: \CH{2026-12-15-random-obstacles} (part~5).
+\end{entries}
+
+\subsection{Capacity on grids; random media}
+\begin{entries}
+\item \st{proved} A fraction $p$ of cells with screened energy $\le L$ costs $\ge c(p,I)m^2/L$ states in an $m$-square: \CH{2026-12-15-capacity-and-charge-localization} (part~1); any positive site fraction: \CH{2026-12-15-hole-variation} (part~6); rank drop $m^2/\log m$: \CH{2026-12-15-hole-variation} (part~5); connectivity: \CH{2026-12-15-hole-variation} (part~7).
+\item H21. \st{proved} Convex grains: \CH{2026-12-15-random-obstacles} (part~2); modulated intensities and full-amplitude sparse perturbations: \CH{2026-12-15-random-obstacles} (part~3); atomlessness, contact \st{cond}: \CH{2026-12-15-random-obstacles} (part~4).
+\end{entries}
+
+\subsection{Small disks and finite momentum}
+\begin{entries}
+\item H20. \st{proved} Sub-wavelength packing profile: \CH{2026-12-15-periodic-disk-tests} (part~2); joint Green index needs logarithmically many holes: \CH{2026-12-15-capacity-and-charge-localization} (part~6); frame thresholds: \CH{2026-12-15-capacity-and-charge-localization} (part~7); separated sites: \MA{2026-12-15-site-separation} (part~1); rank-three flags: \MA{2026-12-15-small-matrix-tests} (part~2); circle inertia: \MA{2026-11-19-cyclic-momentum-inertia}.
+\end{entries}
+
+\subsection{October multi-hole programs}
+\begin{entries}
+\item \st{CA} Two holes, every separated geometry, $0<E\le\lambda_2(\text{unit disk})$: the sufficient filling comparison holds strictly (exact 18-dimensional certificate); higher energies \st{open}: \CH{2026-10-20-two-hole-screen}; handoff \st{supplied}: \CH{2026-10-19-two-hole-deficit-handoff}. Equal-radius 64-hole necklace: $N(6400)\le1500<24375/16$, strict on $(81920/13,6400]$, no all-rank claim: \CH{2026-10-20-necklace-certificate}. Mixed annuli: strict on $[m^2/4,25m^2/16]$ for large $m$ (onset not effective): \CH{2026-10-20-moving-mixed-annulus}; plan: \CH{2026-10-19-scattering-growing-rings}.
+\item \st{supplied} A uniform $o((Rt)^2)$ obstacle-phase deficit would suffice (unproved); barrier transfer with error $29\sqrt{nE/T}$; rank-three two-hole continuum proof: \CH{2026-10-25-collective-phase-and-variational-advances}. \st{refuted} Unconditional M\"obius-path concavity (five holes): \CH{2026-10-26-mobius-path-concavity}.
+\item \st{supplied} Fixed deficit $\Rightarrow$ finitely many rational polygonal patterns (unexecuted); M\"obius and scattering continuations: \CH{2026-10-19-circular-proof-roadmaps}. Torsion descent (obstruction above threshold): \CH{2026-10-19-torsion-topology-handoff}. Transmission counts (different spectrum): \CH{2026-10-19-collective-scattering-transmission}. Optimizer programs with open closing steps: \CH{2026-10-14-capacity-optimizer-roadmap}, \CH{2026-10-14-robin-topology-roadmap}, \CH{2026-10-14-surgery-roadmap}, \CH{2026-10-14-optimizer-topology-roadmap}, \CH{2026-10-14-optimizer-execution}. Moment proof for $V>0$, $V'\ge4cV$ (weak annular P\'olya): \CH{2026-10-14-hole-continuations}. Finite-matrix holonomy bounds: \CH{2026-10-12-holonomy-extensions}.
+\item \st{proved, audited branch} Any open subset of a thin eccentric annulus with extra removed area $b$: strict if $h\le10^{-4}$ and $(h^2+b)\sqrt E\le10^{-6}$; harmonic-filling and Dirac tests fail: \CH{2026-10-14-proof-synthesis}. \st{proved} Exact Dirichlet/Neumann phase identities, multipole completeness (checked earlier): \CH{2026-10-09-holes-boundary-transport}.
+\item \st{num} No counterexample (601 high-perimeter configurations, up to 127 holes): \CH{2026-10-14-high-perimeter-circular-search}, \CH{2026-10-14-circular-search-screen}, \CH{2026-10-14-circular-search-independent}, \CH{2026-10-14-circular-search-audit}.
+\item \st{supplied, unaudited} Vanishing flux corrections in the circular magnetic index never beat Dirichlet bracketing away from disk resonances; zero hole flux makes the index diverge on a fixed annulus: \CH{2026-12-11-vanishing-flux-corrections}.
+\end{entries}
+
+\section{Eccentric annuli (\texttt{eccentric-annuli/})}
+\begin{entries}
+\item \EA{2026-11-24-annular-phase-counting} gives a finite-rank path
+with the area lift and inclusive count domination on concentric annuli.
+It also records obstructions to extending this argument.
+\item H15. Proof: \EA{2026-10-18-eccentric-proof-simplification}; audit: \EA{2026-10-19-eccentric-verification}. Computer-free proof \st{open}.
+\item Historical ranges, subsumed by H15. \st{CA} Ranks 1--64, every $r,d$ (593 rational cells at 192 bits, independent 256-bit replay): \EA{2026-12-15-partial-rank-certificates} (parts~1, 2). \st{proved} $\lambda_3>12/(1-r^2)$ via $N_\Omega(k^2)\le C_a(k)-C_a(rk)$ (bounded review): \EA{2026-10-15-eccentric-phase-comparison}. \st{CA} All ranks for $r\le41/200$: \EA{2026-12-15-disk-screens-and-searches} (part~1); ranks $\le2000$ for $r\le4/5$, $\le512$ for $r\le17/20$: \EA{2026-12-15-disk-screens-and-searches} (part~2); $r=2/5$ through rank 2000: \EA{2026-12-15-disk-screens-and-searches} (part~3); rank 2001 for $41/200\le r\le103/500$: \EA{2026-10-16-eccentric-route-stress-tests}; rank 513 for $49/50\le r\le98001/100000$ (\st{supplied} inputs, scripts replayed): \EA{2026-10-16-eccentric-retained-phases}.
+\item \st{proved, unevaluated} Some $\overline K<\infty$ gives $N(k^2)<(1-r^2)k^2/4$ for all geometries and $k\ge\overline K$; hence all ranks for sufficiently thin annuli: \EA{2026-12-15-one-hole-phase-estimates} (part~1) (independent checks), using \EA{2026-12-15-one-hole-phase-estimates} (part~2) (log-free $O(t^{1/3})$ tail awaiting audit). Eventual for $k-rk\ge4\sqrt k$: \EA{2026-12-15-one-hole-phase-estimates} (part~5); audits \EA{2026-12-15-one-hole-phase-estimates} (parts~3, 4); $k\ge K(1-r)^{-2}$: \EA{2026-12-15-one-hole-phase-estimates} (part~6). Thin windows: $h=1-r\le10^{-4}$, $h^2k\le1/3$ (bounded review): \EA{2026-12-15-thin-annulus-geometry} (part~1); audited $h^2k\le1/2$ for small $h$: \EA{2026-12-15-thin-annulus-geometry} (part~2); qualitative: \EA{2026-12-15-thin-annulus-geometry} (part~3).
+\item Concentric. \st{ext} Filonov--Levitin--Polterovich--Sher; Arb replay of 8,473 enclosures; audited five-versus-four holonomy example and seam formula: \EA{2026-10-12-annular-proof-extension}. \st{proved} Short logarithmic-radius proof, recorded checks: \EA{2026-10-15-annular-short-proof}. \st{supplied} Neighboring-order Jacobi proof (unrestricted scalar target refuted): \EA{2026-10-19-annuli-conceptual}.
+\item \st{refuted} All-energy Target (W) at $(k,\mu)=(77/20,131/50)$: minimum $2>79581/40000$ (exact-rank criterion untouched): \EA{2026-10-18-eccentric-global-continuations}. Method obstructions: cubic weight gives shell factor $17/5$, adaptive degree-3/6 weights fail, \EA{2026-12-15-phase-weight-limits} (part~1); degree 8, \EA{2026-12-15-one-hole-phase-estimates} (part~7); Hardy semigroup not boundedly diagonalizable, \EA{2026-12-15-phase-weight-limits} (part~6); averaging, \EA{2026-12-15-phase-weight-limits} (part~5); Hardy-sector coupling, \EA{2026-12-15-phase-weight-limits} (part~4); shifted characteristic, \EA{2026-12-15-partial-rank-certificates} (parts~4, 3); mixed wedge constant 9 (audited) and 4 (pending), \EA{2026-12-15-thin-annulus-geometry} (parts~6, 7); commutant travel criterion, \EA{2026-12-15-phase-weight-limits} (part~3); strips, \EA{2026-12-15-thin-annulus-geometry} (part~4); rank-65 witness and ceiling, \EA{2026-12-15-phase-weight-limits} (part~2); homothetic form, \EA{2026-12-15-thin-annulus-geometry} (part~5); rank-6 failure of offset monotonicity, \EA{2026-12-15-disk-screens-and-searches} (part~7).
+\item \st{supplied; cond} Roadmaps and records: \EA{2026-10-15-eccentric-compact-core-roadmap}, \EA{2026-10-15-eccentric-global-record}, \EA{2026-10-18-eccentric-correlations-instability-roadmap}, \EA{2026-10-18-eccentric-instability-execution} (stable examples above threshold), \EA{2026-10-14-eccentric-annuli-roadmap}, \EA{2026-10-21-li-shell-action} (rectangle obstruction). \st{num} No violation: conformal Ritz (rank 978, ratio $\approx1.03266$), \EA{2026-12-15-disk-screens-and-searches} (part~5); 289 FEM geometries, \EA{2026-12-15-disk-screens-and-searches} (part~4); \EA{2026-12-15-disk-screens-and-searches} (part~6).
+\end{entries}
+
+\section{Simply connected domains (\texttt{simply-connected/})}
+\begin{entries}
+\item H13: \SC{2026-10-09-simply-connected-preprints}; Note 32 exposition: \SC{2026-10-12-note-32-simply-connected-boundary-transport}. \st{proved, audited} weak inequality in the archived v12 exposition: \SC{2026-10-12-simply-connected-proof-audit}. Unaudited strict proof, disk and balls arguments: \SC{2026-10-12-simply-connected-drafts}.
+\item \st{supplied, unaudited} An index-theoretic route to the non-strict inequality through strict Landau counts at every threshold: \GR{2026-12-11-magnetic-boundary-index} (rests on its Lemma~3.1).
+\end{entries}
+
+\section{Whole-conjecture routes (\texttt{general-routes/})}
+\begin{entries}
+\item \st{proved} \GR{2026-12-16-slit-phase-index} writes the unused
+area term on an intrinsic cut disk as a Cauchy average of negative
+indices. Restriction to matching traces can miss asymptotically the
+whole area term of a small hole. \GR{2026-12-16-two-slit-interaction}
+realizes any finite list of normalized singular values above one
+with two coercive single-slit forms. No fixed fraction below one of
+the cut deficit suffices uniformly over topology.
+\item \st{proved} \GR{2026-12-16-thin-loop-steering} realizes prescribed
+strict finite-dimensional compressions of transport.
+\GR{2026-12-16-steered-regluing} uses one tree to cover the strict count
+through a fixed bounded energy interval for sufficiently small clusters
+of holes at fixed centers with the stated area lower bound.
+\st{CA} In the order-two annulus, four circular arcs give five turns
+while radially nondecreasing cuts give at most four.
+\GR{2026-12-16-four-arcs} records two integer checks.
+\item \st{proved, open comparison} Off all Dirichlet spectra let
+$F$ be the filled smooth Jordan domain, $H$ a smooth Jordan hole,
+$\Omega=F\setminus\overline H$ and $p_D(x)$ the number of nonzero
+transport angles above $x$ in radians. For the physical transmission
+index $G=N_F-N_H-N_\Omega$, the condition
+$G\ge\sup_{0<x<2\pi}(p_H(x)-p_F(x))$ would suffice.
+\GR{2026-12-16-fixed-hole-index} identifies the right side with the
+minimum loss under stabilized unitary matching. Simple summation can
+give an infinite right side for two holes.
+\GR{2026-12-16-angle-tail} uses logarithmic capacity to reduce the
+one-hole comparison at a fixed frequency to finitely many angle cuts.
+\item \st{proved for matching flux} \GR{2026-12-16-flux-and-angle}
+gives the shifted comparison with the corresponding Aharonov--Bohm
+flux and a strict flux-averaged bound. \GR{2026-12-16-several-fluxes}
+handles simultaneous positive fluxes with sum below one. Uniform
+one-dimensional marginals for all hole fluxes and their sum are
+impossible for two or more holes. The ordinary count at the endpoint
+is still missing.
+\item \st{proved under the stated hypotheses}
+\GR{2026-12-15-curvature-and-hole-phases} identifies the least limiting
+curvature cost under local saturation with each hole's Dirichlet
+remainder. The matching sequence recovers bracketing.
+\GR{2026-12-15-positive-kernels-and-dirichlet-counts} lowers this
+cost by varying finitely many coefficients but leaves the outer
+integer uncontrolled. Its weighted theorem includes strict counting
+for relatively compact smooth Jordan domains in the hyperbolic plane.
+\item \st{proved for the indicated families}
+\GR{2026-12-16-passages-and-rounding} treats rectangular rooms with
+sufficiently long passages and small fixed-profile corner roundings
+of a fixed strict orthogonal polygon.
+\GR{2026-12-15-small-stationary-holes} shows that a shrinking isolated
+hole in a smooth stationary family is asymptotically elliptic. For a
+local minimum the stronger flattening estimate needs additional
+uniform spectral, calibration and boundary assumptions.
+\item For the assumptions behind induction at the first violating
+topology see \GR{2026-11-23-hole-induction}. Compare
+\GR{2026-11-24-hole-response} for endpoint inertia and the gap in
+slit induction, \GR{2026-11-24-joint-interface-filling-criteria}
+for joint corrections and the restored-rank criterion, and
+\GR{2026-11-24-stationary-annulus-inverse-compression} for a
+rank-five stationarity obstruction and a disk test of Bergman holonomy.
+\item H24. The same run treats a small tangent square adjoined to the elliptic hole. The extension to thin tubes around fixed regular simple closed $C^1$ curves made of finitely many segments and circular arcs uses the annular deficit from \GR{2026-10-19-full-conjecture-stocktake}. \st{open} A uniform angular count when the radial eigenspaces vary with angle. The circular five-state slit test rules out recovering the full slit count with the scalar half-angle multiplier.
+\item \GR{2026-11-23-route-triage}: nine routes, three ranked. Derived: all gamma rungs $\iff$ P\'olya; rung 3 $\iff L(t)/t^2$ nonincreasing. \st{num} Rung 3 holds with large slack on tested rectangles, disk and concentric annuli; an abstract spectrum satisfying Li--Yau, Yang and Kac fails shapes $5/2$, $19/7$, $3$, so those inequalities alone cannot give rungs above 2. \st{heuristic} planar concavity of $L(t)$ (proposed next lemma). A cut-and-reflect bracket fails at rank 4 on the disk.
+\item H9--H11. \st{cond} At the first violating topology (strict jump $\Gamma_h>\Gamma_{h-1}$): each hole pays the whole surplus and there are $O((1+\log(2/g))/g)$ holes, $g$ the relative jump, \GR{2026-12-15-first-topology-jump} (part~6); paths of quantified clearance, \GR{2026-12-15-first-topology-jump} (part~2); uniform observation of each filled hole in every fixed low band, \GR{2026-12-15-filling-and-interface-tests} (part~1), on any positive-area subset through twice the energy, \GR{2026-12-15-filling-and-interface-tests} (part~2); a strict jump is $\lesssim h^{-2/3}$ at a short cut, \GR{2026-12-15-first-topology-jump} (part~5); violating simple eigenfunctions converge to marked disk ground states, \GR{2026-12-15-filling-and-interface-tests} (part~5).
+\item \st{proved} Lipschitz active eigenfunctions via Airy stress: \GR{2026-12-15-conformal-instability} (part~3). Positive second-variation index $\le m(m+1)/2-1$: \GR{2026-12-15-conformal-instability} (part~1); near-infimum common density: \GR{2026-12-15-conformal-instability} (part~2). Crack selection: \GR{2026-12-15-first-topology-jump} (part~3). On large width-one annuli an area-preserving deformation lowers a whole cluster above $\pi^2$: \GR{2026-12-15-conformal-instability} (part~5). A smooth local minimizer at a simple eigenvalue is simply connected: \GR{2026-12-15-conformal-instability} (part~4). Cyclic-sector count reversals: \GR{2026-12-15-covers-and-cuts} (part~3).
+\item H2. \st{proved} Multiplicities obstruct iterated tangent contacts: \GR{2026-12-15-chamber-contacts} (part~2); a ring of touching copies beats replication at simple levels: \GR{2026-12-15-chamber-contacts} (part~3); exact counts on tree partitions, excess magnetic states on grids: \GR{2026-12-15-filling-and-interface-tests} (part~3); cuts of the lattice triple cover: \GR{2026-12-15-covers-and-cuts} (part~2).
+\item \st{CA} A connected triple cover of a perforated square violates scalar Dirichlet P\'olya (the base does not): \GR{2026-12-15-covers-and-cuts} (part~1); certified countermodel to a universal group bound: \GR{2026-12-15-covers-and-cuts} (part~4). \st{refuted} Coordinate/Bergman identities admit normal multiplicity two: \GR{2026-12-15-magnetic-variation} (part~4). \st{proved} Collar area: \GR{2026-12-15-covers-and-cuts} (parts~5, 6); logarithmic Lipschitz dependence on Aharonov--Bohm flux: \GR{2026-12-15-magnetic-variation} (parts~2, 3); magnetic (not ordinary) annulus counterexamples: \GR{2026-12-15-magnetic-variation} (part~1).
+\item Finite momentum. \st{refuted} quasiconvexity (three sites): \MA{2026-12-15-momentum-measures} (part~3); two-sided relaxation: \MA{2026-12-15-matrix-relaxations} (part~1). \st{proved} \MA{2026-12-15-momentum-measures} (parts~1, 4, 2), two adjacent spins with arbitrary multiplicities \MA{2026-12-15-covariant-counts} (part~2), strict P\'olya on the disk by a spherical limit \MA{2026-12-15-momentum-measures} (part~5).
+\item \st{proved} Boundary sign changes: \GR{2026-12-15-filling-and-interface-tests} (part~4); Fourier sampling density survives drilling: \GR{2026-12-15-sampling-and-tiles} (part~1); positive projector majorants cost a ratio $>1.13$: \GR{2026-12-15-sampling-and-tiles} (part~3); a Jordan tile satisfies P\'olya although its lower Weyl threshold beats every primitive recursive bound infinitely often: \GR{2026-12-15-sampling-and-tiles} (part~2).
+\item \st{supplied} Annular reserves $d_G(t^2)>t/10$ for $1-r\le1/400$ and $>t/250$ for $t\ge1000$; satellites of total radius $\le1/10$: \GR{2026-10-19-full-conjecture-stocktake}. Route screens: \GR{2026-10-19-five-route-selection}, \GR{2026-10-19-two-route-handoffs}, \GR{2026-10-19-dirichlet-frame-obstructions}. $\operatorname{Tr}(1+(H_D/E)^r)^{-q}<\frac{|D|E}{4\pi r}\mathrm B(\frac1r,q-\frac1r)$ for $r>1$, $\frac1r<q\le\frac1{r-1}$: \GR{2026-10-15-trace-filters-hodge}. Product modulation and bootstrap obstructions: \GR{2026-10-14-product-modulation-roadmap}, \GR{2026-12-15-product-bootstrap-tests} (parts~1, 2, 3, 4).
+\item \st{refuted mechanisms} Rank-uniform curvature barriers: \GR{2026-10-07-deformation-barrier}. \st{CA, audited} Rank 50 along $z+(a/3)z^3$, $0\le a\le1/3$ (subsumed by H13): \GR{2026-10-08-rank-sensitive-deformation}. Assessment: \GR{2026-10-12-proof-roadmap}. Planar domain $\times$ rectangle satisfies 4D P\'olya: \GR{2026-10-05-higher-dimensional-direction}. \st{supplied, unaudited} In $\mathbb R^b\times\mathbb R^{m+1}$, sets invariant under rotations of the second factor satisfy strict P\'olya once $m\ge m_0(b)$; violating indices satisfy $\liminf k^{1/d}/\sqrt d\ge0.42$: \GR{2026-12-11-high-dimensional-obstructions}.
+\item \st{audited} \GR{2026-12-16-landau-multiplier-obstruction}.
+A single holomorphic multiplier fails the simultaneous scalar
+comparison at the first Landau threshold on large squares.
+At $a=1/4$ and $L=2\sqrt\pi N$ two factors exactly reproduce
+the ordinary gradient and mass forms up to a common multiple.
+The complex lowering form and rank cost remain separate issues.
+\item \st{supplied, unaudited} Magnetic boundary index: strict Landau counts on simply connected domains, the sharp first-threshold count on every bounded open set with the field extended by zero, and the circular-hole index, \GR{2026-12-11-magnetic-boundary-index}; for every $d\ge2$ the zero-extended bound fails on concentric annuli with excess $\approx d/2$, \GR{2026-12-11-zero-flux-annular-resonance}. Fourth-order contact test at the replicated rank, rigidity for winding $\pm1$, and strict improvement over disk angular pairs of order $\ell\ge2$: \GR{2026-12-11-fourth-order-contact-test} (continues H2).
+\item Notes. 05--07 \st{proved; cond} packing, first-failure localization, near-disk stability: \GR{2026-09-11-note-05-07-geometric-reductions}. 08 \st{open} Robin flow area budget: \GR{2026-08-09-note-08-impedance-robin-flow}. 09 \st{open}: \GR{2026-09-08-note-09-advanced-analytic-routes}. 11 \st{gap} shadow to body: \GR{2026-09-10-note-11-beurling-hankel-grunsky-attempt}. 14, 15, 19 \st{refuted} spin-two route: \GR{2026-09-10-note-14-spin-two-berger-shaw-attempt}, \GR{2026-09-08-note-15-spin-two-scalar-obstructions}, \GR{2026-09-08-note-19-spin-two-nonhyponormality}. 22 \st{refuted} reflection comparison (square): \GR{2026-09-04-note-22-reflection-model-attempt}. 25 \st{proved} stepped polygons, pooled width: \GR{2026-09-11-note-25-stepped-domains-and-interface-obstruction}. 26 \st{proved} relaxed-model obstructions: \GR{2026-09-11-note-26-holomorphic-and-projection-obstructions}.
+\end{entries}
+
+\section{Toward 99\% planar Dirichlet P\'olya (\texttt{almost-polya/})}
+\begin{entries}
+\item \st{supplied, bounded intake checks} The
+\AP{2026-11-28-side-128-localization-return} states the three steps to
+$\Gamma\le1.009862375$ and gives the exact local rank $1262$, raw-cut and
+separate-interface obstructions, a smooth reduction and a geometric
+trace balance.
+The \AP{2026-11-28-four-hole-geometry-return} gives a finite-list
+replacement with an unspecified disk cap, a finite positive matrix and
+an exact Bloch-averaged relative index. The
+\AP{2026-11-28-four-hole-trace-return} gives the inclusive index
+identity, elimination of disk interiors, a smaller-hole comparison and
+a one-sided trace tail. Its two matrix margins near a double square
+pole were numerical. The general localization, geometric replacement
+and uniform joint inertia steps remain open.
+\item \st{CA, audited} \AP{2026-12-15-two-pole-certificate} removes
+the doublet before inversion and gives $N_V(1.00205)\le274$ for the
+four specified disks throughout $|\epsilon|\le10^{-8}$ including the
+pole. The trace index is at least 26 for positive $\epsilon$ and
+28 for negative $\epsilon$. The separate geometric bound in
+\CH{2026-12-15-lattice-interstices} concerns the exterior count
+and does not certify a truncated trace index.
+\item \AP{2026-11-28-hard-period-eight-handoff} states the period-eight
+test. The partial results and obstructions below give its present limits.
+\item \st{CA, replayed} \AP{2026-11-28-four-wave-periodic-bound} proves
+the factor \(1.003\) for the inclusive twist-averaged capped count on
+every measurable period-four cell at energy one. For the hard count,
+\CH{2026-12-15-bragg-counts} (part~1) already gives factor one.
+\st{proved} \AP{2026-12-15-localization-and-mesh-errors} (part~1) identifies
+same-energy localization at unbounded periods with sharp planar P\'olya.
+\st{refuted} \AP{2026-12-15-localization-and-mesh-errors} (part~3) rules
+out every uniform quadratic coefficient for optimized dyadic mesh gains.
+\st{conditional; CA obstruction} \AP{2026-11-28-twelve-period-doublings}
+gives a twelve-level shifted-energy target; a disk excludes the original
+cap in the period-eight test.
+\item \st{refuted, CA} \AP{2026-12-15-signed-count-tests} (part~1)
+refutes the fixed-\(\Lambda=4\) period-eight signed comparison at
+\(1.0031\) and \(1.0032\). The pixel example has material fraction
+\(329/576\) and mean negative index at most \(282389/131072\).
+The disk has material fraction \(117/200\), mean positive index
+at least \(196285/65536\), and exactly one hard mode at every twist.
+The hard period-eight bound and the signed graph-window conjecture
+remain open.
+\item \st{CA, replayed; analytic reductions independently reviewed}
+\AP{2026-11-28-hard-period-eight-partial-results} proves the sharp
+hard bound at \(E=0.9999\) through material fraction \(123/250\).
+The pole-free \(25\)-mode derivative comparison bounds both
+fixed-cap benchmark counts by one at every twist.
+The variational excess converges with increasing cutoff, and any
+strict violation has a finite dyadic pixel witness with energy slack.
+The remaining unrestricted interval is \(123/250<a<241/250\).
+\item \st{CA, replayed; analytic reductions independently reviewed}
+\AP{2026-12-15-signed-count-tests} (part~3) certifies loss at least
+\(1853\) from low-band Fourier energy at most \(1.6\cdot10^{-6}\)
+and at least \(2685\) for an admissible band-limited strip-density
+family. A \(1621\)-loss abstract Gram countermodel shows the limits
+of diagonal and spectral constraints alone. The uniform signed
+window for all admissible placements remains open.
+\item \st{proved, independently reviewed; certificates replayed}
+\AP{2026-12-15-weighted-cell-estimates} (part~1) completes the weighted
+Faber--Krahn bound for all real fields on the \(23\,000\)-square.
+Localization and a certified boundary Schur complement cover every
+placement. Nodal splitting gives the cost through two modes per
+component. The first open component count is three.
+\item \st{supplied; radial and strip arithmetic replayed}
+\AP{2026-12-15-weighted-cell-estimates} (part~3) gives the quantitative
+interior mass bound at the original cutoff.
+\AP{2026-12-15-weighted-cell-estimates} (part~2) gives the raised-cutoff
+estimate and the reduction to boundary resolvents of dimension at most 37.
+The finite cell test is in \AP{2026-11-24-cell-fractions-and-neumann-cuts}.
+\AP{2026-12-15-localization-and-mesh-errors} (part~2) treats rectangles, one-mode domains,
+and single-cut crossings, and states the open general rank estimate.
+\AP{2026-12-15-signed-count-tests} (part~4) gives the generalized
+eigenvalue formula and clears five billion holes confined to one outer
+strip of width $100\,000$. Arbitrary placement remains open.
+\item \st{proved, independently reviewed}
+\AP{2026-11-27-finite-test-in-fixed-dimension} brackets the sharp
+volume-normalized Dirichlet constant at every positive tolerance in
+each fixed dimension and returns a rational polyhedral witness.
+The finite minimum at one percent remains unevaluated.
+\item \st{proved, independently audited}
+\AP{2026-11-24-perimeter-bounded-polya-test}: single rational threshold
+and short-boundary search in time
+$2^{O(\varepsilon^{-7/2}\log^3(1/\varepsilon))}$ for the
+$(1-\varepsilon)$ certify-or-counterexample test. Also
+$|g(t)-\Gamma|=O(t^{2/5})$ for the ordinary lattice. Inverting the box
+size gives an $O((\log M/M)^{4/9})$ error for the best conforming
+score on a prescribed box. No one-percent run.
+\item \AP{2026-11-24-regular-witness-lattice-test} gives two finite
+perimeter-constrained mask tests for the one-percent bound.
+\AP{2026-12-15-mask-certificates} collects cluster and dispersion
+bounds (part~1), pinned blocks (part~2), full-square local tests
+(part~3) and a spectral cutoff for the moment test (part~4).
+\item \st{proved; exact finite checks}
+\AP{2026-11-24-fixed-threshold-mask-pruning}: interlacing certifies
+whole mask families at a fixed graph threshold, with an exact
+perimeter-cap extension. Centered Ferrers masks suffice on rectangles
+with one or two occupied modes, also under a feasible cap. The exact square check with three
+levels misses the unrestricted optimum if restricted to those shapes.
+\item \st{supplied} Direct $O(M^{-1/8})$ prescribed-box approximation and
+exact complementary Bloch Green inertia with threshold nullity:
+\AP{2026-11-24-finite-masks-and-lattice-edge}. The earlier finite-test
+argument also implies the box exponent. The perimeter test improves
+the wired-forest rate $O(t^{1/4})$ using heat leakage.
+\AP{2026-11-24-discrete-reductions} contains the regular Schur formula
+and the annular holonomy obstructions. The uniform sharp Green
+estimate remains open.
+\item \st{proved} For every $\eta>0$ a terminating procedure returns rational $L$, a rational polygon $P$ and $j$ with $L\le\inf_{\Omega,j}|\Omega|\lambda_j/j\le|P|\lambda_j(P)/j<L+\eta$; not run: \AP{2026-11-17-finite-polya-test}.
+\end{entries}
+
+\section{Other finite tests (\texttt{finite-tests/})}
+\begin{entries}
+\item \st{supplied} Rational $0<d<1/2$, $q=d/(5-2d)$: a deficit $\le1-d$ yields a round-hole family member with ratio $<1-q^2/2$; $<2^{210000d^{-5}}$ domains, ranks $<50d^{-3}$; polygon variants $2^{2^{36}d^{-6}}$, $2^{2^{57}d^{-8}}$; nothing enumerated: \FT{2026-10-19-finite-epsilon-check}.
+\item \st{supplied; open} 0.99 programs: \FT{2026-10-20-polya-099-program}, \FT{2026-10-20-polya-099-reduction}; open bound $N_{\rm ret}\le Q+P_I+3C/400$ would give $258557/256000<100/99$: \FT{2026-12-15-trace-and-filter-tests} (part~3); a local dual bound $775/768$ would give 0.99 P\'olya, none found: \FT{2026-10-20-shifted-trace-certificate}, \FT{2026-12-15-trace-and-filter-tests} (part~1); area trace: \FT{2026-12-15-trace-and-filter-tests} (part~2). \st{refuted} scalar filter relaxation (optimum $41019/25000$): \FT{2026-12-15-trace-and-filter-tests} (part~4).
+\item \st{finite reduction; numerical tests; open} \FT{2026-12-16-collective-hole-counts}.
+A bordered matrix bounds the count loss for each subset of holes
+in a finite model. The uniform maximization remains open. The
+five-point tests give no continuum certificate.
+\end{entries}
+
+\section{Counterexample searches (\texttt{counterexample-searches/})}
+For the exhaustive square family, its area threshold and the
+difference between host and material multiplicity, see H32.
+\begin{entries}
+\item \st{audited with simply connected input}
+\CS{2026-12-16-resonant-grid-masks}. In H32, if every perforation
+reaches the exterior through selected cells meeting at sides or
+corners, the physical count at one is strictly below the area
+budget. The proof gives a quantitative allowance for detached cores.
+Any single square block, even detached, is covered separately
+using H30. Its three checks were replayed.
+\item \st{CA, audited with H29 as input}
+\CS{2026-12-15-cubic-mask-lift} excludes a surplus on every finite
+affine mask of its triangulation at $T=h^2E\ge41/25$, using consistent
+mass and the full area of incident triangles. It records exact
+interaction tests of both signs. Smaller $T$ remains open.
+For the independent all-rank square-frame result see H30.
+\st{num} The high-rank searches in \CS{2026-12-16-collective-masks}
+give no continuum exclusion.
+\item \st{CA} \CS{2026-12-16-degenerate-square-holes} covers four
+equal axis-parallel holes at quarter centers for every admissible size,
+throughout $|E/\pi^2-M|\le0.001$ for the 17 unit-square levels of
+multiplicity at least six with $M\le1700$.
+\CS{2026-12-16-collective-bands} treats every nonempty subset of
+a $4\times4$ unit-cell grid with $k$ prescribed cores of side $1/40$.
+The mean loss exceeds $0.23k$ when $|E/(4\pi^2)-65|\le1/128$.
+The sharp conclusion assumes total removed area at most $k/900$,
+with identical motifs for the rectangular-array corollary.
+\item \st{CA} \CS{2026-12-16-resonant-rings} certifies the 36-hole
+ring window and a saving of at least 119 states relative to adding
+the separate losses in a two-ring example.
+\st{proved} In a nearly tangent family an entire outer ring costs
+zero additional states, even though its isolated loss can grow
+linearly with radius. The joint deficit remains positive.
+\item \st{proved} \CS{2026-12-16-spiral-holes} gives equal losses for
+every nonempty subgroup of a fixed number of congruent spiral holes.
+Only the full group improves the host deficit, by an unbounded
+amount. A separate square attachment can impose exact multiplicity.
+\st{cond} A strict violation would imply one with prescribed
+multiplicity $m\ge2$ and arbitrarily small congruent convex holes
+on a square lattice, where every nonempty filling destroys the surplus.
+The construction requires an initial violation.
+\item \st{num} No counterexample. Conformal $m=72$, $k=22500$: counts 22326--22334 (\st{supplied}, no companions): \CS{2026-10-06-counterexample-investigations}. Three-stage synthesis (thin grid exclusion $0<w\le1/11$): \CS{2026-09-11-counterexample-synthesis}. Historical one-hole sampling, best ratio $0.988995762840$: \CS{2026-09-08-one-hole-reconstruction}. Its fixed-window exclusion is in the roundtrip sources below. Mechanisms: \CS{2026-09-10-creative-counterexample-ingredients}.
+\item \st{CA} Exact exclusion for $m\ge24$, nonnegative amplitudes with sum $<1$, ranks 1--139: \CS{2026-09-10-two-frequency-conformal}; exact rank-83 exclusion, Note 29: \CS{2026-09-11-note-29-conformal-polynomial-counterexample-search}. All univalent images are now covered by H13.
+\item Note 10 (rational certificate, plan unexecuted): \CS{2026-09-08-note-10-counterexample-search-plan}. Notes 17, 18 \st{cond}: \CS{2026-09-10-note-17-periodic-bloch-counterexample-attempt}, \CS{2026-09-08-note-18-rank-complete-near-contact-attempt}. Note 28 \st{proved; num} criteria and restricted obstruction: \CS{2026-09-11-note-28-periodic-hexagonal-room-search}.
+\end{entries}
+
+\section{September investigations (\texttt{early-investigations/})}
+\begin{entries}
+\item \st{CA} Two-rectangle family: P\'olya for $0\le E\le100000\pi^2$, restricted theorems R1--R6; G1 \st{open}: \EI{2026-09-08-two-rectangle-gluing}. \st{proved, ext input} $\liminf A\lambda_m/m\ge\pi j_{0,1}^2$ as $\lambda_1/\lambda_m\to1$: \EI{2026-09-10-creative-endpoint}. Mean-flat regime (written, external inputs): \EI{2026-09-11-gap-closure}; three-rectangle theorem through $10\pi^2$: \EI{2026-09-11-endpoint-continuation}; formal target and 129 core Lean theorems (\href{../../lean/README.md}{lean/README.md}): \EI{2026-09-11-full-proof}, \EI{2026-09-11-new-mechanisms}, \EI{2026-09-11-formal-closure}.
+\item \st{supplied} Rank-530 area-bridge simplification (square plus 106 disks) and moving-spectrum infinite tail for $0<\varepsilon\le10^{-40}$ (exact arithmetic replayed, not the infinite proof): \EI{2026-09-13-infinite-tail-repair}. Density-profile reports, $O(\delta^{1/6})$ mean-flat area error: \EI{2026-09-13-density-profile-continuations}. Symplectic and channel obstructions (Report 2 \S\S2--4 audited in cycle 017): \EI{2026-09-15-symplectic-channel}.
+\item Retired campaign, cycles 001--026 with retained arguments and audit conclusions (e.g.\ 007: punctured squares refute inradius-uniform strictness): \EI{2026-09-19-unattended-campaign}. Historical reports 23, 27, 31: \EI{2026-09-04-reports-23-27-31}.
+\end{entries}
+
+\section{Matrix area and normal compressions}\label{sec:matrix-area}
+\begin{entries}
+\item \st{proved, audited} \MA{2026-12-15-joint-disk-loss} uses pair
+correlations to prove the matrix area bound for momentum sites at
+separation $\ge(113/56)\sqrt E$. Equality requires mutually orthogonal
+projections. The larger threshold below concerns estimates for each
+disk separately.
+\item \MA{2026-11-27-unit-disk-eigenvalue-handoff} states the
+prescribed-rank problem. \MA{2026-11-27-polynomial-oscillator-supports}
+transfers scalar trial functions to the oscillator formulation.
+\item \MA{2026-11-24-matrix-area-and-periodic-obstacles} owns the finite-matrix
+reduction to P\'olya, the high-energy area identity, the $m=2$ proof,
+the codimension-one loss formula and the two auxiliary countermodels.
+\st{supplied} \MA{2026-11-24-matrix-area-conjecture} gives the converse
+realization of arbitrary finite matrix weights by momentum packets and
+the exact cyclic-compression annulus example.
+\st{proved} \MA{2026-12-15-finite-matrix-templates} (part~1) gives the
+equivalent doubled dyadic grid test and amplification of any strict
+matrix excess. The general inequality is \st{open}. The
+\href{../matrix-area/README.md}{topic guide} links its earlier special
+cases, obstructions and certificates.
+\item \st{supplied} \MA{2026-11-24-matrix-area-research-note} gives fixed-rank
+attainment, a threshold dual system and an oscillator formulation.
+\MA{2026-11-24-matrix-area-deficit} derives a signed curvature decomposition
+and a rank-two collinear pointwise obstruction. The global compensation
+estimate is \st{open} for genuine compressions. The two-sided relaxation
+at constant one is \st{refuted} by \MA{2026-12-15-matrix-relaxations} (part~1).
+\item \st{proved, independently audited} \MA{2026-11-27-matrix-area-strict-improvement}
+gives a dimension-independent constant \(C<3/2\) under the two moment
+inequalities and a unit-disk coefficient \(1/C>2/3\). The gap is
+nonquantitative. The optimal relaxed constant is therefore in \((1,3/2)\).
+\item \st{proved} \MA{2026-11-27-unit-disk-compression} gives the equivalent
+closed-disk maximum, prescribed-rank amplification and single-copy real
+lattice test. \MA{2026-12-15-disk-subspaces} (part~1) proves the sharp disk
+bound at $k/m>1/9$; \MA{2026-12-15-disk-subspaces} (part~2)
+treats thin codimension and near-projective weights.
+\MA{2026-12-15-small-matrix-tests} (part~4) owns the
+scalar tail bounds, interior compactness and one-pair imbalance test.
+\MA{2026-12-15-matrix-relaxations} (part~3) refutes the slice estimate
+with site-dependent energies. The common-energy matrix conjecture is open.
+\MA{2026-12-15-small-matrix-tests} (part~3) certifies paired omitted weights
+and completes the skew-symmetric, real-second-moment subclass of
+\MA{2026-12-15-small-matrix-tests} (part~2). The general five-site flag bound is open.
+\item \st{supplied} \MA{2026-12-04-matrix-volume-conjecture} gives the
+transfer in arbitrary spatial dimension, a four-dimensional variance formula
+under the common-point hypothesis, and a radial-root expression for the
+planar deficit. Its opening note matches the proposed two-moment bound
+to the magnetic counterexample above. For a scalar second moment,
+unitary dilation gives a circle-supported pencil covered by
+\MA{2026-11-19-cyclic-momentum-inertia}. The supplied arc-count identity
+then gives the corresponding rounding bound for defect-one contractions.
+\item \st{supplied, unaudited} \MA{2026-12-11-cyclic-and-separated-sites} gives a
+computer-free proof of the circle theorem (replacing the integer certificate in
+\MA{2026-11-19-cyclic-momentum-inertia}, which remains the audited evidence) and
+the separation threshold $D_*\sqrt E$, $D_*\simeq2.04208$, improving
+$\sqrt{2+\sqrt5}$; a centred hexagon shows $D_*$ is optimal for per-disk loss bounds.
+\MA{2026-12-11-complementary-compressions} gives the common-centre operator
+identity $\pi(H-D)$, a three-site refutation of entrywise bounds and the
+simplex-face form of the hyperplane case (uniform weights proved for four labels).
+\MA{2026-12-11-oscillator-monodromy} shows exterior monodromy of the polynomial
+Fock oscillator has extra fixed vectors, so monodromy counting alone cannot give
+the large-degree bound.
+\end{entries}
+
+\section{November handoffs and their results}
+The dates identify the original questions. Consult
+\href{../frontier/active-questions.tex}{active questions} for current work.
+\subsection*{28 November}
+\GR{2026-11-24-unrestricted-route-tests} contains the fixed-frequency
+scattering converse, the conditional finite-dimensional index reduction
+and the true-support block-move test.
+\begin{entries}
+\item \href{../circular-holes/2026-11-28-collective-scattering-handoff.tex}{Collective scattering}
+(\href{../circular-holes/README.md\#collective-scattering}{sources}).
+\CH{2026-12-15-lattice-interstices} treats the specified repeated motif.
+The general signed phase bound remains open.
+The phase-deficit promotion is in \CS{2026-09-11-counterexample-synthesis}.
+The collective determinant and disk-phase comparison are in
+\CH{2026-10-25-collective-phase-and-variational-advances}.
+\item \href{../almost-polya/2026-11-28-square-inertia-handoff.tex}{Joint inertia in a side-128 square}
+(\href{../almost-polya/README.md\#square-inertia}{sources}).
+The three November returns give the local and trace reductions.
+\AP{2026-12-15-two-pole-certificate} answers both near-pole tests.
+Independent changes in centers and radii are outside this certificate.
+\item \href{../counterexample-searches/2026-11-28-block-move-search-handoff.tex}{Unrestricted block moves}
+(\href{../counterexample-searches/README.md\#block-moves}{sources}).
+\CS{2026-12-15-cubic-mask-lift} and \CS{2026-12-16-collective-masks}
+give the later mask tests and exchanges.
+\AP{2026-11-17-finite-polya-test} gives the polygonal witness reduction.
+The \href{../general-routes/2026-11-24-unrestricted-route-tests/grid_masks.py}
+{small-grid enumerator} supplies the floating-point diagnostic.
+\AP{2026-11-24-finite-masks-and-lattice-edge} records the block-move
+extension and the distinct sharp lattice-edge problem.
+\end{entries}
+
+\subsection*{Previous assignments of 24 November}
+\begin{entries}
+\item \textbf{Optimizer instability.} The common-space reduction and finite signed
+Gram test are in \GR{2026-11-24-unrestricted-route-tests}. See
+\GR{2026-12-15-first-topology-jump} (part~1),
+\GR{2026-12-15-conformal-instability} (part~1) and
+\GR{2026-12-15-conformal-instability} (part~3) for the analytic inputs.
+\st{supplied} \GR{2026-11-24-optimizer-instability} records the mixed
+curvature Robin index reduction, the rank-deficient case, an inclusive
+gluing identity, and the momentum-holonomy and weak Schatten formulations.
+\item \textbf{Collective inertia for periodic scalar obstacles}.
+The square-corner bound and inclusive finite matrix are in
+\CH{2026-12-15-bragg-counts} (part~1) and
+\CH{2026-12-15-screened-charge-tests} (part~2).
+\CH{2026-11-24-triangular-hole-resolvent-certificate} and
+\CH{2026-11-24-dyadic-resolvent-inertia} own the replayed fixed-window
+exclusion, signed resolvent formula and dyadic limit. The Fourier-moment
+hierarchy, its relaxed limit, and first-cutoff obstruction are in
+\MA{2026-11-24-matrix-area-and-periodic-obstacles}. The benchmark
+$h=1/4,E=17\pi$ remains open.
+\item For the counting area of finite normal compressions, see
+Section~\ref{sec:matrix-area}.
+\item \textbf{Wavelength-scale Bergman recovery}.
+\AD{2026-11-24-polynomial-recovery-obstruction} owns the annular obstruction,
+dilution, pole Gram certificate, winding and four-wave repairs.
+\AD{2026-11-24-sign-line-and-scalar-tail} owns the sign-line evidence and
+the prior strip result. The uniform surplus-sensitive estimate remains open.
+\end{entries}
+\end{document}

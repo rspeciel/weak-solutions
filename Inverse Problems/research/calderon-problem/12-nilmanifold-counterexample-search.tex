@@ -1,0 +1,775 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[left=1in,right=1in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pa}{\partial}
+\newcommand{\La}{\Lambda}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\spanop}{span}
+\DeclareMathOperator{\Vol}{Vol}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{target}[proposition]{Search target}
+\newtheorem{checkpoint}[proposition]{Checkpoint}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{obstruction}[proposition]{Obstruction}
+\title{12. A Counterexample Search on a\\Punctured Heisenberg Nilmanifold}
+\author{}
+\date{September 15, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We seek a nonzero smooth
+real potential with exactly the same full zero-frequency
+Dirichlet-to-Neumann map as the zero potential on one fixed background.
+The background is a compact standard Heisenberg nilmanifold with a
+fixed small coordinate ball removed. It has no local limiting Carleman
+weights, while its closed-manifold spectral decomposition remains
+explicit. The quotient prevents a harmonic-polynomial argument on the
+universal cover from immediately settling the linearized problem.
+We specify the exact target, prove the conversion to a nongauge
+conformal metric counterexample in the coercive class, and give
+harmonic-product, Green-kernel, and nonlinear compatibility equations.
+We also prove a local-support obstruction and record the distinctions
+needed to prevent a formal series, finite-mode match, or numerical
+near-kernel from being mistaken for a counterexample.
+No invisible potential or nonzero linearized kernel is known from
+this investigation. The choice of background is a research proposal,
+not evidence that uniqueness fails.
+\end{abstract}
+\tableofcontents
+
+\section{The full-data problem}
+
+All functions are real unless complexification is explicitly used.
+We use $\Delta_g=\operatorname{div}_g\nabla_g$, outward unit normals,
+and the fixed pointwise boundary identification. Put
+\[
+ L_q=-\Delta_g+q,\qquad
+ \La_{g,q}f=\pa_{\nu_g}u_f^q|_{\pa M},\qquad
+ L_qu_f^q=0,\quad u_f^q|_{\pa M}=f.
+\]
+The notation $\La_g$ denotes the geometric Laplace DN map and agrees
+with $\La_{g,0}$. Pairings on the boundary use $dS_g$.
+
+\begin{target}[Primary endpoint]\label{target:main}
+On the fixed $(M,g)$ of Section~\ref{sec:geometry}, find
+\begin{equation}\label{eq:target}
+ q\in C_c^\infty(M^\circ;\R),\qquad q\not\equiv0,\qquad
+ \lambda_1(L_{q,D})>0,\qquad \La_{g,q}=\La_{g,0}.
+\end{equation}
+The last equality is equality of bounded operators
+$H^{1/2}(\pa M)\to H^{-1/2}(\pa M)$.
+\end{target}
+
+Coercivity is an explicit restriction on the potential search, stronger
+than invertibility. It is natural for the conformal problem: every
+potential obtained from a positive factor as below is coercive.
+An invisible potential without a positive factor would not by itself
+give a conformal counterexample.
+
+Compact interior support is also a sufficient search restriction.
+General smooth boundary determination does not turn agreement of
+all boundary jets into agreement on an open collar. Thus an
+example satisfying \eqref{eq:target} would disprove general conformal
+uniqueness, but ruling out this target would not by itself prove
+uniqueness for factors that are merely flat at the boundary.
+
+There is one boundary component, and all its Dirichlet inputs and
+Neumann outputs are available. There is no inaccessible auxiliary
+boundary, no varying frequency, and no additional interior
+measurements. The background and the removed ball remain fixed.
+Equality of Steklov spectra, unitary conjugacy of DN operators,
+agreement on finitely many inputs, and arbitrarily small DN error
+are weaker statements than \eqref{eq:target}.
+
+Notes~04, 05 and~10 give the general reductions used below.  The
+linearized completeness question and the nonlinear search on this
+particular quotient are both open.  Preprint statements cited for
+comparison have not been independently verified here.
+
+\section{The fixed geometry}
+\label{sec:geometry}
+
+Let $H=\R^3$ have multiplication
+\[
+ (x,y,z)(x',y',z')
+   =(x+x',\,y+y',\,z+z'+xy').
+\]
+The integer triples form a cocompact lattice $\Gamma$. On the left
+quotient $N=\Gamma\backslash H$, the deck identifications are generated by
+\begin{equation}\label{eq:deck}
+ (x,y,z)\sim(x+1,y,z+y),\quad
+ (x,y,z)\sim(x,y+1,z),\quad
+ (x,y,z)\sim(x,y,z+1).
+\end{equation}
+The left-invariant metric
+\begin{equation}\label{eq:metric}
+ \boxed{g=dx^2+dy^2+(dz-x\,dy)^2}
+\end{equation}
+is invariant under \eqref{eq:deck}. Write $\pi:H\to N$ for the
+quotient map. If $B_r^E$ is the open Euclidean coordinate ball
+centered at $(0,0,0)$, set
+\begin{equation}\label{eq:manifold}
+ \varepsilon=\frac1{10},\qquad
+ U=\pi(B_\varepsilon^E),\qquad
+ \boxed{M=N\setminus U.}
+\end{equation}
+The closure of $B_{1/5}^E$ embeds under $\pi$: two points in it
+related by a deck transformation must have zero integer shifts
+successively in $x,y,z$. Thus $M$ is smooth, compact, connected,
+and has boundary diffeomorphic to $S^2$.
+
+The orthonormal frame and Laplacian on the cover are
+\begin{align}
+ X&=\pa_x,\qquad Y=\pa_y+x\pa_z,\qquad Z=\pa_z,\qquad [X,Y]=Z,\\
+ \Delta_g&=X^2+Y^2+Z^2
+   =\pa_x^2+\pa_y^2+2x\pa_y\pa_z+(1+x^2)\pa_z^2.
+ \label{eq:laplacian}
+\end{align}
+The volume density is $dx\,dy\,dz$ and $\Vol(N,g)=1$.
+The sectional curvatures of the frame planes are
+$-3/4,1/4,1/4$, respectively, so the scalar curvature is
+\begin{equation}\label{eq:scalar}
+ R_g=-\frac12.
+\end{equation}
+These formulas also follow directly from the Koszul formula and
+$[X,Y]=Z$. The standard Nil curvature computation is given in
+\cite[Section 5.3]{AFGR}.
+
+For an initial support restriction one may use
+\[
+ K_r=N\setminus\pi(B_r^E),\qquad r=\frac15.
+\]
+Requiring $\supp q\subset K_{1/5}$ is a sufficient subclass to search,
+not part of Target~\ref{target:main}. If necessary, allow
+$\varepsilon<r<1/5$. Every compactly supported $q$ in the target
+vanishes on some such collar.
+
+\section{Why this background, and what known results do not say}
+\label{sec:literature}
+
+\paragraph{A verified obstruction to CTA geometry.}
+A conformally transversally anisotropic (CTA) metric is conformal to
+a metric induced from a product $(\R\times M_0,dt^2+g_0)$.
+Such geometry supplies a local limiting Carleman weight.
+For \eqref{eq:metric}, the Cotton--York tensor is nonsingular
+everywhere. The necessary Cotton--York condition in
+\cite[Theorem 1.6 and Corollary 1.7]{AFGR} therefore fails;
+\cite[Theorem 5.3]{AFGR} explicitly treats Nil. Thus this background
+is not CTA even locally.
+
+Classical potential uniqueness on admissible manifolds and its
+extensions to CTA geometry use additional hypotheses, such as an
+appropriate injective transversal ray transform
+\cite{DKSU,DKLS}. It would be inaccurate to say that every potential
+problem on every CTA manifold is settled. A particularly relevant
+result is \cite[Theorems 1--2]{CFO}: on a transversally anisotropic
+background of dimension $n\geq3$ with nontrapping transversal,
+the conformal comparison with the background is rigid, and sufficiently
+small invisible real potentials relative to zero are excluded.
+Its product-geometry hypothesis fails here.
+
+\paragraph{Non-CTA alone is not a counterexample mechanism.}
+There are non-CTA geometries with harmonic-product completeness.
+For example, the holomorphically separable K\"ahler result in
+\cite[Theorem 1.3]{LSStone} exploits complex geometry.
+The present real three-dimensional manifold is outside that class.
+More significantly, Section~\ref{sec:polynomials} proves product
+completeness on bounded domains of the \emph{same Nil universal cover}.
+It is the quotient, not merely the curvature obstruction, that
+creates a new question here.
+
+\paragraph{Analytic background versus analytic unknown.}
+The fixed metric and coordinate-sphere boundary are real analytic.
+This does not make an arbitrary smooth $q$, or the metric $w^4g$
+constructed from it, real analytic. The analytic metric recovery
+results require analyticity of the unknown metrics as well;
+see \cite[Sections 3--4]{LLS}.
+The related analytic-operator result \cite[Theorem 6.5]{LLS}
+uses interior source-to-solution data and assumes all operator
+coefficients analytic; it is not a smooth-potential DN theorem.
+A nonzero smooth function vanishing on an open collar cannot be
+globally real analytic on this connected manifold.
+
+Recent quasianalytic results also have hypotheses on the unknowns.
+The preprint \cite[Theorem 1.1]{CJLT} assumes a specified
+quasianalytic Denjoy--Carleman class; its smooth model results impose
+global cylindrical or ordering structure. These are not consequences
+of choosing the present analytic background. The statements, rather
+than their complete proofs, are the input to this scope comparison.
+Do not assume that a smooth flat cutoff belongs to a quasianalytic class.
+
+\paragraph{Nearby nonuniqueness results change the problem.}
+The preprint \cite[Theorems 1.1 and 1.5]{DEHKN} constructs
+nonuniqueness by varying metrics with a prescribed nonconstant
+potential, or conductivities at nonzero frequency. It does not
+provide \eqref{eq:target} with fixed $g$ and zero reference potential.
+Partial-data examples and singular cloaking constructions likewise
+do not supply the present full-data, smooth uniformly elliptic target.
+Isospectral constructions must be checked at the operator level,
+including the boundary identification.
+
+\paragraph{The actual opening.}
+The quotient eliminates the global coordinate polynomials used on
+the cover, yet retains explicit closed-manifold spectral tools
+\cite[Section 2.1]{AT}. This makes the global moment equations
+concrete. No applicable result identified in the cited sources
+settles \eqref{eq:target} or its harmonic-product kernel on this
+punctured quotient. This is a bounded literature assessment, not
+a proof of novelty or of nonuniqueness. The general two-product
+questions are formulated in \cite[Questions 1.1--1.2]{LSStone}.
+
+\section{Exact conversion to the conformal problem}
+\label{sec:conversion}
+
+\begin{proposition}[A coercive invisible potential suffices]
+\label{prop:conversion}
+If $q$ satisfies Target~\ref{target:main}, the solution
+\[
+ L_qw=0,\qquad w|_{\pa M}=1
+\]
+is positive, equals $1$ in an open boundary collar, and is nonconstant.
+The metric $\widehat g=w^4g$ is smooth and uniformly positive and satisfies
+$\La_{\widehat g}=\La_g$.
+\end{proposition}
+\begin{proof}
+Coercivity gives the unique solution. Testing with its negative part
+gives $w\geq0$; the strong maximum principle, or the local Harnack
+inequality for nonnegative solutions, gives $w>0$.
+DN equality implies
+$\pa_{\nu_g}w=\La_{g,q}1=\La_{g,0}1=0$.
+Since $q$ vanishes in a collar, $w-1$ is harmonic there with zero
+Dirichlet and Neumann data. Boundary unique continuation gives
+$w=1$ in a collar. This can also be seen by extending $w-1$ by
+zero across the boundary and applying interior unique continuation.
+
+Since $q=w^{-1}\Delta_gw$, the conformal DN identity of Note~04
+in dimension three gives $\La_{w^4g}=\La_{g,q}=\La_g$.  If $w$ were constant, its boundary
+value would make $q=0$. Compactness and positivity give uniform
+ellipticity for the resulting fixed metric.
+\end{proof}
+
+\begin{proposition}[The conformal pair is automatically nongauge]
+\label{prop:nongauge}
+If $w>0$, $w|_{\pa M}=1$, and $w\not\equiv1$, there is no
+diffeomorphism $F:M\to M$ with $F^*g=w^4g$.
+In particular, no boundary-fixing diffeomorphism identifies the
+metrics in Proposition~\ref{prop:conversion}.
+\end{proposition}
+\begin{proof}
+Such a diffeomorphism would give $R_{w^4g}=R_g\circ F=-1/2$.
+The three-dimensional scalar-curvature transformation law and
+\eqref{eq:scalar} yield
+\[
+ w^{-5}\left(-8\Delta_gw-\frac12w\right)=-\frac12,
+ \qquad 16\Delta_gw=w^5-w.
+\]
+An interior maximum greater than $1$ contradicts this equation,
+as does an interior minimum less than $1$. Since the boundary
+value is $1$, necessarily $w=1$.
+\end{proof}
+
+Thus, on this particular background, a construction satisfying
+\eqref{eq:target} completes the nongauge conformal counterexample
+without a further volume or symmetry calculation.
+
+\subsection{A parameterization that builds in positivity}
+
+One can instead choose $\rho\in C_c^\infty(M^\circ;\R)$ and set
+\begin{equation}\label{eq:rho}
+ w=e^\rho,\qquad q_\rho=\Delta_g\rho+|d\rho|_g^2.
+\end{equation}
+The ground-state identity of Note~10 gives coercivity on $H^1_0(M)$.
+No smallness assumption on $\rho$ is needed. Nonzero $\rho$ gives
+nonzero $q_\rho$, since $q_\rho=0$ would make $w$ harmonic with
+boundary value $1$. This parameterization enforces the conformal
+admissibility conditions, but does \emph{not} enforce DN equality.
+In particular, $L_{q_\rho}w=0$ and $w=1$ in a collar already give
+$\La_{g,q_\rho}1=0$. Self-adjointness then gives the entire constant
+row and column of the DN difference. Those entries are therefore automatic in this parameterization.
+
+\section{Exact nonlinear equations and immediate obstructions}
+\label{sec:nonlinear}
+
+Let $P f=u_f$ be the background harmonic extension, and let
+$R_q=L_{q,D}^{-1}$ for a coercive potential. The solution identity
+$u_f^q=u_f-R_q(qu_f)$ and the Alessandrini identity give
+\begin{equation}\label{eq:exact}
+ \ip{(\La_{g,q}-\La_{g,0})f}{h}
+   =\cB_q(u_f,u_h),
+ \qquad
+ \cB_q(u,v)=\int_M quv\,dV_g-\ip{qv}{R_q(qu)}_{L^2(M)}.
+\end{equation}
+This is an exact equation, with $R_q$ the Dirichlet resolvent on
+$M$, not the mean-zero Green operator on the closed $N$.
+
+\begin{proposition}[Necessary positivity and sign conditions]
+\label{prop:signs}
+A potential satisfying \eqref{eq:target} obeys
+\begin{align}
+ \int_M qu^2\,dV_g&=\ip{qu}{R_q(qu)}>0
+       &&\text{for every nonzero real harmonic }u,\label{eq:strict}\\
+ \int_M q\,dV_g&=\int_M|d\log w|_g^2\,dV_g>0,\qquad
+ \int_M qw\,dV_g=0.\label{eq:means}
+\end{align}
+Consequently $q$ takes both signs. Also $w-1$ takes both signs.
+\end{proposition}
+\begin{proof}
+Note~10 proves \eqref{eq:strict} for coercive invisible potentials
+by resolvent positivity and unique continuation.  Note~04 gives
+\eqref{eq:means} for $q=\Delta_g w/w$ with the boundary conditions
+of Proposition~\ref{prop:conversion}.  Since $w>0$ and $q$ is nonzero,
+the second integral in \eqref{eq:means} forces both signs of $q$.
+The ordered-conductivity test of Note~04 applied to $\gamma=w^2$
+excludes $w\geq1$ and $w\leq1$.
+\end{proof}
+
+The harmonic compression is compact, so \eqref{eq:strict} gives no
+uniform lower bound.  Note~10 also shows that \eqref{eq:strict} holds
+for visible factors $w=e^\rho$ with $\rho$ nonnegative, nonzero and
+compactly supported in the interior.
+
+\subsection{Exposed sign regions and smooth flat oscillations}
+
+Apply the exposed-sign theorem of Note~04 to $\gamma=w^2$ and $1$.
+A finite system of nested shells fails the test if there is an
+accessible first nonzero fixed-sign layer satisfying the localization
+hypotheses.  The concentration region must be reachable from an open
+boundary patch without crossing the suppression region.  See also
+\cite[Theorem 2.7]{Gebauer} and \cite[Appendix A]{LLS}.
+
+A smooth coefficient can evade this specific test.  Near an interior
+support boundary, in a signed normal coordinate $s$, take the oscillatory
+profile $e^{-1/s^2}\sin(1/s)$ for $s>0$ and zero for $s\leq0$.
+There is no first fixed-sign layer.  The test concerns the sign of
+$\gamma-1$, which differs from the sign condition on $q$.  This
+profile alone gives no DN equality.
+
+\subsection{Concavity rules out straight invisible families}
+
+By strict concavity along affine potential families in the coercive
+class (Note~10), a DN fiber contains no three distinct collinear
+potentials.  This leaves open both isolated pairs and curved families.
+For the small-potential case see \cite[Theorem 3 and Corollary 4]{CFO}.
+
+\section{The linearized target and the universal-cover obstruction}
+\label{sec:polynomials}
+
+For $\cF(q)=\La_{g,q}-\La_{g,0}$,
+\begin{equation}\label{eq:T}
+ \ip{D\cF(0)[p]f}{h}
+    =T_gp(u_f,u_h):=\int_M pu_fu_h\,dV_g.
+\end{equation}
+Define
+\begin{align*}
+ \cH(M)&=\{u\in C^\infty(M):\Delta_gu=0\},\\
+ \mathcal K_g&=
+ \{p\in C_c^\infty(M^\circ;\R):T_gp(u,v)=0
+                         \text{ for all }u,v\in\cH(M)\}.
+\end{align*}
+Here smoothness includes the boundary.
+
+\begin{checkpoint}[First perturbative milestone]\label{check:kernel}
+Find an exact $p\in\mathcal K_g\setminus\{0\}$, or prove
+$\mathcal K_g=\{0\}$ on the punctured quotient.
+The polynomial calculation below applies first on the cover.
+\end{checkpoint}
+
+\begin{proposition}[Polynomial products on the cover]
+\label{prop:polynomial}
+On $(H,g)$, every coordinate polynomial in $(x,y,z)$ is a finite
+linear combination of products of two harmonic polynomials.
+Consequently these products are dense in $C(\overline\Omega)$
+for every bounded domain $\Omega\subset H$.
+\end{proposition}
+\begin{proof}
+Let $H_0(x,y)$ be a planar harmonic polynomial and $m\geq0$.
+Seek a harmonic polynomial
+$U=\sum_{j=0}^m z^jP_j(x,y)$ with $P_m=H_0$.
+Equation \eqref{eq:laplacian} gives, recursively downwards,
+\begin{equation}\label{eq:recurrence}
+ \Delta_{xy}P_j
+  =-2x(j+1)\pa_yP_{j+1}
+    -(1+x^2)(j+2)(j+1)P_{j+2},
+ \quad 0\leq j<m,
+\end{equation}
+where $P_{m+1}=0$. The planar Laplacian is surjective on
+polynomials: in $\zeta=x+iy$, it is
+$4\pa_\zeta\pa_{\bar\zeta}$, and every monomial has a polynomial
+preimage. Thus the recursion is solvable.
+
+Products of planar harmonic polynomials span all planar
+polynomials, since $\zeta^a$ and $\bar\zeta^b$ are harmonic.
+Induct on the degree in $z$. For a leading term $z^mP(x,y)$,
+write $P=\sum H_jK_j$ with planar harmonic factors and construct
+$U_j=z^mH_j+\text{lower powers of }z$ by \eqref{eq:recurrence}.
+Then $\sum U_jK_j$ has the desired leading term; the remaining
+polynomial has smaller $z$-degree and is covered by induction.
+Complexification is harmless; taking real and imaginary parts
+gives the real statement. Coordinate polynomials are uniformly
+dense on the compact set $\overline\Omega$ by Stone--Weierstrass.
+\end{proof}
+
+\begin{corollary}[No kernel supported in a small Runge ball]
+\label{cor:small}
+Let $B\Subset M^\circ$ be a smoothly bounded coordinate ball whose
+closure lifts into $H$, and suppose $M\setminus\overline B$ is
+connected. If $p\in\mathcal K_g$ is supported in $B$, then $p=0$.
+\end{corollary}
+\begin{proof}
+Runge approximation for $\Delta_g$ approximates each local harmonic
+polynomial on $B$ in $L^2(B)$ by restrictions of globally harmonic
+functions on $M$; use \cite[Appendix A]{LLS}.
+Approximating two factors and using boundedness of $p$ passes the
+product pairing to the limit by Cauchy--Schwarz.
+Hence $p$ annihilates every product in
+Proposition~\ref{prop:polynomial}, and therefore every polynomial
+on the lifted ball. Polynomial density gives $p=0$.
+\end{proof}
+
+The quotient prevents applying Proposition~\ref{prop:polynomial}
+globally: a $\Gamma$-invariant coordinate polynomial is independent
+of $z$ by its $z$-periodicity, then independent of $y$, then of $x$.
+It is constant. Global harmonic functions on $M$ lift instead to
+invariant functions on $H$ with periodically repeated balls removed.
+Arbitrary coordinate harmonic polynomials are not permissible
+global test functions.
+
+Corollary~\ref{cor:small} rules out a local bump as a tangent
+direction. It motivates allowing support through a substantial
+portion of the quotient, including around nontrivial cycles.
+It does not prove that every permissible support must have a
+particular topology. Nor may separate Runge approximations on
+small balls be combined without controlling the integrals on
+the rest of the support.
+
+\section{An exact Green-kernel formulation on the quotient}
+\label{sec:green}
+
+Let $G_N(x,a)$ be the mean-zero Green kernel of the closed manifold:
+\[
+ -\Delta_xG_N(x,a)=\delta_a-\Vol(N)^{-1},\qquad
+ \int_NG_N(x,a)\,dV_g(x)=0.
+\]
+Fix $a_0\in U$. For $a\in U$ define
+\begin{equation}\label{eq:H}
+ H_a(x)=G_N(x,a)-G_N(x,a_0),\qquad H_*(x)=1.
+\end{equation}
+Each $H_a$ is smooth and harmonic on a neighborhood of $M$;
+the constant source terms cancel. Sources in $U$ are a mathematical
+way to generate known harmonic test functions. They are not
+additional measured interior data.
+
+\begin{lemma}[Completeness of the Green test family]
+\label{lem:greendense}
+For $\varepsilon<r\leq1/5$, the space
+$E=\spanop\{H_*,H_a:a\in U\}$ is $L^2(K_r)$-dense in the
+restrictions of all functions harmonic on a neighborhood of $K_r$.
+\end{lemma}
+\begin{proof}
+Suppose $f\in L^2(K_r)$ is orthogonal to $E$ and extend it by
+zero to $N$. Since $\int_Nf=0$, the function $v=G_Nf$ satisfies
+$-\Delta_gv=f$ and belongs to $H^2(N)$.
+Symmetry of the Green kernel and orthogonality to $H_a$ imply
+$v(a)=v(a_0)$ for every $a\in U$. Unique continuation extends
+this equality over the connected ball $N\setminus K_r$.
+Consequently $z=v-v(a_0)$ is supported in $K_r$ and
+$-\Delta_gz=f$. For any function $u$ harmonic near $K_r$,
+distributional integration by parts gives
+$\int_{K_r}fu=\ip{z}{-\Delta_gu}=0$, inserting a cutoff
+equal to one near $K_r$ if necessary.
+The Hilbert-space annihilator criterion proves the assertion.
+\end{proof}
+
+For $p\in C_c^\infty(M^\circ;\R)$ supported in $K_r$, this proves
+the equivalence
+\begin{equation}\label{eq:greenlinear}
+ p\in\mathcal K_g
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ \int_Mp\,dV_g=0,\\
+ \int_MpH_a\,dV_g=0& (a\in U),\\
+ \int_MpH_aH_b\,dV_g=0& (a,b\in U).
+ \end{cases}
+\end{equation}
+Indeed, approximate each harmonic factor in $L^2(K_r)$ and pass
+to the product pairing. Conversely the displayed functions are
+themselves globally harmonic.
+
+There is also an \emph{exact nonlinear} version. Since
+$\cB_q(u,v)$ in \eqref{eq:exact} is continuous in
+$u|_{K_r},v|_{K_r}$ in $L^2(K_r)$ for fixed bounded coercive
+$q$ supported there,
+\begin{equation}\label{eq:greennonlinear}
+ \boxed{\La_{g,q}=\La_{g,0}
+ \quad\Longleftrightarrow\quad
+ \cB_q(H_\alpha,H_\beta)=0
+ \quad\text{for all }\alpha,\beta\in U\cup\{*\}.}
+\end{equation}
+Here $\alpha=a_0$ merely gives the zero function and causes no
+problem. Equations \eqref{eq:greenlinear} and
+\eqref{eq:greennonlinear} are concrete continuum targets;
+replacing all $a,b$ by a finite sample is only a diagnostic.
+
+\subsection{Spectral structure available for computing the tests}
+
+The scalar Laplacian on the closed $N$ has an explicit spectral
+description \cite[Section 2.1]{AT}. In our normalization, writing
+functions as $e^{2\pi ikz}v(x,y)$ gives the conditions
+\[
+ v(x+1,y)=e^{-2\pi iky}v(x,y),\qquad v(x,y+1)=v(x,y)
+\]
+and the operator
+\begin{equation}\label{eq:magnetic}
+ -\pa_x^2-(\pa_y+2\pi ikx)^2+(2\pi k)^2.
+\end{equation}
+For $k=0$ its eigenvalues are $4\pi^2(m^2+n^2)$,
+$(m,n)\in\Z^2$. For fixed $k\ne0$ they are
+\[
+ 4\pi^2k^2+2\pi|k|(2\ell+1),\qquad \ell=0,1,\ldots,
+\]
+with multiplicity $|k|$ in that complex central-frequency sector.
+Accidental coincidences and the sectors $k$ and $-k$ must also
+be counted when assembling the full spectrum.
+For a real orthonormal eigenbasis $\{\phi_j\}$, the Green kernel
+has the spectral representation
+\[
+ G_N(x,a)=\sum_{\lambda_j>0}
+                 \frac{\phi_j(x)\phi_j(a)}{\lambda_j}.
+\]
+The series is understood distributionally, or through heat-kernel
+regularization; unproved absolute convergence of differentiated
+sharp truncations should not be assumed.
+
+The removed ball is not invariant under the central circle action.
+Consequently the boundary problem on $M$ does not decompose into
+the closed-manifold sectors \eqref{eq:magnetic}. A general potential
+also couples sectors. The spectrum is a tool for constructing
+$G_N$, not a justification for discarding cross terms or treating
+the DN map as diagonal.
+
+\section{From a kernel to an actual invisible potential}
+\label{sec:branch}
+
+A nonzero kernel element would already be a substantive result,
+but it is not a counterexample. Let $G=R_0=(-\Delta_{g,D})^{-1}$
+and formally seek
+\[
+ q(t)=\sum_{j\geq1}t^jq_j,\qquad q_1=p,\qquad q_2=r.
+\]
+For each fixed harmonic $u$, set $u_0=u$ and expand its perturbed
+solution as $\sum_{m\geq0}t^mu_m$, where for $m\geq1$
+\begin{equation}\label{eq:um}
+ u_m=-G\left(\sum_{j=1}^m q_j u_{m-j}\right).
+\end{equation}
+Equality of DN maps requires, for every harmonic $v$,
+\begin{equation}\label{eq:allorders}
+ \sum_{j=1}^m\int_M q_j u_{m-j}v\,dV_g=0
+             \qquad(m\geq1).
+\end{equation}
+In particular,
+\begin{align}
+ T_gp(u,v)&=0,\label{eq:first}\\
+ T_gr(u,v)&=\ip{pv}{G(pu)}.\label{eq:second}
+\end{align}
+The second equation requires the bilinear form on its right to
+lie in the \emph{actual range} of $T_g$ on the chosen smooth
+support class. Self-adjointness makes it symmetric; symmetry and
+positivity do not prove range membership.
+Taking $u=v=1$ gives the useful test
+\begin{equation}\label{eq:secondmean}
+ \int_Mp\,dV_g=0,\qquad
+ \int_Mr\,dV_g=\ip{p}{Gp}>0\quad(p\ne0).
+\end{equation}
+In fact, no nonzero coercive multiple $tp$ of a kernel element
+can be invisible: its zero mean contradicts \eqref{eq:means}.
+
+In the factor parameterization
+$\rho(t)=ta+t^2b+\cdots$, equations \eqref{eq:rho} give
+\[
+ p=\Delta_ga,\qquad r=\Delta_gb+|da|_g^2.
+\]
+Conversely, if $p\in\mathcal K_g$, the function $a=-Gp$
+satisfies $\Delta_ga=p$ and $a|_{\pa M}=0$.
+The tests $T_gp(u,1)=0$ give $\pa_\nu a=0$ by Green's
+identity. Since $p$ vanishes in a collar, unique continuation
+shows $a=0$ there. Hence this first-order factor is compactly
+supported in the interior, and
+$\ip p{Gp}=\int_M|da|^2\,dV_g$ agrees with \eqref{eq:secondmean}.
+This consistency still leaves all the other equations in
+\eqref{eq:second} unresolved.
+
+\paragraph{Convergence is a separate theorem.}
+Even solving \eqref{eq:allorders} formally to every order does not
+produce \eqref{eq:target}. One must prove convergence in a space
+where the elliptic solution and DN maps are continuous, preserve
+smoothness and a common interior support, and retain coercivity.
+An implicit-function or Nash--Moser argument must supply its
+actual range splitting and inverse estimates. The map from an
+interior coefficient to a smoothing boundary response is
+ill-posed; a finite matrix right inverse does not supply these estimates.
+
+\paragraph{What an injective derivative would exclude.}
+If $\mathcal K_g=\{0\}$, there is no invisible curve through zero
+having a nonzero first derivative, or more generally a first
+nonzero finite-order Taylor coefficient in a fixed smooth support
+class. A nonconstant analytic branch is therefore excluded.
+This argument does not exclude a smooth branch flat to every
+order at zero, an isolated nonzero invisible potential, or
+nonlinear collisions elsewhere. A proof of linearized injectivity
+must not be reported as nonlinear uniqueness.
+
+\section{Testing candidates on the quotient}
+\label{sec:search}
+
+A linearized candidate in \eqref{eq:greenlinear} must annihilate all
+products, including mixed modes.  Corollary~\ref{cor:small} excludes
+the simplest local-support ansatz.  For a nonzero candidate in
+$\mathcal K_g$ the next obstruction is \eqref{eq:second}.
+
+The direct search using \eqref{eq:rho} and \eqref{eq:greennonlinear}
+also permits isolated solutions and requires no kernel at zero.
+A candidate must obey the deck identifications, vanish smoothly in a
+collar, and satisfy Proposition~\ref{prop:signs}.  Cutting off a
+closed-Nil eigenfunction creates derivative terms in \eqref{eq:rho}
+and changes the moment equations.
+
+\paragraph{Numerical work.}
+For smooth boundary data $f_i$ and coefficient functions $\psi_\ell$,
+the linear diagnostic matrix is
+\[
+ A_{(i,j),\ell}
+       =\int_M\psi_\ell(Pf_i)(Pf_j)\,dV_g.
+\]
+Include all pairs $i,j$, choose and report coefficient and data
+norms, and keep the smooth quotient identifications exact.
+Having more unknown coefficients than measured entries produces
+a finite-dimensional nullspace by dimension counting; it does
+not predict $\mathcal K_g\ne0$. Interior oscillations may make
+singular values tiny even for an injective infinite-dimensional map.
+Use independent refinements of coefficient, boundary, and spatial
+resolutions, and test modes not used to fit the candidate.
+
+For a proposed nonlinear candidate, compute the actual perturbed
+elliptic response or \eqref{eq:exact}, not just $T_gq$.
+Track a nontrivial size such as $\norm q_{L^2}$, a common support
+collar, smoothness bounds, and a coercivity lower bound.
+All diagonal and off-diagonal DN entries matter.
+Finite residuals and finite-order expansions must be labelled
+as computations or formal calculations.
+
+One possible rigorous numerical-to-existence endpoint would be a
+sequence $q_j$ with a common compact interior support, uniform
+$C^k$ bounds for every $k$, $\norm{q_j}_{L^2}\geq c>0$,
+$\lambda_1(L_{q_j,D})\geq c'>0$, and
+\[
+ \norm{\La_{g,q_j}-\La_{g,0}}_{H^{1/2}\to H^{-1/2}}
+            \longrightarrow0.
+\]
+A diagonal compactness argument gives a nonzero smooth limit;
+elliptic continuity then gives \eqref{eq:target}.
+Proving all these bounds, especially the \emph{full operator}
+residual, is the missing certificate. Finite-mode fits alone do
+not supply it. A sequence converging to zero, losing a support
+collar, or developing unbounded derivatives does not meet this criterion.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AFGR}
+P.~Angulo-Ardoy, D.~Faraco, L.~Guijarro, and A.~Ruiz,
+\emph{Obstructions to the existence of limiting Carleman weights},
+Anal. PDE \textbf{9} (2016), 575--595.
+\href{https://arxiv.org/abs/1411.4887}{arXiv:1411.4887}.
+Sections 2 and 5.3, especially Theorem 5.3.
+
+\bibitem{AT}
+D.~Andriot and D.~Tsimpis,
+\emph{Laplacian spectrum on a nilmanifold, truncations and effective theories},
+J. High Energy Phys. \textbf{09} (2018), 096.
+\href{https://arxiv.org/abs/1806.05156}{arXiv:1806.05156}.
+Section 2.1 records the scalar spectrum.
+
+\bibitem{CFO}
+C.~I. C\^arstea, A.~Feizmohammadi, and L.~Oksanen,
+\emph{Remarks on the anisotropic Calder\'on problem},
+Proc. Amer. Math. Soc. \textbf{151} (2023), 4461--4473.
+\href{https://doi.org/10.1090/proc/16455}{doi:10.1090/proc/16455};
+\href{https://arxiv.org/abs/2204.02442}{arXiv:2204.02442}.
+Theorems 1--3 and Corollary 4.
+
+\bibitem{DKSU}
+D.~Dos Santos Ferreira, C.~E. Kenig, M.~Salo, and G.~Uhlmann,
+\emph{Limiting Carleman weights and anisotropic inverse problems},
+Invent. Math. \textbf{178} (2009), 119--171.
+\href{https://doi.org/10.1007/s00222-009-0196-4}
+{doi:10.1007/s00222-009-0196-4}.
+
+\bibitem{DKLS}
+D.~Dos Santos Ferreira, Y.~Kurylev, M.~Lassas, and M.~Salo,
+\emph{The Calder\'on problem in transversally anisotropic geometries},
+J. Eur. Math. Soc. \textbf{18} (2016), 2579--2626.
+\href{https://doi.org/10.4171/JEMS/649}{doi:10.4171/JEMS/649}.
+
+\bibitem{LSStone}
+T.~Liimatainen and M.~Salo,
+\emph{Applications of the Stone--Weierstrass theorem in the
+Calder\'on problem},
+Ann. Fenn. Math. \textbf{49} (2024), 583--600.
+\href{https://doi.org/10.54330/afm.148911}{doi:10.54330/afm.148911}.
+Questions 1.1--1.2 and Theorem 1.3.
+
+\bibitem{LLS}
+M.~Lassas, T.~Liimatainen, and M.~Salo,
+\emph{The Poisson embedding approach to the Calder\'on problem},
+Math. Ann. \textbf{377} (2020), 19--67.
+\href{https://doi.org/10.1007/s00208-019-01818-3}
+{doi:10.1007/s00208-019-01818-3}.
+Section 3, Theorem 6.5, and Appendix A.
+
+\bibitem{Gebauer}
+B.~Gebauer,
+\emph{Localized potentials in electrical impedance tomography},
+Inverse Probl. Imaging \textbf{2} (2008), 251--269.
+\href{https://doi.org/10.3934/ipi.2008.2.251}
+{doi:10.3934/ipi.2008.2.251}.
+Theorem 2.7.
+
+\bibitem{DEHKN}
+T.~Daud\'e, A.~Enciso, B.~Helffer, N.~Kamran, and F.~Nicoleau,
+\emph{A sharp regularity threshold for uniqueness in Riemannian
+Calder\'on-type problems},
+preprint (2026), version 1.
+\href{https://arxiv.org/abs/2605.21705v1}{arXiv:2605.21705v1}.
+Theorems 1.1 and 1.5; scope comparison, not an independent proof audit.
+
+\bibitem{CJLT}
+L.~Chen, Y.~Jiang, H.~Liu, and L.~Tao,
+\emph{Quasianalyticity and geometric rigidity in anisotropic
+Calder\'on's problem},
+preprint (2026), version 1.
+\href{https://arxiv.org/abs/2608.15813v1}{arXiv:2608.15813v1}.
+Theorems 1.1, 1.4, and 1.5; statements consulted, proofs not audited here.
+
+\end{thebibliography}
+\end{document}

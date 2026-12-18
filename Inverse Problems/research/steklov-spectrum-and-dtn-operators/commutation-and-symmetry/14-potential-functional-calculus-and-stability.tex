@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\mathbb B}
+\renewcommand{\S}{\mathbb S}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\e}{\epsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\tn}[1]{\textnormal{#1}}
+\renewcommand{\d}{\, d}
+\renewcommand{\l}{\left}
+\renewcommand{\r}{\right}
+\renewcommand{\b}[1]{\l( #1 \r)}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\ip}[1]{\l\langle #1 \r\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\eq}[1]{\begin{equation} #1 \end{equation}}
+\newcommand{\aeq}[1]{\begin{align}\begin{split} #1 \end{split}\end{align}}
+\newcommand{\II}{\mathrm{I\!I}}
+
+\counterwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{thm}[equation]{Theorem}
+\newtheorem{lem}[equation]{Lemma}
+\newtheorem{conj}[equation]{Conjecture}
+\newtheorem{prop}[equation]{Proposition}
+\newtheorem{cor}[equation]{Corollary}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{corollary}[equation]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[equation]{Definition}
+\newtheorem{exa}[equation]{Example}
+\newtheorem{rmk}[equation]{Remark}
+\newtheorem{opr}[equation]{Open Problem}
+\newtheorem{remark}[equation]{Remark}
+
+\title{Radial Potentials: Functional Calculus and Stability}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Let \(n\geq3\), let \(q\in C_c^\infty(\B^n;\R)\), and
+assume \(0\notin\spec_D(\Delta+q)\).  Write \(\Lambda_q\) for the
+Schr\"odinger Dirichlet-to-Neumann map on \(\S^{n-1}\).  Define the radial
+projection by
+\eq{
+\label{eq: radial projection}
+  Pq=\int_{SO(n)}q\circ R\d V_R,
+}
+where \(V\) is normalized Haar measure.  This document treats the stronger
+functional-calculus hypothesis and its logarithmic stability.  Exact
+commutation alone is treated in \path{15-exact-radiality-on-ball.tex}.
+
+\begin{prop}
+\label{prop: q1 for potentials}
+	The operator $\Lambda_q$ is a function of the boundary Laplacian $\Delta_{\S^{n-1}}$ if and only if $q$ is radial.
+\end{prop}
+
+\begin{thm}
+\label{thm: conf q1 stability}
+	Suppose that $\norm{q}_{H^s(\B^n)}<c$ with $s>n/2$ and $c>0$, and say $\Lambda_q$ may be written as $\Lambda_q = f(\Delta_{\S^{n-1}})+E$ for some function $f\colon \R\to \R$ and ``error term'' $E$, a bounded map $E\colon H^{1/2}(\S^{n-1})\to H^{-1/2}(\S^{n-1})$ whose norm as an operator between these spaces we denote $\norm{E}_*$. If $\norm{E}_*$ is sufficiently small, then
+	\eq{
+		\norm{q-Pq}_2\leq C\cdot \omega(\,\norm{E}_*),
+	}
+	where $C$ depends on $c$, $s$ and $n$, and $\omega$ is given by
+	\eq{
+		\omega(t)= \abs{\log t}^{-\delta} \quad\tn{for some }0<\delta<1\tn{ depending only on $n$}.
+	}
+\end{thm}
+
+\begin{proof}[Proof of Proposition \ref{prop: q1 for potentials}]
+	If $q$ is radial, then $\Lambda_q$ commutes with all actions of $SO(n)$ on $\S^{n-1}$. But each eigenspace of the Laplacian on the $(n-1)$ sphere is an irreducible representation of $SO(n)$, and so a standard application of Schur's Lemma implies that $\Lambda_q$ is a constant multiple of the identity on each eigenspace, and thus a function of $\Delta_{\S^{n-1}}$.
+	
+	Conversely, suppose $\Lambda_q=f(\Delta_{\S^{n-1}})$ for some function $f\colon \R\to \R$. Then, since $\Delta_{\S^{n-1}}$ commutes with all actions of $SO(n)$, so does $\Lambda_q$. A simple change of variables shows
+	\eq{
+	\label{eq: commute dton with rotation}
+		\Lambda_{q}=(R^{-1})^*\Lambda_{q\circ R} R^*\quad
+	}
+	for any $R\in SO(n)$, so our assumption in fact implies that $\Lambda_q=\Lambda_{q\circ R}$ for every $R\in SO(n)$. It follows by the well-known solution of the Calder\'on problem in the conformal case for Euclidean domains \cite{SU87} that $q=q\circ R$ for every $R\in SO(n)$, hence $q$ is radial.
+\end{proof}
+
+We now seek to establish Theorem \ref{thm: conf q1 stability}, a stability result corresponding to Proposition \ref{prop: q1 for potentials}. To this end, we employ the following well-known result, which applies the CGO techniques developed in \cite{SU87} to give a stability estimate to the Calder\'on problem in the case of manifolds conformal to Euclidean domains.
+
+
+\begin{thm}[cf. Proposition 1 in \cite{A88}] 
+\label{thm: calderon stability}
+	Suppose that $\norm{q_i}_{H^s(\B^n)}<c$, $i=1,2$, with $s>n/2$ and $c>0$. Then,
+	\eq{
+		\norm{q_1-q_2}_{L^2(\B^n)}\leq C \cdot \omega \b{\,\norm{\Lambda_{q_1}-\Lambda_{q_2}}_*},
+	}
+	where $C$ and $\omega$ are as in Theorem \ref{thm: conf q1 stability}.
+\end{thm}
+
+Recall above that $P$ is the projection onto radial functions, as defined in Equation \ref{eq: radial projection}, and $\norm{-}_*$ denotes the norm of an operator as a map from $H^{1/2}(\S^{n-1})\to H^{-1/2}(\S^{n-1})$.
+
+
+\begin{proof}[Proof of Theorem \ref{thm: conf q1 stability}]
+	Following the observation in Equation (\ref{eq: commute dton with rotation}), we note that for any $R\in SO(n)$,
+	\eq{
+		\Lambda_{q\circ R}=R^*\Lambda_{q} (R^{-1})^*=f(\Delta_{\S^{n-1}})+R^*E(R^{-1})^*.
+	}
+	We directly apply Theorem \ref{thm: calderon stability} and deduce
+	\eq{
+		\norm{q-q\circ R}_{L^{2}(\B^n)}\leq C\cdot\omega\b{\norm{\Lambda_q-\Lambda_{q\circ R}}_*}=C\cdot\omega\b{\norm{E-R^*E(R^{-1})^*}_*}.
+	}
+	Now, to address the right hand side, we note that $\omega$ is subadditive when the input is sufficiently small, and therefore
+	\eq{
+		\omega\b{\norm{E-R^*E(R^{-1})^*}_*}\leq 2\,\omega(\,\norm{E}_*).
+	}
+	We wish to relate the left hand side to $Pq$. Integrate the identity
+	\eq{
+		\norm{q-R^*q}_2^2=\norm{q}_2^2+\norm{R^*q}_2^2-2\ip{q,R^*q}
+	}
+	over all $R\in SO(n)$ to obtain
+	\eq{
+		\int_{SO(n)} \norm{q-R^*q}_2^2\d V_R = 2\norm{q}_2^2-2\ip{q,Pq}=2\norm{q-Pq}_2^2,
+	}
+	where the last step follows from the fact that $P$ is an orthogonal projection. We therefore conclude that 
+	\eq{
+		\norm{q-Pq}_2\leq C\cdot  \omega(\,\norm{E}_*),
+	}
+	as desired.
+\end{proof}
+\bibliographystyle{plain}
+\bibliography{bib}
+
+\end{document}

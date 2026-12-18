@@ -1,0 +1,889 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{18}
+
+\DeclareMathOperator{\Char}{Char}
+\newcommand{\E}{\calE}
+\newcommand{\Scal}{\operatorname{Scal}}
+
+\title[Balanced eigenspaces and homogeneity]
+{18. Balanced eigenspaces and homogeneity:\\a proof attempt}
+\author{}
+\date{August 1, 2026}
+
+\begin{document}
+\begin{abstract}
+For each Laplace eigenspace, consider the sum of the squares of the members of
+an orthonormal basis.  The conjecture studied here says that if every such sum
+is constant, then the isometry group is transitive.  In triple-product
+language this is the exceptionally simple condition
+\(\sum_{i\in I_\lambda}c_{iik}=0\) for every eigenspace and every
+nonconstant basis mode \(k\).
+
+The general conjecture is not proved here.  It is exactly the smooth
+walk-regular, or \emph{every point sounds the same}, problem for closed
+manifolds, which remains open in dimensions at least three in the cited
+literature.  We prove the basic equivalences
+and their geometric consequences, construct blockwise spectral rotations which
+almost give the required Killing fields, and identify their failure to preserve
+the triple tensor as the first unsupported step.  We also prove the conjecture
+for all compact manifolds of constant sectional curvature, and therefore for
+all closed manifolds of dimension at most two.  The surface conclusion is also
+the theorem of Wang--Wyman--Xi.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\small
+\textbf{Depends on:} notes 1, 4, and 17.\qquad
+\textbf{Status:} proved partial results; the general implication is open.
+\end{center}
+
+\medskip
+
+\section{The condition and its exact spectral meaning}
+
+Let \((M^n,g)\) be smooth, closed, and connected, with
+\[
+  \Delta=-\diver_g\nabla\geq0,\qquad V=\vol(M,g).
+\]
+Choose a real \(L^2\)-orthonormal eigenbasis
+\[
+  \Delta\varphi_i=\lambda_i\varphi_i,
+  \qquad \varphi_0=V^{-1/2},
+\]
+and write
+\[
+ I_\lambda=\{i:\lambda_i=\lambda\},\qquad
+ m_\lambda=\#I_\lambda=\dim\E_\lambda,
+ \qquad
+ c_{ijk}=\int_M\varphi_i\varphi_j\varphi_k\dd V_g.
+\]
+The diagonal of the orthogonal projector onto \(\E_\lambda\) is
+\begin{equation}\label{eq:rho}
+  \rho_\lambda(x)
+   =\Pi_\lambda(x,x)
+   =\sum_{i\in I_\lambda}\varphi_i(x)^2.
+\end{equation}
+This is independent of the orthonormal basis chosen inside \(\E_\lambda\).
+
+\begin{definition}[Balanced eigenspaces]\label{def:balanced}
+We say that \((M,g)\) has \emph{balanced eigenspaces} if
+\begin{equation}\label{eq:balanced-triples}
+  \sum_{i\in I_\lambda}c_{iik}=0
+  \qquad
+  \text{for every }\lambda\in\Spec\Delta
+  \text{ and every }k\text{ with }\lambda_k>0.
+\end{equation}
+\end{definition}
+
+The sum over the whole eigenspace is essential.  Individual quantities
+\(c_{iik}\) depend on the eigenbasis.  With a complex basis, one must replace
+\(\varphi_i^2\) by \(\lvert\varphi_i\rvert^2\); with the usual Hermitian
+convention the condition is
+\[
+  \sum_{i\in I_\lambda}
+  \int_M\lvert\varphi_i\rvert^2\overline{\varphi_k}\dd V_g=0
+  \qquad(\lambda_k>0).
+\]
+
+\begin{conjecture}[Constant-projector-diagonal homogeneity]
+\label{conj:homogeneity}
+If a closed connected Riemannian manifold has balanced eigenspaces, then
+\(\Isom(M,g)\) acts transitively on \(M\).
+\end{conjecture}
+
+The qualifier in the name distinguishes Conjecture~\ref{conj:homogeneity}
+from Wolf's different conjecture about homogeneity of quotients.  A 2025
+preprint of Xu--Deng gives a counterexample to the latter; see
+Remark~\ref{rem:xu-deng}.
+
+\begin{proposition}[Equivalent forms]\label{prop:equivalences}
+The following are equivalent.
+\begin{enumroman}
+\item The triple-product contractions \eqref{eq:balanced-triples} vanish.
+\item For every eigenvalue \(\lambda\),
+\begin{equation}\label{eq:rho-constant}
+  \rho_\lambda(x)=\frac{m_\lambda}{V}
+  \qquad\text{for every }x\in M.
+\end{equation}
+\item The pointwise counting function
+\[
+  N_x(L)=\sum_{\lambda\leq L}\rho_\lambda(x)
+\]
+is independent of \(x\) for every \(L\geq0\); necessarily
+\(N_x(L)=N(L)/V\), where \(N(L)=\sum_{\lambda\leq L}m_\lambda\).
+\item The heat-kernel diagonal is independent of \(x\) for every \(t>0\);
+necessarily
+\begin{equation}\label{eq:heat-diagonal}
+  H(t,x,x)=\frac{1}{V}\operatorname{Tr}(e^{-t\Delta}).
+\end{equation}
+\end{enumroman}
+Consequently these conditions are also equivalent to equality of the local
+spectral measures
+\[
+  \mu_x=\sum_{\lambda\in\Spec\Delta}\rho_\lambda(x)\,\delta_\lambda
+\]
+at all points.
+\end{proposition}
+
+\begin{proof}
+The smooth eigenfunction expansion of \eqref{eq:rho} has \(k\)-th coefficient
+\[
+  \int_M\rho_\lambda\varphi_k\dd V_g
+  =\sum_{i\in I_\lambda}c_{iik}.
+\]
+For \(k=0\), this coefficient is \(m_\lambda V^{-1/2}\).  Thus
+\eqref{eq:balanced-triples} holds exactly when the only eigenfunction component
+of \(\rho_\lambda\) is its constant component, which is
+\(m_\lambda/V\).  This proves (i)\(\Leftrightarrow\)(ii).
+
+The jumps of \(N_x\), grouped by distinct eigenvalues, are precisely the
+functions \(\rho_\lambda(x)\).  This gives (ii)\(\Leftrightarrow\)(iii).
+Finally,
+\[
+  H(t,x,x)=\sum_\lambda e^{-t\lambda}\rho_\lambda(x),
+\]
+so (ii) implies (iv).  Conversely, if the heat diagonals at \(x\) and \(y\)
+agree for every \(t>0\), then
+\[
+ \sum_\lambda e^{-t\lambda}
+ \bigl(\rho_\lambda(x)-\rho_\lambda(y)\bigr)=0.
+\]
+Uniqueness of this discrete Laplace transform recovers each coefficient.  For
+example, after removing the zero eigenvalue, multiply by the exponential of
+the least remaining eigenvalue and let \(t\to\infty\), then iterate.  Hence
+(iv) implies (ii).
+\end{proof}
+
+\begin{proposition}[The easy direction]\label{prop:homogeneous-balanced}
+Every compact homogeneous Riemannian manifold has balanced eigenspaces.
+\end{proposition}
+
+\begin{proof}
+Every isometry commutes with the spectral projector, so
+\(\Pi_\lambda(ax,ay)=\Pi_\lambda(x,y)\).  Its diagonal is constant on each
+isometry orbit, and therefore on \(M\) when the action is transitive.
+\end{proof}
+
+Thus the conjecture asks whether the converse to
+Proposition~\ref{prop:homogeneous-balanced} holds.
+
+\section{What balancedness proves immediately}
+
+For each positive eigenvalue define the evaluation map
+\begin{equation}\label{eq:eigenmap}
+  \Phi_\lambda:M\longrightarrow\R^{m_\lambda},
+  \qquad
+  \Phi_\lambda(x)=(\varphi_i(x))_{i\in I_\lambda},
+\end{equation}
+and the symmetric tensor
+\begin{equation}\label{eq:G-lambda}
+  G_\lambda=\sum_{i\in I_\lambda}d\varphi_i\otimes d\varphi_i.
+\end{equation}
+
+\begin{proposition}[Constant-energy harmonic eigenmaps]
+\label{prop:eigenmaps}
+Assume balancedness.  Then every positive eigenspace has multiplicity at least
+two, and
+\begin{align}
+  \Phi_\lambda(M)&\subset
+  S^{m_\lambda-1}\left(\sqrt{m_\lambda/V}\right),
+  \label{eq:sphere}\\
+  \operatorname{tr}_gG_\lambda
+  &=\sum_{i\in I_\lambda}\lvert d\varphi_i\rvert_g^2
+    =\frac{\lambda m_\lambda}{V},
+  \label{eq:energy}\\
+  \diver_gG_\lambda&=0.\label{eq:div-free}
+\end{align}
+In particular, \(\Phi_\lambda\) is a harmonic map into the sphere in
+\eqref{eq:sphere}, with constant energy density.
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{eq:sphere} is \eqref{eq:rho-constant}.  Since
+\[
+  \Delta(f^2)=2f\Delta f-2\lvert df\rvert^2
+\]
+for our sign convention, applying \(\Delta\) to
+\(\sum_i\varphi_i^2=m_\lambda/V\) gives \eqref{eq:energy}.  Differentiating
+the same identity gives
+\begin{equation}\label{eq:orthogonal-derivative}
+  \sum_{i\in I_\lambda}\varphi_i\,d\varphi_i=0.
+\end{equation}
+The divergence of \eqref{eq:G-lambda} is the sum of a multiple of the left
+side of \eqref{eq:orthogonal-derivative} and one half the differential of the
+left side of \eqref{eq:energy}; both vanish.  This proves
+\eqref{eq:div-free}.  The harmonic map equation for a map
+\(\Phi:M\to S^{m-1}(r)\subset\R^m\), with the nonnegative Laplacian, is
+\[
+  \Delta\Phi=\frac{\lvert d\Phi\rvert^2}{r^2}\Phi.
+\]
+Here both sides equal \(\lambda\Phi_\lambda\).
+
+If \(m_\lambda=1\), \eqref{eq:rho-constant} says that a real nonzero
+eigenfunction has constant absolute value.  Connectedness then makes the
+eigenfunction itself constant, contradicting \(\lambda>0\).
+\end{proof}
+
+The conclusion controls only the trace of \(G_\lambda\), not its anisotropic
+part.  In particular, it does not say that \(G_\lambda\) is a multiple of
+\(g\).  This distinction is one place where a tempting proof can silently
+assume more than the hypothesis gives.
+
+\begin{corollary}[Local heat invariants]\label{cor:heat-invariants}
+Every scalar coefficient in the on-diagonal heat expansion is constant.  In
+particular, the scalar curvature is constant.
+\end{corollary}
+
+\begin{proof}
+The expansion
+\[
+  H(t,x,x)\sim(4\pi t)^{-n/2}
+  \left(1+\frac{t}{6}\Scal(x)+a_2(x)t^2+\cdots\right)
+\]
+is unique, while the left side is independent of \(x\) by
+Proposition~\ref{prop:equivalences}.
+\end{proof}
+
+This does not presently yield local homogeneity in dimension at least three.
+At each order the scalar heat coefficient is one particular linear
+combination of many complete contractions of the curvature tensor and its
+derivatives.  Balancedness makes that combination constant; it does not
+separate the individual curvature-jet invariants needed for a Singer-type
+argument \cite{Singer}.
+
+\section{The block-rotation proof attempt}
+
+This section gives the cleanest direct attempt to prove
+Conjecture~\ref{conj:homogeneity}.  It gets surprisingly close to constructing
+enough Killing fields and then stops at one exact equation.
+
+For \(p\in M\), let
+\[
+  k_{\lambda,p}=\Pi_\lambda(p,\mathord\cdot)\in\E_\lambda.
+\]
+This is the Riesz representative of evaluation on \(\E_\lambda\):
+\(f(p)=\ip f{k_{\lambda,p}}_{L^2}\).  Balancedness is exactly
+\begin{equation}\label{eq:riesz-norm}
+  \lVert k_{\lambda,p}\rVert_{L^2}^2
+   =\Pi_\lambda(p,p)=m_\lambda/V,
+\end{equation}
+independent of \(p\).
+
+\begin{proposition}[Spectral transitivity without multiplicativity]
+\label{prop:spectral-transitivity}
+Under balancedness, for every \(p,q\in M\) there is a real orthogonal operator
+\(U:L^2(M)\to L^2(M)\) such that
+\[
+  U\Delta=\Delta U,\qquad U1=1,
+  \qquad (Uf)(p)=f(q)\quad(f\in C^\infty(M)).
+\]
+Moreover \(U\) preserves every spectral Sobolev space.
+\end{proposition}
+
+\begin{proof}
+For each \(\lambda\), the two vectors \(k_{\lambda,p}\) and
+\(k_{\lambda,q}\) have the same norm by \eqref{eq:riesz-norm}.  Choose an
+orthogonal map \(U_\lambda:\E_\lambda\to\E_\lambda\) with
+\(U_\lambda^*k_{\lambda,p}=k_{\lambda,q}\), taking the identity on
+\(\E_0\), and put \(U=\bigoplus_\lambda U_\lambda\).  Then
+\[
+  (U_\lambda f)(p)
+   =\ip{U_\lambda f}{k_{\lambda,p}}
+   =\ip f{U_\lambda^*k_{\lambda,p}}=f(q).
+\]
+Summing the rapidly convergent eigenfunction expansion proves the assertion
+for smooth \(f\).  Block orthogonality gives all the remaining claims.
+\end{proof}
+
+There is also an infinitesimal version.  Fix \(p\in M\) and \(v\in T_pM\),
+and use the coordinates of \eqref{eq:eigenmap} to write
+\[
+  x_\lambda=\Phi_\lambda(p),\qquad
+  \xi_\lambda=d\Phi_\lambda(p)v,
+  \qquad r_\lambda^2=m_\lambda/V.
+\]
+Equation \eqref{eq:orthogonal-derivative} says
+\(\ip{x_\lambda}{\xi_\lambda}=0\).  Therefore the skew matrix
+\begin{equation}\label{eq:A-lambda}
+  A_\lambda
+  =\frac{\xi_\lambda x_\lambda^{\mathsf T}
+          -x_\lambda\xi_\lambda^{\mathsf T}}{r_\lambda^2}
+\end{equation}
+satisfies \(A_\lambda x_\lambda=\xi_\lambda\).  Furthermore,
+\begin{equation}\label{eq:A-bound}
+  \lVert A_\lambda\rVert
+  =\frac{\lvert\xi_\lambda\rvert}{r_\lambda}
+  \leq\sqrt\lambda\,\lvert v\rvert_g,
+\end{equation}
+because \(G_\lambda(v,v)\leq
+(\operatorname{tr}_gG_\lambda)\lvert v\rvert_g^2\).
+
+Define an operator \(A\) on the eigenbasis by
+\[
+  A\varphi_i
+  =\sum_{j\in I_\lambda}(A_\lambda)_{ij}\varphi_j
+  \quad(i\in I_\lambda),\qquad A\varphi_0=0.
+\]
+With this row-index convention, the usual coefficient matrix of the operator
+on \(\E_\lambda\) is \(A_\lambda^{\mathsf T}=-A_\lambda\).  The operator is
+skew and has Sobolev order at most one: for every \(s\),
+\[
+  A:H^s(M)\longrightarrow H^{s-1}(M)
+\]
+continuously.  No pseudodifferential or locality assertion is intended.  It
+commutes with \(\Delta\), maps \(C^\infty(M)\) continuously to itself, and
+satisfies
+\begin{equation}\label{eq:evaluation-derivation}
+  (Af)(p)=df_p(v)\qquad(f\in C^\infty(M)).
+\end{equation}
+Thus its evaluation at \(p\) is exactly the desired tangent derivation.
+
+\begin{caution}[The first unsupported step]\label{caut:exact-gap}
+Neither Proposition~\ref{prop:spectral-transitivity} nor
+\eqref{eq:evaluation-derivation} makes the spectral operator multiplicative or
+local.  In general one has no reason for
+\[
+  U(fg)=(Uf)(Ug)
+  \qquad\text{or}\qquad
+  A(fg)=(Af)g+f(Ag).
+\]
+The pointwise Leibniz identity obtained by evaluating the second equation at
+\(p\) does not propagate to an identity of functions.  Peetre's theorem cannot
+be invoked because locality is precisely what is missing.
+\end{caution}
+
+To state the obstruction in the language of this project, let
+\(c(f,g,h)=\int_Mfgh\dd V_g\).  A block-orthogonal \(U\) is induced by an
+isometry exactly when it preserves the multiplication tensor:
+\begin{equation}\label{eq:U-preserves-c}
+  c(Uf,Ug,Uh)=c(f,g,h)
+  \qquad(f,g,h\text{ in finite spectral sums}).
+\end{equation}
+Indeed, for the operators under discussion \(U1=1\), and orthogonality plus
+\eqref{eq:U-preserves-c}, tested against every \(Uh\), gives
+\(U(fg)=(Uf)(Ug)\).  Density and continuity make \(U\) a unital automorphism
+of \(C^\infty(M)\), hence pullback by a diffeomorphism; commutation with
+\(\Delta\) makes that diffeomorphism an isometry.  The converse is immediate.
+Infinitesimally, the missing equation is
+\begin{equation}\label{eq:A-preserves-c}
+  c(Af,g,h)+c(f,Ag,h)+c(f,g,Ah)=0.
+\end{equation}
+In the coefficient-matrix convention of note~17,
+\eqref{eq:A-preserves-c} is exactly condition (K2).  If, for every \(p\) and
+\(v\), one could choose skew matrices \(B_\lambda\) satisfying
+\[
+  B_\lambda x_\lambda=\xi_\lambda,
+  \qquad \lVert B_\lambda\rVert=O((1+\lambda)^{1/2}),
+\]
+whose associated spectral operator also satisfies (K2), note~17 would turn
+it into a Killing field; these fields would span every tangent space and
+homogeneity would follow.  The canonical rank-two matrix \(A_\lambda\) in
+\eqref{eq:A-lambda} is one admissible block for the interpolation equation,
+and it obeys the required growth bound.  Balancedness gives the trace
+contractions \eqref{eq:balanced-triples} and these uncoupled interpolation
+equations, but no known implication supplies the full system (K2).
+
+Equivalently, the full character space reconstructed from the triple tensor is
+embedded in
+\begin{equation}\label{eq:product-spheres}
+  \Char(C^\infty(M))
+  \longrightarrow
+  \prod_{\lambda\in\Spec\Delta}
+  S^{m_\lambda-1}\left(\sqrt{m_\lambda/V}\right).
+\end{equation}
+The ambient product has blockwise rotations carrying any displayed coordinate
+vector to any other.  The gap is that these rotations need not preserve the
+embedded character space, equivalently the tensor \(c_{ijk}\).
+
+\section{Why the obvious analytic routes do not close the gap}
+
+\begin{enumerate}
+\item \emph{Heat invariants.}  Corollary~\ref{cor:heat-invariants} gives one
+scalar contraction at each heat order, not all curvature-jet contractions.
+There is therefore no justified passage to curvature homogeneity or to
+Singer's local-homogeneity theorem.
+
+\item \emph{Heat embeddings.}  The map
+\[
+  \Psi_t(x)=\bigl(e^{-t\lambda_i/2}\varphi_i(x)\bigr)_{i\geq0}
+\]
+has constant Hilbert-space norm, since
+\(\lVert\Psi_t(x)\rVert^2=H(t,x,x)\).  Equal radii do not imply that its image
+is an orbit of ambient orthogonal transformations preserving the image.  This
+is the same obstruction as \eqref{eq:product-spheres}.
+
+\item \emph{Analytic continuation.}  Even for a real-analytic metric, an
+analytic function of \((x,y)\) is not determined by its restriction to the
+positive-codimension diagonal \(x=y\).  Constancy of
+\(\Pi_\lambda(x,x)\) therefore does not recover the off-diagonal projectors.
+
+\item \emph{Wave invariants.}  The diagonal wave kernel is determined by the
+local spectral measure and can reveal based geodesic-loop data under suitable
+cleanliness and noncancellation assumptions.  Such assumptions are not
+available on an arbitrary closed manifold, and the diagonal contains no
+direct record of the directions of the loops.  The surface argument of
+Wang--Wyman--Xi succeeds because the heat coefficient first reduces the
+geometry to constant curvature.
+\end{enumerate}
+
+There is also a sharp discrete warning.  For a finite graph, constancy of the
+diagonals of all spectral idempotents is walk-regularity.  Walk-regular graphs
+need not be vertex-transitive; the smallest examples have twelve vertices
+\cite{KongWymanXi}.  This is not a manifold counterexample, because ellipticity
+and smooth locality are absent, but it rules out a proof using only abstract
+finite-dimensional spectral algebra.
+
+\section{A complete partial result: constant sectional curvature}
+
+\begin{lemma}[Shortest displacement from a hyperbolic heat sum]
+\label{lem:hyperbolic-log}
+Let \(\Gamma\) be a discrete cocompact torsion-free group of isometries of
+\(\mathbb H^n\), fix \(x\in\mathbb H^n\), and set
+\[
+  r_\Gamma(x)=\min_{\gamma\ne1}d(x,\gamma x),
+  \qquad
+  R_t(x)=\sum_{\gamma\ne1}h_t(d(x,\gamma x)).
+\]
+Then
+\[
+  \lim_{t\downarrow0}-4t\log R_t(x)=r_\Gamma(x)^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Proper discontinuity makes the orbit locally finite, so the positive minimum
+is attained by finitely many elements.  The fixed-distance small-time
+asymptotic gives
+\[
+ h_t(r_\Gamma(x))
+ =\exp\left(-\frac{r_\Gamma(x)^2}{4t}
+            +O(\lvert\log t\rvert)\right),
+\]
+which supplies the required lower bound on \(R_t(x)\).  For the other
+direction, the sharp global hyperbolic heat-kernel bounds of
+Davies--Mandouvalos \cite{DaviesMandouvalos}, combined with
+\[
+ \#\{\gamma:d(x,\gamma x)\leq s\}=O_x(e^{(n-1)s}),
+\]
+give, for every \(\varepsilon>0\) and all sufficiently small \(t\),
+\[
+ R_t(x)\leq C_{x,\varepsilon}t^{-N_{x,\varepsilon}}
+ \exp\left(-\frac{(1-\varepsilon)r_\Gamma(x)^2}{4t}\right).
+\]
+One obtains this estimate directly by grouping the locally finite orbit into
+unit distance annuli; the exponential orbit growth is dominated by the
+Gaussian factor in the cited bound.  Thus the lower summand gives
+\(\limsup(-4t\log R_t)\leq r_\Gamma(x)^2\), while the last display gives
+\(\liminf(-4t\log R_t)\geq(1-\varepsilon)r_\Gamma(x)^2\).  Letting
+\(\varepsilon\downarrow0\) proves the claim.
+\end{proof}
+
+\begin{theorem}[The conjecture for compact space forms]
+\label{thm:space-forms}
+Let \((M^n,g)\) be a closed connected Riemannian manifold of constant sectional
+curvature.  Then \(M\) has balanced eigenspaces if and only if it is
+homogeneous.  More precisely:
+\begin{enumalpha}
+\item a balanced compact flat manifold is a flat torus;
+\item no compact real-hyperbolic manifold of dimension at least two is
+balanced;
+\item a balanced spherical space form is homogeneous.
+\end{enumalpha}
+\end{theorem}
+
+\begin{proof}
+The reverse implication is Proposition~\ref{prop:homogeneous-balanced}.  If
+\(n=1\), then \(M\) is a Riemannian circle and there is nothing to prove.
+Henceforth \(n\geq2\).  We prove the forward implication after rescaling the
+curvature to \(0,-1\), or \(1\).
+
+\smallskip
+\noindent
+\emph{Flat case.}
+Write \(M=\Gamma\backslash\R^n\), where \(\Gamma\) is a Bieberbach group.  The
+covering formula for the heat kernel gives
+\begin{equation}\label{eq:flat-heat}
+ H_M(t,\pi x,\pi x)
+ =(4\pi t)^{-n/2}\sum_{\gamma\in\Gamma}
+ \exp\left(-\frac{\lvert x-\gamma x\rvert^2}{4t}\right).
+\end{equation}
+For \(x\in\R^n\), introduce the locally finite positive measure
+\[
+  \nu_x=\sum_{\gamma\in\Gamma}
+  \delta_{\lvert x-\gamma x\rvert^2}
+  \quad\text{on }[0,\infty).
+\]
+Its Laplace transform is, up to the factor in \eqref{eq:flat-heat}, the heat
+diagonal.  These are positive locally finite measures whose Laplace transforms
+are finite for every positive argument.  Balancedness and uniqueness of
+Laplace transforms therefore imply that \(\nu_x\) is independent of \(x\).
+The common support is locally finite and hence discrete.  For each fixed
+\(\gamma\), the continuous function
+\(x\mapsto\lvert x-\gamma x\rvert^2\) takes values in this fixed discrete
+support; connectedness of \(\R^n\) makes it constant.
+
+Write \(\gamma x=A_\gamma x+b_\gamma\), with \(A_\gamma\in\OO(n)\).  The Hessian
+of its squared displacement is
+\[
+  2(I-A_\gamma)^{\mathsf T}(I-A_\gamma).
+\]
+It vanishes only when \(A_\gamma=I\).  Thus every deck transformation is a
+translation.  Discreteness and cocompactness make \(\Gamma\) a full lattice,
+so \(M\) is a flat torus.
+
+\smallskip
+\noindent
+\emph{Negative-curvature case.}
+Write \(M=\Gamma\backslash\mathbb H^n\), and let \(h_t(r)\) denote the positive
+radial heat kernel of \(\mathbb H^n\).  The covering formula reads
+\begin{equation}\label{eq:hyp-heat}
+ H_M(t,\pi x,\pi x)
+ =h_t(0)+R_t(x),\qquad
+ R_t(x)=\sum_{\gamma\ne1}h_t(d(x,\gamma x))>0.
+\end{equation}
+Put
+\[
+  r(x)=\min_{\gamma\ne1}d(x,\gamma x).
+\]
+The minimum is attained by proper discontinuity.  Lemma~\ref{lem:hyperbolic-log}
+gives the logarithmic formula
+\begin{equation}\label{eq:shortest-displacement}
+  \lim_{t\downarrow0}-4t\log R_t(x)=r(x)^2.
+\end{equation}
+Notice that subtracting the identity term \(h_t(0)\) in
+\eqref{eq:hyp-heat} is essential.
+
+Balancedness makes \(R_t(x)\), and hence \(r(x)\), independent of \(x\); call
+the common value \(r>0\).  Therefore
+\begin{equation}\label{eq:baire-cover}
+  \mathbb H^n
+  =\bigcup_{\gamma\in\Gamma\setminus\{1\}}
+  \{x:d(x,\gamma x)=r\}.
+\end{equation}
+The group is countable.  Each set on the right is closed and nowhere dense:
+the displacement function of a nonidentity element of a torsion-free
+cocompact hyperbolic group is real analytic and nonconstant (it is minimized
+on its axial set and is larger away from it).  Equation
+\eqref{eq:baire-cover} contradicts the Baire theorem.  Thus no such compact
+hyperbolic manifold is balanced.
+
+\smallskip
+\noindent
+\emph{Positive-curvature case.}
+Write \(M=\Gamma\backslash S^n\), where \(\Gamma\) is finite and acts freely.
+Let \(Z_\ell(\ip{x}{y})\) be the projector kernel for spherical harmonics of
+degree \(\ell\); \(Z_\ell\) is a nonzero multiple of a Gegenbauer polynomial
+of exact degree \(\ell\).  Let \(\rho_\ell^M\) denote the diagonal of the
+projector onto the \(\Gamma\)-invariant degree-\(\ell\) harmonics, equivalently
+the corresponding quotient eigenspace, which is allowed to be zero.  Taking
+account of the \(L^2\)-normalization under the
+\(\lvert\Gamma\rvert\)-sheeted covering gives
+\begin{equation}\label{eq:spherical-projector}
+  \rho_\ell^M(\pi x)
+  =\sum_{\gamma\in\Gamma}Z_\ell(\ip{x}{\gamma x}).
+\end{equation}
+The formula remains valid, with both sides zero, when the invariant spherical
+harmonic space at that level is zero.
+
+Balancedness and the nonzero leading term of \(Z_\ell\) imply inductively that
+every power sum
+\begin{equation}\label{eq:power-sums}
+  p_k(x)=\sum_{\gamma\in\Gamma}\ip{x}{\gamma x}^{\,k}
+\end{equation}
+is constant.  Newton's identities applied through
+\(k=\lvert\Gamma\rvert\) show that the finite multiset
+\begin{equation}\label{eq:multiset}
+  \{\ip{x}{\gamma x}:\gamma\in\Gamma\}
+\end{equation}
+is independent of \(x\).  For a fixed \(\gamma\), the continuous function
+\(x\mapsto\ip{x}{\gamma x}\) therefore takes values in one fixed finite set.
+Since \(S^n\) is connected, it is constant.  Hence every element of \(\Gamma\)
+is a Clifford translation of the sphere.  Wolf's spherical space-form theorem
+\cite[Theorem~4]{Wolf} then says that \(\Gamma\backslash S^n\) is homogeneous.
+\end{proof}
+
+\begin{corollary}[Dimensions one and two]\label{cor:surfaces}
+Conjecture~\ref{conj:homogeneity} holds in dimensions \(1\) and \(2\).
+\end{corollary}
+
+\begin{proof}
+A closed connected one-dimensional Riemannian manifold is a circle.  In
+dimension two, Corollary~\ref{cor:heat-invariants} makes the Gaussian curvature
+constant.  Theorem~\ref{thm:space-forms} applies.
+\end{proof}
+
+Corollary~\ref{cor:surfaces} agrees exactly with the main theorem of
+Wang--Wyman--Xi \cite{WangWymanXi}.  Their notation uses eigenfrequency rather
+than our eigenvalue of the nonnegative Laplacian; the pointwise counting
+condition is otherwise identical.
+
+\section{Relation to echolocation and present status}
+
+Wyman--Xi ask whether two points with the same pointwise counting function must
+lie in the same isometry orbit \cite{WymanXi}.  Our hypothesis says that
+\emph{every} pair of points has the same counting function.  Thus a positive
+answer to their question on a given manifold immediately proves
+Conjecture~\ref{conj:homogeneity} for that manifold.  Their generic theorem
+does not settle the present problem: a balanced metric is maximally
+nongeneric from the point of view of the map \(x\mapsto N_x\).
+
+The cited literature leaves open whether a closed higher-dimensional
+walk-regular Riemannian manifold can fail to be homogeneous
+\cite{KongWymanXi}.  A July 2026 preprint does give cospectral points not
+related by an isometry in a connected planar Dirichlet domain with corners
+\cite{DixonEtAl}, but that example is not a closed manifold.  Thus a proof of
+Conjecture~\ref{conj:homogeneity} would resolve the closed walk-regular problem,
+while a counterexample would in particular give a negative example in the
+closed-manifold setting.
+
+\begin{remark}[A nearby quotient strategy is unsafe]\label{rem:xu-deng}
+One might try to use the heat diagonal to show that every deck transformation
+of a homogeneous universal cover has constant displacement, and then infer
+homogeneity of the quotient.  That last inference is valid in the spherical
+space-form case used above, but not in general.  In a 2025 preprint, Xu--Deng
+construct a left-invariant metric on \(\mathrm{Sp}(2)\) and a finite cyclic
+group of Clifford translations whose quotient is not homogeneous
+\cite{XuDeng}.  The cited preprint does not establish balancedness: for a
+merely left-invariant metric the heat kernel need not be radial, so constant
+deck displacement does not make the quotient heat diagonal constant.  It is,
+however, a concrete candidate on which to test the spectral condition.
+\end{remark}
+
+\begin{checkpoint}[Claim ledger]
+The logical status is as follows.
+\begin{itemize}
+\item \textbf{Proved here:} the equivalences in
+Proposition~\ref{prop:equivalences}; the eigenmap and heat consequences;
+blockwise spectral transitivity; Theorem~\ref{thm:space-forms}; and the
+dimension-\(1\) and dimension-\(2\) cases.
+\item \textbf{External inputs:} the exact surface theorem
+\cite{WangWymanXi}; generic echolocation \cite{WymanXi}; the quoted
+hyperbolic heat-kernel bounds \cite{DaviesMandouvalos}; and the space-form
+classification step \cite{Wolf}.
+\item \textbf{Conditional closure:} if the infinitesimal block rotations can
+always be chosen with the displayed Sobolev growth and to satisfy
+\eqref{eq:A-preserves-c}, note~17 yields enough Killing fields and proves
+homogeneity.
+\item \textbf{Open gap:} balancedness controls the norms of all eigenspace
+evaluation vectors, but no argument is known that makes the associated
+blockwise rotations preserve multiplication, locality, or the triple tensor.
+The smallest unresolved dimension is three.
+\end{itemize}
+\end{checkpoint}
+
+\enlargethispage{2\baselineskip}
+\begin{thebibliography}{99}
+
+\bibitem{DaviesMandouvalos}
+E.~B.~Davies and N.~Mandouvalos,
+\emph{Heat kernel bounds on hyperbolic space and Kleinian groups},
+Proc. London Math. Soc. (3) \textbf{57} (1988), no.~1, 182--208,
+\url{https://doi.org/10.1112/plms/s3-57.1.182}.
+
+\bibitem{DixonEtAl}
+T.~Dixon, A.~Miah, N.~Safronov, S.~Snyder, A.~Vakaryuk, and E.~L.~Wyman,
+\emph{(Not) hearing where certain triangular drums are struck},
+arXiv:2607.10556v1 (2026),
+\url{https://arxiv.org/abs/2607.10556}.
+
+\bibitem{KongWymanXi}
+S.-L.~Kong, E.~L.~Wyman, and Y.~Xi,
+\emph{Cospectral vertices, walk-regular planar graphs and the echolocation
+problem}, Adv. Math. \textbf{482} (2025), Part B, article 110626,
+\url{https://doi.org/10.1016/j.aim.2025.110626}.
+
+\bibitem{Singer}
+I.~M.~Singer,
+\emph{Infinitesimally homogeneous spaces},
+Comm. Pure Appl. Math. \textbf{13} (1960), 685--697.
+
+\bibitem{WangWymanXi}
+F.~Wang, E.~L.~Wyman, and Y.~Xi,
+\emph{Surfaces in which every point sounds the same},
+Proc. Amer. Math. Soc. \textbf{153} (2025), no.~2, 879--888,
+\url{https://doi.org/10.1090/proc/17013}.
+
+\bibitem{Wolf}
+J.~A.~Wolf,
+\emph{Vincent's conjecture on Clifford translations of the sphere},
+Comment. Math. Helv. \textbf{36} (1961/62), 33--41,
+\url{https://doi.org/10.5169/seals-28046}.
+
+\bibitem{WymanXi}
+E.~L.~Wyman and Y.~Xi,
+\emph{Can you hear your location on a manifold?},
+arXiv:2304.04659v2 (2023),
+\url{https://arxiv.org/abs/2304.04659}.
+
+\bibitem{XuDeng}
+M.~Xu and S.~Deng,
+\emph{A counter example for the Homogeneity Conjecture},
+arXiv:2506.09471 (2025),
+\url{https://arxiv.org/abs/2506.09471}.
+
+\end{thebibliography}
+
+\end{document}

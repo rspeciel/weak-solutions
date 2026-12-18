@@ -1,0 +1,322 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{3}
+
+\title{03. The distinguished basis is uniformly bounded}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Depends on:} notes 1 and 2.\qquad
+\textbf{Used in:} no later note.  This is a structural result in its own
+right.
+\end{center}
+
+\medskip
+
+\begin{theorem}[Uniform sup bound]\label{thm:linfty}
+Assume $(M,g)$ admits an $N$-product basis $\calB$.
+There is a constant $C=C(M,g,N)$ with
+\[
+    \norm{\varphi}_{L^\infty(M)}\le C
+    \qquad\text{for every }\varphi\in\calB .
+\]
+\end{theorem}
+
+The proof uses only the conclusion of note~2: along every geodesic, each
+distinguished basis element is an exponential sum with at most $N$ terms.
+The relevant inequality for exponential sums is uniform in the frequencies,
+which may grow with the eigenvalue.
+
+\section{A local estimate for sparse combinations}
+
+\begin{proposition}[Local sparse $L^\infty$--$L^2$ estimate]
+\label{prop:turan}
+Fix $K\ge1$ and $0<\rho<\inj(M,g)$.  There is
+$C_{K,\rho}=C(M,g,N,K,\rho)$ such that every linear combination $u$ of at
+most $K$ elements of $\calB$ satisfies
+\begin{equation}\label{eq:local}
+    \abs{u(x)}^2
+    \le C_{K,\rho}
+       \int_{B(x,\rho)\setminus B(x,\rho/2)}
+       \abs{u(y)}^2\dd V_g(y)
+    \qquad (x\in M).
+\end{equation}
+Consequently
+\[
+    \norm{u}_{L^\infty(M)}
+    \le C_{K,\rho}^{1/2}\norm{u}_{L^2(M)} .
+\]
+The constant depends on how many basis elements occur, but not on which
+eigenvalues occur.
+\end{proposition}
+
+\begin{proof}
+We use the Tur\'an--Nazarov inequality \cite{Nazarov}: there is a universal
+$A\ge1$ such that, for every nonzero exponential sum
+\[
+    p(t)=\sum_{\ell=1}^{q}c_\ell e^{i\tau_\ell t},
+    \qquad \tau_\ell\in\R,
+\]
+every compact interval $I$, and every measurable $E\subset I$ of positive
+measure,
+\begin{equation}\label{eq:turan}
+    \sup_I\abs p
+    \le
+    \left(\frac{A\abs I}{\abs E}\right)^{q-1}\sup_E\abs p .
+\end{equation}
+The essential point is that the bound involves the number $q$ of terms but
+not the frequencies $\tau_\ell$.
+
+We first record the elementary $L^2$ consequence needed below.  Put
+$I=[0,\rho]$ and $J=[\rho/2,\rho]$.  If
+$Q=\int_J\abs{p(t)}^2\dd t>0$, then Chebyshev's inequality shows that
+\[
+    E=\left\{t\in J:
+       \abs{p(t)}^2\le\frac{2Q}{\abs J}\right\}
+\]
+has measure at least $\abs J/2=\rho/4$.  Applying
+\eqref{eq:turan} and using $0\in I$ gives, whenever $q\le L$,
+\begin{equation}\label{eq:turan-l2}
+    \abs{p(0)}^2
+    \le \frac4\rho(4A)^{2(L-1)}
+       \int_{\rho/2}^{\rho}\abs{p(t)}^2\dd t .
+\end{equation}
+If $Q=0$, the exponential sum vanishes on $J$ and hence identically, so
+\eqref{eq:turan-l2} is again true.
+
+Write $u=\sum_{j\in\mathcal J}b_j\varphi_j$ with
+$\#\mathcal J\le K$.  For $x\in M$ and $v\in S_xM$, Theorem~2.1 writes each
+$t\mapsto\varphi_j(\exp_x(tv))$ as an exponential sum with at most $N$
+terms.  After combining equal frequencies,
+\[
+    p_{x,v}(t)=u(\exp_x(tv))
+\]
+therefore has at most $KN$ terms.  Apply \eqref{eq:turan-l2} with $L=KN$ and
+integrate over $v\in S_xM$.  Since
+$p_{x,v}(0)=u(x)$, the left side becomes
+$\vol(S^{n-1})\abs{u(x)}^2$.  On the right, geodesic polar coordinates give
+\[
+    \dd V_g=J_x(t,v)\dd t\,\dd\sigma_x(v).
+\]
+Because $M$ is compact and $t\in[\rho/2,\rho]$ lies strictly below the
+injectivity radius, $J_x(t,v)$ has a uniform positive lower bound.  Thus the
+right side is bounded by a constant times the annular integral in
+\eqref{eq:local}, uniformly in $x$.  This proves \eqref{eq:local}; enlarging
+the annulus to all of $M$ proves the final assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linfty}]
+Apply Proposition~\ref{prop:turan} with $K=1$ to the $L^2$-normalised basis
+elements.
+\end{proof}
+
+\begin{remark}
+For comparison, the usual high-energy eigenfunction estimates on an arbitrary
+closed manifold grow with the eigenvalue.  Proposition~\ref{prop:turan} is
+stronger in two ways: it is uniform in the eigenvalues, and it controls every
+combination of a fixed number of distinguished basis elements by its local
+$L^2$ mass on any fixed annulus.
+\end{remark}
+
+\section{Consequence for quantum limits}
+
+\begin{corollary}[Base projections of quantum limits]
+\label{cor:base-projection}
+Let $\calQ$ be the set of basis quantum limits and let $\mu\in\calQ$.  Then
+\[
+    \pi_*\mu\le C^2\dd V_g,
+\]
+where $C$ is the constant in Theorem~\ref{thm:linfty}.  In particular
+$\pi_*\mu$ has a bounded density, and no basis quantum limit has base
+projection concentrated on a set of volume zero.
+\end{corollary}
+
+\begin{proof}
+For $0\le a\in C^\infty(M)$ and a distinguished subsequence
+$u_k\to\mu$,
+\[
+    \int_Ma\dd(\pi_*\mu)
+    =\lim_k\int_Ma\abs{u_k}^2\dd V_g
+    \le C^2\int_Ma\dd V_g .\qedhere
+\]
+\end{proof}
+
+\begin{checkpoint}
+The finite-frequency theorem has a quantitative local consequence: sparse
+combinations of distinguished basis elements cannot concentrate at a point.
+No later note needs this fact; the fibre averaging in note~7 works for every
+finite measure, without a density bound.
+\end{checkpoint}
+
+\begin{thebibliography}{9}
+\bibitem{Nazarov} F.~L.~Nazarov, \emph{Local estimates for exponential
+polynomials and their applications to inequalities of the uncertainty
+principle type}, St. Petersburg Math. J. \textbf{5} (1994), 663--717.
+\end{thebibliography}
+
+\end{document}

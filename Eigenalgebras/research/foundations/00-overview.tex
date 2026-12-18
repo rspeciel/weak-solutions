@@ -1,0 +1,448 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\usepackage{tabularx}
+\setnote{0}
+\setlength{\emergencystretch}{3em}
+
+\title{00. Overview: how the notes fit together}
+\author{}
+\date{}
+
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+A uniform bound on the number of basis elements in each eigenfunction
+product characterises compact flat manifolds. This overview traces the
+proof through the notes and distinguishes the weaker hypotheses under
+which classification remains open.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{The theorem}
+
+\begin{theorem*}[Main theorem; note~8, Theorem~8.3]
+Let $(M,g)$ be a closed connected Riemannian manifold.  Suppose there is a
+fixed integer $N$ and an $L^2$-orthonormal basis $\{\varphi_j\}$ of real
+Laplace eigenfunctions such that, for every pair $i,j$, the product
+$\varphi_i\varphi_j$ lies in the span of at most $N$ basis elements.  Then $g$
+is flat.
+\end{theorem*}
+
+Together with note~9, which settles the converse, this gives a complete
+classification.
+
+\begin{theorem*}[Classification; notes 8 and 9]
+A closed connected Riemannian manifold admits an $N$-product basis for some
+finite $N$ if and only if it is a compact flat manifold $\R^n/\Gamma$.  For
+such a manifold, with holonomy group $H$,
+\[
+    \nu_\C(M)=\abs H,
+    \qquad
+    2\abs H\le\nu_\R(M)\le4\abs H,
+\]
+where $\nu_\C,\nu_\R$ are the optimal constants over complex and real bases.
+In particular admitting a real $2$-product basis characterises flat tori.
+\end{theorem*}
+
+The hypothesis is spectral and global; the conclusion is local and geometric.
+The bridge is the geodesic flow.
+
+\section{The skeleton}
+
+\[
+\begin{aligned}
+&\text{sparse products}\\
+&\quad\Longrightarrow\ \text{at most $N$ frequencies on every geodesic}
+   &&\text{(note 2)}\\
+&\quad\Longrightarrow\ \text{a free torus action on an open set of $S^*M$,
+   containing the flow} &&\text{(note 6)}\\
+&\quad\Longrightarrow\ \text{the torus directions descend to vector fields on
+   $M$} &&\text{(note 7)}\\
+&\quad\Longrightarrow\ \text{a commuting frame of Killing fields}
+   &&\text{(note 8)}\\
+&\quad\Longrightarrow\ \text{coordinates in which $g$ has constant
+   coefficients: flat.} &&\text{(note 8)}
+\end{aligned}
+\]
+
+The alternate \href{run:../flatness/07w-wavefront-descent.tex}
+{wavefront argument in Note~7W} replaces the moment-measure step
+of Note~7 after Lemma~7.2. The separate
+\href{run:../flatness/finite-geodesic-spectra.tex}{finite geodesic
+spectra argument} starts from the uniform frequency bound on a Laplace
+eigenbasis. Its analyticity proof uses geodesic restrictions directly,
+so the same conclusion holds under the uniform eigenspace-width
+hypothesis of Note~15.
+
+\section{The notes}
+
+This guide is in \texttt{research/foundations/}. The table uses paths
+relative to \texttt{research/}. The two companion topics, \texttt{linear-independence/}
+and \texttt{bounded-eigenfunctions/}, have their own reading lists in
+the \href{run:../../README.md}{project guide}.
+
+Every source contains its own preamble and bibliography and can be compiled
+on its own. No project style file is required.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}llXl@{}}
+\toprule
+\textbf{Note} & \textbf{Role} & \textbf{Main statement} & \textbf{Uses}\\
+\midrule
+\multicolumn{4}{@{}l@{}}{\itshape\texttt{foundations/} --- consequences of
+   sparsity, used by everything after}\\[2pt]
+01 & setup & $N$-product bases and finite product bases; the product constants
+   together with the eigenvalues determine $(M,g)$ & ---\\
+02 & \textbf{key} & every basis eigenfunction restricted to any geodesic is a
+   sum of $\le N$ exponentials & 1\\
+03 & rigidity & the distinguished basis is uniformly bounded in $L^\infty$
+   by a local Tur\'an--Nazarov estimate (free-standing; not used later) & 1,2\\
+04 & tool & the metric is real analytic; finitely many eigenfunctions embed
+   $M$ and $S^*M$ & 1\\
+05 & structure & every geodesic orbit closure is a torus of dimension $\le n$;
+   zero entropy, no ergodicity & 1,2,4\\[5pt]
+\multicolumn{4}{@{}l@{}}{\itshape\texttt{flatness/} --- the proof
+   proper}\\[2pt]
+06 & \textbf{torus} & a free analytic $\T^r$-action on $\calU\subset S^*M$
+   with $X=\sum\omega_aY_a$; $r\le n$ & 1,2,4\\
+07 & \textbf{descent} & the base velocity of each $Y_a$ is independent of the
+   fibre direction & 1,2,4,6\\
+08 & \textbf{flatness} & $r=n$; commuting Killing frame; flat coordinates;
+   \textbf{main theorem} & 6,7\\[5pt]
+\multicolumn{4}{@{}l@{}}{\itshape\texttt{flatness/} --- the
+   converse, and independent verification}\\[2pt]
+09 & converse & $\nu_\C=\abs H$, $2\abs H\le\nu_\R\le4\abs H$; a $2$-product
+   basis $\iff$ flat torus & 1\\
+10 & checks & direct sphere and dynamical obstructions; Lie-group curvature
+   corollary; the orbifold warning & 1,2,5,8\\
+11 & checks & an independent two-dimensional route away from the spherical
+   topologies; the full-surface corollary uses note~8 (Manning,
+   Nadirashvili, Wadsley) & 1,2,4,5,8\\[5pt]
+\multicolumn{4}{@{}l@{}}{\itshape\texttt{product-complexity/} --- a
+   different, still open problem}\\[2pt]
+12 & \emph{open} & proved model sufficiency, a factor-necessity conjecture,
+   and the quotient problem & 1,4,13\\
+13 & examples & three counterexamples constraining note~12 & 1\\
+16 & intermediate & row-finite products imply finite-frequency geodesics and
+   toral orbit closures; the general GO descent remains open & 1,2,4,5,13,15\\[5pt]
+\multicolumn{4}{@{}l@{}}{\itshape\texttt{product-complexity/} ---
+   equidistribution and further directions}\\[2pt]
+14 & bridge & transition measures converge to Koopman spectral measures;
+   QE/QUE and Anosov dynamics force product spreading; a short-time
+   cross-transition law equivalent to QUE, and why entropy cannot reach it
+   & 1,2,4,5,8,9\\
+15 & directions & uniform eigenspace width implies flatness. The dense-span
+   conjecture for geodesic rank remains open
+   & 1--10,14\\[5pt]
+\multicolumn{4}{@{}l@{}}{\itshape\texttt{spectral-characterizations/} ---
+   criteria using the full labelled spectral data}\\[2pt]
+17 & criterion & exact full-data iff for locally geodesic-orbit geometry;
+   global tensor stabilizer and quotient obstruction & 1\\
+18 & \emph{open} & balanced eigenspaces, the block-rotation gap, and the
+   proved constant-curvature case & 1,4,17\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The separate companion \emph{Exponential spectral multiplication and
+real-analytic metrics}, in \texttt{spectral-characterizations/}
+(\href{run:../spectral-characterizations/19-analytic-triple-products.tex}{Note~19}),
+studies exponential decay of triple products rather than exact support
+sparsity. It states a characterization of intrinsic real analyticity by
+triangle-defect decay, equivalently fixed-multiplier frequency-gap decay.
+It contains the full forward and converse arguments, a finite-multiplier
+jet criterion, and the limitations of weaker decay hypotheses. Its
+Section~8 connects finite spectral products to these estimates through
+the analytic bootstrap of note~4. It has its own
+section-based numbering and is independent of the flatness proof.
+
+The separate \href{run:../product-complexity/eigenfunction-algebras-and-surface-rigidity.tex}
+{research draft on eigenfunction algebras and surface rigidity}
+studies the hypothesis of Notes~12--13. Each product has finite spectral
+support, with no uniform bound on its size. On a closed connected surface
+Theorem~D of that draft claims equivalence with constant nonnegative
+Gaussian curvature. The uniform bound in the flatness theorem above
+is stronger and excludes the round sphere.
+
+\section{Where each hypothesis is used}
+
+It is worth knowing what would survive the failure of any one ingredient.
+
+\begin{description}
+\item[Sparsity, first use (note~2)] Bounds the number of frequencies of
+$\varphi_i\circ\gamma$.  Everything in notes 3, 5, 6, 7, 8 rests on this.
+Note~16 gives a bound depending on the first factor under
+row-finiteness. Mere finiteness of each product no longer suffices,
+as the example in Note~13, \S3 shows.
+\item[Sparsity, second use (note~7, Lemma 7.2)] Bounds the number of torus
+characters used by each lifted eigenfunction.  This is what the round sphere
+fails, and it is the reason descent can be proved at all --- descent is
+\emph{false} in the Zoll situation.
+\item[Analyticity (note~4)] Used only through two soft facts: the nonvanishing
+set of a nonzero analytic function is open dense, and analytic functions
+agreeing on a dense set agree.  Notes 2 and 3 do not use it.
+\item[Uniform $L^\infty$ bounds (note~3)] Not used in the main proof at all.
+The moment-measure argument in Note~7 requires only finiteness of
+the measure. See the remark after the definition of $\sigma_\mu$.
+\item[Compactness and smoothness] Compactness gives the Weyl law and closedness
+of $\Psi(S^*M)$.  Smoothness is what excludes the orbifold $\T^2/\{\pm1\}$
+(note~10, \S4), which satisfies a perfectly sparse product rule and would
+otherwise be a counterexample to everything.
+\item[Semiclassical black boxes] Egorov's theorem, the local Weyl law, and the
+symbol calculus for order-zero operators, all standard.  They appear in note~2
+(Proposition 2.2), note~2 (Lemma 2.4), note~7 (Lemma 7.3), and note~14
+(Proposition 14.2 and Theorem 14.12).
+\item[QE and QUE (note~14)] Not used in the flatness proof.  Note~14 runs the
+semiclassical bridge in the opposite direction: continuous classical spectrum
+forces weighted product spreading, while the complete short-time
+cross-transition law is equivalent to QUE.  These statements apply without sparsity, in particular to
+Anosov examples excluded by Note~5.
+\end{description}
+
+\section{Reading orders}
+
+\begin{description}
+\item[To understand the proof] 1, 2, 4, 6, 7, 8.  Note~3 can be read
+independently. Note~7W gives an alternative to the moment-measure
+argument after Lemma~7.2.
+\item[To rule out a specific manifold] 1, 2, 5, 10.  These give the practical
+tests: does the manifold have a geodesic along which some eigenfunction has
+many frequencies?  Is its geodesic flow ergodic, or does it have a hyperbolic
+closed geodesic?  Either answer settles the question without any of notes 6--8.
+\item[To check the hard step] 6, 7, then 11.  Note~11 proves the
+two-dimensional case by a route sharing only notes 1--5 with the general
+argument, and is therefore the best available independent check --- with one
+caveat: its treatment of non-round metrics on $S^2$ and $\R P^2$ is only a
+sketch, so the check is complete for the torus, the Klein bottle, and all
+surfaces of negative Euler characteristic.
+\item[For the open problem] 12, 13.  These are self-contained and do not depend
+on the rest.
+\item[For the intermediate product condition] 16.  It states the strict
+quantifier hierarchy, proves the row-by-row dynamical consequences, and
+separates what is proved from the GO/natural-reductivity conjectural frontier.
+\item[For the quantum-ergodicity perspective] 1, 2, then 14; add 5 for the
+toral and entropy contrast, and 8--9 for the compact-flat conclusion and
+examples.
+\item[For full-data characterizations] 17, then 18.  These use the labelled
+data $(\lambda_i,c_{ijk})$, not merely its support pattern: note~17 gives an
+exact local-GO criterion, while note~18 records a separate open homogeneity
+conjecture and its proved partial cases.
+\item[For analyticity from quantitative decay] Read the analytic triple-product
+companion in \texttt{spectral-characterizations/}. Note~4 supplies the finite-product comparison; the
+companion develops its exponential-decay criterion independently.
+\item[For geodesic rank] The last section of Note~15 treats the
+basis-free invariant $\nu_{\mathrm{geo}}(M,g)$ and proves the rank-one
+case directly.
+\end{description}
+
+\section{Open questions}
+
+\begin{enumquestion}
+\item Determine $\nu_\R(M)$ exactly for every compact flat manifold.  Note~9
+brackets it between $2\abs H$ and $4\abs H$ and gives a sufficient condition
+(quarter phases, Corollary 9.4) for the lower bound to be attained; the general
+case is open.
+\item Prove or disprove the factor-necessity conjecture for finite product
+bases, Conjecture 12.4, and characterise the quotient actions that preserve
+the property.  The primitive nonhomogeneous form, Conjecture 12.5, is the
+substantive factor question.
+\item Is there an \emph{algebraic} proof of the main theorem?  The heuristic of
+note~1, \S5 --- that the bounded hyperoperation $i*j=\{k:c_{ijk}\ne0\}$ should always
+be a finite quotient of an abelian group operation --- would give the theorem by
+dualising, and would explain the shape of the answer in note~9 much better than
+the analytic route does.  Notes 6--8 build the torus in phase space instead,
+which works but is not the conceptual explanation one would like.  Note~15,
+\S5 identifies the relevant existing framework: hypergroups and table algebras
+of bounded valency.
+\item Does the theorem survive for orbifolds, with ``flat'' replaced by ``flat
+orbifold''?  Note~10, \S4 shows the naive statement is the right guess and that
+the current proof cannot reach it.
+\item Can the quantifiers in note~14, Proposition 14.20 be reversed, giving a
+\emph{single} threshold $\varepsilon_0$ for which the effective product rank of
+every high-frequency eigenfunction on an Anosov manifold diverges
+(Conjecture 14.21)?  Note~14, Caution 14.H shows that no compactness argument
+can do this.  The clean sub-question is ergodic-theoretic and has nothing to do
+with eigenfunctions: is Proposition 14.16 stable, that is, does approximate
+pure-pointness of a fixed separating family force small entropy, uniformly in
+the number of atoms allowed?
+\end{enumquestion}
+
+\medskip
+
+Question (Q5) is deliberately \emph{not} ``prove QUE''.  Note~14,
+\S7 explains why: quantized cat maps are Anosov, satisfy an exact Egorov
+theorem, saturate the known entropy bounds, and still fail QUE.  Every
+ingredient this project can supply is a complexity statement, and QUE is an
+identification statement.
+
+\medskip
+
+Note~15 asks whether finiteness of $\nu_{\mathrm{geo}}$ alone forces
+flatness (Conjecture~15.20) and whether the phase torus of Note~6
+can be quantised without first proving flatness (Question~15.3).
+
+\end{document}

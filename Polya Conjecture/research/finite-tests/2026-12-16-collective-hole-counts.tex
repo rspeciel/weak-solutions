@@ -1,0 +1,396 @@
+% Created: 2026-12-16
+% Edited: 2026-12-16
+% Merged from: 99-polya/theory/notes/0006-prices-of-a-count.md, 0007-cut-factorization.md, 0008-neumann-localization.md, 0009-port-credit.md, 0010-per-hole-credit-limits.md, 0011-set-wise-correction.md
+% Source: 99-polya, ddef469046a5af85c3ac80e22fb23353d8101a1d
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\nle}{n_{\le0}}
+\newcommand{\nnonneg}{n_{\ge0}}
+\newcommand{\HH}{\mathcal H^1}
+\title{Counting many holes at once in the finite P\'olya test}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A count on the largest domain in a family ignores the modes lost
+when holes are removed. One bordered matrix gives a lower bound for
+this loss simultaneously for every subset of holes. Five-point
+experiments suggest that using the same correction for all subsets
+is expensive. We isolate the remaining maximization, estimate the
+size of the search and record a conditional localization by Neumann
+cuts. The one-percent computation remains open.
+\end{abstract}
+
+\section{What a family must pay}
+
+Count Dirichlet eigenvalues through the endpoint, with multiplicity.
+The \href{2026-10-20-polya-099-program.tex}{October program}
+asks, on each member of a finite family of hexagonal masks, for
+\[
+ 4\pi\theta N_K(1)\le\Phi(K)=|K|+\rho P(K),\qquad
+ \theta=\frac{49977}{50000},\quad
+ \rho=\frac{9\sqrt3}{19}\frac1{640}.
+\]
+Here $P$ denotes perimeter. The localization side is $6830$ and the
+rank cutoff is $3\,710\,007$. The target on arbitrary domains is
+$|\Omega|\lambda_j(\Omega)\ge0.99\cdot4\pi j$.
+The \href{../almost-polya/2026-11-17-finite-polya-test.tex}{finite
+decision theorem} gives a separate reduction.
+
+Let $V$ be the filled domain and $K_S$ the result of deleting the
+holes indexed by $S\subseteq[m]=\{1,\ldots,m\}$. Write
+$L(S)=N_V(1)-N_{K_S}(1)$ and choose $b_i$ such that
+$\Phi(K_S)\ge\Phi(V)-4\pi\theta\sum_{i\in S}b_i$.
+For separated interior polygonal holes $H_i$ take
+$b_i=(|H_i|-\rho P(H_i))/(4\pi\theta)$, with equality in the split.
+With $\mu=\Phi(V)/(4\pi\theta)-N_V(1)$ it suffices to show
+\begin{equation}\label{budget}
+ \max_S\left(\sum_{i\in S} b_i-L(S)\right)\le\mu .
+\end{equation}
+For the exact split this is equivalent to the whole family of tests.
+Replacing every count by $N_V(1)$ discards $L(S)$ entirely.
+
+Even a single hole can cost more area than the modes it removes.
+At a regular energy the count is unchanged by a sufficiently small disk
+puncture, by \href{../almost-polya/2026-11-24-discrete-reductions.tex}{zero point capacity}.
+At a larger scale, for concentric radii $5$ and $22.03$, numerical
+Bessel root counts and radial finite differences both give a loss of
+$6$ at energy one, against $25/4$ for the unweighted area.
+Neither observation implies positive excess of the punctured domain.
+
+\section{A single matrix for every subset}\label{ports}
+
+Let $A$ be a real symmetric matrix at the threshold, for example
+a stiffness matrix minus the energy times the mass matrix.
+In this section counts mean $\nle$ of principal blocks.
+Split each disjoint hole into its interior $I_i$ and separating nodes
+$\Gamma_i$ (ports in the scripts). Assume $A$ has no entries
+coupling $I_i$ to indices outside $I_i\cup\Gamma_i$. Write
+$F_S$ for the indices left after deleting the indicated holes,
+$\Gamma_S=\bigcup_{i\in S}\Gamma_i$ and $k_i=\nle(A[I_i])$.
+Take $d_i$ columns $W_i$ supported on $\Gamma_i$, put
+$W=(W_1,\ldots,W_m)$ and $d(S)=\sum_{i\in S}d_i$.
+
+\begin{proposition}\label{border}
+For every $S$,
+\[
+ \nle(A[F_S])+\sum_{i\in S} k_i+d(S)
+ \le \nle\begin{pmatrix}A&W\\ W^T&0\end{pmatrix}.
+\]
+If $A$ is invertible, put $Z=A^{-1}$, $M=W^T ZW$ and let $M[S]$
+retain the column groups in $S$. Then
+\begin{align}
+ L(S)&=\nle(A)-\nle(A[F_S])
+       =\sum_{i\in S}k_i+n_-(Z[\Gamma_S]),\label{loss}\\
+ L(S)&\ge\sum_{i\in S}k_i+d(S)-\nnonneg(M[S])
+       \ge\sum_{i\in S}k_i+d(S)-\nnonneg(M).\label{compressed}
+\end{align}
+Here $n_-$ is strict, including when a deleted block has a zero mode.
+\end{proposition}
+
+\begin{proof}
+In the bordered matrix discard the rows and columns of $\Gamma_S$
+and the auxiliary variables outside $S$. The remaining principal
+block is
+$A[F_S]\oplus\bigoplus_{i\in S}A[I_i]\oplus0_{d(S)}$.
+Interlacing gives the first assertion even for singular $A$.
+
+For invertible $A$ the bordered count is $\nle(A)+\nnonneg(M)$ by
+eliminating $A$. Using just $W_S$ gives the first inequality in
+\eqref{compressed}, and interlacing gives the second.
+For \eqref{loss} take as auxiliary columns all coordinate vectors
+of $\Gamma_S$. The block on $\Gamma_S$ and its auxiliaries is
+$\left(\begin{smallmatrix}A[\Gamma_S]&I\\I&0\end{smallmatrix}\right)$.
+It has equally many positive and negative eigenvalues by completing
+the square. Its inverse has zero upper left block, so eliminating it
+leaves the complementary principal block unchanged. Comparing the two
+counts gives \eqref{loss}.
+\end{proof}
+
+For related deletion identities see the
+\href{../almost-polya/2026-11-24-finite-masks-and-lattice-edge.tex}{lattice test}
+and \href{../almost-polya/2026-12-15-signed-count-tests.tex}{signed counts, Part 4}.
+A continuum application needs a valid comparison with the discrete
+counts. The five-point measurements below supply no such comparison.
+
+\paragraph{One correction.}
+Put $a_i=b_i-k_i$, $a(S)=\sum_{i\in S}a_i$ and $p=\nnonneg(M)$.
+A sufficient test is $p+\sum_i(a_i-d_i)_+\le\mu$.
+The interior counts alone also give $L(S)\ge\sum_{i\in S}k_i$.
+Combining this with several choices $(d^j,p^j)$ bounds the
+left side of \eqref{budget} from above by the linear program
+\[
+ U=\max_{0\le x_i\le1,\ t\in\R}
+ \{t:\ t\le a\cdot x,\quad
+ t\le p^j+(a-d^j)\cdot x\ \text{for every }j\}.
+\]
+Indeed every subset gives a feasible indicator vector with $t$
+equal to its shortfall. Numerical linear programming alone cannot
+certify the comparison.
+
+\paragraph{Separate corrections.}
+For one choice of $W$ put $c_i=d_i-a_i$. The sharper target is
+\begin{equation}\label{target}
+ T=\max_{S\subseteq[m]}\left\{\nnonneg(M[S])-\sum_{i\in S}c_i\right\}
+ \le\mu .
+\end{equation}
+By \eqref{compressed}, $T$ bounds the actual worst shortfall from above.
+For the same single choice of $W$, $T\le U$ since
+$\nnonneg(M[S])\le\min(d(S),p)$. Evaluating selected subsets gives
+\emph{lower} bounds on $T$.
+
+Two shortcuts have limitations. The nonnegative index is not
+submodular in general. For
+$\left(\begin{smallmatrix}-1&2\\2&-1\end{smallmatrix}\right)$
+both singleton indices vanish and the pair has index one.
+Also, if $M\preceq D+F$ with $D$ block diagonal by holes and
+$F\succeq0$ of rank $r$, the bound
+$\nnonneg(M[S])\le r+\sum_{i\in S}\nnonneg(D_i)$ is already available
+by the single-correction method. Restrict each group of columns to
+the negative eigenspace of $D_i$. The compressed $M$ then has at
+most $r$ nonnegative directions. A prescribed numerical list of
+column choices need not find these directions.
+
+\section{What the computations measure}
+
+Use the five-point Dirichlet Laplacian on a disk of radius $R$
+at grid spacing $h$, with holes of radius $r$ at lattice spacing $d$.
+Here $E=\theta=1$, $\rho=0$, and areas are numbers of grid sites
+times $h^2$. Each $\Gamma_i$ consists of the sites of the hole with
+a neighbour outside it. The scripts use floating-point factorizations
+and eigensolvers. The exact identities above require the stated
+inertia conventions even close to a pole.
+
+\paragraph{Choosing the columns.}
+The first construction adds one direction per hole in cyclic order,
+keeping $M$ negative definite. For the next direction take a negative
+direction of $Z-ZWM^{-1}W^TZ$ on that hole, if one exists. The
+Schur complement proves the invariant. The target is
+$d_i=\max(0,\lceil a_i\rceil)$, subject to the available dimension.
+On the first disk below only $16$ of $90$ requested directions
+were found this way.
+
+The second construction allows $p>0$. Put $\Gamma=\bigcup_i\Gamma_i$
+and let $\Pi$ project onto the negative eigenspace of $Z[\Gamma]$.
+Take the top $d_i$ eigenvectors of $\Pi[\Gamma_i]$ in each group.
+The table uses this single choice for both $U$ and $T$. The search
+starts at each singleton, adds holes greedily and then uses four
+annealing runs. Write $\widehat T$ for the largest objective
+in \eqref{target} found, including the empty set, and $s$ for the
+size of a maximizing set encountered.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$R$ & $h$ & $r$ & $d$ & $m$ & $U$ & $\widehat T$ & $s$ & $\mu$\\
+\midrule
+36  & .20 &  3 &  9 & 45  & 12.5 &  1.49 &  2 & 16.9\\
+50  & .20 &  3 &  9 & 89  & 23.7 &  1.72 &  3 & 18.8\\
+64  & .20 &  3 &  9 & 145 & 48.0 &  2.94 & 12 & 27.8\\
+75  & .25 &  5 & 15 & 69  & 38.2 &  5.53 & 14 & 29.9\\
+110 & .30 & 10 & 30 & 37  & 37.5 & 10.59 & 35 & 32.0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the last four rows $\widehat T<\mu<U$. The data leave both
+$T\le\mu$ and $T>\mu$ possible. Even $T>\mu$ would only defeat this
+choice of columns. The gap between $U$ and $\widehat T$ can include
+the relaxation to fractional $x$ and missed subsets as well as the
+cost of the common correction. In particular the first shortfall
+$1.49$ is for two holes. Dividing it by all $45$ sites gives a cost
+per \emph{available} hole, not per deleted hole.
+
+On the first disk optimizing the directions reduced $p$ from $20$ to
+$15$ and $U$ from $12.5$ to $9.4$. Combining one through five
+directions per hole in the linear program left $U$ at $12.5$.
+Discarding distant interactions is risky. Keeping only blocks of $M$
+between holes more than $5.5$ spacings apart still gave norm $6.2$
+and $31$ positive eigenvalues out of $90$.
+Averaging upper counts at energies $E_j\ge1$ with nonnegative weights summing
+to one can smooth the integer losses, but also charges the average
+of $N_V(E_j)-N_V(1)$ against $\mu$.
+
+\section{Why independent holes are expensive}
+
+An envelope test bounds the count on a whole branch by that of its
+largest member and pays with the least weight of any member.
+Consider $m$ independently present or absent features. Suppose a
+branch fixes the features in $I$, prohibits those outside $J$ and
+allows all $I\subseteq S\subseteq J$. If every successful interval
+has $(|I|,|J|)\in\mathcal A$, covering all patterns requires at least
+\begin{equation}\label{layers}
+ \max_{0\le j\le m}
+ \frac{\binom mj}
+ {\displaystyle\max_{\substack{(i,u)\in\mathcal A\\i\le j\le u}}
+          \binom{u-i}{j-i}}
+\end{equation}
+intervals, since the denominator bounds the number of $j$-sets in
+one interval. A vanishing denominator means no such cover exists.
+
+\paragraph{Model for $\mathcal A$.}
+Let $V$ be a disk, and write $H,P_h$ for the area and perimeter
+of one of the congruent holes. The largest domain has $i$ holes,
+whereas the smallest weight occurs at $u$ holes if $H>\rho P_h$.
+Inserting $4\pi N(1)\simeq |K|-P(K)$ gives the model constraint
+\[
+ u(H-\rho P_h)-i\theta(H+P_h)\le
+ B=(1-\theta)|V|+(\theta+\rho)P(V).
+\]
+The combinatorics of \eqref{layers} is exact. The spectral estimate
+is heuristic, and the calculation assumes the feature family
+survives the geometric filters. The scripts sample layers and use
+floating-point log binomials. None of the following exponents is
+a proved complexity bound.
+
+For $R=3400$, $r=10$, $d=30$, the experiment counts $39\,653$
+sites at distance at most $R-d$ from the centre. It estimates
+$\log_{10}$ of the number of leaves at $10\,850$. Crediting each
+undecided hole with its own Dirichlet count, also estimated by two
+terms, still gives $8165$. The analogous estimate for $r=3$, $d=9$
+is $102\,620$ before any credit. Even when a uniform loss allowance
+$\ell$ per undecided hole is available, a single root test in this
+model requires $4\pi\theta m\ell\le B$, or $\ell\lesssim0.0068$
+in the last example. A zero exponent in this model does not produce
+a certificate.
+
+\paragraph{Two limits of geometric pruning.}
+A connected witness outside a forbidden closed ring cannot enter
+its bounded complementary component. This does not exclude a partial
+hole with a passage through the ring. Also, a maximizer of
+$N-\Phi/(4\pi\theta)$ in a family closed under filling satisfies
+$\Delta N\le\Delta\Phi/(4\pi\theta)$ on filling. Bounding the cost
+of deletion in \eqref{budget} needs the opposite direction, up to
+the available margin.
+
+The local stress balance illustrates the difficulty. Suppose a smooth
+witness has Dirichlet eigenfunctions $u_j$ with weights $\xi_j$ and
+$\sum_j\xi_j(\partial_\nu u_j)^2=\kappa$ on the boundary. Set
+\[
+ T_0=\sum_j\xi_j\left(\nabla u_j\otimes\nabla u_j-
+ \tfrac12(|\nabla u_j|^2-\lambda_j u_j^2)I\right).
+\]
+It is divergence free, $T_0\nu=\kappa\nu/2$ on the boundary, and
+$\operatorname{tr}T_0=\sum_j\xi_j\lambda_j u_j^2$. If a disk $D$
+centred at $z$ contains exactly one hole $H$ with
+$\overline H\subset D$ and $\overline D\setminus\overline H$ in the witness,
+integration gives
+\[
+ \int_{\partial D}(x-z)\cdot T_0\nu
+ =\kappa |H|+\int_{D\setminus\overline H}\operatorname{tr}T_0 .
+\]
+Integration on the whole witness gives mean trace $\kappa$.
+Thus the hole contributes just as if it were filled at this mean
+density. This identity alone supplies no extra perimeter penalty.
+
+\section{Cuts and a conditional localization}
+
+For a polygonal partition of a box containing $K$, take on each
+open piece $R_i$ the space of $H^1(R_i)$ functions vanishing a.e.
+off $K$, free along the cuts. Write $N_i(K)$ for its count at one.
+Restriction of zero extensions preserves mass and energy in the
+direct sum. Hence for any weights with $\sum_i\phi_i(K)\le\Phi(K)$,
+\[
+ \sup_{K\in\mathcal C}(4\pi\theta N_K(1)-\Phi(K))
+ \le\sum_i\sup_{K\in\mathcal C}(4\pi\theta N_i(K)-\phi_i(K)).
+\]
+One can count area and physical perimeter inside each open piece,
+dropping edges on cuts. For a mesh edge of length $l$ on a cut,
+the bound $\rho l|x-y|\ge\rho l(x-y)$ for the two occupancy bits
+also allows opposite signed charges to the pieces. The suprema can
+then be evaluated separately on the projected families. When
+states on different pieces are constrained, maximizing the sum
+over compatible states can improve the result.
+
+The two-term model charges about two units of $4\pi N$ per unit
+length of new cut. For the disk of radius $3030$ with $381$ optional
+bumps of height $384$, the interval estimate gives $10^{108.9}$
+classes. Cutting undecided bumps at their bases gives about $10^{9.2}$
+in the staircase model. Cutting around every potential interior hole
+instead costs a perimeter term for each site.
+
+\paragraph{A continuum variant.}
+Fix $Q=(0,L)^2$, $0<r_0\le L$. For open $U\subseteq Q$ and relatively
+open $\Gamma\subseteq\partial Q$ use the mixed space
+\[
+ \{u\in H^1(Q):u=0\ \text{a.e. on }Q\setminus U,\quad
+ \operatorname{Tr}u=0\ \text{a.e. on }\partial Q\setminus\Gamma\}.
+\]
+Let $N_{U,\Gamma}$ be its variational count. Vanishing a.e. can
+ignore slits. This enlargement is harmless for the upper bound.
+Suppose for fixed $\gamma>0$, $c,C\ge0$ and every such pair that
+\begin{equation}\label{mixed}
+ 4\pi\gamma N_{U,\Gamma}(1)\le
+ |U|+c\HH(\Gamma)+C\sum_{v\text{ corner of }Q}
+ \frac{|U\cap B(v,r_0)|}{\pi r_0^2/4}.
+\end{equation}
+Then for every bounded open $D\subset\R^2$ and $E>0$,
+\[
+ 4\pi\gamma N_D(E)\le E|D|\left(1+\frac{4c}{L}+\frac{4C}{L^2}\right).
+\]
+Indeed dilate $D$ by $\sqrt E$ and restrict to a uniformly translated
+grid of side $L$. Use the intersection of the dilated domain with each
+square boundary as free part. The trace condition follows by approximating
+in $H^1_0$ by compactly supported smooth functions. Bracket as above
+and average. Counting each cut twice gives mean free length $4/L$
+times the area. At each grid vertex the four quarter-disks assemble
+to one disk, and the mean vertex density is $L^{-2}$. Fubini gives
+the last term.
+
+The hypothesis is open. For example take a quarter-disk of radius
+$j_{0,1}$ at a corner, free on the straight sides, with $L>j_{0,1}$
+and $r_0\le j_{0,1}$. Reflection gives one mode through energy one.
+Thus $C\ge4\pi\gamma-\pi j_{0,1}^2/4-2cj_{0,1}$.
+Removing a concentric disk of vanishing radius and imposing Dirichlet
+data on its arc scarcely changes the eigenvalue, by a logarithmic
+cutoff. Start with radius slightly larger than $j_{0,1}$ to retain
+the mode. A charge only for touching the vertex would disappear.
+Compare the \href{../almost-polya/2026-11-24-cell-fractions-and-neumann-cuts.tex}{weighted-cell transfer}.
+
+For $L=1000$, $c=1$, ignoring the corner term in the cost model gives
+slack $1/(0.99(1+4/L))-1\simeq0.00608$. Even then $725$ sites of
+radius $10$ at spacing $30$ in a disk of radius $485$ give about
+$10^{193}$ envelope classes. The open problem in \eqref{target} is
+to bound the index for all subsets together without enumerating them.
+
+\section*{Source and experiments}
+Condensed from \texttt{99-polya}, version 0.1,
+notes 0006--0011 and the class-count experiments of 23 October 2026
+(commit \texttt{ddef469046a5}). The presentation and the proof of
+Proposition~\ref{border} have been revised.
+The \href{2026-12-16-collective-hole-counts/}{experiment folder}
+retains the \href{2026-12-16-collective-hole-counts/theory/paper/parameters.toml}{parameters}
+and the \href{2026-12-16-collective-hole-counts/computation/experiments/class-count/README.md}{original tables and instructions}.
+The source notes and parameters are under
+\href{2026-12-16-collective-hole-counts/theory/LICENSE}{CC BY 4.0}
+and the scripts under the
+\href{2026-12-16-collective-hole-counts/LICENSE}{MIT license}.
+Descriptions of exact counts in the tables refer to spectral
+formulas evaluated numerically.
+
+Use Python 3.11 or newer with the
+\href{2026-12-16-collective-hole-counts/computation/experiments/requirements.txt}{experiment requirements}.
+From the \href{2026-12-16-collective-hole-counts/computation/experiments/class-count/}{script directory},
+the following commands reproduce selected experiments.
+\begin{verbatim}
+python3 -B intervals.py
+python3 -B localization.py --holes 1000
+python3 -B concentric.py check 5 22.03
+python3 -B ports.py identity 40 0.25 5 15 1 4
+python3 -B ports.py setwise 36 0.2 3 9 1 4
+\end{verbatim}
+The last arguments are $R,h,r,d,E$ and the number of trials or
+annealing runs. The remaining scripts measure bump counts
+(\texttt{bumps.py}), cut costs (\texttt{cut.py}, \texttt{cuts.py})
+and the effect of changes in the surrounding domain
+(\texttt{spectra.py}). The original tables include runs beyond the
+examples above. All reported solver results are numerical evidence.
+\end{document}

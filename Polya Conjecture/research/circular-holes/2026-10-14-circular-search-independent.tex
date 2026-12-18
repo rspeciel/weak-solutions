@@ -1,0 +1,93 @@
+% Created: 2026-10-14
+% Edited: 2026-11-19, 2026-12-15
+% Merged from: RESULT.md; README.md
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+}\makeatother
+\begin{document}
+\hypertarget{independent-circular-domain-counterexample-search--14-october-2026}{%
+\section{Independent circular-domain counterexample search --- 14 October 2026}\label{independent-circular-domain-counterexample-search--14-october-2026}}
+
+\textbf{Result: no counterexample candidate was found.} This package executed conforming polynomial Ritz searches, including a deliberate large-perimeter branch, independent spectral controls, and a subsequent finite-element cross-check of both optimized geometries through rank 512. Its eigenvalues are floating approximations to variational upper bounds. The unfavorable results do not exclude the tested continuum domains, much less the circular class.
+
+The domain throughout is
+
+\[
+\Omega=\mathbb D\setminus\bigcup_{i=1}^{m}\overline{B(c_i,r_i)},
+\qquad |c_i|+r_i<1,\qquad |c_i-c_j|>r_i+r_j.
+\]
+
+The reported diagnostic is
+
+\[
+R_k=\frac{|\Omega|\lambda_k^{\rm Ritz}}{4\pi k}
+=\frac{(1-\sum_i r_i^2)\lambda_k^{\rm Ritz}}{4k}.
+\]
+
+The polynomial solver diagonalizes the full retained trial-space matrix and records its ordered prefix. The sparse FEM solver records ordered retained Ritz values, with every index from one represented; completeness of the lowest FE spectrum is \textbf{not certified}. Small residuals and orthogonality do not certify this completeness. No selected isolated branch is treated as a full spectrum. No value below one occurred in any recorded evaluation.
+
+\paragraph{Geometry and objective.}
+The 97 initial geometries included a disk control. A separate
+positive-screen search tested 30 single and 144 two-hole configurations.
+The three- and four-hole optimizations imposed $\sum r_i\ge1.05,1.30$
+and yielded 1062 and 537 feasible spectra from 2016 and 2772 calls.
+For the three-hole optimizer, increasing degree \texttt{18\ →\ 26\ →\ 34} changed the minimum ratio \texttt{1.367483\ →\ 1.266989\ →\ 1.204475}. For four holes it changed \texttt{1.487266\ →\ 1.349598\ →\ 1.263103}. The movement to larger witnessing ranks is partly the increasing resolved range. It is not evidence of convergence to a violation. High-rank ratios approaching one are compatible with Pólya.
+
+The selected geometries and entire saved spectra are in \href{2026-10-14-circular-search-independent/computations/crosscheck_candidates.json}{crosscheck\_candidates.json}, shared with the separate finite-element search. That derived file is not another search and is not a certificate.
+
+\hypertarget{f-readme-md}{}
+\paragraph{Trial space and quadrature.}
+Multiply every real Zernike polynomial of total degree at most $d$
+by $(1-|z|^2)\prod_i(|z-c_i|^2-r_i^2)$. All traces vanish. Retain
+every cross term in the mass and stiffness.
+The Gram matrices integrate over the outer disk and subtract the integrals over every hole. Polar product quadrature uses enough angular and radial nodes to integrate the polynomial integrands exactly in exact arithmetic. Specifically, the mass integrand has degree at most \texttt{D=2d+4(m+1)}, angular node count \texttt{D+3}, and radial Gauss--Legendre node count \texttt{floor((D+3)/2)}. This also integrates the lower-degree stiffness integrands. Floating subtraction, matrix arithmetic, and eigensolutions are not interval certified.
+
+The mass matrix is diagonally scaled and then diagonalized. Directions whose scaled mass eigenvalue is at most \texttt{1e-10} times the largest are dropped. This selects another conforming trial subspace in exact arithmetic; it does not justify ignoring floating point error. Since the filtered subspaces need not be nested, strict numerical monotonicity under degree refinement is not an assumption. No returned Ritz eigenvalue is treated as a lower bound.
+
+\paragraph{Numerical limits.}
+  Independent Bessel-zero disk references agree with degree-36 values through rank 160 to relative error at most \texttt{1.36e-9}; through rank 80 the maximum relative discrepancy is below \texttt{4.2e-13}.
+
+  An independent Bessel-determinant root calculation for the concentric radius-\texttt{1/2} annulus gives degree-36 relative errors at most \texttt{2.76e-6} through rank 40, \texttt{1.16e-4} through rank 80, and \texttt{0.00577} through rank 160. That root calculation is itself floating point, not interval certified.
+
+  Increasing the already exact-degree quadrature by four radial and eight angular nodes changes the ten degree-28 comparison spectra by at most \texttt{1.39e-7} relatively. The disk change is below \texttt{2e-13}.
+
+  Degree-28 to degree-36 changes through rank 160 reach about 38\% on one difficult six-hole geometry, despite the small quadrature change. The dominant limitation there is the trial-space approximation, not apparent quadrature convergence. No false accuracy claim is based on quadrature refinement alone.
+
+\paragraph{Independent FEM check.}
+The follow-up imported the sibling investigation's \href{2026-10-14-high-perimeter-circular-search/computations/circular_fem.py}{circular FEM solver} read-only. Its exact source hash is recorded in fem\_crosscheck.json. The mesh uses an inscribed outer polygon and circumscribed hole polygons, so the polygonal domain lies inside the intended circular domain in the mathematical construction. The comparison uses the original circular area. P2 finite elements on this polygonal domain therefore give another conforming variational strategy; its floating implementation is not a rigorous numerical certificate.
+
+Both calculations used boundary level 1, maximum triangle area \texttt{0.00035*(1-sum(r\_i²))}, and 512 eigenvalues. The three-hole geometry had 26,802 free degrees of freedom and 13,756 triangles; the four-hole geometry had 26,664 and 13,741. Meshes, all spectra, residuals, and the free-index sets are preserved in \texttt{computations/fem\_crosscheck\_data/}.
+
+The three-hole minimum through rank 512 is \texttt{1.112624608} at rank 500. The four-hole minimum is \texttt{1.142021860} at rank 506. These correspond to positive computed trial-count deficits of approximately \texttt{56.3123} and \texttt{71.8631}, respectively. The declining percentage at high rank is not a near violation.
+
+The circle input geometries were checked \textbf{exactly} by interpreting the saved binary64 coordinates and radii as dyadic rationals. All positive-radius, outer-containment, pair-separation, and positive-area inequalities passed. The exact rational margins are saved in the JSON. This validates the input circle geometries, not the floating eigenvalue enclosures or polygon meshes. The smallest outer gaps are approximately \texttt{0.00590909} and \texttt{0.00759246}, and the smallest inter-hole gaps are \texttt{0.22582696} and \texttt{0.00672761}.
+
+The maximum algebraic relative residuals are \texttt{3.20e-13} and \texttt{3.89e-13}. The four-hole mass-orthogonality error is \texttt{1.60e-14}. For the three-hole case, the solver's \texttt{\textless{}1e-6} orthogonality assertion passed, but its exact statistic was not retained: after its mesh and spectra had been saved, an integer-type JSON serialization failure interrupted the metadata write. The durable arrays were recovered without repeating the eigensolution, and the recovery is explicitly recorded. The polygon area losses relative to the circular areas were approximately \texttt{0.02670\%} and \texttt{0.03398\%}. Small residuals check the finite matrix solution; they do not estimate the continuum spectral truncation error or certify recovery of every lowest FE mode. A sibling audit found that ARPACK can miss near-degenerate low modes despite small residuals on another geometry. The same-mesh requested-count guards below address whether that instability is observed on these two optimized geometries; they are not a completeness certificate.
+
+The direct 192-versus-384 comparison is below \texttt{7.89e-15} for both domains. Thus \textbf{no requested-count prefix instability was observed on these two optimized geometries}. This is not a certificate that every lowest FE mode was recovered, does not compare indices 385--512 with a still larger solve, and does not repair the instability found on a different geometry. The trial-count interpretation and all continuum-exclusion limitations remain.
+
+\paragraph{Reproduction.}
+The \href{2026-10-14-circular-search-independent/computations/}{computations}
+use \href{2026-10-14-circular-search-independent/computations/requirements.txt}{pinned packages}
+and single-threaded linear algebra. The original polynomial driver
+used $(d,k_{\max})=(20,90),(28,160)$ and $(24,160)$ with the
+screen's candidate JSON. Preserve exact geometry checks separately
+from estimates of the floating matrices.
+\end{document}

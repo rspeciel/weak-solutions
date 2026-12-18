@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Om}{\Omega}
+\newcommand{\pa}{\partial}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\La}{\Lambda}
+\newcommand{\pair}[2]{\left\langle #1,#2\right\rangle}
+
+\title{01. Foundations: The Calder\'on Problem and the Dirichlet-to-Neumann Map}
+\author{}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This module states the classical Calder\'on inverse conductivity problem in a
+functional-analytic form that remains meaningful for bounded measurable
+conductivities.  It also records the quadratic-form formulation, partial
+boundary data, the Alessandrini identity, the reduction to a Schr\"odinger
+equation, and the diffeomorphism obstruction in the anisotropic problem.
+Module~02 records the known results and current open cases.  Later modules
+use the definitions and sign conventions fixed here without repeating their
+derivations.
+\end{abstract}
+
+\section{The direct conductivity problem}
+
+Let \(n\geq 2\), and let \(\Om\subset\R^n\) be a bounded, connected Lipschitz
+domain.  An \emph{isotropic conductivity} is a real function
+\(\gamma\in L^\infty(\Om)\) satisfying the uniform ellipticity bounds
+\begin{equation}\label{eq:ellipticity}
+  0<\lambda\leq \gamma(x)\leq \lambda^{-1}
+  \quad\text{for almost every }x\in\Om
+\end{equation}
+for some \(\lambda>0\).  Given a boundary voltage
+\(f\in H^{1/2}(\pa\Om)\), the electric potential \(u_f\in H^1(\Om)\) is the
+unique weak solution of
+\begin{equation}\label{eq:conductivity}
+  \nabla\cdot(\gamma\nabla u_f)=0\quad\text{in }\Om,
+  \qquad \Tr u_f=f\quad\text{on }\pa\Om.
+\end{equation}
+Thus \(u_f-F\in H^1_0(\Om)\), for any \(H^1\)-extension \(F\) of \(f\), and
+\begin{equation}\label{eq:weak}
+  \int_\Om \gamma\nabla u_f\cdot\nabla\phi\,dx=0
+  \qquad\text{for every }\phi\in H^1_0(\Om).
+\end{equation}
+Existence and uniqueness follow from the trace theorem and the
+Lax--Milgram lemma.
+
+In the physical model, Ohm's law gives the current density
+\(J=-\gamma\nabla u_f\), and conservation of charge gives
+\(\nabla\cdot J=0\).  Sign conventions for current differ in the EIT
+literature; throughout this note the Dirichlet-to-Neumann map is defined
+using the \emph{outward conormal derivative}
+\(\gamma\pa_\nu u_f\).
+
+\section{The Dirichlet-to-Neumann map}
+
+The weak Dirichlet-to-Neumann (DN) map is the bounded operator
+\[
+  \La_\gamma:H^{1/2}(\pa\Om)\longrightarrow H^{-1/2}(\pa\Om)
+\]
+defined by
+\begin{equation}\label{eq:weak-dn}
+  \pair{\La_\gamma f}{g}
+  :=
+  \int_\Om \gamma\nabla u_f\cdot\nabla G\,dx,
+\end{equation}
+where \(G\in H^1(\Om)\) is any function with \(\Tr G=g\).  The value is
+independent of the chosen extension \(G\), by \eqref{eq:weak}.  If
+\(\gamma\), \(\pa\Om\), and \(u_f\) are smooth enough, then
+\[
+  \La_\gamma f=\gamma\,\pa_\nu u_f\big|_{\pa\Om}.
+\]
+
+For real-valued data, \(\La_\gamma\) is self-adjoint and nonnegative:
+\begin{equation}\label{eq:energy}
+  \pair{\La_\gamma f}{g}
+   =\int_\Om\gamma\nabla u_f\cdot\nabla u_g\,dx,
+  \qquad
+  \pair{\La_\gamma f}{f}\geq 0.
+\end{equation}
+Its kernel consists of the constants.  Calder\'on's original datum was the
+power quadratic form
+\begin{equation}\label{eq:power}
+  Q_\gamma(f)
+  :=\pair{\La_\gamma f}{f}
+  =\min_{\substack{v\in H^1(\Om)\\ \Tr v=f}}
+       \int_\Om\gamma|\nabla v|^2\,dx.
+\end{equation}
+Knowing \(Q_\gamma\) for every \(f\) is equivalent, by polarization, to
+knowing the full operator \(\La_\gamma\).
+
+Many experiments prescribe currents and measure voltages.  This gives the
+Neumann-to-Dirichlet map.  After restricting currents to have zero total
+flux and taking voltages modulo constants, it is the inverse of the DN map;
+the two idealized full-data formulations therefore contain the same
+information.
+
+\paragraph{Why \(n\geq2\).}
+In one dimension, for \(\Om=(a,b)\), the DN map only determines the total
+resistance
+\[
+  R_\gamma=\int_a^b\frac{dx}{\gamma(x)}.
+\]
+Indeed it is represented on the two endpoints by
+\[
+  \La_\gamma
+  =\frac1{R_\gamma}
+    \begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+Thus an arbitrary one-dimensional conductivity cannot be recovered.
+
+\section{The inverse problem}
+
+Fix an admissible class \(\mathcal A\) of conductivities satisfying
+\eqref{eq:ellipticity}.  The \emph{full-data isotropic Calder\'on problem}
+asks:
+\begin{quote}
+  Does \(\La_{\gamma_1}=\La_{\gamma_2}\) imply
+  \(\gamma_1=\gamma_2\) almost everywhere in \(\Om\), for
+  \(\gamma_1,\gamma_2\in\mathcal A\)?  If so, can \(\gamma\) be
+  reconstructed from \(\La_\gamma\), and how stable is the reconstruction?
+\end{quote}
+These are three logically distinct questions.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+  \item \emph{Uniqueness:} injectivity of \(\gamma\mapsto\La_\gamma\).
+  \item \emph{Reconstruction:} an exact or convergent procedure that
+        recovers \(\gamma\) from the entire operator \(\La_\gamma\).
+  \item \emph{Stability:} under stated a priori bounds, an estimate of the
+        form
+        \[
+          \|\gamma_1-\gamma_2\|_X
+          \leq
+          \omega\!\left(
+          \|\La_{\gamma_1}-\La_{\gamma_2}\|
+          _{H^{1/2}\to H^{-1/2}}\right),
+        \]
+        where \(\omega(t)\to0\) as \(t\to0\).
+\end{enumerate}
+The admissible class and its a priori bounds are part of any correct
+stability statement.
+
+\subsection*{Partial boundary measurements}
+
+Let \(\Gamma_D,\Gamma_N\subset\pa\Om\) be nonempty open sets, used for
+Dirichlet inputs and Neumann observations.  Define
+\[
+  \widetilde H^{1/2}(\Gamma)
+  :=\overline{C^\infty_c(\Gamma)}^{\,H^{1/2}(\pa\Om)}.
+\]
+The partial data are the bilinear measurements
+\begin{equation}\label{eq:partial-data}
+  \pair{\La_\gamma f}{g},
+  \qquad
+  f\in\widetilde H^{1/2}(\Gamma_D),\quad
+  g\in\widetilde H^{1/2}(\Gamma_N).
+\end{equation}
+This definition avoids ambiguities in restricting an
+\(H^{-1/2}(\pa\Om)\) distribution to a boundary subset.  The
+\emph{local-data problem} usually means
+\(\Gamma_D=\Gamma_N=\Gamma\).  Different partial-data theorems use
+different geometries and different input/output sets, so the sets in
+\eqref{eq:partial-data} must always be specified.
+
+\section{The fundamental integral identity}
+
+Let \(u_j\in H^1(\Om)\) solve
+\[
+  \nabla\cdot(\gamma_j\nabla u_j)=0,\qquad
+  \Tr u_j=f_j,\qquad j=1,2.
+\]
+Then the Alessandrini identity is
+\begin{equation}\label{eq:alessandrini}
+  \pair{(\La_{\gamma_1}-\La_{\gamma_2})f_1}{f_2}
+  =
+  \int_\Om(\gamma_1-\gamma_2)
+       \nabla u_1\cdot\nabla u_2\,dx.
+\end{equation}
+Consequently, equality of the DN maps gives
+\[
+  \int_\Om(\gamma_1-\gamma_2)
+       \nabla u_1\cdot\nabla u_2\,dx=0
+\]
+for every such pair of solutions.  Most uniqueness proofs construct
+families of solutions for which these products detect the unknown
+coefficient.
+
+For \(\eta\in L^\infty(\Om)\), with \(\gamma+t\eta\) uniformly elliptic
+for small \(t\), the Fr\'echet derivative of
+\(\gamma\mapsto\La_\gamma\) in the \(L^\infty\) topology has the
+corresponding bilinear form
+\begin{equation}\label{eq:linearization}
+  \pair{D\La_\gamma[\eta]f}{g}
+  =
+  \int_\Om \eta\,\nabla u_f^\gamma\cdot\nabla u_g^\gamma\,dx.
+\end{equation}
+At a constant background, complex harmonic exponentials turn
+\eqref{eq:linearization} into Fourier information about \(\eta\).  Calder\'on
+proved injectivity of this linearized map in his 1980 paper.
+
+\section{Reduction to a Schr\"odinger equation}
+
+Assume that \(\gamma\) extends as a positive \(C^2\) function to a
+neighborhood of \(\overline\Om\).  The identities below are understood
+weakly, and classically when the boundary and boundary data are
+sufficiently smooth.
+
+The Liouville change of variables
+\[
+  v=\gamma^{1/2}u,\qquad
+  q=\gamma^{-1/2}\Delta(\gamma^{1/2})
+\]
+transforms the conductivity equation into
+\begin{equation}\label{eq:schrodinger}
+  (-\Delta+q)v=0\quad\text{in }\Om.
+\end{equation}
+If \(\La_q\varphi=\pa_\nu v|_{\pa\Om}\) denotes the Schr\"odinger DN map,
+then
+\begin{equation}\label{eq:dn-relation}
+  \La_q\varphi
+  =
+  \gamma^{-1/2}\La_\gamma(\gamma^{-1/2}\varphi)
+  +\frac12\gamma^{-1}(\pa_\nu\gamma)\varphi
+  \quad\text{on }\pa\Om.
+\end{equation}
+Thus, once \(\gamma|_{\pa\Om}\) and
+\(\pa_\nu\gamma|_{\pa\Om}\) are controlled, conductivity data determine
+Schr\"odinger Cauchy data.  If
+\((-\Delta+q_j)v_j=0\) with
+\(v_j|_{\pa\Om}=\varphi_j\), then the analogous integral identity is
+\[
+  \pair{(\La_{q_1}-\La_{q_2})\varphi_1}{\varphi_2}
+  =
+  \int_\Om(q_1-q_2)v_1v_2\,dx.
+\]
+For rough conductivities, \(q\) may only be a distribution; modern
+low-regularity proofs must interpret this reduction accordingly or work
+directly with the conductivity equation.
+
+\section{Anisotropic conductivities and the gauge obstruction}
+
+An \emph{anisotropic conductivity} is a measurable symmetric matrix field
+\(A(x)\) satisfying
+\[
+  \lambda|\xi|^2\leq \xi^T A(x)\xi
+  \leq\lambda^{-1}|\xi|^2
+  \quad\text{for a.e. }x\in\Om,\ \xi\in\R^n.
+\]
+The equation and conormal derivative become
+\[
+  \nabla\cdot(A\nabla u)=0,
+  \qquad
+  \La_A f=\nu\cdot A\nabla u\big|_{\pa\Om},
+\]
+with the same weak definition as in \eqref{eq:weak-dn}.
+
+There is an unavoidable nonuniqueness.  Let
+\(F:\overline\Om\to\overline\Om\) be a sufficiently regular
+diffeomorphism and put, for \(y=F(x)\),
+\begin{equation}\label{eq:pushforward}
+  (F_*A)(y)
+  =
+  \frac{DF(x)A(x)DF(x)^T}{|\det DF(x)|}.
+\end{equation}
+If \(F|_{\pa\Om}=\Id\), then a change of variables in the energy form gives
+\begin{equation}\label{eq:gauge}
+  \La_{F_*A}=\La_A.
+\end{equation}
+For partial data, the same obstruction is present when \(F\) fixes the
+measured portions \(\Gamma_D\cup\Gamma_N\).  The anisotropic Calder\'on
+problem must therefore ask for recovery only \emph{up to this
+boundary-fixing diffeomorphism gauge}.
+
+For \(n\geq3\), the matrix conductivity is equivalent to the Riemannian
+metric
+\begin{equation}\label{eq:metric}
+  g=(\det A)^{1/(n-2)}A^{-1},
+\end{equation}
+since \(A^{ij}=|g|^{1/2}g^{ij}\).  The anisotropic problem is consequently
+the geometric problem of recovering a metric from its harmonic boundary
+energy form (equivalently, its density-weighted harmonic DN map), up to
+the boundary-fixing diffeomorphism gauge.  Formula \eqref{eq:metric}
+degenerates in dimension two; at the metric level, two-dimensional
+harmonic functions also have conformal invariance.  These issues should
+not be conflated with scalar isotropic uniqueness.
+
+\section{Scope}
+
+The classical Calder\'on problem discussed here is the static, local,
+second-order elliptic inverse problem at zero frequency.  Closely related
+but distinct subjects include fixed-frequency Schr\"odinger problems,
+fractional and other nonlocal Calder\'on problems, nonlinear conductivity
+equations, Maxwell and elasticity systems, time-dependent inverse
+problems, electrode models, and inverse problems with interior data.
+
+\begin{thebibliography}{9}
+
+\bibitem{Calderon1980}
+A.~P. Calder\'on,
+\emph{On an inverse boundary value problem},
+Seminar on Numerical Analysis and its Applications to Continuum Physics,
+Sociedade Brasileira de Matem\'atica, Rio de Janeiro (1980), 65--73;
+reprinted in Comput.\ Appl.\ Math.\ \textbf{25} (2006), 133--138.
+\href{https://doi.org/10.1590/S0101-82052006000200002}{doi:10.1590/S0101-82052006000200002}.
+
+\bibitem{KohnVogelius1984}
+R.~V. Kohn and M.~Vogelius,
+\emph{Determining conductivity by boundary measurements},
+Comm.\ Pure Appl.\ Math.\ \textbf{37} (1984), 289--298.
+\href{https://doi.org/10.1002/cpa.3160370302}{doi:10.1002/cpa.3160370302}.
+
+\bibitem{SylvesterUhlmann1987}
+J.~Sylvester and G.~Uhlmann,
+\emph{A global uniqueness theorem for an inverse boundary value problem},
+Ann.\ of Math.\ (2) \textbf{125} (1987), 153--169.
+\href{https://doi.org/10.2307/1971291}{doi:10.2307/1971291}.
+
+\bibitem{AstalaPaivarinta2006}
+K.~Astala and L.~P\"aiv\"arinta,
+\emph{Calder\'on's inverse conductivity problem in the plane},
+Ann.\ of Math.\ (2) \textbf{163} (2006), 265--299.
+\href{https://doi.org/10.4007/annals.2006.163.265}{doi:10.4007/annals.2006.163.265}.
+
+\bibitem{AstalaLassasPaivarinta2005}
+K.~Astala, M.~Lassas, and L.~P\"aiv\"arinta,
+\emph{Calder\'on's inverse problem for anisotropic conductivity in the
+plane},
+Comm.\ Partial Differential Equations \textbf{30} (2005), 207--224.
+\href{https://doi.org/10.1081/PDE-200044485}{doi:10.1081/PDE-200044485}.
+
+\bibitem{FeldmanSaloUhlmann2025}
+J.~Feldman, M.~Salo, and G.~Uhlmann,
+\emph{The Calder\'on Problem: An Introduction},
+Graduate Studies in Mathematics, vol.~253, American Mathematical Society,
+2025.
+\href{https://doi.org/10.1090/gsm/253}{doi:10.1090/gsm/253}.
+
+\end{thebibliography}
+
+\end{document}

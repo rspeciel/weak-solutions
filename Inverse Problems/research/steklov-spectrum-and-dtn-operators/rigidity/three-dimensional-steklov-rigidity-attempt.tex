@@ -1,0 +1,1010 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[letterpaper,margin=1.25in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% Theorem environments
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+
+\theoremstyle{definition}
+
+\newtheorem{definition}[equation]{Definition}
+\newtheorem{attempt}[equation]{Attempt}
+\newtheorem{openproblem}[equation]{Open problem}
+
+\theoremstyle{remark}
+
+\newtheorem{remark}[equation]{Remark}
+\newtheorem{warning}[equation]{Warning}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% Macros
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\SpecS}{\operatorname{Spec}_S}
+\newcommand{\DtN}{\Lambda}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\divergence}{\operatorname{div}}
+\newcommand{\sub}{\operatorname{sub}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\Isom}{\operatorname{Isom}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cC}{\mathcal C}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\paren}{(}{)}
+\DeclarePairedDelimiter{\bracket}{[}{]}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% Front matter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title[Three-dimensional Euclidean Steklov rigidity]{Three-dimensional Euclidean Steklov rigidity:\\
+attempts, phase unwrapping, and an Anosov rigidity theorem}
+\author{}
+\date{September 3, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We investigate whether the ordinary Steklov spectrum determines an arbitrary
+smooth bounded domain in \(\R^3\).  The universal statement is not proved here.
+The planar counterexamples of Hu--Shi--Tang do not decide dimension three, and
+the recent three-dimensional results cited below supply no noncongruent pair
+of smooth Euclidean domains in \(\R^3\).  Wang--Yun compute two logarithmic heat
+invariants and prove spectral uniqueness of three-dimensional space-form balls
+and of concentric Euclidean spherical shells; these are model rigidity
+theorems, not a solution for arbitrary domains.  We record several routes and
+isolate their first unsupported steps.
+
+The main positive result is a rigidity theorem in a hyperbolic-dynamical
+class.  Suppose that two Steklov-isospectral domains have
+connected boundaries that are isometric as Riemannian surfaces, and that the
+common boundary metric has Anosov geodesic flow and simple length spectrum.
+Then the domains are congruent.  The new ingredient is a phase-unwrapping
+lemma: for an even smooth function on the unit tangent bundle of an Anosov
+surface, circle-valued closed-orbit data
+\[
+  \exp\left(-i\int_\gamma f\right)=1
+\]
+for every closed geodesic already imply the exact identities
+\(\int_\gamma f=0\).  Applied to the difference of the subprincipal symbols of
+the two Dirichlet-to-Neumann maps, this gives the geodesic X-ray transform of a
+trace-adjusted difference of second fundamental forms.  Codazzi makes this
+tensor solenoidal, tensor tomography makes it vanish, and the two-dimensional
+trace identity then forces the second fundamental forms themselves to agree.
+The fundamental theorem of surface theory completes the proof.
+
+Combining this with marked-length-spectrum rigidity yields a second theorem:
+there is no nontrivial smooth Steklov-isospectral deformation through Euclidean
+domains whose connected boundary metrics are Anosov and have simple length
+spectrum.  Thus, in this class, the remaining global obstruction is not the
+extrinsic embedding but the recovery of a marking, or equivalently of the
+boundary metric, from the unmarked wave-trace data.
+\end{abstract}
+
+\maketitle
+
+\section{The problem and the status of this note}
+
+Let \(\Omega\subset\R^3\) be a bounded connected domain with smooth boundary
+\(M\).  Its Dirichlet-to-Neumann operator is
+\[
+  \DtN_\Omega f=\partial_\nu u_f\big|_M,
+  \qquad
+  \Delta u_f=0\text{ in }\Omega,
+  \qquad
+  u_f\big|_M=f,
+\]
+where \(\nu\) is the outward unit normal.  It is a self-adjoint elliptic
+pseudodifferential operator of order one, and its eigenvalue sequence
+\[
+  0=\sigma_0<\sigma_1\leq\sigma_2\leq\cdots\longrightarrow\infty
+\]
+is the Steklov spectrum \(\SpecS(\Omega)\).
+
+The target is the following.
+
+\begin{openproblem}[Euclidean Steklov rigidity in dimension three]
+If \(\Omega_1,\Omega_2\subset\R^3\) are smooth bounded connected domains and
+\[
+  \SpecS(\Omega_1)=\SpecS(\Omega_2),
+\]
+must there be a Euclidean rigid motion \(A\in O(3)\ltimes\R^3\) such that
+\(A(\Omega_1)=\Omega_2\)?
+\end{openproblem}
+
+\begin{warning}[The universal assertion in dimension three remains open]
+The broad Euclidean nonexistence statement recorded in the April 2026 survey
+\cite{GrebenkovLevitinPolterovich2026} has been superseded in dimension two by
+the Hu--Shi--Tang examples \cite{HuShiTang2026}.  Those examples do not address
+\(\R^3\).  Wang--Yun prove special three-dimensional rigidity theorems but do
+not settle the arbitrary-domain dichotomy \cite{WangYun2026}.  The present
+note therefore neither claims unrestricted rigidity nor asserts a
+counterexample.  Its first exact gap is only the first gap within the connected
+Anosov simple-length route; non-Anosov dynamics and disconnected boundary
+remain separate obstructions.
+\end{warning}
+
+The result for balls uses special equalities in the first heat invariants and
+does not extend formally to arbitrary domains.  More basically, unrestricted
+rigidity would imply that enclosed volume is audible, while no general volume
+recovery theorem from the ordinary Steklov eigenvalue list is presently known.
+The distinction between the operator \(\DtN_\Omega\) and its unordered
+spectrum is decisive throughout.
+
+\subsection{The main proved theorem}
+
+For a smooth embedded surface \(M=\partial\Omega\), let \(h\) denote the
+induced metric, \(\II\) the second fundamental form computed using the outward
+unit normal, and
+\[
+  H=\tr_h\II
+\]
+the non-averaged mean curvature.  The sign of \(\II\) will not matter: changing
+the convention changes all occurrences of \(\II\) and \(H\) simultaneously.
+
+A boundary metric has \emph{simple length spectrum} below in the sense used in
+the wave-trace formula: each positive period is carried by one unoriented
+closed geodesic, apart from the unavoidable two choices of orientation, and
+there are no resonances with other primitive geodesics or iterates.
+
+\begin{theorem}[Extrinsic rigidity once the boundary metric is known]
+\label{thm:boundary-isometric}
+Let \(\Omega_1,\Omega_2\subset\R^3\) be smooth bounded connected domains with
+connected boundaries \(M_1,M_2\).  Assume that
+\begin{enumerate}
+\item \(\SpecS(\Omega_1)=\SpecS(\Omega_2)\);
+\item there is an isometry
+\[
+  \varphi:(M_1,h_1)\longrightarrow(M_2,h_2);
+\]
+\item the common boundary metric has Anosov geodesic flow and simple length
+spectrum.
+\end{enumerate}
+Then \(\Omega_1\) and \(\Omega_2\) are congruent.
+\end{theorem}
+
+The Anosov part of the hypothesis is compatible with Euclidean embedding:
+smooth compact surfaces embedded in \(\R^3\) with Anosov geodesic flow exist
+\cite{DonnayPugh2003,DonnayVisscher2018}.  The additional simple-length
+condition is a spectral-separation hypothesis.  We do not claim here that the
+specific embedded examples in those papers satisfy it.
+
+The pairwise theorem immediately combines with marked-length-spectrum rigidity.
+
+\begin{corollary}[Marked boundary lengths suffice]
+\label{cor:marked-length}
+Let \(\Omega_1,\Omega_2\subset\R^3\) have connected boundary.  Suppose their
+boundary metrics are Anosov, one of them has simple length spectrum, and there
+is a boundary diffeomorphism under which the marked length spectra agree.  If
+\(\Omega_1\) and \(\Omega_2\) are Steklov isospectral, then they are congruent.
+\end{corollary}
+
+A second consequence rules out isospectral paths.
+
+\begin{theorem}[No isospectral deformation in the Anosov simple-length class]
+\label{thm:path-rigidity}
+Let \(\Sigma\) be a closed connected oriented surface and let
+\[
+  F_s:\Sigma\longrightarrow\R^3,
+  \qquad 0\leq s\leq1,
+\]
+be a smooth family of embeddings whose images are connected boundaries of
+bounded domains \(\Omega_s\).  Put \(h_s=F_s^*g_{\mathrm{Euc}}\).  Assume that
+\begin{enumerate}
+\item \(\SpecS(\Omega_s)\) is independent of \(s\);
+\item every \(h_s\) has Anosov geodesic flow and simple length spectrum.
+\end{enumerate}
+Then every \(\Omega_s\) is congruent to \(\Omega_0\).
+\end{theorem}
+
+The proof of Theorem~\ref{thm:boundary-isometric} is given in
+Section~\ref{sec:main-proof}; Corollary~\ref{cor:marked-length} and
+Theorem~\ref{thm:path-rigidity} are proved in
+Section~\ref{sec:corollaries}.
+
+\section{Attempt ledger: what the standard routes give and where they stop}
+\label{sec:attempts}
+
+This section records the main mechanisms considered before selecting the
+wave-trace and tensor-tomography route.  The point is not that the discarded
+mechanisms are useless, but that each loses precisely the information needed
+for the unrestricted theorem.
+
+\subsection{Heat invariants and Euclidean integral geometry}
+
+The Steklov heat trace has an expansion
+\[
+  \operatorname{Tr}(e^{-t\DtN_\Omega})
+  \sim\sum_{j\geq0}a_jt^{-2+j}
+  +\sum_{k\geq1}b_kt^k\log t
+  \qquad(t\downarrow0).
+\]
+For a Euclidean three-dimensional domain, the first coefficients recover
+integrals built from the boundary area, mean curvature, Gauss curvature, and
+quadratic expressions in the principal curvatures
+\cite{PolterovichSher2015}.  These are strong enough to characterize the
+sphere when the values coincide with those of a sphere, because the resulting
+defect is a sum of nonnegative terms.  For a general comparison pair there is
+no corresponding sign.  Equality of finitely many, or even formally of all,
+integrals of local curvature polynomials has not been shown to identify an
+embedded surface.
+
+Minkowski formulas do not repair the loss.  They relate integrals containing
+the support function \(x\cdot\nu\) to enclosed volume and curvature, whereas
+the local heat coefficients contain no distinguished Euclidean coordinate
+functions.  The ball is exceptional because its support function and principal
+curvatures are constant.
+
+Wang--Yun compute the Guillemin--Wodzicki residues of \(\DtN\) and
+\(\DtN^2\), equivalently the first two logarithmic heat coefficients, for
+general compact three-dimensional manifolds with smooth boundary
+\cite{WangYun2026}.  In constant curvature they use these invariants to prove
+spectral uniqueness of geodesic balls, and in \(\R^3\) of concentric spherical
+shells, among smooth domains.  The resulting integral identities contain new
+curvature information but no general mechanism for recovering an arbitrary
+boundary metric, a boundary marking, or enclosed volume.
+
+\subsection{Coordinate functions and the missing eigenvectors}
+
+For each Euclidean coordinate \(x_\alpha\), its harmonic extension is itself,
+so
+\begin{equation}
+\label{eq:coordinate-volume}
+  \left\langle\DtN_\Omega x_\alpha,x_\alpha\right\rangle_{L^2(M)}
+  =\int_Mx_\alpha\nu_\alpha\dd S
+  =\operatorname{Vol}(\Omega).
+\end{equation}
+Thus the full operator, together with the geometric realization of the boundary,
+recovers volume immediately.  If
+\(x_\alpha=\sum_jc_{\alpha j}\phi_j\) in a Steklov eigenbasis, then
+\[
+  \operatorname{Vol}(\Omega)
+  =\sum_j\sigma_j\abs{c_{\alpha j}}^2.
+\]
+The ordinary spectrum gives the \(\sigma_j\), but not the coefficients
+\(c_{\alpha j}\).  This is the elementary form of the eigenvector obstruction.
+Any approach based on harmonic coordinate functions must produce their
+spectral measures from eigenvalues alone.
+
+A related identity uses the energy-dependent Dirichlet-to-Neumann family
+\(\DtN(\lambda)\) for \((-\Delta+\lambda)u=0\):
+\[
+  \operatorname{Vol}(\Omega)
+  =\left\langle\DtN'(0)1,1\right\rangle.
+\]
+Again the ordinary Steklov spectrum only concerns the eigenvalues of
+\(\DtN(0)\); it does not give the derivative of the operator family.
+
+\subsection{Hadamard variation and squared boundary data}
+
+For a simple normalized Steklov eigenpair, a normal deformation with speed
+\(\rho\) gives a Hadamard formula of the form
+\begin{equation}
+\label{eq:hadamard}
+  \dot\sigma_j
+  =\int_M\rho\left(
+       \abs{\nabla_Mu_j}^2-\sigma_j^2u_j^2-\sigma_jHu_j^2
+     \right)\dd S,
+\end{equation}
+with the displayed sign corresponding to the outward-normal convention.  At a
+multiple eigenvalue the scalar integrand is replaced by the full quadratic-form
+matrix on the eigenspace.  Therefore an isospectral deformation is orthogonal
+to a countable collection of boundary densities.
+
+\begin{attempt}[Completeness of Steklov stress densities]
+Prove that the linear span of the scalar and matrix-valued densities occurring
+in \eqref{eq:hadamard} is dense, modulo the infinitesimal Euclidean rigid motions
+and tangential reparametrizations.
+\end{attempt}
+
+No such completeness theorem is available.  Even if it were proved, it would
+only give infinitesimal rigidity.  Passing from an injective derivative to local
+or global injectivity requires a quantitative inverse estimate; compact or
+small-divisor behavior in the high-frequency tail prevents a formal inverse
+function theorem from doing this automatically.
+
+\subsection{Layer potentials, traces of powers, and transplantation}
+
+The operator \(\DtN_\Omega\) can be represented through single- and
+double-layer kernels involving \(\abs{x-y}^{-1}\).  If its Schwartz kernel were
+known in geometric boundary coordinates, the Euclidean distance structure
+would be visible.  The eigenvalue list, however, gives only unitary invariants
+such as traces of suitable functions of \(\DtN_\Omega\).  It does not identify
+the multiplication algebra \(C^\infty(M)\), point evaluations, or the kernel in
+a geometric coordinate system.  Abstractly, two self-adjoint operators with
+the same pure point spectrum are unitarily equivalent, but the intertwining
+unitary need not preserve positivity, products, or locality.
+
+Transplantation and Sunada methods produce non-isometric Riemannian manifolds
+with boundary having the same Steklov spectrum
+\cite{GordonHerbrichWebb2021}.  They do not presently produce two distinct
+Euclidean three-dimensional domains.  Euclidean realizability imposes the
+Gauss--Codazzi equations on the boundary and flatness throughout the filling;
+abstract quotient constructions do not preserve these constraints.
+
+\subsection{Why the wave trace is the promising route}
+
+The wave group \(e^{-it\DtN_\Omega}\) retains more geometry than the heat trace.
+Its singularities occur at lengths of closed boundary geodesics, and the leading
+coefficient contains the integral of the subprincipal symbol of
+\(\DtN_\Omega\) around the orbit.  For a Euclidean domain, the principal symbol
+is the norm associated with the first fundamental form, while the relevant
+order-zero symbol is a trace-adjusted second fundamental form.  This is exactly
+the intrinsic/extrinsic pair needed by the fundamental theorem of surface
+theory.
+
+Two obstacles remain:
+\begin{enumerate}
+\item the wave trace gives only an \emph{unmarked} length spectrum;
+\item the subprincipal integral appears only through a phase, hence modulo
+\(2\pi\).
+\end{enumerate}
+The first is genuinely global and remains open in the unrestricted problem.
+The second can be removed in the present setting by the evenness of the second
+fundamental form.  That phase-unwrapping step is the main new observation of
+this note.
+
+\section{Microlocal and dynamical inputs}
+\label{sec:inputs}
+
+\subsection{The first two symbols of the Dirichlet-to-Neumann map}
+
+Let \(M=\partial\Omega\), let \(h\) be its induced metric, and let
+\(\Delta_h\) be the positive boundary Laplacian.  The Dirichlet-to-Neumann
+operator has the form
+\begin{equation}
+\label{eq:dtn-sqrt}
+  \DtN_\Omega=\sqrt{\Delta_h}+B_\Omega,
+  \qquad B_\Omega\in\Psi^0(M),
+\end{equation}
+and the principal symbol of \(B_\Omega\) is
+\begin{equation}
+\label{eq:B-symbol}
+  \sigma_0(B_\Omega)(x,\xi)
+  =\frac12\left(
+      \frac{\II_x(\xi^\sharp,\xi^\sharp)}{\abs{\xi}_h^2}-H(x)
+    \right)
+\end{equation}
+\cite{GirouardKarpukhinLevitinPolterovich2022}.  Here \(\xi^\sharp\) is the
+metric dual of \(\xi\).
+
+The invariant subprincipal symbol depends on the quantization convention and,
+on functions rather than half-densities, contains a coordinate correction from
+the principal symbol.  Only a difference will be used.  If two domains have
+been identified by a boundary isometry, their principal symbols and the
+\(\sqrt{\Delta_h}\) terms agree.  Consequently
+\begin{equation}
+\label{eq:sub-difference}
+  \sub(\DtN_1)-\sub(\DtN_2)
+  =\frac12\left(
+       B(v,v)-\tau
+    \right)
+  \quad\text{on }SM,
+\end{equation}
+where
+\begin{equation}
+\label{eq:B-tau}
+  B=\II_1-\II_2,
+  \qquad
+  \tau=\tr_hB,
+\end{equation}
+and the unit covector has been identified with \(v\in SM\).  Formula
+\eqref{eq:sub-difference} is invariant because the coordinate corrections
+cancel.
+
+\subsection{The principal wave invariant}
+
+Let \((M,h)\) have Anosov geodesic flow and simple length spectrum.  For a
+closed geodesic \(\gamma\) of period \(T\), the Duistermaat--Guillemin wave-trace
+formula applied to \(\DtN_\Omega\) gives a leading coefficient
+\begin{equation}
+\label{eq:wave-coefficient}
+  c_{T,-1}
+  =C_\gamma(h)
+   \exp\left(-i\int_\gamma\sub(\DtN_\Omega)\dd t\right),
+\end{equation}
+where
+\begin{equation}
+\label{eq:Cgamma}
+  C_\gamma(h)
+  =\frac{\abs{T^\sharp}}
+  {\abs{\det(\Id-\cP_\gamma)}^{1/2}}
+\end{equation}
+is determined by the boundary metric; the usual Morse factor is also determined
+by \(h\) and is harmless in comparisons.  This formulation and its use for the
+Steklov spectrum are given in \cite{Florentin2026}.  In the simple-length
+convention used there, the displayed coefficient is nonzero.  Equivalently, if
+one keeps the two oriented lifts of an unoriented geodesic separate, their
+common principal amplitudes factor out and their subprincipal phases agree,
+because \eqref{eq:B-symbol} is even in \(v\).
+
+If two operators have identical spectra, their wave traces are identical as
+distributions.  If their principal symbol is the same and the length \(T\) is
+simple, comparison of \eqref{eq:wave-coefficient} gives
+\begin{equation}
+\label{eq:phase-data}
+  \exp\left(-i\int_\gamma
+       \left(\sub(\DtN_1)-\sub(\DtN_2)\right)\dd t
+  \right)=1.
+\end{equation}
+The conclusion is initially only modulo \(2\pi\).
+
+\subsection{Tensor tomography on Anosov surfaces}
+
+For a symmetric two-tensor \(A\) on \((M,h)\), define its closed-geodesic
+X-ray transform by
+\[
+  \cI_2A(\gamma)
+  =\int_\gamma A(\dot\gamma,\dot\gamma)\dd t.
+\]
+The transform annihilates potential tensors \(d^s\omega\).  On an Anosov
+surface it is s-injective: if \(\cI_2A=0\), then the solenoidal part of \(A\)
+vanishes \cite{PaternainSaloUhlmann2014}.  In particular,
+\begin{equation}
+\label{eq:s-inj}
+  \cI_2A=0,
+  \qquad
+  \divergence A=0
+  \quad\Longrightarrow\quad
+  A=0.
+\end{equation}
+
+The second fundamental form of a Euclidean hypersurface satisfies Codazzi:
+\begin{equation}
+\label{eq:codazzi}
+  \nabla_i\II_{jk}=\nabla_j\II_{ik}.
+\end{equation}
+Contracting gives
+\begin{equation}
+\label{eq:contracted-codazzi}
+  \divergence\II=\dd H.
+\end{equation}
+This differential constraint is what removes the potential-tensor ambiguity in
+\eqref{eq:s-inj}.
+
+\section{An even phase-unwrapping lemma}
+\label{sec:phase-unwrapping}
+
+The next lemma converts the circle-valued information
+\eqref{eq:phase-data} into exact X-ray data.  The parity assumption is essential.
+
+\begin{lemma}[Even phase unwrapping]
+\label{lem:phase-unwrapping}
+Let \((\Sigma,h)\) be a closed connected oriented surface whose geodesic flow is
+Anosov, let \(X\) be the geodesic vector field on \(S\Sigma\), and let
+\(f\in C^\infty(S\Sigma;\R)\) satisfy
+\begin{equation}
+\label{eq:f-even}
+  f(x,-v)=f(x,v).
+\end{equation}
+Suppose that for every periodic orbit \(\gamma\) of the geodesic flow,
+\begin{equation}
+\label{eq:circle-periods}
+  \exp\left(-i\int_\gamma f\dd t\right)=1.
+\end{equation}
+Then
+\begin{equation}
+\label{eq:zero-periods}
+  \int_\gamma f\dd t=0
+\end{equation}
+for every periodic orbit \(\gamma\).
+\end{lemma}
+
+\begin{proof}
+Condition \eqref{eq:circle-periods} says that all periods of \(f\) lie in
+\(2\pi\mathbb Z\).  The circle-valued Liv\v{s}ic theorem gives a smooth map
+\[
+  u:S\Sigma\longrightarrow S^1
+\]
+such that
+\begin{equation}
+\label{eq:circle-livsic}
+  f=-i\frac{Xu}{u}.
+\end{equation}
+We use the smooth version stated, for example, in
+\cite[Proposition~III.3]{Florentin2026}.
+
+Set
+\begin{equation}
+\label{eq:alpha}
+  \alpha=-iu^{-1}\dd u.
+\end{equation}
+This is a smooth real closed one-form on \(S\Sigma\), and
+\(\alpha(X)=f\).  By Klingenberg, an Anosov geodesic flow has no conjugate
+points; Hopf's theorem then excludes the sphere and the torus
+\cite{Klingenberg1974,Hopf1948}.  Thus \(\Sigma\) has genus at least two, and
+the Euler class of the circle bundle
+\[
+  S^1\longrightarrow S\Sigma\xrightarrow{\pi}\Sigma
+\]
+is nonzero.  The Gysin sequence therefore gives an isomorphism
+\begin{equation}
+\label{eq:gysin}
+  \pi^*:H^1(\Sigma;\R)\xrightarrow{\sim}H^1(S\Sigma;\R)
+\end{equation}
+\cite[Chapter~14]{BottTu1982}.  It follows that there are a closed one-form
+\(\eta\) on \(\Sigma\) and a smooth real function \(\psi\) on \(S\Sigma\)
+such that
+\begin{equation}
+\label{eq:alpha-decomposition}
+  \alpha=\pi^*\eta+\dd\psi.
+\end{equation}
+
+Let \(\gamma\) be a periodic orbit and let \(c=\pi\circ\gamma\) be the
+corresponding oriented closed geodesic on \(\Sigma\).  Integrating
+\eqref{eq:alpha-decomposition} gives
+\begin{equation}
+\label{eq:period-eta}
+  \int_\gamma f\dd t
+  =\int_\gamma\alpha
+  =\int_c\eta.
+\end{equation}
+Let \(\bar\gamma\) be the periodic orbit obtained by reversing orientation.
+By the evenness \eqref{eq:f-even},
+\begin{equation}
+\label{eq:reverse-even}
+  \int_{\bar\gamma}f\dd t=\int_\gamma f\dd t.
+\end{equation}
+On the other hand, the projected curve is \(\bar c\), so
+\begin{equation}
+\label{eq:reverse-eta}
+  \int_{\bar\gamma}f\dd t
+  =\int_{\bar c}\eta
+  =-\int_c\eta
+  =-\int_\gamma f\dd t.
+\end{equation}
+Combining \eqref{eq:reverse-even} and \eqref{eq:reverse-eta} proves
+\eqref{eq:zero-periods}.
+\end{proof}
+
+\begin{remark}[Why parity is the decisive new input]
+Without evenness the conclusion is false.  If \(\eta\) is a closed one-form
+with periods in \(2\pi\mathbb Z\), then
+\[
+  f(x,v)=\eta_x(v)
+\]
+has circle-valued trivial holonomy but can have nonzero periods.  This function
+is odd under \(v\mapsto-v\).  The second-fundamental-form symbol is quadratic
+in \(v\), hence even, and exactly avoids this obstruction.
+\end{remark}
+
+\section{Proof of the boundary-isometric rigidity theorem}
+\label{sec:main-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary-isometric}]
+Use the boundary isometry \(\varphi\) to pull all data back to the same closed
+surface \((M,h)=(M_1,h_1)\).  Write
+\[
+  \widetilde\II_2=\varphi^*\II_2,
+  \qquad
+  B=\II_1-\widetilde\II_2,
+  \qquad
+  \tau=\tr_hB.
+\]
+For brevity we suppress the tilde below.
+
+Fix a closed \(h\)-geodesic \(\gamma\).  Since the two domains have the same
+Steklov spectrum, their wave traces agree.  Since the boundary metrics agree,
+the period, primitive period, Poincar\'e map, and Morse factor in the leading
+wave invariant agree.  The simple-length hypothesis isolates this orbit.
+Comparison of \eqref{eq:wave-coefficient} therefore gives
+\begin{equation}
+\label{eq:proof-phase}
+  \exp\left(-i\int_\gamma f\dd t\right)=1,
+  \qquad
+  f=\sub(\DtN_1)-\sub(\DtN_2).
+\end{equation}
+By \eqref{eq:sub-difference}, on \(SM\),
+\begin{equation}
+\label{eq:f-A}
+  2f(x,v)=B_x(v,v)-\tau(x).
+\end{equation}
+In particular, \(f(x,-v)=f(x,v)\).  Applying
+Lemma~\ref{lem:phase-unwrapping} applied to \eqref{eq:proof-phase} gives
+\begin{equation}
+\label{eq:exact-phase}
+  \int_\gamma\left(B(\dot\gamma,\dot\gamma)-\tau\right)\dd t=0
+\end{equation}
+for every closed geodesic.
+
+Define the symmetric two-tensor
+\begin{equation}
+\label{eq:A}
+  A=B-\tau h.
+\end{equation}
+Since \(h(\dot\gamma,\dot\gamma)=1\), equation
+\eqref{eq:exact-phase} is precisely
+\begin{equation}
+\label{eq:I2A0}
+  \cI_2A=0.
+\end{equation}
+Both \(\II_1\) and \(\II_2\) satisfy Codazzi with respect to the same metric
+\(h\).  Subtracting their contracted Codazzi equations gives
+\begin{equation}
+\label{eq:divB}
+  \divergence B=\dd\tau.
+\end{equation}
+Consequently
+\begin{equation}
+\label{eq:divA}
+  \divergence A
+  =\divergence B-\dd\tau
+  =0.
+\end{equation}
+The s-injectivity theorem of Paternain--Salo--Uhlmann now applies to
+\eqref{eq:I2A0} and \eqref{eq:divA}, yielding
+\begin{equation}
+\label{eq:A0}
+  A=0.
+\end{equation}
+
+At this point the fact that the boundary has dimension two closes the algebra.
+Equation \eqref{eq:A0} says \(B=\tau h\).  Taking the trace gives
+\[
+  \tau=\tr_hB=\tau\tr_hh=2\tau,
+\]
+so \(\tau=0\), and hence
+\begin{equation}
+\label{eq:IIequal}
+  \II_1=\II_2.
+\end{equation}
+Thus, under the identification \(\varphi\), the two embedded surfaces have the
+same first and second fundamental forms.  The uniqueness part of the fundamental
+theorem of surface theory implies that their embeddings differ by a single
+Euclidean rigid motion.  Connectedness ensures that the locally obtained rigid
+motion is the same on the whole surface.  Since each surface is the connected
+boundary of a bounded domain, that rigid motion maps \(\Omega_1\) onto
+\(\Omega_2\).
+\end{proof}
+
+\begin{remark}[What exactly has been recovered]
+The argument does not reconstruct the full Dirichlet-to-Neumann operator.  It
+uses only two spectral wave invariants: the principal Hamiltonian, through the
+closed boundary geodesics, and the phase of the leading singularity, through the
+subprincipal symbol.  Euclidean geometry then supplies the missing rigidity:
+the subprincipal symbol is a trace adjustment of \(\II\), Codazzi supplies a
+differential constraint, and surface tensor tomography removes the gauge.
+\end{remark}
+
+\begin{remark}[Why connected boundary is imposed]
+For a disconnected boundary, the same proof can recover the second fundamental
+form on each isometrically identified component, provided the aggregate length
+spectrum is simple enough to separate the components.  The fundamental theorem
+then determines each component up to an \emph{independent} rigid motion.  Local
+symbol and wave invariants do not determine the relative positions of different
+components.  That information lies in the smoothing, inter-component part of
+the Dirichlet-to-Neumann operator, and recovering it from eigenvalues alone is a
+separate unresolved problem.
+\end{remark}
+
+\section{Marked-length and deformation consequences}
+\label{sec:corollaries}
+
+\begin{proof}[Proof of Corollary~\ref{cor:marked-length}]
+Use the given diffeomorphism to regard the two boundary metrics as metrics
+\(h_1,h_2\) on the same closed oriented surface.  By hypothesis their marked
+length spectra agree.  The marked-length-spectrum rigidity theorem of
+Guillarmou--Lefeuvre--Paternain gives a diffeomorphism, isotopic to the identity,
+which pulls one metric to the other \cite{GuillarmouLefeuvrePaternain2025}.
+Thus the boundaries are isometric.  The conclusion follows from
+Theorem~\ref{thm:boundary-isometric}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:path-rigidity}]
+By the isotopy extension theorem, the embedding isotopy \(F_s\) extends to a
+smooth ambient isotopy \(\Phi_s:\R^3\to\R^3\) satisfying
+\(\Phi_s\circ F_0=F_s\) \cite[Chapter~8]{Hirsch1976}.  Pulling the Euclidean
+metric back by \(\Phi_s\) therefore realizes the domains as a smooth
+Steklov-isospectral deformation of metrics on the fixed compact manifold
+\(\overline{\Omega_0}\), and its induced boundary metric, under the fixed
+parametrization by \(\Sigma\), is exactly \(h_s\).
+
+Fix a free homotopy class \([\gamma]\) on \(\Sigma\), and let
+\[
+  L_{[\gamma]}(s)=\cL_{h_s}([\gamma])
+\]
+be the length of the unique closed \(h_s\)-geodesic in that class.  Florentin
+proves that, for a Steklov-isospectral deformation based at an Anosov metric with
+simple length spectrum, every individual marked length is locally preserved
+\cite[Lemma~II.10]{Florentin2026}.  At an arbitrary \(s_0\), apply that lemma to
+the reparametrized families \(h_{s_0+t}\) and \(h_{s_0-t}\), where defined.
+Since every \(h_{s_0}\) satisfies the hypotheses, \(L_{[\gamma]}\) is locally
+constant at every \(s_0\in[0,1]\), with the evident one-sided interpretation at
+the endpoints.  It is therefore constant on the connected interval \([0,1]\).
+As this holds for every free homotopy class, \(h_s\) and \(h_0\) have the same
+marked length spectrum.
+
+By \cite{GuillarmouLefeuvrePaternain2025}, there is a diffeomorphism
+\(\psi_s:\Sigma\to\Sigma\) such that
+\[
+  \psi_s^*h_s=h_0.
+\]
+Hence
+\[
+  F_s\circ\psi_s\circ F_0^{-1}:
+  (\partial\Omega_0,h_0)\longrightarrow(\partial\Omega_s,h_s)
+\]
+is a boundary isometry.  The domains are Steklov isospectral, so
+Theorem~\ref{thm:boundary-isometric} implies that \(\Omega_s\) is congruent to
+\(\Omega_0\).
+\end{proof}
+
+\begin{remark}[The simple-length assumption along the entire path]
+The simple-length condition is not known to persist uniformly under an
+arbitrarily small isospectral deformation: infinitely many closed-geodesic
+lengths may approach collisions at high energy
+\cite[Remark following Lemma~II.10]{Florentin2026}.  This is why
+Theorem~\ref{thm:path-rigidity} assumes simplicity for every parameter rather than
+only at \(s=0\).  At a single simple base point, the same wave-trace method still
+gives infinitesimal marked-length rigidity, but turning this into a nonlinear
+statement requires additional control of the high-period tail.
+\end{remark}
+
+\section{The precise remaining gap in the unrestricted problem}
+\label{sec:remaining-gap}
+
+The proof above shows that, on an Anosov simple-length boundary, the extrinsic
+part of the Euclidean problem is not the fundamental obstruction.  Once the
+intrinsic boundary metric is identified, the ordinary Steklov spectrum recovers
+the second fundamental form and hence the domain.
+
+\begin{openproblem}[Recover the boundary marking]
+\label{prob:marking}
+Let \(\Omega_1,\Omega_2\subset\R^3\) be Steklov-isospectral domains with
+connected Anosov boundary metrics and simple length spectra.  Does the spectrum
+supply a diffeomorphism between the boundaries under which their marked length
+spectra agree?
+\end{openproblem}
+
+The wave trace determines the set of closed-geodesic lengths and, at a simple
+length, the corresponding leading amplitude.  It does not label a length by a
+free homotopy class.  Marked-length rigidity cannot be applied to an arbitrary
+permutation of the closed geodesics.  The full family of wave invariants at each
+orbit contains much more information, including the linearized return map and
+higher Birkhoff data, but no theorem currently reconstructs the group marking
+from this unmarked periodic-orbit package in the required generality.
+
+There are three further obstructions to a universal proof.
+
+\subsection{Non-Anosov boundary dynamics}
+
+Tensor tomography on arbitrary closed surfaces is false or unavailable in the
+form used above.  Elliptic closed geodesics, invariant tori, and conjugate-point
+phenomena can create large kernels or prevent closed orbits from probing all
+directions.  A universal argument would need either a replacement for
+s-injectivity or a different use of the full symbol that does not depend on
+hyperbolicity.
+
+\subsection{Disconnected boundary}
+
+As noted above, local pseudodifferential data recover each component only up to
+an independent rigid motion.  Relative placement and the geometry of cavities
+are encoded by the smoothing off-diagonal blocks of \(\DtN_\Omega\).  Ordinary
+spectral data do not presently provide a way to recover those kernels.
+
+\subsection{Isolated pairs versus paths}
+
+The deformation theorem rules out continuous isospectral families in its
+class, but abstract compactness plus absence of isospectral paths does not imply
+that a spectral fiber is a singleton, or even finite, in an infinite-dimensional
+space.  The pairwise theorem avoids this logical gap only after a boundary
+isometry or marked-length identification has already been supplied.
+
+\section{Possible continuations of the successful route}
+
+The argument suggests several sharply formulated next steps.
+
+\begin{attempt}[Use the modulus of the leading wave coefficient]
+At a simple length, the modulus of \(c_{T,-1}\) gives
+\(\abs{\det(\Id-\cP_\gamma)}\).  Together with higher wave invariants, this
+may recover the symplectic jet of the Poincar\'e map.  One could seek a rigidity
+theorem saying that the unmarked collection of closed-orbit jets of an Anosov
+surface determines the marked length spectrum.  This would combine directly
+with Theorem~\ref{thm:boundary-isometric}.
+\end{attempt}
+
+\begin{attempt}[Exploit the Euclidean Gauss equation before marking]
+For an embedded surface,
+\[
+  K_h=\det_h\II.
+\]
+The wave phase probes the trace-adjusted quadratic form
+\(\II(v,v)-H\), while the intrinsic dynamics probe \(h\).  It may be possible
+to couple the Gauss equation to the unmarked periodic-orbit data so that an
+incorrect permutation of geodesics becomes incompatible with any global
+Codazzi tensor.  No such permutation-rigidity theorem is currently available.
+\end{attempt}
+
+\begin{attempt}[Recover relative placement from exponentially small coupling]
+For disconnected boundaries, the off-diagonal blocks of the
+Dirichlet-to-Neumann map are smoothing and depend on harmonic propagation
+between components.  Their singular values or suitably renormalized spectral
+cluster splittings may contain Euclidean separation data.  The immediate
+obstruction is that the ordinary eigenvalue list does not canonically separate
+these blocks from the diagonal pseudodifferential parts.
+\end{attempt}
+
+\begin{attempt}[Replace global Anosov tomography by a complete family of local
+geodesics]
+One could try to recover \(\II\) on an open set from wave invariants associated
+with a microlocally complete family of nondegenerate closed geodesics, then use
+Gauss--Codazzi unique continuation to propagate the result.  This would require
+both orbit-by-orbit spectral separation and an injective local tensor transform;
+neither is automatic for a general embedded surface.
+\end{attempt}
+
+\section{Claim ledger}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.23\textwidth}
+                >{\raggedright\arraybackslash}p{0.65\textwidth}}
+\toprule
+\textsc{Status} & \textsc{Statement}\\
+\midrule
+Proved here & Even circle-valued closed-orbit phases on an Anosov surface
+unwrap to exact zero periods; see Lemma~\ref{lem:phase-unwrapping}.\\
+\addlinespace
+Proved here & Boundary-isometric, Steklov-isospectral Euclidean domains with
+connected Anosov simple-length boundary are congruent; see
+Theorem~\ref{thm:boundary-isometric}.\\
+\addlinespace
+Proved here & Marked boundary length data plus the Steklov spectrum determine
+the domain in the same class; see Corollary~\ref{cor:marked-length}.\\
+\addlinespace
+Proved here & There is no nontrivial smooth Steklov-isospectral deformation
+through domains whose connected boundary metrics remain Anosov with simple
+length spectrum; see Theorem~\ref{thm:path-rigidity}.\\
+\addlinespace
+Open & Recover a boundary marking, or the boundary metric up to isometry, from
+the ordinary Steklov spectrum.\\
+\addlinespace
+Open & Remove the Anosov and simple-length assumptions.\\
+\addlinespace
+Open & Recover relative placement of multiple boundary components from the
+spectrum of the smoothing inter-component coupling.\\
+\addlinespace
+Open & The unrestricted three-dimensional Euclidean Steklov rigidity problem.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Conclusion}
+
+The unrestricted theorem is not reached.  The successful part of the attempt
+is nevertheless structurally complete: in dimension three, if the boundary
+metric can be identified and has Anosov simple-length dynamics, then the
+ordinary Steklov spectrum identifies the extrinsic embedding.  The chain is
+\[
+  \text{Steklov wave phase}
+  \Longrightarrow
+  \text{exact X-ray data for }\II-(\tr\II)h
+  \Longrightarrow
+  \II
+  \Longrightarrow
+  \text{Euclidean domain}.
+\]
+The phase-unwrapping lemma is what makes the first implication exact rather
+than merely modulo \(2\pi\).  Codazzi and the two-dimensional trace identity are
+what make the second implication rigid.  The remaining global problem is to
+recover the intrinsic boundary metric---most sharply, its marked length
+spectrum---from the unmarked Steklov wave data, and then to handle nonhyperbolic
+and disconnected boundaries.
+
+\begin{thebibliography}{99}
+
+\bibitem{BottTu1982}
+R.~Bott and L.~W. Tu,
+\emph{Differential Forms in Algebraic Topology},
+Graduate Texts in Mathematics, vol.~82, Springer-Verlag, New York, 1982.
+
+\bibitem{DonnayPugh2003}
+V.~J. Donnay and C.~C. Pugh,
+Anosov geodesic flows for embedded surfaces,
+in \emph{Geometric Methods in Dynamics. II}, Ast\'erisque \textbf{287}
+(2003), 61--69.
+
+\bibitem{DonnayVisscher2018}
+V.~J. Donnay and D.~Visscher,
+A new proof of the existence of embedded surfaces with Anosov geodesic flow,
+\emph{Regular and Chaotic Dynamics} \textbf{23} (2018), no.~6, 685--694.
+
+\bibitem{DuistermaatGuillemin1975}
+J.~J. Duistermaat and V.~W. Guillemin,
+The spectrum of positive elliptic operators and periodic bicharacteristics,
+\emph{Invent. Math.} \textbf{29} (1975), 39--79.
+
+\bibitem{Florentin2026}
+B.~Florentin,
+Steklov isospectrality of conformal metrics,
+arXiv:2501.15535v3, 2026.
+
+\bibitem{GirouardKarpukhinLevitinPolterovich2022}
+A.~Girouard, M.~Karpukhin, M.~Levitin, and I.~Polterovich,
+The Dirichlet-to-Neumann map, the boundary Laplacian, and H\"ormander's
+rediscovered manuscript,
+\emph{J. Spectr. Theory} \textbf{12} (2022), no.~1, 195--225.
+
+\bibitem{GordonHerbrichWebb2021}
+C.~Gordon, P.~Herbrich, and D.~Webb,
+Steklov and Robin isospectral manifolds,
+\emph{J. Spectr. Theory} \textbf{11} (2021), no.~1, 39--61.
+
+\bibitem{Hirsch1976}
+M.~W. Hirsch,
+\emph{Differential Topology},
+Graduate Texts in Mathematics, vol.~33, Springer-Verlag, New York, 1976.
+
+\bibitem{Hopf1948}
+E.~Hopf,
+Closed surfaces without conjugate points,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{34} (1948), 47--51.
+
+\bibitem{GrebenkovLevitinPolterovich2026}
+D.~S. Grebenkov, M.~Levitin, and I.~Polterovich,
+Spectral properties of the Dirichlet-to-Neumann map for the Helmholtz equation,
+arXiv:2604.11526v1, 2026.
+
+\bibitem{HuShiTang2026}
+T.~Hu, J.~Shi, and Q.~Tang,
+Strictly convex Steklov-isospectral plane domains,
+arXiv:2608.10557v2, 2026.
+
+\bibitem{GuillarmouLefeuvrePaternain2025}
+C.~Guillarmou, T.~Lefeuvre, and G.~P. Paternain,
+Marked length spectrum rigidity for Anosov surfaces,
+\emph{Duke Math. J.} \textbf{174} (2025), no.~1, 131--157.
+
+\bibitem{Klingenberg1974}
+W.~Klingenberg,
+Riemannian manifolds with geodesic flow of Anosov type,
+\emph{Ann. of Math.} (2) \textbf{99} (1974), 1--13.
+
+\bibitem{PaternainSaloUhlmann2014}
+G.~P. Paternain, M.~Salo, and G.~Uhlmann,
+Spectral rigidity and invariant distributions on Anosov surfaces,
+\emph{J. Differential Geom.} \textbf{98} (2014), no.~1, 147--181.
+
+\bibitem{PolterovichSher2015}
+I.~Polterovich and D.~A. Sher,
+Heat invariants of the Steklov problem,
+\emph{J. Geom. Anal.} \textbf{25} (2015), no.~2, 924--950.
+
+\bibitem{WangYun2026}
+Z.~Wang and H.~Yun,
+Steklov spectral uniqueness of geodesic balls in 3-dimensional space forms via
+Guillemin--Wodzicki residues,
+arXiv:2608.11874v1, 2026.
+
+\end{thebibliography}
+
+\end{document}

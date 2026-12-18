@@ -1,0 +1,662 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{attempt}[theorem]{Attempt}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status: #1.}\ }
+
+\title{Second-order cokernel tests for planar Steklov finiteness:\\
+heat tails, finite covectors, and the squared-density moment map}
+\author{}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note tests whether the infinite-dimensional first-order kernel at a
+half-turn-symmetric planar Steklov weight is obstructed at second order by a
+spectral covector.  The full finiteness question is not solved.
+
+There are two rigorous negative conclusions.  At the explicit geometric
+weight
+\[
+ a_*(\theta)=10+2\cos2\theta+2\cos4\theta-2\sin4\theta,
+\]
+no nonzero finite combination of perimeter and zeta-invariant
+differentials annihilates all periodic correction directions.  An exact
+five-zeta covector found on the four-dimensional frequencies-\(2,4\) slice
+is therefore a false positive: it responds already to periodic frequency
+\(6\), and its low odd Hessian is indefinite.
+
+There is also a positive result.  For every heat time \(t>0\), the spectral
+functional
+\[
+ H_t(a)=\log L(a)+\sum_{j\geq1}E_1(t\lambda_j(a))
+\]
+has a strictly positive Hessian in every nonzero relative direction.  On a
+half-turn anti-periodic first-order kernel vector, the Hessian has an
+explicit positive divided-difference expansion and an \(L^2\) lower bound.
+It is nevertheless not a cokernel obstruction: a periodic second-order
+correction contributes a nonzero first derivative.  Requiring cancellation
+for every \(t\) is exactly a squared-eigenspace-density moment problem; with
+multiplicities it recovers only the trace of each second-order cluster
+equation.  The range and tame inverse of this moment map are unknown.
+
+At the disk, a perimeter-adjusted heat tail is a genuine cokernel
+functional and is positive on every nongauge odd Fourier mode.  The
+companion note \texttt{heat-density-moment-attempts.tex} proves that
+all-time heat-density balance, and even balance of the first positive
+eigenspace density, characterizes the disk-gauge orbit.  At the explicit
+weight, individual balanced heat times form at most a finite set and are
+absent near zero and infinity.  Isolated intermediate times and positive
+mixtures involving them remain open.  Thus the heat calculation identifies
+the correct second-order target but does not establish local isolation or
+global finiteness.
+\end{abstract}
+
+\section{Setting and status discipline}
+
+Work on \(L^2(\T,d\theta/2\pi)\) and put
+\[
+ A=A_a=a^{1/2}|D|a^{1/2}
+\]
+for a positive smooth real weight.  Write its distinct eigenspaces as
+\(E_\lambda\), with orthogonal projections \(P_\lambda\).  The zero
+eigenvalue is simple, and its normalized eigenfunction is
+\begin{equation}\label{eq:u0}
+ u_0=
+ \frac{a^{-1/2}}
+ {\left(\int_\T a^{-1}\,d\theta/2\pi\right)^{1/2}}.
+\end{equation}
+The boundary length is
+\[
+ L(a)=\int_0^{2\pi}a(\theta)^{-1}\,d\theta.
+\]
+
+For a real relative direction \(q\), let \(Q=M_q\) and use the logarithmic
+path
+\begin{equation}\label{eq:logpath}
+ a_s=ae^{sq},
+ \qquad
+ A_s=e^{sQ/2}Ae^{sQ/2}.
+\end{equation}
+The first-order ordinary-spectral kernel is
+\begin{equation}\label{eq:kernel}
+ \K_a=
+ \{q:P_\lambda QP_\lambda=0
+       \text{ for every positive eigenvalue }\lambda\}.
+\end{equation}
+This block formulation includes multiplicities.
+
+When \(a(\theta+\pi)=a(\theta)\), call \(q\) anti-periodic if
+\(q(\theta+\pi)=-q(\theta)\).  Such multiplication interchanges the two
+half-turn sectors.  It follows in particular that
+\begin{equation}\label{eq:q00}
+ \langle u_0,Qu_0\rangle=0.
+\end{equation}
+If a positive eigenvalue occurs in both sectors, anti-periodicity alone does
+not kill the cross-sector block; membership in \(\K_a\) supplies the
+additional condition.
+
+The labels below are literal.  \emph{Proved} means the stated hypotheses
+close the argument.  \emph{Exact computation} means integer path sums are
+displayed sufficiently to check the conclusion.  \emph{Reference input}
+identifies a cited theorem.  \emph{Gap} names the first missing implication.
+
+\section{Finite zeta covectors cannot be the cokernel}
+
+Let
+\[
+ Z_m(a)=\Tr\big((a|D|)^{2m}-(aD)^{2m}\big).
+\]
+These spectral zeta invariants and their coercive role are developed in
+\cite{JollivetSharafutdinov2018}.
+The companion note \texttt{tail-coercivity-attempts.tex} proves, from the
+ordered closed-path formula, that for
+\[
+ K_m=8m-4
+\]
+there are real half-turn-periodic directions \(h_m\), supported at
+\(\{\pm K_m\}\), for which
+\begin{equation}\label{eq:triangular}
+ dZ_j(a_*)[h_m]=0\quad(m>j),
+ \qquad dZ_m(a_*)[h_m]>0.
+\end{equation}
+For each finite \(M\), another even high-frequency direction \(h_0\) is
+invisible to \(dZ_1,\ldots,dZ_M\) and satisfies \(dL(a_*)[h_0]\ne0\).
+
+\begin{proposition}[No finite spectral covector]\label{prop:no-finite}
+For every \(M\), the restrictions
+\[
+ dL(a_*),dZ_1(a_*),\ldots,dZ_M(a_*)
+\]
+to the real half-turn-periodic trigonometric polynomials are linearly
+independent.  Consequently no nonzero finite affine combination of
+perimeter and zeta invariants is critical at \(a_*\) with respect to all
+periodic second-order corrections.
+\end{proposition}
+
+\begin{proof}
+Evaluate the \(M+1\) functionals on \(h_0,h_1,\ldots,h_M\).
+Equations \eqref{eq:triangular} and the defining properties of \(h_0\)
+give a block-triangular matrix with nonzero diagonal.  Its rows are
+independent.
+\end{proof}
+
+\status{Proved} This rules out every finite zeta covector before its Hessian
+is considered.  It does not rule out an infinite spectral multiplier.
+
+\subsection{An exact finite-slice false positive}
+
+The danger of computing a cokernel only on a finite source slice can be made
+explicit.  Set
+\[
+ e_k^c=e^{ik\theta}+e^{-ik\theta},
+ \qquad
+ e_k^s=i(e^{ik\theta}-e^{-ik\theta})
+ \qquad(k\geq1).
+\]
+For the source directions
+\[
+ (1,e_2^c,e_4^c,e_4^s)
+\]
+and the target covectors \(dZ_1,\ldots,dZ_5\), exact enumeration of the
+ordered path formula at \(a_*\) gives the \(5\times4\) integer matrix
+\begin{equation}\label{eq:G}
+G=\begin{pmatrix}
+0&8&80&80\\
+30144&19392&171328&167488\\
+104767296&123258240&488530032&469878288\\
+602656050688&1043543148544&3023307592320&2837665419648\\
+6574276993198720&13179668339738880&
+32556572270225440&30135985825949920
+\end{pmatrix}.
+\end{equation}
+It has rank four.  A primitive integer generator of its left kernel is
+\begin{equation}\label{eq:mu}
+\begin{split}
+\mu={}&(
+1725179013226678684174798799520,\\
+&3359015551815417445113913860,\quad
+3599064504278990297360530,\\
+&-2650611621635993888550,\quad
+170222324359587969).
+\end{split}
+\end{equation}
+Thus the finite-slice functional
+\[
+ \mathcal J=\sum_{m=1}^5\mu_m Z_m
+\]
+is critical on that four-dimensional slice.
+
+It is not critical in the full periodic space.  The same exact path
+enumeration gives
+\begin{align}
+ d\mathcal J(a_*)[e_6^c]
+ &=144728062335133167796470959823360,\label{eq:mode6c}\\
+ d\mathcal J(a_*)[e_6^s]
+ &=241606572061387161873819306539520.\label{eq:mode6s}
+\end{align}
+Moreover, its Hessian on the low odd modes is already indefinite:
+\begin{align}
+ d^2\mathcal J(a_*)[e_1^c,e_1^c]
+ &=248881002817460517285830612945280>0,\label{eq:Hplus}\\
+ d^2\mathcal J(a_*)[e_1^s,e_1^s]
+ &=-25395008017339722133745419701120<0.\label{eq:Hminus}
+\end{align}
+
+\status{Exact computation; false positive} The identities
+\(\mu^TG=0\) and \eqref{eq:mode6c}--\eqref{eq:Hminus} are integer
+certificates obtained from the finite path formula.  The finite-slice
+cokernel disappears as soon as the source includes frequency \(6\).
+The signs in \eqref{eq:Hplus}--\eqref{eq:Hminus} therefore do not describe
+a Hessian on the true cokernel of the smooth derivative.
+
+\section{A spectral heat-tail functional}
+
+Let
+\[
+ E_1(x)=\int_x^\infty\frac{e^{-r}}r\,dr,\qquad x>0.
+\]
+For \(t>0\), define
+\begin{equation}\label{eq:Ht}
+ H_t(a)=\log L(a)+\sum_{j\geq1}E_1(t\lambda_j(a)).
+\end{equation}
+The positive eigenvalues are repeated with multiplicity.  Equivalently,
+\begin{equation}\label{eq:heat-integral}
+ H_t(a)=\log L(a)+
+ \int_t^\infty\frac{\Tr(e^{-rA})-1}{r}\,dr.
+\end{equation}
+The heat operator is trace class and the integral converges for every
+\(t>0\).  Hence \(H_t\) is determined by the ordinary spectrum.
+
+The determinant formula of Guillarmou--Guillop\'e
+\cite{GuillarmouGuillope2007} motivates pairing a heat tail with logarithmic
+boundary length.  The proof below uses only \eqref{eq:heat-integral}, the
+spectrality of \(L\), and trace-class heat calculus.  The standard Steklov
+asymptotics needed for convergence may also be read from
+\cite{GPPS2014}.
+
+\begin{theorem}[First derivative and positive Hessian]\label{thm:heat}
+Let \(p,q\) be real smooth functions and \(P=M_p,Q=M_q\).  Then
+\begin{equation}\label{eq:first-H}
+ dH_t(a)[p]=-\Tr(e^{-tA}P).
+\end{equation}
+Along the logarithmic path \eqref{eq:logpath},
+\begin{equation}\label{eq:Hessian-ordered}
+ d^2H_t(a)[q,q]
+ =\frac12\sum_{j,k\geq0}(\lambda_j+\lambda_k)
+ \Phi_t(\lambda_j,\lambda_k)
+ |\langle u_j,Qu_k\rangle|^2,
+\end{equation}
+where
+\begin{equation}\label{eq:Phi}
+ \Phi_t(x,y)=
+ \begin{cases}
+ \dfrac{e^{-tx}-e^{-ty}}{y-x},&x\ne y,\\[6pt]
+ te^{-tx},&x=y.
+ \end{cases}
+\end{equation}
+All coefficients in \eqref{eq:Hessian-ordered} are nonnegative, and they
+are positive unless \(x=y=0\).
+
+Equivalently, without choosing bases inside eigenspaces,
+\begin{equation}\label{eq:Hessian-block}
+\begin{split}
+d^2H_t(a)[q,q]
+={}&\sum_{\lambda<\mu}(\lambda+\mu)\Phi_t(\lambda,\mu)
+ \|P_\lambda QP_\mu\|_{\mathrm{HS}}^2\\
+&+\sum_{\lambda>0}t\lambda e^{-t\lambda}
+ \|P_\lambda QP_\lambda\|_{\mathrm{HS}}^2.
+\end{split}
+\end{equation}
+The series converge absolutely.  In particular,
+\[
+ d^2H_t(a)[q,q]>0
+\]
+for every nonzero multiplication direction \(q\).
+\end{theorem}
+
+\begin{proof}
+From \eqref{eq:u0},
+\[
+ d\log L(a)[p]=-\langle u_0,Pu_0\rangle.
+\]
+Since \(E_1'(x)=-e^{-x}/x\), the first-variation formula
+\[
+ \dot\lambda_j=\lambda_j\langle u_j,Pu_j\rangle
+\]
+gives \eqref{eq:first-H} after choosing, inside each eigenspace, a basis
+diagonalizing \(P_\lambda P P_\lambda\); equivalently, one may take the
+cluster trace.  The zero mode supplies precisely the logarithmic length
+term.
+
+For the second derivative, differentiate
+\(A_s=e^{sQ/2}Ae^{sQ/2}\), use Duhamel's formula for the heat operator, and
+expand the trace in an eigenbasis of \(A\).  The integral
+\[
+ \int_0^t e^{-(t-r)x}e^{-ry}\,dr
+\]
+is \(\Phi_t(x,y)\).  Symmetrizing the two ordered indices gives
+\eqref{eq:Hessian-ordered}, and grouping equal eigenvalues gives
+\eqref{eq:Hessian-block}.  This derivation does not require simple
+eigenvalues.
+
+For smooth \(q\), absolute convergence follows directly from the
+trace-class Duhamel expression.  Equivalently, near the spectral diagonal
+the factor \(te^{-t\min(x,y)}\) supplies exponential heat decay, while away
+from it repeated commutators with the elliptic operator \(A\) give rapid
+off-diagonal decay of the matrix elements of \(Q\).  This is the standard
+heat pseudodifferential estimate; boundedness of \(q\) alone is not being
+used as a substitute for the required domain control.
+
+If the Hessian vanishes, every matrix block of \(Q\) except possibly
+\(P_0QP_0\) vanishes.  Thus \(Q\) has rank at most one.  A nonzero
+multiplication operator on the nonatomic circle has infinite rank, so
+\(q=0\).
+\end{proof}
+
+\begin{corollary}[Coercivity on the anti-periodic kernel]
+\label{cor:anti}
+Suppose \(a\) is half-turn-periodic and
+\(0\ne q\in\K_a\) is anti-periodic.  If \(\lambda_1>0\) is the first
+positive eigenvalue, then
+\begin{equation}\label{eq:L2lower}
+ d^2H_t(a)[q,q]
+ \geq(1-e^{-t\lambda_1})\|Qu_0\|_{L^2}^2
+ \geq c(a,t)\|q\|_{L^2}^2.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The positive diagonal blocks in \eqref{eq:Hessian-block} vanish by
+\eqref{eq:kernel}, while \eqref{eq:q00} removes the zero block.  For a pair
+\((0,\lambda)\), its coefficient in the first sum is exactly
+\[
+ \lambda\frac{1-e^{-t\lambda}}{\lambda}
+ =1-e^{-t\lambda}.
+\]
+Summing these pairs and using \(Qu_0\perp u_0\) gives the first inequality.
+The smooth positive function \(u_0\) is bounded away from zero, which gives
+the second.
+\end{proof}
+
+\begin{remark}[Simple-eigenvalue check]
+If the positive eigenvalues are simple and
+\(\langle u_j,Qu_j\rangle=0\), ordinary perturbation theory gives
+\[
+ \lambda_j''=
+ \lambda_j\sum_{k\ne j}
+ \frac{\lambda_j+\lambda_k}{\lambda_j-\lambda_k}
+ |\langle u_k,Qu_j\rangle|^2.
+\]
+Pairing the \(j,k\) terms and adding
+\[
+ (\log L)''[q,q]
+ =\sum_{k\geq1}|\langle u_k,Qu_0\rangle|^2
+\]
+recovers \eqref{eq:Hessian-ordered}.  In particular, the zero-positive
+coefficient is \(1-e^{-t\lambda_k}\), not \(-e^{-t\lambda_k}\).
+\end{remark}
+
+\section{Why positivity is not a cokernel obstruction}
+
+Consider a second-order logarithmic curve
+\begin{equation}\label{eq:second-curve}
+ a_s=a\exp\left(sq+\frac{s^2}{2}p+O(s^3)\right).
+\end{equation}
+If it is isospectral to second order, then every \(H_t\) is constant to
+second order, and therefore
+\begin{equation}\label{eq:cancellation}
+ \Tr(e^{-tA}P)=d^2H_t(a)[q,q]\qquad(t>0).
+\end{equation}
+The right side is positive, but \(p\) has no sign restriction.  Thus
+Corollary~\ref{cor:anti} alone gives no contradiction.
+
+Assume now that \(a\) is geometric and half-turn-periodic and that
+\(q\in\K_a\) is anti-periodic.  The diagonal terms in
+\eqref{eq:Hessian-block} vanish, so the divided differences express its
+right side as a convergent linear combination of the exponentials
+\(e^{-t\lambda}\).  Indeed, the sector analysis in
+\texttt{local-rigidity-attempts.tex} shows that the two half-turn sectors
+have asymptotically disjoint even and odd ladders.  Apart from the finitely
+many coincidences already killed by \(P_\lambda QP_\lambda=0\), the
+opposite-sector gaps are bounded below.  Together with smooth off-diagonal decay, this justifies
+absolute regrouping of the divided-difference series.  Uniqueness of the
+Laplace transform then turns
+\eqref{eq:cancellation} into one scalar equation for each distinct
+eigenvalue:
+\begin{equation}\label{eq:moment}
+ \Tr(P_\lambda P P_\lambda)=R_\lambda(q).
+\end{equation}
+Here \(R_\lambda(q)\) is the coefficient of \(e^{-t\lambda}\) in
+\eqref{eq:Hessian-block}.  For example,
+\begin{equation}\label{eq:R0}
+ R_0(q)=\|Qu_0\|^2
+ =\langle u_0,q^2u_0\rangle.
+\end{equation}
+Taking \(t\to\infty\) in \eqref{eq:cancellation} gives the same perimeter
+condition
+\[
+ \langle u_0,pu_0\rangle
+ =\langle u_0,q^2u_0\rangle.
+\]
+
+If \(u_{\lambda,1},\ldots,u_{\lambda,d_\lambda}\) is an orthonormal basis
+of \(E_\lambda\), define its squared density
+\begin{equation}\label{eq:density}
+ \rho_\lambda(\theta)=
+ \sum_{\alpha=1}^{d_\lambda}|u_{\lambda,\alpha}(\theta)|^2.
+\end{equation}
+Then the left side of \eqref{eq:moment} is
+\begin{equation}\label{eq:moment-map}
+ \Tr(P_\lambda P P_\lambda)
+ =\int_\T p(\theta)\rho_\lambda(\theta)\,\frac{d\theta}{2\pi}.
+\end{equation}
+At a half-turn point, every \(\rho_\lambda\) is periodic.  Hence
+\eqref{eq:moment-map} depends only on
+\[
+ p_{\mathrm{per}}=\frac12(p+R_\pi p).
+\]
+An arbitrary isospectral curve need not have periodic second derivative,
+but its anti-periodic part is invisible to these trace moments.  The range
+question may therefore be restricted, without loss, to periodic
+corrections.
+
+\begin{warning}[The exact remaining second-order gap]
+Equations \eqref{eq:moment}--\eqref{eq:moment-map} ask whether the prescribed
+sequence \(R(q)\) lies in the range of the squared-eigenspace-density moment
+map
+\[
+ p\longmapsto
+ \left(\int_\T p\rho_\lambda\,\frac{d\theta}{2\pi}\right)_\lambda.
+\]
+No range characterization or tame right inverse is known.  With a multiple
+eigenvalue, the full second-order spectral condition is stronger: the whole
+effective Hermitian matrix on \(E_\lambda\) must vanish.  The heat family
+recovers only its trace.  It therefore repackages a necessary part of the
+second-order cluster equations; it does not solve them.
+\end{warning}
+
+\status{Gap} Positivity identifies the forcing \(R(q)\) but does not show
+that it lies outside the range of \eqref{eq:moment-map}.  Conversely, finite
+solvability of moment truncations gives no smooth \(p\) and no tame inverse.
+
+\section{Positive mixtures and the perimeter-adjusted density identity}
+
+Let \(\nu\) be a nonzero finite positive measure supported in
+\([t_0,\infty)\) for some \(t_0>0\), and put
+\[
+ g(\lambda)=\int e^{-t\lambda}\,d\nu(t),
+ \qquad
+ \mathcal H_\nu=\int H_t\,d\nu(t).
+\]
+Then
+\begin{equation}\label{eq:mixture-first}
+ d\mathcal H_\nu(a)[p]=-\Tr(g(A)P).
+\end{equation}
+Taking \(p\equiv1\) shows that no such positive mixture of the \(H_t\)
+alone annihilates every periodic correction.
+
+Allowing an independent perimeter coefficient changes the conclusion.
+For
+\[
+ F_{\nu,c}=\mathcal H_\nu-c\log L,
+\]
+define
+\[
+ \rho_\nu(\theta)=
+ \sum_\lambda g(\lambda)\rho_\lambda(\theta).
+\]
+At a half-turn weight, both \(\rho_\nu\) and \(|u_0|^2\) are periodic, and
+\begin{equation}\label{eq:density-identity}
+ dF_{\nu,c}(a)[p]=0\quad\text{for every periodic }p
+ \quad\Longleftrightarrow\quad
+ \rho_\nu=c|u_0|^2\quad\text{pointwise}.
+\end{equation}
+Thus a perimeter-adjusted heat cokernel is exactly a
+squared-eigenspace-density identity.  Positivity neither proves nor refutes
+\eqref{eq:density-identity}.
+
+The companion note \texttt{heat-density-moment-attempts.tex} sharpens
+this statement in two directions.  It proves that the identity for
+infinitely many individual heat times forces disk gauge, by combining an
+exact small-time diagonal coefficient with first-eigenspace density
+rigidity.  Consequently a nongauge weight has only finitely many
+accidentally balanced individual times.  It also proves that no positive
+mixture supported at sufficiently large times is balanced.  These results
+do not exclude a positive mixture involving bounded times, so they do not
+provide the missing cokernel at \(a_*\).
+
+\subsection{The disk benchmark}
+
+The identity does occur at the disk.  Let
+\[
+ A=c_0|D|,\qquad r=e^{-tc_0},
+\qquad
+ \kappa_t=\Tr(e^{-tA})=\frac{1+r}{1-r}.
+\]
+The heat diagonal and \(|u_0|^2\) are both constant, so
+\begin{equation}\label{eq:disk-functional}
+ F_t=H_t-\kappa_t\log L
+\end{equation}
+satisfies \(dF_t=0\) at the disk.
+
+\begin{proposition}[Exact odd-mode disk obstruction]\label{prop:disk}
+For a nonzero real pure Fourier mode \(q\) of odd frequency \(k\), the sign
+of \(d^2F_t[q,q]\) is the sign of
+\begin{equation}\label{eq:Sk}
+ S_k(r)=8\sum_{j=1}^{(k-1)/2}
+ \frac{j(k-j)}{k(k-2j)}
+ \bigl(r^j-r^{k-j}\bigr).
+\end{equation}
+Consequently
+\[
+ S_1(r)=0,\qquad S_k(r)>0
+ \quad\text{for every odd }k\geq3.
+\]
+Thus the Hessian vanishes on the disk-M\"obius gauge modes and is positive
+on every nongauge odd Fourier mode.
+\end{proposition}
+
+\begin{proof}
+Use the Fourier eigenbasis of \(c_0|D|\) in
+\eqref{eq:Hessian-ordered}, and subtract
+\(\kappa_t(\log L)''\).  Pairing the same-sign frequencies and the
+frequencies that cross zero gives, after removing the fixed positive Fourier
+normalization,
+\begin{align*}
+ A_k&=\frac1k\sum_{j=1}^{k-1}(2j-k)r^j,\\
+ B_k&=2\sum_{j=1}^{(k-1)/2}
+ \frac{k(r^j-r^{k-j})}{k-2j}.
+\end{align*}
+The two same-sign sides contribute \(2A_k\), the crossing pairs contribute
+\(B_k\), and direct pairing of \(j\) with \(k-j\) gives
+\[
+ 2A_k+B_k=S_k(r).
+\]
+This is \eqref{eq:Sk}.  For \(k=1\)
+the sum is empty.  If \(k\geq3\) is odd and
+\(1\leq j\leq(k-1)/2\), then every rational prefactor is positive and
+\(0<r<1\) gives \(r^j-r^{k-j}>0\).  Hence every summand is positive.
+Rotation invariance makes distinct Fourier frequencies orthogonal for this
+Hessian, so the same conclusion holds for arbitrary odd superpositions
+after removing frequency \(1\).
+\end{proof}
+
+\status{Proved benchmark} This is a genuine perimeter-adjusted heat
+cokernel at the disk, consistent with the known \(Z_1\) disk rigidity.  It
+does not extend automatically to \(a_*\): the constant heat diagonal is the
+special identity that makes \eqref{eq:density-identity} hold.
+
+\section{Strict convexity does not separate isospectral endpoints}
+
+Theorem~\ref{thm:heat} says that \(H_t\) is strictly convex along every
+nonconstant logarithmic line \(ae^{sq}\).  Strict convexity is not, by
+itself, a uniqueness theorem.  At a half-turn-periodic \(a\) and an
+anti-periodic \(q\),
+\[
+ ae^{-q}=R_\pi(ae^q).
+\]
+The two endpoints are related by a boundary rotation and hence have the
+same ordinary spectrum, while \(a\) is their logarithmic midpoint.  Strict
+convexity merely says
+\[
+ H_t(a)<\frac12\bigl(H_t(ae^q)+H_t(ae^{-q})\bigr)
+\]
+for \(q\ne0\); this is perfectly compatible with equality of the endpoint
+spectra.  A convexity proof still needs a target-dependent critical
+covector, such as \eqref{eq:disk-functional}, or an independent monotonicity
+constraint.
+
+\section{Attempt ledger and exact conclusion}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.07\textwidth}
+                >{\raggedright\arraybackslash}p{0.27\textwidth}
+                >{\raggedright\arraybackslash}p{0.56\textwidth}}
+\toprule
+ID & Route & Conclusion\\
+\midrule
+C1 & Finite zeta/perimeter covector & Refuted at \(a_*\): the periodic
+derivatives are independent for every finite cutoff.\\
+C2 & Five zetas on the frequencies-\(2,4\) slice & Exact false positive:
+the slice has a one-dimensional left kernel, but frequency \(6\) destroys
+it and its odd Hessian is indefinite.\\
+C3 & Heat-tail Hessian & Proved strictly positive, with an \(L^2\) lower
+bound on anti-periodic first-order kernel directions.\\
+C4 & Use positivity without a correction & Invalid for an isospectral
+curve: the periodic second-order term contributes
+\(-\Tr(e^{-tA}P)\).\\
+C5 & Impose every heat time & Exact reduction to the cluster-trace
+squared-density moment equations; their range and tame inverse are open.\\
+C6 & Positive heat mixtures & Cannot annihilate all periodic corrections
+without a perimeter term; \(p=1\) is decisive.\\
+C7 & Perimeter-adjusted heat mixture & Equivalent to the pointwise density
+identity \(\rho_\nu=c|u_0|^2\).  Infinitely many balanced individual times
+force disk gauge; at \(a_*\) only finitely many intermediate candidates can
+remain.  A bounded-time positive mixture is still open.\\
+C8 & Strict logarithmic convexity & Proved but insufficient: gauge-equivalent
+rotated endpoints give an exact obstruction to the inference.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{warning}[Final status]
+No second-order cokernel obstruction is proved at \(a_*\), and no
+isospectral deformation is constructed.  The first missing implication is
+now exact: either prove that the forcing sequence \(R(q)\) lies outside the
+range of the periodic squared-density moment map for every nongauge
+anti-periodic \(q\in\K_{a_*}\), with estimates uniform enough for local
+isolation of the symmetry-generated kernel, or construct a tame right
+inverse for the full block-valued cluster system, together with the
+higher-order compatibility required to integrate the corrections.  The
+first outcome would support global finiteness; a successful Nash--Moser
+implementation of the second could refute it.
+\end{warning}
+
+\begin{thebibliography}{9}
+
+\bibitem{GPPS2014}
+A.~Girouard, L.~Parnovski, I.~Polterovich, and D.~A.~Sher,
+\emph{The Steklov spectrum of surfaces: asymptotics and invariants},
+Math. Proc. Cambridge Philos. Soc. \textbf{157} (2014), 379--389,
+doi:10.1017/S030500411400036X; arXiv:1311.5533.
+
+\bibitem{GuillarmouGuillope2007}
+C.~Guillarmou and L.~Guillop\'e,
+\emph{The determinant of the Dirichlet-to-Neumann map for surfaces with
+boundary},
+Int. Math. Res. Not. IMRN (2007), no.~9, article rnm099,
+doi:10.1093/imrn/rnm099; arXiv:math/0701727.
+
+\bibitem{JollivetSharafutdinov2018}
+A.~Jollivet and V.~Sharafutdinov,
+\emph{Steklov zeta-invariants and a compactness theorem for isospectral
+families of planar domains},
+J. Funct. Anal. \textbf{275} (2018), 1712--1755,
+doi:10.1016/j.jfa.2018.06.019; arXiv:1611.05919.
+
+\end{thebibliography}
+
+\end{document}

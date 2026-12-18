@@ -1,0 +1,1034 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15
+% Merged from: 2026-11-19-momentum-holonomy.tex, 2026-11-27-hyperplane-deletion-obstruction.tex, 2026-11-27-site-energies-and-energy-flow.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{partAtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partBproposition}{Proposition}
+\theoremstyle{plain}
+\newtheorem{partCtheorem}{Theorem}
+\newtheorem{partCproposition}[partCtheorem]{Proposition}
+\newtheorem{partClemma}[partCtheorem]{Lemma}
+\newtheorem{partCproposal}[partCtheorem]{Refuted inequality}
+\theoremstyle{remark}
+\newtheorem{partCremark}[partCtheorem]{Remark}
+\begin{document}
+\section*{Matrix relaxations and deletion costs}
+The magnetic obstruction concerns only the two-moment relaxation. Deleting a direction and allowing unequal site energies also change the sharp problem.
+
+\textbf{Reading guide.} Each part uses its own notation and numbering. Checks refer to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{Holonomy detected by the second moment of planar momentum}
+\item \hyperlink{part-2}{No hyperplane deletion with the sharp area cost}
+\item \hyperlink{part-3}{Counterexamples to the site-energy inequality and obstructions to energy-flow proofs of matrix area}
+\end{enumerate}
+
+% ==== Part 1: 2026-11-19-momentum-holonomy.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{I}
+\hypertarget{part-1}{}
+\section*{1\quad Holonomy detected by the second moment of planar momentum}
+{\small\textit{2026-11-19}}\par
+
+Let \(\Omega\subset\R^2\) be bounded, connected and open. Let \(A\)
+be a smooth real closed one-form on \(\Omega\). Put \(D_j=-i\partial_j-A_j\)
+and let \(H_A\) be the Friedrichs Dirichlet operator with form
+\(q_A=\sum_j\|D_j u\|_2^2\) and initial core \(C_c^\infty(\Omega)\).
+The Dirichlet magnetic heat bound on bounded open sets gives compact
+resolvent (see the \href{../general-routes/2026-12-15-magnetic-variation.tex}{Part~2, flux comparison}).
+For \(P=\mathbf1_{[0,L]}(H_A)\), \(F_L=\operatorname{ran}P\), define
+\[
+ T_j=P D_j|_{F_L},\qquad Z=T_1+iT_2,\qquad K=H_A|_{F_L}.
+\]
+The first moments are Hermitian, by compact-core integration by parts.
+For a positive operator-valued measure \(M\) on \(\R^2\) of total
+mass \(\id_{F_L}\), require \(\int \xi_j\,dM=T_j\).
+Let \(\delta_L\) be the infimum of \(d\ge0\) for which such a measure
+has \(\int|\xi|^2\,dM\le K+d\id\).
+The infimum is finite. With equal probability measure \(2T_1\)
+spectrally on the horizontal axis or \(2T_2\) on the vertical axis.
+This realizes the first moments with second moment
+\(2(T_1^2+T_2^2)\le2K\le K+L\id\).
+Compressing a representing measure to a smaller spectral space shows
+that \(\delta_L\) is nondecreasing in \(L\).
+
+\begin{partAtheorem}\label{p1-th:systole}
+Suppose \(p\notin\Omega\) and \(A=\alpha\,d\arg(x-p)\) up to gauge,
+where \(0<\alpha<1\); integer fluxes can be removed by gauge.
+Let \(\ell\) be the infimum of lengths of closed curves in \(\Omega\)
+winding once about \(p\), with infimum \(+\infty\) if there are none.
+Then
+\[
+       \lim_{L\to\infty}\delta_L
+           =\alpha(1-\alpha)\left(\frac{2\pi}{\ell}\right)^2 .
+ \tag{1}
+\]
+The same formula holds for opposite fluxes
+\(\alpha(d\arg(x-p)-d\arg(x-q))\) with \(p,q\notin\Omega\);
+use loops for which the two winding numbers differ by one.
+For a general flat connection and any closed loop of length \(b>0\)
+and holonomy \(e^{2\pi i t}\), \(0\le t<1\), one has
+\[
+         \lim_{L\to\infty}\delta_L\ \ge\
+                       (2\pi/b)^2 t(1-t).
+ \tag{2}
+\]
+In particular any nontrivial holonomy eventually prevents an
+exact positive matrix momentum measure. With trivial holonomy
+the zero extension and ordinary Fourier transform give \(\delta_L=0\)
+at every cutoff.
+\end{partAtheorem}
+
+\paragraph{Transport in a commuting dilation.}
+Any measure as above gives an isometry \(W:F_L\to\mathcal H\)
+and strongly commuting self-adjoint multiplication operators \(X_j\)
+such that \(W^*X_jW=T_j\) and
+\(\sum_j\|X_jWv\|^2\le\langle v,(K+d\id)v\rangle\).
+Indeed, on vector-valued simple functions take the inner product
+induced by \(dM\), quotient its nullspace and complete. Use constant
+functions for \(W\) and the two coordinate multipliers for \(X_j\).
+The second-moment bound puts all these constant functions in both
+operator domains. For a unit direction \(e\) write \(X_e=e\cdot X\),
+\(D_e=e\cdot D\). Direct orthogonal projection gives
+\[
+ \|(\id-WW^*)X_eWv\|^2
+ \le \sum_{j=1}^2\|(\id-P)D_jv\|^2+d\|v\|^2 .                 \tag{3}
+\]
+
+There is a finite-matrix test here which does not require a domain.
+For any genuine first and second moments \(T_1,T_2,K\), put
+\(V=K-T_1^2-T_2^2\). For a closed unit-speed path \(\gamma\) of
+length \(b\) in the plane and any \(H^1\) vector path \(v\) in the
+matrix space with \(v(b)=e^{2\pi it}v(0)\), put
+\(r=v'+i(\dot\gamma_1 T_1+\dot\gamma_2 T_2)v\).
+Then, for \(0\le t<1\),
+\[
+\begin{split}
+ \int_0^b(\|r\|^2+\langle v,Vv\rangle)\,ds
+  \ \ge\ & (2t-1)(2\pi/b)\int_0^b
+                \operatorname{Re}\langle v,-ir\rangle\,ds\\
+        &+t(1-t)(2\pi/b)^2\int_0^b\|v\|^2\,ds .
+\end{split}                                                     \tag{4a}
+\]
+Indeed use \(g(s)=e^{i(\gamma(s)-\gamma(0))\cdot X}Wv(s)\).
+The projected derivative in the moving frame is \(Wr\);
+the perpendicular squared speed is at most \(\langle v,Vv\rangle\),
+by the same orthogonal calculation as (3). Apply the quasiperiodic
+Fourier inequality proved below. In particular, if \(r=0\), the
+phase acquired by parallel transport with the \emph{finite}
+matrices forces a lower bound on the integrated variance.
+
+Let \(\gamma\) be a piecewise smooth closed loop of length \(b\),
+parametrized by arclength. Choose a real smooth unit \(L^2\) bump
+supported in a small disk about zero so its translates along the
+loop stay in \(\Omega\). Write \(f_s\) for its translate by
+\(\gamma(s)\) in a local parallel frame, continuing the frame along
+the path. This can be done on successive interior disks, choosing
+the additive constants of their primitives of \(A\) to agree on
+the overlap of consecutive disks. It gives
+\[
+          f'_s=-iD_{\dot\gamma(s)} f_s,\qquad
+          f_b=e^{2\pi i t} f_0 .
+\]
+Images can overlap elsewhere; the frames are continued in the
+order of travel. Every \(f_s,D_j f_s\) is smooth and compactly
+supported. Their graph norms of any fixed power of \(H_A\) are
+uniformly bounded, since in these frames \(H_A\) acts as the
+ordinary Laplacian on the translates. Consequently, as \(L\to\infty\),
+uniformly in \(s\),
+\[
+ \|(\id-P)f_s\|+\|D(\id-P)f_s\|+
+                  \sum_j\|(\id-P)D_j f_s\|=o(1).               \tag{4}
+\]
+These errors depend only on the physical bump and cutoff.
+
+Define a Hilbert-space path
+\[
+       g(s)=\exp\!\big(i(\gamma(s)-\gamma(0))\cdot X\big)\,WP f_s .
+\]
+The endpoint condition is \(g(b)=e^{2\pi it}g(0)\), by strong
+commutation of \(X_1,X_2\). Its norm is \(1-o(1)\) uniformly.
+Differentiation in a straight or smooth arc gives, up to multiplication
+by a unitary and \(i\), the residual
+\(X_{\dot\gamma}WP f_s-WP D_{\dot\gamma} f_s\).
+Its projection onto \(WF_L\) has norm \(o(1)\) by (4).
+Its perpendicular component has squared norm at most \(d+o(1)\)
+by (3)--(4). In particular
+\[
+     \|g'\|^2\le d+o(1),\qquad
+     |\langle g,-ig'\rangle|=o(1).
+\]
+Only a bounded sequence of feasible \(d\)'s need be considered in
+proving (2).
+
+The quasiperiodic Fourier frequencies of \(g\) on \((0,b)\) belong
+to \(2\pi(\mathbb Z+t)/b\). Each satisfies
+\[
+ \omega^2\ge (2t-1)(2\pi/b)\omega+
+                              t(1-t)(2\pi/b)^2 .
+\]
+This is the quadratic with equality at the two adjacent frequencies
+surrounding zero. Sum it against the squared Fourier coefficients
+of the path. The intermediate term is the integral of
+\(\operatorname{Re}\langle g,-ig'\rangle\), and tends to zero.
+The norm and derivative bounds prove (2), by approximating each
+infimum \(\delta_L\) from above. Approximation by interior polygons
+extends the length bound to rectifiable loops.
+
+\paragraph{An optimal gauge for one winding number.}
+Let \(\nu\) be either integer winding homomorphism in
+Theorem~\ref{p1-th:systole}. Every simple polygon in \(\Omega\)
+has \(\nu=0,1\), or \(-1\), by the Jordan theorem. Thus every
+closed curve satisfies \(\operatorname{length}(\gamma)\ge
+|\nu(\gamma)|\ell\): approximate it by an interior polygon in
+general position with arbitrarily small length error and the same
+winding, split at all intersections into directed simple polygons,
+and sum their lengths and winding numbers. If \(\ell=\infty\)
+all periods vanish, and if \(\ell=0\), (2) already gives the result.
+
+Suppose \(0<\ell<\infty\). On the cyclic cover associated with
+\(\ker\nu\) use the intrinsic length distance, a basepoint \(x_0\)
+and a positive deck generator \(T\). Then
+\(d(x_0,T^nx_0)\ge |n|\ell\), and
+\[
+          F(y)=\inf_{n\in\mathbb Z}\{n\ell+d(y,T^nx_0)\}
+\]
+is finite and 1-Lipschitz. Its lower bound at \(y\) follows by the
+triangle inequality through \(x_0\); \(n=0\) gives the upper
+bound. Also \(F(Ty)=F(y)+\ell\). Thus \(\vartheta=2\pi F/\ell\)
+has globally defined differential \(\beta\) on the base, with
+\(\|\beta\|_\infty\le2\pi/\ell\). Its periods agree with the
+original unit circulation. More precisely, the difference of
+\(\vartheta\) and the lifted original angle is single-valued and
+locally Lipschitz downstairs. The associated unitary gauge
+identifies \(A\) with \(\alpha\beta\), and \(e^{i\vartheta}\)
+is itself single-valued on the base. All form conjugations follow
+on compact supports by the weak product rule and local smoothing,
+then on the Friedrichs completions. In the bounded representative
+\(\alpha\beta\) the form domain is \(H_0^1(\Omega)\).
+
+Use the ordinary Fourier measures of the zero-extended functions
+\(u\) and \(e^{-i\vartheta}u\) with weights \(1-\alpha,\alpha\),
+respectively, on the spectral subspace in this gauge. Their first
+moments are the compressed components of \(-i\nabla-\alpha\beta\).
+Their summed second-moment form is
+\[
+     (1-\alpha)q_0(u)+\alpha q_{\beta}(u)
+        =q_{\alpha\beta}(u)+
+                 \alpha(1-\alpha)\int_\Omega|\beta|^2|u|^2 .
+\]
+This gives the right side of (1) as an upper bound at every
+cutoff. Taking loops with \(\nu=1\) in (2) proves equality.
+The same gauge and the triangle inequality also give the direct
+eigenvalue comparison
+\[
+     |\sqrt{\lambda_k(A)}-\sqrt{\lambda_k(0)}|
+          \le (2\pi/\ell)\dist(\alpha,\mathbb Z) .
+\]
+For the concentric annulus of inner radius \(a\), \(\ell=2\pi a\).
+For an isolated interior puncture, \(\ell=0\).
+
+\paragraph{Even relative slack is necessary at an isolated puncture.}
+Suppose a deleted point \(p\) is surrounded by a full punctured disk
+in \(\Omega\) and has nonintegral flux. For all large \(L\) one has
+\(c_\alpha L\le\delta_L\le L\) for some \(c_\alpha>0\).
+For the lower bound take a circular loop of radius \(r\) about \(p\)
+and a normalized bump \(r^{-1}\chi(\cdot/r)\), with \(\chi\)
+supported in \(B(0,1/4)\). In (4) the mass tail is at most
+\(L^{-1}r^{-2}A_1\), and both the kinetic tail
+\(\|D(\id-P)f_s\|\) and
+\((\sum_j\|(\id-P)D_j f_s\|^2)^{1/2}\) are at most
+\(L^{-1}r^{-3}B_1\). Here
+\(A_1=\|\Delta\chi\|\) and \(B_1=\|\nabla\Delta\chi\|\);
+use the spectral theorem, including
+\(\|H_A^{3/2}f_s\|=\|D H_A f_s\|\).
+For \(r=c/\sqrt L\), (3) and the triangle inequality on the path
+give
+\[
+ |e^{2\pi i\alpha}-1|\sqrt{1-A_1^2/c^4}
+ \le 2\pi\left(r\sqrt d+3B_1/c^2\right).
+\]
+Take \(c\) sufficiently large at fixed flux. The tube fits
+in the punctured disk for all sufficiently large \(L\), and the
+inequality forces \(d\ge c_\alpha L\).
+
+\section*{Two moment inequalities and the planar counting question}
+In the genuine Fourier reduction one studies
+\[
+  V_{Z,K}(E)=\int_{\C} n_-\bigl(K-\bar p Z-p Z^*+|p|^2\id
+                                      -E\id\bigr)\,dA(p).
+\]
+The \href{../circular-holes/2026-11-17-signed-frequency-tests.tex}{momentum
+transfer} proves that \(V_{Z,K}(E)\le\pi E\dim F\) for all genuine
+positive matrix measures would imply ordinary planar P\'olya.
+For flat magnetic data both \(K\ge Z^*Z\) and \(K\ge ZZ^*\)
+hold at every cutoff, since \(\|(D_1\pm iD_2)u\|^2=q_A(u)\)
+on the Dirichlet core by vanishing curvature and integration by
+parts, and an orthogonal compression decreases norms.
+
+\begin{partAtheorem}
+The two preceding moment inequalities together allow
+\(V_{Z,K}(E)>\pi E\dim F\) in arbitrarily large finite dimensions,
+even with \(K\) real diagonal and \(Z\) complex skew-symmetric.
+On any magnetic domain having nontrivial holonomy the positive
+block matrix
+\(\left(\begin{smallmatrix}I&Z^*\\Z&K\end{smallmatrix}\right)\)
+and its first-factor partial transpose are positive at every cutoff,
+while the block matrix is entangled at all sufficiently large cutoffs.
+\end{partAtheorem}
+\begin{proof}
+For the counting claim fix the \href{../general-routes/2026-12-15-covers-and-cuts.tex}{Part~1, perforated
+square example} with a fixed finite number of positive-radius holes
+and fixed flat potential. There \(k=N_A^<(E)>|\Omega|E/(4\pi)\)
+at \(E=83/20\). For this fixed geometry \(A\) is bounded, so
+\(|\sqrt{\lambda_j(A)}-\sqrt{\lambda_j(0)}|\le\|A\|_\infty\)
+by min--max on the common form domain. Thus the ordinary leading
+Weyl law on this piecewise smooth domain gives
+\(n_L=\dim F_L\sim |\Omega|L/(4\pi)\).
+The fiber pencil is the compression of the shifted form
+\(\|(D-p)u\|^2\). It has at most \(k\) strict states by the
+single-valued modulation gauge on the full domain, and none for
+\(|p|\ge \sqrt L+\sqrt E\).
+
+Conversely take \(k\) compact smooth trials spanning a strict
+space at \(E\), by Friedrichs density. For \(|p|\le(1-\eta)\sqrt L\)
+and fixed \(\eta>0\), modulation followed by \(P\) keeps this
+whole space strictly below \(E\) in the shifted form for large \(L\).
+Indeed on the original trial space
+\(\|(H_A-|p|^2)^m e^{ip\cdot x}u\|\le C_m(1+|p|)^m\|u\|\);
+conjugate the differential expression on the common compact support.
+The spectral theorem on \(H_A>L\) bounds the \(L^2\) tail by
+\(O_\eta(L^{-m/2})\) and the magnetic gradient tail by
+\(O_\eta(L^{(1-m)/2})\), for \(m\ge2\). This proves the claim
+including the strict threshold. The upper bound just proved, then
+\(\eta\downarrow0\), give
+\[
+    \lim_{L\to\infty}\frac{V_{Z,K}(E)}{\pi n_LE}
+                  = \frac{4\pi k}{|\Omega|E}>1 .
+\]
+For the algebraic symmetries replace \(A\) by the direct sum of
+the \(A\) and \(-A\) problems. Their counts agree by conjugation.
+The antiunitary \((u,v)\mapsto(\bar v,\bar u)\) commutes with
+the summed Laplacian and negates both covariant momenta. A real
+orthonormal eigenbasis for this conjugation makes their compressions
+pure imaginary and skew-symmetric, giving the assertion for \(Z,K\).
+
+The block positivity and positive partial transpose follow by Schur
+complements. If the positive block were separable (a finite sum of
+positive product matrices), decompose its first factors into rank
+one and write them as \((a,b)(a,b)^*\). For each \(a\ne0\)
+place the positive second factor times \(|a|^2\) at \(b/a\).
+This gives exact mass and first moments, and the second moment
+is at most \(K\); omitted \(a=0\) terms contribute only to
+the bottom block. Hence \(\delta_L=0\). Equation (2) contradicts
+this for every sufficiently high cutoff of a nontrivial flat
+connection. The entanglement conclusion is independent of any
+integrated counting conjecture.
+
+In the opposite case, a global parallel gauge and ordinary Fourier
+transformation give a positive measure with second moment exactly
+\(K\). Its block matrix is separable: integrate
+\((1,z)^{\mathsf T}(1,\bar z)\otimes dM(z)\). The integral belongs
+to the finite-dimensional closed separable cone, since normalized
+positive product states have compact convex hull. Thus on a fixed
+flat magnetic domain the high-cutoff blocks distinguish trivial
+from nontrivial holonomy.
+\end{proof}
+
+A positive matrix measure need not have finite support in (1).
+Under a finite second moment its first two moment matrices can
+be approximated by a finite atomic measure of the same mass by
+partition and tail truncation. Thus a sharp \emph{genuine} finite
+momentum inequality would, by the upper construction and continuity
+of the integrated count away from the determinant zero set, imply
+for a fixed piecewise smooth bounded one-vortex domain with bounded
+potential that
+\[
+     \frac{4\pi N_A^<(E)}{|\Omega|}
+      \le E+\alpha(1-\alpha)(2\pi/\ell)^2,\qquad E>0 .
+\]
+Use the upper second-moment construction on each cutoff, increasing
+the threshold by its slack before applying the momentum inequality,
+and the packet lower bound above. No converse from a magnetic
+counting violation to an ordinary Dirichlet domain is asserted.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} The loop lower bound and one-vortex or dipole sharp cost are proved. The two-sided moment relaxation fails. Genuine positive matrix momentum counting and ordinary planar Dirichlet P\'olya are open.
+\par\textbf{Limit.} Block
+positivity and positivity under partial transpose, flat local differential identities, and
+real time-reversal symmetry together allow an integrated surplus.
+\par\textbf{Computation.} Only the magnetic
+counting example uses the existing exact clock-cell certificate. The
+moment obstruction and its size are analytic.
+\par\textbf{Checks.} The loop derivative,
+quasiperiodic frequencies, intrinsic length construction, gauge signs,
+moment slack, spectral cutoff estimates and product-state implication
+were checked. There is no proof-assistant certification.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-11-27-hyperplane-deletion-obstruction.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\J}{\mathcal J}
+\hypertarget{part-2}{}
+\section*{2\quad No hyperplane deletion with the sharp area cost}
+{\small\textit{2026-11-27}\quad\href{2026-11-27-hyperplane-deletion-obstruction/}{Scripts and evidence}}\par
+
+For a subspace $V$ of a diagonal site space set
+\[
+ \J_E(V)=\int_{\C} n_-\big(P_V\operatorname{diag}(|z-a_j|^2)|_V-EI_V\big)\,dz .
+\]
+One possible induction for matrix area would choose, at each step, a
+complex hyperplane $W\subset V$ for which
+$\J_E(V)-\J_E(W)\le\pi E$. Even the best choice can exceed that cost.
+
+\begin{partBproposition}\label{p2-prop:all}
+Give the four fourth roots of unity equal masses. Let $V$ be the span
+of the first three Fourier modes $1,a,a^2$ in this four-point space.
+At $E=7/10$ every complex hyperplane $W$ of $V$ satisfies
+\[
+ \frac{\J_E(V)-\J_E(W)}{\pi}\ge
+        \sqrt{8/5}-\frac{564}{1000}>\frac{7}{10}.
+\]
+The upper bound on $\J_E(W)$ uses a finite integer certificate.
+\end{partBproposition}
+\begin{proof}
+In the Fourier basis, multiplication by $a$ compresses to the
+three-dimensional shift $S e_1=e_2$, $S e_2=e_3$, $S e_3=0$.
+At $z=re^{i\theta}$ the pencil is $(1+r^2)I-2rH_\theta$ with
+$H_\theta=(e^{i\theta}S+e^{-i\theta}S^*)/2$, after reversal
+of the angular parameter. Its eigenvalues before applying this
+affine function are $-1/\sqrt2,0,1/\sqrt2$. For a positive
+eigenvalue $x$ of a compression of $H_\theta$, integration in $r$
+contributes $4x\sqrt{(x^2+E-1)_+}$ to the angular average giving
+$\J_E/\pi$. Indeed the radial endpoints, when present, are
+$x\pm\sqrt{x^2+E-1}$, both positive as $E<1$. Nonpositive angular
+eigenvalues contribute zero. Thus $\J_E(V)/\pi=\sqrt{8/5}$.
+
+Write $W=u^\perp$. Overall phase and diagonal changes of basis
+$e_j\mapsto e^{ij\gamma}e_j$ (which just translate $\theta$) put the
+first and third coordinates of $u$ on the nonnegative real axis.
+Reversal of coordinates interchanges them and reverses $\theta$.
+Complex conjugation reverses $\theta$ and conjugates the middle
+coordinate. Multiplying the middle coordinate by $-1$ translates
+$\theta$ by $\pi$. Consequently it suffices to take
+\[
+ u=(\cos\beta\cos\alpha,\ \sin\beta\,e^{i\phi},\
+       \cos\beta\sin\alpha),\quad
+ 0\le\beta,\phi\le\pi/2,\quad 0\le\alpha\le\pi/4 .
+\]
+The statement also follows at zero coordinates by choosing their
+phases arbitrarily. By interlacing $H_\theta|_W$ has at most one
+positive eigenvalue. Its trace is $-\langle H_\theta u,u\rangle$.
+Its determinant is $\langle\operatorname{adj}(H_\theta)u,u\rangle$,
+equal to $-\tfrac14|u_1-e^{-2i\theta}u_3|^2$, using the middle
+eigenvector of $H_\theta$. After translating or reversing $\theta$
+if needed, twice the larger eigenvalue is
+\[
+ y=t+\sqrt{t^2+D},\qquad t=A\cos\theta+B\sin\theta,\qquad
+ D=\cos^2\beta(1-\sin(2\alpha)\cos(2\theta)),
+\]
+where
+\[
+ A=\tfrac12\sin(2\beta)(\cos\alpha+\sin\alpha)\cos\phi,\qquad
+ B=\tfrac12\sin(2\beta)(\cos\alpha-\sin\alpha)\sin\phi .
+\]
+Both coefficients are nonnegative. Interlacing gives $0\le y\le\sqrt2$.
+The required bound becomes
+\begin{equation}\label{p2-eq:integral}
+ \frac1{2\pi}\int_0^{2\pi} y\sqrt{(y^2-6/5)_+}\,d\theta
+ \le \frac{564}{1000}.
+\end{equation}
+
+The \href{2026-11-27-hyperplane-deletion-obstruction/verify.cpp}{certificate}
+proves~\eqref{p2-eq:integral} by upper sums. Details for replay follow.
+Use $128$ equal angular intervals in each quadrant. On a subinterval
+of $[0,\pi/2]$ write $a=A\cos\theta$, $b=B\sin\theta$. The four
+reflections across the axes use the four choices $\pm a\pm b$ for
+$t$ and share the same $D$. All angles for $\alpha,\beta,\phi$ are
+intervals with integer endpoints in units of $\pi/8192$.
+Sine and cosine extrema use monotonicity, with the interior maximum
+of $\sin(2\beta)$ included. On each parameter and angular box take
+an upper bound for $D$ using a lower bound on $\sin(2\alpha)\cos(2\theta)$.
+Since $t+\sqrt{t^2+D}$ is increasing in both arguments for $D\ge0$,
+substitution of their upper endpoints gives an upper bound for $y$.
+Cap it at an upper enclosure of $\sqrt2$. The integrand in
+\eqref{p2-eq:integral} is nondecreasing on $y\ge0$. The simple mean of
+the resulting $512$ values bounds the normalized integral throughout
+the parameter box.
+
+All interval endpoints are integer multiples of $2^{-25}$. The cosine
+table uses $\cos(\theta)=\sqrt{(1+\cos(2\theta))/2}$ with sign
+reflection for the doubled angle. Square roots are enclosed by
+integer square tests; the floating estimate supplies only a starting
+integer. Products are rounded outwards. Integer intermediates fit
+in signed 64-bit arithmetic: coefficient intervals are bounded by
+$2$, $|t|\le4$, $0\le D\le3$ in these operations, and squared-root
+comparisons and the product before taking a square root are bounded
+by $32(2^{25})^2$. The accumulated angular upper sum is smaller than
+$2048\cdot2^{25}$.
+Bisect the longest parameter interval whenever the angular upper sum
+does not yet imply~\eqref{p2-eq:integral}. Replay visits $1693$ boxes
+and accepts all $847$ leaves. The largest accepted upper endpoint is
+$18924117/33554432$. Finally $(1264/1000)^2<8/5$, which gives the
+strict claim.
+\end{proof}
+
+\begin{partBproposition}
+The same lower bound on the cost of every single deletion holds on
+$V_s=V\otimes\C^s$ for every $s\ge1$, with the sites repeated $s$
+times. At $E=7/10$ the minimum deletion cost is independent of $s$.
+\end{partBproposition}
+\begin{proof}
+Write the unit vector to delete as $u=(v,b,w)$ in three copies of
+$\C^s$. For $M=H_\theta\otimes I_s$ the characteristic polynomial on
+$u^\perp$ is $\det(\xi I-M)\langle u,(\xi I-M)^{-1}u\rangle$ by the
+cofactor formula. Hence it contains $s-1$ full angular spectra and a
+residual monic quadratic. The sum of the residual roots is
+$-\langle u,Mu\rangle$ and their product is
+$-\tfrac14\|v-e^{-2i\theta}w\|^2$, by the spectral projection onto
+the kernel of $H_\theta$. These are polynomial identities, including
+angles with repeated roots.
+
+After translating $\theta$ assume $\langle v,w\rangle$ is real and
+nonnegative. Put $d^2=\|v\|^2+\|w\|^2=\cos^2\beta$ and choose
+$h=\sin(2\alpha)$ so $d^2h=2\langle v,w\rangle$, taking $h=0$
+if $d=0$. The real vectors $v+w$ and $i(v-w)$ are orthogonal in
+the real inner product and have squared lengths $d^2(1\pm h)$.
+The coefficients of the first harmonic in the sum of roots are, up
+to signs, the real inner products of $b$ with those two vectors.
+Bessel's inequality therefore puts their absolute values in the
+ellipse with semiaxes $\|b\|d\sqrt{1\pm h}$. Thus, after reflecting
+the angle if necessary, the preceding formula for $y$ holds with
+$t$ replaced by $\kappa t$ and $D$ unchanged, for some
+$0\le\kappa\le1$ and $0\le\phi\le\pi/2$. Zero axes have zero
+coefficient.
+
+Choose $0\le\beta'\le\pi/4$ such that
+$\sin(2\beta')=\kappa\sin(2\beta)$. Then
+$\cos^2\beta'=(1+\sqrt{1-\kappa^2\sin^2(2\beta)})/2\ge\cos^2\beta$.
+The one-copy vector with parameters $\beta',\alpha,\phi$ has the
+same first harmonic and a weakly larger $D$ at every angle.
+It therefore has a weakly larger positive residual root, hence
+weakly larger residual occupation. Conversely any one-copy deletion
+can be made in one summand of $V_s$. The optimal residual occupation,
+and therefore the minimum deletion cost, is identical for every $s$.
+\end{proof}
+
+Deleting two dimensions at once already meets the combined budget in
+the one-copy example. Retain a top eigenvector of $H_0$ with real
+coordinates. Its scalar first moment is $1/\sqrt2$, its variance is
+$1/2$, and its occupied disk has area $\pi/5$. The cost is
+$\pi(\sqrt{8/5}-1/5)<2\pi E$.
+
+\paragraph{A related vector estimate.}
+Another sufficient inequality for the trace bound would be
+$\int P_z\,dz\le\pi E I_V$, where $P_z$ is the strict low spectral
+projection on $V$. This operator inequality fails. Take the six
+sixth roots of unity and the first five Fourier modes, at $E=1/2$.
+In the same angular shift calculation only the eigenvalue
+$x=\cos(\pi/6)=\sqrt3/2$ has occupied radii. In its normalized
+angular eigenvector the central coordinate has squared modulus
+$\tfrac13\sin^2(3\pi/6)=1/3$ at every angle. Its diagonal entry in
+$\int P_z\,dz$ consequently equals
+$\pi(4/3)(\sqrt3/2)(1/2)=\pi/\sqrt3>\pi E$.
+Both examples have concyclic sites, for which the sharp trace bound
+is already known.
+
+\paragraph{Sources and scope.}
+Section~4 of the \href{2026-12-15-finite-matrix-templates.tex}{Part~1, fixed-grid
+handoff} gives an example of distinct costs for consecutive
+specified cuts, together with the inverse-pencil identity.
+The \href{2026-11-19-cyclic-momentum-inertia.tex}{circle theorem}
+proves the trace bound for this ambient site geometry.
+K.~Fan and G.~Pall,
+\href{https://doi.org/10.4153/CJM-1957-036-1}{\emph{Imbedding
+Conditions for Hermitian and Normal Matrices}}, Canad.\ J.\ Math.\
+9 (1957), 298--304, treat interlacing for a fixed Hermitian matrix.
+Here the same hyperplane must serve every angle. All integrations
+and the finite certificate are provided above.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Refuted by Proposition~\ref{p2-prop:all}; the sharp
+matrix-area trace inequality remains open.
+\par\textbf{Limit.} Induction by
+paying the same sharp cost on every single step fails even with an
+optimal choice of direction. A trace proof can still include credits
+from groups of deletions. Domination of the integrated spectral
+projection in operator order also fails.
+\par\textbf{Computation.} Only the integer
+upper sums enter the proof. No exploratory optimization is required.
+\par\textbf{Checks.} Separate review
+checked the angular formula, the cofactor and real Bessel reductions,
+the integer enclosures and the certificate output. The certificate
+exhausts all one-copy complex hyperplanes; the second proposition
+transfers that bound to every multiplicity.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-11-27-site-energies-and-energy-flow.tex ====
+% Merged from: 2026-11-27-site-energies-and-energy-flow.tex, 2026-11-27-site-energy-counterexamples.tex
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\D}{\overline{\mathbb D}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\nm}{n_-}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\hypertarget{part-3}{}
+\section*{3\quad Counterexamples to the site-energy inequality and obstructions to energy-flow proofs of matrix area}
+{\small\textit{2026-11-27}\quad\href{2026-11-27-site-energies-and-energy-flow/}{Scripts and evidence}}\par
+
+% ==== Part 1: 2026-12-15-matrix-relaxations.tex ====
+\noindent\textbf{Objective.} The common-energy
+\href{2026-11-27-unit-disk-compression.tex}{unit-disk compression conjecture}
+is equivalent to integrated matrix area and remains open. A proposed
+strengthening allows the sites to have different energies. Three collinear
+sites disprove its integrated bound. Five sites violate its closed-disk test
+even when all energies are strictly positive (Section~\ref{p3-sec:counter}).
+The five-site example occurs on transverse slices of a three-dimensional
+common-energy pencil and defeats the proposed slice estimate in
+Theorem~\ref{p3-th:lift}. At common energy in the plane, line slices can exceed
+their semiclassical chord sum for one vector (Proposition~\ref{p3-prop:slice}),
+and the integrated count can have an infinite derivative at onset
+(Proposition~\ref{p3-prop:onset}).
+
+\paragraph{Notation.} Let $a_1,\ldots,a_N\in\C$, let $V\subset\C^N$ be an
+$m$-dimensional subspace with orthogonal projection $P$, and put
+$p_j=\|Pe_j\|^2$, so $\sum_jp_j=m$. For energies $e\in\R^N$ let
+\[
+ D_e(z)=\operatorname{diag}\bigl(|z-a_j|^2-e_j\bigr),\qquad
+ I(V;e)=\int_\C \nm\bigl(PD_e(z)P|_V\bigr)\dd A(z),
+\]
+with $\nm$ the strict negative index. By Cauchy interlacing,
+$\nm(PD_eP|_V)\le\#\{j:|z-a_j|^2<e_j\}$, so
+$I(V;e)\le\pi\sum_j(e_j)_+<\infty$. The index is lower semicontinuous
+in $z$, hence measurable. For constant energies $e_j=E$ we write
+$I(E)$; integrated matrix area is $I(E)\le\pi mE$. Every positive-weight
+pencil $\sum_j|z-a_j|^2W_j$ with $\sum_jW_j=I_m$ is of this form after
+splitting the weights into rank-one terms.
+
+\section{The proposed site-energy inequality}\label{p3-sec:se}
+
+\begin{partCproposal}[Site energies, SE]\label{p3-conj:se}
+The proposed inequality for all sites, all energies $e\in\R^N$ and all subspaces $V$ was
+\[
+ I(V;e)\le \pi B,\qquad B=\sum_{j=1}^N (e_j)_+\,p_j .
+\]
+\end{partCproposal}
+
+\begin{partCproposition}\label{p3-prop:basic}
+\begin{enumerate}
+\item[(i)] For $e_j\equiv E>0$, inequality~\ref{p3-conj:se} is integrated matrix area.
+\item[(ii)] It holds with equality when $V$ is spanned by coordinate vectors.
+\item[(iii)] It holds when $m=1$.
+\item[(iv)] Integrated matrix area implies
+$I(V;e)\le\pi m\max_{p_j>0}(e_j)_+$.
+\end{enumerate}
+\end{partCproposition}
+
+\begin{proof}
+(i) is immediate. (ii) If $V=\operatorname{span}\{e_j:j\in S\}$ then
+$PD_eP|_V$ is diagonal, $I=\pi\sum_{j\in S}(e_j)_+$ and $p_j=\mathbf 1_S(j)$.
+(iii) Let $V=\C v$, $\|v\|=1$, $w_j=|v_j|^2=p_j$, $c=\sum_jw_ja_j$,
+$\sigma^2=\sum_jw_j|a_j-c|^2$ and $\bar e=\sum_jw_je_j$. Then
+$\langle D_e(z)v,v\rangle=|z-c|^2+\sigma^2-\bar e$, so
+$I=\pi(\bar e-\sigma^2)_+\le\pi(\bar e)_+\le\pi\sum_jw_j(e_j)_+$.
+(iv) Coordinates with $p_j=0$ vanish on $V$ and do not affect the
+pencil. The index is nondecreasing in each $e_j$. If every $e_j\le0$ on
+$\{p_j>0\}$ then $PD_eP|_V\ge0$ and $I=0$. Otherwise raise those energies
+to $E=\max_{p_j>0}e_j>0$ and apply matrix area.
+\end{proof}
+
+Part (iv) is weaker than SE whenever $(e_j)_+$ is not
+constant on $\{p_j>0\}$.
+
+\begin{partCtheorem}[Conditional lifting]\label{p3-th:lift}
+Assume inequality~\ref{p3-conj:se}. Let $d\ge3$, let $b_1,\ldots,b_N\in\R^d$,
+$e\in\R^N$, and let $V,P,p_j$ be as above. Then
+\[
+ \int_{\R^d}\nm\Bigl(P\operatorname{diag}\bigl(|x-b_j|^2-e_j\bigr)P|_V\Bigr)\dd x
+ \le \omega_d\sum_j(e_j)_+^{d/2}p_j,
+\]
+where $\omega_d$ is the volume of the unit ball. In particular the
+$d$-dimensional integrated matrix area bound $\omega_dE^{d/2}m$ holds at
+constant energy $E$.
+\end{partCtheorem}
+
+\begin{proof}
+Write $b_j=(a_j,\beta_j)$ with $a_j\in\R^2\cong\C$ and
+$\beta_j\in\R^{k}$, $k=d-2\ge1$, and write $x=(z,y)$. Then
+$|x-b_j|^2-e_j=|z-a_j|^2-e_j(y)$ with $e_j(y)=e_j-|y-\beta_j|^2$.
+For fixed $y$, inequality~\ref{p3-conj:se} bounds the $z$-integral by
+$\pi\sum_j(e_j-|y-\beta_j|^2)_+p_j$. Tonelli's theorem applies to the
+nonnegative lower semicontinuous integrand. For $e>0$,
+\[
+ \int_{\R^k}\pi(e-|y|^2)_+\dd y
+ =\pi\omega_k k\int_0^{\sqrt e}(e-r^2)r^{k-1}\dd r
+ =\frac{2\pi\omega_k}{k+2}\,e^{(k+2)/2}=\omega_{k+2}\,e^{(k+2)/2},
+\]
+using $\omega_{k+2}=2\pi\omega_k/(k+2)$. Summing over $j$ gives the claim.
+\end{proof}
+
+\begin{partCremark}[Dirichlet consequence, unchecked]\label{p3-rem:dir}
+The integrated $d$-dimensional bound, applied to compressions of
+multiplication by $|\eta-\xi|^2$ on $L^2(\R^d_\eta)$, should feed the
+modulation and spectral-cutoff transfer of the
+\href{2026-11-24-matrix-area-conjecture.tex}{24 November manuscript}
+with cubes in place of squares. It would give
+$N_\Omega(E)\le\omega_d|\Omega|E^{d/2}/(2\pi)^d$ for bounded open
+$\Omega\subset\R^d$. That transfer is not written out or audited here in
+$d\ge3$. If it holds, the single planar statement SE would imply
+Dirichlet P\'olya in every dimension $d\ge2$. That problem is open in
+every such dimension, and balls were settled in~\cite{p3-FLPS}.
+\end{partCremark}
+
+\begin{partCremark}[The plane is the critical dimension]\label{p3-rem:crit}
+The phase-space volume of a site in the plane is $\pi e_+$, which is
+linear for $e>0$. The proof of part (iii) used only the monotonicity
+and convexity of $e\mapsto e_+$. In $d\ge3$ the weight $\omega_de_+^{d/2}$ is convex and
+the one-vector case holds by the same computation. On a line the weight
+$2e_+^{1/2}$ is concave on $[0,\infty)$, and the one-vector case fails
+(Proposition~\ref{p3-prop:slice}). This mirrors the one-dimensional
+Lieb--Thirring constant at $\gamma=1/2$, which is twice the classical
+value~\cite{p3-HLT}. It also mirrors the fact that operator-valued lifting
+with semiclassical constants starts at
+$\gamma\ge3/2$~\cite{p3-LW}. Consequently the slice-and-integrate argument
+of Theorem~\ref{p3-th:lift} cannot be started from $d=1$ to prove SE.
+\end{partCremark}
+
+% ==== Part 2: 2026-11-27-site-energy-counterexamples.tex ====
+\section{Counterexamples at unequal energies}\label{p3-sec:counter}
+Write $Q_z(v)=\sum_j(|z-a_j|^2-e_j)|v_j|^2$ for the quadratic
+form of $D_e(z)$.
+\subsection{Three collinear sites}
+\begin{partCproposition}
+For $(a_1,a_2,a_3)=(1,-1,0)$, $(e_1,e_2,e_3)=(0,0,27)$ and
+$V=\{v\in\C^3:v_1+v_2=5v_3\}$, one has $I(V;e)>2\pi=\pi B$.
+\end{partCproposition}
+\begin{proof}
+A unit normal is $(1,1,-5)/\sqrt{27}$, so $p_3=2/27$ and $B=2$.
+For $|z-1|\le1$, the vector $v=(9,1,2)\in V$ gives
+\[
+ Q_z(v)=81|z-1|^2+|z+1|^2+4(|z|^2-27)
+ \le 81+9+4(4-27)=-2 .
+\]
+On $|z+1|\le1$, use $(1,9,2)$. The two disks have disjoint interiors
+and combined area $2\pi$. At $z=i/2$, outside both closed disks,
+$Q_{i/2}(9,1,2)=-9/2$. The same vector therefore contributes a negative
+direction on an additional disjoint open neighborhood.
+\end{proof}
+
+\subsection{A negative eigenvalue throughout the unit disk}
+Write $\D=\{z:|z|\le1\}$. For sites in $\D$, a necessary consequence of
+inequality~\ref{p3-conj:se} would be
+\[
+ B\le k \quad\Longrightarrow\quad
+ \max_{z\in\D}\lambda_k(Q_z|_V)\ge0,
+ \qquad 1\le k\le\dim V ,
+\]
+with eigenvalues in increasing order for the induced Euclidean metric.
+Indeed, strict negativity everywhere on the closed disk persists on a
+slightly larger disk by continuity and compactness, giving $I(V;e)>\pi k$.
+
+\begin{partCproposition}\label{p3-prop:five}
+Take $a_1,\ldots,a_4=r,-r,ir,-ir$ with $r=1/\sqrt2$, and $a_5=0$.
+Give the first four sites energy zero and the fifth energy $15/8$. For
+\[
+ u=\tfrac12(1,1,1,1)^T,\qquad
+ V=\{(x,u^*x):x\in\C^4\},
+\]
+one has $B=15/16$, $\max_{z\in\D}\lambda_1(Q_z|_V)<0$, and
+$I(V;e)\ge\pi$. The violation persists with all five energies positive.
+\end{partCproposition}
+\begin{proof}
+The normal $(-u,1)/\sqrt2$ gives $p_5=1/2$. Set $s=|z|^2$ and
+$D_z=\operatorname{diag}(|z-a_j|^2)_{j=1}^4$. In graph coordinates the
+form is $x^*D_zx-(15/8-s)|u^*x|^2$. Away from the four sites, take
+$x=D_z^{-1}u$. Its form value is $H[1-(15/8-s)H]$, where
+$H=u^*D_z^{-1}u$. For $z=X+iY$ and $A=s+1/2$, antipodal pairing gives
+\[
+ H=\frac{A}{2}\left(\frac{1}{A^2-4r^2X^2}
+                     +\frac{1}{A^2-4r^2Y^2}\right)
+ \ge \frac{A}{s^2+1/4}.
+\]
+Both denominators are positive and their arithmetic mean is $s^2+1/4$.
+For $0\le s\le1$ the last ratio is at least $6/5$, since
+$5(s+1/2)-6(s^2+1/4)=(1-s)(6s+1)\ge0$. Thus
+$(15/8-s)H\ge(7/8)(6/5)=21/20>1$. At an outer site $a_j$ take the
+$j$-th coordinate vector in the graph parametrization. Its form value
+is $-(15/8-1/2)/4=-11/32$. This proves strict negativity at every
+point, and continuity gives the strict maximum bound.
+
+If the first four energies are raised to $1/64$, the form only decreases.
+Since $\sum_{j=1}^4p_j=4-1/2=7/2$, the new budget is $127/128<1$.
+\end{proof}
+
+\subsection{The obstruction on transverse slices}
+The slicing argument uses the planar estimate at each transverse
+coordinate $y$, with effective energies $e_j(y)=E-|y-\beta_j|^2$.
+The five-site data occur on an actual slice of a three-dimensional
+common-energy pencil. Take $E=15/8$, $\beta_1=\cdots=\beta_4=\sqrt E$
+and $\beta_5=0$. At $y=0$ the effective energies are exactly those
+of Proposition~\ref{p3-prop:five}. The strict disk bound and $B(0)<1$
+persist for small $|y|$ by continuity. Thus the planar integrated count
+exceeds its proposed budget on a whole interval of slices. An argument that
+integrates in $y$ could still have compensating deficits elsewhere.
+Neither example yields a violation of the common-energy matrix inequality
+or of Dirichlet P\'olya.
+
+\section{Slicing by lines fails for one vector}\label{p3-sec:slice}
+
+\begin{partCproposition}\label{p3-prop:slice}
+Let $E=1$, $a_1=0$, $a_2=i/\sqrt2$, $V=\C(e_1+e_2)/\sqrt2$. On the line
+$\{\operatorname{Im}z=0\}$ the set where $\nm(PD_{\mathbf 1}P|_V)=1$ has
+length $\sqrt3$. The weighted chord sum
+$\sum_jp_j\cdot|\{x:|x-a_j|<1\}|$ on that line equals $1+1/\sqrt2<\sqrt3$.
+\end{partCproposition}
+
+\begin{proof}
+For $z=x$ real,
+$\tfrac12(|x|^2+|x-i/\sqrt2|^2)-1=x^2+\tfrac14-1$, which is negative
+for $|x|<\sqrt3/2$. The two chords have lengths $2$ and $2/\sqrt2$, with
+weights $\tfrac12$.
+\end{proof}
+
+The total area is $\pi(1-\tfrac18)<\pi$, as required by matrix area.
+Hence a Fubini argument bounding each parallel slice by its weighted
+chord sum fails even for $m=1$. Equivalently, the line analogue of SE,
+$\int_\R\nm\le2\sum_j(e_j)_+^{1/2}p_j$, is false: it fails here at the
+energies $e_j(0)=1,\tfrac12$.
+
+\section{The onset of the integrated count}\label{p3-sec:onset}
+
+\begin{partCproposition}\label{p3-prop:onset}
+Let $a_j=\tfrac{2}{\sqrt3}e^{2\pi ij/3}$ for $j=1,2,3$, the vertices of an
+equilateral triangle of side $2$. Let $V=\{v\in\C^3:\sum_jv_j=0\}$, so
+$m=2$. At constant energy, $I(E)=0$ for $E\le1$ and
+$I(E)\ge2\sqrt{E-1}$ for $E>1$. Consequently
+$(I(E)-I(1))/(E-1)\to\infty$ as $E\downarrow1$.
+\end{partCproposition}
+
+\begin{proof}
+For a unit $v\in V$ put $p_j=|v_j|^2$ and $c=\sum_jp_ja_j$. The
+variance identity for probability weights gives
+\[
+ \langle D(z)v,v\rangle=|z-c|^2+\sigma^2(v),\qquad
+ \sigma^2(v)=\sum_{i<j}p_ip_j|a_i-a_j|^2=2\Bigl(1-\sum_jp_j^2\Bigr).
+\]
+
+\emph{Claim: $\sum_jp_j^2\le\frac12$.} Since $v_1=-(v_2+v_3)$, we have
+$\sqrt{p_1}\le\sqrt{p_2}+\sqrt{p_3}$, and cyclically. Suppose $p_1$ is
+the largest. If $p_1\le\frac12$ then $\sum p_j^2\le p_1\le\frac12$.
+Otherwise $s=p_2+p_3=1-p_1<p_1$ and $p_1\le s+2\sqrt{p_2p_3}$. Hence
+$2p_2p_3\ge(p_1-s)^2/2$ and
+\[
+ \sum_jp_j^2=p_1^2+s^2-2p_2p_3\le p_1^2+s^2-\tfrac12(p_1-s)^2
+ =\tfrac12(p_1+s)^2=\tfrac12 .
+\]
+
+Thus $\sigma^2\ge1$, so $PD(z)P|_V\ge\mathbf 1_V$ for every $z$, and
+$I(E)=0$ for $E\le1$.
+
+For $t\in[0,1]$ let $v_t=u_t/\|u_t\|$ with $u_t=(-1,t,1-t)\in V$. With
+$r=t(1-t)$ one has $\|u_t\|^2=2-2r$ and $1+t^4+(1-t)^4=2-4r+2r^2$, so
+$\sum_jp_j^2=(2-4r+2r^2)/(2-2r)^2=\frac12$ and $\sigma^2(v_t)=1$. The
+centroid $c_t$ depends continuously on $t$, with
+$c_0=\frac12(a_1+a_3)$ and $c_1=\frac12(a_1+a_2)$, and
+$|c_0-c_1|=\frac12|a_2-a_3|=1$. For $E>1$ and $|z-c_t|<\rho=\sqrt{E-1}$,
+we get $\langle(D(z)-E)v_t,v_t\rangle<0$, hence $\nm\ge1$. So the count
+is at least one on the $\rho$-neighbourhood $K_\rho$ of the connected
+curve $K=\{c_t\}$.
+
+Choose coordinates with $c_0=(0,0)$ and $c_1=(1,0)$. The projection of
+$K$ onto the first axis is connected and contains $[0,1]$. For each
+$s\in(0,1)$ pick $k_s\in K$ with first coordinate $s$. The open disk
+$B(k_s,\rho)\subset K_\rho$ meets the line $\{x_1=s\}$ in a segment of
+length $2\rho$. By Fubini, $|K_\rho|\ge2\rho$.
+\end{proof}
+
+\begin{partCremark}[Consequences]\label{p3-rem:onset}
+\begin{enumerate}
+\item No estimate $I(E')-I(E)\le C(E'-E)$ holds with $C$ depending only
+on $m$. A proof that integrates a density-of-states bound
+$\int\sum_i\delta(\lambda_i(z)-E)\dd A\le\pi m$ in the energy is
+therefore impossible.
+\item The universal local form of SE, namely
+$I(e+he_k)-I(e)\le\pi p_kh$ for every base point $e$, every $k$ and
+every $h>0$, would give the excluded bound after summing over $k$
+along the diagonal. It is therefore false. This does not refute an
+almost-everywhere derivative version. Nor does it refute increments
+taken along a particular path from $e=0$, since here $I(E)\le2\pi E$.
+\item The example is a genuine compression of codimension one. Its
+onset is a degenerate equality case of the variance bound along a
+curve of states.
+\item A grid evaluation (diagnostic, not used above) gives $I(1.1)\approx
+2.29$, $I(1.2)\approx3.24$, and $I(E)=2\pi E-\frac{4\pi}{3}$ to four
+digits for $1.4\le E\le10$. This matches the known high-energy identity
+$\pi mE-\pi\tr(B-T^*T)$ with $\tr(B-T^*T)=\frac43$. The count therefore
+rises steeply from zero and then becomes affine below $\pi mE$.
+\end{enumerate}
+\end{partCremark}
+
+\section{Further routes tried}\label{p3-sec:other}
+
+\begin{enumerate}
+\item \emph{Operator strengthening} $\int\mathbf 1_{(-\infty,E)}(F(z))\dd A\le\pi E\,I_V$.
+The \hyperlink{part-2}{Part~2, six-site
+example} refutes this inequality at $E=1/2$, with a diagonal entry
+$\pi/\sqrt3>\pi/2$. This run also gave the following heuristic.
+For Dirichlet spectral subspaces,
+modulated eigenfunctions lie approximately in $V$. The left side then
+approximates multiplication by
+$(2\pi)^2\sum_{\lambda_j<E}|\varphi_j(x)|^2$. The pointwise Weyl bound
+for that function fails: on the unit square
+$|\varphi_1(\frac12,\frac12)|^2=4>\lambda_1/(4\pi)=\pi/2$.
+\item \emph{Concavity in the energy.} If $E\mapsto I(E)$ were concave on
+$\{I>0\}$, the high-energy identity would give
+$I(E)\le\pi mE-\pi\tr(B-T^*T)\le\pi mE$. This fails for direct sums:
+$\pi(E-v_1)_++\pi(E-v_2)_+$ has a convex kink. The affine bound fails
+there too, at energies between $v_1$ and $v_2$.
+\item \emph{Per-branch areas} $|\{\lambda_i(F)<E\}|\le\pi E$. These fail
+already for two separated coordinate sites, where $\{\lambda_1<E\}$ is a
+union of two disks.
+\item \emph{Bessel bounds for nearly orthogonal low vectors.}
+\textbf{Status: heuristic.} The
+overlap of two low vectors at distance $d$ is only $O(\sqrt E/d)$, and
+$\sum1/d^2$ diverges logarithmically over a planar packing. This is the
+same loss as in the
+\href{2026-12-15-disk-subspaces.tex}{Part~5, fixed-relations
+obstruction}.
+\item \emph{Scalar-potential curvature} $\frac14\Delta\tr h(F)$, also with
+$h(x)=\int\log(x+t)\,\nu(\dd t)$. \textbf{Status: conditional on the
+cited cap.} Each $\log\det(F+t)$ is subharmonic, since $F+t$ is the Gram
+matrix of the holomorphic frame
+$z\mapsto[(A-z)\iota;\sqrt t\,I_V]$. These potentials remain functions of
+$F$ alone, so the pointwise cap $2/3$ of the
+\href{2026-11-27-matrix-area-strict-improvement.tex}{cubic note}
+applies.
+\end{enumerate}
+
+\section{Adversarial numerical search}\label{p3-sec:num}
+
+\textbf{Status: diagnostic floating-point evidence [num]. It is not used
+in any proof above.} The scripts are in the data folder
+\texttt{2026-11-27-site-energies-and-energy-flow/}. The method maximizes
+a sigmoid-smoothed integrated count over sites and subspaces, with
+analytic gradients checked against finite differences, using L-BFGS
+(Powell for SE) with the smoothing annealed. The exact strict count is
+then evaluated on a grid of mesh $0.004$--$0.006$, where grid error is
+about $3\cdot10^{-4}$ in the ratio.
+\begin{itemize}
+\item Genuine matrix area, $m=3,4,5,6$ and $N\in\{m+1,m+2,2m\}$,
+$18$ restarts for each $m$ plus $12$ for $m=3$: the largest ratio
+$I/(\pi mE)$ was $1.00023$. Optima were coincident sites
+($F=|z-a|^2I$) or rank collapses at $(m-1)/m,(m-2)/m,\dots$.
+\item Codimension one, using the inverse form
+$|\{\sum_jw_j/(|z-a_j|^2-1)<0\}|\ge\pi$, with $N=2,\ldots,6$: the
+smallest value was $0.99999\pi$. It was attained only as a weight tends
+to zero or sites coincide. Other optima lay between $1.0004\pi$ and
+$1.036\pi$.
+\item SE with $m=2,3$, $N=3,\ldots,6$, sites in $[-1.5,1.5]^2$ and
+energies in $[0.15,1.5]$: the largest ratio was $1.0002$.
+\item A false positive with apparent ratio $1.06$ came from a
+rank-deficient parametrization, with $\operatorname{cond}(Y^*Y)\approx10^{16}$
+and $\tr P=2$ rather than $3$. It disappeared after orthonormalizing by
+QR. Unnormalized Cholesky code must not be reused for ratios.
+\end{itemize}
+The common-energy search found no resolved violation. In the unequal-energy
+search the parameter ranges exclude the zero-energy three-site example and
+the five-site example with four energies $1/64$.
+
+\section{Literature check}
+A short search on 27 November 2026 checked the following. Laptev lifts
+Dirichlet P\'olya from one factor to products with an arbitrary
+factor~\cite{p3-Laptev}. Laptev and Weidl prove sharp Lieb--Thirring
+constants for $\gamma\ge3/2$ in every dimension through operator-valued
+potentials~\cite{p3-LW}. Hundertmark, Lieb and Thomas prove
+$L_{1/2,1}=2L^{\mathrm{cl}}_{1/2,1}$~\cite{p3-HLT}. P\'olya's inequality
+holds for balls in every dimension~\cite{p3-FLPS}. The search found no source with the site-energy matrix statement. The
+counterexamples in Section~\ref{p3-sec:counter} follow by finite-dimensional
+algebra and elementary area comparison.
+
+\begin{thebibliography}{9}
+\bibitem{p3-FLPS} N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
+\emph{P\'olya's conjecture for Euclidean balls}, Invent. Math.
+\textbf{234} (2023), 129--169.
+\bibitem{p3-HLT} D. Hundertmark, E. H. Lieb and L. E. Thomas,
+\emph{A sharp bound for an eigenvalue moment of the one-dimensional
+Schr\"odinger operator}, Adv. Theor. Math. Phys. \textbf{2} (1998), 719--731.
+\bibitem{p3-Laptev} A. Laptev, \emph{Dirichlet and Neumann eigenvalue
+problems on domains in Euclidean spaces}, J. Funct. Anal. \textbf{151}
+(1997), 531--545.
+\bibitem{p3-LW} A. Laptev and T. Weidl, \emph{Sharp Lieb--Thirring
+inequalities in high dimensions}, Acta Math. \textbf{184} (2000), 87--111.
+\end{thebibliography}
+
+\paragraph{Audit.} A fresh-context audit of the original site-energy argument reported
+no gap in Proposition~\ref{p3-prop:basic}, Theorem~\ref{p3-th:lift},
+Proposition~\ref{p3-prop:slice} or Proposition~\ref{p3-prop:onset}. It
+independently recomputed the slice numbers, maximized $\sum p_j^2$ at
+random, checked $\sigma^2(v_t)=1$, and redid the grid values
+$I(1.1)\approx2.294$ and $I(1.2)\approx3.245$, with the affine regime
+from $E=1.4$. It flagged several overclaims and labels: the reach of
+the marginal-form refutation, the line-lifting sentence, the labels in
+Section~\ref{p3-sec:other}, and the $\sum W_j=I$ normalization. These were
+corrected before the final version. The audit treated the linked
+results as black boxes. Separate fresh-context readers of the
+two counterexamples reported no gap in the projection weights, trial vectors,
+strict inequalities or area comparison. Their checks concerned the planar
+slices. The transverse integral was not evaluated.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} SE and its necessary closed-disk test are refuted.
+The common-energy matrix conjecture is open. Theorem~\ref{p3-th:lift} is
+conditional on SE. The higher-dimensional Dirichlet transfer in
+Remark~\ref{p3-rem:dir} is unchecked.
+\par\textbf{Limit.} Unequal effective
+energies violate the proposed bound on a whole interval of transverse slices.
+At common energy the onset derivative can be infinite. This also rules out
+the universal incremental estimate for one site's energy. Chord bounds on
+every line, concavity in energy and per-branch area bounds fail as well.
+The six-site example refutes operator domination.
+\par\textbf{Computation.} Section~\ref{p3-sec:num}
+reports floating-point searches. The counterexamples use exact inequalities.
+\par\textbf{Checks.} The prior proof checks
+are recorded above. The numerical run checked gradients against finite
+differences and compared the onset example with grid values.\par\textbf{Open sign.} For the lifted five-site pencil,
+determine the sign of
+\[
+ \int_{\mathbb R} \bigl(I(V;e(y))-\pi B(y)\bigr)\,dy .
+\]
+\par\endgroup
+
+\par\clearpage\endgroup
+\end{document}

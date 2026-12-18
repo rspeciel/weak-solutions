@@ -1,0 +1,421 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{2}
+
+\title{02. Sparse products become finitely many frequencies on every geodesic}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Depends on:} note~1.\qquad
+\textbf{Proves:} Theorem~\ref{thm:restriction}, the single most-used
+consequence of the hypothesis.\qquad
+\textbf{Used in:} notes 3, 5, 6, 7, 11, 14.
+\end{center}
+
+\medskip
+
+This is the bridge from the spectral hypothesis to dynamics.  The hypothesis of
+note~1 is about how eigenfunctions multiply; the conclusion here is about how
+they oscillate along geodesics.
+
+\begin{theorem}[Geodesic restriction]\label{thm:restriction}
+Assume $(M,g)$ admits an $N$-product basis $\calB=\{\varphi_j\}$.  Fix $i\ge0$ and let $\kappa_i\le N$ be as in
+\textup{(1.1)}.  Then for every unit-speed geodesic $\gamma:\R\to M$ there are
+$q\le\kappa_i$, real frequencies $\tau_1,\ldots,\tau_q$ and nonzero
+coefficients $c_1,\ldots,c_q\in\C$ with
+\[
+    \varphi_i(\gamma(t))=\sum_{\ell=1}^qc_\ell e^{i\tau_\ell t}
+    \qquad\text{for all }t\in\R,
+\]
+the empty sum being allowed.  Equivalently, writing $f_i=\varphi_i\circ\pi$,
+the function $t\mapsto f_i(G^tz)$ has at most $\kappa_i$ frequencies for every
+$z\in S^*M$.
+\end{theorem}
+
+\begin{idea}
+A product of two basis functions occupies at most $N$ spectral slots.
+Multiplication by $\varphi_i$ therefore moves any basis eigenfunction to a
+combination of at most $N$ others, whose $P$-eigenvalues differ from the
+original by $O(1)$.  In the semiclassical limit those $O(1)$ differences become
+the frequencies of the classical observable $f_i$ along the geodesic flow.  A
+bound on how many slots the product uses becomes a bound on how many notes the
+observable plays.
+\end{idea}
+
+The proof runs in three steps: a spectral statement about quantum limits, an
+upgrade from ``almost everywhere'' to ``everywhere'' using a determinant, and a
+soft conversion of finite rank into an exponential sum.
+
+\section{Finite Koopman spectrum in every basis quantum limit}
+
+Let $\calQ$ denote the set of semiclassical measures obtained from subsequences
+of the \emph{distinguished} basis with $\lambda_j\to\infty$.  We call these the
+\emph{basis quantum limits}, and use that term throughout the project: the
+qualifier matters, because the hypothesis controls the distinguished basis only,
+and a quantum limit taken along some other eigenbasis carries no information
+here.  Every $\mu\in\calQ$ is a probability measure on $S^*M$ invariant under
+$G^t$.
+
+We use two standard black boxes from semiclassical analysis; see
+\cite{Zworski,Shubin}.
+
+\begin{itemize}
+\item[(S1)] \emph{Egorov's theorem.} For $a\in C^\infty(S^*M)$ and
+$A=\mathrm{Op}(a)$ a zeroth-order pseudodifferential operator, $U(-t)AU(t)$ is
+again zeroth-order with principal symbol $a\circ G^t$.  Multiplication by a
+smooth function $\varphi_i$ is such an operator with symbol $f_i$, and
+$[P,\varphi_i]$ has order $0$.
+\item[(S2)] \emph{Local Weyl law.} For $a\in C^\infty(S^*M)$,
+\[
+    \frac1{\#\{j:\lambda_j\le R\}}\sum_{\lambda_j\le R}
+    \ip{\mathrm{Op}(a)\varphi_j}{\varphi_j}
+    \longrightarrow
+    \frac1{\vol(S^*M)}\int_{S^*M}a\dd L
+\]
+as $R\to\infty$, where $L$ is Liouville measure.
+\end{itemize}
+
+\begin{proposition}\label{prop:koopman}
+Assume $\calB$ is an $N$-product basis, let $\mu\in\calQ$ and fix $i$.  The scalar spectral measure of
+$f_i$ for the Koopman representation of $G^t$ on $L^2(S^*M,\mu)$ is supported
+on at most $\kappa_i$ points.  In particular
+\[
+    \dim\Span\{f_i\circ G^t:t\in\R\}\le\kappa_i
+    \qquad\text{in }L^2(S^*M,\mu).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $u_k=\varphi_{j_k}$ be a subsequence with semiclassical measure $\mu$ and
+$Pu_k=R_ku_k$ (so $R_k=\sqrt{\lambda_{j_k}}$), $R_k\to\infty$.  By definition of $\kappa_i$ we may write, after
+padding with zeros,
+\[
+    \varphi_iu_k=\sum_{\alpha=1}^{\kappa_i}a_{\alpha,k}v_{\alpha,k},
+    \qquad Pv_{\alpha,k}=\rho_{\alpha,k}v_{\alpha,k},
+\]
+with the $v_{\alpha,k}$ orthonormal.  Since $[P,\varphi_i]$ is bounded,
+\[
+    \sum_\alpha\abs{a_{\alpha,k}}^2(\rho_{\alpha,k}-R_k)^2
+    =\norm{(P-R_k)\varphi_iu_k}_{L^2}^2
+    =\norm{[P,\varphi_i]u_k}_{L^2}^2=O(1),
+\]
+so we may pass to a subsequence along which each weight
+$\abs{a_{\alpha,k}}^2$ converges, and along which, for each $\alpha$ whose
+limiting weight is positive, the (then bounded) difference
+$\rho_{\alpha,k}-R_k$ converges to a limit in $\R$.  Indices with vanishing
+limiting weight contribute nothing to the limits below, so their differences
+need not converge.  Grouping equal limits, we obtain distinct
+$\tau_1,\ldots,\tau_q$, $q\le\kappa_i$, with total limiting weights
+$w_1,\ldots,w_q>0$.  Now consider
+\[
+    B_t=\varphi_i\,U(t)\varphi_iU(-t).
+\]
+By (S1) its principal symbol is $f_i(z)f_i(G^{-t}z)$, so
+$\ip{B_tu_k}{u_k}\to\int f_i\,(f_i\circ G^{-t})\dd\mu$, the correlation
+function of $f_i$.  Expanding instead in the distinguished basis gives
+\[
+    \ip{B_tu_k}{u_k}
+    =\sum_\alpha\abs{a_{\alpha,k}}^2e^{-it(\rho_{\alpha,k}-R_k)}
+    \longrightarrow\sum_{\alpha=1}^{q}w_\alpha e^{-i\tau_\alpha t}.
+\]
+Thus the correlation function of $f_i$ is the Fourier transform of an atomic
+measure with at most $\kappa_i$ atoms.  Uniqueness of Fourier transforms of
+finite measures identifies this measure with the scalar spectral measure of
+$f_i$.  By the spectral theorem, the cyclic subspace generated by $f_i$ is
+unitarily equivalent to $L^2$ of that scalar measure, and therefore has
+dimension equal to its number of atoms, at most $\kappa_i$.
+\end{proof}
+
+\section{From almost every point to every point}
+
+Proposition~\ref{prop:koopman} is an $L^2(\mu)$ statement, so it controls
+$f_i$ only $\mu$-almost everywhere.  Two observations convert it into a
+statement at every single point of $S^*M$: finite rank is detected by a
+\emph{determinant}, which is continuous, and quantum-limit supports are
+collectively dense.
+
+\begin{lemma}[Determinant criterion]\label{lem:det-criterion}
+For $h:\R\to\C$ put $\trank(h)=\dim\Span\{h(\cdot+t):t\in\R\}$.  Then
+$\trank(h)\le m$ if and only if
+\[
+    \det\bigl(h(s_a+t_b)\bigr)_{a,b=0}^m=0
+    \qquad\text{for all }s_0,\ldots,s_m,t_0,\ldots,t_m\in\R.
+\]
+\end{lemma}
+
+\begin{proof}
+If $\trank(h)\le m$ then any $m+1$ translates $h(\cdot+t_b)$ are linearly
+dependent, so the columns of the displayed matrix are dependent.  Conversely,
+if $\trank(h)\ge m+1$ pick translates $h(\cdot+t_0),\ldots,h(\cdot+t_m)$ that
+are linearly independent; then no nonzero vector annihilates all of them, so
+there are sample points $s_a$ at which the evaluation matrix is invertible.
+\end{proof}
+
+\begin{lemma}[Quantum-limit supports are dense]\label{lem:support}
+$\displaystyle\bigcup_{\mu\in\calQ}\supp\mu$ is dense in $S^*M$.
+\end{lemma}
+
+\begin{proof}
+Suppose some nonempty open $O\subset S^*M$ met no support.  Choose
+$0\le a\in C_c^\infty(O)$ with $\int_{S^*M}a\dd L>0$.  Every quantum limit
+gives $\int a\dd\mu=0$, so $\ip{\mathrm{Op}(a)\varphi_j}{\varphi_j}\to0$ along
+the whole distinguished sequence: indeed, any subsequence has a further
+subsequence converging to some $\mu\in\calQ$, along which the matrix elements
+tend to $\int a\dd\mu=0$.  Then the Ces\`aro averages in (S2) also tend to $0$,
+contradicting $\int a\dd L>0$.
+\end{proof}
+
+\begin{proposition}[Pointwise finite rank]\label{prop:pointwise-rank}
+Assume $\calB$ is an $N$-product basis.  For every $i$ and every $z\in S^*M$,
+\[
+    \trank\bigl(t\mapsto f_i(G^tz)\bigr)\le\kappa_i .
+\]
+\end{proposition}
+
+\begin{proof}
+Fix real numbers $s_0,\ldots,s_{\kappa_i},t_0,\ldots,t_{\kappa_i}$ and set
+\[
+    D_i(z)=\det\bigl(f_i(G^{s_a+t_b}z)\bigr)_{a,b=0}^{\kappa_i},
+\]
+a continuous function on $S^*M$.  Let $\mu\in\calQ$.  By
+Proposition~\ref{prop:koopman} the translates of $f_i$ along the flow span a
+space of dimension at most $\kappa_i$ in $L^2(\mu)$, so there is a nonzero
+$c\in\C^{\kappa_i+1}$ with $\sum_bc_b\,f_i\circ G^{t_b}=0$ in $L^2(\mu)$, i.e.
+$\sum_bc_b\,f_i(G^{t_b}z)=0$ for $\mu$-a.e.\ $z$.  Since $\mu$ is
+flow-invariant, the same relation holds with $z$ replaced by $G^{s_a}z$ for
+$\mu$-a.e.\ $z$, for each of the finitely many $a$; on the intersection of
+these full-measure sets the columns of the matrix are dependent with the same
+coefficient vector $c$, so $D_i=0$ $\mu$-a.e.  Being
+continuous, $D_i$ vanishes on $\supp\mu$.  By Lemma~\ref{lem:support} the union
+of these supports is dense, so $D_i\equiv0$ on $S^*M$.  As the sample times
+were arbitrary, Lemma~\ref{lem:det-criterion} gives the claim at every $z$.
+\end{proof}
+
+\begin{caution}
+This is the step that makes the whole theory pointwise rather than
+measure-theoretic, and it is worth seeing why it is not circular.  The
+determinant is \emph{exactly} zero at each finite stage, not approximately;
+continuity then propagates exact vanishing from a dense set to everywhere.  An
+inequality that held only up to $o(1)$ errors would not survive this argument.
+\end{caution}
+
+\section{Finite rank means an exponential sum}
+
+\begin{lemma}[Structure of finite-rank signals]\label{lem:exp-sum}
+Let $h:\R\to\C$ be bounded and uniformly continuous with $\trank(h)=d<\infty$.
+Then $h(t)=\sum_{\ell=1}^qc_\ell e^{i\tau_\ell t}$ for some $q\le d$, distinct
+real $\tau_\ell$ and nonzero $c_\ell$.
+\end{lemma}
+
+\begin{proof}
+Assume $d\ge1$ and let $V=\Span\{h(\cdot+t):t\in\R\}$, a $d$-dimensional space
+of bounded functions, with the sup norm.  Translation $T^tu=u(\cdot+t)$ acts on
+$V$ by linear isometries, $T^{t+s}=T^tT^s$, $T^0=I$.  Uniform continuity of $h$
+makes $t\mapsto T^th$ norm-continuous, hence so is $t\mapsto T^tu$ for every
+$u\in V$, each being a finite combination of translates of $h$.  A strongly
+continuous one-parameter group on a finite-dimensional space is $T^t=e^{tA}$.
+Boundedness of the group as $t\to\pm\infty$ forbids eigenvalues of $A$ with
+nonzero real part and forbids nontrivial Jordan blocks, since either would
+force exponential or polynomial growth in one time direction.  So $A$ is
+diagonalisable with eigenvalues $i\tau_\ell$, $\tau_\ell\in\R$.  Writing
+$h=\sum_\ell b_\ell u_\ell$ in an eigenbasis and evaluating $T^th$ at $0$ gives
+$h(t)=\sum_\ell b_\ell u_\ell(0)e^{i\tau_\ell t}$.  Discard the zero
+coefficients.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:restriction}]
+Let $z=(\gamma(0),\dot\gamma(0))$ and $h(t)=f_i(G^tz)=\varphi_i(\gamma(t))$.
+It is bounded since $M$ is compact and uniformly continuous since $d\varphi_i$
+is bounded.  Proposition~\ref{prop:pointwise-rank} gives
+$\trank(h)\le\kappa_i$, and Lemma~\ref{lem:exp-sum} converts this into the
+stated exponential sum.
+\end{proof}
+
+\begin{checkpoint}
+Every distinguished eigenfunction, restricted to \emph{any} geodesic, is a
+chord of at most $N$ pure notes --- with no uniformity lost as the eigenvalue
+grows.  This single statement is the input to the uniform sup bounds of note~3,
+to the toral orbit closures of note~5, and to the phase torus of note~6.
+\end{checkpoint}
+
+\begin{remark}[The frequencies are not uniformly bounded]
+Theorem~\ref{thm:restriction} bounds the \emph{number} of frequencies, not
+their size; typically $\tau_\ell\sim\sqrt{\lambda_i}$.  Every later argument is
+therefore designed to be insensitive to the magnitude of the frequencies.  This
+is why Turán--Nazarov (note~3) and Vandermonde/Hankel determinants (note~6) are
+the tools of choice: their constants depend on the number of terms only.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Shubin} M.~A.~Shubin, \emph{Pseudodifferential Operators and Spectral
+Theory}, 2nd ed., Springer, 2001.
+\bibitem{Zworski} M.~Zworski, \emph{Semiclassical Analysis}, GSM~138, AMS,
+2012.
+\end{thebibliography}
+
+\end{document}

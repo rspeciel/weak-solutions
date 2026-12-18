@@ -1,0 +1,344 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\fS}{\mathfrak S}
+\newcommand{\Sph}{S^3}
+
+\title[Spectral approximation across knot types]{Spectral approximation across knot types:\\ mutual density of the spectral sets of knots}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $K$ be a smooth knot in the round three-sphere and let $\Delta_K$ be the Friedrichs Laplacian of the double cover branched along $K$, with the pullback metric. We show that for every embedded knot $K$ and every knot type $\cK$ there are knots $K^r$ of type $\cK$ such that each eigenvalue of $\Delta_{K^r}$, counted with multiplicity, converges to the corresponding eigenvalue of $\Delta_K$. Consequently, the sets of spectra realized by different knot types have the same closure in the product topology, ruling out continuous classification from a finite spectral prefix. The proof combines Kato's inequality, which gives eigenfunction bounds independent of the knot, with crossing changes performed inside sets of vanishing capacity.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $K\subset\Sph$ be a smoothly embedded knot in the unit round sphere, let $\pi_K:M_K\to\Sph$ be the double cover branched along $K$, and equip $M_K$ with $g_K=\pi_K^*g_{\mathrm{rd}}$. Let $\Delta_K$ be the nonnegative Friedrichs Laplacian of $(M_K,g_K)$, with eigenvalues $\lambda_1(K)\le\lambda_2(K)\le\cdots$ counted with multiplicity. As explained in the companion manuscript \emph{Can one hear a knot?} (\nolinkurl{../branched-cover-spectral-geometry.tex}), the deck involution splits the spectrum as
+\begin{equation}\label{eq:split}
+ \Spec(\Delta_K)=\Spec(\Delta_{\Sph})\uplus\Spec(P_K),
+\end{equation}
+where $P_K$ is the Friedrichs connection Laplacian of the flat real line bundle $\cL_K\to\Sph\setminus K$ with holonomy $(-1)^{\lk(\gamma,K)}$. Write $\lambda_1^-(K)\le\lambda_2^-(K)\le\cdots$ for the eigenvalues of $P_K$, the \emph{odd spectrum}.
+
+The single-spectrum conjecture in \emph{Can one hear a knot?} (\nolinkurl{../branched-cover-spectral-geometry.tex}) asks whether $\Spec(\Delta_K)$ determines the knot type of $K$ up to reflection. For a knot type $\cK$ write
+\[
+ \fS(\cK)=\{\Spec(\Delta_K):K \text{ has type } \cK\}
+\]
+The conjecture asserts disjointness of these sets when knot types are taken modulo reflection. The approximation theorem below applies to individual knot types, including types distinguished from their mirrors.
+
+\begin{theorem}\label{thm:main}
+Let $K\subset\Sph$ be a smooth knot and let $\cK$ be a knot type. There exist $r_0\in(0,1)$ and smooth knots $K^r$ of type $\cK$, $0<r<r_0$, such that for every $j\ge1$,
+\[
+ \lim_{r\to0}\lambda_j^-(K^r)=\lambda_j^-(K)
+ \qquad\text{and}\qquad
+ \lim_{r\to0}\lambda_j(K^r)=\lambda_j(K).
+\]
+Moreover, there is a compact set $\Gamma\subset\Sph$, a finite disjoint union of points and smooth arcs, such that $K^r$ coincides with $K$ outside the $r^2/2$-neighbourhood of $\Gamma$. The convergence is quantitative: see Proposition~\ref{prop:transfer}.
+\end{theorem}
+
+\begin{corollary}\label{cor:pairs}
+Let $\cK_1,\cK_2$ be knot types, $N\ge1$ and $\delta>0$. There exist smooth knots $K_1,K_2$ of types $\cK_1,\cK_2$ such that
+\[
+ |\lambda_j(K_1)-\lambda_j(K_2)|<\delta
+ \quad\text{and}\quad
+ |\lambda_j^-(K_1)-\lambda_j^-(K_2)|<\delta
+ \qquad(1\le j\le N).
+\]
+\end{corollary}
+
+\begin{corollary}\label{cor:closure}
+Give $\R^\N$ the product topology and regard each spectrum as the nondecreasing sequence of its eigenvalues. Then the closure of $\fS(\cK)$ in $\R^\N$ is the same for every knot type $\cK$, namely the closure of the set of all realized spectra. The same holds for the odd spectra.
+\end{corollary}
+
+Corollary~\ref{cor:pairs} follows by applying Theorem~\ref{thm:main} to any representative $K_1$ of $\cK_1$ and $\cK=\cK_2$, and Corollary~\ref{cor:closure} is a restatement of the theorem. No continuous function of finitely many eigenvalues separates knot types. The companion \nolinkurl{finite-spectral-prescription-for-knots.tex} shows that, for each $N$, the sets of realized first $N$ odd eigenvalues of all knot types contain a common nonempty open set. This also rules out exact classification from a fixed finite prefix of the full spectrum. Whether distinct knot types modulo reflection can share a full spectrum remains open here.
+
+The companion manuscript constructs distinct knot types whose heat traces agree to infinite order as $t\downarrow0$. Our construction allows low eigenvalues to approach each other even when the heat invariants differ (Remark~\ref{rem:heat}). This leaves the singularities of the wave trace at positive times as a possible source of further spectral information.
+
+\subsection*{Idea of the proof}
+Two knots that differ only inside a thin set $W$ carry flat bundles that agree outside a slightly larger set. In dimension three, both small balls and thin tubes around arcs have vanishing $H^1$ capacity. So a logarithmic cutoff transplants eigenfunctions from one knot to the other at small energy cost, provided the eigenfunctions are bounded \emph{uniformly in the knot}. That bound follows from Kato's inequality: the modulus of an odd eigenfunction is a subsolution for the round Laplacian, and comparison with the round resolvent gives the explicit bound $\|u\|_\infty\le(\mu+1)\|u\|_2/(2\sqrt3)$. It remains to change the knot type inside such a thin set. Crossing changes along short vertical segments in a diagram reduce $K$ to an unknot, and a tiny local summand of type $\cK$ in a small ball then produces $\cK$.
+
+\section{Setting}\label{sec:setting}
+
+Throughout, $d$ denotes round distance on $\Sph$, $\vol$ the round volume, and $\Delta=\Delta_{\Sph}\ge0$ the round Laplacian.
+
+\subsection{The odd sector}
+Let $\cL_K\to\Sph\setminus K$ be the flat real line bundle with holonomy $\gamma\mapsto(-1)^{\lk(\gamma,K)}$, with its flat metric and connection $\nabla$. On a simply connected open set $U\subset\Sph\setminus K$ it has a parallel unit section $e$, unique up to sign; every section is then $u=fe$ with $f$ real, and $\nabla u=df\otimes e$. Let $\cD_K$ be the closure of $C_c^\infty(\Sph\setminus K;\cL_K)$ in the norm $\|u\|_{\cD}^2=\|u\|^2+\|\nabla u\|^2$, let $q_K(u)=\|\nabla u\|^2$, and let $P_K$ be the associated self-adjoint operator. It has compact resolvent, for example by the edge heat calculus of \cite{MV}. By the min--max principle,
+\begin{equation}\label{eq:minmax}
+ \lambda_j^-(K)=\min_{\substack{F\subset\cD_K\\ \dim F=j}}\ \max_{u\in F\setminus0}\frac{q_K(u)}{\|u\|^2}.
+\end{equation}
+Compactly supported Lipschitz sections over $\Sph\setminus K$ belong to $\cD_K$: mollify in local parallel frames, using a partition of unity.
+
+\subsection{Thin sets}
+For a compact $\Gamma\subset\Sph$ and $s>0$ put $N_s(\Gamma)=\{x:d(x,\Gamma)<s\}$ and $d_\Gamma=d(\cdot,\Gamma)$.
+
+\begin{definition}\label{def:admissible}
+A compact set $\Gamma\subset\Sph$ is \emph{admissible} if there are constants $C_\Gamma\ge1$ and $s_\Gamma\in(0,1]$ such that:
+\begin{enumerate}
+\item[(A1)] $\vol N_s(\Gamma)\le C_\Gamma s^2$ for $0<s\le1$;
+\item[(A2)] for $0<s\le s_\Gamma$, every connected component $W$ of $N_s(\Gamma)$ satisfies $H_1(W;\Z/2)=0$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{lem:admissible}
+A finite disjoint union $\Gamma$ of points and compact, smoothly embedded arcs is admissible.
+\end{lemma}
+
+\begin{proof}
+For (A1): a geodesic ball satisfies $\vol B(x,s)=4\pi\int_0^s\sin^2\rho\,d\rho\le\frac43\pi s^3$. If $\gamma$ is an arc of length $\ell$, choose $m\le\ell/s+1$ points of $\gamma$ such that every point of $\gamma$ lies within $s$ of one of them. Then $N_s(\gamma)$ is covered by the balls of radius $2s$ about these points, so $\vol N_s(\gamma)\le\frac{32\pi}3(\ell+1)s^2$ for $s\le1$. Sum over the components.
+
+For (A2): for $s$ small the $s$-neighbourhoods of distinct components are disjoint. Let $\gamma:[0,\ell]\to\Sph$ be an embedded $C^2$ arc. Since $\gamma$ is embedded, for $s$ small every nearest point to $x\in N_s(\gamma)$ lies in a parameter interval of length $O(s)$ about any one of them. On such an interval, $t\mapsto|x-\gamma(t)|^2_{\R^4}$ is strictly convex, since its second derivative is $2|\gamma'|^2+2\langle\gamma(t)-x,\gamma''(t)\rangle>0$. Chordal distance is an increasing function of round distance, so the nearest point $p(x)$ is unique, and it depends continuously on $x$. Moving $x$ along the minimizing geodesic to $p(x)$ stays inside $N_s(\gamma)$ and deformation retracts $N_s(\gamma)$ onto $\gamma$, which is contractible. Points are handled the same way.
+\end{proof}
+
+\section{Absolute values and a uniform sup bound}\label{sec:kato}
+
+\begin{lemma}[Chain rule]\label{lem:chain}
+Let $G\in C^1(\R)$ with $G(0)=0$ and $G'$ bounded, and let $u\in\cD_K$, written locally as $u=fe$.
+\begin{enumerate}
+\item If $G$ is odd, then $G(u):=G(f)e$ is a well-defined element of $\cD_K$, with $\nabla G(u)=G'(f)\,df\otimes e$.
+\item If $G$ is even, then $G(u):=G(f)$ is a well-defined function in $H^1(\Sph)$, with $dG(u)=G'(f)\,df$ almost everywhere.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The parity of $G$ makes both expressions independent of the sign of $e$. Choose $u_n\in C_c^\infty(\Sph\setminus K;\cL_K)$ with $u_n\to u$ in $\cD_K$. Passing to a subsequence, we may assume $u_n\to u$ and $\nabla u_n\to\nabla u$ almost everywhere, with $|\nabla u_n|\le h$ for some $h\in L^2$. In case (1), $G(u_n)$ is a compactly supported $C^1$ section over $\Sph\setminus K$, hence lies in $\cD_K$. In case (2), $G(u_n)$ is a $C^1$ function on $\Sph$ vanishing near $K$. In both cases $|G(f_n)-G(f)|\le\|G'\|_\infty|f_n-f|$ gives convergence in $L^2$. The gradients $G'(f_n)\,df_n$ converge almost everywhere to $G'(f)\,df$, since $G'$ is continuous, and they are dominated by $\|G'\|_\infty h$. Hence $G(u_n)\to G(u)$ in $\cD_K$, respectively in $H^1(\Sph)$, with the stated derivative.
+\end{proof}
+
+\begin{lemma}[Kato's inequality \cite{Kato}]\label{lem:kato}
+For $u\in\cD_K$, the function $|u|$ lies in $H^1(\Sph)$, and $d|u|=\sgn(f)\,df$ almost everywhere (with $\sgn0=0$). In particular $|d|u||\le|\nabla u|$ almost everywhere.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:chain}(2) to $G_\varepsilon(t)=\sqrt{t^2+\varepsilon^2}-\varepsilon$, whose derivative is $F_\varepsilon(t)=t/\sqrt{t^2+\varepsilon^2}$. As $\varepsilon\to0$, $G_\varepsilon(u)\to|u|$ uniformly. Also $F_\varepsilon(f)\,df\to\sgn(f)\,df$ almost everywhere, dominated by $|\nabla u|$. Since $H^1(\Sph)$ is complete, the claim follows.
+\end{proof}
+
+\begin{proposition}[Uniform sup bound]\label{prop:sup}
+Let $u\in\cD_K$ satisfy $P_Ku=\mu u$. Then
+\[
+ \|u\|_{L^\infty}\le\frac{\mu+1}{2\sqrt3}\,\|u\|_{L^2}.
+\]
+The constant does not depend on $K$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: $v=|u|$ is a weak subsolution.} We claim that
+\begin{equation}\label{eq:subsolution}
+ \int_{\Sph}\langle dv,d\varphi\rangle\le\mu\int_{\Sph}v\varphi
+ \qquad\text{for all }\varphi\in H^1(\Sph),\ \varphi\ge0.
+\end{equation}
+First let $\varphi\in C^\infty(\Sph)$ with $\varphi\ge0$. The function $F_\varepsilon$ of Lemma~\ref{lem:kato} is odd, $C^1$, vanishes at $0$, and has $|F_\varepsilon'|\le1/\varepsilon$. By Lemma~\ref{lem:chain}(1), $w=\varphi F_\varepsilon(u)\in\cD_K$. Testing the weak eigenvalue equation $\int\langle\nabla u,\nabla w\rangle=\mu\int\langle u,w\rangle$ with $w$, and computing in local frames, gives
+\[
+ \int\varphi\,F_\varepsilon'(f)|df|^2+\int F_\varepsilon(f)\langle df,d\varphi\rangle
+ =\mu\int\varphi\,\frac{f^2}{\sqrt{f^2+\varepsilon^2}}.
+\]
+The first term is nonnegative, and the right side is at most $\mu\int\varphi v$. As $\varepsilon\to0$, $F_\varepsilon(f)\,df\to\sgn(f)\,df=dv$ almost everywhere, dominated by $|\nabla u|$. This proves \eqref{eq:subsolution} for smooth $\varphi$. For general $\varphi\ge0$ in $H^1(\Sph)$, the functions $e^{-\sigma\Delta}\varphi$ are smooth, nonnegative, and converge to $\varphi$ in $H^1$ as $\sigma\downarrow0$.
+
+\emph{Step 2: comparison.} Set $g=(\mu+1)v\in L^2$ and $G=(\Delta+1)^{-1}g$. By \eqref{eq:subsolution}, the function $\omega=v-G\in H^1(\Sph)$ satisfies $\int\langle d\omega,d\varphi\rangle+\int\omega\varphi\le0$ for all $\varphi\ge0$ in $H^1$. Taking $\varphi=\omega^+$ gives $\|\omega^+\|_{H^1}^2\le0$, so $0\le v\le G$ almost everywhere. Hence $\|v\|_\infty\le\|G\|_\infty\le C_\infty(\mu+1)\|v\|_2$, where $C_\infty=\|(\Delta+1)^{-1}\|_{L^2\to L^\infty}$.
+
+\emph{Step 3: the constant.} The eigenvalues of $\Delta$ are $k(k+2)$, so $k(k+2)+1=(k+1)^2$. The eigenvalue $k(k+2)$ has multiplicity $(k+1)^2$, and by homogeneity $\sum|\phi(x)|^2=(k+1)^2/\vol(\Sph)$ for any orthonormal basis $(\phi)$ of that eigenspace. By Cauchy--Schwarz, $C_\infty^2$ is the supremum over $x$ of the squared $L^2$ norm of the resolvent kernel at $x$:
+\[
+ C_\infty^2=\sup_x\sum_{k\ge0}\frac{(k+1)^2}{2\pi^2}\,\frac1{(k+1)^4}
+ =\frac{\zeta(2)}{2\pi^2}=\frac1{12}.\qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:sup}
+Let $u_1,\dots,u_j$ be orthonormal eigensections of $P_K$ with eigenvalues at most $\Lambda$. Every $u$ in their span satisfies
+\[
+ \|u\|_\infty\le M\|u\|_2,\qquad M=M(j,\Lambda)=\frac{\sqrt j\,(\Lambda+1)}{2\sqrt3}.
+\]
+\end{corollary}
+
+\begin{proof}
+Write $u=\sum c_ku_k$ and use $\sum|c_k|\le\sqrt j\,\|u\|_2$.
+\end{proof}
+
+\section{Locality}\label{sec:locality}
+
+\begin{lemma}[Locality of the bundle]\label{lem:bundle}
+Let $\Gamma$ be admissible, $0<s\le s_\Gamma$, and let $K_1,K_2$ be smooth knots that coincide outside $N_{s/2}(\Gamma)$. Put $V=\Sph\setminus(K_1\cup\overline{N_s(\Gamma)})$. Then $V=\Sph\setminus(K_2\cup\overline{N_s(\Gamma)})$, and there is an isometric isomorphism of flat bundles $\Phi:\cL_{K_1}|_V\to\cL_{K_2}|_V$.
+\end{lemma}
+
+\begin{proof}
+The first assertion holds because $K_1\setminus N_{s/2}=K_2\setminus N_{s/2}$. Flat real line bundles with metric are classified, on each component of $V$, by their holonomy characters. So it suffices to show that $\lk(\gamma,K_1)\equiv\lk(\gamma,K_2)\pmod2$ for every loop $\gamma\subset V$.
+
+Since the knots coincide outside $N_{s/2}(\Gamma)$, the mod-two $1$-cycle $z=[K_1]+[K_2]$ is represented by a cycle carried by $\overline{N_{s/2}(\Gamma)}$: after a common subdivision, the arcs outside $N_{s/2}$ appear twice and cancel. Its restriction to each component $W$ of $N_s(\Gamma)$ is a cycle in $W$, hence a boundary there by (A2). So $z=\partial c$ for a mod-two $2$-chain $c$ carried by $N_s(\Gamma)$. Mod-two linking is bilinear, and $\lk(\gamma,\partial c)$ is the mod-two intersection number $\gamma\cdot c$. Since $\gamma$ avoids $N_s(\Gamma)$, $\lk(\gamma,K_1)-\lk(\gamma,K_2)\equiv\gamma\cdot c=0$.
+\end{proof}
+
+Fix $\psi\in C^\infty(\R)$ with $0\le\psi\le1$, $\psi=0$ on $(-\infty,\frac13]$, $\psi=1$ on $[\frac23,\infty)$ and $|\psi'|\le4$. For $0<r<1$ define
+\[
+ \chi_r=\Psi_r\circ d_\Gamma,\qquad
+ \Psi_r(\rho)=\psi\!\left(\frac{\log(\rho/r^2)}{\log(1/r)}\right)\ (\rho>0),\quad \Psi_r(0)=0.
+\]
+
+\begin{lemma}[Logarithmic cutoff]\label{lem:cutoff}
+Let $\Gamma$ be admissible and $0<r<1$. Then $\chi_r$ is Lipschitz, $0\le\chi_r\le1$, $\chi_r=0$ on $\overline{N_{r^{5/3}}(\Gamma)}$, $\chi_r=1$ outside $N_{r^{4/3}}(\Gamma)$, and
+\[
+ \|d\chi_r\|_{L^2}^2\le\beta_\Gamma(r)^2:=\frac{64\,C_\Gamma}{\log^2(1/r)}\left(1+\frac{\log_2(1/r)}3\right)\xrightarrow[r\to0]{}0.
+\]
+\end{lemma}
+
+\begin{proof}
+The support properties follow from the definition: the argument of $\psi$ is at most $\frac13$ exactly when $d_\Gamma\le r^{5/3}$, and at least $\frac23$ exactly when $d_\Gamma\ge r^{4/3}$. Since $|d\,d_\Gamma|\le1$ almost everywhere, $|d\chi_r|\le4/(d_\Gamma\log(1/r))$, supported where $a\le d_\Gamma\le b$ with $a=r^{5/3}$ and $b=r^{4/3}$. Cover $[a,b]$ by the dyadic intervals $(2^{-k-1}b,2^{-k}b]$, $0\le k\le\log_2(b/a)$. On the $k$-th shell, $d_\Gamma^{-2}\le4^{k+1}b^{-2}$, and by (A1) the shell has volume at most $C_\Gamma4^{-k}b^2$. Each shell therefore contributes at most $4C_\Gamma$ to $\int d_\Gamma^{-2}$, and there are at most $1+\frac13\log_2(1/r)$ shells.
+\end{proof}
+
+\begin{proposition}[Transfer of eigenvalues]\label{prop:transfer}
+Let $\Gamma$ be admissible, let $0<r<1$ with $r^2\le s_\Gamma$, and let $K_1,K_2$ be smooth knots that coincide outside $N_{r^2/2}(\Gamma)$. Let $j\ge1$ and $\Lambda\ge\lambda_j^-(K_1)$, and put
+\[
+ M=\frac{\sqrt j(\Lambda+1)}{2\sqrt3},\qquad a=M^2C_\Gamma r^{8/3},\qquad b=M\beta_\Gamma(r).
+\]
+If $a<1$, then
+\[
+ \lambda_j^-(K_2)\le\lambda_j^-(K_1)+\omega,\qquad
+ \omega=\omega_{j,\Lambda,\Gamma}(r):=\frac{2b\sqrt\Lambda+b^2+a\Lambda}{1-a}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\Phi$ be the isomorphism of Lemma~\ref{lem:bundle} with $s=r^2$. Let $F\subset\cD_{K_1}$ be the span of orthonormal eigensections $u_1,\dots,u_j$ for $\lambda_1^-(K_1),\dots,\lambda_j^-(K_1)$, and write $\chi=\chi_r$. For $u\in F$, define $Tu=\Phi(\chi u)$, extended by zero.
+
+\emph{$Tu\in\cD_{K_2}$.} Take $u_n\in C_c^\infty(\Sph\setminus K_1;\cL_{K_1})$ converging to $u$. The support of $\chi u_n$ is a compact subset of $\Sph\setminus K_1$ on which $d_\Gamma\ge r^{5/3}>r^2$. It is therefore a compact subset of $V$, disjoint from $K_2\subset K_1\cup\overline{N_{r^2/2}(\Gamma)}$. So $\Phi(\chi u_n)$ is a compactly supported Lipschitz section over $\Sph\setminus K_2$, and these sections converge to $Tu$ in the $\cD$-norm. Since $\Phi$ is a flat isometry, $\|Tu\|=\|\chi u\|$ and $\|\nabla Tu\|=\|\nabla(\chi u)\|$.
+
+\emph{Estimates.} Let $u\in F$ with $\|u\|=1$, so that $q_{K_1}(u)\le\lambda_j^-(K_1)$ and, by Corollary~\ref{cor:sup}, $\|u\|_\infty\le M$. By Lemma~\ref{lem:cutoff} and (A1),
+\[
+ \|\chi u\|^2\ge1-\int_{N_{r^{4/3}}(\Gamma)}|u|^2\ge1-M^2C_\Gamma r^{8/3}=1-a,
+\]
+and
+\[
+ \|\nabla(\chi u)\|\le\|\nabla u\|+\|u\,d\chi\|\le\sqrt{\lambda_j^-(K_1)}+M\beta_\Gamma(r)=\sqrt{\lambda_j^-(K_1)}+b.
+\]
+Since $a<1$, $T$ is injective on $F$, so $T(F)$ is a $j$-dimensional subspace of $\cD_{K_2}$. By \eqref{eq:minmax},
+\[
+ \lambda_j^-(K_2)\le\frac{(\sqrt{\lambda_j^-(K_1)}+b)^2}{1-a}
+ =\lambda_j^-(K_1)+\frac{2b\sqrt{\lambda_j^-(K_1)}+b^2+a\lambda_j^-(K_1)}{1-a}
+ \le\lambda_j^-(K_1)+\omega.\qedhere
+\]
+\end{proof}
+
+Note that $a,b\to0$, and hence $\omega_{j,\Lambda,\Gamma}(r)\to0$, as $r\to0$ with $j$, $\Lambda$ and $\Gamma$ fixed.
+
+\section{Changing the knot type in a thin set}\label{sec:construction}
+
+\begin{lemma}\label{lem:construction}
+Let $K\subset\Sph$ be a smooth knot and $\cK$ a knot type. There are an admissible set $\Gamma$, a finite disjoint union of points and smooth arcs, and $r_0\in(0,1)$, such that for every $r\in(0,r_0)$ there is a smooth knot $K^r$ of type $\cK$ coinciding with $K$ outside $N_{r^2/2}(\Gamma)$.
+\end{lemma}
+
+\begin{proof}
+Choose $q\in\Sph\setminus K$ and let $\sigma:\Sph\setminus\{q\}\to\R^3$ be stereographic projection. Put $K'=\sigma(K)$. After a rotation of $\R^3$, the vertical projection $p(x,y,z)=(x,y)$ is regular on $K'$: it is an immersion with finitely many double points $c_1,\dots,c_n$, all transverse, and no triple points. Over each $c_i$ the knot has exactly two points $a_i^+$ (above) and $a_i^-$ (below). Let $\varsigma_i$ be the vertical segment joining them. These segments are pairwise disjoint and meet $K'$ only at their endpoints.
+
+Choose a base point and an orientation of the diagram $D=p(K')$. Let $I$ be the set of crossings at which $D$ differs from the descending diagram, in which the strand reached first is the upper one at every crossing. The descending diagram represents the unknot \cite{Rolfsen}. Choose $y\in K'$ outside $\bigcup_i\varsigma_i$ and set
+\[
+ \Gamma'=\{y\}\cup\bigcup_{i\in I}\varsigma_i,\qquad \Gamma=\sigma^{-1}(\Gamma').
+\]
+By Lemma~\ref{lem:admissible}, $\Gamma$ is admissible. Let $Q$ be a compact neighbourhood of $K'\cup\Gamma'$ and let $L\ge1$ be a Lipschitz constant for $\sigma^{-1}$ on $Q$. Given $r$, set $\rho=r^2/(2L)$. We modify $K'$ inside the Euclidean $\rho$-neighbourhood of $\Gamma'$, which we may assume lies in $Q$ and has disjoint pieces about the components of $\Gamma'$.
+
+\emph{Crossing changes.} Fix $i\in I$ and let $h_i=|a_i^+-a_i^-|$. Let $\alpha:[-1,1]\to K'$ parametrize a short arc of the upper strand with $\alpha(0)=a_i^+$. Choose $\tau>0$ and $\eta\in(0,\rho/2)$ so small that $|\alpha(t)-a_i^+|<\rho/2$ for $|t|\le\tau$ and $p\circ\alpha([-\tau,\tau])$ contains no double point of $D$ other than $c_i$. Let $\phi$ be a smooth bump, $0\le\phi\le1$, $\phi=1$ near $0$, supported in $(-\tau,\tau)$, and replace $\alpha$ by
+\[
+ \alpha_1(t)=\alpha(t)-(h_i+\eta)\phi(t)\,e_z .
+\]
+The new curve has the same projection $D$. Its points over $c_i$ are $a_i^-$ and $\alpha_1(0)=a_i^--\eta e_z$, so the crossing at $c_i$ is reversed. The height order at every other crossing is unchanged, and the curve is still embedded because every double point of the projection has two distinct heights. The modified points lie within $\rho$ of $\varsigma_i$.
+
+\emph{Local summand.} For $\rho$ small, $B(y,\rho)$ meets the curve in a single unknotted arc. Replace this arc, rel boundary, by a scaled copy of a knotted arc of type $\cK$. This forms the connected sum with $\cK$.
+
+All modifications have disjoint supports. The resulting curve $K'_\rho$ has a diagram that, apart from the local summand, is descending. Its type is therefore $(\text{unknot})\#\cK=\cK$, and it coincides with $K'$ outside the Euclidean $\rho$-neighbourhood of $\Gamma'$. Set $K^r=\sigma^{-1}(K'_\rho)$. Since $\sigma^{-1}$ is $L$-Lipschitz on $Q$, $K^r$ coincides with $K$ outside $N_{L\rho}(\Gamma)=N_{r^2/2}(\Gamma)$.
+\end{proof}
+
+\section{Proofs of the main results}\label{sec:proofs}
+
+\begin{lemma}[Merging with the even spectrum]\label{lem:merge}
+Let $(s_k)$ be a nondecreasing sequence, and let $(\mu_i)$, $(\mu'_i)$ be nondecreasing sequences with $|\mu_i-\mu'_i|\le\delta$ for $i\le N$. Let $\lambda_j$ and $\lambda'_j$ be the $j$-th smallest elements of $(s_k)\uplus(\mu_i)$ and $(s_k)\uplus(\mu'_i)$. Then $|\lambda_j-\lambda'_j|\le\delta$ for $j\le N$.
+\end{lemma}
+
+\begin{proof}
+The $j$ smallest elements of a merged list lie among the first $j$ elements of each list. So $\lambda_j$ is the $j$-th order statistic of the list $(s_1,\dots,s_j,\lambda_1^-,\dots,\lambda_j^-)$, and similarly for $\lambda'_j$. Order statistics move by at most $\delta$ when each entry moves by at most $\delta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\Gamma$, $r_0$ and $K^r$ be as in Lemma~\ref{lem:construction}; shrinking $r_0$, assume $r_0^2\le s_\Gamma$. Fix $j$ and set $\Lambda=\lambda_j^-(K)+1$. Proposition~\ref{prop:transfer} with $(K_1,K_2)=(K,K^r)$ gives $\lambda_j^-(K^r)\le\lambda_j^-(K)+\omega_{j,\Lambda,\Gamma}(r)$ once $a<1$. For $r$ small this is at most $\Lambda$. The hypotheses of the proposition are symmetric in the two knots, so applying it with $(K_1,K_2)=(K^r,K)$ and the same $\Lambda$ gives
+\[
+ |\lambda_j^-(K^r)-\lambda_j^-(K)|\le\omega_{j,\Lambda,\Gamma}(r)\xrightarrow[r\to0]{}0.
+\]
+The statement for $\lambda_j$ follows from \eqref{eq:split} and Lemma~\ref{lem:merge}, with $(s_k)$ the round spectrum.
+\end{proof}
+
+Corollaries~\ref{cor:pairs} and \ref{cor:closure} follow as explained in the introduction.
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[Other metrics and fluxes]
+The round metric enters only through the constant $C_\infty=\|(\Delta+1)^{-1}\|_{L^2\to L^\infty}$ and the comparison of distances in Lemma~\ref{lem:construction}. The theorem therefore holds for the pullback of any smooth metric on $\Sph$. It also holds in every Aharonov--Bohm sector with holonomy angle $\theta\in(0,2\pi)$. Kato's inequality holds for Hermitian connections, in the form of the diamagnetic inequality, and the argument of Lemma~\ref{lem:bundle} applies with integral chains to the holonomy $e^{i\theta\lk(\gamma,K)}$.
+\end{remark}
+
+\begin{remark}[Heat invariants are not continuous]\label{rem:heat}
+By \nolinkurl{bending-energy-heat-trace.tex}, the length $L$ and the bending energy $B$ are determined by the odd spectrum. The families $K^r$ give discontinuity examples. When $I\neq\emptyset$, each crossing change lowers an arc by $h_i+\eta$ and raises it back, adding length that does not disappear as $r\to0$, so $L(K^r)\not\to L(K)$. If the local summand has nontrivial knot type, it contributes a knotted arc of length $O(r^2)$ whose total curvature is bounded below by a constant independent of $r$ (a nearly straight arc is unknotted). By Cauchy--Schwarz, $B(K^r)\gtrsim r^{-2}\to\infty$ in this case. Neither $L$ nor $B$ is a continuous function of finitely many eigenvalues.
+\end{remark}
+
+\begin{remark}[Where knot type could be heard]
+The modifications in Lemma~\ref{lem:construction} suggest looking for short diffractive trajectories, for example chords of length $O(\eta)$ between a lowered arc and the strand it passes under, and trajectories of length $O(r^2)$ inside the local summand. Heuristically, these changes could affect the wave trace $\operatorname{Tr}\cos(t\sqrt{\Delta_{K^r}})$ at frequencies that tend to infinity as $r\to0$. Since every ordinary geodesic of the round sphere closes at time $2\pi$, diffraction by the ramification locus is the candidate source of singularities at times outside $2\pi\Z$. A route toward the single-spectrum conjecture would be to develop an edge version of the diffractive trace formula of \cite{FW} and then ask whether the associated critical values of the polygonal length functionals, together with their amplitudes, determine the knot type.
+\end{remark}
+
+\begin{remark}[The weaker conjecture]
+The weaker conjecture asks whether $\cK\mapsto\fS(\cK)$ is injective on knot types modulo reflection. Theorem~\ref{thm:main} shows that the closures coincide. Whether two distinct types modulo reflection realize the same set of spectra remains open here.
+\end{remark}
+
+\begin{remark}[Conformal optimization]
+Taking the supremum $\Lambda_j(K)$ of each odd eigenvalue over all M\"obius images of $K$
+allows a shrinking surgery region to be magnified. For these optimized
+sequences, \nolinkurl{../conformal-spectrum/conformal-spectra-connected-sums.tex} constructs
+a common limit for every knot type by shrinking a ribbon neighborhood
+of a trivalent Seifert-surface spine. The optimized closure for a
+nontrivial type excludes the optimized great-circle sequence, by the first
+eigenvalue gap in \nolinkurl{../conformal-spectrum/uniform-mobius-gap.tex}.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{FW}
+G.~A. Ford and J.~Wunsch,
+\emph{The diffractive wave trace on manifolds with conic singularities},
+Adv. Math. \textbf{304} (2017), 1330--1385.
+
+\bibitem{Kato}
+T.~Kato,
+\emph{Schr\"odinger operators with singular potentials},
+Israel J. Math. \textbf{13} (1972), 135--148.
+
+\bibitem{MV}
+R.~Mazzeo and B.~Vertman,
+\emph{Analytic torsion on manifolds with edges},
+Adv. Math. \textbf{231} (2012), 1000--1040.
+
+\bibitem{Rolfsen}
+D.~Rolfsen,
+\emph{Knots and Links},
+Publish or Perish, 1976.
+
+\end{thebibliography}
+
+\end{document}

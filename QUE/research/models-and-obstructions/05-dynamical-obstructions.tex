@@ -1,0 +1,1821 @@
+\documentclass[11pt]{article}
+\usepackage{enumitem}
+\input{../../support/research_preamble.tex}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\spec}{spec}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+
+\hypersetup{pdftitle={Dynamical obstructions and unsuccessful implications},pdfauthor={}}
+\setcounter{tocdepth}{2}
+\title{Dynamical obstructions and unsuccessful implications\\[0.6em]\large Triple products and quantum unique ergodicity}
+\author{}
+\date{28 October 2026; incorporating notes dated 11 November 2026}
+\begin{document}
+\nocite{BCLS2015,LedrappierLindenstrauss2003,AZ2007,EN2017,
+  EswarathasanSilberman2018,BursztynWaldmann,Furstenberg1973,Han2026,
+  ZelditchCstar,DJ2018,GuillarmouHilgertWeich2018,Zelditch2004,
+  Brooks2013,GS2026,GHW2021local,FaureTsujii2013local,
+  FaureTsujii2025local,Nonnenmacher2011local,NonnenmacherSchenck2008local,Hassell2010}
+\maketitle
+\researchnotice
+\tableofcontents
+\clearpage
+\section{What the unsuccessful routes teach}
+\label{obs:purpose}
+
+\status{Research record of obstructions, exact formal constructions, and
+limits of several proposed proof strategies.}
+
+Throughout, \(M\) is a closed surface of curvature \(-1\), \(Z=SM\),
+\(G_t\) is the geodesic flow, and \(L\) is normalized Liouville measure.
+The objective is QUE for exact scalar Laplace eigenfunctions.  Several
+apparently strong inputs also hold for
+classical invariant measures or for logarithmic quasimodes.  Recording
+that distinction prevents an argument from inadvertently proving a
+false stronger statement.
+
+There are three different kinds of construction below.  A classical
+invariant probability is an actual positive measure on \(Z\).  A formal
+solution of transport equations is a distribution and need not be
+positive or arise from a state.  A quasimode is an actual function with
+a specified spectral residual.  None of these categories can be
+silently substituted for the exact eigenfunctions required by QUE.
+
+The transport calculations use the standard distribution action
+\((XW)(f)=-W(Xf)\). With this convention the normal-form recursion
+and the Han-normalized identity are the same calculation; their
+parameters are related explicitly below. Normalized area
+\(dA=\pi_*L\) is used when stated; scalar calculations otherwise
+use Riemannian volume.
+
+\section{Full support, entropy, and a surviving invariant bias}
+\label{obs:classical}
+
+\status{Elementary classical counterexamples to proposed implications.}
+
+Let \(\delta_\gamma\) be normalized arclength on one oriented closed
+geodesic orbit and let \(\iota(x,v)=(x,-v)\).  Set
+\begin{equation}\label{obs:even-orbit}
+ \nu_\gamma^{\mathrm{even}}
+ =\frac12(\delta_\gamma+\iota_*\delta_\gamma),\qquad
+ \mu_t=(1-t)L+t\nu_\gamma^{\mathrm{even}},\quad 0<t\le\frac12.
+\end{equation}
+The measure \(\mu_t\) is invariant, has full support, and differs from
+\(L\). Its entropy for the time-one geodesic map is \(1-t\), since
+entropy is affine under ergodic decomposition and the Liouville and
+periodic components have entropies \(1\) and \(0\). Thus it meets the
+lower bound \(h_{\mu_t}\ge1/2\). It also meets the entropy-distribution
+bounds recorded in Note~12: its component mass above every entropy
+threshold \(0<\delta<1\) is \(p_\delta=1-t\ge1/2\).
+These are consistency checks for the stated restrictions, not a claim
+that all quantum-limit conditions have been verified.
+
+The reversal symmetrization is important. A real eigenfunction has a
+reversal-invariant semiclassical measure. Under simple spectrum every
+complex Laplace eigenfunction is real up to a scalar phase, so the same
+restriction applies. Arbitrary complex vectors in a multiple eigenspace
+need not have this symmetry; the symmetrized candidate remains available
+in either case.
+
+If normalized exact eigenfunctions \(u_j\) had limit \(\mu_t\), then,
+for every fixed nonconstant real scalar eigenfunction \(\phi_m\),
+\begin{equation}\label{obs:scar-scalar-period}
+ \int_M\phi_m|u_j|^2\,dV
+ \longrightarrow
+ \frac{t}{\operatorname{length}(\gamma)}\int_\gamma\phi_m\,ds.
+\end{equation}
+Here the integral on \(\gamma\) is on the base closed geodesic, with
+arclength and multiplicity. Some \(m>0\) has a nonzero period: otherwise
+the normalized base arclength measure would agree with \(dV/V\) on every
+eigenfunction, hence on all continuous functions, which is impossible.
+In simple spectrum, writing \(u_j\) as a scalar phase times a real basis
+eigenfunction \(\phi_{k_j}\), the left side is \(c_{k_jk_jm}\).
+No exact eigenfunction sequence realizing \(\mu_t\) has been constructed
+in this collection. Its existence as an invariant measure is a logical
+obstruction to deducing QUE from full support and the stated entropy
+bounds alone.
+
+Similarly, finitely many nonconcentration or Gram-matrix inequalities
+can be compatible with a small periodic component.  If an inequality
+has strict slack for \(L\), continuity often preserves it for small
+\(t\).  To exclude every \(t>0\), one needs an estimate whose equality
+or limiting structure genuinely detects the singular component.
+
+For a general invariant probability \(\mu\), the spectral measure of
+the Koopman orbit of a test function \(f\) has an atom at frequency zero
+of mass
+\[
+ \left\|\mathbb E_\mu(f\mid\mathcal I)\right\|_{L^2(\mu)}^2,
+\]
+where \(\mathcal I\) is the invariant sigma-algebra.  Subtracting the
+Liouville mean of \(f\) does not remove this atom for an unknown
+\(\mu\).  Decay of correlations for \(L\), or analyticity of the
+nonzero-frequency part of a correlation transform, therefore cannot
+by itself dispose of the invariant bias carried by another measure.
+
+\subsection{Ergodic biased measures with entropy arbitrarily close to one}
+\label{obs:equilibrium-bias}
+
+The obstruction persists without taking a nonergodic mixture. Let
+$\psi\in C^\infty(M;\mathbb R)$ be nonzero with $\int_M\psi\,dV=0$,
+and regard it as a function on $Z$. Let $\mu_t$ be the equilibrium
+probability for the potential $t\psi$ and let $P(t)$ be its pressure.
+For a mixing Anosov flow, equilibrium states are unique, ergodic and
+fully supported; pressure is analytic and its second derivative is the
+asymptotic variance \cite[Sections 3.3 and 3.5, Theorem 3.6 and Proposition 3.9]{BCLS2015}. Since the
+curvature is $-1$, $\mu_0=L$ and $P(0)=h_L=1$. Writing
+$\mathcal V_\psi=P''(0)$ gives
+\begin{align}
+ P(t)&=1+\tfrac12\mathcal V_\psi t^2+O(t^3),\notag\\
+ \mu_t(\psi)&=\mathcal V_\psi t+O(t^2),\label{obs:pressure-bias}\\
+ h_{\mu_t}&=P(t)-tP'(t)
+       =1-\tfrac12\mathcal V_\psi t^2+O(t^3).\notag
+\end{align}
+Here $\mathcal V_\psi>0$ directly from the exact scalar covariance
+formula in
+\href{run:../scalar-methods/18-classical-regularity-and-pressure.tex}{Note~18}:
+\[
+ \mathcal V_\psi
+ =\langle c(\Delta)^{-1}\psi,\psi\rangle_{L^2(dA)}>0,
+ \qquad dA=V^{-1}dV.
+\]
+The multiplier $c(E)$ computed there is strictly positive for every
+$E>0$; its inverse acts on the mean-zero subspace. This avoids a
+separate coboundary regularity argument.
+
+For every sufficiently small nonzero $t$, the measure $\mu_t$ therefore
+has nonzero scalar bias, is ergodic and fully supported, and has entropy
+arbitrarily close to one. Uniqueness of the equilibrium state and the
+identity $\psi\circ\iota=\psi$ make it reversal invariant: time reversal
+preserves both entropy and the potential integral. It is mutually
+singular with $L$, since distinct invariant ergodic probabilities are
+mutually singular. Moreover, $h_{\mu_t}>1/2$ gives an absolutely continuous
+base projection by \cite[Theorem 1.1 and Corollary 1.2]{LedrappierLindenstrauss2003}.
+Thus even ergodicity, reversal symmetry, full support, entropy close to
+one, and an absolutely continuous base marginal do not select $L$.
+These are classical measures, not constructed quantum limits.
+Absolute continuity must not be substituted for the endpoint
+$H^{1/2}$ marginal hypothesis in
+\href{../scalar-methods/16-half-derivative-rigidity.tex}{Note~16}.
+The direct Gibbs construction in
+\href{17-subcritical-sobolev-marginals.tex}{Note~17} strengthens the
+obstruction to nonconstant $H^s$ marginals for each prescribed $s<1/2$.
+The pressure-variance argument above is retained because it applies to
+every nonzero smooth mean-zero base observable, rather than only the
+particular bump potential used there.
+
+\paragraph{The surface hypothesis.}
+These projection-rigidity statements are dimension specific.
+\href{run:23-invariant-lifts-in-dimension-three.tex}{Note~23} gives a
+smooth metric on $\mathbb T^3$ with Bernoulli Liouville geodesic flow
+and a singular invariant lift of normalized volume. Its geodesic graph
+measure is nonergodic and the metric has flat regions; it supplies
+neither a hyperbolic-surface example nor a quantum limit.
+
+\subsection{Repeated eigenvalues as a possible mechanism}
+\label{obs:multiplicity}
+
+\status{Algebraic counterexample criterion; no persistent block or
+hyperbolic-surface counterexample is constructed.}
+Fix a real \(L^2(dV)\)-orthonormal eigenbasis,
+\(\Delta\phi_i=E_i\phi_i\), and write
+\[
+ c_{ijm}=\int_M\phi_i\phi_j\phi_m\,dV,\qquad
+ I(E)=\{i:E_i=E\},\qquad C_m(E)=(c_{ijm})_{i,j\in I(E)}.
+\]
+The matrix \(C_m(E)\) is real symmetric. If
+\(u=\sum_{i\in I(E)}z_i\phi_i\) with \(\sum_i|z_i|^2=1\), then
+\[
+ \int_M\phi_m|u|^2\,dV
+ =\sum_{i,j\in I(E)}z_i\overline{z_j}c_{ijm}
+ =z^*C_m(E)z.
+\]
+Consequently, a fixed \(m>0\), a sequence \(E_n\to\infty\), and
+\begin{equation}\label{obs:persistent-block}
+ \|C_m(E_n)\|_{\mathrm{op}}\ge\varepsilon>0
+\end{equation}
+would give normalized exact eigenfunctions with persistent spatial bias
+by taking maximizing vectors in the corresponding eigenspaces. In simple
+spectrum this is just persistent \(|c_{jjm}|\). The scalar-to-phase
+criterion and its full quantifiers are recorded in Note~06.
+
+Repeated eigenvalues give freedom to choose vectors within an exact
+energy shell. They do not force \eqref{obs:persistent-block}; neither
+multiplicity nor the smallness of a selected basis's diagonal entries
+alone controls the entire block. The question is whether the actual
+triple-product blocks of one fixed hyperbolic surface can retain this
+norm. Simple spectrum removes the within-eigenspace choice but supplies
+no quantitative lower bound for the gaps to neighboring eigenvalues.
+
+\section{Conventions and an exact identity}
+
+Let \(M=\Gamma\backslash\mathbb H^2\) be a closed oriented hyperbolic surface
+of curvature \(-1\), and let \(Z=SM\). Write \(L\) for normalized Liouville
+measure and \(dA=\pi_*L\) for normalized area. The Laplacian \(\Delta\)
+is nonnegative. The parameter \(r\) in this section is defined by
+\[
+ \Delta\phi=(r^2+\tfrac14)\phi,\qquad h=r^{-1}.
+\]
+Choose real vector fields \(X,H,V\) on \(Z\), all divergence-free with
+respect to \(L\), satisfying
+\begin{equation}\label{obs:transport:eq:frame}
+ [X,H]=V,\qquad [X,V]=H,\qquad [V,H]=X.
+\end{equation}
+Here \(X\) generates the unit-speed geodesic flow \(a_t\) and \(V\)
+generates fiber rotation. Put \(Y=H+V\); then \([X,Y]=Y\).
+Thus, for every \(t\),
+\begin{equation}\label{obs:transport:eq:scaling}
+ Y(f\circ a_t)=e^{-t}(Yf)\circ a_t.
+\end{equation}
+
+For the adapted non-Euclidean quantization used by Zelditch and Han, the
+eigenfunction distribution \(W_h\) satisfies
+\begin{equation}\label{obs:transport:eq:exact}
+ W_h(Xf)=\frac{ih}{2}W_h\bigl((X^2+Y^2)f\bigr),
+ \qquad f\in C^\infty(Z).
+\end{equation}
+This is Han's Theorem 3.6, equation (3.3), with \(Q=X\) and
+\(U_+=Y\) \cite{Han2026}. We use this identity as an input. Its precise
+remainder is quantization-dependent; it must not be transferred unchanged
+to Weyl quantization.
+
+Suppose \(W_{h_j}\to\nu\) distributionally as \(h_j\to0\), with \(\nu\)
+a positive invariant probability. For fixed \(f\), \eqref{obs:transport:eq:exact} gives
+\begin{equation}\label{obs:transport:eq:first-defect}
+ \lim_{j\to\infty}h_j^{-1}W_{h_j}(Xf)
+ =\frac i2\nu(Y^2f).
+\end{equation}
+The term \(\nu(X^2f)\) vanishes by invariance.
+
+\begin{proposition}[The first transport defect]\label{obs:transport:prop:defect}
+For a sequence with a semiclassical limit \(\nu\), the estimate
+\[
+ W_{h_j}(Xf)=o_f(h_j)\quad\hbox{for every }f\in C^\infty(Z)
+\]
+is equivalent to \(\nu=L\).
+\end{proposition}
+\begin{proof}
+If \(\nu=L\), then \(L(Y^2f)=0\), and \eqref{obs:transport:eq:first-defect} proves the
+estimate. Conversely, the estimate implies \(\nu(Y^2f)=0\).
+Let \(n_s\) be the flow of \(Y\). For smooth \(f\), the bounded function
+\[
+ b_f(s)=\nu(f\circ n_s)
+\]
+has \(b_f''(s)=\nu(Y^2(f\circ n_s))=0\), so it is constant.
+Hence \(\nu\) is horocycle-invariant. Unique ergodicity of the horocycle
+flow on the compact quotient gives \(\nu=L\) \cite{Furstenberg1973}.
+\end{proof}
+
+This is an exact reformulation of the missing information. Together with fixed-symbol boundedness, equation
+\eqref{obs:transport:eq:exact} gives an \(O_f(h)\) bound; it does not supply the
+little-\(o\) improvement in Proposition~\ref{obs:transport:prop:defect}.
+
+\section{Formal solutions with any invariant leading measure}
+\label{obs:formal}
+
+\status{Exact algebra in the displayed transport normal form; not a
+construction of positive quantum states.}
+
+For a finite measure \(\nu\), notation such as \(\nu(Y^kf)\) means
+evaluation after applying the differential operator to the test function.
+It does not assert that a derivative of \(\nu\) is a measure.
+
+\begin{proposition}[Finite-order transport obstruction]\label{obs:transport:prop:formal}
+Let \(\nu\) be any geodesic-invariant probability on \(Z\), and let \(N\ge0\)
+be fixed. Define
+\begin{equation}\label{obs:transport:eq:formal}
+ \begin{split}
+ c_0(h)&=1,\\
+ c_n(h)&=\frac{(-ih/4)^n}{n!\prod_{k=1}^n(1+ihk)},\qquad n\ge1,\\
+ V_h^{(N)}(f)&=\sum_{n=0}^N c_n(h)\nu(Y^{2n}f).
+ \end{split}
+\end{equation}
+Then \(V_h^{(N)}(1)=1\), \(V_h^{(N)}\to\nu\) distributionally, and
+\begin{equation}\label{obs:transport:eq:residual}
+ V_h^{(N)}(Xf)-\frac{ih}{2}V_h^{(N)}((X^2+Y^2)f)
+ =-\frac{ih}{2}c_N(h)\nu(Y^{2N+2}f).
+\end{equation}
+In particular the residual is \(O_{N,f}(h^{N+1})\).
+For real \(f\ge0\) and fixed \(N\),
+\begin{equation}\label{obs:transport:eq:weakpositive}
+ \Rea V_h^{(N)}(f)\ge -C_{N,f}h^2,\qquad 0<h\le1.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The commutator relation gives \(Y^mX=(X-m)Y^m\).
+Since \(\nu(Xg)=0\),
+\[
+ \nu(Y^{2n}Xf)=-2n\,\nu(Y^{2n}f),\qquad
+ \nu(Y^{2n}X^2f)=4n^2\,\nu(Y^{2n}f).
+\]
+In the left side of \eqref{obs:transport:eq:residual}, the coefficient of
+\(\nu(Y^{2n}f)\), for \(1\le n\le N\), is
+\[
+ -2n(1+ihn)c_n(h)-\frac{ih}{2}c_{n-1}(h)=0.
+\]
+The only remaining term is the right side of \eqref{obs:transport:eq:residual}.
+Normalization is immediate, and \(c_n(h)=O_N(h^n)\) gives convergence.
+
+For real \(f\), all \(\nu(Y^{2n}f)\) are real. Moreover,
+\[
+ c_1(h)=-\frac{ih}{4}+O(h^2),\qquad c_n(h)=O_N(h^2)\quad(n\ge2).
+\]
+Thus \(\Rea V_h^{(N)}(f)=\nu(f)+O_{N,f}(h^2)\), proving
+\eqref{obs:transport:eq:weakpositive}.
+\end{proof}
+
+The original distributional normal form is exactly the same recursion.
+Set \(S=Y\), \(r=h^{-1}\), and
+\(\mathcal L_r=X^2+S^2-2irX\), with differential operators acting
+on distributions by transposition. Then
+\[
+ (\mathcal L_rW)(f)
+ =2ir\left[W(Xf)-\frac{ih}{2}W((X^2+Y^2)f)\right].
+\]
+Thus, for any invariant distribution \(\mu\), the same coefficients
+\(a_m=c_m(r^{-1})\) satisfy
+\[
+ a_0=1,\qquad a_m=-\frac{a_{m-1}}{4m(m-ir)},\qquad
+ q_{r,J}=\sum_{m=0}^Ja_mS^{2m}\mu,\qquad
+ \mathcal L_rq_{r,J}=a_JS^{2J+2}\mu.
+\]
+For fixed \(J\), \(a_m=O_m(r^{-m})\), so the residual is
+\(O(r^{-J})\) in a sufficiently weak distribution norm and
+\(q_{r,J}\to\mu\). This algebraic form does not require positivity
+or normalization of \(\mu\). The geometric comparison with
+Patterson--Sullivan distributions is discussed in
+\cite{AZ2007}; neither form characterizes Wigner states.
+
+\paragraph{What this proves.}
+No argument using only the displayed transport equation to a fixed
+asymptotic order, normalization, a prescribed invariant leading measure,
+and the weak positivity estimate \eqref{obs:transport:eq:weakpositive} can force that
+leading measure to be \(L\).
+
+\paragraph{What this does not prove.}
+The distributions \(V_h^{(N)}\) have not been realized as eigenfunction
+distributions. They are not positive measures, and they need not obey
+the full multiplication, conjugation, or matrix-positivity identities of
+actual quantum states. Their natural uniform bound is in
+\((C^{2N})^*\); for \(N>1\) one must not silently replace it by a uniform
+\((C^2)^*\) bound. The statement has fixed \(N\); it makes no assertion
+about convergence of the infinite series or control when \(N\) grows
+with \(h^{-1}\).
+In particular, the automatic rank-one identity \(aa^{\mathsf T}\)
+for a scalar coefficient vector does not give a rank-one positive
+quantum operator: that requires the entire two-point kernel and its
+compatibility with quantization. Selection must use this realization,
+full quantum positivity, or further global spectral information.
+
+\subsection{A first-order correction that preserves base observables}
+
+A naive formal obstruction could be rejected because it produces
+nonreal values on real base observables. At first order this objection
+can be removed explicitly.
+Let
+\[
+ C=X^2+H^2-V^2
+\]
+be the Casimir, which commutes with \(X\). For invariant \(\nu\), set
+\begin{equation}\label{obs:transport:eq:repaired}
+ \widetilde V_h(f)=\nu(f)+\frac{ih}{4}\nu((C-Y^2)f).
+\end{equation}
+If \(Vf=0\), then, using \([V,H]=X\),
+\[
+ (C-Y^2)f=(X^2-X)f.
+\]
+Consequently \(\widetilde V_h(f)=\nu(f)\) for every base function,
+exactly. Also,
+\[
+ \widetilde V_h(Xf)=\frac{ih}{2}\nu(Y^2f),
+\]
+and hence
+\[
+ \widetilde V_h(Xf)
+ -\frac{ih}{2}\widetilde V_h((X^2+Y^2)f)=O_f(h^2).
+\]
+For real \(f\), \(\Rea\widetilde V_h(f)=\nu(f)\).
+This repairs these particular first-order constraints; it is not an
+all-order construction of a quantum state.
+
+\subsection{Why a fixed-order expansion breaks down at Ehrenfest time}
+
+Equation \eqref{obs:transport:eq:scaling} implies
+\[
+ h^nY^{2n}(f\circ a_t)
+ =h^ne^{-2nt}(Y^{2n}f)\circ a_t.
+\]
+At \(t=-\tfrac12\log(1/h)\), the scalar factor is \(1\) for every \(n\).
+Thus the powers of \(h\) in \eqref{obs:transport:eq:formal} no longer order the terms.
+This calculation does not rule out a resummation or a different
+analytic method. It rules out an inference based only on termwise
+smallness in the fixed-symbol expansion.
+
+\section{Formal positivity and positivity at a fixed parameter}
+
+The following elementary algebraic fact isolates a separate issue.
+It is not an assertion that a fixed-energy pseudodifferential algebra
+is a star product on the odd-dimensional manifold \(SM\).
+
+\begin{lemma}\label{obs:transport:lem:formalpositive}
+Let \(N\) be compact, and let \(C^\infty(N)[[h]]\) carry a unital Hermitian star product with
+zeroth-order multiplication the usual product. Let
+\(\omega=\omega_0+h\omega_1+\cdots\) be a Hermitian formal functional,
+where \(\omega_0\) is integration against a finite positive measure
+with full support. Then
+\(\omega(a^*\star a)\ge0\) in the lexicographic order on
+\(\R[[h]]\) for every formal \(a\).
+\end{lemma}
+\begin{proof}
+If \(a\ne0\), write \(a=h^ka_k+O(h^{k+1})\) with \(a_k\ne0\).
+Then
+\[
+ \omega(a^*\star a)
+ =h^{2k}\omega_0(|a_k|^2)+O(h^{2k+1}).
+\]
+Full support implies \(\omega_0(|a_k|^2)>0\). The first nonzero real
+coefficient is therefore positive.
+\end{proof}
+
+This order tests the first nonzero coefficient of each fixed formal
+expression. It supplies no positivity estimate uniform over
+\(h\)-dependent test symbols, no operator norm bound, and no convergence
+of the formal functional. Hermitian deformation quantization has a
+substantial positivity theory \cite{BursztynWaldmann}; the elementary
+lemma is enough for the present warning. We have not constructed a
+simultaneously stationary formal state satisfying all eigenstate
+identities.
+
+\section{Exact positive stationary states in the \texorpdfstring{\(C^*\)}{C*}-quotient}
+
+This obstruction requires no asymptotic series. Let
+\[
+ \A=\overline{\Psi_{\mathrm{cl}}^0(M)}^{\,\|\cdot\|_{L^2\to L^2}},
+ \qquad \K=\K(L^2(M)).
+\]
+The principal symbol extends to the standard exact sequence
+\begin{equation}\label{obs:transport:eq:exact-sequence}
+ 0\longrightarrow\K\longrightarrow\A
+ \xrightarrow{\ \sigma\ }C(S^*M)\longrightarrow0.
+\end{equation}
+Set \(P=\sqrt\Delta\) and
+\(\alpha_t(A)=e^{itP}Ae^{-itP}\). Fixed-time Egorov identifies the
+induced action on the quotient with geodesic transport.
+The \(C^*\)-dynamical formulation is discussed in \cite{ZelditchCstar}.
+
+\begin{proposition}\label{obs:transport:prop:cstar}
+Every geodesic-invariant probability \(\nu\) on \(S^*M\) defines an
+exactly positive, normalized, stationary state on \(\A\) by
+\[
+ \omega_\nu(A)=\int_{S^*M}\sigma(A)\dd\nu.
+\]
+It annihilates every compact operator.
+\end{proposition}
+\begin{proof}
+The quotient map in \eqref{obs:transport:eq:exact-sequence} is a unital
+\(*\)-homomorphism. Composing it with integration against \(\nu\)
+gives a state. Egorov and invariance of \(\nu\) give stationarity.
+The assertion about compact operators follows from
+\(\ker\sigma=\K\).
+\end{proof}
+
+If \(\nu\ne L\), this state already violates the desired uniqueness
+conclusion at the abstract level. It is not the restriction of a normal
+state on \(B(L^2(M))\): a normal positive functional vanishing on all
+finite-rank projections must vanish identically.
+
+High-energy limits of actual eigenvector states also annihilate
+compacts. Thus singularity of the limiting state is not itself an
+obstruction to being a quantum limit. The missing requirement is
+\emph{realization by a sequence of exact eigenvectors of the specified
+Laplacian}. Exact positivity and stationarity in \(\A\), without this
+realization requirement, do not characterize quantum limits.
+
+\section{Logarithmic quasimodes: obstructions and exact-shell projection}
+\label{obs:quasimodes}
+
+\status{External existence results and their consequences for the
+proposed route.}
+
+Let \(H_h=h^2\Delta\) and work near energy \(1\).  A logarithmic
+quasimode has residual
+\[
+ \|(H_h-1)v_h\|_2\le C\frac{h}{|\log h|},
+ \qquad \|v_h\|_2=1.
+\]
+For compact hyperbolic manifolds, Eswarathasan--Silberman prove that
+there is a constant \(C\) for which every invariant probability on the
+unit energy surface occurs as the quantum limit of such a family
+\cite[Corollary 1.10]{EswarathasanSilberman2018}.  After energy
+localization, the corresponding width for the frequency operator
+\(P=\sqrt\Delta\), centered at \(r=h^{-1}\), is of order
+\(1/\log r\).
+
+There is a different, compatible statement in
+\cite{EN2017}: arbitrarily small positive
+constants in a logarithmic width can still support a positive amount
+of mass on a hyperbolic periodic orbit.  This does not say that every
+invariant probability is realizable for every arbitrarily small
+constant.  The two quantifiers must be kept separate.
+
+Consequently, any purported proof of QUE that continues to work
+unchanged for all quasimodes of the first displayed width must contain
+a gap.  This is not a blanket prohibition on logarithmic-time
+techniques.  Such techniques can prove genuine restrictions and can
+be combined with an additional step that exploits exact spectral
+localization.  The obstruction concerns an argument whose hypotheses
+never distinguish the exact eigenfunction from these quasimodes.
+
+The cubic spectral-cluster concentration route discussed in the
+companion document on triple products has this stability issue.  For
+the spectral projector \(Q_{r,R}\) onto a frequency window of radius
+\(R\), the spectral theorem gives
+\[
+ \|(1-Q_{r,R})v\|_2
+ \le R^{-1}\|(P-r)v\|_2.
+\]
+Thus a quasimode with sufficiently small residual can be projected
+into the relevant cluster with a small error.  A conclusion depending
+only on this projection, bounded Sobolev estimates, and coarse
+frequency support may survive this replacement.  It then cannot
+exclude all classical invariant limits.  The sought conclusion has
+to use a feature that the replacement destroys.
+
+\subsection{Actual positive states with scars}
+Here \(\ell=L\), \(Y=Z=S^*M\), and \(g^t=G_t\). The absolute
+frequency is \(\lambda\in\operatorname{Spec}P\), and the base
+\(L^2\) norm uses Riemannian volume.
+
+Brooks \cite[Theorem 1]{Brooks2013} constructs, for every fixed
+$\varepsilon>0$, quasimodes with spectral-parameter residual
+$\varepsilon/\log r$ and a fixed positive scar on a closed geodesic.
+In the convention $h=r^{-1}$, this is a residual of order
+$\varepsilon h/|\log h|$ for $h^2\Delta$.
+Eswarathasan--Nonnenmacher \cite[Proposition 1.5, published version]{EN2017}
+also construct fully scarred logarithmic quasimodes at prescribed central
+energies, with a sufficiently large width constant.
+
+Here is a useful combination with quantum ergodicity. Take exact normalized
+eigenfunctions $u_j$ with semiclassical measure $\ell$, put
+$h_j=\lambda_j^{-1}$, and choose fully scarred quasimodes $v_j$ at energy
+$1$ with measure $\nu_\gamma$ and
+\[
+ \|(h_j^2\Delta-1)v_j\|
+ \le C_\gamma h_j/|\log h_j|.
+\]
+The cross Wigner terms vanish because $\ell$ and $\nu_\gamma$ are mutually
+singular. To justify this, insert a microlocal cutoff near $\gamma$:
+the norm of its action on $u_j$ can be made small, while its complement
+applied to $v_j$ tends to zero. Cauchy--Schwarz and pseudolocality then
+control $\langle Av_j,u_j\rangle$ for each fixed $A\in\Psi^0$.
+
+It follows that
+\begin{equation}\label{obs:scar:eq:mixedquasi}
+ w_j=
+ \frac{\sqrt\alpha\,u_j+\sqrt{1-\alpha}\,v_j}
+ {\|\sqrt\alpha\,u_j+\sqrt{1-\alpha}\,v_j\|}
+\end{equation}
+has semiclassical measure
+\[
+ \alpha\ell+(1-\alpha)\nu_\gamma
+\]
+and residual at most
+$\sqrt{1-\alpha}\,C_\gamma h_j/|\log h_j|\,(1+o(1))$.
+For $\alpha$ sufficiently close to $1$, the width constant is arbitrarily
+small. These are positive rank-one states with full-support limits and
+entropy arbitrarily close to $1$, while failing QUE.
+They are not exact eigenfunctions.
+
+\subsection{Analytic gap tails survive}
+From the residual estimate,
+\[
+ \|(P-\lambda_j)w_j\|=O((\log\lambda_j)^{-1}).
+\]
+Project to
+$|P-\lambda_j|\le\delta_j=(\log\lambda_j)^{-1/2}$ and renormalize.
+The norm change is $O((\log\lambda_j)^{-1/2})=o(1)$, so the limit is unchanged.
+Call the result $\widetilde w_j$.
+For a fixed analytic base observable $f$, the bounded analytic conjugation
+operators of \cite[Section 4.1]{GS2026} give
+\[
+ \|e^{\pm\tau(P-\lambda_j)}f\widetilde w_j\|
+ \le \|e^{\pm\tau P}M_fe^{\mp\tau P}\|e^{\tau\delta_j}.
+\]
+Thus uniform exponential gap moments, full operator positivity, and
+all fixed-time approximate eigenphase identities can coexist with a scar.
+The eigenphase error is bounded by
+$|t|\|(P-\lambda_j)w_j\|=O_t((\log\lambda_j)^{-1})$.
+
+\subsection{Why a two-sided logarithmic-window norm is too strong}
+For a fully scarred $v_j$, projection onto
+$|P-\lambda_j|\le K/\log\lambda_j$ changes the norm by at most $C_\gamma/K$.
+Choose $K$ sufficiently large and a fixed real phase-space symbol $a$ with
+$\ell(a)=0$ and $\nu_\gamma(a)>0$. After projection and normalization, its
+expectation remains bounded below by a positive constant.
+Consequently there are logarithmic windows $I_j$ and a fixed mean-zero
+operator $A$ for which
+\[
+ \|\mathbf1_{I_j}(P)A\mathbf1_{I_j}(P)\|\not\longrightarrow0.
+\]
+This elementary argument suffices for large fixed $K$; sharper
+spectrally projected constructions are available in \cite[Section 6]{EN2017}.
+It is essential that the central-window criterion for QUE in Note 02 restricts its input to an exact eigenspace.
+
+\subsection{Projection onto one exact eigenspace}
+\label{obs:one-shell}
+
+\status{Concrete open construction target, with an elementary sufficient
+condition. No passage from the cited quasimodes to scarred exact Laplace
+eigenfunctions has been established.}
+A counterexample search can ask whether a scarred quasimode on one
+\emph{fixed} surface of curvature \(-1\) retains positive geodesic mass
+after projection onto one exact eigenspace. A frequency residual
+\(O(1/\log r)\) is not the same assertion as spectral support in a
+window of that width. The estimate preceding this section controls
+truncation to a window larger than the residual; it does not isolate a
+single eigenvalue.
+
+For a precise sufficient condition, let \(r_n\in\operatorname{spec}P\),
+\(r_n\to\infty\), and let \(v_n\) be normalized quasimodes with a fixed
+scarred semiclassical limit at scale \(r_n^{-1}\). Write
+\[
+ \Pi_n=\mathbf1_{\{r_n\}}(P)=\Pi_{r_n^2},\qquad
+ \varepsilon_n=\|(P-r_n)v_n\|_2.
+\]
+If
+\begin{equation}\label{obs:one-shell-close}
+ \|(I-\Pi_n)v_n\|_2\longrightarrow0,
+\end{equation}
+then \(u_n=\Pi_nv_n/\|\Pi_nv_n\|_2\) is an exact Laplace eigenfunction,
+and
+\[
+ \|u_n-v_n\|_2\le2\|(I-\Pi_n)v_n\|_2\longrightarrow0.
+\]
+All fixed order-zero expectations therefore have the same limits, so
+the scar survives. The projector includes the entire eigenspace when
+\(r_n^2\) is repeated.
+
+Let
+\[
+ g_n=\operatorname{dist}\bigl(r_n,
+             \operatorname{spec}P\setminus\{r_n\}\bigr)>0.
+\]
+The spectral theorem gives the bound
+\begin{equation}\label{obs:one-shell-gap}
+ \|(I-\Pi_n)v_n\|_2\le\varepsilon_n/g_n.
+\end{equation}
+Thus \(\varepsilon_n=o(g_n)\) would suffice for
+\eqref{obs:one-shell-close}. The logarithmic quasimode construction gives
+no such ratio estimate. In particular, simplicity of the eigenvalue
+makes \(g_n\) positive at each energy without bounding it below
+uniformly as \(n\to\infty\).
+
+Norm closeness is sufficient, not necessary. For a \emph{fully} localized
+packet, a positive projection mass $p$ forces at least mass $p$ on its
+localization set in the exact limit. For a partial scar this conclusion
+requires the sharper overlap inequality recorded in
+\href{run:../spectral-methods/19-exact-spectral-amplification.tex}{Note~19,
+Section ``Sharp projection bounds and exact seed overlaps''}; the retained
+component could otherwise be diffuse. Varying the surface with \(n\), or changing
+the operator by a compact perturbation as below, does not construct the
+required sequence for the fixed Laplace--Beltrami operator.
+
+\section{Compact perturbations can turn logarithmic scars into exact eigenstates}
+
+This section gives a limitation on arguments that retain the quantum dynamics
+only modulo compact operators. The construction does not produce a
+Laplace--Beltrami operator, a smooth potential perturbation, or a classical
+pseudodifferential perturbation with scarred eigenstates.
+
+Let $M$ be a closed hyperbolic surface, use normalized Riemannian area in
+$L^2(M)$, let $\Delta\geq0$, and set
+\[
+ P=\sqrt\Delta.
+\]
+The primary input is the construction of scarred logarithmic quasimodes by
+Eswarathasan and Nonnenmacher \cite{EN2017}. Applied to
+$h^2\Delta$, it provides normalized states with residual
+$O(h/|\log h|)$ and a semiclassical measure having positive mass on a fixed
+hyperbolic closed orbit. Fix the width constant and a resulting positive
+scar mass throughout the construction below.
+
+\begin{proposition}\label{obs:transport:prop:compact-scar}
+For every $\eta>0$, there is a bounded selfadjoint operator $K$ on $L^2(M)$
+with the following properties:
+\begin{enumerate}
+\item $\|K\|<\eta$ and $K$ belongs to every Schatten class
+      $\mathcal S_p$, $p>0$;
+\item $K\log(2+P)$ and $\log(2+P)K$, initially defined on their natural
+      domains, extend to bounded operators;
+\item for every $0<\varepsilon<1$, both
+      $K(\log(2+P))^{1-\varepsilon}$ and
+      $(\log(2+P))^{1-\varepsilon}K$ are compact;
+\item the selfadjoint operator $Q=P+K$, with domain $\operatorname{Dom}P$,
+      has a normalized sequence of exact eigenstates with a non-Liouville
+      semiclassical limit.
+\end{enumerate}
+For every fixed $t\in\mathbb R$, $e^{itQ}-e^{itP}$ is trace class. In
+particular, the two propagators induce the same dynamics on the order-zero
+pseudodifferential algebra modulo compact operators.
+\end{proposition}
+
+\begin{proof}
+\emph{Conversion to an absolute-frequency residual.}
+Write the quasimode equation as
+\[
+ \|(h^2\Delta-E_h)\psi_h\|_2
+       \leq C\frac{h}{|\log h|},
+ \qquad \|\psi_h\|_2=1,
+ \qquad E_h\longrightarrow1.
+\]
+Set $\rho_h=\sqrt{E_h}/h$. For $x\geq0$,
+\[
+ |x-\rho_h|\leq\frac{|x^2-\rho_h^2|}{\rho_h}.
+\]
+The spectral theorem therefore gives
+\[
+ \|(P-\rho_h)\psi_h\|_2
+ \leq\frac{C}{\sqrt{E_h}\,|\log h|}
+ =O((\log \rho_h)^{-1}).
+\]
+First pass to a subsequence with a scarred semiclassical limit. Then pass
+to a further, sufficiently sparse subsequence, denoted by $\psi_j$, with
+centers $\rho_j\to\infty$ and
+\begin{equation}\label{obs:transport:eq:compact-raw-residual}
+ \|(P-\rho_j)\psi_j\|_2\leq\delta_j,
+ \qquad \delta_j=\frac{C_0}{\log \rho_j}<\frac14.
+\end{equation}
+The sparsity may be chosen so that $\delta_j\leq c\eta\,2^{-j}$, with an
+arbitrarily small fixed $c>0$, and so that the intervals used next are
+pairwise disjoint. A further subsequence preserves the selected
+semiclassical limit.
+
+\emph{Disjoint spectral bands.}
+Let
+\[
+ I_j=[\rho_j-\sqrt{\delta_j},\rho_j+\sqrt{\delta_j}],
+ \qquad E_j=\mathbf1_{I_j}(P),
+ \qquad u_j=\frac{E_j\psi_j}{\|E_j\psi_j\|_2}.
+\]
+From \eqref{obs:transport:eq:compact-raw-residual},
+\[
+ \|(I-E_j)\psi_j\|_2^2\leq\delta_j,
+ \qquad \|E_j\psi_j\|_2\geq\sqrt{1-\delta_j}.
+\]
+In particular,
+\[
+ \|u_j-\psi_j\|_2\leq2\sqrt{\delta_j}\longrightarrow0.
+\]
+Every fixed order-zero observable consequently has the same limiting
+expectation on $u_j$ and $\psi_j$. The scar is preserved.
+
+The residual after truncation is still of logarithmic order, rather than
+the larger width of the truncation interval:
+\begin{equation}\label{obs:transport:eq:compact-truncated-residual}
+ \|(P-\rho_j)u_j\|_2
+ \leq\frac{\delta_j}{\sqrt{1-\delta_j}}.
+\end{equation}
+Indeed, $E_j$ commutes with $P$, so spectral truncation can only decrease
+the unnormalized residual. Each $u_j$ is a finite linear combination of
+Laplace eigenfunctions and is smooth.
+
+\emph{Recentering and the rank-two correction.}
+Put
+\[
+ \tau_j=\langle Pu_j,u_j\rangle,
+ \qquad v_j=(P-\tau_j)u_j,
+ \qquad b_j=\|v_j\|_2.
+\]
+Then $v_j\perp u_j$, and variance minimization gives the sharper
+recentering estimate
+\[
+ b_j^2
+ =\|(P-\rho_j)u_j\|_2^2-|\tau_j-\rho_j|^2
+ \leq\frac{\delta_j^2}{1-\delta_j}.
+\]
+Define, on the finite-dimensional band $E_jL^2(M)$,
+\[
+ K_j=-|v_j\rangle\langle u_j|-|u_j\rangle\langle v_j|.
+\]
+Here $|v\rangle\langle u|$ denotes the rank-one map
+$w\mapsto\langle w,u\rangle v$ for the inner product linear in its first
+entry. The operator $K_j$ is selfadjoint, has rank at most two, and satisfies
+\[
+ K_ju_j=-v_j,
+ \qquad (P+K_j)u_j=\tau_ju_j.
+\]
+If $b_j>0$, its two nonzero eigenvalues are $b_j$ and $-b_j$, so
+$\|K_j\|=b_j$. If $b_j=0$, take $K_j=0$.
+
+Because the spectral bands are disjoint, define
+\[
+ K=\bigoplus_jK_j,
+\]
+with zero action on their orthogonal complement. This is bounded and
+selfadjoint. Its block norms tend to zero, so it is compact. Choosing $c$
+above sufficiently small makes $\|K\|<\eta$. Its Schatten quasi-norms
+satisfy
+\[
+ \|K\|_{\mathcal S_p}^p=2\sum_{j:b_j>0}b_j^p<\infty
+ \qquad(p>0).
+\]
+The bounded perturbation theorem makes $Q=P+K$ selfadjoint on
+$\operatorname{Dom}P$. The orthonormal sequence $u_j$ consists of its exact
+eigenstates, with eigenvalues $\tau_j\to\infty$. Since
+$|\tau_j-\rho_j|=O(\delta_j)$ and $\rho_jh_j\to1$, using $\tau_j^{-1}$ as the
+semiclassical scale preserves the previously selected scarred limit.
+
+\emph{Logarithmic regularity.}
+On the band $I_j$, $\log(2+P)$ has norm $O(\log \rho_j)$. Both products with
+$K_j$ therefore satisfy
+\[
+ \|K_j\log(2+P)\|+
+ \|\log(2+P)K_j\|
+ =O(b_j\log \rho_j)=O(1).
+\]
+The disjoint block decomposition proves boundedness of the two products.
+For $0<\varepsilon<1$, their analogues with logarithmic power
+$1-\varepsilon$ have block norms
+\[
+ O(b_j(\log \rho_j)^{1-\varepsilon})
+ =O((\log \rho_j)^{-\varepsilon})\longrightarrow0.
+\]
+Since each block is finite rank, these products are compact.
+
+\emph{Fixed-time dynamics.}
+Duhamel's formula gives, for $t\geq0$,
+\[
+ e^{itQ}-e^{itP}
+ =i\int_0^t e^{i(t-s)Q}K e^{isP}\,ds.
+\]
+The integral converges in trace norm and
+\[
+ \|e^{itQ}-e^{itP}\|_{\mathcal S_1}
+ \leq |t|\,\|K\|_{\mathcal S_1};
+\]
+the same holds for $t<0$.
+Thus, for every bounded operator $A$,
+\[
+ e^{-itQ}Ae^{itQ}-e^{-itP}Ae^{itP}
+\]
+is compact. In particular, on
+$\mathcal A=\overline{\Psi^0_{\mathrm{cl}}(M)}^{\|\cdot\|}$, which
+contains the compact operators, the two conjugations induce the same
+automorphism of $\mathcal A/\mathcal K\cong C(S^*M)$. For $P$, that
+automorphism is the geodesic flow by Egorov's theorem; hence the same
+quotient dynamics holds for $Q$.
+\end{proof}
+
+\begin{remark}[What the construction does and does not preserve]
+The original multiplication operators are unchanged, all exact eigenstate
+positivity identities remain valid for the new eigenstates, and the
+fixed-time quotient dynamics is still geodesic. Consequently, these data
+alone cannot select Liouville measure.
+
+The perturbation $K$ is not shown to be smoothing or to belong to a classical
+pseudodifferential class. Membership in every Schatten class does not imply
+Sobolev smoothing: the block frequencies can grow much faster than their
+singular values decay. Nor does the construction preserve the exact
+differential identity
+\[
+ [[\Delta,M_f],M_g]=-2M_{\langle df,dg\rangle}.
+\]
+It therefore supplies no counterexample to QUE for Laplace--Beltrami
+operators. It shows that a proof must retain information finer than
+compact-level equivalence of the quantum dynamics.
+\end{remark}
+
+\section{Spectral postselection and noncommuting limits}
+\label{obs:postselection}
+
+\status{Exact identities; the proposed QUE inference fails.}
+
+Suppose \(H_hu_h=E_hu_h\), \(\|u_h\|_2=1\), and \(A_h\) is a bounded
+observable.  Define
+\[
+ A_{h,T}=\frac1T\int_0^T
+ e^{itH_h/h}A_he^{-itH_h/h}\,dt,
+ \qquad v_{h,T}=A_{h,T}u_h.
+\]
+There are two useful exact identities:
+\[
+ \langle v_{h,T},u_h\rangle
+ =\langle A_hu_h,u_h\rangle,
+ \qquad
+ \|(H_h-E_h)v_{h,T}\|_2
+ \le\frac{2h}{T}\|A_h\|.
+\]
+The second follows by integrating the commutator as a boundary term.
+If the observed bias has magnitude at least \(\varepsilon>0\), then
+\(\|v_{h,T}\|_2\ge\varepsilon\), so normalization costs at most a
+factor \(\varepsilon^{-1}\).
+
+This suggests conditioning on a biased observable and then narrowing
+the resulting spectral width.  The difficulty is the order of limits.
+To produce residual \(o(h/|\log h|)\) from the displayed bound one
+needs \(T/|\log h|\to\infty\).  The usual direct Egorov control in a
+hyperbolic system only reaches a suitable constant multiple of
+\(|\log h|\).  At that controlled scale, one obtains another
+logarithmic quasimode and meets the preceding obstruction.
+
+For fixed \(h\), the limit \(T\to\infty\) instead has the exact
+spectral meaning
+\[
+ v_{h,T}\longrightarrow\Pi_{E_h}A_hu_h,
+\]
+where \(\Pi_{E_h}\) is the eigenspace projector.  If \(E_h\) is
+simple, this is just
+\(\langle A_hu_h,u_h\rangle u_h\).  It does not isolate a new
+classical ergodic component.  In a multiple eigenspace it changes the
+vector inside that eigenspace, but still supplies no automatic
+identification with a chosen component of a limiting measure.
+
+Passing first to a classical time average and passing first to an
+exact quantum spectral projection are therefore distinct operations.
+Their interchange is precisely an unproved step in the proposed
+postselection argument.  Exact eigenfunction structure may still be
+useful, but the averaging identity alone does not provide the needed
+component extraction.
+
+\section{An exact long-time averaging lemma}
+Here \(Y=Z=S^*M\) and \(g^t=G_t\).
+The next observation removes one unnecessary quantitative ergodic assumption.
+For $A\in\Psi^0(M)$, define
+\[
+ \mathcal E_T(A)=\frac1T\int_0^T e^{itP}Ae^{-itP}\,dt.
+\]
+\begin{lemma}\label{obs:average:lem:longaverage}
+Suppose normalized exact eigenfunctions $u_h$ converge semiclassically to
+an ergodic measure $\mu$. If $R_h\to\infty$ is arbitrary and
+$a=\sigma_0(A)|_Y$, then
+\[
+ \|(\mathcal E_{R_h}(A)-\mu(a))u_h\|_2\longrightarrow0.
+\]
+\end{lemma}
+\begin{proof}
+For fixed $T$ and $R\ge T$, convolution of the two averaging kernels gives
+\[
+ \|\mathcal E_R(\mathcal E_T(A))-\mathcal E_R(A)\|
+ \le \frac{2T}{R}\|A\|.
+\]
+On an eigenvector $Pu_h=\lambda_hu_h$,
+\[
+ \mathcal E_R(B)u_h
+ =\frac1R\int_0^R e^{it(P-\lambda_h)}Bu_h\,dt,
+\]
+so its norm is at most $\|Bu_h\|$. Apply these facts to
+$A-\mu(a)\Id$ to get
+\[
+ \|(\mathcal E_{R_h}(A)-\mu(a))u_h\|
+ \le \|(\mathcal E_T(A)-\mu(a))u_h\|
+       +O(T/R_h).
+\]
+For fixed $T$, the squared norm on the right tends to
+$\int|T^{-1}\int_0^T a\circ g^t\,dt-\mu(a)|^2\,d\mu$.
+The mean ergodic theorem makes this tend to zero as $T\to\infty$.
+\end{proof}
+
+The lemma concerns quantum operator averages; it does not give an Egorov
+theorem at arbitrary $R_h$. At logarithmic times, one-sided anisotropic
+Egorov can convert such averages to symbols. The entropy-distribution
+proof in Note 12 needs even less: small expectations of a fixed
+bad-set function and exact stationarity suffice for its cutoffs.
+
+\section*{Function spaces, averaging, and geometric attempts}
+In the following arguments \(M\) is again a closed oriented hyperbolic
+surface, \(P=\sqrt\Delta\), and inner products use normalized area
+\(dA\) and are linear in the first entry. Every operator or distribution
+is required to belong to the space in which the stated estimate is applied.
+
+\section{Ruelle resonances and Patterson--Sullivan distributions}
+
+Anantharaman--Zelditch relate geodesic-invariant Patterson--Sullivan
+distributions associated to Laplace eigenfunctions to Wigner
+distributions by an exact intertwining construction \cite{AZ2007}.
+The relation between classical resonances and the Laplace spectrum
+is developed further in \cite{GuillarmouHilgertWeich2018}.
+
+\subsection{The function-space obstruction}
+
+If an anisotropic Banach space \(\mathcal B\) realizes \(X\) with a
+simple zero resonance represented by \(L\), then every invariant
+distribution in that zero eigenspace is a multiple of \(L\). It does
+not follow that arbitrary invariant distributions lie in \(\mathcal B\).
+The proposed application to eigenfunction Patterson--Sullivan
+distributions lacks precisely this membership and its uniform bounds.
+The usual one-sided wavefront conditions are significant: a
+construction using both a resonant and a co-resonant state need not
+preserve them. A scalar resolvent gap cannot be applied to such
+products without verifying the required regularity.
+
+The regularized version has a precise conditional formulation.
+
+\begin{proposition}[A regularization criterion]\label{obs:routes:prop:regularization}
+Let \(\mathcal B\hookrightarrow\mathcal D'(Z)\) be a Banach space
+containing \(L\), with continuous evaluation \(v\mapsto v(1)\). Assume
+\begin{equation}\label{obs:routes:eq:reduced}
+ \|v-v(1)L\|_{\mathcal B}\le C\|Xv\|_{\mathcal B},
+ \qquad v\in\operatorname{Dom}(X).
+\end{equation}
+Suppose \(XT_j=0\), \(T_j(1)=1\), and operators \(S_j\) satisfy
+\(S_jT_j\in\operatorname{Dom}(X)\), with
+\begin{equation}\label{obs:routes:eq:regularization-target}
+ S_jT_j-T_j\to0\ \text{in }\mathcal D'(Z),\qquad
+ \|[X,S_j]T_j\|_{\mathcal B}\to0.
+\end{equation}
+Here all terms in the commutator are assumed defined. Then \(T_j\to L\).
+\end{proposition}
+\begin{proof}
+Since \(XT_j=0\), equation \eqref{obs:routes:eq:reduced} gives
+\(\|S_jT_j-(S_jT_j)(1)L\|_{\mathcal B}\to0\).
+The distributional approximation gives \((S_jT_j)(1)\to1\).
+Use the continuous inclusion into distributions and approximate once more.
+\end{proof}
+
+The regularization must enter the useful space, have a small commutator
+in that space, and preserve the weak limit. No simultaneous estimate of
+this kind was obtained. The word \emph{smoothing} alone does not supply it.
+
+\subsection{First variation on the full first-band eigenspace}
+\label{obs:ruelle-variation}
+
+\status{Exact perturbation identities and a route assessment. Uniform
+vanishing of the relevant derivatives is not proved.}
+
+Here use the shifted parameter $r>0$, so
+$E_r=\ker(\Delta-1/4-r^2)$, and let $X$ generate the unit-speed
+geodesic flow. On a fixed suitable anisotropic realization consider
+$A_\epsilon=-X+\epsilon a$, with smooth $a$ acting by multiplication.
+The first-band resonance $z_r=-1/2+ir$ is semisimple. Choose a real
+orthonormal basis $(\phi_l)$ of $E_r$, its resonant lifts $u_l$, and
+co-resonant lifts $v_k$, normalized by the bilinear distributional
+pairing $\langle v_k,u_l\rangle=\delta_{kl}$. The wavefront conditions
+make these products well-defined. These correspondences and the
+normalization are in \cite[Theorems~4.6, 5.2, 6.1]{GHW2021local}.
+
+The first-order perturbation matrix is
+\begin{equation}\label{obs:ruelle-matrix}
+ \mathsf D_r(a)_{kl}=\langle v_k,a u_l\rangle.
+\end{equation}
+For a simple resonance, $z_r'(0)=\mathsf D_r(a)_{11}$. For a multiple
+semisimple resonance, the first-order slopes of its nearby resonance
+cluster are the eigenvalues of $\mathsf D_r(a)$, counted algebraically.
+This statement does not assert holomorphic individual branches through
+an arbitrary degeneracy; higher-order splitting can involve Puiseux
+expansions. The entries are normalized cross Patterson--Sullivan
+pairings. Their finite-frequency diagonal distributions need not be
+positive measures or even real on every real test. Their trace is an
+eigenspace average, not the extreme response of all vectors in $E_r$.
+
+There is a stronger exact conclusion for a real scalar Laplace
+eigenfunction $f$, $\Delta f=\Lambda f$. Put
+\begin{equation}\label{obs:ruelle-scalar-factor}
+ B_\Lambda(r)=
+ \frac{\Gamma(ir+\alpha)\Gamma(ir+\beta)}
+ {\Gamma(ir)\Gamma(ir+1/2)},\qquad
+ \alpha+\beta=1/2,\quad\alpha\beta=\Lambda/4.
+\end{equation}
+Then the normalized lifts may be chosen consistently so that
+\begin{equation}\label{obs:ruelle-full-block}
+ \mathsf D_r(f)=B_\Lambda(r)^{-1}
+ \bigl(\langle f\phi_l,\phi_k\rangle_{L^2}\bigr)_{kl}.
+\end{equation}
+The scalar factor is nonzero and
+$B_\Lambda(r)=1+i\Lambda/(4r)+O_\Lambda(r^{-2})$.
+The diagonal identity is the scalar response formula of
+\cite[Theorem~1.2 and Propositions~5.1, 5.3]{AZ2007},
+also calculated in Note~14. To obtain the full matrix, the velocity
+flip exchanges the two normalized lifts. A base function is flip-even,
+so the bilinear cross pairing is symmetric in a real basis. Real
+polarization of the diagonal formula therefore recovers every entry.
+Changing to a complex orthonormal basis conjugates the matrix unitarily.
+In particular,
+\[
+ \max_{\kappa\in\spec\mathsf D_r(f)}|\kappa|
+ =|B_\Lambda(r)|^{-1}\|\Pi_{E_r}f\Pi_{E_r}\|.
+\]
+For this fixed scalar test, vanishing of all first-order drifts is
+equivalent to full-block scalar decay. This is a reformulation of the
+missing estimate. For general phase-space $a$, eigenvalue drifts alone
+need not control the norm of the possibly nonnormal matrix
+\eqref{obs:ruelle-matrix}.
+
+\subsection{Second variation and pressure do not supply drift rigidity}
+\label{obs:ruelle-pressure}
+
+For a simple resonance, let $Q=I-\Pi_r$ and
+$S_r=Q(z_r-A_0)^{-1}Q$. Analytic perturbation gives
+\begin{equation}\label{obs:ruelle-second}
+ z_r''(0)=2\langle v,aS_r a u\rangle.
+\end{equation}
+The reduced resolvent is not a positive operator. Other first-band
+resonances contribute denominators $i(r-r')$, and the fixed separation
+between different bands does not bound these same-band denominators.
+Even in the model $A_0=-1/2+iH$, with $H$ selfadjoint and $a$ selfadjoint,
+the second derivative is
+\[
+ 2\sum_{r'\ne r}\frac{|a_{rr'}|^2}{i(r-r')},
+\]
+which is purely imaginary. It is not the positive classical variance.
+Small gaps can make higher derivatives and the useful perturbation
+radius nonuniform despite semisimplicity at every fixed frequency.
+
+The band bounds in \cite[Theorems~5.1 and 5.3]{FaureTsujii2013local} and \cite[Theorem~1.13]{FaureTsujii2025local}
+place the first band for $-X+\epsilon a$, $\epsilon>0$, between
+$-1/2+\epsilon\beta_{\min}(a)$ and
+$-1/2+\epsilon\beta_{\max}(a)$, up to asymptotically arbitrary
+enlargements. Here the extrema range over invariant probabilities.
+Concentration at $-1/2+\epsilon L(a)$ concerns a density-one family,
+not every resonance. For purely imaginary perturbations the unchanged
+effective damping line likewise does not control a real scalar
+expectation, which moves the resonance in its imaginary direction.
+
+The hyperbolic dispersion pressure is instead
+$\mathcal P(\epsilon a-\varphi^u/2)$. In curvature $-1$,
+$\varphi^u=1$ and, for $L(a)=0$,
+\[
+ \mathcal P(\epsilon a-1/2)
+ =1/2+\tfrac12\epsilon^2\operatorname{Var}_L(a)+O(\epsilon^3).
+\]
+The positive constant at zero is a fixed loss; it does not yield a
+quadratic bound about the first-band line $-1/2$.
+\cite[Theorem~15 and Section~3.3.1]{Nonnenmacher2011local} explicitly
+identifies the failure of the pressure criterion for small variations
+about constant damping. These estimates do not bound every first-order
+matrix \eqref{obs:ruelle-matrix}.
+
+\subsection{A weighted Walsh model with linear exceptional drift}
+\label{obs:weighted-walsh}
+
+\status{An exact finite-dimensional quantized-map model, not a smooth
+surface or a Laplace counterexample. The calculation illustrates a
+failure of an inference from classical averaged pressure.}
+
+Let
+\[
+ H=2^{-1/2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad
+ D_\epsilon=\operatorname{diag}(e^\epsilon,e^{-\epsilon}),\quad
+ A_\epsilon=HD_\epsilon,
+\]
+and on $(\C^2)^{\otimes k}$, $N=2^k$, define
+\[
+ M_{\epsilon,k}(v_1\otimes\cdots\otimes v_k)
+ =v_2\otimes\cdots\otimes v_k\otimes A_\epsilon v_1.
+\]
+Thus a fixed two-strip damping is applied before the Walsh propagation.
+Since $\det A_\epsilon=-1$ and
+$\operatorname{Tr}A_\epsilon=\sqrt2\sinh\epsilon$, its eigenvalues are
+\[
+ e^{s(\epsilon)},\quad -e^{-s(\epsilon)},\qquad
+ s(\epsilon)=\arsinh(\sinh\epsilon/\sqrt2)
+ =\epsilon/\sqrt2+O(\epsilon^3).
+\]
+Tensor powers of either eigenvector are exact eigenvectors of
+$M_{\epsilon,k}$ with those same eigenvalues for every $k$.
+The exceptional logarithmic moduli therefore move linearly.
+
+For the classical binary baker, take $a=1,-1$ on its two equal strips.
+Its independent digits give
+\[
+ \int\exp\left(2\epsilon\sum_{j=0}^{n-1}a\circ\kappa^j\right)\dd L
+ =(\cosh2\epsilon)^n.
+\]
+The corresponding half-pressure is
+$\tfrac12\log\cosh2\epsilon=\epsilon^2+O(\epsilon^4)$.
+Nevertheless the exact quantum trace agrees with this classical
+average throughout the available logarithmic interval:
+\begin{equation}\label{obs:walsh-trace}
+ \|M_{\epsilon,k}^{,n}\|_{\mathrm{HS}}^2
+ =N(\cosh2\epsilon)^n,\qquad 0\le n\le k.
+\end{equation}
+Indeed the first $n$ powers apply $A_\epsilon$ to $n$ distinct tensor
+factors, up to permutation. Extending the same bound to all $n$ would
+contradict the eigenvalue $e^{s(\epsilon)}$ once
+\[
+ n>\frac{\log N}{2s(\epsilon)-\log\cosh2\epsilon}
+ \sim\frac{\log N}{\sqrt2\epsilon}\qquad(\epsilon\downarrow0).
+\]
+Thus the missing time coefficient diverges as the perturbation tends
+to zero. Subtracting a constant from the potential makes every weight
+strictly damped without changing this conclusion about relative drift.
+Weighted Walsh tensor spectra are described in
+\cite{NonnenmacherSchenck2008local}; the displayed two-symbol calculation
+is elementary and retains its piecewise-map setting.
+
+\subsection{A shrinking perturbation radius defeats differentiation}
+\label{obs:shrinking-radius}
+
+Consider the affine family
+\[
+ A_\delta(\epsilon)=
+ i\begin{pmatrix}-\delta&0\\0&\delta\end{pmatrix}
+ +\epsilon\begin{pmatrix}1&1\\-1&-1\end{pmatrix},
+ \qquad\delta\downarrow0.
+\]
+At zero it is normal with two simple eigenvalues and the perturbation
+has norm two. Its eigenvalues satisfy
+\[
+ \lambda_\pm^2=-\delta^2-2i\delta\epsilon,
+ \qquad \operatorname{Re}\lambda_\pm'(0)=\pm1
+\]
+up to relabeling. For all real $\epsilon$,
+\[
+ |\operatorname{Re}\lambda_\pm|
+ \le\sqrt{\delta|\epsilon|}
+ \le C\epsilon^2+C'\delta^{2/3}.
+\]
+The first inequality follows from the real-part formula for a square
+root, and the second from Young's inequality. Hence even a quadratic
+spectral bound uniform in real $\epsilon$, with an additive error
+tending to zero, does not force its first derivatives to vanish.
+The nearest branch point is at $\epsilon=i\delta/2$.
+
+More precisely, if a branch has Taylor remainder at most
+$M_j\epsilon^2$ on $|\epsilon|\le\rho_j$, and its spectral estimate
+has error $\eta_j$, the two signs of $\epsilon$ give only
+\[
+ |\operatorname{Re}z_j'(0)|
+ \le(C+M_j)\epsilon+\eta_j/\epsilon,
+ \qquad0<\epsilon\le\rho_j.
+\]
+A useful scale must satisfy
+$\eta_j\ll\epsilon_j\ll(C+M_j)^{-1}$ and
+$\epsilon_j\le\rho_j$. Fixed-potential high-frequency asymptotics
+provide none of these comparisons. This matrix model is not a
+multiplication perturbation of a surface flow; it isolates the
+order-of-limits error that a geometric proof must separately remove.
+
+\subsection{Positive heat regularizations retain every invariant limit}
+\label{obs:heat-countermodel}
+
+Choose a smooth Riemannian metric on the three-dimensional manifold $Z$
+whose volume is $L$, and let $\Delta_Z\ge0$ be its Laplacian. For any
+invariant probability $\mu$, define
+\[
+ m_hL=e^{-h\Delta_Z}\mu,\qquad 0<h\le1.
+\]
+Then $m_h$ is a smooth strictly positive probability density, its base
+marginal is smooth, and for every smooth fixed test $a$,
+\begin{align}
+ |m_hL(a)-\mu(a)|&\le C h\|a\|_{C^2},\notag\\
+ |m_hL(Xa)|&\le C h\|a\|_{C^3},\label{obs:heat-weak-defect}\\
+ \|m_h\|_{C^k}&\le C_k h^{-(3+k)/2}.\notag
+\end{align}
+The first inequality follows from
+$e^{-h\Delta_Z}a-a=-\int_0^h e^{-s\Delta_Z}\Delta_Za\,ds$
+and the maximum principle. Apply it to $Xa$, using $\mu(Xa)=0$, for
+the second. The third is the standard compact-manifold heat-kernel
+derivative bound integrated against a probability. Thus positivity,
+polynomial smoothness bounds, and an $O(h)$ invariance defect on fixed
+tests are compatible with \emph{every} invariant limiting probability.
+There is no uniform $C^{1,\alpha}$ bound on the projected densities.
+
+The exact linear Ward models of Note~14 likewise differ from $\mu$ by
+$O(h)$ in a fixed finite distribution norm. Consequently they differ
+from these positive heat models by $O(h)$ in a possibly weaker such
+norm. This comparison supplies neither exact positivity of the Ward
+models nor eigenfunction realization. The angularly weighted $L^2$
+defect identity in Note~06 requires a much stronger norm than
+\eqref{obs:heat-weak-defect}.
+
+\section{Boundary representations and random-walk averaging}
+
+Boundary realizations of principal-series representations encode
+automorphic eigenfunctions by invariant distribution vectors. It is
+tempting to exploit a lattice random-walk gap. The following lemma
+isolates what such a gap would actually control.
+
+\begin{lemma}[Contraction and singular pairings]\label{obs:routes:lem:channel}
+Let \(\pi\) be a unitary representation of \(\Gamma\) on \(\mathcal H\)
+and let \(\mu\) be a finitely supported probability on \(\Gamma\).
+Suppose
+\[
+ \mathcal T(Q)=\sum_\gamma\mu(\gamma)\pi(\gamma)Q\pi(\gamma)^*,
+ \qquad
+ \|\mathcal T\|_{\mathcal S_2\to\mathcal S_2}\le\theta<1.
+\]
+Then \(\|\mathcal T^nQ\|_{\mathcal S_2}\le\theta^n\|Q\|_{\mathcal S_2}\).
+For positive trace-one \(Q\), its purity obeys
+\(\Tr((\mathcal T^nQ)^2)\le\theta^{2n}\Tr(Q^2)\).
+There is no nonzero bounded functional
+\(\Lambda\in\mathcal S_2^*\) satisfying \(\Lambda\mathcal T=\Lambda\).
+\end{lemma}
+\begin{proof}
+Iterate the norm bound. For the last assertion,
+\[
+ |\Lambda(Q)|=|\Lambda(\mathcal T^nQ)|
+ \le\|\Lambda\|\theta^n\|Q\|_{\mathcal S_2}\to0.
+\]
+\end{proof}
+
+Thus a nonzero invariant boundary functional must lie outside the
+bounded dual in which this contraction can be paired harmlessly.
+An invariant distribution vector or its tensor square cannot be
+substituted for \(\Lambda\in\mathcal S_2^*\). Even granting a gap uniform
+in spectral parameter, one still needs control of the singular pairing
+after regularization. The gap is an explicit hypothesis in the lemma;
+it is not asserted for every representation and averaging measure.
+
+\subsection{An exact smoothing inequality}
+
+Suppose \(R=\sum_\gamma\mu(\gamma)\pi(\gamma)\) has norm at most
+\(\theta<1\), while \(T\) is an invariant distribution vector and \(S\)
+maps the relevant distribution vectors into \(\mathcal H\). Since \(RT=T\),
+\[
+ (I-R)ST=\sum_\gamma\mu(\gamma)[S,\pi(\gamma)]T.
+\]
+Therefore
+\begin{equation}\label{obs:routes:eq:smoothing-gap}
+ (1-\theta)\|ST\|
+ \le\left\|\sum_\gamma\mu(\gamma)[S,\pi(\gamma)]T\right\|.
+\end{equation}
+A nonzero smoothed vector cannot have an invariance error negligible
+relative to its norm. Distributional invariance does not become
+approximate Hilbert-space invariance automatically.
+
+\section{An explicit failure of an aggregate large-deviation FUP}
+\label{obs:binary}
+
+\status{Derived counterexample to a proposed Fourier-norm estimate;
+not a counterexample to a porosity-based fractal uncertainty principle.}
+
+A proposed shortcut was to infer a power-saving Fourier uncertainty
+bound from the small total size of a symbolic large-deviation set.
+The following explicit construction shows why a condition on total
+digit counts is insufficient.
+
+Take \(N\in8\mathbb N\), \(h=2^{-N}\), and
+\(\varepsilon_N=N^{-1/4}\).  For a nondyadic \(x\in[0,1]\), let
+\(s_N(x)\) be the number of ones in its first \(N\) binary digits,
+and put
+\[
+ X_N=\left\{x\in[0,1]:
+ \left|\frac{s_N(x)}{N}-\frac38\right|\le\varepsilon_N\right\}.
+\]
+Let
+\[
+ (\mathcal F_hf)(\xi)
+ =(2\pi h)^{-1/2}\int_{\R}e^{-ix\xi/h}f(x)\,dx
+\]
+be the unitary semiclassical Fourier transform.  Write
+\(H_2(p)=-p\log_2p-(1-p)\log_2(1-p)\).
+
+\begin{proposition}[Small aggregate set, Fourier norm tending to one]
+The sets above satisfy
+\[
+ |X_N|=h^{\,1-H_2(3/8)+o(1)},
+ \qquad
+ \|1_{X_N}\mathcal F_h1_{X_N}\|_{L^2\to L^2}\longrightarrow1.
+\]
+\end{proposition}
+
+\begin{proof}
+The measure statement follows by counting length-\(N\) binary words
+with the allowed number of ones and using the binomial entropy
+asymptotic.  The window width tends to zero on the scale of digit
+frequency, so its entropy exponent tends to \(H_2(3/8)\).
+
+For the operator statement, use the normalized coherent state
+\[
+ f_h(x)=(\pi h)^{-1/4}
+ \exp\!\left(-\frac{(x-x_0)^2}{2h}\right)
+ \exp(i\xi_0x/h),
+ \qquad x_0=\xi_0=\frac1{15}.
+\]
+The binary expansion of \(1/15\) is the periodic sequence
+\(.0001\,0001\,0001\cdots\).  Its digit density is \(1/4\), not
+\(3/8\); that difference is essential to the construction.
+
+Choose a multiple of four \(m_N\) with
+\[
+ m_N=\frac N2-\log_2N+O(1).
+\]
+Let \(I_N\) be the binary cylinder determined by the first \(m_N\)
+digits of \(x_0\).  Its length is comparable to \(N\sqrt h\), and
+periodicity places \(x_0\) a fixed positive fraction of its length
+from both endpoints.  Therefore
+\[
+ \int_{\R\setminus I_N}|f_h(x)|^2\,dx\le C e^{-cN^2}.
+\]
+Within this cylinder the first \(m_N\) digits contain exactly
+\(m_N/4\) ones.  Under normalized Lebesgue measure on the cylinder,
+the remaining \(N-m_N\) digits are independent fair bits.  The
+expected total number of ones is consequently
+\[
+ \frac{m_N}{4}+\frac{N-m_N}{2}
+ =\frac{3N}{8}+O(\log N).
+\]
+The permitted deviation is \(N\varepsilon_N=N^{3/4}\).  A binomial
+large-deviation bound gives
+\[
+ \frac{|I_N\setminus X_N|}{|I_N|}
+ \le C e^{-c\sqrt N}.
+\]
+Since \(|f_h|^2\le C/\sqrt h\), this also gives the weighted estimate
+\[
+ \int_{I_N\setminus X_N}|f_h|^2\,dx
+ \le CN e^{-c\sqrt N}.
+\]
+Combining the last two bounds proves
+\(\|(1-1_{X_N})f_h\|_2\to0\).
+
+The modulus of \(\mathcal F_hf_h\) is the same Gaussian centered at
+\(\xi_0=x_0\), with width \(\sqrt h\).  The identical argument shows
+\(\|(1-1_{X_N})\mathcal F_hf_h\|_2\to0\).  Set
+\(g_h=1_{X_N}f_h/\|1_{X_N}f_h\|_2\).  Unitarity and the triangle
+inequality give
+\[
+ \|1_{X_N}\mathcal F_hg_h\|_2=1-o(1).
+\]
+The operator norm is at most one, proving the limit.
+\end{proof}
+
+The mechanism is that a coherent state probes only approximately half
+the available binary digits in either variable.  Its first half can
+have digit density \(1/4\), while the unresolved half has typical
+density \(1/2\); the aggregate density is then \(3/8\).  Almost all
+mass of the state lies in a set that is globally exponentially small.
+
+The scope of this counterexample must be kept narrow.  It refutes an
+operator-norm estimate based only on a total count or one aggregate
+Birkhoff statistic.  It does not refute a fractal uncertainty theorem
+whose hypotheses require porosity or holes at every relevant scale.
+Nor does it treat the stronger condition that the deviation persist
+on every overlapping symbolic window, or a dynamical stationarity
+condition tying those windows together.  Such stronger hypotheses
+would need their own proof and may block the coherent-state example.
+No implication from the construction to actual hyperbolic
+eigenfunctions is claimed.
+
+\section{Entropy and fractal uncertainty}
+
+Full support from the fractal uncertainty principle \cite{DJ2018}
+does not resolve the invariant-bias obstruction discussed above.
+
+The proposed strengthening uses orbit words typical for a hypothetical
+limit with deficient entropy. Such a measure may have full support, so
+a fixed open hole cannot encode the obstruction. The needed uncertainty
+estimate would concern dynamically chosen, possibly weighted families
+of words of logarithmic length.
+
+A prospective contradiction would construct quantum-history operators
+\(B_h\), at length \(n(h)\asymp|\log h|\), satisfying
+\[
+ \|B_h\phi_h-\phi_h\|_2=o(1),\qquad
+ \|B_h\|_{L^2\to L^2}=o(1).
+\]
+The first assertion is a quantum typicality statement; the second is
+an uncertainty estimate. Neither has been proved here for the required
+families.
+
+Weak convergence controls each fixed observable, not the increasing
+family of tests in \(n(h)\) histories. Even a classical union-bound
+model with per-time error \(\delta_h\) requires \(n(h)\delta_h\to0\),
+which qualitative weak convergence does not give. Quantum histories
+add noncommutativity. Independently, an entropy deficit is not
+automatically a porosity or regularity hypothesis sufficient for a
+fractal uncertainty estimate. Both gaps must be resolved.
+
+\section{A projective-geometric attempt}
+
+Let \(\nu\) now denote the locally finite lift to \(S\mathbb H^2\) of an
+invariant probability on \(SM\). Locally it is a measure
+\(\kappa\) on oriented geodesics times arclength along the geodesic.
+This suggests a Crofton construction. A bounded base marginal gives
+the following direct estimate.
+
+If \(\nu(\pi^{-1}B(x,r))\le Cr^2\) for small \(r\), every geodesic
+meeting \(B(x,r)\) spends at least \(cr\) units of time in \(B(x,2r)\).
+Consequently
+\begin{equation}\label{obs:routes:eq:crofton}
+ \kappa\{\gamma:\gamma\cap B(x,r)\ne\varnothing\}
+ \le (cr)^{-1}\nu(\pi^{-1}B(x,2r))\le C'r.
+\end{equation}
+The current mass of geodesics crossing a short segment \([x,y]\) is
+therefore \(O(d_g(x,y))\).
+
+This is a Lipschitz upper bound for a candidate Crofton pseudodistance.
+It does not give a differentiable Finsler norm, strict convexity, or a
+smooth contact form. Smooth projective rigidity theorems cannot be
+invoked on this basis alone. The exactly uniform-marginal case is now
+handled directly by the companion positivity proof. Estimate
+\eqref{obs:routes:eq:crofton} remains a separate bound under a weaker hypothesis.
+
+\section{Off-diagonal limits and finitely many frequencies}
+
+The vanishing-gap QUE case of the next argument appears in
+Zelditch \cite{Zelditch2004}. The proof also handles bounded nonzero
+gaps under weak mixing, and requires equidistribution of only one input.
+
+\begin{proposition}\label{obs:routes:prop:offdiag}
+Let the geodesic flow on a closed manifold be weakly mixing for \(L\).
+Suppose
+\[
+ P\phi_j=\rho_j\phi_j,\quad P\psi_j=\tau_j\psi_j,\quad
+ \|\phi_j\|_2=\|\psi_j\|_2=1,\quad
+ \langle\phi_j,\psi_j\rangle=0,
+\]
+where both frequencies tend to infinity and \(\phi_j\) equidistributes
+microlocally to \(L\). Then
+\[
+ \langle A\phi_j,\psi_j\rangle\to0,\qquad A\in\Psi^0_{\rm cl}(M).
+\]
+\end{proposition}
+\begin{proof}
+First suppose the gaps stay bounded and pass to a subsequence with
+\(\tau_j-\rho_j\to\delta\). Compact operators have vanishing matrix
+elements between these vectors, so a subsequential distributional limit
+depends only on the principal symbol:
+\(\ell(a)=\lim_j\langle\Op(a)\phi_j,\psi_j\rangle\).
+Cauchy--Schwarz and equidistribution give
+\[
+ |\ell(a)|^2\le
+ \lim_j\langle\Op(a)^*\Op(a)\phi_j,\phi_j\rangle
+ =\int|a|^2\dd L.
+\]
+Hence \(\ell(a)=\int af\dd L\) for an \(f\in L^2(L)\).
+Fixed-time Egorov and the eigenvalue equations give
+\[
+ \ell(a\circ a_t)=e^{it\delta}\ell(a),\qquad
+ f\circ a_{-t}=e^{it\delta}f.
+\]
+Weak mixing makes \(f=0\) if \(\delta\ne0\). If \(\delta=0\),
+ergodicity makes \(f\) constant, and orthogonality gives
+\(\ell(1)=0\), so again \(f=0\).
+
+If instead \(|\tau_j-\rho_j|\to\infty\), then
+\(\operatorname{ad}_P^N(A)\in\Psi^0_{\rm cl}(M)\) is bounded for
+each fixed \(N\), and
+\[
+ |\langle A\phi_j,\psi_j\rangle|
+ \le C_{A,N}|\tau_j-\rho_j|^{-N}\to0.
+\]
+Every subsequence has a further subsequence of one of these two
+types, proving the assertion.
+\end{proof}
+
+For gaps tending to zero, ergodicity suffices. The nonzero bounded-gap
+case uses weak mixing. Compact hyperbolic geodesic flows are mixing.
+
+\begin{corollary}\label{obs:routes:cor:boundedrank}
+Assume QUE and weak mixing. Suppose
+\[
+ u_j=\sum_{\ell=1}^{K}c_{j,\ell}\phi_{j,\ell}+o_{L^2}(1),
+ \qquad\|u_j\|_2=1,
+\]
+where \(K\) is fixed, the \(\phi_{j,\ell}\) are orthonormal eigenvectors,
+and every participating frequency tends to infinity. Then
+\(\langle Au_j,u_j\rangle\to L(\sigma_A)\) for every
+\(A\in\Psi^0_{\rm cl}(M)\).
+If a common semiclassical energy shell is desired, assume additionally
+that the ratios of the participating frequencies to one central
+frequency tend to \(1\).
+\end{corollary}
+\begin{proof}
+Expand the matrix element. QUE controls the diagonal entries,
+Proposition~\ref{obs:routes:prop:offdiag} controls the off-diagonal entries, and
+there are at most \(K^2\) terms. The coefficient squares sum to
+\(1+o(1)\), and the \(o_{L^2}(1)\) remainder contributes \(o(1)\).
+\end{proof}
+
+A scarred quasimode would contradict QUE if it used only a uniformly
+bounded number of frequencies. Logarithmic spectral width does not
+provide that rank bound. When rank grows, qualitative decay of each
+matrix element does not control the coherent sum. The compact
+perturbation construction in Proposition~\ref{obs:transport:prop:compact-scar} exploits this
+distinction; it does not produce scarred eigenvectors of \(\Delta\).
+
+\section{Atomic scaled laws compatible with local persistence}
+\label{obs:periodized-law}
+
+\status{Explicit positive matrix models. They are not geometric
+quantizations, and provide no Laplace eigenfunctions.}
+
+Note~19 proves that a fully scarred logarithmic packet which remains
+localized under an additional fixed logarithmic time margin cannot
+have a compactly supported or exponentially integrable limiting
+scaled spectral law. The same proof excludes norm approximation by
+a fixed number of distinct frequencies. The following construction
+shows why these conclusions do not exclude all atoms.
+
+Take nonzero $\chi\in C_c^\infty((-a,a))$, $c>0$, and a circle of
+length $L>2a+2c$. Write
+$\widehat\chi(\xi)=\int e^{-it\xi}\chi(t)\dd t$ and
+$\omega_n=2\pi n/L$. The probability
+\begin{equation}\label{obs:sampling-law}
+ \sigma_L=\frac1{L\|\chi\|_2^2}
+ \sum_{n\in\Z}|\widehat\chi(\omega_n)|^2\delta_{\omega_n}
+\end{equation}
+is purely atomic. Its characteristic function on $|\tau|\le2c$
+equals that of
+$|\widehat\chi(\xi)|^2\dd\xi/(2\pi\|\chi\|_2^2)$: both are the
+normalized autocorrelation of $\chi$, and no translated copy wraps
+around the circle in this interval. All polynomial moments agree as
+well, by Parseval applied to derivatives of the compactly supported
+function. In particular the law has moments of every order, despite
+its atoms. If $\int\chi\ne0$, the atom at zero is positive.
+
+On $\mathcal H=L^2(\R/L\Z)$ take $D=-i\partial_t$ and
+$P_T=R_T+D/T$, interpreted in a moving spectral window.
+The normalized initial vector is $\chi/\|\chi\|_2$, and its law for
+$T(P_T-R_T)$ is exactly \eqref{obs:sampling-law}.
+Let $I=[-a-c,a+c]$. Choose a smooth periodic $q$ with $0\le q\le1$,
+$q=1$ on $I$, and
+$\kappa=L^{-1}\int q\dd t\le1/2$, increasing $L$ if necessary.
+For a test observable $b$ on $S^*M$ define the positive unital map
+\begin{equation}\label{obs:circle-povm}
+ \mathcal M(b)=\nu_\gamma(b)M_q+L_M(b)(I-M_q),
+\end{equation}
+where $L_M$ denotes Liouville probability and $\nu_\gamma$ a periodic
+orbit probability (or its reversal-even version).
+Every Fourier basis vector has diagonal state
+$\kappa\nu_\gamma+(1-\kappa)L_M$, while $\chi$ and all of its
+translations by $|\tau|\le c$ have state exactly $\nu_\gamma$.
+Positivity holds for every matrix compression, and
+$\mathcal M(1)=I$ retains exact orthogonality. Since
+\[
+ \|e^{itP_T}M_qe^{-itP_T}-M_q\|
+ \le |t|\|q'\|_\infty/T,
+\]
+these properties also coexist with qualitative fixed-time invariance.
+The diagonal states pass the half-entropy ceiling. An infinite
+collection of exact frequencies, each with a partial scar, is therefore
+compatible with these local persistence and positivity constraints.
+
+The crucial limitation is that
+$\mathcal M(b_1)\mathcal M(b_2)$ need not equal
+$\mathcal M(b_1b_2)$. This is a positive operator-valued measure, a
+type of object allowed for limits of compressed observables, but no
+full semiclassical product calculus or surface realization is supplied.
+The failure of exponential density can be seen directly: Fourier
+series identify the closure of local translated copies of $\chi$
+with a subspace supported in $I$. An individual Fourier mode cannot
+belong to this subspace, so an atom indicator cannot be recovered by
+norm limits of those local translates.
+
+The spectral example can also be placed in one fixed abstract compact
+resolvent operator. Choose centers with $R_{k+1}\ge R_k^2$,
+$T_k=\log R_k$, truncate the circle block to $|n|\le\lfloor T_k^2\rfloor$,
+and use frequencies $R_k+\omega_n/T_k$. Add a simple background spectrum
+$\sqrt{j/C}$, choosing the centers to avoid coincidences. The number
+of added eigenvectors below $R$ is $O((\log R)^2)$, so
+\[
+ N(R)=CR^2+O((\log R)^2).
+\]
+Compress \eqref{obs:circle-povm} on each rare block and assign
+$L_M(b)$ to background vectors. The background gives density-one
+equidistribution of these diagonal states; the Fourier tails of
+$\chi$ make the truncated local packets converge to the preceding
+ones. Taking $q,\chi$ even and real permits the antiunitary
+$Jf(t)=\overline{f(-t)}$, which fixes each Fourier vector; use a
+reversal-even orbit measure for time-reversal compatibility.
+This supplies a fixed abstract operator with the indicated Weyl law,
+positivity and reversal properties, not a local differential operator.
+
+\section{Fixed-neck doublets and parameter variation}
+\label{obs:neck-doublets}
+
+\begin{proposition}[A splitting obstruction to one-sided localization]
+Fix a compact hyperbolic surface and a nonzero smooth phase-space
+observable $a$ in the region to be avoided. Let $u_\pm$ be orthonormal
+exact eigenfunctions with frequencies $r_\pm\sim R$ and let
+$v=(u_++u_-)/\sqrt2$. If $\|\Op_{1/R}(a)v\|\to0$ and
+$r_+-r_-=o(R)$, then
+\[
+ \liminf_{R\to\infty}(\log R)|r_+-r_-|>0.
+\]
+\end{proposition}
+\begin{proof}
+Use the midpoint frequency as the definition of $R$, which changes
+none of the assumptions. Then
+$\|(P-R)v\|=|r_+-r_-|/2$, and
+$\|(R^{-2}\Delta-1)v\|\le C|r_+-r_-|/R$.
+The observability estimate
+\cite[Theorem~2, equation~(1.2)]{DJ2018} gives
+\[
+ 1\le C_a\|\Op_{1/R}(a)v\|
+       +C_a(\log R)|r_+-r_-|.
+\]
+The first term tends to zero, proving the assertion.
+\end{proof}
+
+In particular, exponentially close doublets cannot produce
+asymptotic localization on one side of a fixed thin neck. The constants
+depend on the fixed surface and can deteriorate in a degenerating
+family. This does not exclude a partial periodic scar.
+Finite isometry groups likewise give only bounded dimensions for their
+irreducible representations; additional accidental multiplicity would
+need a separate mechanism. Mixing a bounded number of Liouville exact
+states cannot create a scar, by
+Proposition~\ref{obs:routes:prop:offdiag}.
+
+Hassell's parameter argument for partially rectangular domains uses
+bounded clusters in a fixed Laplace-energy window containing the
+bouncing-ball quasimodes \cite{Hassell2010}. A hyperbolic logarithmic
+packet instead has frequency width $1/\log R$, corresponding to
+Laplace-energy width $R/\log R$ and that many states on the Weyl scale.
+Varying a Teichm\"uller parameter does not by itself restore the bounded
+cluster argument. Note~19's distinct-frequency criterion supplies a
+different sufficient condition, but it asks for substantial average
+multiplicity in a fixed frequency window. No parameter construction
+producing that condition on one fixed surface has been obtained.
+Success at successively changing surfaces is not an exact sequence
+for their limiting surface without separate spectral stability and
+overlap estimates.
+
+\section{Finite scalar constraints versus a realizable eigenfunction}
+\label{obs:finite-models}
+
+\status{Limits of relaxations; the explicit shell construction is
+recorded in the companion tensor document.}
+
+Another line of exploration replaced the full triple-product tensor
+by a small list of scalar constraints: nonnegative squared
+coefficients, total mass, a few frequency moments, and a Gram
+positivity condition.  The two-shell model with relative squared
+frequencies \(1/2\) and \(7/2\), described in the companion document
+on finite certificates, can satisfy the displayed finite constraints
+while retaining a fixed low-mode bias.  It demonstrates insufficiency
+of that relaxation.
+
+It does not construct a nonnegative density on the surface, let alone
+the square of an exact eigenfunction.  In particular it need not
+satisfy the full multiplication table, all associativity relations,
+or the signed off-diagonal identities among different spectral rows.
+The distinction is useful: these omitted conditions are possible
+sources of the missing rigidity rather than harmless details.
+
+Likewise, the positive semidefinite matrix \(TT^{\mathsf T}\) built
+from rows of triple products need not reveal every bad row through
+an averaged bound.  Rare rows can remain aligned in a fixed direction
+while the average becomes small.  A rank or trace estimate on that
+matrix requires a quantitative relation to the individual diagonal
+period being excluded.
+
+The later \(L^4\) gap argument recorded in the companion document
+uses a more substantial positivity input: a pointwise positive
+semidefinite momentum tensor.  That information is not retained by
+arbitrary scalar shell masses.  Thus the failure of the earlier
+finite scalar model does not invalidate the later tensor inequality;
+it identifies why the latter has a stronger hypothesis.
+
+\section{Leading classical positivity and fixed Gram tests}
+\label{obs:classical-gram}
+
+There is also a simple classical obstruction to a leading-order algebraic
+shortcut. For any invariant probability $\mu$, the Hilbert space $L^2(\mu)$,
+the invariant vector $1$, multiplication operators $M_f$, and the Koopman
+group form a positive representation of the classical observable algebra.
+They satisfy multiplication associativity and flow covariance exactly.
+Analytic observables have uniform exponential Koopman spectral moments,
+as recorded in Note 02, for every such $\mu$.
+
+Strict positivity of every fixed Gram or moment matrix does not select
+$\ell$. A measure with a positive continuous spectral component and an
+additional atom at zero can have
+$\int|p(\omega)|^2\,d\sigma(\omega)>0$ for every nonzero polynomial $p$.
+More quantitatively, if $\mu\ge\alpha L$ with $\alpha>0$, and
+$a_1,\ldots,a_N$ are fixed functions linearly independent in $L^2(L)$,
+then their Gram matrices satisfy
+\[
+ G_\mu\ge\alpha G_L>0.
+\]
+For this fixed family, every Hermitian matrix
+$G_h=G_\mu+O(h)$ remains positive definite for small $h$. Thus an
+$O(h)$ correction cannot rule out such a measure by one fixed strictly
+positive principal Gram test. Exact symbolic relations must first be
+removed before asserting strict positivity.
+This observation concerns leading classical identities. It does not rule
+out a growing family of genuinely quantum positivity constraints with
+quantitative errors controlled as $h\to0$.
+
+\section{Explicit boundaries of the current progress}
+\label{obs:boundaries}
+
+The obstructions above retain a fixed scalar bias despite the stated
+classical, formal, or quasimode constraints. The remaining estimate must
+exclude that bias uniformly over every exact high-energy eigenspace;
+density-one quantum ergodicity does not do so.
+
+The route-by-route status register is maintained in
+\href{run:../../guides/09-research-program-and-dependency-map.tex}{Guide~09}.
+In particular, the logarithmic amplifier and global trilinear coefficient
+belong to
+\href{run:../representation-and-horocycles/03-representation-and-regularity.tex}{Note~03};
+the information lost at infinite magnetic ascension, the all-height
+approximation, and its remaining descent loss belong to
+\href{run:../representation-and-horocycles/04-magnetic-ascension.tex}{Note~04}.
+Their unresolved quantum estimates are not consequences of the
+countermodels in this note. Signed interactions between spectral rows,
+full quantum positivity, and exact spectral realization remain possible
+sources of the missing rigidity.
+
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

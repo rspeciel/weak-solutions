@@ -1,0 +1,564 @@
+% Created: 2026-12-16
+% Edited: none
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Collective deletions and strict Dirichlet P\'olya for eccentric square frames}
+\author{}\date{16 December 2026}
+\begin{document}
+\maketitle
+\noindent Return for \texttt{block-move-search-2026-11-28-01}.
+
+\begin{theorem}\label{main}
+Let $Q$ be an open square and $B$ a square of positive side length with
+$\overline B\subset Q$ and sides parallel to those of $Q$. For every
+$k\ge1$ the scalar Dirichlet eigenvalues on $\Omega=Q\setminus\overline B$ satisfy
+\[
+                   |\Omega|\lambda_k(\Omega)>4\pi k .
+\]
+No centering or relative size restriction is imposed.
+\end{theorem}
+
+This is a computer-assisted result. The proof below uses three short
+checks in the accompanying directory. Separate conforming searches in the
+second part of this report address more general masks. Those searches
+yield no continuum exclusion.
+
+\section{Complementary estimates for a square deletion}
+Fix $k$ and scale lengths by $\sqrt{4\pi k/|\Omega|}/\pi$.
+Write $R$ for the new outer side, $L$ for the inner side and $W=R-L$.
+Thus
+\begin{equation}\label{rank}
+   R^2-L^2=4k/\pi,\qquad
+   N:=N_{\Omega_{\rm scaled}}^{\le}(\pi^2)\quad\text{must be less than }k .
+\end{equation}
+All counts in the frame proof are inclusive with multiplicities. The
+opposite gaps are $a,b$ and $c,d$, with $a+b=c+d=W$. By reflection
+and exchange of coordinates assume $0<a\le c\le W/2$ and take the
+lower left corner of the hole at $(a,c)$ relative to that of the outer square.
+
+\paragraph{Filling.}
+For $t\ge0$ put
+\[
+ F(t)=\#\{(i,j)\in\mathbb N^2:i^2+j^2\le t^2\},
+ \qquad D(t)=\pi t^2/4-F(t),\qquad \mathbb N=\{1,2,\ldots\}.
+\]
+Dirichlet functions on the frame and in the hole extend by zero into
+the outer square with mutually orthogonal energy and mass. Thus
+$N\le F(R)-F(L)$, sufficient if $D(R)>D(L)$.
+
+\paragraph{Cuts.}
+Let $C_{ij}(u,v)$ count pairs
+\[
+ \left(\frac{2m+i}{2u}\right)^2+
+ \left(\frac{2n+j}{2v}\right)^2\le1,\qquad m,n\in\mathbb Z_{\ge0}.
+\]
+An index $0,1,2$ means respectively two Neumann ends, one of
+each, or two Dirichlet ends. Write
+\[
+ X(w)=C_{02}(L,w),\quad Y(w)=C_{21}(R,w),\quad
+ Z(u,v)=C_{11}(u,v).
+\]
+Each of the following is an upper bound on $N$:
+\begin{align}
+ X(a)+X(b)+Y(c)+Y(d),\qquad
+ X(c)+X(d)+Y(a)+Y(b),                         \label{slabs}\\
+ \sum_{w\in(a,b,c,d)}X(w)
+      +Z(a,c)+Z(a,d)+Z(b,c)+Z(b,d).           \label{eight}
+\end{align}
+The sum uses the four entries with repetition. For the first bound cut
+along the two horizontal lines containing the horizontal sides of the hole.
+The full-width bands have Dirichlet ends in the horizontal direction,
+and one physical Dirichlet edge and one relaxed Neumann edge in the
+vertical direction. Relax even the part of the latter edge on the hole.
+The two remaining strips have Dirichlet conditions across their widths
+and Neumann conditions at their ends. Interchange axes for the second
+bound. Cutting on all four lines gives four strips and four corners.
+Restriction preserves the summed energies and masses, so enlarging the
+form domain to the separated mixed problems gives the claimed inequalities.
+
+\paragraph{An estimate independent of the position.}
+If $W<1/2$, every summand of \eqref{eight} vanishes.
+Otherwise, the following test suffices:
+\begin{equation}\label{thin}
+ 2L\beta>4W+1,\qquad
+ \beta=\frac{19}{100}\quad\text{or, if } W\ge2,\quad
+ \beta=\frac12-\frac1{3\sqrt W}.
+\end{equation}
+To see this let
+\[
+ B(w)=\frac{\pi w}4-\sum_{j=1}^{\lfloor w\rfloor}\sqrt{1-(j/w)^2}.
+\]
+Then $B(w)\ge0$ by right sums and
+$X(w)\le\pi Lw/4-LB(w)+w$. For $w\ge1$ write $n=\lfloor w\rfloor$,
+$e=w-n$, $f(x)=\sqrt{1-(x/w)^2}$. Concavity bounds its integral on
+$[0,n]$ below by trapezoids. On $[n,w]$ use
+$f(x)\ge f(n)\sqrt{(w-x)/e}$ if $e>0$. Consequently,
+\[
+ B(w)\ge \frac12-\left(\frac12-\frac{2e}3\right)f(n)
+ \ge \frac12-\frac1{\sqrt{18w}} ,
+\]
+using $f(n)\le\sqrt{2e/w}$ and maximizing the positive loss at $e=1/4$.
+At least two of the four widths are at least $W/2$. Each has
+$B(w)\ge\beta$ as in \eqref{thin}, since $B(w)=\pi w/4$ for $w<1$.
+
+For a decreasing quarter-circle profile on $[0,v]$ extended by zero,
+the sum at half-integers is at most its integral plus $1/2$.
+Indeed the sum is bounded by the integral from zero to the last
+sample plus half its initial height, by using a half interval for
+the first sample and unit intervals for the others.
+Counting one coordinate by length plus $1/2$ now gives
+\[
+ Z(u,v)\le\pi uv/4+(u+v)/2+1/4 .
+\]
+The corner errors sum to $2W+1$, the strip errors to at most
+$2W-2L\beta$. This proves \eqref{thin}.
+
+In particular when $R\ge256$ and $L\ge6W$, either $W<8$ and the
+first choice of $\beta$ suffices whenever needed, or $W\ge8$ and
+$\beta>3/8$ suffices. For the remaining large frames it is enough to
+show $D(R)>D(L)$ for $L\le6R/7$.
+
+\section{Large frames}
+
+\paragraph{The analytic tail.}
+Let $G(t)$ be the count in the closed disk of radius $t$ on the whole
+integer lattice. For $t\ge100$ we use
+\begin{equation}\label{circle}
+ |G(t)-\pi t^2|\le(28/3)t^{2/3}.
+\end{equation}
+Here are details for the constant. The order-one Bessel function satisfies
+$|J_1(2\pi u)|\le(7/20)u^{-1/2}$ for $u>0$.
+For $z\in[0,2]$, putting $x=z/2$, the alternating series gives
+$0\le J_1(z)\le x-x^3/2+x^5/12\le3/5$. For the last bound use
+monotonicity up to $4/5$ and the tangent at $1$ thereafter.
+For $z\ge2$ put $v=\sqrt z J_1(z)$, $q=1-3/(4z^2)$.
+Then $v''=-qv$ and $(v^2+v'^2/q)'=-q'v'^2/q^2\le0$.
+At $2$ we have $1/2\le J_1(2)\le7/12$, $2/9\le J_0(2)\le1/4$
+by the series and $v'(2)=\sqrt2(J_0(2)-J_1(2)/4)$.
+Hence $v^2+v'^2/q$ there is at most
+$2(7/12)^2+2(1/8)^2(16/13)<(7/20)^2\,2\pi$.
+The small-$z$ bound also gives $zJ_1(z)^2\le18/25<(7/20)^2\,2\pi$.
+
+Take $\delta=t^{-1/3}/2$. Majorize and minorize the disk indicator by
+the indicators at radii $s=t\pm\delta$ convolved with uniform probability
+on the disk of radius $\delta$. With Fourier character $e^{-2\pi i x\cdot\xi}$
+the disk of radius $s$ has transform $sJ_1(2\pi s|\xi|)/|\xi|$
+off zero, by polar integration. Thus at $r=|\xi|>0$ the convolved transform
+is bounded in absolute value by
+\[
+ \frac7{20}\sqrt{s}\,r^{-3/2}\min\{1,(4\delta r)^{-3/2}\}.
+\]
+The bound uses $7/(20\pi)<1/8$ for the probability factor.
+Sum over the $8m$ frequencies of maximum norm $m$ and use
+\[
+ \sum_{m\ge1}m^{-1/2}\min\{1,(4\delta m)^{-3/2}\}
+ \le \int_0^\infty x^{-1/2}\min\{1,(4\delta x)^{-3/2}\}\,dx
+ =\frac{3}{2\sqrt{\delta}} .
+\]
+The periodizations are continuous with absolutely summable Fourier
+coefficients, so evaluation at zero is justified. The discrepancy is at most
+\[
+ 2\pi t\delta+\pi\delta^2+\frac{21}5\sqrt{(t+\delta)/\delta}
+ < (28/3)t^{2/3}
+\]
+for $t\ge100$, proving \eqref{circle}.
+
+Since $4F(t)=G(t)-4\lfloor t\rfloor-1$, for $R\ge32768$ and
+$100\le L\le6R/7$ we have
+\[
+ D(R)-D(L)\ge R/7-1-\frac73(1+11/12)R^{2/3}>0,
+\]
+using $(6/7)^{2/3}<11/12$ and $R^{1/3}\ge32$.
+For $L<100$, $D(L)<2500\pi$ suffices by the same lower bound on $D(R)$.
+
+\paragraph{The intervening radii.}
+Put $P=3141592653$, $H=10^9$. The rational bounds $P/H<\pi<(P+1)/H$
+are verified below. In \texttt{medium.cpp} the squared radii
+$256^2\le n<32768^2$ are checked consecutively. If $n=\lfloor R^2\rfloor$
+and $L\le6R/7$, then with $m=\lceil L^2\rceil$,
+\[
+ 4H(D(R)-D(L))\ \ge\ Pn-4H F(\sqrt n)-
+ \max_{0\le j\le \lceil36(n+1)/49\rceil}
+ \big\{(P+1)j-4H\#\{u,v\in\mathbb N:u^2+v^2<j\}\big\}.
+\]
+The right side has minimum $1693253243$ at $n=79789$.
+The strict integer count in the maximum is essential. The code enumerates
+$1\le u\le v$ in consecutive blocks of $2^{18}$ squared radii, counting
+off-diagonal pairs twice. A shell has at most $32768$ ordered pairs by
+fixing its first coordinate. Its multiplicity fits in 16 unsigned bits,
+and all products here are smaller than $4\cdot10^{18}$ in signed 64-bit
+arithmetic. Integer square roots are corrected in both directions by
+exact comparisons. This finishes the proof for $R\ge256$.
+
+\section{A finite cover for smaller frames}
+
+\paragraph{Four low-mode tests.}
+Rescale temporarily to a unit outer square. Suppose the closed hole contains
+$[x/100,y/100]^2=:U_0$ and $R^2\le e/100=:E_0$.
+The comparison energy is now $\pi^2 R^2$. On the unit square take the
+orthonormal Dirichlet modes $2\sin(m\pi x_1)\sin(n\pi x_2)$ with
+$\Lambda=m^2+n^2<T$, writing $\Lambda$ also for their diagonal matrix.
+Let $G_0$ be their mass Gram matrix on $U_0$. Form
+\[
+ A=\Lambda-E_0 I+(T-E_0)G_0.
+\]
+For a frame function extended by zero, write $f+g$ for its orthogonal
+decomposition into these modes and the rest. Then $g=-f$ on $U_0$ and
+the energy divided by $\pi^2$ minus $E_0$ times the mass is at least
+the quadratic form of $A$ on the coefficients of $f$. Since $T>E_0$,
+projection onto the low modes is injective on any nonpositive subspace.
+Thus $N\le n_{\le0}(A)$.
+
+The following table gives a certified upper bound on this index:
+\[
+\begin{array}{c|rr|rr|rr}
+ k&x&y&e&T&\dim A& n_{\le0}(A)\ \text{at most}\\\hline
+ 3&5&48&585&8&3&2\\
+ 5&2&64&1140&15&8&4\\
+ 12&2&48&2030&24&13&11\\
+ 12&27&73&2030&30&19&9
+\end{array}
+\]
+In \texttt{exceptions.py}, Machin's formula
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ with consecutive alternating
+partial sums gives the bounds on $\pi$. Product-to-sum reduces each
+one-dimensional integral to differences of cosine integrals. For
+$\sin(\pi r)$ reduce $r$ modulo two to $[-1,1]$ and use the Taylor
+polynomial through degree $31$ at the lower enclosure of $\pi$ times
+$r$. The error is bounded by the absolute argument to power $32$
+divided by $32!$, plus the width of the enclosure of $\pi$.
+Rational interval products give the entries of $10^9 A$. Rounding
+the lower endpoints down produces a symmetric integer matrix with
+entry errors strictly below two. Subtracting twice the matrix order
+on its diagonal therefore gives a lower bound in quadratic form.
+Fraction-free elimination checks all leading determinants are nonzero
+and counts consecutive sign changes starting from $1$. This gives
+the last column, including the possibility of a zero eigenvalue of $A$.
+
+\paragraph{Enumeration of the parameter intervals.}
+The check \texttt{frames.cpp} uses $Q_0=10^5$ units per length.
+Let $s_0=0$, followed by the distinct positive sums of two positive
+squares up to $256^2$, with final sentinel $256^2+1$.
+Set $F_i=F(\sqrt{s_i})$ before the sentinel. For
+$R^2\in[s_i,s_{i+1})$, $L^2\in[s_j,s_{j+1})$ only $j<i$ and
+$1\le k\le F_i-F_j$ can survive filling. For each such $k$, let $d_0,d_1$
+be the lower and upper integers from rounding $4k Q_0^2 H/(P+1)$ down
+and $4k Q_0^2 H/P$ up. By \eqref{rank}, $Q_0^2L^2$ lies in
+\[
+ [Q_0^2s_j,Q_0^2s_{j+1}]\cap
+ [Q_0^2s_i-d_1,Q_0^2s_{i+1}-d_0] .
+\]
+Scan $k$ in descending order, stopping once $Q_0^2s_i-d_1>Q_0^2s_{j+1}$.
+Other empty intersections are skipped individually.
+
+Round the square roots outward. On each resulting interval the bounds
+on $R$ use the increasing function $\sqrt{L^2+4k/\pi}$, and those on
+$W$ use the decreasing function $\sqrt{L^2+4k/\pi}-L$, with the same
+outward rounding. Test $W<1/2$ or \eqref{thin} with the lower bound
+on $L$, upper bound on $W$ on the right, and lower bound on $W$
+in the second choice of $\beta$. For the latter choice, in unscaled
+lengths, exactly test $z=L_{\min}-(4W_{\max}+1)>0$ and
+$9 W_{\min} z^2>4L_{\min}^2$.
+
+For remaining cases, start with $0\le a\le c\le W_{\max}/2$ rounded
+outward. On boxes in $(L,a,c)$ bound all the lengths above, using
+$b\le W_{\max}-a_{\min}$ and $d\le W_{\max}-c_{\min}$.
+Evaluate \eqref{slabs} and \eqref{eight} there by monotonicity.
+For a box surviving these tests, try the low-mode table, checking
+$c_{\max}\le x R_{\min}/100$ and $a_{\min}+L_{\min}\ge yR_{\max}/100$
+as well as $100R_{\max}^2\le e$. Otherwise bisect a longest coordinate
+interval at an integer point into two closed subintervals, intersecting
+again with the order and width restrictions. Unresolved boxes at depth
+27 or without an interior integer splitting point would fail the check.
+
+A rectangle count with sides $X/Q_0,Y/Q_0$ uses rows with
+$jQ_0\le2Y$ and the prescribed parity and starting value.
+The final horizontal numerator in the doubled coordinates is bounded
+by the largest integer $r\ge0$ with
+\[
+ r^2 Q_0^2Y^2\le X^2(4Y^2-j^2Q_0^2).
+\]
+Approximate square roots only seed the search for this integer and the
+other integer roots. The inequalities are checked in both directions.
+Lengths in grid units are below $26\cdot10^6$ and the products here
+are below $2\cdot10^{30}$ in signed 128-bit arithmetic.
+The scan covers $26\,738\,067$ nonempty interval tests, of which
+$26\,726\,532$ pass before subdivision. The remaining $11\,535$
+give $354\,413$ recursion calls. The four rows of the low-mode table
+are used $11,2,1,2$ times, respectively. No box remains.
+This proves Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{Literature check.}
+Jiang and Lin,
+\href{https://arxiv.org/pdf/2507.04307}{\emph{P\'olya's conjecture up to
+$\epsilon$-loss and quantitative estimates for the remainder of Weyl's law}},
+Definition~1.14 and Theorem~1.15, treat strip tiles with an admissible
+collection of removed squares in dimension two. For our single removal
+their side-length condition is $R\ge2\sqrt2\pi L$.
+Liu and Zhang, \href{https://arxiv.org/pdf/2611.19186}{\emph{P\'olya
+inequalities on thin planar networks}}, Theorem~1.3 and Section~9,
+use mixed bracketing on rectangular frames of constant width $h$.
+For a square hole of side $L$ the displayed Dirichlet criterion is
+$2L/h\ge18+6\sqrt2$. Here the widths may all be different. The
+two comparisons above are motivated by these arguments. The proof
+uses neither paper as a spectral input. This search does not establish
+priority for the statement.
+
+\section{Collective moves on the triangular grid}
+
+We next look for a counterexample. Here $\nu_T$ counts Ritz values
+\emph{strictly below} $T$. For a finite nonempty mask $J\subset\mathbb Z^2$
+use the unit-mesh continuous affine hats with the southwest--northeast
+diagonal. Write
+\[
+ \tau(x,y,i)=\{(x,y),(x+1-i,y+i),(x+1,y+1)\},\qquad i=0,1.
+\]
+The polygon is the interior of the union of all closed triangles meeting
+$J$ at a vertex. Its area $A$ is half the number of distinct incident
+triangles including those outside the initial box. Truncating each
+hat $\phi$ to $(\phi-\epsilon)_+$ gives compact support in this polygon
+and convergence in $H^1$, proving conformity even at point contacts.
+Summing the local affine gradients and barycentric products gives
+\[
+\begin{array}{c|rrr}
+ &0&\pm e_1,\pm e_2 & \pm(e_1+e_2)\\ \hline
+ K&4&-1&0\\
+ 12M&6&1&1
+\end{array}
+\]
+with every other entry zero, including after restriction to $J$.
+The scores are $4\pi\nu_T/(TA)$ at fixed $T$ and
+$r(J)=\max_j4\pi j/(A\rho_j)$ at the Ritz levels $\rho_j$. A score
+strictly above one would prove a violation by min--max. At each rank we use the reciprocal of the normalization in Note~10, with the Ritz value in place of the exact eigenvalue.
+
+\paragraph{Exact tests.}
+In \texttt{affine.py}, for $T=p/q$ we compute the negative inertia of
+$12q K-p(12M)$ by fraction-free symmetric elimination as above. For
+$J=\{0,\dots,5\}^2$ delete $\tau(1,1,0)$ and its half-turn image
+about $(5/2,5/2)$. For the original, either single and both deletions
+the triangle counts are $(96,95,95,94)$. The strict indices at $1/2$
+are $(1,0,0,0)$ and at $7/10$ are $(1,1,1,0)$.
+
+On $J=\{0,\dots,7\}^2$ take all $50$ triangles with $1\le x,y\le5$.
+For each of the $1225$ unordered distinct pairs the loss of the union
+minus the sum of the two individual losses takes both signs. At $27/100$
+the host has one state and every single deletion loses it. Conversely
+for each triangle $S$ the script chooses a rational $t_S$ on the
+$10^{-6}$ grid just above the estimated first eigenvalue after deletion.
+The proof uses the integer checks
+\[
+ \min t_S>27/100,\quad \nu_{\max t_S}(J)=1,\quad
+ \nu_{t_S}(J\setminus S)=1,\quad
+ \nu_{\max(t_S,t_U)}(J\setminus(S\cup U))=0
+ \quad(S\ne U).
+\]
+Monotonicity gives the four indices $(1,1,1,0)$ at each pair threshold.
+This argument also covers overlapping pairs, where area savings can
+interact.
+
+For comparison, the following selected pairs all give the triangle
+counts $(160,159,159,158)$ and the indicated exact four indices.
+The first two have minimum squared vertex distance below four, the
+last two at least four. Each triple gives the arguments of $\tau$.
+\[
+\begin{array}{cc|c|c}
+ S&U&T&(\nu_0,\nu_S,\nu_U,\nu_{S\cup U})\\ \hline
+ (2,2,0)&(4,4,1)&497/625&(3,2,2,2)\\
+ (1,3,0)&(1,5,1)&17389/10000&(6,6,6,5)\\
+ (1,2,1)&(5,4,0)&3163/4000&(3,2,2,2)\\
+ (1,3,0)&(5,1,0)&3559/2000&(6,6,6,5)
+\end{array}
+\]
+For an exchange start with the mask missing $(1,1,0)$ and $(5,5,1)$.
+Delete $(3,3,0)$, then reinsert $(1,1,0)$. At $T=3/5$ the count
+moves $1,0,1$ and the triangle count $158,157,158$. Inserting
+$(-1,2,1)$ instead leaves zero states and costs $162$ triangles in total.
+
+\paragraph{Optimizing over all ranks, floating point.}
+The first exchange preserves the fixed-threshold score and improves $r$
+from $0.5724235720$ to $0.5749925648$, both at rank $15$.
+Over the pair masks the largest observed $r$ was $0.6462355718$
+at rank $3$ for the two orientations based at $(3,3)$.
+For disjoint pairs with squared distance below four the best was
+$0.6057745530$ at rank $8$, and for the separated pairs $0.6077322761$
+at rank $8$. The intact host has $r=0.7137880016$ at rank $3$.
+
+The seeded continuation \texttt{moves.py} uses seed $20261216$.
+Starting from the $14$ by $14$ box, a digital disk, the box with
+two or four initial triangle deletions, and two separate $8$ by $8$
+boxes, it takes twenty rounds of fourteen proposals per start.
+A cluster is grown by up to eight successive edge-adjacent triangle
+additions. The proposals remove, insert or exchange clusters without
+an outer box constraint. Each round accepts the best improvement
+exceeding $10^{-10}$ while retaining at least the starting number of
+holes. All proposals are scored before this constraint. Hole counts
+use connected components of the closed missing triangles including
+vertex contacts, with one exterior component subtracted. Indeed these
+triangles make up the complement, and a one-cell collar connects the
+outer component around the bounding box.
+
+The $1365$ distinct masks included $701,147,211,88,194,24$ with
+$0,1,2,3,4,5$ holes respectively. Every mask was fully reassembled.
+The maximizing ranks ranged from $3$ to $32$. Here are the best
+observations subject to the indicated minimum number of holes.
+\[
+\begin{array}{r|rrrc}
+\text{minimum}& |J|&2A&j&r\\\hline
+0&151&350&3&0.7561264242\\
+1&195&452&19&0.7208904598\\
+2&185&438&20&0.7047772655\\
+4&185&445&26&0.6712885642
+\end{array}
+\]
+The receipt gives their vertices as differences from the initial box.
+The eigensolves use the Cholesky factor of the consistent mass. The
+first maximizing rank wins ties, and the local search compares scores
+rounded to ten decimal places.
+
+\section{Many simultaneous holes at nearly multiple levels}
+
+To reduce dispersion at high rank, we also used continuous tensor
+elements of degree $p$ in each variable on unit squares, with all
+$(p+1)^2$ equispaced local Lagrange nodes. A hole is a union of
+closed cells. The retained nodal space sets all nodes on the outer
+boundary and all nodes of the removed cells to zero. Each remaining
+cell has an interior node for $p\ge2$, so the full support area is
+the number of remaining cells. The code \texttt{tensor.py} integrates
+one-dimensional local mass and stiffness exactly as rational
+polynomials before conversion to floating point. The square matrices
+are $K_1\otimes M_1+M_1\otimes K_1$ and $M_1\otimes M_1$.
+This changes the trial space for the large experiments.
+
+\paragraph{Accounting for interior and boundary losses.}
+Set $H=K-TM$ on the full host, assume $H$ invertible, and let $B$
+index just the nodes on the hole boundaries. Write $U$ for the
+coordinate inclusion of $B$, $G=U^\top H^{-1}U$.
+For strictly interior separated holes one has
+\[
+ \nu_T(\mathrm{retained})=\nu_T(\mathrm{host})
+       -\sum_i\nu_T(\mathrm{hole}_i)-n_{\le0}(G).
+\]
+Indeed, eliminating $H$ in the symmetric block matrix with first row
+$(H,U)$ and second row $(U^\top,0)$ gives negative index
+$n_-(H)+n_+(G)$. Eliminating instead the coordinates in $B$ and the
+multipliers gives $|B|+n_-(H_{B^cB^c})$, since the block on those
+coordinates is congruent to the off-diagonal identity pair and its
+inverse has zero upper-left block. With $B$ set to zero, the interiors
+of the holes and the retained space decouple. This proves the formula
+including the singular compressed case.
+
+For one-dimensional mass-orthonormal eigenvectors $u_j$ with
+eigenvalues $\mu_j$, each Green entry on the boundary is
+\[
+ G_{(x,y),(z,w)}=\sum_{i,j}
+ \frac{u_i(x)u_i(z)u_j(y)u_j(w)}{\mu_i+\mu_j-T}.
+\]
+All terms are used. On an eight-cell square with $p=3$ and $T=49/10$
+all seven nonempty subsets of the three deletion blocks specified in
+the script agreed with direct complete-pencil counts. The larger
+experiments use the formula in floating point. A near-zero compressed
+eigenvalue of absolute value at most $10^{-10}$ triggers a failure.
+
+\paragraph{Results at fixed energy.}
+Take $p=4$. On the $40$-cell square the eight ordered positive
+representations of $1105$ as a sum of two squares correspond to Ritz
+energies in $(6.81622,6.81665)$. On the $112$-cell square the twelve
+representations of $5525$ give energies in $(4.34706,4.34712)$.
+The host dimensions are $159^2$ and $447^2$, respectively.
+Choose a common hole side $h$ for each row below. Lower left corners
+are the Cartesian square of the three-point set
+$\{a,\lfloor(n-h)/2\rfloor,n-h-a\}$ in an $n$-cell square.
+For each small $h$ compute all $511$ nonempty subsets. For the
+doubled $h$, check every singleton and every larger subset whose
+host count minus the interior losses still exceeds the remaining
+area budget. The omitted subsets fail even before the boundary
+loss at the computed counts. No numerical test here is an exclusion
+certificate.
+
+\[
+\begin{array}{rcrr|rrcr}
+ n&T&h&a&\nu_T(\mathrm{host})&\#\mathrm{tested}
+    & \text{largest tested }4\pi\nu_T/(TA)&\nu_T\text{ there}\\\hline
+ 40&341/50&3&8&839&511&0.9600853444&829\\
+ 40&341/50&6&5&839&265&0.9566317041&812\\
+ 112&87/20&6&22&4276&511&0.9831875821&4257\\
+ 112&87/20&12&14&4276&19&0.9817331437&4214
+\end{array}
+\]
+Ties within $10^{-10}$ favor the first subset in increasing cardinality
+and lexicographic order. For multiple holes the joint loss minus the sum
+of individual losses ranged over $[-27,-2]$, $[-20,-8]$, $[-22,0]$,
+$[-37,-33]$ in the four rows.
+
+In the doubled-side rows, among subsets passing the interior count
+test, the best scores were $0.9277761131$ and $0.9646308322$.
+The first removes the four corner blocks and the central block.
+It saves area $180$ and loses $65$ interior and $59$ boundary states,
+leaving $715$. The second omits only the top-right block. It saves area
+$1152$ but loses $328$ interior and $144$ boundary states, leaving
+$3804$. The collective reduction in loss therefore did not pay for
+the boundary and the host deficit. These higher-order tests sample
+two thresholds only. They do not optimize over all ranks of the
+large masks.
+
+\section{Reproduction}
+From the project root with Python 3.12, NumPy 2.3.5 for the searches,
+and a C++17 compiler supporting 128-bit integers, run
+\begin{verbatim}
+D=research/counterexample-searches/2026-12-16-collective-masks
+PYTHONDONTWRITEBYTECODE=1 python3 -B "$D/verify.py" --all
+\end{verbatim}
+Omitting \texttt{--all} checks the square-frame theorem alone and
+requires no NumPy. The wrapper builds into a temporary directory.
+The saved \texttt{receipt.json} distinguishes the program outputs.
+The affine benchmarks choose rational thresholds using estimates,
+then verify the stated inertia signs in integer arithmetic.
+The stochastic and high-order search scores are diagnostic.
+
+\section*{Status and open questions}
+\begin{description}
+\item[Question.] Seek a finite positive conforming score
+for scalar planar Dirichlet P\'olya. Theorem~\ref{main} excludes one
+entire class of deletions at every rank.
+\item[Status.] Computer-assisted proof for a square with an arbitrarily
+translated interior parallel square removed. General conjecture open.
+\item[Hypotheses.]
+Inclusive continuum counts for the frame proof, strict trial counts
+for the search. All thresholds positive and multiplicities retained.
+\item[Inputs.]
+Route 3, \texttt{block-move-search-2026-11-28-01}, its affine
+support calculation and finite-mask reduction, Note~10, the strategy
+and corresponding failure entries. The other two routes concern
+a lifted scattering phase and square resolvent inertia. Neither
+estimate is imported. The literature comparison is above.
+\item[Conclusion.]
+Theorem~\ref{main} and both signs of collective loss for every tested
+interior triangle pair. A counterexample would still require a
+certified positive score.
+\item[Obstructions.]
+Some multiple deletions lose fewer states than the sum of single
+losses. In the tested high-rank configurations the interface cost
+and host deficit consumed this saving. This is a diagnostic observation.
+\item[Code and data.] This run and the same-named directory
+of scripts and receipt.
+\item[Numerical evidence.]
+All masks are specified by the scripts. No positive candidate
+or universal mask bound arose from the searches.
+\item[Checks and limitations.]
+Exact integer and rational frame checks, exact affine interaction
+tests, full-rank floating affine searches and fixed-threshold tensor
+computations. An independent fresh-context review of the square-frame
+statement, proof and three checkers reported no gap. The scope of this
+review excludes the later mask search diagnostics. No formal verification.
+\item[Next step.]
+For two square deletions, find a uniform lower bound on the lost
+interface index in the regime $D(L_1)+D(L_2)>D(R)$, or search that
+regime with the joint compression at several thresholds straddling
+the cluster.
+\end{description}
+\end{document}

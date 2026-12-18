@@ -1,0 +1,255 @@
+% Created: 2026-09-08
+% Edited: 2026-11-19, 2026-12-15, 2026-12-16
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={A registered search for a Dirichlet Polya counterexample},
+  pdfauthor={},
+  pdfsubject={Computational and rigorous search protocol for the planar Dirichlet Polya conjecture}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.15}
+
+\newtheorem{principle}{Protocol principle}
+\newtheorem{warning}{Warning}
+\newtheorem{target}{Research target}
+
+\definecolor{provedgreen}{RGB}{0,110,70}
+\definecolor{conditionalorange}{RGB}{180,95,0}
+\definecolor{opengray}{RGB}{90,90,90}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{preprintblue}{RGB}{35,75,155}
+
+\newcommand{\Proved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\Heuristic}{\textcolor{opengray}{\textsc{Heuristic}}}
+\newcommand{\Conditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\Gap}{\textcolor{gapred}{\textsc{Gap}}}
+\newcommand{\Preprint}{\textcolor{preprintblue}{\textsc{Preprint}}}
+\newcommand{\Registered}{\textcolor{conditionalorange}{\textsc{Registered protocol}}}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\R}{\mathbb R}
+
+\title{Note 10. A finite certificate for a Dirichlet counterexample}
+\author{}\date{Search proposed 31 July 2026}
+\begin{document}
+\maketitle
+For $r_k=\Area\lambda_k/(4\pi k)$ only $r_k<1$ violates weak P\'olya.
+A violation at $E=\lambda_k$ persists in one component by additivity
+of area and inclusive counts. Only finitely many components contribute
+by Faber--Krahn. The first two ranks are strict by Faber--Krahn and
+Krahn--Szeg\H{o}.
+
+The unexecuted plan covered ranks $3$--$200$, with calibration through
+$50$ \cite{Thakur}. Controls include tilers, disks, sectors and round
+annuli \cite{Polya1961,FLPSballs,FLPSannuli}. A favorable two-term law
+under Ivrii's hypotheses \cite{Ivrii} gives no uniform rank cutoff over
+degenerating families. The useful search variables are topology,
+support functions and near-degenerate clusters
+\cite{Oudet,AntunesFreitas,AntunesBogosel}. A small circular hole of radius
+$\varepsilon$ at a zero of order $m\ge2$ of a simple eigenfunction
+costs $O(\varepsilon^{2m})$ in energy \cite{AFHL} and saves
+$\pi\varepsilon^2$ in area. Local improvement need not last to the
+threshold. Track all crossing branches and use the corrected multiple
+eigenvalue formulas \cite{ALMCorrigendum}. Compare independent meshes
+and guarded spectra \cite{BetckeTrefethen}. Failure to find a surplus
+has no continuum exclusion power. See Notes 28--29 for actual searches.
+
+\section{Exact certification of a counterexample}
+\label{sec:certificate}
+
+The Dirichlet variational direction makes a counterexample substantially easier to
+certify than a positive P\'olya inequality.  A full two-sided enclosure of
+\(\lambda_k\) is unnecessary.
+
+Let \(P\) be one exact rational polygon, possibly with rational polygonal holes, and
+let \(A=|P|\) be its exact area.  On an exact rational conforming triangulation choose
+\(k\) rational continuous piecewise-affine functions
+\(q_1,\ldots,q_k\in H_0^1(P)\).  Define
+\begin{equation}
+  (K_Q)_{ij}=\int_P\nabla q_i\cdot\nabla q_j,
+  \qquad
+  (M_Q)_{ij}=\int_Pq_iq_j.
+  \label{eq:projected-matrices}
+\end{equation}
+Choose a rational number \(\pi_-<\pi\), and set
+\begin{equation}
+  \sigma=\frac{4k\pi_-}{A},
+  \qquad
+  C=\sigma M_Q-K_Q.
+  \label{eq:certificate-matrix}
+\end{equation}
+
+\begin{principle}[Exact conforming certificate]
+If \(C\) is positive definite, then the \(q_i\) are linearly independent and every
+nonzero \(q\in\operatorname{span}\{q_1,\ldots,q_k\}\) has Rayleigh quotient less
+than \(\sigma\).  The min--max principle therefore gives
+\[
+  \lambda_k(P)<\sigma<\frac{4\pi k}{A}.
+\]
+Thus \(P\) is a strict Dirichlet P\'olya counterexample.
+\end{principle}
+
+Conforming spectral approximation and the min--max direction are standard; see
+Boffi \cite{Boffi}.  This certificate does not require a lower eigenvalue bound,
+corner-regularity constants, separation from \(\lambda_{k+1}\), or identification of
+the numerical Ritz vectors with a particular continuous eigenbasis.  Its only index
+input is the exact dimension \(k\) of the trial space.
+
+\subsection{Certificate bundle}
+
+After multiplying by common denominators, store integer geometry and integer trial
+vectors wherever possible.  The bundle contains:
+\begin{enumerate}
+  \item integer vertices for every polygon boundary component and for the oriented
+        conforming triangulation;
+  \item the exact shoelace area \(A\), triangle incidence data, and boundary tags;
+  \item an integer nodal-value matrix \(Q\) with \(k\) columns, obtained by sufficiently
+        fine dyadic quantization of a numerical Ritz subspace;
+  \item finite rational Machin-series data proving
+        \(\pi_-<\pi<\pi_+\), with the induced threshold uncertainty
+        \(4k(\pi_+-\pi_-)/A\) smaller than one tenth of the current
+        Ritz-to-P\'olya gap;
+  \item an exact rational factorization \(C=LDL^{T}\), with \(L\) unit lower
+        triangular and every pivot of \(D\) strictly positive;
+  \item a small reference checker using only arbitrary-precision integer and rational
+        arithmetic.
+\end{enumerate}
+
+The checker reconstructs rather than trusts the projected matrices.  It verifies
+exactly that:
+\begin{itemize}
+  \item the outer polygon and all holes are simple, correctly oriented, disjoint, and
+        nondegenerate;
+  \item every triangle lies in \(\overline P\) and has positive orientation; any two
+        closed triangles intersect only in the empty set, a common vertex, or a full
+        common edge; interior edges occur twice with opposite orientations; there are
+        no interior hanging nodes; and the triangle union is exactly \(\overline P\);
+  \item the sum of signed triangle areas equals the shoelace area;
+  \item all trial-function values vanish on every boundary component;
+  \item exact elementwise assembly yields \eqref{eq:certificate-matrix};
+  \item \(C=LDL^T\), \(L\) is unit lower triangular, every pivot is positive, and the
+        final strict margin is nonzero.
+\end{itemize}
+
+The generator may use optimized exact-arithmetic libraries, but the small reference
+checker must not trust the exploratory FEM solver, a stored global matrix, or a
+floating-point eigenvalue.  A second implementation independently reconstructs the
+certificate.  Liu--Oishi's verified polygonal eigenvalue framework is an important
+benchmark \cite{LiuOishi}, although its lower-bound machinery is more than this
+one-sided proof needs.
+
+If exact rational factorization becomes impractical, the first fallback is
+outward-rounded verified Cholesky following Rump \cite{Rump}; the second is a verified
+sparse inertia count.  Exact projected \(LDL^T\) remains the preferred certificate
+because it is finite, small, and conceptually transparent.
+
+Failure after snapping the geometry, discretizing, quantizing the
+trial space or bounding $\pi$ is inconclusive. Check the resulting
+polygon itself and bound all losses within the strict margin.
+
+\begin{thebibliography}{99}
+
+\bibitem{Polya1961}
+G. P\'olya,
+On the eigenvalues of vibrating membranes,
+\emph{Proc. London Math. Soc.} (3) \textbf{11} (1961), 419--433.
+\href{https://doi.org/10.1112/plms/s3-11.1.419}{doi:10.1112/plms/s3-11.1.419}.
+
+\bibitem{Ivrii}
+V. Ya. Ivrii,
+Second term of the spectral asymptotic expansion of the Laplace--Beltrami operator
+on manifolds with boundary,
+\emph{Funct. Anal. Appl.} \textbf{14} (1980), 98--106.
+\href{https://doi.org/10.1007/BF01086550}{doi:10.1007/BF01086550}.
+
+\bibitem{Oudet}
+\'E. Oudet,
+Numerical minimization of eigenmodes of a membrane with respect to the domain,
+\emph{ESAIM Control Optim. Calc. Var.} \textbf{10} (2004), 315--330.
+\href{https://doi.org/10.1051/cocv:2004011}{doi:10.1051/cocv:2004011}.
+
+\bibitem{BetckeTrefethen}
+T. Betcke and L. N. Trefethen,
+Reviving the method of particular solutions,
+\emph{SIAM Rev.} \textbf{47} (2005), 469--491.
+\href{https://doi.org/10.1137/S0036144503437336}{doi:10.1137/S0036144503437336}.
+
+\bibitem{Rump}
+S. M. Rump,
+Verification of positive definiteness,
+\emph{BIT Numer. Math.} \textbf{46} (2006), 433--452.
+\href{https://doi.org/10.1007/s10543-006-0056-1}{doi:10.1007/s10543-006-0056-1}.
+
+\bibitem{Boffi}
+D. Boffi,
+Finite element approximation of eigenvalue problems,
+\emph{Acta Numer.} \textbf{19} (2010), 1--120.
+\href{https://doi.org/10.1017/S0962492910000012}{doi:10.1017/S0962492910000012}.
+
+\bibitem{AntunesFreitas}
+P. R. S. Antunes and P. Freitas,
+Numerical optimization of low eigenvalues of the Dirichlet and Neumann Laplacians,
+\emph{J. Optim. Theory Appl.} \textbf{154} (2012), 235--257.
+\href{https://doi.org/10.1007/s10957-011-9983-3}{doi:10.1007/s10957-011-9983-3}.
+
+\bibitem{LiuOishi}
+X. Liu and S. Oishi,
+Verified eigenvalue evaluation for the Laplacian over polygonal domains of arbitrary
+shape,
+\emph{SIAM J. Numer. Anal.} \textbf{51} (2013), 1634--1654.
+\href{https://doi.org/10.1137/120878446}{doi:10.1137/120878446}.
+
+\bibitem{AFHL}
+L. Abatangelo, V. Felli, L. Hillairet, and C. L\'ena,
+Spectral stability under removal of small capacity sets and applications to
+Aharonov--Bohm operators,
+\emph{J. Spectr. Theory} \textbf{9} (2019), 379--427.
+\href{https://doi.org/10.4171/JST/251}{doi:10.4171/JST/251}.
+
+\bibitem{AntunesBogosel}
+P. R. S. Antunes and B. Bogosel,
+Parametric shape optimization using the support function,
+\emph{Comput. Optim. Appl.} \textbf{82} (2022), 107--138.
+\href{https://doi.org/10.1007/s10589-022-00360-4}{doi:10.1007/s10589-022-00360-4}.
+
+\bibitem{FLPSballs}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for Euclidean balls,
+\emph{Invent. Math.} \textbf{234} (2023), 129--169.
+\href{https://doi.org/10.1007/s00222-023-01198-1}{doi:10.1007/s00222-023-01198-1}.
+
+\bibitem{FLPSannuli}
+N. Filonov, M. Levitin, I. Polterovich, and D. A. Sher,
+P\'olya's conjecture for Dirichlet eigenvalues of annuli,
+\emph{J. London Math. Soc.} \textbf{113} (2026), e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+
+\bibitem{ALMCorrigendum}
+L. Abatangelo, C. L\'ena, and P. Musolino,
+Corrigendum to ``Ramification of multiple eigenvalues for the Dirichlet--Laplacian in
+perforated domains,''
+\href{https://arxiv.org/abs/2606.03996}{arXiv:2606.03996}, 2026.
+\emph{Preprint corrigendum.}
+
+\bibitem{Thakur}
+A. Thakur,
+A new level set formulation for improved Dirichlet eigenvalue minimizers,
+\href{https://arxiv.org/abs/2606.07979}{arXiv:2606.07979}, 2026.
+\emph{Preprint; public code at
+\href{https://github.com/AtharvThakur0/Laplace-LSF-Dirichlet-Eigenvalue-Numerics}{GitHub}.}
+
+\end{thebibliography}
+
+\end{document}

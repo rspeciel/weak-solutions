@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\Xc}{\mathbb X}
+\newcommand{\DN}{\Lambda}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\contr}{\mathbin{\lrcorner}}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{exa}[thm]{Example}
+
+\title{Curvature and Geodesic Consequences of the DNC Obstruction}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Let \(M^m\) be a boundary component of a smooth Riemannian
+\((m+1)\)-manifold, with \(m\geq2\).  Use
+\[
+  \II(X,Y)=g(\nabla_X\nu,Y),\qquad H=\operatorname{tr}_h\II,
+  \qquad K=\II-Hh.
+\]
+Assume in this document that \(K\) is a Killing two-tensor.  The
+Dirichlet-to-Neumann commutator implies this hypothesis by
+\path{06-killing-tensor-obstruction.tex}.  Curvature, Ricci, divergence, and
+symmetrization use the conventions fixed there.
+
+\section{Curvature consequences}
+
+The statements below use only the Killing property assumed above.
+
+\begin{prop}[Trace and mixed Ricci curvature]\label{high:prop-trace}
+Suppose that \(K=\II-Hh\) is a Killing tensor.  Then
+\begin{equation}\label{high:eq-divII}
+    \diver\II=\frac{m+1}{2}\,\dd H
+\end{equation}
+and
+\begin{equation}\label{high:eq-mixed-Ricci}
+    \frac{m-1}{2}\,\dd H
+    =\Ric(\nu,\cdot)\big|_{TM}.
+\end{equation}
+In particular, if $\Ric=\lambda g$ pointwise along the boundary, with
+$\lambda$ allowed to vary, then $H$ is constant on each connected boundary
+component.
+\end{prop}
+
+\begin{proof}
+Because $\nabla K$ is symmetric in its last two entries,
+The Killing equation is the vanishing of
+$\Sym(\nabla K)$.  Set $Y=Z=e_i$, sum in a boundary orthonormal frame, and
+evaluate at a point where the frame is geodesic.  This gives
+\[
+    \dd(\operatorname{tr}_hK)(X)+2(\diver K)(X)=0.
+\]
+Since
+\[
+    \operatorname{tr}_hK=H-mH=-(m-1)H,
+    \qquad
+    \diver K=\diver\II-\dd H,
+\]
+we obtain
+\[
+    -(m-1)\dd H+2(\diver\II-\dd H)=0,
+\]
+which is \eqref{high:eq-divII}.
+
+For the curvature convention fixed above, Codazzi reads
+\begin{equation}\label{high:eq-codazzi}
+\begin{split}
+  &(\nabla_X\II)(Y,Z)-(\nabla_Y\II)(X,Z)\\
+  &\hspace{35mm}=g(R(X,Y)\nu,Z).
+\end{split}
+\end{equation}
+Putting $X=e_i$, $Y=X_0$, and $Z=e_i$, and then summing in $i$, gives
+\begin{equation}\label{high:eq-contracted-codazzi}
+    \diver\II-\dd H
+    =\Ric(\nu,\cdot)\big|_{TM}.
+\end{equation}
+Combining \eqref{high:eq-divII} and
+\eqref{high:eq-contracted-codazzi} proves
+\eqref{high:eq-mixed-Ricci}.  If $\Ric=\lambda g$ along $M$, then
+$\Ric(\nu,X)=0$ for every $X\in TM$; since $m\geq2$,
+\eqref{high:eq-mixed-Ricci} implies $\dd H=0$.
+\end{proof}
+
+\begin{thm}[Parallel boundary geometry]\label{high:thm-parallel}
+Suppose that \(K=\II-Hh\) is a Killing tensor and that along \(M\),
+\begin{equation}\label{high:eq-curvature-hypothesis}
+    R(X,Y)\nu=0
+    \qquad\text{for all }X,Y\in TM.
+\end{equation}
+Then on every boundary component,
+\[
+    \dd H=0,
+    \qquad
+    \nabla\II=0.
+\]
+In particular, the conclusion holds when $g$ has constant sectional
+curvature along the boundary.
+\end{thm}
+
+\begin{proof}
+Define
+\[
+    C(X,Y,Z)=(\nabla_X\II)(Y,Z).
+\]
+The tensor $C$ is symmetric in $Y,Z$.  Equations
+\eqref{high:eq-codazzi} and \eqref{high:eq-curvature-hypothesis} make it
+symmetric in $X,Y$ as well, hence fully symmetric.
+
+Since $K=\II-Hh$ and $\nabla h=0$, the Killing equation is
+\[
+    \Sym C=\Sym(\dd H\otimes h).
+\]
+Because $C$ is fully symmetric and the symmetrization is normalized, this
+becomes
+\begin{equation}\label{high:eq-C-formula}
+\begin{split}
+ C(X,Y,Z)=\frac13\bigl(
+   &\dd H(X)h(Y,Z)+\dd H(Y)h(X,Z)\\
+   &+\dd H(Z)h(X,Y)\bigr).
+\end{split}
+\end{equation}
+Tracing \eqref{high:eq-C-formula} in $Y,Z$ gives
+\[
+    \dd H=\frac{m+2}{3}\dd H.
+\]
+Since $m\geq2$, it follows that $\dd H=0$, and
+\eqref{high:eq-C-formula} then gives $C=\nabla\II=0$.
+
+If the ambient sectional curvature is the constant $c$, then
+\[
+    R(X,Y)\nu
+    =c\bigl(g(Y,\nu)X-g(X,\nu)Y\bigr)=0
+\]
+for tangent $X,Y$, so \eqref{high:eq-curvature-hypothesis} holds.
+\end{proof}
+
+\section{Boundary geodesic dynamics}
+
+\begin{prop}[Quadratic first integral]\label{high:prop-dynamics}
+Let \(M_0\) be a connected boundary component and suppose that
+\(K=\II-Hh\) is a Killing tensor on \(M_0\).  Then:
+\begin{enumerate}
+\item the function
+\[
+    I(x,v)=K_x(v,v)
+\]
+is invariant under the unit-speed geodesic flow on $SM_0$;
+\item if $K$ is not a constant multiple of $h$, then $I$ is nonconstant and
+the geodesic flow is not ergodic with respect to Liouville measure;
+\item if the geodesic flow is ergodic, then
+\[
+    \II=\frac{H}{m}h,
+    \qquad
+    \dd H=0.
+\]
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Along a geodesic $\gamma$,
+\[
+ \frac{\dd}{\dd t}K(\dot\gamma,\dot\gamma)
+ =(\nabla_{\dot\gamma}K)(\dot\gamma,\dot\gamma),
+\]
+which vanishes by the cubic form of the Killing equation.  This proves the
+first assertion.
+
+If $K$ is not a constant multiple of $h$, then its restriction $K(v,v)$ to
+the unit sphere bundle is nonconstant.  A nonconstant smooth invariant
+function contradicts ergodicity, proving the second assertion.
+
+Conversely, ergodicity makes the smooth invariant function $I$ constant
+almost everywhere and hence, by continuity and full support of Liouville
+measure, everywhere.  Thus $K_x(v,v)=c$ for every unit $v$ and every $x$,
+for one constant $c$.  Polarization gives $K=ch$.  Taking the trace in
+\[
+    \II-Hh=ch
+\]
+gives
+\[
+    mc=-(m-1)H.
+\]
+Therefore $H$ is constant and
+\[
+    \II=(H+c)h=\frac{H}{m}h.
+\]
+\end{proof}
+\end{document}

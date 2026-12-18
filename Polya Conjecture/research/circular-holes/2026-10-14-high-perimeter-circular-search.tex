@@ -1,0 +1,85 @@
+% Created: 2026-10-14
+% Edited: 2026-11-19, 2026-12-15, 2026-12-17
+% Merged from: RESULT.md; README.md
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\hypertarget{executed-high-perimeter-counterexample-search--14-october-2026}{%
+\section{Executed high-perimeter counterexample search --- 14 October 2026}\label{executed-high-perimeter-counterexample-search--14-october-2026}}
+
+\textbf{No counterexample was found.} The searches used discs with disjoint circular holes, prioritizing large total hole perimeter. The main finite-element sweep covered 601 such configurations. Additional searches included up to 127 holes, adaptive changes of centers and radii, and an independent polynomial Ritz optimization. Every computed trial-space comparison remained on the Pólya side of the threshold.
+
+This is a negative numerical search, \textbf{not an exclusion of the tested continuum domains}. A substantive numerical failure was discovered and investigated: a sparse eigensolver omitted near-degenerate low modes despite small residuals. Correcting that omission removed an apparent improvement from the shape optimization. Selected larger spectral requests were checked; the entire 601-case sweep was not repeated with additional modes.
+
+\hypertarget{domain-normalization-and-meaning-of-a-numerical-witness}{%
+\subsection{Domain, normalization, and meaning of a numerical witness}\label{domain-normalization-and-meaning-of-a-numerical-witness}}
+
+Write \[
+\Omega=\mathbb D\setminus\bigcup_{i=1}^{m}\overline{B(c_i,r_i)},
+\qquad a=1-\sum_i r_i^2,\qquad s=\sum_i r_i.
+\] Thus \(|\Omega|=\pi a\) and the ratio of total inner perimeter to outer perimeter is \(s\). Every recorded geometry has strictly interior, mutually disjoint closed holes. The circular-class reduction is owned by the \href{2026-10-14-circular-counterexample-reduction.tex}{preceding note}; this investigation does not replace its quantifiers by fixed hole number, fixed rank, or uniform separation.
+
+For an ordered conforming trial-space spectrum \(\mu_k\), the diagnostic is \[
+\widehat R_k=\frac{a\mu_k}{4k},\qquad
+\widehat\delta_k=\frac{a\mu_k}{4}-k
+=k(\widehat R_k-1).
+\] An arithmetically validated value \(\widehat R_k<1\) would establish a counterexample by min--max. A value above one does not bound the true eigenvalue from below. The calculations here use floating arithmetic and therefore do not themselves certify even the one-sided trial-space bound.
+
+An incomplete collection of finite-element eigenvectors can still supply an independent conforming trial space. After compression and validation its dimension is the legitimate variational rank. It must not be described as the complete lowest finite-element spectrum merely because its residuals are small. This distinction is essential for the failure described below.
+
+\paragraph{Scope.}
+The main sweep requested 160 values per geometry for 601 cases.
+The 66 preliminary, eight finer, twelve many-hole and two final
+runs overlap this selection.
+These rows overlap in geometry and include repeated evaluations; they should not be added to claim a number of distinct domains. The main sweep includes 207 configurations with \(s\ge2\), 40 with \(s\ge3\), and 3 with \(s\ge5\). Its maximum is \(s\simeq5.142894\). The additional many-hole branch reaches \(s\simeq7.326923\) with 127 holes. It includes lower filling fractions and well-separated holes, as well as unequal radii and perturbed centers; large perimeter was not implemented solely by nearly closing gaps.
+
+The smallest refined large-perimeter comparison through rank 512 is the five-hole ring's \(\widehat R_{501}\simeq1.10008517\), still a computed trial-count deficit of about \textbf{50.1427 modes}. The extra tail of that 640-value request reaches 1.09174111 at rank 625, with deficit about 57.3382; the final twelve-hole request reaches 1.14290532 at rank 639. Those tails are retained in the data but not used as the principal comparison: the extra 128 requested modes were intended to protect the prefix through rank 512. Requesting extra modes is a numerical precaution, not a certificate of completeness.
+
+\paragraph{Discretization.}
+The finite-element solver uses quadratic conforming elements on a polygonal subdomain of the prescribed circular domain: the outer polygon is inscribed, and each hole polygon is circumscribed. Every outer and inner boundary degree of freedom is eliminated. The normalization uses the original circular area, not the polygonal area. Degree-four quadrature integrates the polynomial mass and stiffness integrands exactly in mathematical arithmetic. Assembly, factorization, and eigensolutions are floating point.
+
+The main sweep caps triangle area at \(0.0012a\); the 512-value fine runs use \(0.00035a\) and finer boundary polygons. The 12 many-hole runs use \(0.0009a\). Meshes, full returned arrays, parameters, and residual receipts are retained. Residual and orthogonality checks detect inaccurate returned vectors; the cluster example shows precisely what they do not detect.
+
+Checks completed include a 96-value disc control; two independent separated annulus references through rank 80; selected full triangle-to-circle containment checks; reconstruction of all excluded boundary degrees of freedom; saved-array/normalization checks; and the unchanged-mesh mode-request comparisons above. The finite-element disc reference errors were positive and between approximately 0.000409 and 0.003165 relatively. The two annulus controls also had the expected positive sign, with maximum relative errors approximately 0.001921 and 0.004464.
+
+\paragraph{The 19-hole cluster.}
+On the \textbf{same saved nineteen-hole mesh}, requesting 160 sparse eigenpairs returned \(\mu_{139}\simeq3750.569265\), whereas requesting 320 returned \(\mu_{139}\simeq3526.692050\). The first request had omitted modes in a near-degenerate cluster. Its maximum relative discrepancy in the first 160 values was about 8.14\%, despite small residuals and mass-orthogonality errors. At rank 150 the normalized ratio changed from 1.78405873 to 1.63910969 without changing the geometry, mesh, or finite-element matrices.
+
+Requesting 480 reproduced the first 320 values of the 320-mode run within \(1.21\times10^{-14}\) relatively. This is strong numerical consistency evidence for that prefix, not a mathematical completeness certificate. The corrected coarse rank-150 value 1.63910969 becomes 1.62407507 on the finer mesh; the much larger apparent initial change was primarily mode omission, not spatial discretization error.
+
+Small residuals cannot certify that a sparse solve recovered a
+full cluster. The \href{2026-10-14-circular-search-audit.tex}{audit}
+and \href{2026-10-14-circular-search-screen.tex}{adaptive screen}
+separate the omission from a geometry change. The
+\href{2026-10-14-circular-search-independent.tex}{polynomial method}
+uses the exact circular boundary and a different trial space.
+No interval spectral bounds or continuum exclusions follow.
+
+\hypertarget{f-readme-md}{}
+\paragraph{Reproduction.}
+Use the \href{2026-10-14-high-perimeter-circular-search/computations/requirements.txt}{original dependencies}
+with single-threaded linear algebra. The
+\href{2026-10-14-high-perimeter-circular-search/computations/circular_fem.py}{solver},
+\href{2026-10-14-high-perimeter-circular-search/computations/high_rank_candidates.json}{fine cases},
+\href{2026-10-14-high-perimeter-circular-search/computations/refined_candidates.json}{two finalists},
+\href{2026-10-14-high-perimeter-circular-search/computations/many_holes.py}{many-hole generator}
+and \href{2026-10-14-high-perimeter-circular-search/computations/summary.json}{summary}
+are retained with the data. Compare the 640-mode final requests only
+through rank 512. The extra 128 modes test prefix stability.
+\end{document}

@@ -1,0 +1,1135 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15, 2026-12-17
+% Merged from: 2026-10-14-eccentric-creative-synthesis.tex, 2026-10-14-eccentric-spectral-investigation.tex, 2026-10-14-eccentric-annuli-baseline.tex, 2026-10-14-eccentric-annuli-fem-search.tex, 2026-10-14-eccentric-annuli-search.tex, 2026-10-14-eccentric-annuli-validation.tex, 2026-10-14-eccentric-annulus-proof-attempt.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{21A6}{\ensuremath{\mapsto}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\theoremstyle{plain}
+\newtheorem{partGproposition}{Proposition}[section]
+\newtheorem{partGcorollary}[partGproposition]{Corollary}
+\newtheorem{partGlemma}[partGproposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{partGremark}[partGproposition]{Remark}
+\begin{document}
+\section*{Disk screens and numerical searches}
+The all-rank proof and its corrected verification supersede these rank ranges. Use the first three parts for rigorous disk screens and the others for numerical methods, validation and failures of monotonicity.
+
+For the all-rank conclusion use the \href{2026-10-18-eccentric-proof-simplification.tex}{proof} with the
+\href{2026-10-19-eccentric-verification.tex}{corrected verification}.
+Earlier open ranges and search instructions below are historical.
+\textbf{Reading guide.} Each part uses its own notation and numbering. Status and checks belong to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{Eccentric annuli: a new boundary comparison and an all-rank small-hole theorem}
+\item \hyperlink{part-2}{A center-independent boundary-phase comparison for eccentric annuli}
+\item \hyperlink{part-3}{Concentric benchmark and rigorous eccentric-annulus disk screens}
+\item \hyperlink{part-4}{Eccentric-annulus finite-element counterexample search}
+\item \hyperlink{part-5}{Counterexample search among eccentric annuli}
+\item \hyperlink{part-6}{Independent checks of the eccentric-annulus search}
+\item \hyperlink{part-7}{Eccentric circular annuli: a proof attempt, exact reductions, and the remaining obstruction}
+\end{enumerate}
+
+% ==== Part 1: 2026-10-14-eccentric-creative-synthesis.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\renewcommand{\theHtable}{1.\arabic{table}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-1}{}
+\section*{1\quad Eccentric annuli: a new boundary comparison and an all-rank small-hole theorem}
+{\small\textit{2026-10-14}\quad\href{2026-10-14-eccentric-creative-synthesis/}{Scripts and evidence}}\par
+
+For \[
+ \Omega_{r,d}=B(0,1)\setminus\overline{B(de_1,r)},
+ \qquad 0<r<1,\quad 0\le d<1-r,
+\] all eigenvalues below are Friedrichs Dirichlet eigenvalues, counted with multiplicity. Write \[
+ D(t)=N_{B(0,1)}^{\le}(t^2),\qquad
+ \delta(t)=t^2/4-D(t).
+\]
+
+\subsection{1. What is proved}
+\textbf{All-rank theorem.} Every admissible eccentricity satisfies \[
+ \boxed{\lambda_j(\Omega_{r,d})>\frac{4j}{1-r^2}
+ \quad\text{for all }j\ge1\text{ whenever }0<r\le\frac{41}{200}.}
+ \tag{1}
+\] For outer radius \(R\), the hypothesis is \(r_{\rm inner}/R\le41/200\) and the conclusion is \(\lambda_j>4j/(R^2-r_{\rm inner}^2)\). The proof combines an analytic infinite tail with a finite interval certificate. It does not rely on the simply connected preprint theorem, an eccentric-domain eigenvalue approximation, or the supplied shifted-moment claim. Section 3 gives the complete assembly and its external input.
+
+\textbf{New analytic comparison.} For \(x>0\) avoiding the outer and inner disk frequencies, define \[
+ a_m(x)=\frac{Y_m(x)}{J_m(x)},\qquad
+ Q_x(c)=\#\{m\in\mathbb Z:a_m(x)>c\},\qquad F_c(x)=D(x)+Q_x(c).
+\] Then, for every real \(c\), \[
+ \boxed{N_{\Omega_{r,d}}^{\le}(x^2)
+ \le D(x)-D(rx)-\max\{0,Q_{rx}(c)-Q_x(c)\}.}
+ \tag{2}
+\] In particular, \[
+ N_{\Omega_{r,d}}^{\le}(x^2)\le F_c(x)-F_c(rx).
+ \tag{3}
+\] The bound is uniform in \(d\). It can strictly improve ordinary disk subtraction. No asymptotic approximation of Bessel functions enters (2). The proof and the computable angular-tail rule are in Section 2.
+
+\textbf{Continuum finite-rank theorem.} The new phase certificates, combined with the earlier disk screen for \(r\le2/5\), prove strict Pólya for every admissible offset throughout both regions \[
+ 0<r\le\frac45,\quad 1\le j\le2000;
+ \qquad
+ 0<r\le\frac{17}{20},\quad 1\le j\le512.
+ \tag{1a}
+\] These are entire radius intervals, not lists of sampled radii. The parallel \hyperlink{part-2}{Part~2, spectral report} owns the certificates: 331 contiguous closed rational cells cover \([2/5,4/5]\) at rank cap 2000; a completed 105-cell prefix covers \([4/5,17/20]\) at rank cap 512. The latter computation originally aimed at \(9/10\), was stopped after a larger valid prefix, and retains an explicitly partial original receipt. No coverage of all of \([4/5,9/10]\) is claimed. The finite-rank theorem (1a) and all-rank theorem (1) have different scopes.
+
+\subsection{2. Why translating the hole disappears from the new bound}
+Let \(K=B(de_1,r)\), \(\Gamma=\partial K\), and \(E=x^2\). Off the outer disk spectrum, the Green single-layer operator is \[
+ S_E=\gamma(-\Delta_{B(0,1)}^D-E)^{-1}\gamma^*.
+\] It is compact, self-adjoint and has finite negative index. The exact interface identity is \[
+ N_{\Omega}^{\le}(E)+D(rx)=D(x)-n_-(S_E).
+ \tag{4}
+\] For completeness, away from the spectra of all three domains, decompose the disk form domain into the zero-trace form domains on \(\Omega\) and \(K\), and the common-trace Helmholtz extensions. This is an orthogonal decomposition for \(\int(|\nabla u|^2-E|u|^2)\). Its interface form is the sum of the two outward Dirichlet-to-Neumann maps \(T_E\), and \(T_ES_E=I\). Their negative indices agree, giving (4) off the spectra. Moreover \[
+ \langle S'_Ef,f\rangle
+ =\|(-\Delta_{B(0,1)}^D-E)^{-1}\gamma^*f\|_{L^2}^2\ge0.
+\] The finite negative index is therefore constant immediately to the right of a fixed non-pole: monotonicity prevents new negative directions, and continuity preserves the existing finite negative subspace. Taking right limits proves (4) at resonances of either piece, with inclusive physical counts and strictly negative boundary index.
+
+In normalized arclength Fourier coordinates on \(\Gamma\), the exact matrix is \[
+ (S_E)_{n\ell}=\frac{\pi r}{2}J_n(rx)J_\ell(rx)
+ \left[\sum_{m\in\mathbb Z}a_m(x)J_{m-n}(dx)J_{m-\ell}(dx)
+       -a_n(rx)\delta_{n\ell}\right].
+ \tag{5}
+\] One derives this from the real Green kernel \[
+ -\tfrac14Y_0(x|z-w|)+\tfrac14\sum_m a_m(x)
+ J_m(x|z|)J_m(x|w|)e^{im(\arg z-\arg w)}
+\] and the Bessel addition identity. Its singularity is \(-(2\pi)^{-1}\log|z-w|\), and its outer-boundary values vanish. The complete preceding derivation and endpoint argument were read in the \href{2026-10-14-eccentric-annuli-roadmap.tex}{roadmap, boundary-certificate section}.
+
+The new observation is that \[
+ U_{mn}=J_{m-n}(dx)
+\] is unitary on \(\ell^2(\mathbb Z)\): its Fourier multiplier is \(e^{idx\sin\theta}\). Fix \(c\), and let \[
+ I=\{n:a_n(rx)>c\},\qquad O=\{m:a_m(x)>c\}.
+\] Both sets are finite. In \(\operatorname{span}\{e_n:n\in I\}\), impose \((Uv)_m=0\) for every \(m\in O\). The remaining subspace has dimension at least \(\#I-\#O\). On each of its nonzero vectors, \[
+ \sum_m a_m(x)|(Uv)_m|^2\le c\|v\|^2
+ <\sum_n a_n(rx)|v_n|^2.
+\] The finite-support boundary vector \(f_n=v_n/J_n(rx)\) therefore has strictly negative \(S_E\)-quadratic form, by (5). The map \(v\mapsto f\) is injective, proving \(n_-(S_E)\ge\max\{0,Q_{rx}(c)-Q_x(c)\}\), and hence (2).
+
+This argument does \textbf{not} assert bounded invertibility of the diagonal matrix of Bessel values on an infinite-dimensional space. Every trial vector has finite support. For such a vector the series in (5) is absolutely convergent: the fixed-argument large-order expansions give terms bounded by \(C d^{2|m|}(1+|m|)^M\), for fixed support and parameters. Here \(d<1\); at \(d=0\) the expression is diagonal. Thus no subtraction of undefined unbounded operators is used.
+
+Two elementary properties make this comparison certifiable.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For integer \(m\ge x\), \(J_m(x),J_{m+1}(x)>0\), and \[
+   a_m(x)-a_{m+1}(x)=\frac{2}{\pi xJ_m(x)J_{m+1}(x)}>0.
+   \] A single verified \(a_M(x)<c\), with integer \(M\ge x\), controls every omitted angular order. Also \(a_m(x)\to-\infty\).
+\item
+  Between its poles, \(a'_m(x)=2/(\pi xJ_m(x)^2)>0\). The downward jump in \(Q_x(c)\) at a \(J\)-zero is canceled by the jump in \(D(x)\). Thus \(F_c\) is nondecreasing and extends through the \(J\)-poles. It is the summed strict positive-zero count of \(Y_m-cJ_m\). Certificate endpoints avoid zeros of either function.
+\end{enumerate}
+
+Consequently, for \(a\le r\le b\), the sufficient test \[
+ F_c\!\left(\sqrt{\frac{4j}{1-b^2}}\right)
+ -F_c\!\left(a\sqrt{\frac{4j}{1-a^2}}\right)\le j-1
+ \tag{6}
+\] settles rank \(j\) throughout that radius interval and for every offset. The threshold \(c\) may depend on the interval and rank. Limits through disk poles preserve the conclusion; phase-zero endpoints need conservative one-sided counts. This is a continuum parameter test, not interpolation between numerical spectra.
+
+The completed \([2/5,4/5]\) run checked 25,081 phase cases using 3,784,035 Arb Bessel pairs. Its 331 cells include every rank through 2000; ranks not requiring a phase correction pass exact disk subtraction. The \([4/5,17/20]\) prefix similarly contains 12,877 phase cases in 105 cells through rank 512. Ranks one and two use the isoperimetric inequalities stated below. All phase comparisons are strict ball enclosures at exact rational squared frequencies, with the analytic angular tail just proved.
+
+The root investigator separately replayed all 714,888 cell/rank inequalities for ranks at least three in those two covers, checking radius joins, exact disk counts against the freshly validated root catalog, all saved phase multiplicities/partitions, gains, tail signs, and current source hashes. The \href{2026-10-14-eccentric-creative-synthesis/computations/phase_receipt_audit.json}{independent audit receipt} and \href{2026-10-14-eccentric-creative-synthesis/computations/audit_phase_receipts.py}{checker} retain that work. This was an independent exact coverage/count-consistency replay, not a second evaluation of the millions of phase signs. Two bounded source reviews checked the negative-subspace argument and endpoint propagation; the \href{2026-12-15-thin-annulus-geometry.tex}{Part~5, phase-comparison audit} records one of them.
+
+\subsection{3. Proof of the all-rank theorem (1)}
+The sole imported non-elementary analytic input is the Bessel-phase enclosure in Filonov--Levitin--Polterovich--Sher, \emph{Uniform enclosures for the phase and zeros of Bessel functions and their derivatives}, \href{https://arxiv.org/html/2402.06956v2}{Theorem 1.4 and Corollary 1.7}, SIAM J. Math. Anal. 56 (2024), 7644--7682, \href{https://doi.org/10.1137/24M1642032}{DOI}. Its exact formulas, hypotheses \(t>m\ge0\), and inclusive zero-count convention were checked against the primary source in this investigation. The external proof of that theorem was not independently reproved.
+
+The complete elementary derivation in \href{../circular-holes/2026-10-14-circular-polya.tex}{the circular-domain note} was read and checked. It gives \[
+ \begin{aligned}
+ \delta(t)&>at-bt^{1/3}-\tfrac14 &&(t\ge\pi),\\
+ \delta(t)&<ct+Bt^{1/3}+\tfrac7{30} &&(t\ge4),\\
+ \delta(t)&<t &&(t>0),
+ \end{aligned}\tag{7}
+\] where \[
+ \kappa=(9/8)^{1/3},\quad
+ a=\tfrac12-\tfrac1\pi,\quad
+ b=\tfrac3{10}\kappa(\pi/4)^{2/3},\quad
+ c=\tfrac8{15}+\tfrac1\pi,\quad
+ B=(23\pi/30)^{2/3}(\kappa-23/25)>0.
+\] The second bound is the sharper intermediate upper bound in that source, before it is weakened to \(\delta(t)<t\).
+
+Here is the reduction to elementary quadrature behind (7), to make its dependence explicit. Put \[
+ G_t(z)=\pi^{-1}(\sqrt{t^2-z^2}-z\arccos(z/t)),
+ \qquad 0\le z\le t.
+\] The phase enclosure implies \[
+ \sum_{m\in\mathbb Z}\lfloor G_t(|m|)+7/30\rfloor
+ \le D(t)\le
+ \sum_{m\in\mathbb Z}\lfloor G_t(|m|)+1/4\rfloor,
+\] where \(G_t=0\) outside \([0,t]\). For the lower shift, the phase error \(\varepsilon\) satisfies \(\varepsilon G\le1/(8\pi^2)\); whenever \(G+7/30\ge1\), this gives \(\varepsilon<1/60\). Let \(H_t\) be the inverse of \(G_t\), extended by zero. It is decreasing and convex, with \[
+ 2\int_0^\infty H_t=t^2/4,\qquad
+ t-\kappa(\pi y)^{2/3}t^{1/3}\le H_t(y)
+ \le t-(\pi y)^{2/3}t^{1/3}
+\] on its inverse-action interval. Counting rows gives \(\sum_{n=1}^{\lfloor t/\pi+\eta\rfloor}(2\lfloor H_t(n-\eta)\rfloor+1)\). Convex midpoint quadrature with \(\eta=1/4\) gives the first inequality in (7). Convex trapezoid quadrature starting at \(23/30\), with \(\eta=7/30\), gives the second. At \(t=4\) its quotient by \(t\) is less than one and is decreasing; below 4 use \(\delta(t)\le t^2/4<t\). These steps reproduce the needed bounds without an unquantified Weyl remainder.
+
+Set \(R_0=41/200\) and \(U(s)=cs+Bs^{1/3}+7/30\). It is increasing. For every \(t\ge80\) and every \(0<r\le R_0\), \[
+ \delta(rt)<U(R_0t).
+ \tag{8}
+\] Indeed, if \(rt\ge4\), use (7) and monotonicity of \(U\). If \(rt<4\), use \(\delta(rt)<rt<4<U(80R_0)\le U(R_0t)\).
+
+For \(t\ge512\), (7)--(8) show \[
+ \delta(t)-\delta(rt)>
+ (a-cR_0)t-(b+BR_0^{1/3})t^{1/3}-\frac{29}{60}=:L(t).
+\] The function \(L(t)/t\) is strictly increasing. Outward-rounded interval arithmetic verifies \[
+ L(512)>0.01126627574910>0.
+\] This proves the entire infinite tail, uniformly in the hole's center and in every \(r\le R_0\).
+
+On \([80,512]\), consider \(g(t)=t^2/4-D(t)-U(R_0t)\). Between disk eigenfrequencies it is strictly increasing, since \[
+ g'(t)=\frac t2-cR_0-\frac{BR_0^{1/3}}{3t^{2/3}}
+ \ge39.82312978250>0.
+\] Its minimum can therefore occur only at 80 or just after a disk eigenfrequency. Every such jump was enclosed and tested, with its full multiplicity and post-jump count. All interval lower bounds were positive; the smallest computed enclosure is approximately \(16.78222932\). For a root bracket \([\ell,u]\) with cumulative count \(n\), the actual test was \(\ell^2/4-n-U(R_0\ell)>0\), using monotonicity of the displayed expression. This proves \(\delta(t)>\delta(rt)\) throughout that whole frequency interval.
+
+Finally, the previously constructed 24 rational radius cells covering \([0,2/5]\) were independently replayed against freshly validated roots. For each cell \([a,b]\) and every \(1\le j\le2000\), they satisfy \[
+ D\!\left(\sqrt{\frac{4j}{1-b^2}}\right)
+ -D\!\left(a\sqrt{\frac{4j}{1-a^2}}\right)\le j-1.
+ \tag{9}
+\] Exact bracketing by the outer disk and the removed disk proves strict Pólya at these ranks for all radii in the cells and all offsets. The fresh catalog also gives \(D(80)=1563<2000\). Thus any eigenvalue of \(\Omega\) below \(80^2\) has rank at most 1563 and is covered by (9). Eigenvalues at or above \(80^2\) are covered by (7)--(8) and the middle certificate, since exact disk subtraction gives \[
+ \frac{(1-r^2)t^2}{4}-N_\Omega^{\le}(t^2)
+ \ge\delta(t)-\delta(rt)>0.
+\] This completes (1), including eigenvalue multiplicities and equality at the frequency endpoints.
+
+\subsubsection{Certificate and independent review}
+The new \href{2026-10-14-eccentric-creative-synthesis/computations/certify_small_radius.py}{script} treats the old wide disk-root catalog as proposed brackets. It freshly verified:
+
+\begin{itemize}
+\tightlist
+\item
+  all relevant signed Sturm mesh cells through frequency 512 and all 32,726 root brackets, using 132,010 Arb sign evaluations with precision increased to 512 bits when needed;
+\item
+  all 48,000 inequalities in the 24-cell radius cover, using exact rational arithmetic and the freshly checked root catalog;
+\item
+  every post-jump middle-frequency deficit, the between-jump derivative, and the strictly positive infinite-tail starting margin.
+\end{itemize}
+
+The \href{2026-10-14-eccentric-creative-synthesis/computations/small_radius_certificate.json}{receipt} retains the enclosures, constants, source hashes and timing. Completeness uses the equation for \(\sqrt{x}J_m(x)\): for \(m\ge1\) successive zeros are at least \(\pi\) apart, and the scan starts before the first possible zero. For \(m=0\), positivity on \([0,2]\) and spacing at least \(4\pi/\sqrt{17}>3\) thereafter suffice. Mesh width at most two catches every root. Orders \(m\ge512\) contribute no root below 512 by their radial Rayleigh quotient. The script checks all bracket orderings and all radius joins.
+
+The parallel geometric investigator independently checked the script, its receipt and the analytic assembly in the \href{2026-12-15-thin-annulus-geometry.tex}{Part~5, small-radius audit}. The root investigator checked the primary phase theorem's hypothesis mapping and read both complete deficit proofs. This is a computer-assisted proof with explicit analytic and Arb dependencies, not a proof-assistant formalization or a human referee's certification.
+
+To reproduce, run the script with Python and \texttt{python-flint} available. It reads the two named baseline receipts and writes only its own new receipt.
+
+The first certificate uses the imported Bessel phase bounds and
+Arb. The audit of the ratio $41/200$ is recorded in
+\href{2026-12-15-thin-annulus-geometry.tex}{Thin shells, Part 5}.
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-10-14-eccentric-spectral-investigation.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\renewcommand{\theHtable}{2.\arabic{table}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-2}{}
+\section*{2\quad A center-independent boundary-phase comparison for eccentric annuli}
+{\small\textit{2026-10-14}\quad\href{2026-10-14-eccentric-spectral-investigation/}{Scripts and evidence}}\par
+
+\subsection{Certified finite-rank theorem}
+Combining the new interval certificates with the existing \hyperlink{part-3}{Part~3, radius≤2/5 disk-count cover} proves
+
+\[
+ \lambda_j(\Omega_{r,d})>\frac{4j}{1-r^2}
+\]
+
+for every admissible offset in either of the following complete regimes:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{0\textless{}r≤4/5} and \texttt{1≤j≤2000};
+\item
+  \texttt{0\textless{}r≤17/20} and \texttt{1≤j≤512}.
+\end{itemize}
+
+The new part covers \texttt{{[}2/5,4/5{]}} through rank 2000 using 331 closed rational cells, and \texttt{{[}4/5,17/20{]}} through rank 512 using 105 cells. The first two ranks use Faber--Krahn and Krahn--Szegő. For all remaining ranks, a cell passes either the exact disk endpoint screen or the new boundary-phase comparison proved below. This is a continuum-of-geometries theorem with controlled infinite angular tails, rather than a grid of approximate eccentric eigenvalues. No rank beyond these caps is covered by these finite certificates.
+
+\subsection{The comparison}
+Let \(\Omega=B(0,1)\setminus\overline{B(de_1,r)}\), with \texttt{0\textless{}r\textless{}1} and \texttt{0≤d\textless{}1−r}. Fix \texttt{k\textgreater{}0} outside both scaled disk spectra, and put
+
+\[
+ a_m(x)=\frac{Y_m(x)}{J_m(x)},\qquad
+ Q_x(c)=\#\{m\in\mathbb Z:a_m(x)>c\},\qquad
+ \mathcal D(x)=\#\{j:\lambda_j(B(0,1))\le x^2\}.
+\]
+
+Angular multiplicities are one for \texttt{m=0} and two for positive integer orders. The quantity \texttt{Q\_x(c)} is finite because \texttt{a\_m(x)→−∞} as \texttt{\textbar{}m\textbar{}→∞}.
+
+\textbf{Proposition.} For every real \texttt{c},
+
+\[
+ N_\Omega(k^2)
+ \le \mathcal D(k)-\mathcal D(kr)
+       -\max\{0,Q_{kr}(c)-Q_k(c)\}.
+ \tag{1}
+\]
+
+All physical counts are inclusive. In particular, writing \texttt{F\_c(x)=D(x)+Q\_x(c)},
+
+\[
+ N_\Omega(k^2)\le F_c(k)-F_c(kr).
+ \tag{2}
+\]
+
+The bound (1), optimized in \texttt{c}, is at least as strong as ordinary disk subtraction and has no dependence on \texttt{d}.
+
+\subsubsection{Complete negative-subspace proof}
+Use the outer-disk Green single-layer operator on the hole circle, in normalized arclength Fourier coordinates. The already derived exact matrix from the eccentric-annulus roadmap is
+
+\[
+ (S_{k^2})_{n\ell}=\frac{\pi r}{2}\left[
+ -J_n(kr)Y_n(kr)\delta_{n\ell}
+ +J_n(kr)J_\ell(kr)
+ \sum_{m\in\mathbb Z}a_m(k)J_{m-n}(kd)J_{m-\ell}(kd)
+ \right].
+ \tag{3}
+\]
+
+Its exact obstacle identity, for \texttt{k²} off the outer-disk spectrum, is
+
+\[
+ N_\Omega(k^2)+\mathcal D(kr)=\mathcal D(k)-n_-(S_{k^2}).
+ \tag{4}
+\]
+
+The index is strictly negative, whereas the physical counts are inclusive. The roadmap derives (3) from the real disk Green kernel and (4) by interface decomposition, then right limits at inner or annular resonances. Those derivations were read in full in this investigation; no boundary approximation enters the new argument.
+
+Let \texttt{U\_\{mn\}=J\_\{m−n\}(kd)}. Its Fourier multiplier is \texttt{exp(i\ kd\ sin\ θ)}, so \texttt{U} is unitary on \texttt{ℓ²(Z)}; this follows from the Bessel generating function \href{https://dlmf.nist.gov/10.12.E1}{DLMF 10.12.1}. Let \texttt{I=\{n:a\_n(kr)\textgreater{}c\}} and \texttt{O=\{m:a\_m(k)\textgreater{}c\}}. In the finite-dimensional coordinate space \texttt{span\{e\_n:n∈I\}}, impose the \texttt{\#O} linear equations
+
+\[
+ (Uv)_m=0\quad(m\in O).
+\]
+
+Their common kernel has dimension at least \texttt{\#I−\#O}. Every nonzero vector in that kernel satisfies
+
+\[
+ \sum_m a_m(k)|(Uv)_m|^2\le c\|Uv\|^2=c\|v\|^2,
+ \qquad
+ \sum_n a_n(kr)|v_n|^2>c\|v\|^2.
+\]
+
+Set \texttt{f\_n=v\_n/J\_n(kr)}, which is a well-defined finite-support boundary vector. Substitution in (3) gives
+
+\[
+ \langle S_{k^2}f,f\rangle
+ =\frac{\pi r}{2}\left(
+   \sum_m a_m(k)|(Uv)_m|^2
+    -\sum_n a_n(kr)|v_n|^2\right)<0.
+\]
+
+The linear map \texttt{v↦f} is injective. Hence \texttt{n\_-(S)≥Q\_\{kr\}(c)−Q\_k(c)}, and (4) proves (1).
+
+There is no claim that \texttt{diag(J\_n(kr))} has a bounded inverse on the full boundary space. There is also no subtraction of two arbitrarily defined unbounded operators. For fixed finite-support \texttt{v}, every series used above converges absolutely: the fixed-argument large-order expansions \href{https://dlmf.nist.gov/10.19.i}{DLMF 10.19.1--2} give, for any fixed \texttt{n,ℓ},
+
+\[
+ a_m(k)J_{m-n}(kd)J_{m-\ell}(kd)
+ =O\left(d^{2|m|}(1+|m|)^C\right),
+\]
+
+where \texttt{C} depends on the support and the parameters. This is summable for \texttt{d\textless{}1}; \texttt{d=0} is diagonal. Thus all quadratic expressions in the proof have their literal series meaning.
+
+\subsection{Exact angular-tail and radius-cover rules}
+For \texttt{m≥x\textgreater{}0}, \texttt{J\_m(x)\textgreater{}0}. Indeed the first positive Bessel zero satisfies \texttt{j\_\{m,1\}\textgreater{}m} by the radial disk Rayleigh quotient. The adjacent-order Wronskian identity \href{https://dlmf.nist.gov/10.5.E2}{DLMF 10.5.2} gives
+
+\[
+ a_m(x)-a_{m+1}(x)
+ =\frac{2}{\pi xJ_m(x)J_{m+1}(x)}>0\qquad(m\ge x).
+ \tag{5}
+\]
+
+Consequently, one certified integer \texttt{M≥x} with \texttt{a\_M(x)\textless{}c} proves that \textbf{every omitted angular order} has phase ratio below \texttt{c}. A finite interval evaluation through order \texttt{M} therefore gives the complete \texttt{Q\_x(c)}. The proof does not rely on observing numerical stabilization of a truncation.
+
+The phase function \texttt{a\_m(x)} has positive derivative
+
+\[
+ a_m'(x)=\frac{2}{\pi xJ_m(x)^2}
+\]
+
+between its poles. At a zero of \texttt{J\_m}, the increase of the disk count cancels the downward jump in \texttt{Q\_x(c)}. At a zero of \texttt{Y\_m−cJ\_m}, \texttt{Q\_x(c)} increases. Therefore \texttt{F\_c(x)} is nondecreasing, and equals the complete \textbf{strict} positive-zero count of \texttt{Y\_m(x)−cJ\_m(x)} over angular orders (with the usual multiplicities), away from \texttt{J} poles. At a zero of \texttt{Y\_m−cJ\_m}, the strict inequality defining \texttt{Q} selects the left value. Each angular summand extends across its own \texttt{J} poles without an additional jump. The executed certificates avoid both types of endpoint equality by strict interval enclosures.
+
+For a radius cell \texttt{{[}a,b{]}⊂(0,1)} and a rank \texttt{j}, put
+
+\[
+ x_b=\sqrt{\frac{4j}{1-b^2}},\qquad
+ y_a=a\sqrt{\frac{4j}{1-a^2}}.
+\]
+
+If a fixed \texttt{c} gives \texttt{F\_c(x\_b)−F\_c(y\_a)≤j−1}, then (2) proves strict Pólya at rank \texttt{j} for \textbf{every radius in the cell and every admissible offset}, subject to treating an endpoint coincident with a zero using a conservative one-sided enclosure. This monotonicity transfers a finite phase certificate to a continuum of radii; no monotonicity of \texttt{Q\_x(c)} alone is asserted. The validated outer and inner endpoints avoid both \texttt{J} poles and zeros of \texttt{Y−cJ}. Their counts are therefore locally constant on a neighborhood. Taking frequencies down to any intermediate target from above proves the inclusive physical bound even when an intermediate radius hits one of those special values. Independent bounded review checked this endpoint argument, the quadratic-form proof, and the certificate source; agreement is not a formal certificate.
+
+\subsection{Reproduction}
+The computations use Python with NumPy 2.0.2, SciPy 1.13.1 and python-flint 0.6.0, matching the existing disk-screen environment. From \nolinkurl{research/eccentric-annuli/2026-10-14-eccentric-spectral-investigation/computations/}, run \texttt{phase\_screen.py\ -\/-cap\ 2000} for the eight-radius diagnostic. Run \texttt{certify\_phase\_screen.py\ -\/-max-radius\ .8} for the selected-radius interval certificate, \texttt{replay\_root\_prefix.py} for its independent disk-root prefix replay, and \texttt{certify\_phase\_obstruction.py} for the stronger-target obstruction.
+
+The radius covers are generated by \texttt{certify\_radius\_cover.py\ -\/-left\ 2/5\ -\/-right\ 4/5\ -\/-cap\ 2000} and \texttt{certify\_radius\_cover.py\ -\/-left\ 4/5\ -\/-right\ 9/10\ -\/-cap\ 512}. They retain progressive receipts; only a receipt with \texttt{complete:true} and a contiguous cell check establishes the entire requested range. All rank tests use exact rational energies, and floating point only proposes a phase threshold and a subdivision. Each accepted phase test is checked anew by Arb. The list of ranks absent from a cell's phase section is checked by exact outer-upper/inner-lower disk bracketing during execution.
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-10-14-eccentric-annuli-baseline.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\renewcommand{\theHtable}{3.\arabic{table}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-3}{}
+\section*{3\quad Concentric benchmark and rigorous eccentric-annulus disk screens}
+{\small\textit{2026-10-14}\quad\href{2026-10-14-eccentric-annuli-baseline/}{Scripts and evidence}}\par
+
+The baseline screen covers $0<r\le2/5$, every $0\le d<1-r$
+and ranks $1$--$2000$, with strict inequality.
+
+\subsection{1. Exact comparison and finite certificate}
+Write \(\mathcal D(E)=N_{B(0,1)}(E)\) for the \textbf{inclusive energy count} in this report. Extending by zero the Dirichlet form domains of the perforated domain and its removed disk gives an orthogonal subspace of the outer-disk form domain. The min--max principle therefore gives
+
+\[
+ N_{r,d}(E)+\mathcal D(r^2E)\le\mathcal D(E).
+\]
+
+For a rational interval \(a\le r\le b\), put \(E_k(r)=4k/(1-r^2)\). Both \(E_k(r)\) and \(r^2E_k(r)\) increase with \(r\), so
+
+\[
+ N_{r,d}(E_k(r))
+ \le\mathcal D(E_k(b))-\mathcal D(a^2E_k(a)).
+\]
+
+The certificate checks that the right side is at most \(k-1\), simultaneously for every integer \(1\le k\le2000\), on \textbf{24 rational intervals} whose exact endpoints join to cover \([0,2/5]\). The zero-radius endpoint serves only as the disk comparison endpoint. Every admissible positive-radius eccentric annulus is covered uniformly in its center.
+
+The \href{2026-10-14-eccentric-annuli-baseline/computations/certify_disk_screen.py}{root-count script} evaluates Bessel functions using Arb, then isolates every relevant positive zero. Its completeness argument is elementary. For \(u(x)=\sqrt{x}J_m(x)\),
+
+\[
+ u''+\left(1-\frac{m^2-1/4}{x^2}\right)u=0.
+\]
+
+For \(m\ge1\), the coefficient is at most one. Integrating between two successive zeros and applying the interval Poincaré inequality gives a zero spacing of at least \(\pi\). Positivity and convexity, starting with \(u(x)\sim c x^{m+1/2}\), exclude a zero before \(\sqrt{m^2-1/4}\). The scan starts at \(m-1\) for \(m\ge2\), and at \(1/2\) for \(m=1\), both before this threshold. For \(m=0\), the alternating series proves \(J_0>0\) on \([0,2]\); thereafter the transformed coefficient is at most \(17/16\), so consecutive zeros have separation at least \(4\pi/\sqrt{17}>3\).
+
+Thus every mesh cell of length at most two contains at most one zero. Arb signs at every mesh endpoint identify exactly the cells containing a root. A second pair of certified signs encloses each root in a narrow interval with exact dyadic endpoints. No root is inferred solely from a floating-point root finder. Modes \(m\ge T\) cannot contribute below frequency \(T\), since their disk Rayleigh quotient is strictly greater than \(m^2\). The core catalog reaches \(T=100\), beyond every threshold needed for the radius cover.
+
+The \href{2026-10-14-eccentric-annuli-baseline/computations/certified_disk_screen_core.json}{core receipt} records 5,186 successful certified signs at 128-bit precision, all root brackets, and exact counts at the nine selected radii through \(2/5\). The \href{2026-10-14-eccentric-annuli-baseline/computations/certify_radius_cover.py}{radius-cover script} uses floating arithmetic only to propose count indices. It verifies every proposed outer upper count and inner lower count by exact rational comparison with the squared dyadic root brackets, and checks every interval join exactly. Its \href{2026-10-14-eccentric-annuli-baseline/computations/certified_radius_cover.json}{receipt} retains every interval and every count used. It tested 47 boxes and accepted 24, with no uncovered box.
+
+The certificate depends on the displayed min--max/Sturm arguments, the implementations, exact Python rational arithmetic, and Arb's certified special-function enclosures. It is not a proof-assistant formalization. No asymptotic disk remainder, supplied small-hole theorem, simply connected preprint theorem, or eccentric-domain numerical eigensolver enters this finite-region proof.
+
+A separate \href{2026-10-14-eccentric-annuli-baseline/computations/certified_disk_screen_wide.json}{wide-radius receipt} certifies the disk screen at the exact radii \(0.45,\allowbreak 0.5,\allowbreak 0.55,\allowbreak 0.6,\allowbreak 0.65,\allowbreak 0.7,\allowbreak 0.75,\allowbreak 0.8,\allowbreak 0.85,\allowbreak 0.9,\allowbreak 0.925,\allowbreak 0.95,\allowbreak 0.975,\allowbreak 0.99\), through rank 2,000. It uses 204,043 signed evaluations, adaptive precision up to 512 bits, and frequency cutoff 637. Unlike the core cover, this part concerns only the listed radii. The respective numbers of ranks left unresolved by disk subtraction are \textbf{1, 2, 3, 5, 11, 13, 30, 48, 105, 218, 344, 476, 675, 857}. Every other rank through 2,000 is certified for every offset at the stated radius. All residual ranks and the required additional negative indices are saved explicitly.
+
+The coordinating investigator independently replayed the core signed root mesh and obtained the identical complete root-bracket catalog. The coordinator also independently checked all 48,000 rank/interval count inequalities and exact radius-cover joins. These independent computational replays strengthen implementation checking; they are not a proof-assistant formalization.
+
+\subsection{2. Concentric spectra and comparison conventions}
+For a concentric annulus the positive frequencies are the zeros of
+
+\[
+ J_m(t)Y_m(rt)-Y_m(t)J_m(rt)=0,
+\]
+
+with angular multiplicity one when \(m=0\) and two when \(m\ge1\). The script enumerates roots for every contributing angular mode, merges all modes, and retains the first 2,000 eigenvalues with multiplicities. The ratio and additive deficit are
+
+\[
+ R_k(r)=\frac{(1-r^2)\lambda_k(r,0)}{4k},
+ \qquad D_k=k(R_k-1).
+\]
+
+Compare ratios at the same rank cap. For a fixed smooth annulus
+$R_k\to1$ by Weyl's law. The screen is rigorous, while the merged
+concentric roots serve as numerical controls.
+
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-10-14-eccentric-annuli-fem-search.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\renewcommand{\theHtable}{4.\arabic{table}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-4}{}
+\section*{4\quad Eccentric-annulus finite-element counterexample search}
+{\small\textit{2026-10-14}\quad\href{2026-10-14-eccentric-annuli-fem-search/}{Scripts and evidence}}\par
+
+The physical-coordinate search used an inscribed outer polygon and a
+circumscribed polygonal hole, so the trial space extends by zero.
+Normalize by the full circular area. With $\eta=d/(1-r)$, all 289
+geometries returned 320 trial values, with the first 256 compared.
+No surplus was observed. This cannot exclude the continuum domain.
+
+\subsection{Analytic replacement for r=0.999}
+Write \(h=1-r\). In polar coordinates about the hole center, each radial interval has length at most \(h+d\), and \(r\le\rho\le1+d\). One-dimensional Dirichlet Poincaré on each ray, followed by integration in angle, gives \(\lambda_1\ge[r/(1+d)]\pi^2/(h+d)^2\). The nonnegative angular energy can be discarded. Density extends this inequality to the Dirichlet form domain. Since \(d<h\), every eigenvalue satisfies
+
+\[R_k\ge\frac{\pi^2r(1+r)}{16(2-r)(1-r)k}.\]
+
+For \(r=999/1000\) and \(k\le1024\), even the crude rigorous inequality \(\pi>3\) gives \(R_k>17973009/16400384>1\). This is a proved exclusion for every \(0\le\eta<1\), stronger than the six planned samples, and does not use a numerical eigenvalue approximation. The exact rational comparison is retained in computations/analytically\_excluded.json. The bound does not provide an all-rank theorem.
+
+
+
+\par\clearpage\endgroup
+
+% ==== Part 5: 2026-10-14-eccentric-annuli-search.tex ====
+% Merged from: RESULT.md; METHODS.md
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\renewcommand{\theHtable}{5.\arabic{table}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-5}{}
+\section*{5\quad Counterexample search among eccentric annuli}
+{\small\textit{2026-10-14}\quad\href{2026-10-14-eccentric-annuli-search/}{Scripts and evidence}}\par
+
+\subsection{Normalization and the comparison being made}
+The domain is
+
+\[
+\Omega_{r,\eta}=B(0,1)\setminus\overline{B((d,0),r)},\quad
+d=\eta(1-r),\quad 0<r<1,\quad 0\le\eta<1.
+\]
+
+Both boundary components are Dirichlet. The two diagnostics are
+
+\[
+R_k=\frac{(1-r^2)\lambda_k}{4k},\qquad
+\delta_k=k(R_k-1).
+\]
+
+A counterexample requires \(R_k<1\). There is no useful unrestricted "closest ratio": on every fixed smooth member of this family, \(R_k\to1\) as the rank tends to infinity. Accordingly, all geometric comparisons below specify the rank or the common rank cutoff. The relative gap can shrink while the absolute counting deficit grows.
+
+The published concentric theorem is \href{https://arxiv.org/html/2505.21737v2}{Filonov--Levitin--Polterovich--Sher, Theorem 1.1}. Its concentric hypothesis was checked at the primary source. That theorem is a useful benchmark; it does not settle the eccentric family, and its full proof was not re-audited here.
+
+\subsection{Closest resolved eccentric examples}
+The best local optimization through rank 256 found
+
+\[
+r=0.14674082964423674,\quad
+\eta=0.09921393181052812,\quad
+d=0.08465519714438449,
+\] \[
+R_{252}\simeq1.05412751694469,\qquad
+\delta_{252}\simeq13.64013427.
+\]
+
+The rank-252 eigenvalue is approximately 5.41\% above its Pólya bound. The corresponding concentric annulus has \(R_{252}\simeq1.07835296300526\), so eccentricity removes \textbf{30.92\% of that same-rank gap}. The best concentric value of that radius through rank 256 is instead \(R_{167}\simeq1.06050384203453\). Against this more demanding comparator, the reduction in the minimum gap is \textbf{10.54\%}.
+
+
+
+\subsubsection{Exact-boundary conformal Ritz method}
+The formulas used here were read from the local \href{2026-10-14-eccentric-annuli-roadmap.tex}{eccentric-annulus roadmap}, then independently checked by direct physical-coordinate quadrature in the \hyperlink{part-6}{Part~6, validation investigation}. Set
+
+\[
+\Delta=\sqrt{(1-(d+r)^2)(1-(d-r)^2)},\quad
+q=\frac{2d}{1+d^2-r^2+\Delta},\quad
+a=\frac{2r}{1-d^2+r^2+\Delta},\quad \ell=-\log a.
+\]
+
+The map \(z\mapsto(z+q)/(1+qz)\) takes \(a<|z|<1\) onto the physical eccentric annulus. With \(z=e^{x+i\theta}\), the exact pulled-back problem is
+
+\[
+(-\partial_x^2-\partial_\theta^2)u=\lambda w u,\qquad
+w=\frac{(1-q^2)^2e^{2x}}{|1+qe^{x+i\theta}|^4},\quad -\ell<x<0.
+\]
+
+The endpoints have Dirichlet conditions; the angular variable is periodic. The Fourier coefficients used in assembly are
+
+\[
+w_j(x)=(1-q^2)^2e^{2x}(-qe^x)^{|j|}
+\frac{(|j|+1)+(1-|j|)q^2e^{2x}}{(1-q^2e^{2x})^3}.
+\]
+
+The radial basis is either normalized Dirichlet sines or the polynomial basis \(P_n(y)-P_{n+2}(y)\), \(y=2x/\ell+1\), \(0\le n<N\). For the polynomial basis the radial stiffness is diagonal, \(4(2n+3)/\ell\); its mass has diagonal \(\ell((2n+1)^{-1}+(2n+5)^{-1})\) and second off-diagonal \(-\ell/(2n+5)\). The angular basis contains both normalized cosine modes \(0\le m\le M\) and sine modes \(1\le m\le M\).
+
+The mass blocks are the radial integrals of \(w_{|m-n|}+w_{m+n}\) in the cosine sector and \(w_{|m-n|}-w_{m+n}\) in the sine sector. Each zero angular index supplies an extra factor \(1/\sqrt2\) in the cosine formula. Thus both angular sectors, the zero mode, and all mass cross terms are retained. Stiffness whitening reduces each sector to a dense symmetric eigenproblem for reciprocal eigenvalues. The two lists are merged, retaining multiplicities. Dense selected-spectrum diagonalization avoids the particular sparse-solver mode-omission mechanism found in the earlier circular search. It does not control the infinite-dimensional truncation error.
+
+Gauss--Legendre quadrature evaluates radial mass integrals. Exact trial-space eigenvalues would be variational upper bounds for the exact circular domain; ordinary floating arithmetic and unvalidated quadrature mean the outputs remain diagnostics. Increasing the basis, changing the radial basis, independent physical-coordinate finite elements, and independent quadrature checks provide numerical validation. They do not prove spectral lower bounds.
+
+Near tangency the Möbius density concentrates angularly. The thin limit also creates a demanding angular resolution problem. Nonconverged truncations are retained as such and are not used to exclude a domain.
+
+\subsubsection{Physical-coordinate finite elements}
+The companion sweep imports the existing quadratic conforming finite-element implementation. It uses an inscribed outer polygon and a circumscribed hole polygon, removes all boundary degrees of freedom, and normalizes with the original circular area. Exact variational eigenvalues on these polygonal subdomains are upper bounds for the circular-domain eigenvalues.
+
+Every reported comparison separates the number of returned eigenpairs from the smaller rank range used for principal conclusions. Additional returned modes reduce the chance of omitted clusters but are not a completeness certificate. The earlier project audit established that small residuals and mass orthogonality alone do not certify mode completeness. Selected concentric Bessel comparisons, conformal dense spectra, mesh refinement, and all-triangle circle-containment checks supply the independent checks recorded in the companion reports.
+
+\par\clearpage\endgroup
+
+% ==== Part 6: 2026-10-14-eccentric-annuli-validation.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\renewcommand{\theHtable}{6.\arabic{table}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\hypertarget{part-6}{}
+\section*{6\quad Independent checks of the eccentric-annulus search}
+{\small\textit{2026-10-14}\quad\href{2026-10-14-eccentric-annuli-validation/}{Scripts and evidence}}\par
+
+The independent P2 check uses the exact circular area with the smaller
+polygonal trial domain. Compare the first 256 modes, retaining guards.
+The conformal implementation was checked against physical-coordinate
+quadrature. In each parity block keep at least the requested count
+before merging. Agreement in a finite space leaves truncation,
+quadrature and rounding errors uncontrolled.
+
+The exact source hash and full receipt are in \href{2026-10-14-eccentric-annuli-validation/computations/data/conformal_audit.json}{conformal\_audit.json}. These checks support the implementation formulas. They do not bound the omitted radial or angular modes, quadrature error, or roundoff.
+
+The later Legendre/Shen radial basis was checked separately. For \texttt{P\_n-P\_(n+2)}, its radial stiffness diagonal \texttt{4*(2*n+3)/ell}, radial mass diagonal \texttt{ell*(1/(2*n+1)+1/(2*n+5))}, off-diagonal entries at distance two \texttt{-ell/(2*n+5)}, and block Cholesky whitening are correct. Direct quadrature of the polynomial derivatives and physical mass gives complete small-matrix spectra agreeing to \texttt{4.8e-13} in the first five cases and \texttt{2.4e-10} in the concentrated \texttt{eta=.999} case. The separate receipt is \href{2026-10-14-eccentric-annuli-validation/computations/data/conformal_audit_legendre.json}{conformal\_audit\_legendre.json}.
+
+The initial \texttt{nr=32,\ ma=96} conformal calculation at \texttt{r=.2,\ eta=.5} agrees with the fine physical FEM through rank 64 to relative discrepancy at most \texttt{7.12e-5}. At higher ranks, however, this conformal truncation overestimates the fine FEM values by up to \texttt{0.006967} among the first 256; at rank 243 the discrepancy is \texttt{0.0031001}. This is a detected resolution limitation, not a favorable spectral lower bound or an implementation error. Enlarged bases are required before quoting high-rank closeness.
+
+Increasing the sine basis to \texttt{nr=40,\ ma=128} reduces the first-256 comparison discrepancies to the interval \texttt{{[}-0.0001710,\ 0.0003234{]}}. The first-384 maximum positive discrepancy remains \texttt{0.005259}, so the larger count still requires further refinement. The full comparisons, including artifact hashes and cutoff-specific discrepancies, are in \href{2026-10-14-eccentric-annuli-validation/computations/summary.json}{summary.json}, generated by \href{2026-10-14-eccentric-annuli-validation/computations/summarize.py}{summarize.py}.
+
+\subsection{Independent replay of the certified disk screen}
+The baseline computation's \href{2026-10-14-eccentric-annuli-baseline/computations/certify_disk_screen.py}{certify\_disk\_screen.py} uses Arb enclosures of Bessel function signs and exact rational arithmetic. Its root-enumeration proof was independently checked here. For angular order \texttt{m}, \texttt{u(x)=sqrt(x)*J\_m(x)} satisfies
+
+\[
+ u''+\left(1-\frac{m^2-1/4}{x^2}\right)u=0.
+\]
+
+For \texttt{m\textgreater{}=1}, positivity and convexity before the turning point exclude initial zeros, and Sturm comparison gives zero separation at least π. For \texttt{m=0}, the alternating series gives positivity through 2; beyond 2 the coefficient is at most \texttt{17/16}, giving zero separation greater than 3. Thus a grid with steps at most 2 misses no paired zeros. The disk's angular Rayleigh quotient exceeds \texttt{m*m}, excluding all sufficiently large angular orders. Certified endpoint signs and narrow dyadic brackets therefore enumerate the entire disk spectrum up to the stated cutoff.
+
+\href{2026-10-14-eccentric-annuli-validation/computations/replay_disk_screen.py}{replay\_disk\_screen.py} does not import the baseline code. It reconstructed every such grid, checked \textbf{5,186} endpoint/bracket signs at 160-bit Arb precision, checked all \textbf{1,244} stored root brackets, and independently recomputed all \textbf{18,000} rational rank-threshold tests in the core receipt. All passed. The exact radii \texttt{0.05,\ 0.1,\ 0.145,\ 0.175,\ 0.2,\ 0.25,\ 0.3,\ 0.35,\ 0.4} are therefore excluded as counterexample radii at every rank through 2000, uniformly in admissible offset, subject to the standard trust in the Arb implementation and the stated analytic zero-count argument. The replay receipt is \href{2026-10-14-eccentric-annuli-validation/computations/data/disk_screen_replay_core.json}{disk\_screen\_replay\_core.json}.
+
+The later \href{2026-10-14-eccentric-annuli-baseline/computations/certified_radius_cover.json}{radius cover} strengthens this to every radius \texttt{0\textless{}=r\textless{}=2/5}, through rank 2000. Its source was also reviewed here: for a closed radius interval \texttt{{[}a,b{]}}, disk bracketing gives
+
+\[
+ N_{r,d}\!\left(\frac{4k}{1-r^2}\right)
+ \leq N_D\!\left(\frac{4k}{1-b^2}\right)
+       -N_D\!\left(\frac{4ka^2}{1-a^2}\right).
+\]
+
+The exact endpoint comparisons in 24 rational intervals bound this by \texttt{k-1} for every \texttt{1\textless{}=k\textless{}=2000}. Float arithmetic only proposes counts; exact comparisons correct the outer count upwards and the inner count downwards as needed. Closed-cell coverage is checked explicitly. A separate complete replay of the 48,000 interval/rank tests is retained in the main investigation's \href{2026-10-14-eccentric-annuli-search/computations/radius_cover_verification.json}{radius\_cover\_verification.json}. This is a finite-rank mathematical exclusion, unlike the favorable Ritz ratios. It gives no claim for \texttt{r\textgreater{}2/5} or ranks above 2000.
+
+\subsection{Analytic low-rank exclusion for very thin annuli}
+The root investigation proposed the following elementary estimate, whose entire proof was checked here. Put \texttt{h=1-r} and use polar coordinates about the hole center. Each radial fiber is \texttt{(r,R\_d(theta))}, of width at most \texttt{h+d}; throughout it, \texttt{r\textless{}=rho\textless{}=1+d}. For a smooth Dirichlet test function, drop the nonnegative angular energy, use these two weight bounds, and apply the Dirichlet Poincaré inequality on each radial fiber. Density then gives
+
+\[
+ \lambda_1(r,d)\geq\frac{r}{1+d}\frac{\pi^2}{(h+d)^2}.
+\]
+
+Since \texttt{lambda\_k\textgreater{}=lambda\_1} and \texttt{d\textless{}h}, every normalized ratio satisfies
+
+\[
+ R_k(r,d)\geq
+ \frac{\pi^2r(1+r)}{16(2-r)(1-r)k}.
+\]
+
+The factor depending on \texttt{r} is strictly increasing: its logarithmic derivative is \texttt{1/r+\allowbreak 1/(1+r)+\allowbreak 1/(2-r)+\allowbreak 1/(1-r)\textgreater{}0}. At \texttt{r=999/1000} and \texttt{k=1024}, the elementary bound \texttt{pi\^{}2\textgreater{}9} already gives the exact rational lower bound
+
+\[
+ R_k(r,d)>\frac{17973009}{16400384}>1.
+\]
+
+Consequently \textbf{every} eccentric annulus with \texttt{r\textgreater{}=.999} satisfies strict Pólya at every rank through 1024, uniformly in admissible offset. This analytical exclusion does not rely on a mesh, spectral approximation, or the supplied thin-window theorem, and it gives no all-rank conclusion.
+
+
+
+\par\clearpage\endgroup
+
+% ==== Part 7: 2026-10-14-eccentric-annulus-proof-attempt.tex ====
+% Merged from: RESULT.md; eccentric_annulus.tex
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\renewcommand{\theHtable}{7.\arabic{table}}
+\newcommand{\D}{\mathbb D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\nminus}{n_-}
+\newcommand{\Rea}{\operatorname{Re}}
+\allowdisplaybreaks
+\hypertarget{part-7}{}
+\section*{7\quad Eccentric circular annuli: a proof attempt, exact reductions, and the remaining obstruction}
+{\small\textit{2026-10-14}\quad\href{2026-10-14-eccentric-annulus-proof-attempt/}{Scripts and evidence}}\par
+
+\section{Target and existing coverage}
+Write
+\[
+ \Omega_{r,d}=B(0,1)\setminus\overline{B(de_1,r)},
+ \qquad 0<r<1,\quad 0\le d<1-r.
+\]
+The target is
+\begin{equation}\label{p7-eq:target}
+ \lambda_k(\Omega_{r,d})\ge\frac{4k}{1-r^2}
+ \qquad(k\ge1).
+\end{equation}
+All eigenvalues are Friedrichs Dirichlet eigenvalues, with multiplicity.
+We use the closed counting function
+$N_G(E)=\#\{k:\lambda_k(G)\le E\}$, and put
+$\N(t)=N_{\D}(t^2)$ and $\delta(t)=t^2/4-\N(t)$.
+The weak version of \eqref{p7-eq:target} is equivalent to
+$N_{\Omega_{r,d}}(E)\le(1-r^2)E/4$ for every $E>0$.
+
+The published annulus theorem of Filonov--Levitin--Polterovich--Sher
+\cite[Theorem 1.1]{p7-FLPS} covers $d=0$; their definition of annulus is
+concentric. The project's supplied small-hole argument gives strict
+\eqref{p7-eq:target} at every offset for $r\le0.1437762132\ldots$;
+its complete local proof was read, with a bounded check of the published
+Bessel-phase input. That constant is not enlarged here. Existing contact
+and continuity arguments give further neighborhoods, not all offsets.
+The supplied simply connected theorem \cite{p7-TW} applies at tangency,
+where the remaining domain is simply connected; it does not apply to
+$d<1-r$. These external and existing results are distinguished from the
+new calculations below. No literature-priority claim is made.
+
+\section{What disk subtraction proves, and where it stops}
+\begin{partGproposition}\label{p7-prop:bracket}
+For every $t>0$ and every admissible $d$,
+\begin{equation}\label{p7-eq:bracket}
+ N_{\Omega_{r,d}}(t^2)\le\N(t)-\N(rt),
+\end{equation}
+and consequently
+\begin{equation}\label{p7-eq:deficit}
+ \frac{(1-r^2)t^2}{4}-N_{\Omega_{r,d}}(t^2)
+ \ge\delta(t)-\delta(rt).
+\end{equation}
+\end{partGproposition}
+\begin{proof}
+Extension by zero embeds
+$H_0^1(\Omega_{r,d})\oplus H_0^1(B(de_1,r))$ into $H_0^1(\D)$.
+Mass and energy cross terms vanish. Apply the variational principle to
+the full subspaces with Rayleigh quotient at most $t^2$, then scale the
+inner disk. This proves the closed-count inequality, including endpoints.
+\end{proof}
+
+The disk Weyl remainder \cite{p7-CdV} supplies a constant $C>0$ such that
+\begin{equation}\label{p7-eq:remainder}
+ |\delta(t)-t/2|\le Ct^{2/3}\qquad(t>0).
+\end{equation}
+A large-frequency constant can be enlarged to cover all $t>0$:
+on compact intervals the count is bounded, and near zero
+$\delta(t)=t^2/4$.
+We do not supply a numerically certified value of $C$.
+
+\begin{partGcorollary}\label{p7-cor:tail}
+For fixed $r<1$, set
+\[
+ T(r)=\left(\frac{4C(1+r^{2/3})}{1-r}\right)^3.
+\]
+For all $d\in[0,1-r)$ and $t\ge T(r)$,
+\begin{equation}\label{p7-eq:tail}
+ N_{\Omega_{r,d}}(t^2)
+ \le\frac{(1-r^2)t^2}{4}-\frac{(1-r)t}{4}.
+\end{equation}
+Thus only finitely many ranks can violate P\'olya at a fixed radius,
+uniformly in eccentricity. The same holds uniformly for $r$ in a compact
+subinterval of $(0,1)$.
+\end{partGcorollary}
+\begin{proof}
+Equations \eqref{p7-eq:deficit} and \eqref{p7-eq:remainder} give
+\[
+ \delta(t)-\delta(rt)\ge\frac{1-r}{2}t
+       -C(1+r^{2/3})t^{2/3}\ge\frac{1-r}{4}t.
+\]
+Any violating eigenvalue must lie below $T(r)^2$.
+Since $\Omega_{r,d}\subset\D$, its rank is at most $N_\D(T(r)^2)$.
+\end{proof}
+
+This proof does not require a two-term Weyl law for eccentric billiards.
+Combining its common tail with the strict concentric theorem and
+fixed-rank spectral continuity gives an all-rank neighborhood of $d=0$
+for each fixed $r$. This is a reduction, not a check of the remaining ranks.
+
+Disk subtraction does not hold with the needed area improvement at
+every energy. For example, $r=3/5$ and $t=4$ give
+\[
+ \N(4)=3,\qquad \N(12/5)=0,\qquad
+ \frac{(1-r^2)t^2}{4}=\frac{64}{25}<3.
+\]
+The Bessel-zero ordering $12/5<j_{0,1}<j_{1,1}<4<j_{2,1}<j_{0,2}$
+gives the counts. This is a failure of the comparison to prove the target,
+not a P\'olya counterexample.
+
+\subsection*{Homothetic nesting}
+There is another exact geometric identity. Let $F(x)=rx+de_1$ and
+$p=de_1/(1-r)$. Then $F$ is a contraction about $p\in B(de_1,r)$,
+and $\Omega_{r,d}=\D\setminus\overline{F(\D)}$.
+The shells $F^j(\Omega_{r,d})$ are disjoint. Bracketing finitely many
+of them into $\D$ gives, on increasing their number,
+\begin{equation}\label{p7-eq:nesting}
+ \sum_{j\ge0}N_{\Omega_{r,d}}(r^{2j}E)\le N_\D(E).
+\end{equation}
+Only finitely many terms are nonzero for a fixed $E$.
+This exact cumulative inequality does not supply a lower bound for its
+terms with $j\ge1$, which would be needed to subtract an area budget
+from the right-hand side. No pointwise P\'olya deduction is made from it.
+
+\section{The special M\"obius first-order system}
+\subsection{Conformal parameters and the failed scalar transfer}
+For $d>0$ there are $a,q\in(0,1)$ such that
+\[
+ F_a(z)=\frac{z+a}{1+az},\qquad
+ F_a(\{q<|z|<1\})=\Omega_{r,d}.
+\]
+For example, choose the smaller root
+\[
+ a=\frac{1+d^2-r^2-\sqrt{(1+d^2-r^2)^2-4d^2}}{2d},
+ \qquad q=\frac{d+r-a}{1-a(d+r)}.
+\]
+The boundary circles have
+\begin{equation}\label{p7-eq:centerradius}
+ d=\frac{a(1-q^2)}{1-a^2q^2},\qquad
+ r=\frac{q(1-a^2)}{1-a^2q^2}.
+\end{equation}
+For $d=0$, take $a=0$ and $q=r$.
+
+Set $z=e^{t+i\theta}$, $\log q<t<0$, and
+\[
+ p(t+i\theta)=zF_a'(z),\qquad h=|p|,\qquad \rho=h^2.
+\]
+The scalar Helmholtz form is
+\begin{equation}\label{p7-eq:cylinder}
+ \int\bigl(|u_t|^2+|u_\theta|^2-E\rho|u|^2\bigr)
+       \dd t\dd\theta.
+\end{equation}
+Its negative index is the physical strict eigenvalue count; its nullity
+accounts for the endpoint multiplicity. In particular, conformal equivalence
+is not spectral equivalence to an unweighted concentric annulus.
+Direct differentiation gives
+\begin{equation}\label{p7-eq:loggrowth}
+ \partial_t\log\rho
+ =2\Rea\frac{1-az}{1+az}.
+\end{equation}
+At $\theta=0$, this is $2(1-ae^t)/(1+ae^t)<2$ whenever $a>0$.
+Thus the condition $V'\ge2V$ in the supplied shifted-moment argument
+does not survive even this special conformal change. Regarding the angular
+variable as a matrix fiber does not fix this: the effective potential
+$E M_\rho-(-\partial_\theta^2)$ is not positive on the whole fiber.
+
+\subsection{The spinor and its boundary condition}
+Here the half-integer modes follow from an exact transformation; they are
+not an imposed magnetic twist. The holomorphic function $p$ has winding
+number one, so its square root on the covering strip is antiperiodic.
+For $k>0$, set
+\[
+ v=\frac{(\partial_t+i\partial_\theta)u}{ik\overline p},
+ \qquad f=p^{1/2}u,\qquad g=\overline p^{\,1/2}v.
+\]
+Using $(\partial_t+i\partial_\theta)p=0$ and its conjugate,
+the scalar equation is equivalent to
+\begin{equation}\label{p7-eq:dirac}
+ \partial_t\binom f g=
+ \begin{pmatrix}D_\theta&ikh\\ikh&-D_\theta\end{pmatrix}\binom f g,
+ \qquad D_\theta=-i\partial_\theta,
+\end{equation}
+with $f=0$ at both $t$-endpoints. Conversely $u=p^{-1/2}f$
+recovers the physical solution. Multiplicities are preserved for $k>0$.
+Both spinor components are antiperiodic. This derivation is the first-order
+reformulation already present in the supplied doubly connected manuscript;
+the special angular simplification below is the calculation made here.
+The operator $D_\theta$ is unbounded in both signs: \eqref{p7-eq:dirac}
+is not asserted to define an arbitrary initial-value evolution on $L^2$.
+
+\subsection{Circle reparametrization}
+Write
+\[
+ s=e^t,\quad b=as,\quad
+ \phi=\arg\frac{e^{i\theta}+b}{1+be^{i\theta}},\quad
+ \alpha=\frac{1+b^2}{1-b^2},\quad
+ \beta=\frac{2b}{1-b^2},\quad
+ R=\frac{s(1-a^2)}{1-b^2}.
+\]
+Choose the angular lift with $\phi(\theta+2\pi)=\phi(\theta)+2\pi$.
+Its Jacobian and time velocity are
+\begin{equation}\label{p7-eq:jac}
+ J=\phi_\theta=\frac{1-b^2}{|1+be^{i\theta}|^2}
+   =\alpha-\beta\cos\phi,
+ \qquad \phi_t=-\beta\sin\phi.
+\end{equation}
+In these coordinates $h=RJ$. Define the unitary change on antiperiodic
+$L^2$ by
+\[
+ (U_t f)(\phi)=J(t,\theta(t,\phi))^{-1/2}f(\theta(t,\phi)).
+\]
+For a smooth multiplier $v$, let
+$A_v=\tfrac12(vD+Dv)$, where $D=-i\partial_\phi$.
+
+\begin{partGproposition}\label{p7-prop:gauge}
+On smooth antiperiodic functions,
+\begin{equation}\label{p7-eq:gauge}
+ U_tD_\theta U_t^{-1}=A_J,\qquad
+ (\partial_tU_t)U_t^{-1}=i\beta A_{\sin\phi}.
+\end{equation}
+Consequently $\widetilde f=U_tf$, $\widetilde g=U_tg$ satisfy
+\begin{equation}\label{p7-eq:special}
+ \partial_t\binom{\widetilde f}{\widetilde g}
+ =\begin{pmatrix}
+ \alpha D-\beta A_{e^{-i\phi}}&ikR M_J\\
+ ikR M_J&-\alpha D+\beta A_{e^{i\phi}}
+ \end{pmatrix}
+ \binom{\widetilde f}{\widetilde g}.
+\end{equation}
+The boundary condition is still $\widetilde f=0$ at both ends.
+\end{partGproposition}
+\begin{proof}
+Differentiate $J^{1/2}F(\phi(\theta))$ with respect to $\theta$
+and multiply by $J^{-1/2}$. This gives
+$-iJ F_\phi-iJ_\phi F/2=A_JF$.
+For a moving angular coordinate with velocity
+$v=\phi_t\circ\theta=-\beta\sin\phi$, differentiation of a half-density
+gives $-v\partial_\phi-v_\phi/2=i\beta A_{\sin\phi}$.
+Multiplication by $h$ becomes multiplication by $RJ$.
+Finally $A_J=\alpha D-\beta A_{\cos\phi}$ and combine the cosine
+and sine terms. This proves every block of \eqref{p7-eq:special}.
+\end{proof}
+
+Let $e_m(\phi)=e^{im\phi}/\sqrt{2\pi}$, $m\in\mathbb Z+1/2$,
+and let $P_\pm$ project onto the positive and negative modes.
+The identity
+\begin{equation}\label{p7-eq:ladder}
+ A_{e^{\pm i\phi}}e_m=(m\pm\tfrac12)e_{m\pm1}
+\end{equation}
+shows that each diagonal block in \eqref{p7-eq:special} preserves both
+angular sign sectors: the coefficient that would cross zero vanishes.
+On the other hand,
+\begin{equation}\label{p7-eq:rankone}
+ P_+M_JP_-=-\frac\beta2
+       |e_{1/2}\rangle\langle e_{-1/2}|,
+ \qquad P_-M_JP_+=(P_+M_JP_-)^*.
+\end{equation}
+Thus each cross-sector multiplication block has angular rank one.
+
+The coefficients are not arbitrary:
+\begin{equation}\label{p7-eq:rigid}
+ \alpha^2-\beta^2=1,\qquad
+ \alpha'=\beta^2,\qquad \beta'=\alpha\beta,\qquad R'=\alpha R.
+\end{equation}
+The image circle has center
+$C(t)=a(1-s^2)/(1-a^2s^2)$ and radius $R(t)$, with $C'=-\beta R$.
+The area normalization is particularly simple:
+\begin{equation}\label{p7-eq:area}
+ \int_{\log q}^0\int_0^{2\pi}h^2\dd\theta\dd t
+ =2\pi\int_{\log q}^0\alpha R^2\dd t
+ =\pi(1-r^2).
+\end{equation}
+Here $\dd\theta=\dd\phi/J$, $\int_0^{2\pi}J\dd\phi=2\pi\alpha$,
+and $R(\log q)=r$, $R(0)=1$.
+
+\subsection{The precise remaining gap}
+No estimate in this calculation bounds the cumulative number of physical
+resonances of \eqref{p7-eq:special} at frequencies in $(0,k]$ as follows:
+\begin{equation}\label{p7-eq:missing}
+ N_{\Omega_{r,d}}(k^2)\stackrel{?}{\le}
+ \frac{k^2}{2}\int_{\log q}^0\alpha R^2\dd t
+ =\frac{k^2(1-r^2)}4.
+\end{equation}
+Equation \eqref{p7-eq:missing} is the needed estimate, not an established
+consequence of the angular decomposition. In particular,
+\eqref{p7-eq:rankone} is infinite rank on the full radial--angular space.
+The elementary Dirichlet interval operator
+\[
+ -\partial_t^2 I-g\begin{pmatrix}0&1\\1&0\end{pmatrix}
+ \quad\hbox{on }(0,L)
+\]
+has eigenvalues $(n\pi/L)^2\pm g$, although its off-diagonal maps have
+fiber rank one. Its negative index can be arbitrarily large.
+This example refutes only a deduction from fiber rank alone; it does not
+test the rigid coefficients \eqref{p7-eq:rigid}. A successful proof must
+control the coupled radial problem, retaining its endpoints and the
+relations \eqref{p7-eq:rigid}. Also the within-sector angular blocks remain
+infinite-dimensional. No finite-dimensional truncation or trace identity
+is silently passed to the limit here.
+
+\section{Two obstructions to deformation arguments}
+\subsection{The sixth eigenvalue need not be monotone in offset}
+Let $j_{0,1}=\xi$, $j_{0,2}=\zeta$. The sixth eigenvalue of the unit disk
+is the simple radial eigenvalue $\zeta^2$, with normalized eigenfunction
+\[
+ u(x)=\frac{J_0(\zeta|x|)}{\sqrt\pi|J_1(\zeta)|}.
+\]
+Put $d_0=\xi/\zeta$, $d_-=1/10$, and $d_+=7/10$.
+The point $d_0e_1$ is a regular nodal point; $u(d_-e_1)$ and
+$u(d_+e_1)$ are nonzero. The small-hole theorem
+\cite[Theorem 1.14 and Remark 1.15]{p7-AFHL} gives, for $\varepsilon\downarrow0$,
+\begin{align*}
+ \lambda_6(\Omega_{\varepsilon,d_0})
+ &=\zeta^2+2\pi|\nabla u(d_0e_1)|^2\varepsilon^2(1+o(1)),\\
+ \lambda_6(\Omega_{\varepsilon,d_\pm})
+ &=\zeta^2+\frac{2\pi|u(d_\pm e_1)|^2}{|\log\varepsilon|}(1+o(1)).
+\end{align*}
+The simple eigenvalue remains rank six for sufficiently small holes,
+by spectral convergence and the gap to the other disk eigenvalues.
+Hence, for every sufficiently small fixed $\varepsilon>0$,
+\[
+ \lambda_6(\Omega_{\varepsilon,d_-})>
+ \lambda_6(\Omega_{\varepsilon,d_0})<
+ \lambda_6(\Omega_{\varepsilon,d_+}).
+\]
+All three domains have the same area and strictly eccentric holes.
+Thus neither direction of global offset monotonicity holds for individual
+eigenvalues. This does not contradict P\'olya; these small holes are already
+inside the known sufficient regime.
+
+\subsection{Circular stationarity does not force a contradiction}
+Fix an angular order $m\ge2$ and radial index $n\ge1$ for a concentric
+annulus, and put $j=j_{m,n}$. Its separated eigenbranch satisfies
+\[
+ \lambda_{m,n}(r)=j^2+C_{m,n}r^{2m}+o(r^{2m}),\qquad
+ C_{m,n}=\frac{4(j/2)^{2m}}{J'_m(j)^2m!(m-1)!}>0.
+\]
+Indeed, expand
+$J_m(\kappa)Y_m(r\kappa)-Y_m(\kappa)J_m(r\kappa)=0$
+using $J_m(x)/Y_m(x)=-\pi(x/2)^{2m}/[m!(m-1)!]+o(x^{2m})$
+and the Wronskian identity $Y_m(j)/J'_m(j)=-2/(\pi jJ'_m(j)^2)$.
+Therefore $(1-r^2)\lambda_{m,n}(r)=j^2-j^2r^2+o(r^2)$
+is below its limit $j^2$ for every sufficiently small $r>0$.
+The radial conjugation by $\sqrt\rho$ gives
+$-\partial_\rho^2+(m^2-1/4)/\rho^2$ on $(r,1)$, so
+$\lambda_{m,n}(r)\ge\pi^2/(1-r)^2$ and the normalized product tends
+to infinity. It has an interior stationary radius $r_*$.
+
+Mix equally the squared normal derivatives of normalized sine and cosine
+eigenfunctions. The resulting density $Q$ is constant on each circle.
+Hadamard variation and the Rellich identity give
+\[
+ I_{\rm in}=\lambda'(r_*)=\frac{2r_*\lambda}{1-r_*^2},\qquad
+ I_{\rm out}-r_*I_{\rm in}=2\lambda,
+\]
+where $I_{\rm in/out}$ are the boundary integrals of $Q$.
+Thus $Q_{\rm in}=Q_{\rm out}=\lambda/[\pi(1-r_*^2)]$, and both
+center-translation balances vanish. Actual annular eigenfunctions
+therefore realize these necessary first-order conditions. At an accidental
+crossing this need not be a differentiable ordered eigenvalue, and it
+does not establish an eccentric local minimum. It excludes only an
+argument based solely on these identities.
+
+\section{A stronger test and its computational limits}
+Consider
+\begin{equation}\label{p7-eq:harmonicfill}
+ \nminus\bigl(-\Delta_\D^D-E\mathbf1_{\Omega_{r,d}}\bigr)
+ \stackrel{?}{\le}\frac{E(1-r^2)}4.
+\end{equation}
+Zero extension of Dirichlet functions on $\Omega_{r,d}$ into $\D$
+shows that \eqref{p7-eq:harmonicfill}, if proved for every $E>0$, would imply
+weak P\'olya by strict counts and one-sided limits. Minimizing the energy
+inside the hole for a fixed boundary trace gives harmonic filling.
+The corresponding weighted eigenvalues are those of
+\[
+ \int_\D\nabla u\cdot\nabla\overline v
+   =\mu\int_{\Omega_{r,d}}u\overline v,
+ \qquad u,v\in H_0^1(\D).
+\]
+The positive finite eigenvalues, or equivalently the positive eigenvalues
+of the compact energy-normalized mass operator, determine the negative
+index in \eqref{p7-eq:harmonicfill}. The weighted mass has a nontrivial
+kernel consisting of functions supported in the hole; no coercivity of
+that mass on $H_0^1(\D)$ is assumed.
+More explicitly, if $\tau_j>0$ are the eigenvalues of the compact
+energy-normalized mass operator and $\mu_j=1/\tau_j$, then
+\[
+ \nminus(-\Delta_\D^D-E\mathbf1_{\Omega_{r,d}})
+ =\#\{j:\tau_j>1/E\}=\#\{j:\mu_j<E\}.
+\]
+
+The concentric instance of \eqref{p7-eq:harmonicfill} does follow from the
+supplied scalar shifted-moment argument. On $(-\infty,0)$ with Dirichlet
+condition at zero, take
+$H=-\partial_t^2-Ee^{2t}\mathbf1_{(\log r,0)}$.
+Its negative eigenvalues $-\kappa_j^2$ are the positive characteristic
+zeros used in that argument, whose half-plane contraction gives
+$\sum_j(\kappa_j+1/2)\le E(1-r^2)/8$.
+Separation of variables then bounds the full negative index by
+$\sum_j\#\{m\in\mathbb Z:m^2<\kappa_j^2\}
+\le2\sum_j(\kappa_j+1/2)$.
+To justify the disk-center endpoint, use functions avoiding the origin
+as a form core, since a point has zero $H^1$ capacity in the plane;
+negative indices are the suprema over such compactly supported subspaces.
+This recovers the concentric strengthening, not its eccentric version.
+
+An exploratory calculation used all $380$ real disk modes with eigenvalue
+below $1600$, $36$ radial and $128$ angular quadrature points in the hole,
+and the first $60$ weighted Ritz values. The eight configurations have
+$r\in\{0.2,0.5,0.75,0.9\}$ and $d/(1-r)\in\{0.5,0.95\}$.
+The smallest computed ratio $(1-r^2)\mu_k^{\rm Ritz}/(4k)$ was
+$1.101770344754602$, at $(r,d,k)=(0.2,0.4,39)$.
+The script, parameters, full basis list and outputs are retained alongside
+the report. These are ordinary floating-point approximations with
+unvalidated quadrature. Even exact conforming Ritz values are upper bounds,
+so favorable ratios establish no lower bound and exclude no continuum
+counterexample. The stronger claim \eqref{p7-eq:harmonicfill} remains open
+in this investigation.
+
+\section*{Conclusion and next test}
+The all-parameter target \eqref{p7-eq:target} remains unproved here.
+The useful structure identified is \eqref{p7-eq:special}--\eqref{p7-eq:rigid},
+with the exact area normalization \eqref{p7-eq:area}. The next informative
+analytic test is to derive a quantitative comparison for its exceptional
+coupled radial channels, retaining the infinite within-sector blocks,
+or to disprove the stronger one-circle harmonic-fill bound
+\eqref{p7-eq:harmonicfill}. Mere angular finite rank, a positive unrenormalized
+scattering generator, and circular stationarity do not provide the missing
+area payment.
+
+\begin{thebibliography}{9}
+\bibitem{p7-FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. \textbf{113} (2026), no.~2, e70425.
+\href{https://arxiv.org/html/2505.21737v2}{arXiv:2505.21737v2}.
+\bibitem{p7-CdV}
+Y.~Colin de Verdi\`ere,
+\emph{On the remainder in the Weyl formula for the Euclidean disk},
+S\'em. Th\'eor. Spectr. G\'eom. \textbf{29} (2010--2011), 1--13.
+\href{https://www.numdam.org/articles/10.5802/tsg.283/}{doi:10.5802/tsg.283}.
+\bibitem{p7-TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya inequality for simply connected planar domains},
+preprint (2026).
+\href{https://arxiv.org/abs/2610.13139}{arXiv:2610.13139}.
+\bibitem{p7-AFHL}
+L.~Abatangelo, V.~Felli, L.~Hillairet and C.~L\'ena,
+\emph{Spectral stability under removal of small capacity sets and
+applications to Aharonov--Bohm operators},
+J. Spectr. Theory \textbf{9} (2019), no.~2, 379--427.
+\href{https://arxiv.org/pdf/1611.06750}{arXiv:1611.06750};
+\href{https://doi.org/10.4171/JST/251}{doi:10.4171/JST/251}.
+\end{thebibliography}
+
+\subsection{Bounded numerical test}
+A stronger sufficient statement is
+
+\[
+n_-\!\left(-\Delta_{\mathbb D}^{D}-E\mathbf1_{\Omega_{r,d}}\right)
+\le \frac{E(1-r^2)}4.
+\]
+
+This allows harmonic filling of the hole. It follows for concentric shells from the supplied scalar moment proof; its eccentric version is \textbf{unproved here}. A bounded diagnostic tested its weighted disk eigenproblem, not the Dirichlet eccentric-annulus spectrum directly.
+
+\begin{itemize}
+\tightlist
+\item
+  Script: \href{2026-10-14-eccentric-annulus-proof-attempt/computations/harmonic_fill_diagnostic.py}{harmonic\_fill\_diagnostic.py}.
+\item
+  Data: \href{2026-10-14-eccentric-annulus-proof-attempt/computations/harmonic_fill_diagnostic.json}{harmonic\_fill\_diagnostic.json}, including full mode list and all computed values.
+\item
+  Basis: all 380 real unit-disk modes below energy 1600.
+\item
+  Hole quadrature: 36 radial and 128 angular points, including the radial Jacobian and all mass cross terms.
+\item
+  Parameters: \texttt{r\ in\ \{0.2,0.5,0.75,0.9\}}, \texttt{d/(1-r)\ in\ \{0.5,0.95\}}; first 60 weighted Ritz values in each of eight cases.
+\item
+  Minimum computed ratio: \texttt{1.101770344754602} at \texttt{(r,d,k)=(0.2,0.4,39)}.
+\item
+  The calculation used NumPy 2.0.2 and SciPy 1.13.1.
+\item
+  Reproduction: run \texttt{python3\ harmonic\_fill\_diagnostic.py} from \nolinkurl{research/eccentric-annuli/2026-10-14-eccentric-annulus-proof-attempt/computations/} in an environment with those dependencies; the script writes its JSON beside itself.
+\end{itemize}
+
+These are \textbf{floating-point approximations to conforming Ritz values, with unvalidated quadrature}. Exact Ritz values would be upper bounds. Favorable ratios therefore prove no eigenvalue lower bound, validate no all-rank inequality, and exclude no continuum counterexample. Mass-matrix definiteness after quadrature was not separately certified. No interval certificate or convergence study was performed.
+
+\par\clearpage\endgroup
+
+\end{document}

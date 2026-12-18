@@ -1,0 +1,421 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{5}
+
+\title{05. Every geodesic orbit closure is a torus, of dimension at most $n$}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Depends on:} notes 1, 2, 4.\qquad
+\textbf{Used in:} note~10 (obstructions), note~11 (surfaces), note~14
+(quantum-ergodicity contrast).  Logically
+\emph{parallel} to note~6, which builds a stronger object by a different route
+--- see Remark~\ref{rem:vs-note6}.
+\end{center}
+
+\medskip
+
+This note extracts the dynamical content of the hypothesis in its cleanest
+form, with
+no regularity assumptions on how the picture varies from orbit to orbit.  The
+conclusions --- zero entropy, no ergodicity, no hyperbolic closed geodesics ---
+are already enough to eliminate most candidate geometries, and they are what
+one should quote when the goal is to \emph{rule out} an example rather than to
+prove flatness.
+
+\section{A finite-dimensional invariant space of observables}
+
+Fix $z\in S^*M$ and let $K_z=\overline{\{G^tz:t\in\R\}}$ be its orbit
+closure.
+
+\begin{proposition}\label{prop:Wz}
+Assume $(M,g)$ admits an $N$-product basis.  There is a finite-dimensional
+complex subspace
+$W_z\subset C(K_z;\C)$, invariant under the Koopman action $u\mapsto u\circ
+G^t$, consisting of restrictions of smooth functions on $S^*M$, and containing the
+coordinate functions of a topological embedding of $K_z$.
+\end{proposition}
+
+\begin{proof}
+Take $\psi_1,\ldots,\psi_m\in\calB$ and $\Psi$ as in note~4, so that $\Psi$
+embeds $S^*M$ and $a$ fortiori $K_z$.  For $f_s=\psi_s\circ\pi$ put
+\[
+    V_{s,z}=\Span_\C\{f_s\circ G^t|_{K_z}:t\in\R\}.
+\]
+To see the dimension bound globally on $K_z$, use the restriction map
+\[
+    R_z:C(K_z)\longrightarrow C_b(\R),
+    \qquad R_zu(t)=u(G^tz).
+\]
+The orbit of $z$ is dense in $K_z$, so $R_z$ is injective, and it intertwines
+the Koopman action with translation on $\R$.  By Theorem~2.1,
+$R_zf_s$ is an exponential sum with at most $N$ frequencies, whose translates
+span a space of dimension at most $N$ by Lemma~2.6.  Injectivity of $R_z$
+therefore gives $\dim V_{s,z}\le N$.
+
+Being finite-dimensional and translation-invariant, $V_{s,z}$ is closed under
+the generator, so it contains $Xf_s|_{K_z}$.  The coordinates of
+$\Psi|_{K_z}$ are exactly the $f_s|_{K_z}$ and $Xf_s|_{K_z}$, so
+$W_z=V_{1,z}+\cdots+V_{m,z}$ works, with $\dim W_z\le mN$.
+\end{proof}
+
+\section{The orbit closure is a torus}
+
+\begin{theorem}[Toral orbit closures]\label{thm:torus}
+Assume $(M,g)$ admits an $N$-product basis.  For every $z\in S^*M$ there are
+$h_1,\ldots,h_L\in C(K_z;\C)$,
+real numbers $\tau_1,\ldots,\tau_L$, and a topological embedding
+$H=(h_1,\ldots,h_L):K_z\to\C^L$ with
+\[
+    H(G^ty)=\bigl(e^{i\tau_1t}h_1(y),\ldots,e^{i\tau_Lt}h_L(y)\bigr).
+\]
+Setting $T_z=\overline{\{(e^{i\tau_1t},\ldots,e^{i\tau_Lt}):t\in\R\}}\subset
+(S^1)^L$, the group $T_z$ is a torus, $H(K_z)=T_z\cdot H(z)$, and
+\[
+    K_z\simeq T_z/\Stab_{T_z}(H(z)).
+\]
+So $K_z$ is a torus and $G^t|_{K_z}$ is a linear translation flow with dense
+orbits.
+\end{theorem}
+
+\begin{proof}
+$W_z$ is finite-dimensional and Koopman-invariant, and $u\mapsto u\circ G^t$ is
+an isometry for the sup norm on $C(K_z)$.  So this is a bounded strongly
+continuous representation of $\R$ on a finite-dimensional space; as in
+Lemma~2.6, its generator is diagonalisable with purely imaginary spectrum.  Let
+$h_1,\ldots,h_L$ be a basis of $W_z$ consisting of Koopman eigenfunctions.  The
+displayed transformation rule is the eigenvector equation.  The map
+$H=(h_1,\ldots,h_L)$ is injective: if $H(y)=H(y')$ then every element of
+$W_z$ --- in particular every coordinate of the embedding of
+Proposition~\ref{prop:Wz}, each being a linear combination of the $h_\ell$ ---
+agrees at $y$ and $y'$, so $y=y'$.  An injective continuous map on the compact
+$K_z$ is a topological embedding.  The closure of the
+one-parameter subgroup $t\mapsto(e^{i\tau_\ell t})_\ell$ in the compact abelian
+group $(S^1)^L$ is a compact connected subgroup, hence a torus $T_z$; and
+$H(K_z)$, being the closure of the orbit of $H(z)$ under that one-parameter
+subgroup, is exactly $T_z\cdot H(z)$.
+The stabiliser is a closed subgroup of $T_z$, so
+$T_z/\Stab_{T_z}(H(z))$ is a compact connected abelian Lie group, hence itself
+a torus.
+\end{proof}
+
+\begin{theorem}[Smoothness and the contact bound]\label{thm:contact}
+Assume $(M,g)$ admits an $N$-product basis.  The orbit closure $K_z$ admits a
+smooth embedded
+parametrisation $\iota_z:D_z\hookrightarrow S^*M$, where
+$D_z=T_z/\Stab_{T_z}(H(z))$, conjugating the linear flow on $D_z$ to the
+geodesic flow on $K_z$.  If $\alpha$ is the canonical contact form on $S^*M$, then
+\[
+    \iota_z^*(d\alpha)=0,
+    \qquad\text{and consequently}\qquad
+    \dim K_z\le n .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Smoothness.}  The $h_\ell$ are restrictions of smooth functions on $S^*M$;
+let $\widetilde H:S^*M\to\C^L$ be a smooth extension of $H$.  The coordinates of
+$\Psi$ lie in $W_z$, so on $K_z$ there is a linear map $A:\C^L\to\R^{2m}$ with
+$\Psi=A\circ H$.  Let $j:D_z\to\C^L$ be the orbit map $j(a)=a\cdot H(z)$, which
+is a smooth embedding of the homogeneous space $D_z$.  Put
+$\iota_z=\Psi^{-1}\circ A\circ j$.  This is well defined, has image $K_z$ and
+is injective; and $\widetilde H\circ\iota_z=j$ is an immersion, so $\iota_z$ is
+an immersion, hence a smooth embedding of the compact $D_z$.
+
+\emph{Isotropy.}  The geodesic flow is the Reeb flow of $\alpha$, so
+$(G^t)^*\alpha=\alpha$ and $\alpha(X)=1$.  Put $\beta_z=\iota_z^*\alpha$.  The
+flow corresponds to a linear translation flow on the torus $D_z$ with dense
+orbits, and it preserves $\beta_z$; by continuity $\beta_z$ is invariant under
+\emph{all} translations of $D_z$, hence has constant coefficients in the
+standard coordinates, hence is closed.  Therefore
+$\iota_z^*(d\alpha)=d\beta_z=0$.
+
+\emph{Dimension.}  At any point, $d\alpha$ has one-dimensional kernel spanned
+by the Reeb direction and is symplectic on the $(2n-2)$-dimensional contact
+hyperplane $\ker\alpha$.  The tangent space $W$ of the orbit contains $X$ and
+satisfies $d\alpha|_W=0$; so $W\cap\ker\alpha$ has dimension $\dim W-1$ and is
+isotropic in a symplectic space of dimension $2n-2$, whence
+$\dim W-1\le n-1$.
+\end{proof}
+
+\begin{idea}
+Contact geometry is doing something very concrete here.  Invariant tori of a
+geodesic flow can be at most Lagrangian --- this is the Liouville--Arnold
+picture --- and the contact form is what measures Lagrangian-ness.  The bound
+$\dim K_z\le n$ against $\dim S^*M=2n-1$ is the source of every non-existence
+result below.
+\end{idea}
+
+\section{Dynamical consequences}
+
+\begin{corollary}[No dense orbit]\label{cor:no-dense}
+If $n\ge2$ and $M$ admits an $N$-product basis for some finite $N$, the geodesic
+flow has no dense orbit in
+$S^*M$.
+\end{corollary}
+
+\begin{proof}
+Every orbit closure has dimension at most $n<2n-1=\dim S^*M$.
+\end{proof}
+
+\begin{corollary}[Non-ergodicity]\label{cor:non-ergodic}
+If $M$ admits an $N$-product basis for some finite $N$, then the geodesic flow
+on $S^*M$ is not ergodic for
+Liouville measure.
+\end{corollary}
+
+\begin{proof}
+For $n\ge2$: Liouville measure has full support, and for a continuous flow on a
+compact metric space, ergodicity with respect to a full-support measure implies
+that almost every orbit is dense, contradicting
+Corollary~\ref{cor:no-dense}.  For $n=1$, $S^*M$ has two invariant components,
+so ergodicity fails outright.
+\end{proof}
+
+\begin{corollary}[Classification of invariant measures]\label{cor:measures}
+Every ergodic $G^t$-invariant Borel probability measure is the Haar measure of
+one of the tori $K_z$.
+\end{corollary}
+
+\begin{proof}
+Let $\nu$ be ergodic.  For $\nu$-a.e. $z$, Birkhoff averages along the orbit of
+$z$ converge weakly to $\nu$.  But $K_z$ is a torus carrying a dense linear
+flow, and dense linear flows on compact tori are uniquely ergodic with Haar
+measure as their unique invariant probability measure.
+\end{proof}
+
+\begin{corollary}[Entropy and exponents]\label{cor:entropy}
+Assume $M$ admits an $N$-product basis for some finite $N$.  Then:
+\textup{(i)} every ergodic invariant probability
+measure has zero metric entropy; \textup{(ii)} the topological entropy of the
+geodesic flow is zero; \textup{(iii)} all Liouville Lyapunov exponents vanish
+almost everywhere; \textup{(iv)} there are no hyperbolic closed geodesics.
+\end{corollary}
+
+\begin{proof}
+(i) A torus translation has zero entropy; apply
+Corollary~\ref{cor:measures}.  (ii) The variational principle for flows.
+(iii) Entropy is affine under ergodic decomposition, so (i) gives
+$h_L(G^1)=0$ for Liouville measure $L$.  The time-one map $G^1$ is smooth and
+$L$ is a smooth invariant measure; Pesin's entropy formula \cite{Pesin}
+therefore gives
+\[
+    0=h_L(G^1)
+      =\int_{S^*M}\sum_{\chi_j(z)>0}\chi_j(z)\dd L(z).
+\]
+Thus all positive Lyapunov exponents vanish almost everywhere.  Since
+$DG^t$ preserves $d\alpha$ on the contact distribution, the transverse
+exponents occur in opposite pairs, while the flow direction has exponent
+zero; hence all exponents vanish.  (iv) A point on the stable manifold of a
+hyperbolic closed geodesic, but not on the orbit itself, would have
+$\omega$-limit set equal to that closed geodesic.  Under the hypothesis its
+forward orbit is dense in the torus $K_z$, so its $\omega$-limit is all of
+$K_z$, which is then a single closed orbit --- but then the point lies on that
+orbit, a contradiction.
+\end{proof}
+
+\begin{corollary}[Chaos is excluded]\label{cor:chaos}
+No closed manifold whose geodesic flow is Liouville-ergodic admits an
+$N$-product basis for any finite $N$.  The existence of such a basis is
+likewise incompatible with weak mixing, with positive Liouville entropy, with
+an Anosov geodesic flow, and with the existence of even a single hyperbolic
+closed geodesic.  By the Anosov property of geodesic flows in negative
+curvature, no closed negatively curved manifold admits an $N$-product basis for
+any finite $N$.
+\end{corollary}
+
+\section{Relation to the phase torus of note~6}
+
+\begin{remark}\label{rem:vs-note6}
+Theorem~\ref{thm:torus} produces, for each $z$ separately, a torus $T_z$ acting
+on $K_z$.  Nothing here says that $T_z$ has the same dimension for different
+$z$, that it varies continuously, or that it acts on any open subset of $S^*M$.
+Note~6 constructs instead a single torus $\T^r$ acting freely and analytically
+on an open connected subset $\calU\subset S^*M$, with the geodesic flow sitting
+inside it as straight-line motion.  That is strictly more information, and it
+costs the analyticity of note~4 and a global frequency-labelling argument.  The
+present note is the version that survives if one only wants dynamical
+obstructions; note~6 is the version needed for flatness.
+\end{remark}
+
+\begin{caution}
+The tori of this note live in $S^*M$, not in $M$, and they need not descend to
+anything downstairs.  Even on a flat torus, $G^t(x,v)=(x+tv,v)$, so the base
+translation associated with a phase rotation depends on the fibre direction.
+Deducing that the torus \emph{does} move the base in a $v$-independent way is
+exactly the content of note~7, and it is where the sparsity hypothesis has to
+be used a second time.
+\end{caution}
+
+\begin{thebibliography}{9}
+\bibitem{Pesin} Ya.~B.~Pesin, \emph{Characteristic Lyapunov exponents and
+smooth ergodic theory}, Russian Math. Surveys \textbf{32} (1977), no.~4,
+55--114.
+\end{thebibliography}
+
+\end{document}

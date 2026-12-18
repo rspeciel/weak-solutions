@@ -1,0 +1,130 @@
+# Parameters of the current working version of the algorithm.
+#
+# This file is the single source of every constant. The overview's
+# parameter table is generated from it, and the algorithm, the verifier
+# and, later, Lean all read it. Values are exact: integers, or rationals
+# written as "p/q" strings. Never use TOML floats.
+#
+# Changing a value changes the algorithm: update overview.tex, raise
+# algorithm_version and add a line to the overview's list of changes, in
+# the same pull request.
+#
+# The first group is chosen. Every value in the second group follows from
+# the first and is certified by a check in computation/verifier/constants/
+# (named in the comment above it); the check fails if a chosen value moves
+# without the derived ones being updated.
+
+algorithm_version = "0.1"
+
+# ---------------------------------------------------------------------------
+# Chosen values.
+
+# The target of the whole project, fixed by its statement.
+[parameters.beta]
+value = "99/100"
+symbol = '\beta'
+meaning = "Final universal factor"
+
+[parameters.s]
+value = "1/640"
+symbol = 's'
+meaning = "Side of a fine hexagonal cell"
+
+[parameters.q]
+value = "6/19"
+symbol = 'q'
+meaning = "Perimeter weight of the hull, in cell units: the hull minimizes 19n + 6b"
+
+[parameters.theta]
+value = "49977/50000"
+symbol = '\theta'
+meaning = "Spectral factor of the weighted mask target"
+
+[parameters.epsilon]
+value = "3/5000"
+symbol = '\varepsilon'
+meaning = "Energy loss of the collar localization"
+
+[parameters.v]
+value = "33/50"
+symbol = 'v'
+meaning = "Potential factor of the collar localization"
+
+[parameters.L]
+value = 6830
+symbol = 'L'
+meaning = "Side of the localization square, at eigenvalue 1"
+
+[parameters.a]
+value = "51/80"
+symbol = 'a'
+meaning = "Side of a coarse square"
+
+[parameters.rho_bulk]
+value = "12501/12500"
+symbol = '\rho_{\mathrm{bulk}}'
+meaning = "Certified bulk overcount of the coarse matrix on full squares"
+
+[parameters.gram_grid]
+value = 8
+symbol = 'g'
+meaning = "Subdivision of a boundary coarse square into g by g subsquares, whose Gram matrices are its templates"
+
+[parameters.corridor_side]
+value = 3
+symbol = 'b'
+meaning = "Side of a macrocell in the corridor certificate"
+
+[parameters.cr_constant]
+value = "1/27"
+symbol = 'c_{\mathrm{CR}}'
+meaning = "Squared Crouzeix–Raviart interpolation constant of an equilateral triangle, divided by its squared side"
+
+[parameters.cr_bootstrap]
+value = "5/64"
+symbol = 'c_{0}'
+meaning = "Elementary bound on that constant, used to certify the sharper one"
+
+[parameters.cr_subdivision]
+value = 8
+symbol = 'm_{\mathrm{CR}}'
+meaning = "Subdivision of the triangle side in the certificate of the CR constant"
+
+# ---------------------------------------------------------------------------
+# Derived values, each certified by the check named above it.
+
+# constants.verify_global
+[parameters.J]
+value = 3710007
+symbol = 'J'
+meaning = "Rank cutoff: the number of Dirichlet eigenvalues at most 1 of the square of side L"
+
+# constants.verify_global
+[parameters.z_star]
+value = "1203443299/200000000"
+symbol = 'z_*'
+meaning = "Upper bound for the scaled collar width"
+
+# constants.verify_global
+[parameters.global_margin]
+value = "199998948069/200000000000"
+symbol = '\gamma_{\mathrm{glob}}'
+meaning = "Upper bound for the ratio of the global budget, which must stay below 1"
+
+# constants.verify_global
+[parameters.cell_cap]
+value = 7346708919166
+symbol = 'N_*'
+meaning = "Most fine cells in an active mask"
+
+# constants.verify_global
+[parameters.diameter_cap]
+value = 23300000
+symbol = 'D_*'
+meaning = "Upper bound for the diameter of an active witness mask"
+
+# constants.verify_global
+[parameters.support_cap]
+value = 161915469
+symbol = 'M_*'
+meaning = "Most coarse squares meeting an active witness mask, for a favorable coarse grid"

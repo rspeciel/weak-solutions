@@ -1,0 +1,380 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Sone}{\mathbb S^1}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\AlgArea}{\operatorname{AlgArea}}
+\newcommand{\dd}{\,d}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\title{Antipodal Projection and Quantitative Slack}
+\author{}
+\date{July 2026}
+\hypersetup{
+  pdftitle={Antipodal Projection and Quantitative Slack},
+  pdfauthor={}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note isolates the exact information carried by antipodal pairs of
+distance profiles.  The canonical projection onto the antipodally tight
+profiles is nonexpanding in \(L^\infty\).  Its differential is orthogonal to
+the discarded even slack, and the two pieces satisfy a pointwise Pythagorean
+identity.  The odd Fourier calibration charges the Dirichlet energy of the
+slack, while a nonlinear threshold family controls its truncated size.
+These are proved estimates, but neither currently controls the signed
+angular exchange associated with a handle.
+\end{abstract}
+
+\section{Standing assumptions and notation}
+
+Let
+\[
+ C=\mathbb R/2\pi\mathbb Z,
+ \qquad
+ d_C(s,t)=\min_{k\in\mathbb Z}|s-t+2\pi k|.
+\]
+Throughout, \(M\) is a compact connected oriented Riemannian surface with
+exactly one boundary component, parametrized in its induced positive
+orientation by
+\(\iota:C\to\partial M\), and it is \emph{exactly normalized}:
+\[
+ \iota^*(g|_{\partial M})=ds^2,
+ \qquad
+ d_M(\iota(s),\iota(t))=d_C(s,t).
+\]
+For \(\alpha\in C\), set
+\[
+ u_\alpha(p)=d_M(p,\iota(\alpha)).
+\]
+At almost every interior point where \(u_\alpha\) is differentiable,
+\(|du_\alpha|=1\).  In an oriented orthonormal frame \((e_1,e_2)\), write
+\[
+ q_p(\alpha)=du_\alpha(e_1)+i\,du_\alpha(e_2)\in\Sone.
+\]
+For a bounded complex map \(q\) on \(C\), let \(q_r\) denote its Poisson
+smoothing at radius \(0<r<1\), and put
+\[
+ \frac1\pi\AlgArea(q_r)
+ =\frac1{2\pi}\int_0^{2\pi}\det(q_r,(q_r)')\dd\alpha.
+\]
+The associated visual density for the raw profile is denoted by
+\(\calW_r(p)\).  Its exact boundary action is
+\begin{equation}\label{eq:B}
+ B(r)=\frac{16}{\pi}
+ \sum_{\substack{n\geq1\\n\ {\rm odd}}}\frac{r^{2n}}{n^2}.
+\end{equation}
+Only this established action identity, not its proof, is used below.
+
+\section{The canonical injective-hull projection}
+
+Let
+\[
+ \mathcal E(C)=
+ \{f:C\to\mathbb R:\operatorname{Lip}(f)\leq1,\
+ f(\alpha)+f(\alpha+\pi)=\pi\}.
+\]
+Write \(U(p)(\alpha)=u_\alpha(p)\) for the raw distance-profile map.
+
+\begin{proposition}[Antipodal retraction]\label{prop:antipodal-retraction}
+For a \(1\)-Lipschitz function \(f:C\to\mathbb R\), define
+\[
+ (Tf)(\alpha)
+ =\frac{\pi+f(\alpha)-f(\alpha+\pi)}2.
+\]
+Then \(T\) is a \(1\)-Lipschitz retraction in the \(L^\infty\) norm onto
+\(\mathcal E(C)\).  It preserves every odd scalar Fourier coordinate and
+kills every even nonconstant coordinate.  Consequently \(T\circ U\) is a
+canonical boundary-fixing \(1\)-Lipschitz map from \(M\) to
+\(\mathcal E(C)\).
+\end{proposition}
+
+\begin{proof}
+The antipodal identity for \(Tf\) is immediate.  Averaging the two Lipschitz
+estimates at \(\alpha,\beta\) proves that \(Tf\) is \(1\)-Lipschitz; the
+antipodal Lipschitz bound also places its values in \([0,\pi]\).  For \(f,g\),
+\[
+ \|Tf-Tg\|_\infty\leq\|f-g\|_\infty.
+\]
+If \(f\in\mathcal E(C)\), then \(Tf=f\).  Translation by \(\pi\) acts on the
+\(n\)-th Fourier mode by \((-1)^n\), proving the Fourier assertion.
+Finally,
+\(\|U(p)-U(q)\|_\infty\leq d_M(p,q)\), and the boundary profiles already
+belong to \(\mathcal E(C)\).
+\end{proof}
+
+\section{Exact antipodal differential splitting}
+
+For \(p\in M\) and \(\alpha\in C\), put
+\begin{equation}\label{eq:FG}
+ F_\alpha(p)=\frac{\pi+u_\alpha(p)-u_{\alpha+\pi}(p)}2,
+ \qquad
+ G_\alpha(p)=\frac{u_\alpha(p)+u_{\alpha+\pi}(p)-\pi}2.
+\end{equation}
+Then \(u_\alpha=F_\alpha+G_\alpha\),
+\(F_{\alpha+\pi}=\pi-F_\alpha\), and
+\(G_{\alpha+\pi}=G_\alpha\geq0\).  The nonnegativity follows from the
+triangle inequality and the exact antipodal boundary distance.  On the
+distinguished boundary, and on the round hemisphere, \(G_\alpha=0\).
+Moreover, \(F=T\circ U\), so \(G\) is exactly the information discarded by
+the retraction in Proposition~\ref{prop:antipodal-retraction}.
+
+\begin{theorem}[Antipodal Pythagorean splitting]
+\label{thm:pythagorean}
+For almost every \((p,\alpha)\) at which both distance functions in
+\eqref{eq:FG} are differentiable,
+\begin{equation}\label{eq:orthogonal}
+ \ip{dF_\alpha}{dG_\alpha}=0,
+ \qquad
+ |dF_\alpha|^2+|dG_\alpha|^2=1.
+\end{equation}
+In an oriented orthonormal frame, define
+\[
+ q_p^{\mathrm{o}}(\alpha)
+ =\frac{q_p(\alpha)-q_p(\alpha+\pi)}2,
+ \qquad
+ q_p^{\mathrm{e}}(\alpha)
+ =\frac{q_p(\alpha)+q_p(\alpha+\pi)}2.
+\]
+These are the complex representatives of \(dF_\alpha\) and
+\(dG_\alpha\), respectively, and satisfy
+\begin{equation}\label{eq:qsplit}
+ \operatorname{Re}\bigl(q_p^{\mathrm{o}}
+ \overline{q_p^{\mathrm{e}}}\bigr)=0,
+ \qquad
+ |q_p^{\mathrm{o}}|^2+|q_p^{\mathrm{e}}|^2=1.
+\end{equation}
+If \(\calW_r^{\mathrm{o}}\) and \(\calW_r^{\mathrm{e}}\) denote their Abel
+algebraic-area densities, then
+\begin{equation}\label{eq:Wsplit}
+ \calW_r=\calW_r^{\mathrm{o}}+\calW_r^{\mathrm{e}},
+ \qquad
+ \int_M\calW_r^{\mathrm{o}}\dd A=B(r),
+ \qquad
+ \int_M\calW_r^{\mathrm{e}}\dd A=0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write \(a=du_\alpha\) and \(b=du_{\alpha+\pi}\).  The eikonal identity gives
+\(|a|=|b|=1\), while
+\(dF_\alpha=(a-b)/2\) and \(dG_\alpha=(a+b)/2\).  Therefore
+\[
+ \ip{dF_\alpha}{dG_\alpha}
+ =\frac{|a|^2-|b|^2}{4}=0,
+\]
+and the parallelogram identity gives the second equality in
+\eqref{eq:orthogonal}.  The same calculation in complex notation proves
+\eqref{eq:qsplit}.
+
+The map \(q^{\mathrm{o}}\) is anti-periodic under
+\(\alpha\mapsto\alpha+\pi\), so it has only odd Fourier modes.  The map
+\(q^{\mathrm{e}}\) is \(\pi\)-periodic, so it has only even modes.
+Orthogonality of the Fourier supports gives the pointwise sum in
+\eqref{eq:Wsplit}.  Equivalently, the odd Fourier coordinates of the raw
+profile are exactly those of \(F\), and the even coordinates are exactly
+those of \(G\).  The even-coordinate primitive has zero boundary trace
+because \(G=0\) on the distinguished boundary; Stokes therefore gives zero
+total even action.  The odd action is the full boundary action \(B(r)\).
+\end{proof}
+
+\begin{remark}[What the splitting does and does not accomplish]
+The discarded differential is orthogonal to the retained one and carries
+zero \emph{total signed} Abel action.  It can nevertheless create substantial
+pointwise positive and negative action.  Deleting the even modes therefore
+keeps the boundary action but destroys the unit-circle structure used by
+circular-order arguments.  The Pythagorean constraints alone do not imply a
+sharp pointwise bound; the explicit high-frequency rejection tests are
+recorded, once only, in the separate open-routes and stress-tests note.
+\end{remark}
+
+\section{The odd Fourier form detects slack energy}
+
+Put
+\begin{equation}\label{eq:Czero}
+ C_0:=\frac{14\zeta(3)}{\pi}
+      =5.356772344\ldots
+      =1.705113595\ldots\,\pi
+\end{equation}
+and
+\begin{equation}\label{eq:epsilonzero}
+ \varepsilon_0:=2\pi-C_0
+ =0.926412963\ldots.
+\end{equation}
+The universal odd Fourier calibration proves
+\(\Area(M)\geq C_0\).  Thus any counterexample of area
+\(2\pi-\delta\) necessarily has \(0<\delta\leq\varepsilon_0\), and its
+least-genus inversion scale satisfies
+\[
+ \rho_\delta=\frac12\sqrt{\pi\delta}
+ \leq0.852996506\ldots.
+\]
+
+\begin{theorem}[Odd-part energy gap]\label{thm:odd-energy-gap}
+Every exactly normalized filling satisfies
+\begin{equation}\label{eq:odd-energy-gap}
+ \Area(M)\geq
+ C_0+\frac1{2\pi}
+ \int_M\int_C |dG_\alpha|^2\dd\alpha\dd A.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For the raw profile, let \(X_n,Y_n\) be its scalar cosine and sine
+coordinates with normalization
+\[
+ X_n=\frac1\pi\int_Cu_\alpha\cos(n\alpha)\dd\alpha,
+ \qquad
+ Y_n=\frac1\pi\int_Cu_\alpha\sin(n\alpha)\dd\alpha.
+\]
+For finite \(N\), set
+\[
+ \omega_N
+ =\sum_{\substack{1\leq n\leq N\\n\ {\rm odd}}}
+ dX_n\wedge dY_n.
+\]
+The odd Fourier coordinates of the raw profile are exactly those of
+\(F_\alpha\).  At a regular point, Parseval and the determinant inequality
+used in the universal Fourier calibration give
+\[
+ \omega_N(e_1,e_2)
+ \leq\frac1{2\pi}\int_C|dF_\alpha|^2\dd\alpha.
+\]
+The Pythagorean identity \eqref{eq:orthogonal} therefore yields
+\[
+ \omega_N(e_1,e_2)
+ \leq
+ 1-\frac1{2\pi}\int_C|dG_\alpha|^2\dd\alpha.
+\]
+Integrating and applying Stokes gives
+\[
+ \frac{16}{\pi}
+ \sum_{\substack{1\leq n\leq N\\n\ {\rm odd}}}\frac1{n^3}
+ \leq
+ \Area(M)-\frac1{2\pi}
+ \int_M\int_C|dG_\alpha|^2\dd\alpha\dd A.
+\]
+Let \(N\to\infty\).  Only the scalar boundary actions are passed to the
+limit; no infinite unweighted differential form is invoked.
+\end{proof}
+
+In particular, a counterexample of deficit \(\delta\) would satisfy
+\begin{equation}\label{eq:G-energy-budget}
+ \int_M\int_C|dG_\alpha|^2\dd\alpha\dd A
+ \leq2\pi(\varepsilon_0-\delta).
+\end{equation}
+Thus the slack is not merely sign-invisible: its differential energy is
+charged against the gap between \(C_0\) and \(2\pi\).
+
+\section{A nonlinear threshold family}
+
+For \(R\in[0,\pi]\), define
+\begin{equation}\label{eq:HR}
+ H_{R,\alpha}
+ =(F_\alpha-R-G_\alpha)_+
+ -(R-F_\alpha-G_\alpha)_+.
+\end{equation}
+Using \(F_\alpha-G_\alpha=\pi-u_{\alpha+\pi}\) and
+\(F_\alpha+G_\alpha=u_\alpha\), this is equivalently
+\begin{equation}\label{eq:HR-distance}
+ H_{R,\alpha}
+ =(\pi-R-u_{\alpha+\pi})_+-(R-u_\alpha)_+.
+\end{equation}
+
+\begin{theorem}[Nonlinear antipodal-slack calibration]
+\label{thm:slack-calibration}
+For almost every \((p,\alpha)\),
+\begin{equation}\label{eq:dHR}
+ dH_{R,\alpha}=
+ \begin{cases}
+  du_\alpha,&u_\alpha<R,\\
+  -du_{\alpha+\pi},&u_{\alpha+\pi}<\pi-R,\\
+  0,&u_\alpha\geq R\ \text{and}\
+       u_{\alpha+\pi}\geq\pi-R.
+ \end{cases}
+\end{equation}
+The first two regions are disjoint up to their null seams.  If
+\begin{equation}\label{eq:DR}
+ D_R(p)
+ :=\{\alpha\in C:
+       u_\alpha(p)\geq R,\
+       u_{\alpha+\pi}(p)\geq\pi-R\},
+\end{equation}
+then, for every \(R\in[0,\pi]\),
+\begin{equation}\label{eq:slack-fixed-R}
+ \Area(M)\geq
+ C_0+\frac1{2\pi}\int_M|D_R(p)|\dd A(p).
+\end{equation}
+More generally, for every probability measure \(\nu\) on \([0,\pi]\),
+\begin{equation}\label{eq:slack-nu}
+ \Area(M)\geq C_0+\frac1{2\pi}
+ \int_M\int_C
+ \nu\!\left([F_\alpha-G_\alpha,F_\alpha+G_\alpha]\right)
+ \dd\alpha\dd A.
+\end{equation}
+For normalized Lebesgue measure this becomes
+\begin{equation}\label{eq:slack-uniform}
+ \Area(M)\geq C_0+\frac1{2\pi^2}
+ \int_M\int_C\sigma_\alpha\dd\alpha\dd A,
+\end{equation}
+where
+\begin{equation}\label{eq:sigma}
+ \sigma_\alpha
+ =\min\{u_\alpha,\pi\}
+  +\min\{u_{\alpha+\pi},\pi\}-\pi.
+\end{equation}
+When both antipodal distances are at most \(\pi\),
+\(\sigma_\alpha=2G_\alpha\).
+\end{theorem}
+
+\begin{proof}
+The Lipschitz chain rule applied to \eqref{eq:HR-distance} gives
+\eqref{eq:dHR}; the triangle inequality
+\(u_\alpha+u_{\alpha+\pi}\geq\pi\) makes the two nonzero regions disjoint.
+On the distinguished boundary,
+\[
+ H_{R,\alpha}(\iota(t))=d_C(t,\alpha)-R.
+\]
+Its nonconstant Fourier coefficients are therefore the triangular-wave
+coefficients used in the universal Fourier calibration.
+
+Apply that finite calibration to the family \(H_{R,\alpha}\).  At a regular
+point its Parseval bound is
+\[
+ \omega_{R,N}(e_1,e_2)
+ \leq\frac1{2\pi}\int_C|dH_{R,\alpha}|^2\dd\alpha
+ =1-\frac{|D_R(p)|}{2\pi}.
+\]
+Stokes and \(N\to\infty\) give \eqref{eq:slack-fixed-R}.  Integrating the
+finite forms against \(\nu\), then using Fubini, gives
+\eqref{eq:slack-nu}.  For uniform \(\nu\), the length of
+\[
+ [F_\alpha-G_\alpha,F_\alpha+G_\alpha]\cap[0,\pi]
+ =[\pi-u_{\alpha+\pi},u_\alpha]\cap[0,\pi]
+\]
+is exactly \(\sigma_\alpha\), proving \eqref{eq:slack-uniform}.
+\end{proof}
+
+\begin{remark}[Quantitative content and limitation]
+Equations \eqref{eq:G-energy-budget} and \eqref{eq:slack-uniform} are
+independent restrictions on a counterexample: one controls the Dirichlet
+energy of \(G\), and the other controls its truncated size.  Neither estimate
+connects the remaining slack to the signed angular flux carried by a handle.
+That connection is an open problem and is recorded in the open-routes note.
+\end{remark}
+
+\end{document}

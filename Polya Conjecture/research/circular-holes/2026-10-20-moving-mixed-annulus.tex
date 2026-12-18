@@ -1,0 +1,1002 @@
+% Created: 2026-10-19
+% Edited: 2026-11-19, 2026-12-15, 2026-12-17
+% Merged from: RESULT.md; AUDIT.md; CONTINUATION.md; WINDOW.md; continuation_results.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newcommand{\D}{\mathbb D}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\negind}{n_-}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Uniform mixed-annulus counting\\
+and a certified necklace comparison}
+\author{}
+\date{}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+}\makeatother
+\begin{document}
+\maketitle
+Uniformity in the inner radius is essential for growing rings.
+A common shift of both floors changes the perimeter term. The
+asymptotic argument uses classical uniform Bessel and Airy estimates.
+The independent review and extensions below specify what was checked.
+
+\begin{abstract}
+We prove a two-term counting law, uniform in the inner radius on compact
+subintervals of $(0,1)$, for a circular annulus with Neumann inner
+boundary and Dirichlet outer boundary. The proof combines an elementary
+uniform radial count--action estimate with Bessel phase asymptotics and
+equidistribution. This removes the moving-annulus hypothesis in the
+preceding continuation plan and proves its counting surplus for growing
+circular necklaces. A separate exact integer-interval certificate
+establishes the proposed finite comparison at $m=64$. These results
+concern specified geometries and energies. The Dirichlet P\'olya
+conjecture for arbitrary bounded planar domains is not proved.
+\end{abstract}
+
+\section{Conventions and results}
+
+All counts are inclusive. For a bounded open set $U\subset\mathbb R^2$,
+\[
+ N_U(E)=\#\{k:\lambda_k(U)\le E\},
+\]
+where the eigenvalues of the Friedrichs Dirichlet Laplacian are repeated
+with multiplicity. The full objective remains
+\[
+ N_U(E)\le\frac{|U|E}{4\pi}\qquad(E>0).
+\]
+Write $N_{\mathrm N,B_b}(E)$ for the Neumann count on the disk of radius
+$b$, including its zero eigenvalue, and $N_{\mathrm{ND},a}(E)$ for the
+count on $a<|x|<1$ with Neumann inner boundary and Dirichlet outer
+boundary.
+
+The first result supplies the analytic input missing from
+\cite{Plan}.
+
+\begin{theorem}\label{thm:uniform}
+For every compact interval $I\Subset(0,1)$,
+\[
+ N_{\mathrm{ND},a}(t^2)
+ =\frac{1-a^2}{4}t^2+\frac{a-1}{2}t+o(t)
+ \qquad(t\longrightarrow\infty),
+\]
+uniformly for $a\in I$.
+\end{theorem}
+
+For the necklaces in \cite{Plan}, put
+\begin{equation}\label{eq:necklace}
+ R=\frac{13}{20},\qquad \beta=\frac74,\qquad \alpha=\frac54,\qquad
+ r_m=\frac{\beta}{m},\qquad t_m=\alpha m,\qquad E_m=t_m^2,
+\end{equation}
+and
+\[
+ \Omega_m=\D\setminus
+ \bigcup_{j=0}^{m-1}\overline{B(Re^{i\theta_j},r_m)}.
+\]
+The regular placement has $\theta_j=2\pi j/m$. The nonuniform placements
+considered below have cyclic gaps $\Delta_j$ satisfying
+\begin{equation}\label{eq:angular}
+ 2\arcsin(r_m/R)<\Delta_j\le
+ \frac{101}{100}\frac{2\pi}{m},
+ \qquad \sum_j\Delta_j=2\pi.
+\end{equation}
+
+\begin{theorem}\label{thm:necklace}
+For the regular placements, and uniformly over the placements satisfying
+\eqref{eq:angular},
+\begin{align}
+ N_{\Omega_m}(E_m)
+ &\le \frac{25m^2}{64}-\frac{407m}{256}+o(m),\label{eq:upper}\\
+ \frac{|\Omega_m|E_m}{4\pi}-N_{\Omega_m}(E_m)
+ &\ge\frac{403m}{1024}+o(m).\label{eq:surplus}
+\end{align}
+At $m=64$, for every placement satisfying \eqref{eq:angular}, including
+the regular placement,
+\[
+ N_{\Omega_{64}}(6400)\le1500
+ <\frac{|\Omega_{64}|\,6400}{4\pi}
+ =\frac{24375}{16}.
+\]
+\end{theorem}
+
+The asymptotic statement has no effective onset. It concerns the
+energies $E_m=25m^2/16$, not every energy of any fixed necklace.
+
+\section{Uniform counting for the mixed annulus}
+
+\subsection{Radial action and exact phase counting}
+
+Let $d_{n,a}(t)$ be the inclusive radial count in angular order $n\ge0$,
+without angular multiplicity. Then
+\begin{equation}\label{eq:multiplicity}
+ N_{\mathrm{ND},a}(t^2)=d_{0,a}(t)+2\sum_{n\ge1}d_{n,a}(t).
+\end{equation}
+The angular-energy inequality gives $d_{n,a}(t)=0$ for $n\ge t$:
+every nonzero radial function has angular Rayleigh quotient strictly
+larger than $n^2$ when $n>0$.
+
+Define the radial action
+\begin{equation}\label{eq:action}
+ F_a(s)=\frac1\pi\int_a^1
+       \left(1-\frac{s^2}{r^2}\right)_+^{1/2}\dd r
+       =g_1(s)-g_a(s),
+\end{equation}
+where
+\[
+ g_b(s)=
+ \begin{cases}
+ \displaystyle
+ \frac{\sqrt{b^2-s^2}-s\arccos(s/b)}{\pi},&0\le s<b,\\[5pt]
+ 0,&s\ge b.
+ \end{cases}
+\]
+
+Use the continuous Bessel phases
+\[
+ J_n(x)+iY_n(x)=M_n(x)e^{i\theta_n(x)},\qquad
+ J_n'(x)+iY_n'(x)=P_n(x)e^{i\varphi_n(x)},
+\]
+with $M_n,P_n>0$ and branches
+\[
+ \theta_n(0+)=-\frac\pi2,\qquad
+ \varphi_n(0+)=\frac\pi2.
+\]
+These are the conventions of \cite[\S10.18]{DLMF}. The Wronskian gives
+\[
+ M_n(x)^2\theta_n'(x)=\frac2{\pi x},\qquad
+ M_n(x)P_n(x)\sin(\varphi_n(x)-\theta_n(x))=\frac2{\pi x}.
+\]
+The phase difference belongs to $(0,\pi)$ near zero and cannot cross
+an endpoint, so
+\[
+ \theta_n'(x)>0,\qquad
+ 0<\varphi_n(x)-\theta_n(x)<\pi \quad(x>0).
+\]
+The radial solution with inner Neumann condition is proportional to
+\[
+ Y_n'(at)J_n(tr)-J_n'(at)Y_n(tr)
+ =P_n(at)M_n(tr)\sin(\varphi_n(at)-\theta_n(tr)).
+\]
+Sturm oscillation, with a zero at the outer endpoint included, yields
+the exact identity
+\begin{equation}\label{eq:exactphase}
+ d_{n,a}(t)
+ =1+\left\lfloor
+       \frac{\theta_n(t)-\varphi_n(at)}{\pi}
+      \right\rfloor.
+\end{equation}
+Indeed, the initial phase difference lies in $(-\pi,0)$, and
+$\theta_n(tr)$ is strictly increasing. Thus no integer offset in
+\eqref{eq:exactphase} is left undetermined.
+
+\subsection{A uniform bound through the turning regions}
+
+\begin{lemma}\label{lem:rough}
+For $I\Subset(0,1)$ there is $C_I$ such that
+\[
+ \left|d_{n,a}(t)-tF_a(n/t)\right|\le C_I
+\]
+for all $t\ge1$, $a\in I$, and $n\ge0$.
+\end{lemma}
+
+\begin{proof}
+For $n\ge1$, set $\nu=(n^2-\tfrac14)^{1/2}$ and $v(r)=\sqrt r\,u(r)$,
+where $u(a)=1$ and $u'(a)=0$. Then
+\[
+ v''+\left(t^2-\frac{\nu^2}{r^2}\right)v=0,\qquad
+ v(a)=\sqrt a>0,\qquad v'(a)=\frac1{2\sqrt a}>0.
+\]
+There is no zero in the forbidden interval: while $r\le\nu/t$, positivity
+of $v$ implies $v''\ge0$, and the positive initial value and derivative
+therefore remain positive.
+
+Put
+\[
+ r_t=\frac{\nu}{t},\qquad
+ r_c=\frac{\sqrt{\nu^2+\nu^{4/3}}}{t},\qquad
+ k(r)=\sqrt{t^2-\nu^2/r^2}\quad(r>r_t).
+\]
+The initial allowed interval satisfies
+\[
+ (r_c-r_t)k(r_c)
+ =\nu^{2/3}\left(1-(1+\nu^{-2/3})^{-1/2}\right)\le\frac12.
+\]
+Comparison with a constant-frequency oscillator shows that $v$ has no
+zero before $r_c$: at the beginning of this allowed interval its value
+and derivative are positive, and its length is less than a quarter of
+the period corresponding to its largest frequency. This also applies
+when $a$ lies between $r_t$ and $r_c$. Moreover, writing
+$z=\sqrt{t^2r^2-\nu^2}$,
+\[
+ \int_{r_t}^{r_c}k(r)\dd r
+ =z-\nu\arctan(z/\nu)\big|_{z=\nu^{2/3}}
+ \le\frac{z^3}{3\nu^2}\big|_{z=\nu^{2/3}}
+ =\frac13.
+\]
+If $r_c\ge1$, these observations already give the required estimate.
+
+Otherwise start at $r_0=\max(a,r_c)$, where $v(r_0)>0$, and use the
+Pr\"ufer angle
+\[
+ v=A\sin\vartheta,\qquad v'=kA\cos\vartheta,\qquad
+ \vartheta(r_0)\in(0,\pi).
+\]
+With $\dd S=k\,\dd r$ one obtains
+\begin{equation}\label{eq:prufer}
+ \frac{\dd\vartheta}{\dd S}=1+g\sin2\vartheta,\qquad
+ g=\frac{k'}{2k^2}=\frac{\nu^2}{2z^3}.
+\end{equation}
+Here $g$ decreases and $0\le g\le1/2$. In particular $\vartheta$
+increases. An exact integration by parts gives
+\[
+ \int g\sin2\vartheta\dd S
+ =-\frac12[g\cos2\vartheta]
+  +\frac12\int g'\cos2\vartheta\dd S
+  -\int g^2\sin^22\vartheta\dd S,
+\]
+where $g'$ is the derivative in $S$. The first two terms together have
+absolute value at most $g(S_0)$. Since
+\[
+ \dd S=\frac{z^2}{\nu^2+z^2}\dd z,
+\]
+the last term has absolute value at most
+\[
+ \int_{S_0}^\infty g^2\dd S
+ \le\frac{\nu^2}{4}\int_{\nu^{2/3}}^\infty z^{-4}\dd z
+ =\frac1{12}.
+\]
+Consequently the phase differs from its action increment by at most
+$7/12$. Sturm oscillation, the initial phase in $(0,\pi)$, and the
+initial action bound $1/3$ imply
+\[
+ d_{n,a}(t)=
+ \frac1\pi\int_a^1
+       \sqrt{\left(t^2-\nu^2/r^2\right)_+}\dd r+O(1),
+\]
+with an absolute constant. The integral is Lipschitz in $\nu$ with
+Lipschitz constant at most $\pi/2$. Replacing $\nu$ by $n$ therefore
+changes it by a uniformly bounded amount, since
+$n-\nu=1/[4(n+\nu)]$.
+
+For $n=0$, the transformed equation is
+$v''+(t^2+1/(4r^2))v=0$. The fixed-frequency Pr\"ufer angle
+$v=A\sin\vartheta$, $v'=tA\cos\vartheta$ satisfies
+\[
+ \vartheta'=t+\frac{\sin^2\vartheta}{4tr^2}.
+\]
+Its initial phase is in $(0,\pi/2)$, and its integrated correction is
+bounded by $(1/a-1)/(4t)$. As $a$ is bounded away from zero, Sturm
+oscillation gives $d_{0,a}(t)=t(1-a)/\pi+O_I(1)$.
+\end{proof}
+
+\subsection{Phase shifts away from the turning points}
+
+Write $I=[a_0,a_1]$ and fix
+$0<\delta<\tfrac13\min(a_0,1-a_1)$. On the two ranges
+\[
+ \delta\le n/t\le a-\delta,\qquad
+ a+\delta\le n/t\le1-\delta,
+\]
+both the order and the relevant arguments tend to infinity, with their
+ratios in compact sets away from turning. Put
+\[
+ S_n(x)=\sqrt{x^2-n^2}-n\arccos(n/x)\quad(x>n).
+\]
+The Bessel expansions give
+\[
+ \theta_n(x)=S_n(x)-\frac\pi4+o(1),\qquad
+ \varphi_n(x)=S_n(x)+\frac\pi4+o(1)
+\]
+in the oscillatory ranges. In the forbidden range, with $x/n$ in a
+compact subset of $(0,1)$, they give
+$\varphi_n(x)=\pi/2+o(1)$. All these errors are uniform in the ranges
+just specified and in $a\in I$.
+
+For precision, the function and derivative expansions are
+\cite[10.19.3--10.19.7]{DLMF}; their uniform forms are
+\cite[10.20.4--10.20.9]{DLMF}. The latter are uniform for positive
+argument/order ratio. Matching with the branches at infinity in
+\cite[\S10.18]{DLMF} fixes the unwrapped oscillatory phases.
+Below turning, the derivative ratio $J_n'/Y_n'$ is positive and
+exponentially small, which gives the stated derivative phase on its
+branch fixed at zero.
+
+Thus \eqref{eq:exactphase} becomes
+\begin{align}
+ d_{n,a}(t)
+ &=\left\lfloor tF_a(n/t)+\frac12+e_{n,a,t}\right\rfloor,
+ &&\delta\le n/t\le a-\delta,\label{eq:lowphase}\\
+ d_{n,a}(t)
+ &=\left\lfloor tF_a(n/t)+\frac14+e_{n,a,t}\right\rfloor,
+ &&a+\delta\le n/t\le1-\delta,\label{eq:highphase}
+\end{align}
+with $\sup|e_{n,a,t}|\to0$ for fixed $\delta$.
+
+\subsection{Equidistribution and summation}
+
+On the two bulk intervals,
+\[
+ F_a''(s)=
+ \begin{cases}
+ \displaystyle\frac1\pi
+ \left(\frac1{\sqrt{1-s^2}}-\frac1{\sqrt{a^2-s^2}}\right)<0,
+ &s<a,\\[7pt]
+ \displaystyle\frac1{\pi\sqrt{1-s^2}}>0,&s>a.
+ \end{cases}
+\]
+For fixed $\delta$, its absolute value is bounded above and bounded
+away from zero there, uniformly in $a\in I$. For every fixed nonzero
+integer $q$, the second derivative estimate for exponential sums
+therefore gives
+\[
+ \sum_{n/t\text{ in either bulk interval}}
+ e^{2\pi iq\,tF_a(n/t)}=O_{\delta,q,I}(t^{1/2}).
+\]
+The fractional parts of $tF_a(n/t)$ are consequently equidistributed
+on each bulk interval, uniformly in $a$. This follows directly by
+approximating periodic continuous functions by trigonometric
+polynomials; indicators of intervals and the fractional-part function
+follow by upper and lower continuous approximation.
+
+The errors $e_{n,a,t}=o(1)$ do not change the averaged floor: a floor
+can change only when the unperturbed argument lies within
+$|e_{n,a,t}|$ of an integer, and equidistribution controls the number
+of such arguments. Equations \eqref{eq:lowphase}--\eqref{eq:highphase}
+therefore imply
+\[
+ \sum_{\delta\le n/t\le a-\delta}
+ (d_{n,a}(t)-tF_a(n/t))=o_{\delta,I}(t)
+\]
+and
+\[
+ \sum_{a+\delta\le n/t\le1-\delta}
+ (d_{n,a}(t)-tF_a(n/t))
+ =-\frac14(1-a)t+O_I(\delta t)+o_{\delta,I}(t).
+\]
+The omitted orders occupy intervals of total length $O(\delta t)$.
+After subtracting their action, Lemma~\ref{lem:rough} bounds their
+contribution by $O_I(\delta t)$. Hence
+\begin{equation}\label{eq:sumphase}
+ N_{\mathrm{ND},a}(t^2)
+ =tF_a(0)+2t\sum_{n\ge1}F_a(n/t)
+  -\frac{1-a}{2}t+O_I(\delta t)+o_{\delta,I}(t).
+\end{equation}
+
+The derivative $F_a'$ is continuous, monotone on either side of $a$,
+and has uniformly bounded total variation. Extend $F_a$ by zero for
+$s\ge1$. Trapezoidal summation gives
+\[
+ tF_a(0)+2t\sum_{n\ge1}F_a(n/t)
+ =2t^2\int_0^1F_a(s)\dd s+O_I(1).
+\]
+There is no term of order $t$ from the endpoint $s=0$, because order
+zero has multiplicity one. By Fubini,
+\[
+ \int_0^1F_a(s)\dd s
+ =\frac1\pi\int_a^1\int_0^r
+       \sqrt{1-s^2/r^2}\dd s\dd r
+ =\frac{1-a^2}{8}.
+\]
+Substitution in \eqref{eq:sumphase}, followed first by $t\to\infty$
+and then by $\delta\downarrow0$, proves Theorem~\ref{thm:uniform}.
+The floor argument includes eigenvalues at the endpoint.
+
+\section{The geometric comparison and its unconditional payoff}
+
+We recall the band argument from \cite{Plan}, including its form-domain
+justification. Consider one regular cell
+\[
+ C_m=\{R-r_m<|x|<R+r_m,\ |\arg x|<\pi/m\}
+      \setminus\overline{B((R,0),r_m)}.
+\]
+Dirichlet conditions are imposed on the hole and Neumann conditions
+on the artificial sides. Set
+\[
+ \mathcal L_m^2
+ =\beta^2+2R(R+\beta/m)m^2(1-\cos(\pi/m)).
+\]
+
+\begin{lemma}\label{lem:gap}
+For $m\ge35$, every admissible function on a regular cell satisfies
+\[
+ \int_{C_m}|\nabla u|^2
+ \ge m^2\frac{\beta}{\mathcal L_m}
+       \frac{\pi^2}{4(\mathcal L_m-\beta)^2}
+       \int_{C_m}|u|^2
+ >E_m\int_{C_m}|u|^2.
+\]
+The same strict gap holds for the bisector cells associated with
+\eqref{eq:angular}, when $m\ge64$.
+\end{lemma}
+
+\begin{proof}
+The geometric conditions
+\[
+ r_m<R\sin(\pi/m),\quad R+r_m<1,\quad
+ r_m\ge R(1-\cos(\pi/m))
+\]
+hold for $m\ge35$. Put $c=(R,0)$. A ray from $c$ meets the cell in
+one interval $r_m<\rho<\ell$. To check the inner boundary, at a point
+$x$ of the inner circle in the wedge,
+\[
+ (x-c)\cdot x
+ =(R-r_m)(R-r_m-R\cos(\arg x))\le0.
+\]
+Thus such a ray cannot exit the inner disk while remaining in the
+wedge. The outer disk and wedge are convex and contain $c$.
+The largest distance to $c$ in the annular wedge is at an outer
+corner, so $\ell\le\mathcal L_m/m$.
+
+For $f(r_m)=0$, the one-dimensional Dirichlet--Neumann inequality gives
+\[
+ \int_{r_m}^{\ell}|f|^2\rho\dd\rho
+ \le\frac{4\ell(\ell-r_m)^2}{\pi^2r_m}
+       \int_{r_m}^{\ell}|f'|^2\rho\dd\rho.
+\]
+Integration over rays and omission of angular energy prove the first
+inequality. Sobolev slicing away from the finitely many tangencies,
+followed by exhaustion, proves it for the $H^1$ form domain with zero
+trace on the hole arcs; a Lipschitz assertion at the cusp points is
+unnecessary.
+
+Using $\pi<22/7$ and $R+\beta/m\le7/10$,
+\[
+ \mathcal L_m^2\le\frac{21159}{2800}<\frac{121}{16}.
+\]
+Consequently the scaled gap is larger than
+$7\pi^2/44>25/16$, where the last inequality follows already from
+$\pi>157/50$.
+
+For \eqref{eq:angular}, each of the two half-angles of a bisector cell
+is at most $101\pi/(100m)$, and the lower gap condition places the hole
+inside its wedge. For $m\ge64$, the remaining inner-circle condition follows from
+\[
+ R\bigl(1-\cos(101\pi/(100m))\bigr)
+ \le\frac{R}{2m^2}\left(\frac{101\pi}{100}\right)^2
+ <\frac{\beta}{m}.
+\]
+The same ray argument therefore applies. For $m\ge64$, its
+squared scaled distance bound is at most
+\[
+ \frac{49}{16}
+ +(22/7)^2\frac{13}{20}
+   \left(\frac{13}{20}+\frac7{256}\right)
+   \left(\frac{101}{100}\right)^2
+ <\frac{121}{16}.
+\]
+The strict gap follows as before.
+\end{proof}
+
+Insert Neumann interfaces at the two circles of radii $R-r_m$ and
+$R+r_m$, and radial Neumann cuts in the band only. Restriction of
+functions embeds the original Dirichlet form domain into the enlarged
+direct-sum form domain. Lemma~\ref{lem:gap} removes all band cells from
+the count at $E_m$. Min--max therefore gives
+\begin{equation}\label{eq:comparison}
+ N_{\Omega_m}(E_m)\le
+ N_{\mathrm N,B_{R-\beta/m}}(E_m)
+ +N_{\mathrm{ND},R+\beta/m}(E_m).
+\end{equation}
+This inclusive comparison is valid whether or not $E_m$ is a
+Dirichlet eigenvalue of the outer disk.
+
+The unit Neumann disk has
+\[
+ N_{\mathrm N,\D}(t^2)=\frac{t^2}{4}+\frac t2+o(t);
+\]
+for example, this follows from \cite[Theorem~1.1(1)]{GJWY} in dimension
+two. Exact scaling treats the moving inner disk. Theorem~\ref{thm:uniform}
+treats the moving mixed annulus. Adding the two formulas in
+\eqref{eq:comparison}, the area terms give exactly
+$\alpha^2m^2/4-\alpha^2R\beta m$, and the boundary terms give
+$\alpha(R-\tfrac12)m$. Thus
+\[
+ N_{\Omega_m}(E_m)
+ \le\frac{\alpha^2m^2}{4}
+  -\left(\alpha^2R\beta-\alpha(R-\tfrac12)\right)m+o(m)
+ =\frac{25m^2}{64}-\frac{407m}{256}+o(m).
+\]
+The exact area allowance is
+\[
+ \frac{|\Omega_m|E_m}{4\pi}
+ =\frac{25m^2}{64}-\frac{1225m}{1024},
+\]
+which proves \eqref{eq:surplus}. Since \eqref{eq:comparison} has the
+same right side for all the indicated placements, the conclusion is
+uniform in those placements.
+
+For completeness, the holes have no Dirichlet eigenvalue at or below
+$E_m$: comparison with an enclosing square gives
+$\lambda_1(B_{r_m})\ge\pi^2/(2r_m^2)>E_m$.
+At nonresonant outer energies, the accepted gluing identity in
+\cite{Plan}, together with
+$N_\D(t^2)=t^2/4-t/2+O(t^{2/3})$ from \cite{Colin}, consequently yields
+\[
+ \negind(K_{E_m})\ge\frac{247}{256}m+o(m),
+\]
+whereas the required integer in that identity is
+$585m/1024+O(m^{2/3})$.
+
+\section{An exact certificate at \texorpdfstring{$m=64$}{m=64}}
+
+The separate file \texttt{certificate.py} implements the certificate
+described here. Every interval has dyadic denominator $2^{512}$;
+addition and multiplication by a rational number are rounded outwards
+using integer division. No floating-point or special-function
+evaluation decides a sign.
+
+The radii and frequency are
+\[
+ b=\frac{797}{1280},\qquad a=\frac{867}{1280},\qquad t=80,
+ \qquad bt=\frac{797}{16}.
+\]
+The certified radial counts, before angular multiplicity, are grouped
+in Table~\ref{tab:certificate}. They give
+\begin{equation}\label{eq:exactcounts}
+ N_{\mathrm N,B_{797/1280}}(6400)=646,\qquad
+ N_{\mathrm{ND},867/1280}(6400)=854.
+\end{equation}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rr@{\qquad\qquad}rr@{}}
+\toprule
+\multicolumn{2}{c}{Inner Neumann disk}&
+\multicolumn{2}{c}{Outer mixed annulus}\\
+\cmidrule(r){1-2}\cmidrule(l){3-4}
+Orders $n$&Radial count&Orders $n$&Radial count\\
+\midrule
+$0$--$1$&16&$0$--$26$&8\\
+$2$--$3$&15&$27$--$40$&7\\
+$4$--$5$&14&$41$--$48$&6\\
+$6$--$7$&13&$49$--$53$&5\\
+$8$--$9$&12&$54$--$57$&4\\
+$10$--$12$&11&$58$--$61$&3\\
+$13$--$14$&10&$62$--$66$&2\\
+$15$--$17$&9&$67$--$72$&1\\
+$18$--$19$&8&$73$--$79$&0\\
+$20$--$22$&7&&\\
+$23$--$25$&6&&\\
+$26$--$28$&5&&\\
+$29$--$32$&4&&\\
+$33$--$35$&3&&\\
+$36$--$40$&2&&\\
+$41$--$46$&1&&\\
+$47$--$49$&0&&\\
+\bottomrule
+\end{tabular}
+\caption{Certified modal counts. Order zero has multiplicity one;
+positive orders have multiplicity two. The disk's order-zero count
+includes the Neumann zero eigenvalue. Higher orders are excluded by
+the angular-energy bound.}
+\label{tab:certificate}
+\end{table}
+
+\subsection{Disk signs and complete zero counts}
+
+For $0\le n\le49$ and $x\le50$, the program evaluates the convergent
+series
+\[
+ \frac{J_n(x)}{(x/2)^n/n!}
+ =\sum_{k=0}^{\infty}
+  \frac{(-1)^k n!}{k!(n+k)!}\left(\frac{x^2}{4}\right)^k
+\]
+and its differentiated version
+\[
+ \frac{xJ_n'(x)}{(x/2)^n/n!}
+ =\sum_{k=0}^{\infty}
+  (n+2k)\frac{(-1)^k n!}{k!(n+k)!}
+  \left(\frac{x^2}{4}\right)^k.
+\]
+It retains $k=0,\ldots,200$. Starting at $k=201$, successive absolute
+terms decrease, both for the function and for the differentiated
+series: their ratios are less than $1/50$. Each alternating tail is
+therefore bounded by its first omitted term. This gives rigorous
+intervals for all sampled signs.
+
+There is no zero of $J_n$ in $(0,n]$ for $n\ge1$, by the angular
+Rayleigh bound for the Dirichlet disk. Also $J_0>0$ on $[0,1]$,
+as follows from its alternating series. The program samples integers
+from $\max(1,n)$ through $49$, followed by $797/16$. For $n\ge1$,
+$\sqrt x\,J_n(x)$ solves an equation with oscillation coefficient at
+most $1$, so consecutive zeros are at least $\pi$ apart. For $n=0$
+and $x\ge1$, that coefficient is at most $5/4$, so consecutive zeros
+are at least $2\pi/\sqrt5>1$ apart. Each sampling interval, of length
+at most one, therefore contains at most one zero. Certified sign
+changes count all positive Dirichlet zeros up to the endpoint.
+
+Interlacing of $J_n$ and $J_n'$ then gives
+\[
+ d_n^{\mathrm N}(x)
+ =d_n^{\mathrm D}(x)
+  +\mathbf1_{\{J_n(x)J_n'(x)<0\}}.
+\]
+For $n=0$, this formula includes the Neumann zero eigenvalue.
+The interlacing and simplicity statements are recorded in
+\cite[\S10.21(i)]{DLMF}. Both endpoint signs are certified nonzero.
+Finally $n\ge50>797/16$ is excluded by angular energy.
+
+\subsection{Annular Taylor propagation}
+
+For $0\le n\le79$, propagate
+\[
+ u''+r^{-1}u'+(6400-n^2/r^2)u=0,\qquad u(a)=1,\quad u'(a)=0
+\]
+across 64 intervals of common length
+\[
+ h=\frac{1-a}{64}=\frac{413}{81920}.
+\]
+At a left endpoint $b$, write
+$u(b+h\xi)=\sum_{j\ge0}d_j\xi^j$ and set $d_j=0$ for negative
+indices. With $E=6400$, direct substitution in
+$r^2u''+ru'+(Er^2-n^2)u=0$ gives
+\begin{align*}
+ d_{j+2}={}&-\frac{h(2j+1)}{b(j+2)}d_{j+1}
+ -\frac{h^2(j^2-n^2+Eb^2)}{b^2(j+2)(j+1)}d_j\\
+ &-\frac{2Eh^3}{b(j+2)(j+1)}d_{j-1}
+ -\frac{Eh^4}{b^2(j+2)(j+1)}d_{j-2}.
+\end{align*}
+The initial coefficients are $d_0=u(b)$ and $d_1=hu'(b)$.
+The program computes through degree 180. It obtains $u(b+h)$ by
+summing these coefficients and $u'(b+h)/80$ by summing $jd_j/(80h)$.
+
+Here is a uniform bound for both omitted tails. On the complex disk
+$|r-b|\le\rho=1/64$, one has $|r|\ge847/1280$. The first-order
+system for $(u,u'/80)$ has matrix
+\[
+ \begin{pmatrix}
+ 0&80\\
+ (n^2/r^2-6400)/80&-1/r
+ \end{pmatrix},
+\]
+whose infinity norm is less than 300 for all the orders used.
+If $M=\max(|u(b)|,|u'(b)/80|)$, integration on radial segments gives
+the complex-disk bound $256M$, since
+$e^{300\rho}=e^{75/16}<256$. Cauchy's estimates and
+$h/\rho=413/1280<1/3$ show that the degree-180 polynomial for $u$
+has tail at most $128M\,3^{-180}$, while the degree-179 polynomial
+for $u'/80$ has tail at most $384M\,3^{-180}$. The latter bound
+is used for both, rounded upwards to the next dyadic unit.
+
+All 64 endpoint signs in every retained order are thereby enclosed
+strictly on one side of zero. To prove completeness, transform again
+by $v=\sqrt r\,u$. Its oscillation coefficient is at most
+$6400+1/(4a^2)<6401$. Consecutive zeros are at least
+$\pi/\sqrt{6401}$ apart, which is larger than $h$.
+Thus each step contains at most one zero, and its sign change detects
+that zero. Sturm oscillation gives the radial eigenvalue count,
+including an outer endpoint zero if one were present; the certificate
+shows that none is present. Orders $n\ge80$ have eigenvalues strictly
+above $n^2\ge6400$ and contribute nothing.
+
+This proves \eqref{eq:exactcounts}. Combining their sum $1500$ with
+\eqref{eq:comparison} proves the finite assertion of
+Theorem~\ref{thm:necklace}. In particular the area surplus at this
+energy is at least $375/16$.
+
+\section{The remaining all-domain obstruction}
+
+The mixed-annulus estimate removes a genuine gap in the necklace
+argument. It does not supply a uniform geometric index estimate for
+arbitrary configurations of holes.
+
+One obstruction to importing a simply connected argument can already
+be seen on a concentric annulus. Consider Herglotz waves
+\[
+ u(x)=\int_{S^1}f(\omega)e^{itx\cdot\omega}\dd\omega.
+\]
+Writing the two boundary traces in angular Fourier series, each order
+$n\in\Z$ has the form
+\[
+ \binom{\widehat u_1(n)}{\widehat u_a(n)}
+ =c_n\binom{J_{|n|}(t)}{J_{|n|}(at)}
+\]
+for a scalar $c_n$ (the harmless phase can be absorbed in $c_n$).
+Every such trace therefore satisfies
+\begin{equation}\label{eq:traceconstraint}
+ J_{|n|}(at)\widehat u_1(n)
+ -J_{|n|}(t)\widehat u_a(n)=0.
+\end{equation}
+For every $|n|>t$, both Bessel factors are positive. The corresponding
+constraints are nonzero continuous functionals on the product
+boundary Sobolev space and are independent because they involve
+different Fourier orders. Hence the closure of Herglotz traces has
+infinite codimension in the space of arbitrary boundary traces on
+the two circles. This holds at nonresonant annular energies as well.
+It is an exact failure of the needed density statement, rather than
+a difficulty caused only by proximity to an eigenvalue.
+
+For an arbitrary circularly perforated disk
+\[
+ \Omega=\D\setminus\bigcup_i\overline{B(c_i,r_i)},
+\]
+the accepted scattering reduction in \cite{Plan} still requires, at
+each energy outside the outer-disk spectrum,
+\[
+ \negind(K_E)\ge
+ \max\left\{0,\,
+ N_\D(E)-\sum_iN_\D(r_i^2E)
+ -\left\lfloor\frac E4\left(1-\sum_i r_i^2\right)\right\rfloor
+ \right\}.
+\]
+No estimate established here proves this inequality for arbitrary
+finite hole collections, arbitrary radii and separations, and every
+energy. The reduction from arbitrary bounded open sets to such
+circular domains does not restrict those quantifiers. The all-domain
+Dirichlet P\'olya conjecture therefore remains unresolved by this work.
+
+\begin{thebibliography}{9}
+\bibitem{Plan}
+\emph{Collective scattering and exterior geometry:
+A continuation plan through growing circular necklaces},
+working document, 19 October 2026.
+Attached source: \texttt{scattering\_exterior\_geometry\_plan.tex}.
+
+\bibitem{DLMF}
+F.~W.~J.~Olver et al., eds.,
+\emph{NIST Digital Library of Mathematical Functions}.
+Sections 10.18--10.21; in particular 10.18.1--10.18.3,
+10.18.8, 10.18.12, 10.19.3--10.19.7, and 10.20.4--10.20.9.
+\url{https://dlmf.nist.gov/10.18},
+\url{https://dlmf.nist.gov/10.19},
+\url{https://dlmf.nist.gov/10.20},
+\url{https://dlmf.nist.gov/10.21}.
+
+\bibitem{GJWY}
+J.~Guo, T.~Jiang, Z.~Wang, and X.~Yang,
+\emph{Bessel functions and Weyl's law for balls and spherical shells},
+arXiv:2412.14059v1 (2024), Theorem~1.1(1).
+\url{https://arxiv.org/html/2412.14059v1}.
+
+\bibitem{Colin}
+Y.~Colin de Verdi\`ere,
+\emph{On the remainder in the Weyl formula for the Euclidean disk},
+arXiv:1104.2233v2 (2011), Theorem~1.
+\url{https://arxiv.org/pdf/1104.2233}.
+\end{thebibliography}
+
+\protect\hypertarget{f-audit-md}{}{}
+\section*{Phase lifts and scope of the independent review}
+The earlier review covered the mixed law and its window consequence,
+assuming Olver's uniform remainder theorem. It checked neither an
+effective onset nor the finite radial certificate.
+
+\hypertarget{3-uniform-complex-airy-approximation-and-explicit-lifted-branches}{%
+\subsubsection{3. Uniform complex Airy approximation and explicit lifted branches}\label{3-uniform-complex-airy-approximation-and-explicit-lifted-branches}}
+
+\hypertarget{correct-signs-and-powers}{%
+\paragraph{Correct signs and powers}\label{correct-signs-and-powers}}
+
+\href{https://dlmf.nist.gov/10.20.i}{DLMF 10.20.4--8} have the following leading pairs, after positive scalar normalization:
+
+\[
+ F(v)=\operatorname{Ai}(v)-i\operatorname{Bi}(v),\qquad
+ G(v)=-\operatorname{Ai}'(v)+i\operatorname{Bi}'(v),
+ \qquad v=n^{2/3}\zeta(z).
+\]
+
+The sign in the derivative pair is essential and is correct in RESULT. The function correction has relative prefactor \(n^{-4/3}\) multiplying the derivative pair; the derivative correction has relative prefactor \(n^{-2/3}\) multiplying the function pair. The coefficient functions are smooth at \(\zeta=0\), and \(A_0=D_0=1\), as stated.
+
+The real-axis Airy moduli satisfy
+
+\[
+ |G(v)|/|F(v)|\le C(1+|v|)^{1/2},\qquad
+ |F(v)|/|G(v)|\le C(1+|v|)^{-1/2}.
+\]
+
+These follow from the positive- and negative-axis Airy expansions and compactness; neither pair vanishes, by the Airy Wronskian. On a compact positive \(z\)-interval, \(|v|\le Cn^{2/3}\). Thus the correction terms, and the classical envelope remainders of the same expansions, are \(o(1)\) relative to the nonvanishing complex leading pairs, uniformly through turning. No relative estimate at an individual zero of a real Bessel or Airy component is needed.
+
+The imported theorem here is the uniform expansion \textbf{with its standard Airy-envelope remainder}, not a formal series. DLMF 10.20 expressly states uniformity for real positive \(z\) and refers to Olver, \emph{Asymptotics and Special Functions}, pp. 419--425, for proofs and error bounds. This is a legitimate classical input, identified in the producer report. No new geometry-dependent error estimate is hidden in it.
+
+\hypertarget{lift-clarification-supplied-by-this-review}{%
+\paragraph{Lift clarification supplied by this review}\label{lift-clarification-supplied-by-this-review}}
+
+Let \(\Theta(v),\Phi(v)\) denote the continuous phases in \href{https://dlmf.nist.gov/9.8.i}{DLMF 9.8.1--8}, for \(v\le0\):
+
+\[
+ \operatorname{Ai}=M\sin\Theta,\quad
+ \operatorname{Bi}=M\cos\Theta,\quad
+ \operatorname{Ai}'=N\sin\Phi,\quad
+ \operatorname{Bi}'=N\cos\Phi,
+\]
+
+with \(\Theta(0)=\pi/6\), \(\Phi(0)=-\pi/6\). The lifts of the producer's pairs are therefore exactly
+
+\[
+ \arg F(v)=\Theta(v)-\pi/2,\qquad
+ \arg G(v)=\Phi(v)+\pi/2\quad(v\le0).
+ \tag{A2}
+\]
+
+At zero these are \(-\pi/3\) and \(\pi/3\). On the positive Airy axis, \(\operatorname{Ai},\operatorname{Bi},-
+\operatorname{Ai}',\operatorname{Bi}'\) are positive, so their continuations approach \(-\pi/2\) and \(\pi/2\) at positive infinity without additional turns.
+
+The \textbf{lifted} asymptotics \href{https://dlmf.nist.gov/9.8.iv}{DLMF 9.8.22--23}, rather than merely the sine/cosine expansions modulo a full turn, give
+
+\[
+ \arg F(v)=\frac23(-v)^{3/2}-\frac\pi4+o(1),\qquad
+ \arg G(v)=\frac23(-v)^{3/2}+\frac\pi4+o(1)
+ \quad(v\to-\infty).
+ \tag{A3}
+\]
+
+Together with boundedness on a compact Airy interval and the limits on the positive axis, (A2)--(A3) prove a globally bounded discrepancy from the positive-part action. This is the bounded phase estimate needed in both turning strips.
+
+For the Bessel pair itself, anchoring below \(z=1\) is valid: \(J_n,J_n'>0\) for \(0<x<n\), by the Frobenius start and \((xJ_n')'=(n^2/x-x)J_n\). Continuous phases there cannot gain a full turn. Uniform relative approximation by the nonvanishing Airy pairs then preserves the chosen lifts on the entire compact \(z\)-interval. This supplies the required bounded \emph{lifted} error, and the two sharp shifts away from turning, without an undetermined integer multiple of \(2\pi\).
+
+\hypertarget{small-order-complement}{%
+\paragraph{Small-order complement}\label{small-order-complement}}
+
+For \(n<a_0k/4\), the producer's Liouville reduction has \(q\) uniformly bounded away from zero with uniformly bounded derivatives, including \(n=0\). The Robin coefficient at the left endpoint is bounded. The Prüfer equation gives a uniform \(O(k^{-1})\) phase error, and the \(-1/4\) centrifugal correction changes the action by the same order. The resulting floor shift is \(1/2\). Thus no unproved large-order estimate at \(z=\infty\) is being used for those orders.
+
+\protect\hypertarget{f-continuation-md}{}{}
+\paragraph{Independent implementations.}
+The companion \href{2026-10-20-moving-mixed-annulus/computations/certificate.py}{certificate.py} uses dyadic integer intervals with denominator \texttt{2\^{}512}, 64 radial steps, Taylor order 180 and 201 Bessel terms. It is a second implementation of the target in the \href{2026-10-20-necklace-certificate.tex}{earlier rational certificate}, not a duplicate of its configurable Fraction-based checker. Both implementations and their provenance are retained.
+
+At intake the integer checker gave $646+854=1500$
+(\href{2026-10-20-moving-mixed-annulus/computations/integer_certificate_replay.json}{receipt}).
+The analytical proof in the main text received bounded comparisons
+with the separately reviewed argument.
+\protect\hypertarget{f-window-md}{}{}
+
+\emph{Originally \texttt{WINDOW.md} in the run folder.}
+
+\hypertarget{a-full-energy-window-for-the-growing-necklaces}{%
+\subsection{A full energy window for the growing necklaces}\label{a-full-energy-window-for-the-growing-necklaces}}
+
+Prepared 20 October 2026.
+
+The locally uniform mixed-annulus law above gives more than a count at a single energy. For every sufficiently large integer \(m\), strict Pólya counting holds throughout
+
+\[
+ \boxed{\qquad \frac{m^2}{4}\le E\le\frac{25m^2}{16}.\qquad}
+ \tag{1}
+\]
+
+The onset is not effective. The result concerns the specified necklace family and this energy window, not all energies or arbitrary hole configurations. No earlier report is modified by this extension.
+
+\hypertarget{1-geometry-and-exact-statement}{%
+\subsubsection{1. Geometry and exact statement}\label{1-geometry-and-exact-statement}}
+
+Set \(R=13/20\), \(\beta=7/4\), and
+
+\[
+ \Omega_m=B(0,1)\setminus
+ \bigcup_{j=1}^m\overline{B(Re^{i\theta_j},\beta/m)}.
+\]
+
+Either use equally spaced centers, or, for \(m\ge64\), allow any cyclic gaps satisfying
+
+\[
+ 2\arcsin\!\left(\frac{\beta}{mR}\right)<\Delta_j
+ \le\frac{101}{100}\frac{2\pi}{m},
+ \qquad \sum_{j=1}^m\Delta_j=2\pi.
+ \tag{2}
+\]
+
+The strict lower bound gives pairwise disjoint holes. Write \(A_m=|\Omega_m|=\pi(1-\beta^2/m)\), and count inclusively with all multiplicities.
+
+\textbf{Theorem.} There exists a sequence \(\varepsilon_m\downarrow0\), independent of \(\alpha\in[1/2,5/4]\) and of every allowed arrangement (2), such that
+
+\[
+ \frac{A_m\alpha^2m^2}{4\pi}
+  -N_{\Omega_m}(\alpha^2m^2)
+ \ge\left(\frac{23}{1280}-\varepsilon_m\right)m.
+ \tag{3}
+\]
+
+Consequently the left side is positive for every allowed arrangement and every \(\alpha\in[1/2,5/4]\), once \(m\) is sufficiently large. Equivalently strict counting holds at every real energy in (1), including spectral endpoints.
+
+More generally, every compact interval
+
+\[
+ J=[\alpha_0,\alpha_1]\subset(48/119,5/4]
+ \tag{4}
+\]
+
+has the same conclusion, with positive leading reserve \(\min_{\alpha\in J}D(\alpha)\), where
+
+\[
+ D(\alpha)=\frac{119}{320}\alpha^2-\frac3{20}\alpha
+          =\frac{\alpha(119\alpha-48)}{320}.
+ \tag{5}
+\]
+
+The sequence of errors and the onset may depend on \(J\).
+
+\hypertarget{2-proof-and-both-uniformities}{%
+\subsubsection{2. Proof and both uniformities}\label{2-proof-and-both-uniformities}}
+
+The complete prior \href{2026-10-19-scattering-growing-rings.tex\#f-analysis-necklace-bracketing-md}{band argument} proves a strict lower form bound for every decoupled band cell greater than \((25/16)m^2\). The same cells therefore have no states at or below \(\alpha^2m^2\) for every \(0<\alpha\le5/4\), simultaneously. Neumann decoupling gives
+
+\[
+ N_{\Omega_m}(\alpha^2m^2)\le
+ N^N_{B_{R-\beta/m}}(\alpha^2m^2)
+ +N^{ND}_{R+\beta/m}(\alpha^2m^2).
+ \tag{6}
+\]
+
+No energy-dependent change of geometry or angular partition is made. The right side depends only on \(m,\alpha\), not on the gaps.
+
+Let \(J\subset(0,5/4]\) be compact and bounded away from zero. In the mixed-annulus term, \(a_m=R+\beta/m\) stays in a fixed compact subset of \((0,1)\), and \(k=\alpha m\) tends to infinity uniformly for \(\alpha\in J\). The uniform mixed-annulus theorem above therefore gives
+
+\[
+ N^{ND}_{R+\beta/m}(\alpha^2m^2)
+ =\frac{1-(R+\beta/m)^2}{4}\alpha^2m^2
+  +\frac{R+\beta/m-1}{2}\alpha m+o_J(m).
+ \tag{7}
+\]
+
+For the disk term, exact scaling gives the unit Neumann disk at frequency \(q=\alpha m(R-\beta/m)\). These frequencies also tend uniformly to infinity and satisfy \(q=O_J(m)\). Its fixed-domain two-term law consequently gives
+
+\[
+ N^N_{B_{R-\beta/m}}(\alpha^2m^2)
+ =\frac{(R-\beta/m)^2}{4}\alpha^2m^2
+  +\frac{R-\beta/m}{2}\alpha m+o_J(m).
+ \tag{8}
+\]
+
+Here a fixed-domain \(o(q)\) remainder does suffice: for every \(\eta>0\), its absolute value is at most \(\eta q\) for all sufficiently large real \(q\), and every \(q\) in the present interval is large simultaneously. This is uniformity in the frequency of a fixed disk, not an unsupported varying-domain substitution.
+
+The two constant-order terms cancel on adding (7) and (8). Equations (6)--(8) give, uniformly in \(\alpha\in J\) and all allowed angular gaps,
+
+\[
+ N_{\Omega_m}(\alpha^2m^2)
+ \le\frac{\alpha^2m^2}{4}
+ -\left[\alpha^2R\beta-\alpha(R-\tfrac12)\right]m+o_J(m).
+ \tag{9}
+\]
+
+Subtract this from the exact area budget
+
+\[
+ \frac{A_m\alpha^2m^2}{4\pi}
+ =\frac{\alpha^2m^2}{4}-\frac{\alpha^2\beta^2}{4}m.
+\]
+
+The resulting leading reserve is
+
+\[
+ \alpha^2\left(R\beta-\frac{\beta^2}{4}\right)
+     -\alpha(R-\tfrac12)
+ =\frac{119}{320}\alpha^2-\frac3{20}\alpha=D(\alpha).
+\]
+
+This proves the general assertion (4)--(5), since \(D(\alpha)>0\) for \(\alpha>48/119\). On \([1/2,5/4]\),
+
+\[
+ D'(\alpha)=\frac{119}{160}\alpha-\frac3{20}>0,
+ \qquad D(1/2)=\frac{23}{1280}.
+\]
+
+Taking the supremum of the uniform remainder in (9), divided by \(m\), and then a decreasing positive majorant gives the sequence \(\varepsilon_m\) in (3). All spectral comparisons and laws used inclusive counts, so the argument has no exception at an eigenvalue. This proves (1)--(3).
+
+\par\smallskip\begingroup\small\raggedright
+\textbf{Status at the time.} \textbf{proved consequence} of the mixed-annulus theorem and the prior band lemma; those inputs retain their recorded verification boundaries. Full Pólya remains \textbf{open}.
+\par \textbf{Limit.} positivity at a single energy alone does not give a window; the needed additional fact is uniformity of the complete two-term remainder in frequency. The endpoint \(\alpha=48/119\) has zero leading reserve and is not included.
+\par \textbf{Evidence.} none generated.
+\par \textbf{Evidence.} exact coefficient and monotonicity algebra; uniformity in frequency, radius, and allowed angular gaps; no effective onset, numerical certificate, or new audit of the classical asymptotic inputs.
+\par\endgroup
+
+\end{document}

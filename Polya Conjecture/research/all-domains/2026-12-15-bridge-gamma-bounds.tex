@@ -1,0 +1,1342 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15
+% Merged from: 2026-11-20-gaussian-return-and-gamma.tex, 2026-11-20-heat-loss-and-gamma-counts.tex, 2026-11-20-resolved-exit-times.tex, 2026-11-20-finite-bridge-observations.tex, 2026-11-20-optimal-bridge-overlap.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{partAtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partBtheorem}{Theorem}
+\newtheorem{partBlemma}{Lemma}
+\theoremstyle{plain}
+\newtheorem{partCtheorem}{Theorem}
+\newtheorem{partClemma}{Lemma}
+\theoremstyle{plain}
+\newtheorem{partDtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partEtheorem}{Theorem}
+\newtheorem{partElemma}{Lemma}
+\begin{document}
+\section*{Brownian bridges and gamma bounds}
+The shape $19/7$ estimate is the endpoint here. The lower shapes and overlap calculations supply its development and checks. The separate supplied shape-six argument still needs audit.
+
+\textbf{Reading guide.} Each part uses its own notation and numbering. Checks refer to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{Gaussian return and a sharp gamma-averaged count through shape \(19/7\)}
+\item \hyperlink{part-2}{Propagation of the heat deficit and sharp gamma-averaged counts beyond shape two}
+\item \hyperlink{part-3}{Resolving the first exit time in the planar heat deficit}
+\item \hyperlink{part-4}{The shape-three heat test at finitely many bridge observations}
+\item \hyperlink{part-5}{Optimal overlap of the two boundary-hit events of a planar bridge}
+\end{enumerate}
+
+% ==== Part 1: 2026-11-20-gaussian-return-and-gamma.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\hypertarget{part-1}{}
+\section*{1\quad Gaussian return and a sharp gamma-averaged count through shape \(19/7\)}
+{\small\textit{2026-11-20}\quad\href{2026-11-20-gaussian-return-and-gamma/}{Scripts and evidence}}\par
+
+For a bounded nonempty open $U\subset\mathbb R^2$, put $A=|U|$,
+$H=-\Delta_U$ with Friedrichs Dirichlet conditions,
+$Z(t)=\operatorname{Tr}(e^{-tH})$, and $D(t)=A/(4\pi t)-Z(t)$.
+Let $N(E)$ be the inclusive count. Use Brownian motion with generator
+$\Delta$, heat content loss $J(t)=A-\langle1,e^{-tH}1\rangle$,
+and integrated exit probability for a bridge rooted in $U$,
+$L(t)=4\pi tD(t)$. If $X_s$ has the rate-one gamma distribution
+with shape $s$, set $G_s=\sup_{U,E>0}\E[4\pi N(EX_s)/(AEX_s)]$.
+\begin{partAtheorem}
+For $0<s\le19/7$, $G_s=1$. The endpoint is equivalent to
+\[
+ \int_0^\infty z^{5/7}e^{-tz}
+       \left(\frac{Az}{4\pi}-N(z)\right)\,dz\ge0\qquad(t>0).
+\]
+For $T/t\ge29/10$, $D(T)\le(417/200)D(t)$. At every $t>0$,
+$tD'(t)\le(633/500)D(t)$. Wherever $L(t)\ge(e/4)J(t)$
+one has the shape-three inequality $tD'(t)\le D(t)$.
+\end{partAtheorem}
+
+\section*{Gaussian return and a scalar comparison}
+Write $k_t$ for the zero-extended Dirichlet kernel and
+$p_t(z)=(4\pi t)^{-1}e^{-|z|^2/(4t)}$. The key upper bound is
+\begin{equation}\label{p1-gauss}
+ \int_{\mathbb R^2}k_t(x,x+z)\,dx\le e^{-|z|^2/(4t)} Z(t),
+ \qquad L(t)\le J(t).
+\end{equation}
+Here is a short proof of this consequence of drifted heat evolution.
+On $L^2(U)$ let $T_v(t)=e^{v\cdot x}e^{-tH}e^{-v\cdot x}$,
+$v\in\mathbb R^2$. The multiplier and its inverse preserve
+$\operatorname{Dom}H$ since $U$ is bounded and the distributional
+Laplacian gains only bounded multiples of the function and its
+$L^2$ first derivatives. Integration by parts in $H^1_0(U)$ shows
+that the real part of its generator is the form $-H+|v|^2$.
+For a fixed orthonormal $k$-frame the logarithmic derivative of
+the volume of its image at $t>0$ is the sum of the real generator
+forms over an orthonormal basis of the image span. This follows
+by differentiating the Gram determinant; the image vectors are
+in the generator domain and independent since $T_v(t)$ is injective.
+The variational principle bounds the derivative by
+$k|v|^2-\sum_{j\le k}\lambda_j$. Integration from zero followed
+by the supremum over input frames gives this same log-majorization
+for the first $k$ singular values, with the right side times $t$.
+It implies $\|T_v(t)\|_1\le e^{t|v|^2}Z(t)$: all prefix sums
+of the logarithms are ordered, hence so are the sums of their
+positive parts above any level $r$. Integrate those sums against
+$e^rdr$ to recover sums of singular values.
+
+Pair the zero-extended operator with the translation on $L^2(\mathbb R^2)$
+that selects its kernel on $(x,x+z)$. The trace integral is justified
+by factoring at two half times and using Hilbert--Schmidt kernels.
+Its absolute value is at most the trace norm just obtained. The
+conjugation contributes $e^{-v\cdot z}$ on this shifted diagonal.
+Taking $v=-z/(2t)$ proves the first estimate of \eqref{p1-gauss}.
+Integrating in $z$ gives $\langle1,e^{-tH}1\rangle\le4\pi tZ(t)$.
+The argument only needs the shifted-kernel estimate for almost
+every $z$ for this last step; the half-time factorization also
+defines its continuous integrated representative for all $z$.
+
+At time one use the
+\hyperlink{part-3}{Part~3, resolved first-exit inequality}:
+for $0<h<1$, $q(v)=(h-v)/(1-h)$ and
+$\phi(q)=\E\exp[-q\sup_{s\le1}|B_s|^2/4]$ for free Brownian motion
+from zero,
+\begin{equation}\label{p1-resolved}
+ L(1)\ge\int_0^h K(v)\,dJ(v),\qquad
+ K(v)=\phi(q(v))/(1-v).
+\end{equation}
+It applies on arbitrary bounded open sets, with this Brownian
+normalization. In that result, one stops the driving motion
+when it first reaches a given displacement, translates the
+surviving roots, and integrates the exact density for a unit
+bridge at its first exit. The upper bound \eqref{p1-gauss} now gives
+$L(T)/T\le\int_0^T T^{-1}dJ(v)$.
+
+Fix $h=63/100$, $T_0=29/10$ and $C=417/200$. We show
+\begin{equation}\label{p1-numbers}
+ C K(0)>1/T_0,\qquad C\int_0^h K(v)dv>1.
+\end{equation}
+The function $K$ increases. For each $T\ge T_0$ the kernel $CK$
+extended by zero therefore dominates every prefix integral of
+$T^{-1}\mathbf1_{[0,T]}$. Up to $h$ this follows pointwise, and
+after $h$ the entire comparison mass is at most one.
+The measure $dJ=J'(v)dv$ has decreasing density by its spectral
+representation; it has no atom at zero. Integrating the prefix
+comparison by layer cake proves $D(T)\le C D(1)$. Spatial
+scaling gives the stated comparison for every earlier time.
+
+\section*{The disk-maximum transform}
+For $Y=\sup_{s\le1}|B_s|^2/4$, reflection after reaching radius
+$2\sqrt w$ gives $\PP(Y\le w)\ge(1-2e^{-w})_+$: at least one
+of the two reflected future endpoints has length $\ge2\sqrt w$
+on the hitting event. In particular $\phi(q)\ge2^{-q}/(1+q)$.
+A second lower bound uses the probability of remaining in the
+disk, started at its center. Write $j_n$ for the successive
+positive zeros of $J_0$ and $c_n=2/(j_n J_1(j_n))$. Separation
+of the radial heat equation in the unit disk gives
+\[
+ \PP(Y<w)=\sum_{n\ge1} c_n e^{-j_n^2/(4w)} .
+\]
+Indeed the radial Dirichlet eigenfunctions regular at zero
+are $J_0(j_n r)$. Their radial inner products with one and
+their squared radial norms are $J_1(j_n)/j_n$ and $J_1(j_n)^2/2$,
+respectively, by $(xJ_1)'=xJ_0$ and
+$[x^2(J_0^2+J_1^2)]'=2xJ_0^2$. Each eigenfunction equals one
+at zero. The heat expansion converges there at positive time
+by interior smoothing. The signs alternate since $J_0'=-J_1$
+at simple successive zeros, and the last differential identity
+shows $|c_n|$ decreases. The first two terms thus bound the
+sum below.
+
+The following conservative constants suffice:
+\[
+ 2.404<j_1<2.405,\quad 1.59<c_1<1.61,\quad j_2>5.4 .
+\]
+For the first two bounds evaluate the convergent power series
+for $J_0,J_1$ by alternating remainders at the displayed endpoints,
+bounding each power on the full interval when evaluating $J_1$.
+On $(0,2.405)$ one has $J_1(x)\ge(x/2)(1-x^2/8)>0$, so the
+bracket locates the first zero. The function $\sqrt x J_0(x)$
+solves $u''+(1+1/(4x^2))u=0$. Dirichlet interval Poincar\'e
+between $j_1$ and $j_2$ gives
+$j_2-j_1\ge\pi/\sqrt{1+1/(4j_1^2)}$, sufficient even using
+$\pi>3.1$.
+Consequently, with $F_0(w)=(1-2e^{-w})_+$,
+\[
+ \PP(Y\le w)\ge F_0(w)+
+ \big[1.59e^{-1.447/w}-1.61e^{-7.29/w}-F_0(w)\big]_+ .
+\]
+This estimate, integrated against $qe^{-qw}dw$, proves
+\eqref{p1-numbers} by the following rational scalar checks.
+
+Let $P_n(x)=\sum_{j=0}^n(-x)^j/j!$ and $k=69315/100000>\log2$
+(expand $2\operatorname{arctanh}(1/3)$). Use the intervals
+$[\ell,r]=[j/800,(j+1)/800]$ for $100\le j<1600$.
+On each interval the gain over $F_0$ is at least
+\[
+ g_j=\big[1.59e^{-1.447/\ell}-1.61e^{-7.29/r}
+                         -(1-2e^{-r})_+\big]_+ .
+\]
+The \href{2026-11-20-gaussian-return-and-gamma/verify.py}{verifier}
+uses rational lower bounds $\underline g_j\le g_j$, with downward
+rounding and $\underline g_j\ge0$. For $q\ge0$ we thus have
+\[
+ \phi(q)\ge\frac{P_{13}(kq)}{1+q}
+       +\frac{q}{800}\sum_j\underline g_j P_{17}(qr_j).
+\]
+To justify the second term use $e^{-qw}\ge e^{-qr_j}\ge
+P_{17}(qr_j)$ after applying the step lower bound.
+For the exponential bounds in computing $\underline g_j$, use
+the $32$nd powers of $\max(0,P_9(x/32))$ and $P_{10}(x/32)$,
+rounding outwards to multiples of $10^{-10}$.
+Finally $K$ is log-convex: $\phi$ is a Laplace transform, $q(v)$
+is affine, and $-\log(1-v)$ is convex. Its equal-panel midpoint
+sum with $64$ panels bounds the integral in \eqref{p1-numbers} below.
+Using the displayed rational transform bound at these midpoints
+and at zero gives slack greater than $10^{-5}$ in each condition.
+
+\section*{From propagation to the fractional count}
+Let $B(z)=Az^2/(8\pi)-\sum_j(z-\lambda_j)_+\ge0$.
+The inequality follows by Fourier Jensen in each zero-extended
+eigenstate, then the Bessel bound $A/(2\pi)^2$.
+Laplace transformation gives $D(t)=t^2\int_0^\infty e^{-tz}B(z)dz$.
+In particular $D(t)>0$ because $B(z)=Az^2/(8\pi)$ below the
+first eigenvalue. Let $\rho(dz)=e^{-z}B(z)dz/D(1)$, with Laplace
+transform $L_\rho(u)=D(1+u)/[(1+u)^2D(1)]$. Define
+$V=19/10$ and $b=367/500$. The late-time comparison gives
+\[
+ L_\rho(u)\le C/(1+u)^2\quad(u\ge V),\qquad
+ L_\rho(u)\le e^{-bu}\quad(0\le u\le V).
+\]
+The second assertion uses log-convexity, $L_\rho(0)=1$ and
+$\exp(bV)<(1+V)^2/C$, checked by the positive Taylor sum
+through degree 12 with its first omitted term divided by
+$1-bV/14$. Jensen now gives $\int z\,d\rho\ge b$.
+Scaling and logarithmic differentiation yield
+$tD'(t)/D(t)\le2-b=633/500$.
+
+For $a=5/7$, the test $h(z)=\Gamma(2+a)^{-1}\int_z^\infty
+u^a e^{-u}du$ has integral one and
+$\Gamma(2+a)h''(z)=(z-a)z^{a-1}e^{-z}$.
+Its signed trace deficit at scale one is $\int h''B$, by
+$h(x)=\int_x^\infty(z-x)h''(z)dz$. The Laplace formulas for
+$z^a$ and $z^{a-1}$ therefore give
+\[
+ \frac{A}{4\pi}-\sum_jh(\lambda_j)
+ =\frac{aD(1)}{\Gamma(2+a)\Gamma(1-a)}
+  \int_0^\infty [1-(1+u)L_\rho(u)]u^{-1-a}du .
+\]
+Both separate fractional moments are finite since $0\le B(z)\le
+Az^2/(8\pi)$. Bound $L_\rho(u)$ by $P_{12}(bu)$ on $[0,V]$ and
+$(1+u)L_\rho(u)$ by $C\sum_{j=0}^{12}(-1)^j u^{-j-1}$ thereafter.
+With $b_j=(-b)^j/j!$, the signed integral multiplied by $V^a$
+is bounded below by the rational number
+\[
+ -\sum_{j=1}^{12}\frac{b_j V^j}{j-a}
+ -\sum_{j=0}^{12}\frac{b_j V^{j+1}}{j+1-a}
+ +\frac1a-C\sum_{j=0}^{12}\frac{(-1)^j V^{-j-1}}{1+a+j}
+ >\frac1{250}.
+\]
+Tonelli identifies this trace test with the normalized count at
+$X_{2+a}$, and scaling covers arbitrary energies. For $r<s$, a
+beta$(r,s-r)$ factor independent of $X_s$ multiplies it to give
+the law of $X_r$, so $G_r\le G_s$. The high-energy square count
+gives $G_s\ge1$ by Fatou.
+
+Finally define $\rho_t(dz)=t^2e^{-tz}B(z)dz/D(t)$. Jensen gives
+$D(2t)/D(t)=4\int e^{-tz}d\rho_t\ge4\exp[-\int tz\,d\rho_t]$.
+But \eqref{p1-gauss} and concavity of $J$ give
+$D(2t)/D(t)\le J(2t)/(2L(t))\le J(t)/L(t)$.
+If $L(t)\ge(e/4)J(t)$ then $\int tz\,d\rho_t\ge1$, which
+is exactly $tD'(t)\le D(t)$. In particular a violation at
+shape three would require a strict separation of the integrated
+ordinary and bridge exit probabilities at that same time.
+
+\section*{A signed topology obstruction to the half-plane coefficient}
+For a fixed bounded planar domain with smooth compact boundary, let
+$P=|\partial U|$ and let $\chi$ be its Euler characteristic.
+Take boundary curvature $\kappa$ positive on the outside of a disk
+and negative around its round holes, so $\int_{\partial U}\kappa=2\pi\chi$.
+The Dirichlet heat-trace expansion of H.~P. McKean, Jr.\ and
+I.~M. Singer, \emph{Curvature and the eigenvalues of the Laplacian},
+J. Differential Geometry \textbf{1} (1967), 43--69, in the flat
+smooth planar case gives
+\[
+ Z(t)=\frac{A}{4\pi t}-\frac{P}{8\sqrt{\pi t}}
+       +\frac{1}{12\pi}\int_{\partial U}\kappa+O(\sqrt t).
+\]
+For the heat content, specialize Theorems 1.2--1.3 of M.~van den
+Berg, P.~Gilkey and R.~Seeley, \emph{Heat content asymptotics
+with singular initial temperature distributions}, J. Funct. Anal.
+\textbf{254} (2008), 3093--3122, to smooth initial temperature
+and specific heat both equal to one with Dirichlet conditions.
+The resulting curvature convention is also recorded in
+Eq.~(11) of the
+\href{../general-routes/2026-12-15-product-bootstrap-tests.tex}{Part~3, project boundary calculation}.
+This gives
+\[
+ J(t)=\frac{2P}{\sqrt\pi}\sqrt t
+        -\frac12\int_{\partial U}\kappa\,t+O(t^{3/2}).
+\]
+Using $L(t)=A-4\pi tZ(t)$ and Gauss--Bonnet, the leading terms cancel:
+\[
+ L(t)-\frac{\pi}{4}J(t)
+   =\left(\frac{\pi^2}{4}-\frac{2\pi}{3}\right)\chi\,t+O(t^{3/2}).
+\]
+The coefficient of $\chi$ is positive. A disk with two disjoint
+interior closed round disks removed has $\chi=-1$, so $L(t)/J(t)
+<\pi/4$ for all sufficiently small positive $t$. This rules out
+the half-plane coefficient as a universal reverse comparison.
+For every fixed smooth domain the quotient still tends to
+$\pi/4>e/4$ as $t\downarrow0$, and the shape-three criterion
+therefore holds throughout some small-time interval. The remainder
+and the interval are shape dependent.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} The theorem is proved. The shape-three estimate is conditional at a fixed time.
+\par\textbf{Inputs.} Project strategy, failure register, \href{2026-12-15-weyl-excess.tex}{Part~5, gamma dilations}, and \hyperlink{part-3}{Part~3, resolved exit times}. Equation \eqref{p1-gauss} is a consequence of the moving-translation comparison and is proved directly here.
+\par\textbf{Limit.} The derivative deduction using only the certified propagation
+constants gives $633/500$, above the needed coefficient one.
+The stronger universal reverse constant $\pi/4$ fails at small
+times on a smooth disk with two holes by the signed curvature term.
+\par\textbf{Files.} This source and its companion
+\href{2026-11-20-gaussian-return-and-gamma/verify.py}{exact verifier}.
+\par\textbf{Computation.} All scalar
+comparisons use rational enclosures. No domain numerics enter.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-11-20-heat-loss-and-gamma-counts.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
+\hypertarget{part-2}{}
+\section*{2\quad Propagation of the heat deficit and sharp gamma-averaged counts beyond shape two}
+{\small\textit{2026-11-20}\quad\href{2026-11-20-heat-loss-and-gamma-counts/}{Scripts and evidence}}\par
+
+Let $U\subset\mathbb R^2$ be nonempty, bounded and open, $A=|U|$,
+$H=-\Delta_U$ its Friedrichs Dirichlet Laplacian, $N$ its inclusive
+count, and $Z(t)=\operatorname{Tr}(e^{-tH})$. For a gamma variable
+$X_s$ with shape $s>0$ and rate one, write
+\[
+ g_U(e)=4\pi N(e)/(Ae),\qquad
+ G_s=\sup_{U,\,e>0}\E g_U(eX_s).
+\]
+The \href{2026-12-15-weyl-excess.tex}{Part~5, independent dilations
+theorem} gives $G_s=1$ for $0<s\le2$ and exhibits a strict excess
+in the convex trace relaxation for every $s>2$.
+
+\begin{partBtheorem}\label{p2-main}
+For every $0<s\le7/3$ one has $G_s=1$. A geometric inequality
+used in the proof is
+\begin{equation}\label{p2-prop}
+  0<D(T)\le6 D(t),\qquad
+  D(t)=\frac{A}{4\pi t}-Z(t),\qquad 0<t\le T .
+\end{equation}
+All constants are independent of the number, size and regularity
+of the components and holes.
+\end{partBtheorem}
+
+In terms of the signed counting deficit the endpoint says, for
+every $t>0$,
+\[
+ \int_0^\infty E^{1/3}e^{-tE}
+                  \left(\frac{A E}{4\pi}-N(E)\right)dE\ge0 .
+\]
+This follows from the gamma density by the substitution $E=X_s/t$.
+It is a signed integral statement even though the heat deficit
+$D(t)$ is positive. The pointwise sign of the counting deficit is
+the unrestricted conjecture.
+
+\section*{Bridge loss and heat content}
+Use planar Brownian motion $B_u$ starting at zero with generator
+$\Delta$ and density $p_u(y)=(4\pi u)^{-1}e^{-|y|^2/(4u)}$. For
+$x\in U$ put $\tau_x=\inf\{u\ge0:x+B_u\notin U\}$. Define
+\[
+ J(t)=\int_U \Prb(\tau_x\le t)\,dx,\qquad
+ L(T)=\int_U \Prb^{T}_{0,0}(\tau_x<T)\,dx=4\pi T D(T).
+\]
+Here $\Prb^T_{0,0}$ is the planar bridge of duration $T$.
+The killed Brownian semigroup is the Friedrichs Dirichlet semigroup
+on any open $U$. Equivalently, the formulas used here follow by smooth
+interior exhaustion: each continuous path entirely inside $U$ on
+a compact time interval has compact range in some exhaustion set.
+The killed kernels increase under exhaustion, including their
+bridge representations, and give the semigroup of $H^1_0(U)$
+by closure of the increasing form domains. This handles slits and
+irregular boundaries. A bridge rooted in $U$ cannot first exit at
+its terminal time, where it is again at its interior root.
+Furthermore
+\[
+ J(t)=\langle 1,(1-e^{-tH})1\rangle .
+\]
+It is increasing and concave, with $J(0)=0$ and decreasing
+derivative on $(0,\infty)$ by the spectral theorem. In particular
+$J(b)/b\le J(a)/a$ for $b\ge a>0$. We have $J(t)>0$ since $U$
+is bounded and Brownian motion can leave any containing ball by
+time $t$ with positive probability.
+
+For $u<T$, the bridge law on the motion up to $u$ has density
+$p_{T-u}(-B_u)/p_T(0)$. The same formula at $\tau_x$ restricted
+to $\tau_x\le t<T$ follows by optional sampling of this bounded
+density martingale up to $t$. By time reversal and the union of
+the first and last half of a bridge,
+\begin{align}
+ L(T)&\le2\int_U\E\left[\mathbf1_{\{\tau_x\le T/2\}}
+  \frac{T}{T-\tau_x}\exp\left(-\frac{|B_{\tau_x}|^2}{4(T-\tau_x)}\right)
+                                           \right]dx\notag\\
+ &\le2\int_0^{T/2}\frac{T}{T-u}\,dJ(u)
+                       \le4\log2\,J(T/2).\label{p2-upper}
+\end{align}
+In the last step $T/(T-u)$ increases and $J'(u)$ decreases on
+the half interval. Their product integral is bounded by the
+product of their integrals divided by the interval length, by
+integrating the oppositely signed cross differences in two variables.
+This also holds when $J'$ is unbounded near zero, since it is
+integrable there.
+
+\begin{partBlemma}\label{p2-stop}
+For $r,t>0$ let $M_t=\sup_{0\le u\le t}|B_u|$. Then
+\[
+ \int_U\Prb(\tau_x\le t,\ |B_{\tau_x}|>r)\,dx
+       \le \int_0^t\Prb(M_{t-v}\ge r)\,dJ(v)
+       \le \Prb(M_t\ge r)J(t).
+\]
+\end{partBlemma}
+\begin{proof}
+Stop at $\sigma=\inf\{u:|B_u|\ge r\}$. The event in question
+implies $\sigma<\tau_x\le t$ by continuity. Condition on the
+stopped path up to $\sigma$. The set of roots surviving through
+$\sigma$ is contained, after translation by $B_\sigma$, in $U$;
+Lebesgue measure is preserved. By the strong Markov property the
+integral of the probabilities of exiting in the remaining time
+over this translated subset is bounded by $J(t-\sigma)\le J(t)$.
+Average over $\{\sigma\le t\}$. The more precise bound is
+$\E[\mathbf1_{\{\sigma\le t\}}J(t-\sigma)]$, which gives the
+displayed integral by Tonelli. The stopping time depends only
+on the driving displacement, so this is the same random translation
+and the same event for every root.
+\end{proof}
+
+Thus the displacement at exit, averaged over roots conditionally
+on exit by time $t$, has all its decreasing nonnegative continuous
+tests bounded below by those of $M_t$. It suffices to integrate
+the tail inequality in Lemma~\ref{p2-stop}; replacing $\ge$ by $>$
+in the comparison tail matters at most at countably many radii.
+The elementary reflection bound
+\[
+                 \Prb(M_t\ge r)\le 2\Prb(|B_t|\ge r)
+                                      =2e^{-r^2/(4t)}
+\]
+follows by reflecting the increments after the first hit of
+radius $r$. At least one of $B_t$ and $2B_\sigma-B_t$ has
+length at least $r$, and these have the same conditional law.
+Consequently $M_t^2/(4t)$ is stochastically dominated by
+$\log2+Y$, where $Y$ has the rate-one exponential law:
+the latter tail is $\min(1,2e^{-v})$ for $v\ge0$.
+
+For the unit bridge, keep exits through $c=2/5$ only. The bridge
+density at exit is at least $\exp(-|B_{\tau_x}|^2/(4(1-c)))$.
+Integrate the first bound of Lemma~\ref{p2-stop} against the negative
+derivative of this decreasing Gaussian in its radial argument.
+Both the exit-displacement measure and its comparison, the
+$dJ(v)$ mixture of the laws of $M_{c-v}$, have mass $J(c)$.
+Thus
+\begin{equation}\label{p2-lower}
+ L(1)\ge\int_0^c \E\exp[-M_{c-v}^2/(4(1-c))]dJ(v)
+          \ge\int_0^c K(v)dJ(v),\qquad
+ K(v)=\frac{1-c}{1-v}\,2^{-(c-v)/(1-c)}.
+\end{equation}
+The last bound integrates the exponential of the dominating
+variable $\log2+Y$ with exponent $(c-v)/(1-c)$.
+For $T\ge1$, \eqref{p2-upper} before its last estimate gives
+\[
+ L(T)/T\le\int_0^{1/2}\frac{2}{1-v}J'(Tv)\,dv
+            \le\int_0^{1/2}\frac{2}{1-v}\,dJ(v).
+\]
+Extend $K$ by zero beyond $c$. Every prefix integral up to
+$u\in[0,1/2]$ of $6K(v)$ dominates that of $2/(1-v)$:
+up to $c$ the pointwise inequality follows from
+$6(1-c)2^{-c/(1-c)}>2$. Beyond $c$, Jensen for the log-convex
+$K$ gives
+\[
+  6\int_0^cK(v)dv\ge 6cK(c/2)=\frac9{5\sqrt[3]2}
+                         >2\log2=\int_0^{1/2}\frac2{1-v}dv .
+\]
+For example $\sqrt[3]2<1.27$ and $\log2<0.7$ suffice.
+Integrating the prefix estimates against the superlevel sets
+of the decreasing $J'$ proves $L(T)/T\le6L(1)$.
+Positivity follows from \eqref{p2-lower}.
+Brownian rescaling, or applying this bound to $t^{-1/2}U$, gives
+\eqref{p2-prop} at every base time.
+
+\section*{A negative first moment of the Riesz deficit}
+Put
+\[
+   B(z)=\frac{Az^2}{8\pi}-\operatorname{Tr}(z-H)_+ .
+\]
+This is nonnegative by Fourier Jensen and Bessel applied to the
+convex test $(z-x)_+$. Its Laplace transform is $D(t)/t^2$, by
+integrating each spectral ramp. Define the probability measure
+\[
+                  d\rho(z)=e^{-z}B(z)\,dz/D(1).
+\]
+By Tonelli, nonnegativity of $B$ and \eqref{p2-prop},
+\begin{equation}\label{p2-negative}
+ \int_0^\infty z^{-1}\,d\rho
+   =\int_1^\infty \frac{D(T)}{T^2D(1)}\,dT
+   \le\int_1^\infty \min(1,6/T^2)\,dT=2\sqrt6-1 .
+\end{equation}
+The bound one on the integrand is its expression as
+$\int e^{-(T-1)z}\,d\rho$.
+
+For $a>0$ and $s=2+a$ write
+\[
+  h_s(z)=\Gamma(s)^{-1}\int_z^\infty v^ae^{-v}\,dv,
+  \qquad h_s''(z)=\Gamma(s)^{-1}(z-a)z^{a-1}e^{-z}.
+\]
+The normalization is $\int_0^\infty h_s=1$. Integrating the ramps
+against $h_s''$ gives
+\[
+ \frac{A}{4\pi}-\sum_j h_s(\lambda_j)
+   = \int_0^\infty h_s''(z)B(z)\,dz
+   = \frac{D(1)}{\Gamma(s)}
+           \left(\int z^a\,d\rho-a\int z^{a-1}\,d\rho\right).
+\]
+The signed integrations are absolutely convergent: each positive
+ramp sum is at most $Az^2/(8\pi)$ and $|h_s''|z^2$ is integrable.
+The two functions $z^a$ and $z^{-1}$ are oppositely monotone,
+hence $\int z^{a-1}\,d\rho\le\int z^a\,d\rho\int z^{-1}\,d\rho$,
+by the same pairwise covariance identity as in \eqref{p2-upper}.
+Now \eqref{p2-negative} proves the required sign for
+$0<a\le1/(2\sqrt6-1)$.
+Tonelli identifies $\sum_jh_s(\lambda_j)$ with
+$\E[N_U(X_s)/X_s]$. Applying the estimate to $\sqrt e\,U$
+inserts arbitrary $e$ in $g_U(eX_s)$. For $0<s\le2$, $h_s$
+is already convex and the sharp bound follows from the same
+Fourier trace inequality. Squares at increasing energy attain
+the limiting ratio one by their elementary lattice asymptotic
+and dominated convergence.
+
+\section*{Reaching shape seven thirds}
+The constant in \eqref{p2-prop} also gives the stronger conclusion
+in Theorem~\ref{p2-main} by retaining the Laplace test. Set
+$H(u)=\int e^{-uz}\,d\rho(z)$ for $u\ge0$. Then $H(0)=1$ and
+$H(u)\le6/(1+u)^2$. H\"older gives logarithmic convexity, hence
+on $[0,V]$ for $V=9/2$ and $b=359/1000$ we have
+\[
+                H(u)\le\big(6/(1+V)^2\big)^{u/V}\le e^{-bu}.
+\]
+For the last comparison use $e^{bV}<(1+V)^2/6$: the sum through
+degree eight and the first omitted term divided by $1-bV/10$
+already have sum below $(1+V)^2/6$.
+
+For $0<a<1$ the preceding moment difference equals
+\[
+ \frac a{\Gamma(1-a)}
+      \int_0^\infty [1-(1+u)H(u)]u^{-1-a}\,du .
+\]
+Integrate $1-e^{-uz}$ against $u^{-1-a}\,du$ by parts for the
+positive power $z^a$ and use the gamma integral for $z^{a-1}$.
+The two terms are separately integrable, by the finite moments
+above. At $a=1/3$ bound the exponential on $[0,V]$ from above
+by its degree-eight Taylor polynomial with coefficients
+$c_j=(-b)^j/j!$ (the Taylor remainder has negative sign).
+On $[V,\infty)$ use $H(u)(1+u)\le6/(1+u)$ and
+$(1+u)^{-1}\le u^{-1}-u^{-2}+u^{-3}$. Multiplying the resulting
+lower bound on the displayed integral by $V^a$ gives
+\begin{align*}
+ &-\sum_{j=1}^{8}\frac{c_jV^j}{j-a}
+  -\sum_{j=0}^{8}\frac{c_jV^{j+1}}{j+1-a}
+    +\frac1a-6\sum_{j=0}^2\frac{(-1)^jV^{-j-1}}{1+a+j}
+       >\frac1{200}.
+\end{align*}
+This establishes the bound at $s=2+1/3$. The map $s\mapsto G_s$
+is nondecreasing: for $0<r<s$ a gamma variable $X_r$ is the
+product of an independent beta$(r,s-r)$ variable and $X_s$;
+condition on that beta variable and absorb it into the tested
+energy. This gives all smaller shapes and proves Theorem~\ref{p2-main}.
+
+The same estimate gives a differential bound at all scales. At
+time $t$, normalize $e^{-tz}B(z)\,dz$ to a probability $\rho_t$.
+The Laplace argument at $(1+V)t$ gives
+$\int e^{-Vtz}\,d\rho_t\le6/(1+V)^2$. By Jensen,
+\[
+   \int tz\,d\rho_t\ge V^{-1}\log((1+V)^2/6)>b,\qquad
+   \frac{tD'(t)}{D(t)}=2-\int tz\,d\rho_t<1641/1000 .
+\]
+In spectral terms this proves
+\[
+           Z(t)-\frac{1000}{1641}\,tZ'(t)
+                    \le\frac{2641}{1641}\,\frac{A}{4\pi t}.
+\]
+Convex interpolation with $Z(t)\le A/(4\pi t)$ gives every smaller
+nonnegative coefficient, including $25/43$. The test
+$(1+bx)e^{-x}$ itself is convex only for $0\le b\le1/2$.
+
+\section*{A barrier at shape three}
+At $s=3$, $h_3(z)=(1+z)e^{-z}/2$. The desired sign at all scales
+is precisely $D(t)-tD'(t)\ge0$. Even the full family of convex
+trace inequalities, the planar Yang inequalities and a fivefold
+heat comparison admit a strict failure for abstract measures.
+
+In units in which free measure is $dx$, compress its restriction
+to $[0,2]$ to the atom $2\delta_1$ and remove its restriction
+to $[4,41/10]$. The resultant positive measure $\nu$ obeys
+all convex nonnegative decreasing trace bounds by Jensen and
+deletion. Its Riesz deficit $B=z^2/2-\int(z-x)_+d\nu$ is the
+sum of the midpoint deficit $B_m$ and
+$\int_4^{41/10}(z-x)_+\,dx$. The planar Yang condition in these
+units is $zB(z)\le3\int_0^zB(u)\,du$ by integration of the
+quadratic Riesz mean. The midpoint term is $z^2/2$ up to one,
+$(2-z)^2/2$ on $[1,2]$, and zero beyond. Its ratio to $z^2$ is
+nonincreasing, which gives Yang. Above two its integrated Yang
+slack equals one. Each deleted infinitesimal unit of free mass
+at $x$ uses at most $x^2/2$ of that slack, since
+$z(z-x)_+-3(z-x)_+^2/2\le x^2/2$. The entire deleted interval
+uses less than one.
+
+The heat deficit of the measure is
+\[
+ F(t)+H_0(t),\qquad
+ F(t)=\frac{1-e^{-2t}}{t}-2e^{-t}
+          =2e^{-t}\!\left(\frac{\sinh t}{t}-1\right),\qquad
+ H_0(t)=\int_4^{41/10}e^{-tx}\,dx .
+\]
+With its continuous value at zero, this sum lies strictly between
+$49/1000$ and $6/25$ on $[0,3]$. For $t\ge3$ it decreases:
+$t^2F'(t)=(2t+1)e^{-2t}+2t^2e^{-t}-1$ is negative at three
+and the positive terms decrease thereafter. Thus its later-to-earlier
+ratio is at most $240/49<5$. Nevertheless at $t=4/5$,
+\[
+   tD'(t)-D(t)\ge
+   \frac{2[(1+t)e^{-2t}-1]}{t}+2(1+t)e^{-t}
+                         -\frac{(1+4t)e^{-4t}}{10}>1/125 .
+\]
+All comparisons are exact rational checks in the
+\href{2026-11-20-heat-loss-and-gamma-counts/verify_shape_three.py}
+{shape-three certificate}. Write $P_j$ for the degree-$j$ Taylor
+polynomial of $e^{-x}$. On each interval $[l,r]=[i/100,(i+1)/100]$,
+$0\le i<300$, use the lower bound
+$l^2P_{49}(r)/3+P_{49}(4.1r)/10$. For the upper bound use
+\[
+ 2P_{48}(l)\left[\sum_{j=1}^5\frac{r^{2j}}{(2j+1)!}
+   +\frac{r^{12}}{13!(1-r^2/210)}\right]+P_{48}(4l)/10 .
+\]
+These bound the positive series for $\sinh(t)/t-1$ and the
+integral defining $H_0$. Odd and even Taylor polynomials give
+lower and upper exponential bounds, respectively. The endpoint
+and derivative tests use the same directed bounds.
+
+Mixing this measure with free $dx$ gives examples with cumulative
+count at most $(1+\delta)x$ for any prescribed $\delta>0$ and the
+same strict failure. One can also add a sufficiently small further
+fraction of the spectral measure of a square normalized to free
+density one. Convexity, Yang, the sixfold comparison and the
+strict failure persist. The separated one-dimensional heat sums
+on the square then give a strictly positive $t^{-1/2}$ term in
+the deficit as $t\downarrow0$. The mixtures are abstract; no
+planar domain realizing them is claimed.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Proved for $0<s\le7/3$ on all bounded open planar sets. Unsmoothing and the full conjecture remain open.
+\par\textbf{Inputs.} \href{../overview/strategy.tex}{Strategy}, \href{../overview/failed-approaches.tex}{failure register}, \href{2026-12-15-weyl-excess.tex}{Part~5, dilation reduction}, \href{2026-09-11-note-03-04-fourier-and-riesz-obstructions.tex} {Fourier and Riesz obstructions}.
+\par\textbf{Limit.} A midpoint contraction with a deleted interval obeys even the
+fivefold comparison and Yang while failing at shape three.
+Pointwise comparison of exit displacements at a
+fixed root can fail for roots far from the boundary; translating
+the surviving roots at the common stopping time is essential.
+\par\textbf{Files.} This standalone source and the
+\href{2026-11-20-heat-loss-and-gamma-counts/verify.py}{exact checker}
+for shape $7/3$ and the checker for the shape-three barrier.
+\par\textbf{Computation.} Both exact
+rational certificates were executed. No simulated spectra.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-11-20-resolved-exit-times.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\hypertarget{part-3}{}
+\section*{3\quad Resolving the first exit time in the planar heat deficit}
+{\small\textit{2026-11-20}\quad\href{2026-11-20-resolved-exit-times/}{Scripts and evidence}}\par
+
+Let $U\subset\mathbb R^2$ be a nonempty bounded open set, $A=|U|$,
+$H=-\Delta_U$ its Friedrichs Dirichlet Laplacian, $N(e)$ its
+inclusive eigenvalue count and $Z(t)=\operatorname{Tr}e^{-tH}$.
+Write $D(t)=A/(4\pi t)-Z(t)$ for the heat deficit. If $X_s$
+has the rate-one gamma distribution of shape $s>0$, put
+\[
+ G_s=\sup_{U,e>0}\E\frac{4\pi N(eX_s)}{AeX_s}.
+\]
+\begin{partCtheorem}\label{p3-main}
+For $0<s\le5/2$, one has $G_s=1$. In particular the endpoint gives
+\[
+ \int_0^\infty E^{1/2}e^{-tE}
+       \left(\frac{AE}{4\pi}-N(E)\right)dE\ge0 \qquad (t>0).
+\]
+For all such domains and $0<t\le T$ one also has
+\[
+ 0<D(T)\le\tfrac92D(t),\qquad
+ D(T)\le\tfrac{33}{10}D(t)\quad\text{when }T/t\ge19/5.
+\]
+Moreover, $tD'(t)\le(1473/1000)D(t)$.
+\end{partCtheorem}
+The time ratio in the second bound matters. The later times give
+the relevant constraint on the fractional spectral moment.
+
+\section*{The joint exit-time and displacement comparison}
+Let $B_u$ be planar Brownian motion started at zero with generator
+$\Delta$, so $p_u(y)=(4\pi u)^{-1}e^{-|y|^2/(4u)}$. Define
+$\tau_x=\inf\{u:x+B_u\notin U\}$, $\sigma_b=\inf\{u:|B_u|\ge b\}$,
+\[
+ J(v)=\int_U\Prob(\tau_x\le v)\,dx,\qquad
+ L(t)=\int_U\Prob^t_{0,0}(\tau_x<t)\,dx=4\pi tD(t),
+\]
+where $\Prob^t_{0,0}$ is free Brownian bridge measure. The killed
+heat-kernel representation applies to any open $U$. One can first
+use a smooth increasing interior exhaustion. A surviving path on a
+compact time interval has compact range in some exhaustion set.
+The killed kernels increase and their semigroups converge to that
+of $H^1_0(U)$ by closure of the increasing form domains. The kernel
+trace identity follows also by the semigroup law at two half times.
+A bridge ending at its interior root cannot first leave at its
+terminal time. The identity
+$J(v)=\langle\one,(1-e^{-vH})\one\rangle$ shows that $J'$ is
+decreasing, locally integrable through zero, and $J(0)=0$.
+Since $U$ is bounded, $J(v)>0$ for all $v>0$.
+
+For every Borel $I\subset(0,\infty)$ and $b>0$,
+\begin{equation}\label{p3-joint}
+ \int_U\Prob(\tau_x\in I,\ |B_{\tau_x}|>b)\,dx
+ \le \E\int_0^\infty \one_{\{\sigma_b+v\in I\}}\,dJ(v).
+\end{equation}
+Indeed the event on the left requires $\sigma_b<\tau_x$. Conditional
+on the driving path up to $\sigma_b$, translate each surviving root
+by the common displacement $B_{\sigma_b}$. The translated roots form
+a measurable subset of $U$. The remaining increments are independent
+Brownian motion, so dropping the subset restriction bounds the
+integrated chance of exit at the remaining times $I-\sigma_b$
+by $\int\one_{\{\sigma_b+v\in I\}}dJ(v)$. In particular
+\eqref{p3-joint} applies to an arbitrary nonnegative time weight for
+each fixed $b$.
+
+The bridge density at $\tau_x\le h<t$ equals
+$t(t-\tau_x)^{-1}\exp[-|B_{\tau_x}|^2/(4(t-\tau_x))]$,
+by optional sampling of the bounded density martingale up to $h$.
+An exit in a bridge of length $T$ occurs in its first half or
+in the first half of its time reversal. Dropping the Gaussian
+in these two terms gives
+\begin{equation}\label{p3-upper}
+ L(T)/T\le\int_0^{T/2}2(T-v)^{-1}\,dJ(v).
+\end{equation}
+For a lower bound keep only exits up to $h<1$ in the unit bridge.
+Expand its loss as the term $\int_0^h(1-u)^{-1}dJ(u)$ minus the
+integral of the radial derivative of $1-e^{-|B_{\tau_x}|^2/(4(1-u))}$
+with the same prefactor. By \eqref{p3-joint} and Tonelli, the subtracted
+quantity is at most
+\[
+ \int_0^h dJ(v)\int_0^\infty db\,\E\left[
+ \one_{\{\sigma_b\le h-v\}}
+ \frac{b}{2(1-v-\sigma_b)^2}
+  \exp\!\left(-\frac{b^2}{4(1-v-\sigma_b)}\right)\right].
+\]
+For each $b$, $\sigma_b$ has the law of $b^2 S$, $S=\sigma_1$.
+In the last integral one can thus use a single copy of $S$ for
+all $b$. For fixed $S,v$, put $c=1-v$ and
+$w=b^2/[4(c-Sb^2)]$. The factor before the exponential becomes
+$dw/c$ and the endpoint is $(h-v)/[4S(1-h)]$. Subtraction yields
+the resolved kernel
+\begin{equation}\label{p3-resolved}
+ L(1)\ge\int_0^h \frac{\phi(q(v))}{1-v}\,dJ(v),\qquad
+ q(v)=\frac{h-v}{1-h},\quad \phi(q)=\E e^{-q/(4S)}.
+\end{equation}
+In particular $D(1)>0$.
+
+\section*{Comparing diffusion times}
+Suppose $T_0\ge1$, $0<h<\min(1,T_0/2)$ and $C>0$ satisfy
+\begin{equation}\label{p3-conditions}
+ C\phi(q(0))\ge2/T_0,\qquad
+ C\int_0^h\frac{\phi(q(v))}{1-v}\,dv\ge2\log2.
+\end{equation}
+Then $D(T)\le C D(1)$ for every $T\ge T_0$.
+In fact $(T-v)\phi(q(v))/(1-v)$ is nondecreasing up to $h$,
+so the lower kernel times $C$ dominates $2/(T-v)$ there.
+After $h$ its integral already dominates the entire integral
+$2\log2$ of the upper kernel in \eqref{p3-upper}. Extending both
+kernels by zero gives dominance of all their prefix integrals.
+Integrating their difference against decreasing $J'$ preserves
+the inequality by layer cake. Equations \eqref{p3-upper}--\eqref{p3-resolved}
+now give the claim. Apply it to $t^{-1/2}U$ to replace $(1,T)$ by
+$(t,tT)$.
+
+For $Y=1/(4S)$, scaling gives $Y\overset{d}=
+\sup_{0\le u\le1}|B_u|^2/4$. Reflection of the increments after
+the first hit of radius $2\sqrt w$ gives
+$\Prob(Y\ge w)\le\min(1,2e^{-w})$: one of the reflected endpoints
+must lie outside the open disk, and the two have the same law on
+the hitting event. Thus $\phi(q)\ge2^{-q}/(1+q)$. For the second
+line of the following table this alone suffices.
+\[
+ \begin{array}{c|c|c|c}
+ h&T_0&C&\text{lower bound on }\phi(q),\quad 0\le q\le q(0)\\ \hline
+ 9/25&1&9/2&2^{-q}/(1+q)+q/50\\
+ 29/50&19/5&33/10&2^{-q}/(1+q)
+ \end{array}
+\]
+For the first line, the positive unit-disk ground state, normalized
+to one at its center, is radial and at most one. This follows by
+uniqueness and the radial equation $(r u')'=-\lambda r u$.
+The test $1-r^2$ gives $\lambda_1\le6$. The disk of radius
+$2\sqrt w$ therefore gives
+$\Prob(Y<w)\ge e^{-3/(2w)}$ by applying its positive killed
+semigroup to $\one$ at the center. For $q\le9/16$, the two lower
+bounds for the distribution function give the additional term
+\[
+ q\int_{1/5}^{9/10}e^{-9w/16}
+ \left[e^{-3/(2w)}-(1-2e^{-w})_+\right]_+\,dw>q/50
+ \quad(q>0).
+\]
+Here and below the following rational comparisons are reproduced
+by the companion \href{2026-11-20-resolved-exit-times/verify.py}{verifier}.
+Let $P_n(x)=\sum_{j=0}^n(-x)^j/j!$. For the integral just displayed,
+use the $140$ intervals $[\ell,r]=[j/200,(j+1)/200]$,
+$40\le j<180$. Its integral without the factor $q$ is bounded below by
+\[
+ \sum_{j=40}^{179}(r-\ell)P_9(9r/16)
+ \big[P_{41}(3/(2\ell))-(1-2P_9(r))_+\big]_+>1/50 .
+\]
+Each bound follows from the alternating Taylor remainder and
+monotonicity of the exponentials; $P_9(9r/16)>0$ on this range.
+
+For \eqref{p3-conditions} use $\log2<k=69315/100000$ by
+$2\operatorname{arctanh}(1/3)$, summing the terms through degree
+nine and bounding the rest by a geometric series. Bound $2^{-q}$
+below by $P_9(kq)$. The exact base kernel
+$(1-h)2^{-q(v)}/(1-v)^2$ is log-convex and hence convex.
+Equal-panel midpoint sums bound its integral below. The extra
+$q(v)/(50(1-v))$ decreases, so use right endpoints for that term.
+The verifier checks both strict inequalities \eqref{p3-conditions}
+using 64 panels for the first row of the table and 16 for the second.
+
+\section*{The signed spectral moment}
+Set $B(z)=Az^2/(8\pi)-\sum_j(z-\lambda_j)_+\ge0$ for $z\ge0$.
+Indeed each zero-extended normalized eigenfunction has Fourier mass
+one and kinetic mean $\lambda_j$. Jensen with $(z-x)_+$ and the
+pointwise Fourier Bessel bound $A/(2\pi)^2$ give the claim by
+integration. Laplace transformation yields
+\[
+ D(t)=t^2\int_0^\infty e^{-tz}B(z)\,dz .
+\]
+The probability measure $\rho(dz)=e^{-z}B(z)\,dz/D(1)$ has
+Laplace transform
+$H_0(u)=D(1+u)/[(1+u)^2D(1)]$. For $V=14/5$, $C=33/10$, and
+$b=527/1000$, the second heat comparison gives
+\[
+ H_0(u)\le C/(1+u)^2\ (u\ge V),\qquad
+ H_0(u)\le e^{-bu}\ (0\le u\le V).
+\]
+The latter follows by log-convexity, $H_0(0)=1$, and
+$e^{bV}<(1+V)^2/C$. The exponential is bounded above by its
+positive Taylor sum through degree eight plus the first omitted
+term divided by $1-bV/10$.
+
+For $a=1/2$, let $h(z)=\Gamma(2+a)^{-1}\int_z^\infty v^a e^{-v}dv$.
+Then $\int_0^\infty h(z)dz=1$ and
+$h''(z)=(z-a)z^{a-1}e^{-z}/\Gamma(2+a)$.
+Using $h(x)=\int_x^\infty (z-x)h''(z)dz$ gives
+\begin{align*}
+ \frac{A}{4\pi}-\sum_j h(\lambda_j)
+ &=\int_0^\infty h''(z)B(z)\,dz\\
+ &=\frac{aD(1)}{\Gamma(2+a)\Gamma(1-a)}
+ \int_0^\infty [1-(1+u)H_0(u)]u^{-1-a}\,du .
+\end{align*}
+The second equality uses the Laplace formulas for $z^a$ and
+$z^{a-1}$ against $\rho$. All interchanges follow from
+$0\le B(z)\le Az^2/(8\pi)$ and the same bound on the spectral
+Riesz mean. In particular the two separate integrals for
+$\int z^a d\rho$ and $\int z^{a-1}d\rho$ are finite.
+
+On $[0,V]$ bound $H_0$ above by $P_8(bu)$. On $[V,\infty)$
+bound $(1+u)H_0(u)$ by $C\sum_{j=0}^4(-1)^j u^{-j-1}$ using
+the finite geometric identity. With $c_j=(-b)^j/j!$, the resulting
+lower bound for the signed integral times $V^a$ is
+\[
+ -\sum_{j=1}^8\frac{c_j V^j}{j-a}
+ -\sum_{j=0}^8\frac{c_j V^{j+1}}{j+1-a}
+ +\frac1a-C\sum_{j=0}^4\frac{(-1)^j V^{-j-1}}{1+a+j}
+ >\frac1{200}.
+\]
+Tonelli gives $\E[N(eX_{2+a})/(eX_{2+a})]=e^{-1}
+\sum_jh(\lambda_j/e)$. Scaling now proves the upper bound for
+$G_{5/2}$. For $r<s$, the law of $X_r$ is that of $Y X_s$ for an
+independent beta$(r,s-r)$ variable $Y$, by changing two independent
+gamma variables to their sum and relative proportion. Conditioning
+on $Y$ gives $G_r\le G_s$. High-energy square counts approach their
+free value, giving $G_s\ge1$ by Fatou for every $s>0$.
+Finally, Jensen gives $\int z\,d\rho\ge b$ from $H_0(V)\le e^{-bV}$.
+Differentiation of the Laplace formula and scaling give
+$tD'(t)/D(t)\le2-b$, as claimed. Equivalently
+\[
+ Z(t)-\tfrac{1000}{1473}tZ'(t)
+ \le\tfrac{2473}{1473}\frac{A}{4\pi t}.
+\]
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorem~\ref{p3-main} proved. The pointwise count and
+the shape-three endpoint remain open here.
+\par\textbf{Inputs.} Project strategy and failed approaches, \href{2026-12-15-weyl-excess.tex}{Part~5, independent dilations}, and \hyperlink{part-2}{Part~2, heat loss and gamma counts}. The time-measure version \eqref{p3-joint} and \eqref{p3-resolved} refine the cumulative stopped-motion estimate there.
+\par\textbf{Limit.} Direct differentiation under the first-exit integral produces a
+radial derivative of changing sign. The one-sided displacement
+comparison \eqref{p3-joint} controls nonnegative time weights and
+does not determine that signed term.
+\par\textbf{Files.} This source and its companion
+\href{2026-11-20-resolved-exit-times/verify.py}{exact rational verifier}.
+\par\textbf{Computation.} All scalar tests use rational bounds. No domain simulations enter.
+\par\textbf{Test.} Estimate the loss common to both bridge halves in \eqref{p3-upper},
+or compare the differentiated joint exit law with a signed kernel
+sharply enough to reach $tD'(t)\le D(t)$.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-11-20-finite-bridge-observations.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\E}{\mathbb E}
+\hypertarget{part-4}{}
+\section*{4\quad The shape-three heat test at finitely many bridge observations}
+{\small\textit{2026-11-20}}\par
+
+Let $P_t=e^{t\Delta}$ on the plane and $f=\mathbf1_U$, with
+$0<A=|U|<\infty$. Give a Brownian bridge of duration $t$ generator
+$\Delta$, root it at $x$, and inspect membership in $U$ at $n$
+equally spaced vertices including the root. Let $L_n(t)$ be the
+integral over roots in $U$ of the probability that some inspection
+finds the bridge outside $U$. Thus, for $n\ge2$,
+\[
+    D_n(t)=\frac{L_n(t)}{4\pi t}
+     =\frac{A}{4\pi t}
+       -\operatorname{Tr}\big[(f P_{t/n} f)^n\big].
+\]
+For the continuous bridge, the corresponding $D(t)$ is the Dirichlet
+heat deficit. The \hyperlink{part-2}
+{Part~2, gamma-averaged count} at shape three is precisely monotonicity of
+$D(t)/t$. Full P\'olya is equivalent to complete monotonicity of
+$D(t)/t$: the latter is the Laplace transform of the signed
+counting deficit, which has at most linear growth, and uniqueness
+of Laplace transforms identifies its representing measure. Its
+almost-everywhere positivity implies pointwise positivity by
+right continuity.
+
+\begin{partDtheorem}
+For three equally spaced vertices, $L_3$ is increasing and concave
+and $D_3$ is decreasing. For four vertices, $D_4(t)/t$ is
+decreasing. The four-vertex conclusion also holds with any fixed
+positive unequal spacings, multiplied by the common time scale $t$.
+\end{partDtheorem}
+
+\paragraph{Three vertices.}
+The triangular product of free heat kernels equals an integral of
+three kernels meeting at a common Gaussian center. In detail,
+$\sum_{i<j}|x_i-x_j|^2=3\sum_i|x_i-\bar x|^2$, and integration
+of $\prod_i p_{t/9}(x_i-z)$ over $z$ gives the same exponential
+and prefactor as $4\pi t\prod_{i<j}p_{t/3}(x_i-x_j)$.
+Consequently
+\[
+       L_3(t)=A-\int_{\mathbb R^2}(P_{t/9}f)^3.
+\]
+Write $u=P_s f$. Differentiation and integration by parts give
+\[
+ \frac{d}{ds}\int u^3=-6\int u|\nabla u|^2,\qquad
+ \frac{d^2}{ds^2}\int u^3
+       =8\int u(\Delta u)^2+4\int u|\nabla^2 u|^2 .
+\]
+Indeed the second derivative is initially
+$12\int u(\Delta u)^2+6\int|\nabla u|^2\Delta u$.
+Integrating the divergence of
+$(\Delta u)\nabla u-\nabla^2u\,\nabla u$ against $u$ gives
+$\int u[(\Delta u)^2-|\nabla^2u|^2]=
+-(3/2)\int|\nabla u|^2\Delta u$. The computations hold for
+bounded $U$ by heat smoothing and Gaussian decay; exhaustion
+and bounded convergence of the integrated kernel formula extend
+concavity to sets of finite area. Since $L_3(0+)=0$, concavity
+proves the claim. At two vertices one has the stronger explicit
+formula $L_2(t)=\int|\widehat f(\xi)|^2(1-e^{-t|\xi|^2/4})\,d\xi$
+with unitary Fourier normalization.
+
+\paragraph{Four vertices.}
+Represent their three relative planar displacements by linear maps
+of $\sqrt t\,Z$ with $Z$ standard normal in $\mathbb R^6$. Put
+$Y=|Z|^2/2$, which has law $\operatorname{Gamma}(3,1)$. At a
+translation $x$ of a fixed tuple let $j$ be the number of its
+vertices in $U$. Define $W=j/4$ on $1\le j\le3$, zero elsewhere,
+and $P=j(4-j)/12$. Integrating $W$ over translations gives the
+loss for any choice of root, since each vertex contributes $A$
+before subtracting the common intersection. $P$ averages all
+twelve ordered inside-to-outside pairs. Pointwise $P\le W\le3P$.
+Below angle brackets mean integration in $x$ and Gaussian
+expectation. Differentiating the scaled Gaussian density gives
+\[
+       t L_4'(t)-2L_4(t)=\langle(Y-5)W\rangle
+       \le\langle(Y-5)P\rangle+2\langle(Y-5)_+P\rangle .
+\]
+The translation integral of each ordered pair disagreement is a
+nonnegative Fourier mixture, with weight $|\widehat f(\xi)|^2$,
+of $1-\cos(b\cdot Z)$, where $b$ depends on the pair, $t$ and
+$\xi$. This is the identity
+$A-\int f(x)f(x+h)\,dx=\int|\widehat f(\xi)|^2
+(1-\cos(\xi\cdot h))\,d\xi$.
+
+Put $v=|b|^2/2$. Differentiating the Gaussian characteristic
+function evaluates the first term for this mode as $-H(v)$, where
+$H(v)=2-(2+v)e^{-v}$. Conditional spherical averaging gives
+$\E[(b\cdot Z)^2/2\mid Y]=vY/3$. Since
+$1-\cos w\le\min(2,w^2/2)$, the second expectation without its
+factor two is at most $\min(2T_3,vT_4)$, with
+\[
+ T_k=\E_{\operatorname{Gamma}(k,1)}(Y-5)_+,\qquad
+ T_3=(51/2)e^{-5},\quad T_4=(389/6)e^{-5}.
+\]
+These values follow by integrating the integer gamma tails.
+The function $H$ is increasing and concave with $H(0)=0$.
+It exceeds $2\min(2T_3,vT_4)$ for $v>0$: it suffices to check
+$v_*=2T_3/T_4=306/389>3/4$, where
+$H(v_*)>29/42>51/74>102e^{-5}=4T_3$, using $e^{3/4}>21/10$
+and $e^5>148$ (by their positive Taylor series).
+Integrating over Fourier weights finishes the proof. The calculation
+uses only the nonsingular joint Gaussian law of relative displacements
+and its common dilation, so it also covers unequal fixed spacings.
+
+\paragraph{Passage to continuous killing.}
+For bounded smooth open $U$ and dyadically increasing $n$, bridge
+continuity and immediate entry into the exterior after a boundary
+hit give $L_n(t)\uparrow4\pi tD(t)$ at every fixed $t>0$. The
+immediate-exit property follows at a smooth boundary from the
+exterior cone and Brownian regularity, followed by local absolute
+continuity of the bridge before its terminal time. Thus proving the
+four-vertex monotonicity along every dyadic refinement would reach
+shape three; smooth interior exhaustion then transfers the inequality
+to arbitrary bounded open sets. For sets with an internal slit the
+sampled losses can miss the slit at all deterministic inspection
+times, which is why the convergence argument first uses smooth
+domains.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Proved at three and four vertices. Continuous monitoring and the unrestricted counting conjecture remain open.
+\par\textbf{Inputs.} \href{../overview/strategy.tex}{Strategy}, \href{../overview/failed-approaches.tex}{failure register}, and \hyperlink{part-2}{Part~2, heat-loss theorem}.
+\par\textbf{Limit.} The comparison between the mixed-configuration weight and the
+ordered-pair weight deteriorates as the number of vertices increases:
+with $n$ vertices the extreme ratio is $n-1$.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 5: 2026-11-20-optimal-bridge-overlap.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}\newcommand{\one}{\mathbf1}
+\hypertarget{part-5}{}
+\section*{5\quad Optimal overlap of the two boundary-hit events of a planar bridge}
+{\small\textit{2026-11-20}}\par
+
+Let $U\subset\R^2$ be bounded, nonempty and open, $A=|U|$, and
+$Z_U(t)=\Tr e^{-tH_U}$ for the Friedrichs Dirichlet Laplacian.
+Brownian motion has generator $\Delta$ and free density
+$p_t(z)=(4\pi t)^{-1}e^{-|z|^2/(4t)}$. Choose a uniform root in
+$U$ and run a free Brownian bridge from the root back to itself
+in time $t$. Its probability of hitting $U^c$ is
+\[
+ d_U(t)=1-Z_U(t)/(A p_t(0)).
+\]
+Let $o_U(t,s)$ be the probability of hitting $U^c$ both during
+$[0,s]$ and during $[s,t]$. At $s=0,t$ it is zero. Set
+$F(d)=(1-\sqrt{1-d})^2$. All probabilities in this note include
+the average over roots.
+
+\begin{partEtheorem}\label{p5-sharp}
+At every $t>0$ and every $d\in(0,1)$,
+\[
+ \inf_{\substack{U:\ d_U(t)=d}}\ \sup_{0\le s\le t}o_U(t,s)=F(d).
+\]
+The same formula holds for the midpoint alone. Connected squares
+perforated by a finite periodic array of congruent closed disks
+approach the infima. Their joint overlap profiles converge uniformly
+in the split parameter.
+\end{partEtheorem}
+
+\begin{partEtheorem}\label{p5-rigid}
+Fix $h>0$ and put $a=\sqrt{1-d_U(2h)}$ and
+$e=o_U(2h,h)-(1-a)^2$. Then $e\ge0$ and for all integers $k\ge2$,
+\[
+ \left|\frac{Z_U(kh)}{A}-a^k p_{kh}(0)\right|
+ \le p_{2h}(0)\left(k\sqrt e+\tbinom k2 e\right).
+\]
+If along any sequence of bounded open sets $e\to0$ and $a\to a_0>0$,
+then their inclusive counting functions satisfy
+\[
+ \frac{N_U(E)}{A}\longrightarrow
+       \frac{(E-m)_+}{4\pi},\qquad
+ m=-\log(a_0)/h.
+\]
+Convergence is uniform on compact energy intervals. If $a\to0$,
+the counts per unit area converge uniformly to zero on such
+intervals.
+\end{partEtheorem}
+Thus equality stability at a single time determines counts at every
+fixed energy. The \href{2026-12-15-survival-observations.tex}
+{Part~1, heat spectral transport investigation} studies a direct quantitative
+comparison of these counts.
+
+\section*{The midpoint and its spectral consequences}
+Let $k_u$ be the killed heat kernel, extended by zero whenever one
+endpoint is outside $U$, and $K_u(x,y)=p_u(x-y)-k_u(x,y)$.
+Given the intermediate point $y$ at time $s$, the two pieces of
+the bridge are independent with endpoints $(x,y)$ and $(y,x)$.
+Consequently, for $0<s<t$,
+\begin{equation}\label{p5-product}
+ o_U(t,s)=\frac1{A p_t(0)}
+    \int_{U\times\R^2}K_s(x,y)K_{t-s}(y,x)\,dxdy .
+\end{equation}
+This identity is valid on every open set by the killed Brownian
+semigroup representation, or by increasing smooth interior
+exhaustion. A path remaining inside the open set on a compact
+time interval has compact range in one exhaustion set.
+
+At $t=2h$ give $(x,y)\in U\times\R^2$ probability density
+$p_h(x-y)^2/(A p_{2h}(0))$. Write $f=k_h(x,y)/p_h(x-y)$.
+Then $\mathbb E f^2=a^2$ by the heat semigroup law and
+$\mathbb E(1-f)^2=o_U(2h,h)$. Cauchy--Schwarz gives the lower
+bound in Theorem~\ref{p5-sharp}, with the exact stability identity
+\[
+ \mathbb E(f-a)^2=ae,\qquad e=2(a-\mathbb E f).
+\]
+On $L^2(\R^2)$ let $J$ be multiplication by $\one_U$, $P$ free
+heat evolution for time $h$, $V$ the zero-extended Dirichlet heat
+operator for that time, and $C=JPJ$. At the operator level
+\[
+ \|V-aJP\|_{\HS}^2=A p_{2h}(0)\,ae .
+\]
+In particular $\|V-aC\|_{\HS}^2$ and
+$a^2\|JP(1-J)\|_{\HS}^2$ are each bounded by this right side.
+Both $V$ and $aC$ are contractions with Hilbert--Schmidt norms
+at most $a\sqrt{A p_{2h}(0)}$. The latter estimate follows from
+$\|JP\|_{\HS}^2=A p_{2h}(0)$.
+
+For $k\ge2$, telescope the trace of $V^k-(aC)^k$ and bound each
+term using a second Hilbert--Schmidt factor from the remaining
+$k-1$ operators. Its absolute trace is at most
+$k A p_{2h}(0)a\sqrt{ae}$. For the free term set $Q_j=JP^jJ$.
+The identity $Q_j=Q_{j-1}C+JP^{j-1}(1-J)PJ$ gives
+\[
+ |\Tr(Q_k-C^k)|\le\tbinom k2\|JP(1-J)\|_{\HS}^2 .
+\]
+Indeed $\|JP^r(1-J)\|_{\HS}\le r\|JP(1-J)\|_{\HS}$ by
+inserting $J+(1-J)$ before the final factor and inducting in $r$.
+Apply the trace bound to each summand with $1\le r<k$.
+Now $\Tr Q_k=A p_{kh}(0)$; multiplying the last bound by $a^k$
+and using $0<a\le1$ proves the moment estimate.
+
+For the spectral consequence write $\nu_U=A^{-1}\sum_j\delta_{\lambda_j}$.
+Push the finite measure $e^{-2hE}d\nu_U(E)$ to $[0,1]$ by
+$x=e^{-hE}$. Its integer moments, including the total mass, converge
+to those of the same weighted pushforward of
+$\one_{E\ge m}\,dE/(4\pi)$. Indeed these are exactly the heat
+times $kh$, $k\ge2$. Polynomial approximation on $[0,1]$ gives
+weak convergence. Undoing the weight on compact energy intervals
+gives convergence of the inclusive counts by continuity of the
+limit measure, uniformly by monotonicity. When $a\to0$ the estimate
+$N_U(E)/A\le e^{2hE}p_{2h}(0)a^2$ suffices.
+
+\section*{Realization by round holes}
+Fix $m>0$ and a square $Q=(0,R)^2$. Tile it by squares of side
+$\epsilon=R/n$. In each tile remove the closed concentric disk of radius
+\[
+ r_\epsilon=\epsilon^2\exp[-2\pi/(m\epsilon^2)]
+\]
+and denote the remaining open set by $U_\epsilon$. All disks lie
+strictly inside their tiles for sufficiently small $\epsilon$.
+The zero-extended forms converge on $L^2(Q)$ to the form
+$\int_Q(|\nabla v|^2+m|v|^2)$ on $H^1_0(Q)$. We give details
+since it is the killing rate in this statement that determines both
+the overlap and the spectral comparison.
+
+If $v_\epsilon\in H^1_0(U_\epsilon)$ has bounded $H^1$ norm,
+its zero extensions have subsequences weakly convergent in
+$H^1_0(Q)$ and strongly in $L^2(Q)$ to some $v$. Let $b_i$ be
+the arclength mean on the circle of radius $r'=\epsilon^2$ in
+tile $i$, and $\bar v_i$ its full tile mean. Cauchy--Schwarz
+in the radial variable gives
+\[
+ \int_{r_\epsilon<|x-x_i|<r'}|\nabla v_\epsilon|^2
+ \ge\frac{2\pi b_i^2}{\log(r'/r_\epsilon)}=m\epsilon^2 b_i^2
+\]
+for real $v_\epsilon$, and the same estimate with absolute squares
+for complex functions. Comparing means on the two circles of radii
+$r'$ and $\epsilon/4$ costs at most
+$[\log(\epsilon/(4r'))/(2\pi)]^{1/2}\|\nabla v_\epsilon\|_{L^2(\mathrm{tile})}$,
+by the same radial inequality. The outer circle mean differs from
+the tile mean by at most $C\|\nabla v_\epsilon\|_{L^2(\mathrm{tile})}$
+by the unit-square Poincar\'e and interior circle trace inequalities,
+rescaled to the tile. Consequently
+$\sum_i\epsilon^2|b_i-\bar v_i|^2\to0$.
+The piecewise constant tile means converge to $v$ in $L^2$
+by tile Poincar\'e. The union of outer disks has area
+$O(R^2\epsilon^2)$; off those disks the gradients still converge
+weakly to $\nabla v$ by testing against a fixed $L^2$ vector field.
+Their lower energy gives $\int|\nabla v|^2$ and the disjoint
+annuli supply $m\int|v|^2$.
+
+For recovery take $v\in C^\infty_c(Q)$, multiply it by the
+logarithmic radial cutoff $w_\epsilon$ rising from zero to one
+across each indicated annulus, and set the cutoff equal to one
+outside and zero in the holes. The local gradient energy of the
+cutoff is exactly $m\epsilon^2$ in every tile. Thus
+$\int |v|^2|\nabla w_\epsilon|^2\to m\int|v|^2$ by uniform
+continuity and the Riemann sums. The cross term vanishes by
+Cauchy--Schwarz since the outer disks have vanishing total area.
+The products belong to $H^1_0(U_\epsilon)$ by the zero trace
+characterization on these Lipschitz sets. Density and a diagonal
+choice give recovery for all $H^1_0(Q)$ functions.
+
+These lower and upper estimates imply strong convergence of the
+zero-extended resolvents by minimization with a fixed $L^2$ right
+hand side. They also give convergence of every eigenvalue with
+multiplicity: for the upper bound apply recovery on a fixed
+finite-dimensional smooth trial space by the same cutoff;
+for the lower bound extract the first finitely many orthonormal
+modes by compactness, and apply the lower bound to their linear
+combinations. By the eigenvalue bound from $U_\epsilon\subset Q$,
+all fixed-positive-time heat traces converge by dominated
+summation. The heat operators converge strongly by functional
+calculus, and in Hilbert--Schmidt norm by convergence of their
+squared norms and weak Hilbert--Schmidt convergence (test first
+on finite-rank operators). The convergence is uniform for heat
+times in any compact subset of $(0,\infty)$, since there the
+Hilbert--Schmidt norm of the time derivative is uniformly bounded
+by the enclosing-square heat trace at a smaller positive time.
+The limiting operators on $Q$ are $e^{-mu}e^{-uH_Q}$.
+
+For $t$ in a compact interval $[t_0,t_1]\subset(0,\infty)$,
+first take $\epsilon\downarrow0$ at fixed $R$ and then $R\to\infty$.
+We claim
+\begin{equation}\label{p5-profiles}
+ d_{U_\epsilon}(t)\longrightarrow 1-e^{-mt},\qquad
+ o_{U_\epsilon}(t,s)\longrightarrow
+       (1-e^{-ms})(1-e^{-m(t-s)}),\quad 0\le s\le t ,
+\end{equation}
+uniformly in the indicated parameters in this iterated limit
+(equivalently the iterated limsup uniform errors are zero).
+Indeed $|U_\epsilon|\to R^2$. For $s,t-s\ge\eta>0$,
+Hilbert--Schmidt convergence in \eqref{p5-product} justifies replacing
+both kernels by the limiting ones. Replacing the root set by $Q$
+costs at most $|Q\setminus U_\epsilon|p_t(0)$ before normalization,
+by the free bounds. As $R\to\infty$, the squared Hilbert--Schmidt
+error between the zero-extended square kernel and the free kernel
+with root restricted to $Q$ is at most
+\[
+ R^2 p_{2u}(0)-Z_Q(2u)=O_{\eta,t_1}(R) \qquad(\eta\le u\le t_1),
+\]
+using $0\le k_{Q,u}\le p_u$. The trace estimate follows by
+squaring $\sum_{j\ge1}e^{-2u\pi^2j^2/R^2}
+=R/\sqrt{8\pi u}+O(1)$ from monotone sum--integral comparison.
+Normalized Cauchy--Schwarz now gives \eqref{p5-profiles} away from
+the two split endpoints, and the same trace argument gives the
+claim for $d$.
+
+If $s\le\eta<t_0/2$, dropping the required hit in the second
+piece bounds $o(t,s)$ by twice the ordinary Brownian probability,
+averaged over roots, of an exit by $\eta$. This follows from the
+bridge density bound $p_{t-\eta}(B_\eta)/p_t(0)\le2$.
+The ordinary probability is
+$1-|U_\epsilon|^{-1}\langle\one,e^{-\eta H_{U_\epsilon}}\one\rangle$.
+In the two limits it tends to $1-e^{-m\eta}$. The fixed-square
+step follows by strong heat convergence, and the large-square
+ordinary survival tends to one by integrating the Gaussian
+maximal tail against distance to the sides. The same argument
+holds at $t-s\le\eta$ by time reversal. Send $\eta\downarrow0$
+to prove full uniformity.
+
+The limiting overlap at fixed $t$ has its maximum at $s=t/2$:
+$e^{-ms}+e^{-m(t-s)}\ge2e^{-mt/2}$. Given $t$ and $d\in(0,1)$,
+choose $m=-\log(1-d)/t$. One can enforce $d_U(t)=d$ exactly.
+Indeed along a diagonal choice in \eqref{p5-profiles}, the continuous
+functions $d_U(v)$ converge uniformly near $t$ to the strictly
+increasing function $1-e^{-mv}$. There are therefore $t_U\to t$
+with $d_U(t_U)=d$, by the intermediate value theorem. Dilate
+each domain by $\sqrt{t/t_U}$; Brownian scaling carries every
+split back to its corresponding fraction of $t_U$. This proves
+Theorem~\ref{p5-sharp}.
+
+\section*{First-order losses and the single-energy sign}
+For fixed $m$, \eqref{p5-profiles} saturates Theorem~\ref{p5-rigid}:
+the normalized counts of the same domains converge uniformly on
+compact energy intervals to $(E-m)_+/(4\pi)$. The collection of
+all these overlap profiles can coexist with a strict counting
+deficit at every $E>0$.
+In particular let $m_j\downarrow0$. There are single diagonal
+choices of bounded round-perforated squares $U_j$ such that, for
+any fixed $0<t_0<t_1$ and $0<E_0<E_1$, uniformly in
+$t_0\le t\le t_1$, $0\le s\le t$ and $E_0\le E\le E_1$,
+\begin{align*}
+ d_{U_j}(t)&=m_jt-\tfrac12 m_j^2t^2+o(m_j^2),\\
+ o_{U_j}(t,s)&=m_j^2s(t-s)+o(m_j^2),\\
+ \frac{E}{4\pi}-\frac{N_{U_j}(E)}{|U_j|}
+     &=\frac{m_j}{4\pi}+o(m_j).
+\end{align*}
+For each fixed $m_j$ the two limits admit a diagonal sequence
+with profile errors tending to zero. Theorem~\ref{p5-rigid} on that
+sequence also gives uniform count convergence. Choose one member
+with all those errors below $m_j^3$, taking expanding compact
+intervals by exhaustion if desired. Taylor expansion proves the
+display. The selection gives no explicit microscopic period.
+For general domains the rigidity theorem supplies a qualitative
+modulus: at any fixed dimensionless time $tE>0$ a fixed positive
+relative counting excess forces $e$ bounded away from zero.
+Otherwise scale to a fixed energy, extract a limit of $a\in[0,1]$,
+and apply that theorem. The sign when $e$ is appreciable remains
+undetermined.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Both theorems and the diagonal dilute expansion are proved.
+\par\textbf{Inputs.} Project strategy, research map, failed approaches, \hyperlink{part-3}{Part~3, resolved exit times}, and \href{2026-12-15-angular-crossings.tex}{Part~6, two-ended boundary identity}.
+\par\textbf{Gap.} The exact
+correction is $F(d)$ including after optimization over the split.
+Near equality at one time forces a shifted free counting law. Its
+dilute realization loses $m/(4\pi)+o(m)$ states per unit area
+at each fixed positive energy.
+\par\textbf{Limit.} A uniform
+linear-in-loss gain from the overlap fails since $F(d)\sim d^2/4$.
+Selecting the split using the domain does not improve the envelope.
+\par\textbf{Computation.} The construction
+uses a diagonal choice without an effective cell-size estimate.
+All estimates are analytic.
+\par\textbf{Checks.} The midpoint
+Hilbert--Schmidt identity, trace-power errors, collar capacity,
+uniformity through split endpoints and normalization for variable
+domains were checked directly. No result here controls counts for
+arbitrary positive overlap excess.\par\endgroup
+
+\par\clearpage\endgroup
+\end{document}

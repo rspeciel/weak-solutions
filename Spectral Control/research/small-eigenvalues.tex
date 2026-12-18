@@ -1,0 +1,961 @@
+% Compile twice with pdfLaTeX. All references and the figure are included.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[width=151mm,height=232mm,centering,headsep=7mm]{geometry}
+\usepackage{tikz}
+\definecolor{ink}{RGB}{26,61,82}
+\definecolor{sea}{RGB}{17,105,102}
+\definecolor{clay}{RGB}{155,66,42}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Prescribing small eigenvalues on closed hyperbolic surfaces},
+  pdfauthor={}]{hyperref}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\area}{area}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\Sc}{\mathcal S}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\allowdisplaybreaks[1]
+
+\title[Small eigenvalues on hyperbolic surfaces]
+{Prescribing small eigenvalues\\on closed hyperbolic surfaces}
+
+\begin{document}
+
+\begin{abstract}
+In genus \(g\), the first \(k\le 2g-3\) positive eigenvalues of a
+closed hyperbolic surface can be prescribed arbitrarily near zero
+below a uniform spectral gap if and only if \(\binom{k}{2}\le g\). The list may
+have repetitions and its entries may tend to zero at unrelated rates.
+For a degeneration with a gap above the small spectrum, we show that the
+reciprocal of each small eigenvalue differs from the reciprocal of the
+corresponding graph eigenvalue \(\mu\) by \(2\log\mu+O(1)\).
+For a full list of \(2g-3\) eigenvalues this gives a sharp strict
+inequality near zero in genus at least four. In genera two and three
+we realize every full list in \((0,1/4]\) by reflection in hyperbolic
+polygons.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write the eigenvalues of the nonnegative Laplacian of a closed, connected,
+oriented hyperbolic surface \(X\) of genus \(g\ge2\) as
+\[
+  0=\lambda_0(X)<\lambda_1(X)\le\lambda_2(X)\le\cdots,
+\]
+with multiplicity. By Otal and Rosas \cite{OR},
+\(\lambda_{2g-2}(X)>1/4\). Which lists of \(2g-3\) positive numbers at
+most \(1/4\) occur as the first \(2g-3\) positive eigenvalues?
+This question was posed by Erchenko, Jakobson and Tsypin
+\cite[\S8, Question~1]{EJT} in their study of the graphs associated
+with pants decompositions in genus three.
+
+We first ask how many eigenvalues can be prescribed near zero while the
+rest stay uniformly away from zero. We take the curvature to be \(-1\).
+
+\begin{mainthm}[Isolated small eigenvalues]\label{thm:prescribe}
+Fix \(1\le k\le 2g-3\). The following conditions are equivalent.
+\begin{enumerate}
+\item[\rm(i)] There are \(\eps,c>0\) such that every list
+\(0<x_1\le\cdots\le x_k<\eps\) occurs on a surface \(X\) of genus \(g\)
+with \(\lambda_i(X)=x_i\) for \(1\le i\le k\) and
+\(\lambda_{k+1}(X)\ge c\).
+\item[\rm(ii)] There is a sequence of surfaces of genus \(g\) along which
+\[
+  \lambda_k\longrightarrow0,\qquad
+  \frac{\lambda_k}{\lambda_1}\longrightarrow1,\qquad
+  \frac{\lambda_k}{\lambda_{k+1}}\longrightarrow0.
+\]
+\item[\rm(iii)] The genus satisfies \(g\ge\binom{k}{2}\).
+\end{enumerate}
+\end{mainthm}
+
+The largest such \(k\) is
+\(\min\{2g-3,\lfloor(1+\sqrt{1+8g})/2\rfloor\}\).
+In particular, a single sequence of asymptotically equal eigenvalues
+with a relative gap suffices for arbitrary prescription below a fixed gap.
+
+The integer in \textup{(iii)} is the first Betti number of \(K_{k+1}\).
+Colbois and Colin de Verdi\`ere \cite{CCV} used this complete graph to
+construct hyperbolic surfaces with high first eigenvalue multiplicity.
+Their method compares quadratic forms on the small spectral space.
+For a fixed list up to scaling, the relevant graph construction is
+Colin de Verdi\`ere's prescription theorem with fixed vertex masses
+\cite[\S4, Theorem~1]{CV}. The issue in Theorem~\ref{thm:prescribe}
+is uniformity as some ratios \(x_i/x_{i+1}\) tend to zero. We use a basis
+adapted to nested sets of vertices. In this basis the natural tolerance
+in entry \(ij\) is of order \(\min(x_i,x_j)\). Orthogonalizing from the
+smallest eigenvalue upwards preserves these tolerances.
+
+\begin{samepage}
+The same comparison of forms gives a second term in the approximation
+of the small spectrum by a graph. Cut \(X\) along disjoint simple closed
+geodesics of lengths \(\ell_e\), leaving \(k+1\) connected pieces of
+areas \(m_v\). Let \(A\) be the operator on their dual graph defined by
+\begin{equation}\label{eq:graph}
+ \ip{Au}{u}_m=\frac1\pi\sum_{e=vw}\ell_e(u_v-u_w)^2,
+ \qquad \ip{u}{v}_m=\sum_j m_j u_jv_j.
+\end{equation}
+\end{samepage}
+Write \(0=\mu_0<\mu_1\le\cdots\le\mu_k\) for its eigenvalues.
+Parallel edges are counted separately and loops contribute zero.
+
+\begin{mainthm}[The logarithmic correction]\label{thm:comparison}
+Fix \(g\) and \(c>0\). If \(\lambda_{k+1}(X)\ge c\), then as
+\(\max_e\ell_e\to0\),
+\begin{equation}\label{eq:reciprocal}
+ \frac1{\lambda_i(X)}=\frac1{\mu_i}+2\log\mu_i+O_{g,c}(1),
+ \qquad 1\le i\le k.
+\end{equation}
+Equivalently,
+\(\lambda_i(X)=\mu_i+2\mu_i^2\log(1/\mu_i)+O_{g,c}(\mu_i^2)\).
+The estimates are uniform over the choices of the pieces and the
+relative rates at which the lengths tend to zero.
+\end{mainthm}
+
+The leading comparison is due to Burger \cite{Bur88,Bur90}.
+The logarithm comes from the loss of \(L^2\) mass under harmonic
+interpolation across a collar. A cut in the graph bounds the error in
+energy at the scale of each individual eigenvalue. In the case of a
+single separating curve, \eqref{eq:reciprocal} determines the coefficient
+asked about by Gro\ss e and Rupflin \cite[after (1.10)]{GR}.
+
+For the full list the gap is automatic. Here we give a global answer
+to the question of when \emph{every} list occurs.
+
+\begin{mainthm}[Full lists]\label{thm:full}
+Every ordered list of \(2g-3\) numbers in \((0,1/4]\) occurs in genus
+\(g\) if and only if \(g=2\) or \(g=3\). For \(g\ge4\), put \(N=2g-2\).
+Whenever \(\lambda_{N-1}(X)\) is sufficiently small in terms of \(g\),
+\begin{equation}\label{eq:strict}
+  \sum_{i=1}^{N-1}\lambda_i(X)^2
+  >\frac{4}{3N}\left(\sum_{i=1}^{N-1}\lambda_i(X)\right)^2 .
+\end{equation}
+The constant is optimal.
+\end{mainthm}
+
+Section~\ref{sec:collar} proves Theorem~\ref{thm:comparison} and
+Section~\ref{sec:prescribe} proves Theorem~\ref{thm:prescribe}.
+In Section~\ref{sec:directions} we characterize almost every realizable
+direction at zero by cubic graphs and prove \eqref{eq:strict}.
+The last section uses a different construction to reach the endpoint
+\(1/4\) in low genus. It is independent of the degeneration estimates.
+
+\section{Comparison on the small spectral space}\label{sec:collar}
+
+We use the collar lemma in the form of \cite[Theorem~4.1.1]{Bus}.
+All constants in this section may depend on \(g\). In particular the
+number of edges is bounded and, by Gauss--Bonnet, the vertex masses
+belong to a finite set of positive multiples of \(2\pi\).
+
+\subsection{Interpolation}
+For an edge \(e=vw\) write \(\delta_e u=u_v-u_w\). The following
+calculation retains the mass term in the collar estimates of
+\cite[\S1.3.2, Lemma~1]{Bur90}. See also \cite[p.~347]{Bat}.
+
+\begin{lemma}\label{lem:trial}
+For sufficiently small \(\max_e\ell_e\) there is a linear extension
+\(U\colon\R^{k+1}\to C^\infty(X)\) preserving constants and integrals,
+such that
+\begin{align}
+ \norm{\Delta Uu}_{L^2(X)}^2
+   &\le C\sum_e\ell_e^2|\delta_e u|^2,\label{eq:residual}\\
+ \norm{\nabla Uu}_{L^2(X)}^2
+   &=\ip{Au}{u}_m+O\left(\sum_e\ell_e^2|\delta_e u|^2\right),
+   \label{eq:energy}\\
+ \norm{Uu}_{L^2(X)}^2
+   &=\norm{u}_m^2-\frac2\pi\sum_e\ell_e\log(1/\ell_e)|\delta_e u|^2
+       +O\bigl(\ip{Au}{u}_m\bigr).\label{eq:mass}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+On each piece take the constant value \(u_v\) off the collars.
+For a cuff of length \(\ell\) use coordinates
+\[
+  dr^2+\ell^2\cosh^2 r\dd\theta^2,\qquad
+  |r|\le R=\arcosh(1/\ell),\qquad \theta\in\R/\mathbb Z .
+\]
+These collars lie inside the standard disjoint collars.
+Choose a smooth even cutoff \(\chi_R\), equal to one for \(|r|\le R-1\)
+and zero near the ends, with a fixed transition profile and
+\(0\le\chi_R\le1\). Set
+\[
+  Z=\int_{-R}^R\chi_R(s)\sech s\dd s=\pi+O(\ell),
+  \qquad q(r)=\frac1Z\int_r^R\chi_R(s)\sech s\dd s .
+\]
+For boundary values \(a,b\) at \(-R,R\) use \(b+(a-b)q(r)\).
+Since \(q(-r)=1-q(r)\), the integral is unchanged from that of the
+step function with values \(a,b\) on the two halves.
+
+We have \(\Delta q=Z^{-1}\chi_R'\sech r\), supported in two strips
+of bounded area on which \(\sech r=O(\ell)\). This proves
+\eqref{eq:residual}. The contribution to the energy is
+\[
+  (a-b)^2\frac{\ell}{Z^2}
+  \int_{-R}^R\chi_R^2\sech r\dd r
+  =(a-b)^2\left(\frac{\ell}{\pi}+O(\ell^2)\right).
+\]
+The loss in squared norm, after pairing \(r\) with \(-r\), is exactly
+\[
+  2\ell(a-b)^2\int_0^R q(r)(1-q(r))\cosh r\dd r .
+\]
+Integration by parts gives
+\[
+  \int_0^R q(r)\cosh r\dd r
+  =\frac1Z\int_0^R\chi_R(r)\tanh r\dd r
+  =\frac R\pi+O(1).
+\]
+The integral with \(q^2\) in place of \(q\) is bounded since
+\(q(r)\le Ce^{-r}\) on the positive half. Summing over the cuffs
+and using \(R=\log(1/\ell)+O(1)\) proves the lemma.
+\end{proof}
+
+\subsection{A cut estimate}
+The error in \eqref{eq:energy} admits a bound that is useful even when
+the eigenvalues of \(A\) are widely separated.
+
+\begin{lemma}\label{lem:cut}
+For every vertex function \(u\),
+\begin{equation}\label{eq:cut}
+ \sum_e\ell_e^2|\delta_e u|^2\le C\norm{Au}_m^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(e=vw\) with \(u_v>u_w\), choose a superlevel set \(S\) containing
+\(v\) and excluding \(w\). All terms across its boundary have the same
+sign. Hence
+\[
+ \frac{\ell_e}{\pi}(u_v-u_w)
+ \le \sum_{i\in S}m_i(Au)_i
+ \le \area(X)^{1/2}\norm{Au}_m .
+\]
+Square and sum over the edges.
+\end{proof}
+
+\subsection{Spectral projection}
+Let \(P\) denote the orthogonal projection onto the first \(k+1\)
+modes, including the constants, and let \(\gamma=\lambda_{k+1}\).
+We use this projection when \(\lambda_k<\gamma\).
+With \(W=(I-P)U\), the spectral theorem and
+Lemmas~\ref{lem:trial} and~\ref{lem:cut} give
+\begin{equation}\label{eq:project}
+ \norm{Wu}_{L^2}^2\le C\gamma^{-2}\norm{Au}_m^2,\qquad
+ \norm{\nabla Wu}_{L^2}^2\le C\gamma^{-1}\norm{Au}_m^2 .
+\end{equation}
+For \(\gamma\ge c>0\), the trial space already gives
+\(\lambda_k=O(\max_e\ell_e)\) by min--max. Thus \(P\) is defined and
+\(PU\) is an isomorphism onto its range of dimension \(k+1\) for all
+sufficiently small lengths.
+
+Define the self-adjoint operators \(E,B\) in the vertex scalar product by
+\[
+  \ip{Eu}{u}_m=\norm{\nabla PUu}_{L^2}^2,\qquad
+  \ip{Bu}{u}_m=\norm{PUu}_{L^2}^2 .
+\]
+Both leave \(\one^\perp\) invariant. Orthogonality holds for energy
+as well as mass, so \eqref{eq:energy}--\eqref{eq:project} give
+\begin{equation}\label{eq:forms}
+   -C_c A^2\le E-A\le C_c A^2,\qquad B=I+o(1).
+\end{equation}
+In particular
+\begin{equation}\label{eq:bilinear}
+  |\ip{(E-A)u}{v}_m|\le C_c\norm{Au}_m\norm{Av}_m.
+\end{equation}
+Indeed, on \(\one^\perp\) we may conjugate the first inequality in
+\eqref{eq:forms} by \(A^{-1}\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:comparison}]
+For \(s>0\) put \(f_s(t)=(1+2s\log(1/s))t-s\).
+We claim that, in the order of quadratic forms,
+\begin{equation}\label{eq:pencil}
+  f_s(A)-C_c(A^2+s^2I)\le E-sB
+  \le f_s(A)+C_c(A^2+s^2I)
+\end{equation}
+for all sufficiently small \(s\). Indeed, replacing
+\(\log(1/\ell_e)\) by \(\log(1/s)\) in the mass term costs, after
+multiplication by \(s\), at most a constant times
+\(\norm{Au}_m^2+s^2\norm{u}_m^2\). This follows from
+\[
+ s\ell\bigl(1+|\log(\ell/s)|\bigr)\le C(\ell^2+s^2)
+\]
+and Lemma~\ref{lem:cut}. The other errors satisfy the same bound
+by \eqref{eq:project} and \eqref{eq:forms}.
+
+Take \(s=\lambda_i\). By inertia, the eigenvalue of \(E-sB\) of index
+\(i\), counting from zero, is zero. This remains true at a multiple
+eigenvalue. Both bounding polynomials in \eqref{eq:pencil} are
+increasing on \([0,\mu_k]\) for small lengths. Min--max gives
+\[
+ |(1+2\lambda_i\log(1/\lambda_i))\mu_i-\lambda_i|
+ \le C_c(\mu_i^2+\lambda_i^2).
+\]
+Since \(\lambda_i/\mu_i\to1\) uniformly by \eqref{eq:forms}, division
+by \(\lambda_i\mu_i\) gives \eqref{eq:reciprocal}.
+\end{proof}
+
+\begin{corollary}[One separating curve]\label{cor:one}
+If a curve of length \(\ell\to0\) separates pieces of areas \(m_1,m_2\)
+and \(\lambda_2\ge c>0\), then, with
+\(C_{\rm top}=\pi^{-1}(m_1^{-1}+m_2^{-1})\),
+\[
+ \lambda_1=C_{\rm top}\ell
+       -2C_{\rm top}^2\ell^2\log\ell+O_{g,c}(\ell^2).
+\]
+\end{corollary}
+\begin{proof}
+The two-vertex graph has positive eigenvalue \(C_{\rm top}\ell\).
+\end{proof}
+
+\section{The genus threshold}\label{sec:prescribe}
+
+We recall the geometric input of Schoen, Wolpert and Yau
+\cite[Main Theorem]{SWY}. For \(1\le j\le 2g-3\) let \(L_j(X)\) be the
+least total length of a multicurve of disjoint simple closed geodesics
+cutting \(X\) into \(j+1\) components. Then
+\begin{equation}\label{eq:SWY}
+  c_g L_j(X)\le\lambda_j(X)\le C_g L_j(X).
+\end{equation}
+
+\subsection{The topological obstruction}
+Suppose that \textup{(ii)} of Theorem~\ref{thm:prescribe} holds.
+For each surface choose a minimizing multicurve for \(L_k\).
+Putting \(t=\lambda_k\) and \(\gamma=\lambda_{k+1}\), we have
+\(\norm A=O_g(t)\) by \eqref{eq:SWY}, and \(t/\gamma\to0\).
+After taking a subsequence we can fix the dual graph and all vertex
+masses, since there are only finitely many topological types.
+
+The projection estimates \eqref{eq:project} still apply. They give
+\[
+ B=I+o(1),\qquad E=A+O_g(t^2+t^2/\gamma)=A+o(t).
+\]
+On \(\one^\perp\) one has \(\lambda_1 B\le E\le t B\).
+It follows that \(A/t\) tends to the orthogonal projection onto
+\(\one^\perp\). The form of this projection is
+\[
+  \sum_v m_v u_v^2-\frac{(\sum_v m_vu_v)^2}{\sum_v m_v}
+  =\frac1{\sum_v m_v}\sum_{v<w}m_vm_w(u_v-u_w)^2.
+\]
+Every pair of distinct vertices must therefore be joined. If \(G\)
+is the dual graph and \(g_v\) are the genera of the pieces, then
+\[
+  g=\sum_v g_v+b_1(G)\ge b_1(K_{k+1})=\binom{k}{2}.
+\]
+This proves \textup{(ii)}\(\Rightarrow\)\textup{(iii)}.
+
+\subsection{A neighborhood of a prescribed graph Laplacian}
+Fix positive vertex masses \(m_1,\ldots,m_{k+1}\).
+Let \(V_i\) be the subspace of \(\one^\perp\) supported on the vertices
+\(i,\ldots,k+1\), and \(P_i\) its orthogonal projection. Choose a
+unit vector \(u_i\) spanning \(V_i\ominus V_{i+1}\), \(1\le i\le k\).
+Thus \(u_i\) is constant on the vertices after \(i\).
+For \(0=x_0<x_1\le\cdots\le x_k\), set
+\begin{equation}\label{eq:nested}
+  A_0=\sum_{i=1}^k x_i\,u_i\otimes u_i
+     =\sum_{i=1}^k(x_i-x_{i-1})P_i .
+\end{equation}
+We identify a symmetric \(k\times k\) matrix in this basis with the
+self-adjoint operator on the vertex space which kills constants.
+
+\begin{lemma}\label{lem:box}
+There is \(\eta>0\), depending only on the masses, such that every
+symmetric matrix \(A\) in the box
+\begin{equation}\label{eq:box}
+  |A_{ij}-(A_0)_{ij}|\le\eta\min(x_i,x_j),\qquad 1\le i\le j\le k,
+\end{equation}
+is the Laplacian of a complete graph with strictly positive conductances.
+The conductance of \(pq\), \(p<q\), is comparable to \(x_p\) uniformly
+on the box.
+\end{lemma}
+\begin{proof}
+Write \((Af)(p)=\sum_q K_A(p,q)m_q f(q)\) and \(M_i=\sum_{j\ge i}m_j\).
+By \eqref{eq:nested}, for \(p<q\),
+\[
+  K_{A_0}(p,q)=-\sum_{i\le p}\frac{x_i-x_{i-1}}{M_i}
+       \le-\frac{x_p}{M_1}.
+\]
+Its absolute value is at most \(x_p/M_p\). In
+\(\sum_{i,j}(A-A_0)_{ij}u_i(p)u_j(q)\) only terms with \(i\le p\)
+occur. The change in the kernel is therefore \(O(\eta x_p)\).
+For small fixed \(\eta\), all conductances
+\(-m_pm_q K_A(p,q)\) have the asserted bounds.
+\end{proof}
+
+\subsection{Realization on a surface}
+Suppose \textup{(iii)} holds. For \(k\ge3\) use the graph \(K_{k+1}\)
+and assign to its vertices nonnegative genera summing to
+\(g-\binom{k}{2}\). Each vertex represents a surface with \(k\) boundary
+components and negative Euler characteristic. For \(k=1\) take two
+pieces of genera \(1,g-1\) joined along a single curve. For \(k=2\)
+we have \(g\ge3\). Double one edge of a triangle, assign genus zero to
+its two endpoints and genus \(g-2\) to the third vertex. In every case
+the masses \(m_v\) are the areas given by Gauss--Bonnet.
+
+For a matrix \(A\) in \eqref{eq:box}, choose the length of each cuff
+to be \(\pi\) times its conductance, splitting a conductance equally
+between parallel edges. Complete these curves to a fixed pants
+decomposition, set all remaining lengths to one and take zero twists.
+This gives a continuous family \(X(A)\) of closed surfaces of genus \(g\).
+For \(x_k\) small, every simple closed geodesic other than the designated
+short cuffs has length bounded away from zero. Indeed, it is either
+another cuff or it crosses a cuff and the collar lemma applies.
+Cutting along any subset of the short cuffs yields at most \(k+1\)
+pieces. Thus \eqref{eq:SWY} gives a uniform lower bound for
+\(\lambda_{k+1}\) when \(k<2g-3\), and \cite{OR} gives one otherwise.
+
+Use the projected extensions \(PUu_1,\ldots,PUu_k\) of
+Section~\ref{sec:collar}. They have mean zero. Their mass and energy
+matrices \(B,E\) vary continuously on the box. In fact the metrics and
+collar extensions vary continuously in local smooth identifications, and
+the spectral projector onto the entire low space is continuous by the
+gap. We never need to choose eigenvectors through a crossing.
+
+Each column of \(A\) satisfies \(\norm{Au_i}_m=O(x_i)\), whence
+\eqref{eq:bilinear} yields
+\[
+  E_{ij}=A_{ij}+O(x_i x_j),\qquad B=I+o(1).
+\]
+Perform Gram--Schmidt in the order \(u_1,\ldots,u_k\).
+The change of basis is an upper triangular matrix \(R=I+o(1)\) with
+\(R^{\mathsf T}BR=I\). The surface Laplacian on the positive low
+space has matrix
+\[
+ T(A)=R^{\mathsf T}ER,\qquad
+ T(A)_{ij}=A_{ij}+o\bigl(\min(x_i,x_j)\bigr).
+\]
+Indeed, the \(ij\) entry involves only \(E_{pq}\) with
+\(p\le i\), \(q\le j\), all of size \(O(\min(x_i,x_j))\).
+All estimates are uniform as \(x_k\to0\).
+
+For \(x_k\) sufficiently small, the continuous map
+\(A\mapsto A_0+A-T(A)\) takes the box \eqref{eq:box} into itself.
+Brouwer's theorem gives a fixed point. At that point \(T(A)=A_0\),
+as required. This proves \textup{(iii)}\(\Rightarrow\)\textup{(i)}.
+Taking \(x_1=\cdots=x_k\to0\) proves
+\textup{(i)}\(\Rightarrow\)\textup{(ii)} and completes the proof of
+Theorem~\ref{thm:prescribe}.
+
+\begin{corollary}
+If \(1\le k\le 2g-3\) and \(\binom{k}{2}\le g\), every positive
+nondecreasing list of length \(k\) occurs as the first
+\(k\) positive eigenvalues of a metric of constant negative curvature
+on the surface of genus \(g\). The next eigenvalue can be chosen
+arbitrarily large.
+\end{corollary}
+\begin{proof}
+Realize \(t x_1,\ldots,t x_k\) by a hyperbolic metric \(h_t\) and use
+the metric \(t h_t\). Its next eigenvalue is at least \(c/t\).
+\end{proof}
+
+This rescaling allows the curvature to vary. For an approximation
+theorem for simple lists in every dimension \(d\ge2\), with the
+topology allowed to vary, see \cite[Theorem~1.1]{Muk}.
+
+\section{Full lists near zero}\label{sec:directions}
+
+Set \(N=2g-2\). We call the ordered tuple
+\(\lambda=(\lambda_1,\ldots,\lambda_{N-1})\) a full list when
+\(\lambda_{N-1}\le1/4\). Denote the set of such lists in genus \(g\)
+by \(\Sc_g\).
+
+Let \(\Cc_g\) be the union of the cones of ordered spectra of connected
+cubic multigraphs on \(N\) vertices. We use unit vertex masses, allow
+nonnegative edge weights and omit one zero eigenvalue. A loop counts
+twice towards the degree. Each cone is semialgebraic by the characteristic
+polynomial and elimination of the weights. It is closed since fixing the
+trace bounds the sum of the nonloop weights and loops can be discarded.
+There are only finitely many graphs.
+
+\begin{proposition}\label{prop:cone}
+The set of limits of \(\lambda/\sum_i\lambda_i\), for \(\lambda\in\Sc_g\)
+tending to zero, is exactly the trace-one section of \(\Cc_g\).
+Moreover, outside a closed semialgebraic set of positive codimension in
+the ordered chamber, every positive direction \(\xi\) satisfies
+\[
+  \xi\in\Cc_g
+  \quad\Longleftrightarrow\quad
+  t\xi\in\Sc_g\ \text{for every sufficiently small }t>0 .
+\]
+The assertion is locally uniform in such directions.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:SWY}, a sequence with \(\lambda_{N-1}\to0\) admits
+multicurves of total length tending to zero cutting the surfaces into
+\(N\) pieces. Each piece has Euler characteristic \(-1\), so is a pair
+of pants or a one-holed torus. Insert a formal loop at each torus vertex
+to obtain a cubic multigraph. Since every area is \(2\pi\), the spectrum
+in \eqref{eq:graph} is the unit-mass graph spectrum for weights
+\(\ell_e/(2\pi^2)\). Theorem~\ref{thm:comparison} applies with \(c=1/4\)
+by \cite{OR}. This proves one inclusion for limits.
+
+Conversely, glue pants according to a cubic multigraph, using lengths
+\(2\pi^2 t w_e\) for positive weights and \(t^2\) for zero weights.
+The graph is connected, and the resulting closed surface has genus \(g\).
+The graph eigenvalues divided by \(t\) tend to the desired list, and
+so do the surface eigenvalues by Theorem~\ref{thm:comparison}. This
+proves the other inclusion.
+
+For exact realization, exclude the walls of the chamber and the
+critical values of the spectrum map on the relative interior of each
+face of each nonnegative weight orthant, restricted to simple positive
+spectra. On these sets the maps are smooth and semialgebraic. Sard's
+theorem and semialgebraicity show that the closure of the excluded set
+has positive codimension.
+
+A remaining point \(\xi\in\Cc_g\) has a smooth local section \(w(y)\)
+of the spectrum map in some face. On a closed ball about \(\xi\)
+use the preceding pants construction with these weights.
+By Theorem~\ref{thm:comparison}, uniformly on the ball,
+\[
+  F_t(y):=t^{-1}
+  \bigl(\lambda_1(X_t(y)),\ldots,\lambda_{N-1}(X_t(y))\bigr)=y+o(1).
+\]
+Brouwer's theorem puts every point of a smaller ball in the image of
+\(F_t\) for all sufficiently small \(t\).
+Outside \(\Cc_g\) local exclusion follows from closedness and the
+description of the limits.
+\end{proof}
+
+\subsection{A boundary inequality}
+We prove the assertion of Theorem~\ref{thm:full} for \(g\ge4\).
+Let \(L\) be a graph Laplacian contributing to \(\Cc_g\), with parallel
+edges merged and loops omitted. Write \(w_e\) for the resulting weights
+and \(d_v\) for the weighted degrees. Since at most \(3N/2\) edges remain,
+Cauchy--Schwarz gives
+\begin{equation}\label{eq:cubic}
+ \tr L^2=\sum_v d_v^2+2\sum_e w_e^2
+ \ge\frac4{3N}(\tr L)^2 .
+\end{equation}
+At positive trace equality requires a simple cubic graph with all
+weights equal. In particular it is connected, since the original
+connected graph already had \(3N/2\) edges.
+
+For a surface with \(\lambda_{N-1}\) small, take the graph of a
+minimizing multicurve for \(L_{N-1}\) as in Proposition~\ref{prop:cone}.
+Let \(M=\sum_i\mu_i\), \(p_i=\mu_i/M\), and \(Q=\sum_i p_i^2\).
+From Theorem~\ref{thm:comparison}, uniformly also as some \(p_i\to0\),
+\[
+ \frac{\lambda_i}{M}
+  = p_i+2M\log(1/M)p_i^2+O_g(M).
+\]
+Here \(p_i^2\log(1/p_i)\) is bounded. Dividing by the trace and squaring
+gives
+\begin{equation}\label{eq:variance}
+ \frac{\sum_i\lambda_i^2}{(\sum_i\lambda_i)^2}
+ = Q+4M\log(1/M)\sum_i p_i(p_i-Q)^2+O_g(M).
+\end{equation}
+The variance vanishes precisely when all positive \(p_i\) coincide.
+At equality in \eqref{eq:cubic} this would make \(L\) a multiple of the
+projection off constants, forcing the graph to be complete. This is
+impossible for a cubic graph on \(N>4\) vertices.
+
+By compactness of the trace-one section, the variance is bounded
+below by a positive constant near the equality set of \eqref{eq:cubic}.
+Away from it, \(Q\) itself is bounded away from \(4/(3N)\).
+Equation~\eqref{eq:variance} proves the strict inequality
+\eqref{eq:strict}. Equal cuffs on a connected simple cubic graph
+realize equality in the limit by Proposition~\ref{prop:cone}. Such
+graphs exist for every even \(N\ge6\), for instance the prism over
+a cycle of length \(N/2\).
+
+Since \(1/(N-1)<4/(3N)\) for \(N>4\), an open cone about the equal
+list is excluded near zero. In particular not every full list occurs
+when \(g\ge4\).
+
+\section{The full interval in genera two and three}\label{sec:hexagon}
+
+We prove the remaining assertion of Theorem~\ref{thm:full}.
+A right-angled hexagon has three moduli. We will use them to prescribe
+three eigenvalues belonging to distinct symmetry classes on an
+eight-sheeted reflection surface. This allows the three values to
+coincide without any choice of eigenbasis at a crossing.
+
+\subsection{A mixed boundary estimate}
+We first give an estimate for a right-angled pentagon and for certain
+nodal domains in a right-angled hexagon. Put \(a=\pi/4\).
+
+\begin{lemma}\label{lem:pentagon}
+Let \(D\) be a compact disk of area \(V\le\pi/2\) in \(\HH^2\). Suppose
+its boundary consists of a smooth Dirichlet arc and four successive geodesic
+Neumann segments \(N_1,\ldots,N_4\) meeting at right angles.
+Assume the arc meets \(N_1,N_4\) orthogonally.
+Suppose the supporting lines of \(N_1,N_4\) have a common perpendicular
+of length at least \(a\). Then the first mixed eigenvalue is greater
+than \(1/4\).
+\end{lemma}
+
+\begin{proof}
+Let \(u>0\) be the ground state. For a regular positive level, let
+\(U=\{u>t\}\) and denote the length of its boundary inside \(D\) by
+\(P(U)\). We claim that
+\begin{equation}\label{eq:profile}
+   P(U)\ge \min\{|U|,a\}.
+\end{equation}
+If a component meets both extreme segments, join them by a simple
+crosscut in \(\{u>t\}\). On the side of this crosscut containing the
+Dirichlet arc, the level \(u=t\) has an odd number of endpoints on
+each of the two boundary segments in \(N_1,N_4\). Indeed \(u\) goes
+from zero to a value greater than \(t\) on each, and we may take \(t\)
+regular also on the boundary. Since no endpoint lies on the crosscut
+or the Dirichlet arc, a level arc joins \(N_1\) to \(N_4\). Its length
+is at least \(a\).
+
+Otherwise each component meets at most three consecutive Neumann
+segments. In signed distance \(r\) from the middle supporting line of
+these three, the field
+\[
+             Y=\tanh r\,\partial_r
+\]
+has norm less than one, divergence one, and is tangent to all three
+segments. The divergence theorem on each component gives
+\(P(U)\ge |U|\). This proves \eqref{eq:profile}.
+
+Let \(m>0\) be the median of \(u\), and put \(b=V/2\le a\). The
+level sets have zero area. Below the median, coarea and
+Cauchy--Schwarz give
+\[
+ \int_{\{u<m\}}|\nabla u|^2
+ \ge b^{-1}\left(\int_0^m P(\{u>t\})\dd t\right)^2\ge bm^2 .
+\]
+Above it, the layer-cake formula and coarea give
+\[
+ \int_{\{u>m\}}(u^2-m^2)
+ \le 2\int_{\{u>m\}}u|\nabla u|
+ \le \frac12\int_{\{u>m\}}u^2+2\int_{\{u>m\}}|\nabla u|^2 .
+\]
+Since \(\int_{\{u<m\}}u^2\le bm^2\), these inequalities yield
+\(\int_D|\nabla u|^2-\tfrac14\int_Du^2\ge bm^2/4>0\).
+\end{proof}
+
+In particular a right-angled pentagon with Dirichlet condition on a side
+of length at least \(a\) and Neumann condition elsewhere has first
+eigenvalue greater than \(1/4\). Its area is \(\pi/2\) and the
+Dirichlet side is the common perpendicular in Lemma~\ref{lem:pentagon}.
+
+\subsection{Reflection}
+Label the sides of a right-angled polygon by the three standard
+generators of \((\mathbb Z/2)^3\), using each generator and giving
+adjacent sides distinct labels. Take one copy for each group element.
+Across a side labelled \(e\), identify the corresponding points of
+copies \(h\) and \(h+e\). The surface is connected. The parity of \(h\)
+gives an orientation, and four right angles meet at each vertex.
+The metric is therefore smooth. Even reflection extends Neumann modes.
+For any one label, odd reflection across the sides with this label and
+even reflection elsewhere extends the corresponding mixed modes.
+These extensions belong to different characters and are orthogonal.
+
+For genus two take a pentagon labelled cyclically \(1,2,3,2,3\).
+The surface has area \(4\pi\). Vary the length \(s\) of the side
+labelled \(1\), keeping a nonadjacent length fixed. This is possible
+by the right-angled pentagon identities \cite[p.~172]{Bus86}.
+The first eigenvalue with Dirichlet condition on this side tends to
+zero as \(s\to0\). Indeed, the adjacent sides have length at least
+\[
+ w(s)=\arsinh(1/\sinh s),
+\]
+so a strip of width one about the short side is available and has
+area \(O(s)\). Use a function equal to one off this strip and linear
+in the normal coordinate inside it. At \(s=a\) the mixed eigenvalue
+exceeds \(1/4\). Continuity and the bound \(\lambda_2>1/4\) on the
+unfolded surface prove the assertion in genus two.
+
+\subsection{The three parameters in genus three}
+Let \(H\) be a right-angled hexagon with sides \(A,S,B,C,T,D\) in
+cyclic order. We use the same letters for their lengths.
+Give opposite sides the same label. The common perpendicular of \(S,T\)
+has length \(p\) and divides \(H\) into two pentagons.
+The three independent parameters are \(p,A,B>0\), since
+\begin{equation}\label{eq:pentagon}
+    \sinh A\,\sinh D=\cosh p=\sinh B\,\sinh C .
+\end{equation}
+For existence and the identities see \cite[(3.1)--(3.2)]{Bus86}.
+
+\begin{figure}[ht]
+\centering
+% Poincare disk coordinates for p=.77 and A=B=.72.
+% Each of the six sides is an arc of a circle orthogonal to the unit circle.
+\begin{tikzpicture}[x=5.9cm,y=5.9cm,line cap=round,line join=round]
+  \def\upper{(0,.190157) arc[start angle=-90,delta angle=14.207247,radius=2.534328]}
+  \def\shortedge{(.622000,.267671) arc[start angle=-165.792753,delta angle=26.956046,radius=.404884]}
+  \def\longedge{(.709689,.100544) arc[start angle=131.163294,delta angle=37.224791,radius=.621099]}
+  \def\lowerarc{(.510114,-.242026) arc[start angle=78.388085,delta angle=11.611915,radius=2.534328]}
+  \foreach \s/\firstcolor/\secondcolor in {-1/sea/clay,1/clay/sea}{
+    \begin{scope}[xscale=\s]
+      \draw[ink,line width=1.05pt] \upper;
+      \draw[\firstcolor,line width=1.25pt] \shortedge;
+      \draw[\secondcolor,line width=1.25pt] \longedge;
+      \draw[ink,line width=1.05pt] \lowerarc;
+    \end{scope}
+  }
+  \draw[black!72,dashed,line width=.7pt] (0,.190157)--(0,-.190157);
+  \node[right] at (0,0) {$p$};
+  \node[sea] at (-.714,.211) {$A$};
+  \node[clay] at (.714,.211) {$B$};
+  \node[sea] at (.657,-.097) {$C$};
+  \node[clay] at (-.657,-.097) {$D$};
+  \node[ink] at (0,.263) {$S$};
+  \node[ink] at (0,-.263) {$T$};
+\end{tikzpicture}
+\caption{The two pentagons in the disk model. The three reflection
+labels correspond to the pairs \((A,C)\), \((B,D)\) and \((S,T)\).}
+\label{fig:hexagon}
+\end{figure}
+
+The reflected surface has area \(8\pi\) and genus three. On \(H\) let
+\(\nu\) be the first positive Neumann eigenvalue, and \(\mu_A,\mu_B\)
+the first eigenvalues with Dirichlet conditions on \(A,C\) and \(B,D\),
+respectively, and Neumann conditions elsewhere. These are continuous
+functions of the parameters by the variational principle.
+By reflection and \(\lambda_4>1/4\), it suffices to realize
+\[
+    (\nu,\mu_A,\mu_B)=(x,y,z),\qquad 0<x\le y\le z\le1/4 .
+\]
+
+\subsection{The Neumann nodal arc}
+Restrict all three parameters to \((0,a]\). If \(\nu\le1/4\), a first
+positive Neumann eigenfunction has a single nodal arc joining \(S\)
+to \(T\).
+
+Indeed, it has exactly two nodal domains by Courant's theorem.
+Even reflection at sides and corners gives the usual finite analytic
+nodal graph. An interior loop would enclose a Dirichlet nodal domain
+in \(\HH^2\), whose first eigenvalue is greater than \(1/4\).
+Thus the nodal set is a single simple arc with endpoints on the boundary.
+To see this directly, a tree joining \(j\) boundary points cuts off
+\(j-1\) additional regions. Interior branch points, two distinct arcs,
+or multiple incidences at a boundary point would give an extra region
+or a loop bounding a domain with no Neumann interval.
+
+Each sign must meet at least four consecutive sides. Otherwise the
+field \(Y\) in the proof of Lemma~\ref{lem:pentagon}, integrated against
+the square of the eigenfunction on that domain, gives
+\(\norm{u}_2^2<2\norm{u}_2\norm{\nabla u}_2\), a contradiction.
+Each boundary interval must therefore contain at least three corners
+in its interior. The endpoints lie in opposite open sides.
+
+The distance between opposite sides equals that between their supporting
+lines. Indeed, the minimizing segment meets both interiors orthogonally.
+At an endpoint the right angle would give a strictly negative inward
+first variation, since the adjacent side cannot meet the opposite side.
+
+The smaller nodal domain has area at most \(\pi/2\). The nodal arc
+meets the boundary orthogonally by reflection.
+Lemma~\ref{lem:pentagon} therefore forces the distance between the two
+sides it joins to be less than \(a\). On either side of \(p\) the
+pentagon identities give an embedded normal strip of width \(w(p)\)
+along the common perpendicular. Indeed the two segments of \(S,T\)
+in each pentagon have lengths at least \(w(p)\), and are the
+perpendiculars from \(p\) to the other two sides of that pentagon.
+Every path in \(H\) joining \(A\) to \(C\) or \(B\) to \(D\) crosses
+the full strip and thus has length at least \(2w(p)\ge 2w(a)>a\).
+This proves the assertion.
+
+\subsection{The boundary of the parameter box}
+On the face \(p=a\) we have just proved that \(\nu>1/4\).
+As \(p\to0\), the two pentagons have equal area, and the strip of
+width one on each side of \(p\) has area \(O(p)\). Interpolate
+linearly there between the constants \(1,-1\) on the two sides.
+The resulting function has mean zero and Rayleigh quotient \(O(p)\)
+uniformly in \(A,B\). Fix \(p_0>0\) so small that \(\nu<x\) on \(p=p_0\).
+
+On the face \(A=a\), equation~\eqref{eq:pentagon} implies \(C\ge a\)
+since \(B\le a\) and \(\sinh a<1\). Cutting along \(p\) with Neumann
+conditions and applying Lemma~\ref{lem:pentagon} to both pentagons
+gives \(\mu_A>1/4\). Likewise \(\mu_B>1/4\) on \(B=a\).
+
+It remains to treat the two faces where a Dirichlet side shrinks.
+There we need a sign only on the level set \(\nu=x\).
+
+\begin{lemma}\label{lem:cusp}
+For fixed \(0<x\le1/4\) and \(p_0\le p\le a\), if \(\nu=x\) then
+\(\mu_A<x\) for all sufficiently small \(A>0\), uniformly in
+\(0<B\le a\). The symmetric assertion holds for \(B\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(A\to0\) along a sequence with \(\nu=x\) and \(\mu_A\ge x\).
+Pass to a subsequence along which \(p,B\) converge. The side \(A\)
+disappears into an ideal vertex, and \(B\) may do the same.
+Choose a Neumann eigenfunction \(u\) for \(x\) on each hexagon, positive
+on \(D\) and negative on \(C\), using the nodal arc just described.
+
+We record the compactness argument, since at \(x=1/4\) we will only
+need a bound on the mass in each unit of cusp depth. A shrinking side
+of length \(\ell\) has a normal strip
+\[
+ 0\le r\le R_\ell=w(\ell)-1,\qquad 0\le s\le1,\qquad
+ dr^2+\ell^2\cosh^2r\dd s^2 .
+\]
+Both sides adjacent to it have length at least \(w(\ell)\) by the
+pentagon identities. The strips are contained in their respective
+pentagons. Deleting them leaves compact cores converging smoothly up to
+the geodesic sides and corners in local charts. Indeed, position the
+pentagons along \(p\). In the left pentagon the lengths \(S_L,T_L\) of
+the parts of \(S,T\) satisfy
+\[
+ \sinh S_L=\cosh D/\sinh p,\qquad
+ \sinh T_L=\cosh A/\sinh p .
+\]
+Thus \(S_L,D\) grow as \(\log(1/A)+O(1)\), while \(T_L\) has a positive
+finite limit. The two limiting rays are asymptotic. In the inward
+coordinate \(h=R_\ell-r\) the strip coefficient
+\(\ell\cosh(R_\ell-h)\) converges smoothly on bounded intervals to
+\(e^{-1-h}\). The right pentagon has the same description.
+
+Normalize \(\sup|u|=1\) on the compact core. On each strip set
+\(v=(\ell\cosh r)^{1/2}u\). Then
+\[
+ v_{rr}=-(\ell\cosh r)^{-2}v_{ss}
+       +\left(\tfrac14-x+\tfrac14\sech^2r\right)v .
+\]
+The conditions are Neumann at \(s=0,1\), and \(v_r=0\) at \(r=0\).
+Hence \(r\mapsto\int_0^1 v^2\dd s\) is convex and nondecreasing.
+Its value at \(R_\ell\) is bounded by the normalization.
+In particular the \(L^2\) mass of \(u\) in any band of unit depth
+is bounded independently of \(\ell\).
+
+Local elliptic estimates, using even reflection at the boundary, now
+give a subsequence converging smoothly on compact sets to a nonzero
+solution \(u_\infty\) on the limiting polygon. Both signs persist.
+Indeed, \(D,C\) retain open subarcs next to \(T\) on which the signs
+hold weakly. Vanishing on an entire subarc together with the Neumann
+condition would force the limit to vanish identically.
+
+Put \(v_+=(u_\infty)_+\). It has zero trace on the surviving side \(C\).
+Choose \(\chi_L\) equal to one on the core and up to depth \(L\) in
+every cusp, decreasing to zero at depth \(2L\) with
+\(|\nabla\chi_L|\le 2/L\). Testing the equation with
+\(\chi_L^2 v_+\) gives the exact identity
+\[
+ \int \bigl(|\nabla(\chi_Lv_+)|^2-x|\chi_Lv_+|^2\bigr)
+   =\int v_+^2|\nabla\chi_L|^2=O(L^{-1}).
+\]
+There is a regular interior nodal point since the limit changes sign.
+Choose a nonnegative smooth bump \(\phi\), supported in a small
+interior disk about it and positive there at the point. For large \(L\),
+integration by parts on the positive side yields
+\[
+  \int\bigl(\ip{\nabla(\chi_Lv_+)}{\nabla\phi}-x\chi_Lv_+\phi\bigr)
+   =-\int_{\{u_\infty=0\}}\phi|\nabla u_\infty|\dd\sigma<0 .
+\]
+Choose \(\tau>0\) small, then \(L\) large. The Rayleigh quotient of
+\(\chi_Lv_++\tau\phi\) is strictly less than \(x\). This fixed test
+function transfers to the original hexagons by convergence on compact
+sets. It vanishes on \(C\) and near the shrinking side \(A\),
+contradicting \(\mu_A\ge x\).
+\end{proof}
+
+\subsection{The degree argument}
+Choose \(\eps>0\) as in Lemma~\ref{lem:cusp} for both shrinking sides.
+Consider the continuous map
+\[
+   (p,A,B)\longmapsto(\nu-x,\mu_A-y,\mu_B-z)
+\]
+on \([p_0,a]\times[\eps,a]^2\).
+The first component has strict opposite signs on the two \(p\)-faces.
+Where it vanishes, the second component has strict opposite signs on
+the two \(A\)-faces, and the third has strict opposite signs on the
+two \(B\)-faces, since \(x\le y\le z\).
+
+Keep the first component fixed and deform the last two linearly to
+\(A-(a+\eps)/2\) and \(B-(a+\eps)/2\). The sign conditions exclude a
+zero on the boundary throughout this deformation. Now deform the first
+component to \(p-(a+p_0)/2\). The degree at zero is therefore one.
+The desired three eigenvalues occur, and their reflection characters
+make the corresponding eigenfunctions independent even at equality.
+This completes the proof of Theorem~\ref{thm:full}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bat}
+Ph.~Batchelor,
+\emph{D\'eriv\'ee des petites valeurs propres des surfaces de Riemann},
+Comment. Math. Helv. \textbf{73} (1998), 337--352.
+
+\bibitem{Bur88}
+M.~Burger,
+\emph{Asymptotics of small eigenvalues of Riemann surfaces},
+Bull. Amer. Math. Soc. (N.S.) \textbf{18} (1988), 39--40.
+
+\bibitem{Bur90}
+M.~Burger,
+\emph{Small eigenvalues of Riemann surfaces and graphs},
+Math. Z. \textbf{205} (1990), 395--420.
+
+\bibitem{Bus86}
+P.~Buser,
+\emph{Isospectral Riemann surfaces},
+Ann. Inst. Fourier (Grenoble) \textbf{36} (1986), no.~2, 167--192.
+
+\bibitem{Bus}
+P.~Buser,
+\emph{Geometry and Spectra of Compact Riemann Surfaces},
+Progress in Mathematics, vol.~106, Birkh\"auser, Boston, 1992.
+
+\bibitem{CCV}
+B.~Colbois and Y.~Colin de Verdi\`ere,
+\emph{Sur la multiplicit\'e de la premi\`ere valeur propre d'une surface
+de Riemann \`a courbure constante},
+Comment. Math. Helv. \textbf{63} (1988), 194--208.
+
+\bibitem{CV}
+Y.~Colin de Verdi\`ere,
+\emph{Sur une hypoth\`ese de transversalit\'e d'Arnold},
+Comment. Math. Helv. \textbf{63} (1988), 184--193.
+
+\bibitem{EJT}
+A.~Erchenko, D.~Jakobson and A.~Tsypin,
+\emph{Flexibility of eigenvalues for graph Laplacians arising from
+genus 3 surfaces},
+J. Math. Phys. \textbf{67} (2026), 111503.
+\href{https://arxiv.org/abs/2604.26308v2}{arXiv:2604.26308v2}.
+
+\bibitem{GR}
+N.~Gro\ss e and M.~Rupflin,
+\emph{Sharp eigenvalue estimates on degenerating surfaces},
+Comm. Partial Differential Equations \textbf{44} (2019), no.~7, 573--612.
+\href{https://arxiv.org/abs/1701.08491v4}{arXiv:1701.08491v4}.
+
+\bibitem{Muk}
+M.~Mukherjee,
+\emph{An approximate inverse spectral theorem for manifolds of constant
+negative curvature}, preprint (2026).
+\href{https://arxiv.org/abs/2603.21240}{arXiv:2603.21240}.
+
+\bibitem{OR}
+J.-P.~Otal and E.~Rosas,
+\emph{Pour toute surface hyperbolique de genre \(g\),
+\(\lambda_{2g-2}>\frac14\)},
+Duke Math. J. \textbf{150} (2009), no.~1, 101--115.
+
+\bibitem{SWY}
+R.~Schoen, S.~Wolpert and S.-T.~Yau,
+\emph{Geometric bounds on the low eigenvalues of a compact surface},
+in \emph{Geometry of the Laplace Operator}, Proc. Sympos. Pure Math.,
+vol.~36, Amer. Math. Soc., Providence, RI, 1980, 279--285.
+
+\end{thebibliography}
+\end{document}

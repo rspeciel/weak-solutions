@@ -1,0 +1,949 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status: #1.}\ }
+
+\title{Invariant algebra, phase retrieval, and exact elimination\\
+for the global planar Steklov finiteness problem}
+\author{}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note records every invariant-theoretic, phase-retrieval, moment, and
+finite-path route tried here for Question~5.  The strongest result is an
+exact finite-cutoff theorem.  On the full real Fourier family supported in
+\(\{0,\pm2,\pm4\}\), the first four Steklov zeta invariants are generically
+finite-to-one modulo rotations and reflection.  More strongly, the geometric
+weight
+\[
+  a_*(\theta)=10+2\cos2\theta+2\cos4\theta-2\sin4\theta
+\]
+is the unique weight in that entire family with its four zeta values, modulo
+reflection.  The proof combines the real invariant ring, exact path-sum
+polynomials, elimination, a Sturm certificate, and a Wiener-algebra
+univalence estimate.  A separate rational-function argument shows that a
+nonrotational disk automorphism cannot carry a finite Laurent weight of
+degree at least two to another finite Laurent weight.  Thus the conclusion
+uses the full conformal gauge, not only a chosen rotation chart.
+
+This does not solve Question~5 in the smooth class.  The first remaining gap
+is exact and serious: nothing forces an isospectral competitor of a
+finite-Fourier weight to have the same Fourier cutoff.  The note also records
+why full-bispectrum inversion does not follow from the aggregated zeta
+path-sums, why negative-even zeta samples do not by themselves solve a moment
+problem, why an everywhere-local-diffeomorphism strategy using
+\(Z_1,\ldots,Z_4\) is false even in the displayed finite family, and why a
+finite-state transfer-matrix reduction was not obtained.
+\end{abstract}
+
+\section{Scope, coverage, and status discipline}
+
+The three existing roots in this subfolder were read completely before this
+note was written.  No existing file was edited.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.28\textwidth}
+                >{\raggedright\arraybackslash}p{0.24\textwidth}
+                >{\raggedright\arraybackslash}p{0.36\textwidth}}
+\toprule
+Source & Audit depth & Role here\\
+\midrule
+\texttt{global-finiteness.tex} & Full & Logical compactness-to-finiteness
+framework and the zeta-separation target.\\
+\texttt{finite-fourier-models.tex} & Full & Ordered path-sum, the
+\(\{2,4\}\) slice, and the existing exact full-rank point.\\
+\texttt{linearized-map.tex} & Full & First-order kernel and the warning that
+finite-dimensional zeta calculations do not control smooth competitors.\\
+Planar-area companion, Section~``A global one-mode area theorem'' & Partial &
+Checked only to avoid
+duplicating the already proved one-mode recovery theorem.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The status words in this note have their literal meanings:
+\emph{Proved} means that an argument closes under the stated hypotheses;
+\emph{Exact computational} means finite integer or rational arithmetic with
+the algorithm and checks recorded; \emph{Conditional} names an additional
+unproved input; \emph{Heuristic} is evidence only; \emph{Gap} identifies the
+first missing implication; and \emph{Refuted} is accompanied by the decisive
+obstruction.  No statement about the full smooth inverse problem is promoted
+from a finite cutoff.
+
+\section{The exact path polynomial and the finite family}
+
+Let
+\[
+  D=-i\frac{d}{d\theta},\qquad \Lambda=|D|,
+  \qquad
+  Z_m(a)=\operatorname{Tr}\bigl((a\Lambda)^{2m}-(aD)^{2m}\bigr).
+\]
+The spectrality of these invariants is due to
+Malkovich--Sharafutdinov and Jollivet--Sharafutdinov
+\cite{MalkovichSharafutdinov2015,JollivetSharafutdinov2018}.
+For a real trigonometric polynomial, the companion finite-Fourier note proves
+the ordered formula
+\begin{equation}\label{eq:path}
+ Z_m(a)=
+ \sum_{j_1+\cdots+j_{2m}=0}
+ N_m(j_1,\ldots,j_{2m})
+ \widehat a_{j_1}\cdots\widehat a_{j_{2m}},
+\end{equation}
+where, with
+\(s_0=0\) and \(s_r=j_1+\cdots+j_r\),
+\begin{equation}\label{eq:N}
+ N_m(j_1,\ldots,j_{2m})=
+ \sum_{n\in\mathbb Z}
+ \left(\prod_{r=0}^{2m-1}|n+s_r|
+       -\prod_{r=0}^{2m-1}(n+s_r)\right).
+\end{equation}
+The sum in \eqref{eq:N} is finite.  Every exact computation below is a finite
+enumeration of \eqref{eq:path}; there is no limiting interchange.
+
+Consider the five-real-dimensional vector space
+\begin{equation}\label{eq:W}
+ \mathcal W_{2,4}=
+ \left\{a(\theta)=c+\alpha e^{2i\theta}+\overline\alpha e^{-2i\theta}
+        +\beta e^{4i\theta}+\overline\beta e^{-4i\theta}:
+        c\in\R,\ \alpha,\beta\in\C\right\}.
+\end{equation}
+Rotations act effectively by
+\(
+ (\alpha,\beta)\mapsto(\lambda\alpha,\lambda^2\beta)
+\)
+with \(|\lambda|=1\), and reflection acts by complex conjugation.  Put
+\begin{equation}\label{eq:crst}
+ r=|\alpha|^2,\qquad s=|\beta|^2,
+ \qquad t=\operatorname{Re}(\alpha^2\overline\beta).
+\end{equation}
+Every real orbit satisfies
+\begin{equation}\label{eq:real-cone}
+ r\geq0,\qquad s\geq0,\qquad t^2\leq r^2s.
+\end{equation}
+
+\section{The invariant quotient and the full conformal gauge}
+
+\begin{proposition}[The real invariant ring]\label{prop:invariant-ring}
+The polynomial invariants of rotations and reflection on
+\(\mathcal W_{2,4}\) form the polynomial ring
+\[
+ \R[c,r,s,t].
+\]
+The quadruple \((c,r,s,t)\) separates the real rotation-and-reflection
+orbits.
+\end{proposition}
+
+\begin{proof}
+For rotations alone, an invariant complex monomial has equal total weight in
+the unbarred and barred variables.  The resulting semigroup is generated by
+\[
+ \alpha\overline\alpha,\quad
+ \beta\overline\beta,\quad
+ \alpha^2\overline\beta,\quad
+ \overline\alpha^2\beta.
+\]
+Thus the real rotation-invariant ring is generated by
+\(r,s,t\), and
+\(u=\operatorname{Im}(\alpha^2\overline\beta)\), with the single relation
+\[
+ t^2+u^2=r^2s.
+\]
+Reflection fixes \(r,s,t\) and changes the sign of \(u\).  Taking the fixed
+ring eliminates \(u^2\) by the displayed relation and gives
+\(\R[r,s,t]\); the zero coefficient \(c\) is independent.
+
+For orbit separation, if \(\alpha\ne0\), rotate it to the positive real
+number \(\sqrt r\).  Then \(s\) gives \(|\beta|\), while
+\(t=r\operatorname{Re}\beta\); hence \(|\operatorname{Im}\beta|\) is fixed,
+and reflection is the only remaining ambiguity.  If \(\alpha=0\), a rotation
+normalizes the phase of \(\beta\), and \(s\) separates the orbits.
+\end{proof}
+
+\status{Proved, internal} This is the invariant-theoretic reduction used in
+all subsequent finite-cutoff claims.  It also makes clear that the single
+closure-phase variable on this family is \(t\).
+
+The finite family is not preserved by a general disk automorphism.  The next
+lemma shows that this apparent defect actually removes, rather than creates,
+finite-family gauge ambiguity.
+
+\begin{lemma}[A nonrotation destroys finite Laurent support]
+\label{lem:gauge-intersection}
+Let
+\(
+ a(z)=\sum_{k=-N}^N a_kz^k
+\)
+be a real Laurent polynomial with \(N\geq2\) and \(a_N\ne0\).  If
+\(\varphi\in\Aut(\mathbb D)\) and
+\[
+ b=\frac{a\circ\varphi}{|\varphi'|}\bigg|_{\T}
+\]
+is also a Laurent polynomial, then \(\varphi\) is a rotation.
+\end{lemma}
+
+\begin{proof}
+Write
+\[
+ \varphi(z)=\eta\frac{z-p}{1-\overline pz},
+ \qquad |\eta|=1,\quad |p|<1.
+\]
+If \(p=0\), this is a rotation.  Suppose \(p\ne0\).  On \(|z|=1\),
+\[
+ \frac1{|\varphi'(z)|}
+ =\frac{|1-\overline pz|^2}{1-|p|^2}
+ =\frac{(1-\overline pz)(z-p)}{(1-|p|^2)z}.
+\]
+Consequently the boundary identity is the restriction of the rational
+function
+\begin{equation}\label{eq:rational-gauge}
+ \frac{(1-\overline pz)(z-p)}{(1-|p|^2)z}
+ \sum_{k=-N}^Na_k\eta^k
+ \frac{(z-p)^k}{(1-\overline pz)^k}.
+\end{equation}
+At \(z=1/\overline p\), the summand with \(k=N\) has a pole of order
+\(N-1\); its leading coefficient is nonzero.  Every other summand has pole
+order at most \(N-2\), so cancellation is impossible.  A Laurent polynomial
+has no pole at this nonzero finite point.  Equality on \(\T\) would force
+equality of the rational functions, a contradiction.
+\end{proof}
+
+\begin{corollary}[Gauge on the finite family]\label{cor:full-gauge}
+For nonconstant weights in \(\mathcal W_{2,4}\), conformal gauge equivalence
+between two weights in the same family is exactly rotation equivalence.
+Allowing orientation reversal adds exactly reflection.
+\end{corollary}
+
+\begin{proof}
+Every nonconstant element of \(\mathcal W_{2,4}\) has Laurent degree two or
+four, so Lemma~\ref{lem:gauge-intersection} applies.  Orientation-reversing
+disk automorphisms are a reflection followed by an orientation-preserving
+one.
+\end{proof}
+
+\status{Proved, internal} This corollary is needed before any finite-family
+claim can honestly be phrased modulo the full \(\Aut(\mathbb D)\) gauge.
+
+\section{The first four zeta polynomials on the quotient}
+
+Formula \eqref{eq:path} and Proposition~\ref{prop:invariant-ring} give
+\(Z_m=P_m(c,r,s,t)\).  Exact enumeration gives
+\begin{align}
+P_1={}&4r+40s,\label{eq:P1}\\
+P_2={}&16c^2r+736c^2s+384ct
+       +48r^2+2080rs+2016s^2,\label{eq:P2}\\
+P_3={}&36c^4r+8856c^4s+6336c^3t
+ +1392c^2r^2+191088c^2rs+287232c^2s^2\notag\\
+&+38592crt+592992cst
+ +1408r^3+150792r^2s+782016rs^2+264064s^3
+ +34992t^2,\label{eq:P3}\\
+P_4={}&64c^6r+95104c^6s+78336c^5t
+ +19136c^4r^2+7872384c^4rs+19841408c^4s^2\notag\\
+&+2371584c^3rt+72184320c^3st
+ +176896c^2r^3+46044288c^2r^2s\notag\\
+&+367404288c^2rs^2+160844800c^2s^3+10075392c^2t^2\notag\\
+&+5268480cr^2t+248445696crst+589837824cs^2t\notag\\
+&+86784r^4+17516992r^3s+224758400r^2s^2
+ +430560256rs^3\notag\\
+&+8636544rt^2+72433152s^4+105221376st^2.
+\label{eq:P4}
+\end{align}
+The formulas for \(P_1,P_2\) agree with the companion note.  At
+\begin{equation}\label{eq:qstar}
+ q_*=(c,r,s,t)=(10,1,2,1)
+\end{equation}
+they give
+\begin{equation}\label{eq:target-values}
+ (P_1,P_2,P_3,P_4)(q_*)
+ =(84,164912,354889920,1616384583424),
+\end{equation}
+which reproduces the independently computed values in
+\texttt{finite-fourier-models.tex}.
+
+\status{Proved with exact computation} The path enumeration uses integer and
+Gaussian-integer arithmetic.  The computation record in
+Section~\ref{sec:computation-record} states the independent checks and exact
+elimination protocol.  It has not been formalized in a proof assistant.
+
+\section{Generic algebraic finiteness}
+
+\begin{theorem}[Generic finite recovery on \(\mathcal W_{2,4}\)]
+\label{thm:generic-finite}
+There is a nonempty Zariski-open set
+\(U\subset\C^4\) such that every fiber over \(U\) of
+\[
+ \Phi=(P_1,P_2,P_3,P_4):\C^4_{c,r,s,t}\longrightarrow\C^4
+\]
+is finite.  Every isolated complex fiber has at most
+\[
+ 1\cdot3\cdot5\cdot7=105
+\]
+points, counted without multiplicity.  Consequently, outside a proper real
+algebraic exceptional set, the first four zeta invariants determine only
+finitely many positive weights in \(\mathcal W_{2,4}\) modulo the full
+conformal gauge and reflection.
+\end{theorem}
+
+\begin{proof}
+At \(q_*\), exact differentiation of \eqref{eq:P1}--\eqref{eq:P4} gives
+\begin{equation}\label{eq:quotient-jacobian}
+ \det\frac{\partial(P_1,P_2,P_3,P_4)}
+ {\partial(c,r,s,t)}(q_*)
+ =2141892527852151770185728\ne0.
+\end{equation}
+Thus the four polynomials are algebraically independent, \(\Phi\) is
+dominant, and the generic fiber has dimension zero.  A zero-dimensional
+affine algebraic set is finite.  Generic fiber dimension is attained over a
+nonempty Zariski-open target set, proving the first assertion.
+
+As ordinary polynomials in \((c,r,s,t)\), the degrees of
+\(P_1,P_2,P_3,P_4\) are at most \(1,3,5,7\).  Affine B\'ezout, after
+projective closure, bounds every isolated common zero by their product.
+Finally Proposition~\ref{prop:invariant-ring} identifies real quotient
+points with rotation-and-reflection orbits, and
+Corollary~\ref{cor:full-gauge} identifies this with the full conformal gauge
+inside the finite family.
+\end{proof}
+
+\begin{remark}[Exact strength]
+This is generic finiteness, not finiteness for every zeta value.  A nonzero
+Jacobian at one point does not exclude positive-dimensional exceptional
+fibers.  Nor does it control a smooth competitor outside
+\(\mathcal W_{2,4}\).
+\end{remark}
+
+\status{Proved, internal plus exact Jacobian certificate} This is a global
+algebraic upgrade of the local inverse-function conclusion in the companion
+note.
+
+\section{An exact globally unique geometric fiber}
+
+The generic theorem does not identify a specific finite fiber.  The point
+\(q_*\) admits a stronger exact analysis.
+
+\subsection{Geometric realization by a Wiener-algebra estimate}
+
+Let
+\[
+ h(\theta)=2\cos2\theta+2\cos4\theta-2\sin4\theta,
+ \qquad a_*=10+h.
+\]
+For a function \(g=\sum\widehat g_ne^{in\theta}\), write
+\(
+ \|g\|_{\A}=\sum_n|\widehat g_n|
+\)
+for the Wiener norm.
+
+\begin{lemma}[The explicit point is geometric]\label{lem:geometric}
+There is a holomorphic univalent map \(f:\mathbb D\to\C\), smooth past the
+circle, such that
+\(
+ |f'(e^{i\theta})|^{-1}=a_*(\theta)
+\).
+\end{lemma}
+
+\begin{proof}
+The Fourier coefficients of \(h\) give
+\[
+ \left\|\frac h{10}\right\|_{\A}
+ =\frac{2+2\sqrt2}{10}=\frac{1+\sqrt2}{5}<\frac12.
+\]
+Therefore the Wiener-algebra logarithm
+\(
+ q=\log(1+h/10)
+\)
+converges absolutely and
+\[
+ \|q\|_{\A}
+ \leq-\log\left(1-\left\|h/10\right\|_{\A}\right)
+ <\log2<\frac\pi2.
+\]
+Since \(q\) is real, the holomorphic function
+\[
+ Q(z)=\widehat q_0+2\sum_{n\geq1}\widehat q_nz^n
+\]
+satisfies \(\operatorname{Re}Q(e^{i\theta})=q(\theta)\) and
+\[
+ |\operatorname{Im}Q(z)|
+ \leq2\sum_{n\geq1}|\widehat q_n|
+ \leq\|q\|_{\A}<\frac\pi2
+ \qquad (|z|\leq1).
+\]
+Set
+\[
+ f'(z)=\frac1{10}e^{-Q(z)},\qquad f(z)=\int_0^zf'(\zeta)\,d\zeta.
+\]
+Then \(\operatorname{Re}f'>0\).  The difference quotient of \(f\) between
+two points of the convex disk is an average of \(f'\) along the joining
+segment and has positive real part; hence \(f\) is univalent.  On the circle,
+\[
+ |f'|=10^{-1}e^{-q}=(10+h)^{-1}.
+\]
+Positivity of the trigonometric polynomial makes \(q\), hence \(f'\), real
+analytic past the circle.
+\end{proof}
+
+\status{Proved, internal} This supplies the geometric verification deliberately
+left open for the numerical point \((10,1,1,1)\) in the companion note.
+
+\subsection{Exact elimination of every finite-family competitor}
+
+Suppose a real orbit point \((c,r,s,t)\) with \(c>0\) has the target values
+\eqref{eq:target-values}.  Put \(C=c^2\).  Equations
+\eqref{eq:P1}--\eqref{eq:P2} give
+\begin{equation}\label{eq:eliminate-rt}
+ r=21-10s,
+ \qquad
+ t=\frac{N(C,s)}{384c},
+\end{equation}
+where
+\begin{equation}\label{eq:Ncs}
+ N(C,s)=143744-336C-(576C+23520)s+13984s^2.
+\end{equation}
+Substitution into \(P_3=354889920\) and
+\(P_4=1616384583424\), followed only by multiplication by nonzero rational
+constants and one power of \(C\), gives the two integer polynomials
+\begin{align}
+E_3(C,s)={}&-1344C^3s-6384C^3
+ -1980784C^2s^2+2313528C^2s+3071081C^2\notag\\
+&+13110800Cs^3-22680084Cs^2+53601484Cs-81868528C\notag\\
+&+61873956s^4-208134360s^3+1447059492s^2\notag\\
+&-2139449760s+6537692736,\label{eq:E3}\\
+E_4(C,s)={}&-11520C^4s-33600C^4
+ -52074592C^3s^2+30908976C^3s+949434C^3\notag\\
+&+1836370592C^2s^3-6653479224C^2s^2
+ +8599904416C^2s+5893459509C^2\notag\\
+&-18457219480Cs^4+74202914016Cs^3
+ -202992312156Cs^2\notag\\
+&+226943278044Cs+281613603920C\notag\\
+&+12503122368s^5+78203787732s^4-112130610744s^3\notag\\
+&+2380273970004s^2-2837278977312s
+ +12707095447872.\label{eq:E4}
+\end{align}
+
+\begin{proposition}[Exact elimination certificate]\label{prop:elimination}
+Every real solution of \(E_3=E_4=0\) with \(C>0\) lies in one of the five
+boxes in Table~\ref{tab:boxes}.  At \(C=100\), the only common value is
+\(s=2\).  The endpoints in the table are rational decimals and all
+inclusions are strict.
+
+\centering
+\refstepcounter{table}\label{tab:boxes}
+\small
+\begin{tabular}{ccc}
+\toprule
+Candidate & Interval for \(C\) & Necessary interval for \(s\)\\
+\midrule
+1 & \((52.5393,52.5394)\) & \((3.8513,3.8514)\)\\
+2 & \(C=100\) & \(s=2\)\\
+3 & \((459.0173,459.0174)\) & \((0.00368,0.00369)\)\\
+4 & \((511.3247,511.3248)\) & \((0.5739,0.5740)\)\\
+5 & \((58557.31,58557.32)\) & \((-5.696,-5.695)\)\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textbf{Table \thetable.} Exact rational isolating boxes for common zeros.
+\end{proposition}
+
+\begin{proof}[Exact-computation certificate]
+Regard \(E_3,E_4\) as polynomials in \(s\) over \(\mathbb Z[C]\).  The
+\(9\)-by-\(9\) Sylvester determinant is divisible by \(C^4\).  After removing
+that factor and the integer content, the resultant
+\(
+ \mathcal R(C)=C^{-4}\operatorname{Res}_s(E_3,E_4)
+\)
+has degree fifteen.  Its leading and constant coefficients are
+\begin{align*}
+ [C^{15}]\mathcal R
+ &=-56404710301215062839188009989770787125002240,\\
+ [C^0]\mathcal R
+ &=27685057442598806333441034324431682969601591626343505213095133827891200.
+\end{align*}
+Direct substitution gives \(\mathcal R(100)=0\), with multiplicity one.
+
+The signed Sturm variation counts at
+\(-\infty,0^+,+\infty\) are respectively
+\[
+ 11,\quad9,\quad4.
+\]
+Hence \(\mathcal R\) has exactly five positive roots.  Exact rational Sturm
+bisection places them in the five \(C\)-intervals of
+Table~\ref{tab:boxes}.  A pseudo-remainder sequence in \(s\) has degrees
+\[
+ 5,4,3,2,1,0.
+\]
+At each positive resultant root, the coefficient of \(s\) in the linear
+pseudo-remainder is nonzero.  Exact rational interval evaluation of the
+resulting formula \(A(C)s+B(C)=0\) gives the displayed \(s\)-intervals.
+At \(C=100\), it gives \(s=2\), and direct substitution verifies
+\(E_3(100,2)=E_4(100,2)=0\).
+
+We compared two independent exact constructions: a subset expansion
+of the Sylvester determinant and the scalar endpoint of the
+pseudo-remainder sequence.  Their polynomial greatest common divisor is
+exactly the same degree-fifteen factor \(\mathcal R\).  All arithmetic in
+this paragraph is integer or rational arithmetic.  Section
+\ref{sec:computation-record} gives the reproducible algorithms; no
+floating-point root decision is used.
+\end{proof}
+
+\begin{theorem}[A globally unique finite-Fourier spectral fiber]
+\label{thm:unique-fiber}
+Let \(a\in\mathcal W_{2,4}\) be real with positive mean.  If
+\[
+ Z_m(a)=Z_m(a_*)\qquad(m=1,2,3,4),
+\]
+then \(a\) is a rotation or reflection of \(a_*\).  In particular, among all
+positive geometric weights in \(\mathcal W_{2,4}\), the ordinary Steklov
+spectrum of \(a_*\) determines its planar domain up to Euclidean congruence
+and conformal gauge.
+\end{theorem}
+
+\begin{proof}
+Any real orbit point must satisfy the cone inequalities
+\eqref{eq:real-cone}.  Candidate~1 has \(s>3.8513\), hence
+\(r=21-10s<0\).  Candidate~5 has \(s<0\).  Both are impossible.
+
+For Candidates~3 and~4, the reality condition
+\(t^2\leq r^2s\), together with \eqref{eq:eliminate-rt}, is equivalent to
+\begin{equation}\label{eq:H}
+ H(C,s):=N(C,s)^2-384^2Cr^2s\leq0.
+\end{equation}
+Exact rational interval evaluation on the boxes in
+Table~\ref{tab:boxes} gives
+\begin{align*}
+ 23511567 &< H(C,s)<23920578
+ &&\text{on Candidate~3},\\
+ 32343921417 &< H(C,s)<32368401239
+ &&\text{on Candidate~4}.
+\end{align*}
+Thus neither can be a real orbit point.
+
+Candidate~2 gives
+\[
+ C=100,\quad c=10,\quad s=2,\quad r=1,
+ \quad t=\frac{N(100,2)}{3840}=1.
+\]
+Proposition~\ref{prop:invariant-ring} now gives exactly one orbit modulo
+reflection; in the chart \(\alpha=1\), it has
+\(\beta=1\pm i\).  These are \(a_*\) and its reflection.  Lemma
+\ref{lem:geometric} proves that the target is geometric, and
+Corollary~\ref{cor:full-gauge} upgrades the orbit statement to the full disk
+automorphism gauge.  Equality of ordinary spectra implies equality of the
+four zeta invariants, proving the final assertion.
+\end{proof}
+
+\status{Proved with an exact computer-assisted certificate} This is global
+uniqueness only inside \(\mathcal W_{2,4}\).  It is not a global smooth
+Steklov rigidity theorem.
+
+\section{A refuted global route: the first-four-zeta Jacobian is not everywhere nonsingular}
+
+One possible upgrade of Theorem~\ref{thm:generic-finite} would be to prove
+that \(\Phi\) is a local diffeomorphism everywhere on the positive geometric
+locus, and then seek properness.  The first step is false.
+
+\begin{proposition}[A geometric critical point exists]
+\label{prop:critical}
+Along the real quotient curve
+\[
+ (c,r,s,t)=(c,1,2,1),
+\]
+there is a \(c_*\in(200,500)\) at which
+\(
+ \det d\Phi=0
+\).  The corresponding weight is positive and geometric.
+\end{proposition}
+
+\begin{proof}
+Exact evaluation of the determinant from
+\eqref{eq:P1}--\eqref{eq:P4} gives
+\begin{align*}
+ \det d\Phi(200,1,2,1)
+ &=13568234180012498848492127684395008>0,\\
+ \det d\Phi(500,1,2,1)
+ &=-23003522913939846027490310930816827392<0.
+\end{align*}
+Continuity gives a zero between them.
+
+For every \(c\geq200\), write the corresponding weight as \(c+h\), with the
+same \(h\) as in Lemma~\ref{lem:geometric}.  Then
+\(
+ \|h/c\|_{\A}\leq(2+2\sqrt2)/200<1/2
+\).
+The identical Wiener-logarithm proof gives a univalent primitive.  Positivity
+is immediate from \(c>2+2\sqrt2\).
+\end{proof}
+
+\status{Refuted route, with a proved counter-obstruction} A singular
+Jacobian does not itself produce a second point in the fiber; it only defeats
+the proposed everywhere-local-diffeomorphism proof.
+
+\section{Bispectrum and phase-retrieval routes}
+
+For Fourier data \(\gamma_j\), the complex bispectrum consists of the closure
+products
+\begin{equation}\label{eq:bispectrum}
+ B(j,k)=\gamma_j\gamma_k\overline{\gamma_{j+k}}.
+\end{equation}
+It is invariant under translation phases
+\(\gamma_j\mapsto e^{ij\phi}\gamma_j\).  In signal processing and harmonic
+analysis, the full bispectrum is a phase-recovery device under nonvanishing
+hypotheses; see Kakarala \cite{Kakarala2012} and the constructive circular
+inversion of Bendory--Boumal--Ma--Zhao--Singer \cite{BendoryEtAl2018}.
+
+On \(\mathcal W_{2,4}\), there is only one primitive closure phase:
+\[
+ \alpha^2\overline\beta.
+\]
+Reflection discards its imaginary sign, leaving \(t\).  Formula
+\eqref{eq:P2} contains \(384ct\), so this phase-retrieval idea exactly
+explains why \(Z_2\) detects the relative \(2\)-to-\(4\) phase.  The invariant
+ring then turns that observation into Theorems~\ref{thm:generic-finite} and
+\ref{thm:unique-fiber}.
+
+The same idea does not presently extend to an arbitrary cutoff.  The terms of
+\(Z_2\) containing exactly one zero Fourier increment have the form
+\begin{equation}\label{eq:aggregated-bispectrum}
+ c\sum_{j+k=\ell}C_{j,k}
+ \operatorname{Re}\left(
+   \widehat a_j\widehat a_k\overline{\widehat a_\ell}
+ \right)
+\end{equation}
+for explicit path coefficients \(C_{j,k}\).  This is one weighted sum of
+bispectral entries, not the bispectrum array.  When the cutoff has more than
+one independent phase, \(Z_2\) alone cannot separate the phases: on a fixed
+magnitude torus its differential has rank at most one.
+
+One tempting polarization is to replace \(a\) by \(a+\tau\) and recover the
+coefficient of each power of \(\tau\).  This is invalid spectrally.  The
+spectrum of \(a\) gives \(Z_m(a)\), not \(Z_m(a+\tau)\) for artificial
+values of \(\tau\).  Padding a primitive closure monomial with zero increments
+inside \eqref{eq:path} produces it in many higher \(Z_m\), but at a fixed
+value of \(c\) it remains mixed with all other path types of the same total
+degree.  No Vandermonde or triangular coefficient theorem was found that
+unmixes these aggregates from the single sequence \(\{Z_m(a)\}_{m\geq1}\).
+
+\status{Proved on the \(\{2,4\}\) model; refuted for \(Z_2\) alone at a
+general cutoff; gap for all \(Z_m\)} The first missing implication is
+\[
+ \text{all aggregated path sums}
+ \quad\Longrightarrow\quad
+ \text{the individual closure products \eqref{eq:bispectrum}}.
+\]
+No argument here establishes it.
+
+\section{An algebraic symmetry that positivity must remove}
+
+Every \(Z_m\) is homogeneous of even degree \(2m\), so
+\(Z_m(-a)=Z_m(a)\).  Combining global sign with the rotation by \(\pi/2\) on
+\(\mathcal W_{2,4}\) gives
+\begin{equation}\label{eq:iota}
+ \iota(c,r,s,t)=(-c,r,s,-t),
+ \qquad P_m\circ\iota=P_m\quad(m\geq1).
+\end{equation}
+Equivalently,
+\[
+ -a(\theta+\pi/2)
+\]
+has the same complete zeta sequence as \(a\).  Thus the zeta map on the
+complexified invariant quotient can never be birational: its generic
+algebraic degree is at least two.
+
+For a positive \(a\), the transformed function is negative, so this is not a
+counterexample on the geometric locus.  It does show that any algebraic proof
+must use the positive component, or another odd invariant such as the
+perimeter if one extends it beyond positive weights; purely complex
+birational invariant theory cannot prove the desired positive uniqueness.
+
+\status{Proved obstruction; not a geometric counterexample}
+
+\section{Moment and analytic-interpolation routes}
+
+The numbers \(Z_m=\zeta_a(-2m)\) look like moment data.  There are two
+different possible uses of this analogy, and neither closes without an
+additional theorem.
+
+First, values of an analytic function at the negative even integers do not
+determine the analytic function without a sufficiently strong growth class.
+Multiplying any admissible candidate difference by
+\(\sin(\pi s/2)\) illustrates the interpolation freedom at the formal entire
+function level.  A Carlson-type uniqueness theorem would require an exact
+exponential-type bound in a half-plane for the difference of the relevant
+Steklov zeta functions.  No such bound is proved here, and ordinary zeta
+continuation estimates in the existing notes do not supply it.
+
+Second, even at the linear moment level, rapid decay does not imply moment
+determinacy for signed data.
+
+\begin{lemma}[A nonzero Schwartz sequence with all polynomial moments zero]
+\label{lem:momentless}
+There is a nonzero real even Schwartz sequence \((d_n)_{n\in\mathbb Z}\) such
+that
+\[
+ \sum_{n\in\mathbb Z}n^kd_n=0\qquad(k=0,1,2,\ldots).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a nonzero real even smooth \(2\pi\)-periodic function \(g\) which
+vanishes in a neighborhood of zero, and let \(d_n=\widehat g_n\).  Smoothness
+makes \((d_n)\) Schwartz; reality and evenness make it real and even.
+Termwise differentiation of the absolutely convergent Fourier series gives
+\[
+ g^{(k)}(0)=\sum_{n\in\mathbb Z}(in)^kd_n.
+\]
+Every derivative on the left vanishes because \(g\) vanishes near zero.
+\end{proof}
+
+This lemma does not construct two Steklov spectra with equal zeta invariants:
+the nonlinear spectral constraints are much stronger than an arbitrary
+signed moment problem.  It does refute the unsupported inference that a
+rapidly decaying signed correction is determined merely because all its
+polynomial moments vanish.
+
+\status{Refuted abstract moment shortcut; gap for a Steklov-specific
+quasi-analytic theorem} The missing input would be a proved spectral growth
+or positivity structure strong enough to rule out the momentless behavior.
+
+\section{Banded paths, transfer matrices, and residue classes}
+
+For a cutoff \(N\), multiplication by \(a\) is a banded matrix in the Fourier
+basis.  Since \(|D|-D\) changes behavior only across the sign interface at
+frequency zero, it is natural to seek a finite transfer matrix whose moments
+are exactly \(Z_m\).  If such a fixed finite matrix existed, the sequence
+\(Z_m\) would satisfy a finite linear recurrence and classical finite moment
+inversion could become available.
+
+The ordered path formula shows the first obstruction.  A contributing closed
+walk of length \(2m\) may travel as far as \(mN\) from the sign interface
+before returning.  The number of Fourier states needed for a literal
+transfer-matrix realization therefore grows with \(m\); bandedness alone does
+not give a fixed finite state space.  No cancellation was found that compresses
+all such excursions to a matrix of dimension depending only on \(N\).
+
+For supports contained in a proper sublattice, such as
+\(\{0,\pm2,\pm4\}\), the operator decomposes into residue classes of Fourier
+indices.  A search for extra phase symmetries by conjugating the residue
+blocks separately produced no new exact weight symmetry: compatibility of a
+diagonal phase conjugation with both the \(2\)- and \(4\)-steps forces a
+single character, hence an ordinary rotation, when both coefficients are
+nonzero.  This rules out that narrow source of counterexamples, but equality
+of the unordered union of block spectra is weaker than diagonal conjugacy, so
+it is not a general nonexistence theorem for isospectral pairs.
+
+\status{Gap for transfer compression; narrow diagonal-symmetry route
+refuted} The first absent statement is a fixed-dimensional realization or
+recurrence for the full path sequence.
+
+\section{What invariant theory gives at an arbitrary cutoff}
+
+Let \(S\subset\mathbb Z\) be finite and symmetric.  The rotation-invariant
+complex monomials in the coefficients are exactly the zero-weight monomials
+\[
+ \prod_{j\in S}\widehat a_j^{p_j}
+ \overline{\widehat a_j}^{q_j},
+ \qquad
+ \sum_{j\in S}j(p_j-q_j)=0.
+\]
+Gordan's lemma makes the corresponding affine semigroup finitely generated.
+Adding reflection takes the real fixed ring.  Thus every fixed cutoff has a
+finite invariant algebra, and every \(Z_m\) belongs to it.
+
+This yields a precise general criterion.  If a quotient chart has dimension
+\(d\), and one exhibits \(d\) zeta invariants whose exact Jacobian minor is
+not identically zero, then the resulting zeta map is generically finite on
+that cutoff.  Lemma~\ref{lem:gauge-intersection} then upgrades rotations to
+the full conformal gauge within the finite family.  This is the mechanism of
+Theorem~\ref{thm:generic-finite}.
+
+Three gaps remain before this becomes a cutoff-uniform theorem:
+\begin{enumerate}
+ \item no nonzero Jacobian minor has been proved for every cutoff;
+ \item the exceptional algebraic fibers are not uniformly controlled;
+ \item even a theorem for every finite cutoff would not force a smooth
+ isospectral competitor to lie in any common cutoff, nor would it provide
+ uniform inverse estimates as the cutoff tends to infinity.
+\end{enumerate}
+
+\status{Conditional general program} The first exact target is: for each
+\(N\), find a geometric rational point and a nonzero exact quotient-Jacobian
+minor.  The first full-smooth target is substantially stronger: prove an
+a priori tail theorem saying that equality of all spectral data with a
+finite-Fourier target forces the competitor's higher Fourier coefficients to
+vanish.
+
+\section{Exact computation record}\label{sec:computation-record}
+
+All durable mathematical output of the computations is displayed above.  No
+computational script is required by the statements, but the following finite
+algorithms reproduce every certificate.
+
+\subsection*{Path polynomials}
+
+For \(m=1,\ldots,4\), enumerate
+\[
+ (j_1,\ldots,j_{2m})\in\{0,2,-2,4,-4\}^{2m},
+ \qquad \sum j_k=0.
+\]
+Compute \(N_m\) from \eqref{eq:N} over the integer interval from the negative
+maximum prefix to the negative minimum prefix.  Aggregate first by the five
+increment counts.  Substitute
+\[
+ \widehat a_0=c,\quad
+ \widehat a_2=\alpha,\quad
+ \widehat a_{-2}=\overline\alpha,\quad
+ \widehat a_4=\beta,\quad
+ \widehat a_{-4}=\overline\beta,
+\]
+then reduce with the invariant relations of
+Proposition~\ref{prop:invariant-ring}.  The numbers of nonzero aggregated
+path types for \(m=1,2,3,4\) are
+\[
+ 2,\quad7,\quad17,\quad32.
+\]
+The resulting quotient polynomials have respectively
+\[
+ 2,\quad6,\quad13,\quad23
+\]
+monomials, exactly as in \eqref{eq:P1}--\eqref{eq:P4}.  Evaluation and
+differentiation at \(q_*\) reproduce every value and the original-coordinate
+Jacobian determinant in \texttt{finite-fourier-models.tex}; the quotient
+determinant differs by the exact coordinate Jacobian
+\[
+ \det\frac{\partial(c,r,s,t)}{\partial(c,x,u,v)}=-4x^3v.
+\]
+At \((x,u,v)=(1,1,1)\), this converts
+\eqref{eq:quotient-jacobian} into the previously recorded determinant.
+
+\subsection*{Elimination and real-root certification}
+
+Use \eqref{eq:eliminate-rt} to substitute \(r,t\) into \(P_3,P_4\).  Clear
+the single negative power of \(C\) and rational contents to obtain
+\eqref{eq:E3}--\eqref{eq:E4}.  Construct the Sylvester determinant in two
+independent exact ways:
+\begin{enumerate}
+ \item expand the determinant by dynamic programming over subsets of its nine
+ columns;
+ \item form the pseudo-remainder sequence in \(s\), remove only integer
+ contents and monomial powers of \(C\), and take the polynomial greatest
+ common divisor of its scalar endpoint with the Sylvester determinant.
+\end{enumerate}
+The common nonmonomial factor has degree fifteen and is \(\mathcal R\).  Run
+the ordinary signed Sturm algorithm over \(\mathbb Q\).  Rational bisection
+isolates the five positive roots.  The penultimate pseudo-remainder is linear
+in \(s\); rational interval Horner evaluation gives Table~\ref{tab:boxes}.
+Finally evaluate \eqref{eq:H} by rational interval arithmetic.  The lower
+bounds displayed in Theorem~\ref{thm:unique-fiber} are positive integers
+strictly below the exact rational lower endpoints.
+
+\subsection*{Limits of the certificate}
+
+The calculation is exhaustive for \(\mathcal W_{2,4}\), exact rather than
+floating point, and independently cross-checked at the path-polynomial and
+resultant levels.  It is not formalized in a proof assistant.  It says
+nothing about a coefficient \(\widehat a_j\) with \(|j|\notin\{0,2,4\}\).
+
+\section{Claim ledger and first remaining gap}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.20\textwidth}
+                >{\raggedright\arraybackslash}p{0.15\textwidth}
+                >{\raggedright\arraybackslash}p{0.52\textwidth}}
+\toprule
+Claim & Status & Evidence or first obstruction\\
+\midrule
+Invariant quotient \((c,r,s,t)\) & Proved & Semigroup generators, reflection
+fixed ring, and direct orbit normalization.\\
+Full gauge inside a finite Laurent family & Proved & A nonrotation creates an
+uncancellable finite pole in \eqref{eq:rational-gauge}.\\
+Generic finite recovery by \(Z_1,\ldots,Z_4\) & Proved & Nonzero exact
+Jacobian and generic fiber dimension; B\'ezout bound \(105\).\\
+Geometricity of \(a_*\) & Proved & Wiener logarithm gives
+\(\operatorname{Re}f'>0\).\\
+Global uniqueness of the \(a_*\) fiber inside \(\mathcal W_{2,4}\) & Proved,
+exact computational & Displayed elimination, exact resultant/Sturm boxes,
+and real-cone exclusion.\\
+Everywhere local diffeomorphism of the first-four-zeta map & Refuted & Exact
+determinant sign change on a geometric curve.\\
+Recovery of the full bispectrum from the zeta sequence & Gap & Each \(Z_m\)
+is an aggregate; no valid polarization or triangular unmixing theorem.\\
+Recovery of a zeta function or spectrum from its negative even samples & Gap
+& No required growth theorem; signed moment shortcut is refuted by
+Lemma~\ref{lem:momentless}.\\
+Fixed finite transfer matrix for all paths at a cutoff & Gap & Excursion range
+grows like \(mN\); no compression proved.\\
+Question~5 in the smooth class & Open & No support/tail theorem excludes
+competitors outside the finite cutoff.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The strongest new theorem is Theorem~\ref{thm:unique-fiber}.  The first
+unjustified implication in any attempt to turn it into a solution of
+Question~5 is
+\[
+ \Spec(A_b)=\Spec(A_{a_*})
+ \quad\Longrightarrow\quad
+ \widehat b_j=0\quad(|j|\notin\{0,2,4\}).
+\]
+No argument here proves this implication, even locally.  A genuine
+breakthrough must either establish such a spectral tail-vanishing theorem or
+replace finite invariant algebra by a uniform infinite-dimensional
+separation mechanism.
+
+\begin{thebibliography}{9}
+
+\bibitem{BendoryEtAl2018}
+T.~Bendory, N.~Boumal, C.~Ma, Z.~Zhao, and A.~Singer,
+\emph{Bispectrum inversion with application to multireference alignment},
+IEEE Trans. Signal Process. \textbf{66} (2018), no.~4, 1037--1050,
+doi:10.1109/TSP.2017.2775591; arXiv:1705.00641.
+
+\bibitem{JollivetSharafutdinov2018}
+A.~Jollivet and V.~Sharafutdinov,
+\emph{Steklov zeta-invariants and a compactness theorem for isospectral
+families of planar domains},
+J. Funct. Anal. \textbf{275} (2018), 1712--1755,
+doi:10.1016/j.jfa.2018.06.019; arXiv:1611.05919.
+
+\bibitem{Kakarala2012}
+R.~Kakarala,
+\emph{The bispectrum as a source of phase-sensitive invariants for Fourier
+descriptors: a group-theoretic approach},
+J. Math. Imaging Vision \textbf{44} (2012), no.~3, 341--353,
+doi:10.1007/s10851-012-0330-6; arXiv:0902.0196.
+
+\bibitem{MalkovichSharafutdinov2015}
+E.~Malkovich and V.~Sharafutdinov,
+\emph{Zeta-invariants of the Steklov spectrum for a planar domain},
+Siberian Math. J. \textbf{56} (2015), 678--698,
+doi:10.1134/S0037446615040114; arXiv:1404.2117.
+
+\end{thebibliography}
+
+\end{document}

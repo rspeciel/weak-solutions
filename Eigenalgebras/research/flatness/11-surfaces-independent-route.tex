@@ -1,0 +1,426 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{11}
+
+\title{11. Surfaces: an independent route in dimension two}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Independent part depends on:} notes 1, 2, 4, 5.\qquad
+\textbf{Full-surface corollary also uses:} note~8.\qquad
+\textbf{Logical status:} the route is independent of notes 6--8 for every
+surface of negative Euler characteristic and for the torus and Klein bottle.
+For the two spherical topologies an independent argument is only sketched;
+their complete exclusion here is explicitly delegated to Theorem~8.3.
+\end{center}
+
+\medskip
+
+In dimension two, most of the flatness theorem can be proved without the phase
+torus of note~6 or the descent theorem of note~7: everything except the
+exclusion of non-round metrics on $S^2$ and $\R P^2$, where this note only
+records a strategy.  The argument is worth keeping for two reasons: where it
+is complete it is a genuine independent verification of the general proof, and
+it makes visible one case --- all geodesics closed --- that the general
+argument disposes of so smoothly that one may not notice it was ever a
+difficulty.
+
+\begin{theorem}[Independent cases]\label{thm:surfaces-independent}
+Let $(\Sigma,g)$ be a closed connected Riemannian surface other than
+$S^2$ or $\R P^2$.  If it admits an $N$-product basis for some finite $N$,
+then $g$ is flat, and $\Sigma$ is a flat torus or a flat Klein bottle.
+\end{theorem}
+
+\begin{corollary}[All surfaces; using note~8]\label{thm:surfaces}
+Every closed connected Riemannian surface admitting an $N$-product basis for
+some finite $N$ is a flat torus or a flat Klein bottle.
+\end{corollary}
+
+\section{The trichotomy}
+
+Here $\dim S^*\Sigma=3$, and by Theorems~5.2 and~5.3 every orbit closure is a
+torus of dimension at most $2$.  So each orbit closure is a point (impossible, since the
+flow has no fixed points), a circle, or a two-torus.  This gives a clean
+trichotomy that has no analogue in higher dimensions, and each branch is
+handled separately.
+
+\begin{caution}
+It is the \emph{circle} branch --- every geodesic closed, a Zoll-type situation
+--- that costs work here.  In the general argument of notes 6--8 this branch
+never appears explicitly: Proposition~8.1 shows directly that $r\ge n$, since a
+single base field $V_1$ cannot span an open cone of directions.  But that
+shortcut is available only \emph{after} the descent theorem of note~7, and
+descent is exactly what fails for the round sphere
+(note~7, \S1).  So the two arguments pay for the Zoll case in different
+currencies: note~7 pays with semiclassical analysis, and this note would pay
+with Wadsley's theorem plus a counting argument which is, at present, only
+sketched --- see the caution closing \S\ref{sec:periodic}.
+\end{caution}
+
+\section{The all-periodic branch}\label{sec:periodic}
+
+Assume every orbit closure is one-dimensional, so every geodesic is closed.
+
+\begin{lemma}[A common period]\label{lem:wadsley}
+There is $T>0$ with $G^T=\mathrm{id}_{S^*\Sigma}$.
+\end{lemma}
+
+\begin{proof}
+The Reeb field $X$ is geodesible: choose a Riemannian metric $\widehat g$ on
+$S^*\Sigma$ with $\widehat g(X,\cdot)=\alpha$.  Then $\widehat g(X,X)=
+\alpha(X)=1$, and the Koszul formula together with $\mathcal L_X\alpha=0$ gives
+$2\widehat g(\widehat\nabla_XX,\cdot)=2(\mathcal L_X\alpha)(\cdot)=0$, so the
+orbits are unit-speed $\widehat g$-geodesics.  All orbits being closed,
+Wadsley's theorem \cite{Wadsley} supplies a common period $T$.
+\end{proof}
+
+Put $\omega_0=2\pi/T$ and, for $F_j=\varphi_j\circ\pi$, define the flow-Fourier
+components
+\begin{equation}\label{eq:flow-Fourier}
+    F_{j,m}(z)=\frac1T\int_0^TF_j(G^tz)e^{-im\omega_0t}\dd t,
+    \qquad m\in\Z,
+\end{equation}
+which satisfy $F_{j,m}(G^tz)=e^{im\omega_0t}F_{j,m}(z)$ and
+$-iXF_{j,m}=m\omega_0F_{j,m}$.
+
+\begin{lemma}[Global finite flow spectrum]\label{lem:global-spectrum}
+For every $j$, at most $N$ of the $F_{j,m}$ are nonzero, and their sum is
+$F_j$.
+\end{lemma}
+
+\begin{proof}
+Fix $z$.  The $T$-periodic function $t\mapsto F_j(G^tz)$ has translation rank at
+most $N$ by Theorem~2.1, and each of its Fourier projections lies in its
+translation module, while distinct characters are independent; so at most $N$
+of the numbers $F_{j,m}(z)$ are nonzero.  Each $F_{j,m}$ is real analytic
+(note~4), and $S^*\Sigma$ is connected.  If $N+1$ of them were not identically
+zero, their nonvanishing sets would be open and dense by \textup{(A1)}, hence
+would intersect, producing a point with $N+1$ nonzero coefficients.  Fourier
+inversion gives the finite sum.
+\end{proof}
+
+Two further consequences of Lemma~\ref{lem:global-spectrum} are rigorous and
+worth recording.  First, \emph{arithmetic rigidity}: every geodesic
+restriction of every distinguished eigenfunction is a trigonometric polynomial
+with at most $N$ terms whose frequencies lie in the single arithmetic
+progression $\omega_0\Z$.  Second, \emph{the top mode is semiclassically
+large}: writing $w_m=\norm{F_{j,m}}_{L^2(S^*\Sigma)}^2/\norm{F_j}^2$, so that
+$\sum_mw_m=1$, one computes
+\[
+    \sum_m w_m\,(m\omega_0)^2
+    =\frac{\int_{S^*\Sigma}\abs{XF_j}^2}{\int_{S^*\Sigma}\abs{F_j}^2}
+    =\frac{\int_\Sigma\tfrac12\abs{\nabla\varphi_j}^2}{\int_\Sigma
+      \abs{\varphi_j}^2}
+    =\frac{\lambda_j}2,
+\]
+using $XF_j(x,v)=d\varphi_j(x)v$ and the fibre average of $(d\varphi(v))^2$;
+so some mode with $(m\omega_0)^2\ge\lambda_j/2$ is always present.
+
+\begin{caution}[Status of this branch: an identified gap]
+The intended endgame is a counting argument playing the arithmetic rigidity
+above against the two-dimensional Weyl law, and an earlier version of this
+note asserted it in one breath.  We record it instead as an \emph{open gap},
+for a reason any future completion must respect.  Sparsity does not bound
+eigenvalue multiplicities --- on a flat torus they are unbounded --- and the
+round sphere, where $\sqrt{\lambda_j}$ lies within $O(\lambda_j^{-1/2})$ of an
+arithmetic progression while cluster multiplicities grow linearly, shows that
+per-eigenfunction finite flow spectra, arithmetic frequency sets, and the
+Weyl law can coexist.  A correct completion must therefore deploy the uniform
+bound $N$ against the \emph{growth of cluster multiplicities}, not merely
+against the number of admissible frequency sites.  Until that is done, the
+all-periodic branch is not settled by this note.  It is of course settled by
+the general theorem: a Zoll-type surface is not flat, so by note~8 it admits
+no $N$-product basis.
+\end{caution}
+
+\section{The classification via topology}\label{sec:classification}
+
+\begin{caution}[Status of the two-torus branch on spherical topologies]
+If some orbit closure is a two-torus, one would like to argue that $S^*\Sigma$
+contains an invariant two-torus with dense linear flow, and that a sparse
+plane-wave analysis --- the two-dimensional shadow of notes 6--8 --- forces
+the metric to be flat on the projection of that torus.  Even granting that
+analysis, the projection of a \emph{single} invariant torus need not be dense
+in $\Sigma$, so this does not conclude by itself; it is a sketch, recorded
+only because it indicates what an independent treatment of non-round metrics
+on $S^2$ and $\R P^2$ would have to do (together with the all-periodic branch
+of \S\ref{sec:periodic}).  Nothing below relies on it.
+\end{caution}
+
+For the torus and the Klein bottle one can finish by topology.  This is the
+route worth remembering, since it uses no analysis at all beyond note~5.
+
+\begin{theorem}[Manning]\label{thm:manning}
+For a closed Riemannian manifold, $h_{\mathrm{top}}(G^t)\ge
+h_{\mathrm{vol}}(M,g)$, where $h_{\mathrm{vol}}$ is the exponential growth rate
+of ball volumes in the universal cover.
+\end{theorem}
+
+\begin{lemma}\label{lem:genus-two}
+If $\Sigma$ is a closed surface, orientable or not, with $\chi(\Sigma)<0$,
+then $h_{\mathrm{vol}}(\Sigma,g)>0$ for every smooth metric $g$.
+\end{lemma}
+
+\begin{proof}
+Every closed surface with $\chi<0$ carries a hyperbolic metric $g_0$.  By compactness there is $C\ge1$
+with $C^{-1}g_0\le g\le Cg_0$, and the comparison lifts to universal covers, so
+$d_{\widetilde g}\le C^{1/2}d_{\widetilde g_0}$ and
+$d\vol_{\widetilde g}\ge c\,d\vol_{\widetilde g_0}$.  Hence
+$B_{\widetilde g_0}(\widetilde x,R/C^{1/2})\subset B_{\widetilde g}
+(\widetilde x,R)$ and
+$\vol_{\widetilde g}(B_{\widetilde g}(\widetilde x,R))\ge c\,
+\vol_{\widetilde g_0}(B_{\widetilde g_0}(\widetilde x,R/C^{1/2}))$.  Ball areas
+in the hyperbolic plane grow exponentially.
+\end{proof}
+
+\begin{theorem}[Nadirashvili]\label{thm:nadirashvili}
+Let $g$ be a $C^2$ metric on $\T^2$.  If every point of the unit tangent bundle
+is Poisson stable for the geodesic flow, then $g$ is flat.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:surfaces-independent}]
+Corollary~5.7 gives $h_{\mathrm{top}}(G^t)=0$.  If $\chi(\Sigma)<0$,
+Lemma~\ref{lem:genus-two} and Theorem~\ref{thm:manning} give
+$h_{\mathrm{top}}(G^t)>0$, a contradiction.  So $\Sigma$ is $S^2$, $\R P^2$,
+$\T^2$ or the Klein bottle.  The first two are excluded by the hypothesis of
+this theorem, so two cases remain.
+
+\emph{The torus.}  By Theorem~5.2 every orbit is dense in its toral orbit
+closure, on which the flow is conjugate to a minimal translation flow;
+translation flows on compact abelian groups are Poisson stable at every point
+(the closure of $\{t\omega:t\ge1\}$ is a compact subsemigroup of a compact
+group, hence a subgroup, hence contains $0$).  So every point of $S^*\Sigma$
+is Poisson stable, and Theorem~\ref{thm:nadirashvili} gives flatness.
+
+\emph{The Klein bottle.}  Lift the metric to the orientation double cover
+$\widetilde\Sigma\cong\T^2$ and let $p:S^*\widetilde\Sigma\to S^*\Sigma$ be
+the induced double cover, which intertwines the two geodesic flows.  One
+should resist the temptation to claim that $\widetilde\Sigma$ inherits an
+$N$-product basis: lifting the distinguished basis spans only the even part
+of $L^2(\widetilde\Sigma)$, and nothing controls products involving odd
+eigenfunctions.  It is the \emph{dynamics}, not the basis, that lifts.  Fix
+$\widetilde z\in S^*\widetilde\Sigma$ with image $z=p(\widetilde z)$.  By
+Theorem~5.2 applied on $\Sigma$, the orbit closure $K_z$ is a torus carrying
+a minimal translation flow.  Let $\widetilde K$ be the connected component of
+$p^{-1}(K_z)$ containing $\widetilde z$.  It is compact, invariant under the
+lifted flow, and is a connected cover of $K_z$ with at most two sheets.
+A connected finite cover of a torus is a torus, with the covering map a group
+epimorphism up to translation, and the lift of a translation flow through
+such a covering is again a translation flow (lift the generating constant
+vector field).  So $\widetilde z$ lies on a compact torus carrying a
+translation flow and is therefore Poisson stable.  As $\widetilde z$ was
+arbitrary, Theorem~\ref{thm:nadirashvili} applies to the lifted metric on
+$\widetilde\Sigma\cong\T^2$ and makes it flat; hence $g$ itself is flat.
+
+Both remaining cases occur.  For a flat Klein bottle, after translating the
+affine origin the nontrivial holonomy element has translation part in
+$\tfrac12\Lambda/\Lambda\subset\tfrac14\Lambda/\Lambda$.  Corollary~9.4
+therefore gives $\nu_\R=2\abs H=4$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{thm:surfaces}]
+Theorem~8.3 makes $g$ flat.  The classification of closed flat surfaces leaves
+exactly the torus and the Klein bottle.
+\end{proof}
+
+\begin{checkpoint}
+For every surface of negative Euler characteristic, and for the torus and the
+Klein bottle, dimension two is settled twice over, by genuinely different
+arguments sharing only notes 1--5.  That is strong evidence that the general
+machinery of notes 6--8 is not proving something false.  The evidence is not
+total: for non-round metrics on $S^2$ and $\R P^2$ the only complete proof is
+the general one, and the two branch arguments sketched here (\S\ref{sec:periodic}
+and the caution opening \S\ref{sec:classification}) are what an
+independent verification would still have to supply.
+\end{checkpoint}
+
+\begin{remark}[On $S^2$ specifically]
+The entropy and Poisson-stability mechanisms cannot exclude $S^2$: Zoll
+metrics are perfectly compatible with strong recurrence.  So the exclusion of
+$S^2$ has to be spectral.  For the \emph{round} metric it is, cheaply:
+Theorem~10.1, via frequency growth of spherical harmonics along great
+circles.  For a general metric on $S^2$ --- a Zoll metric being the serious
+case --- the only complete argument in this project is the general one of
+notes 6--8, where the descent theorem is exactly the step a Zoll geometry
+fails (note~7, \S1).  Completing the counting argument of
+\S\ref{sec:periodic} would give the missing independent, intrinsically
+two-dimensional exclusion, and seems to us the most interesting open point in
+this note.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Manning} A.~Manning, \emph{Topological entropy for geodesic flows},
+Ann. of Math. (2) \textbf{110} (1979), 567--573.
+\bibitem{Nadirashvili} N.~S.~Nadirashvili, \emph{Conditions of stability in the
+sense of Poisson of a geodesic flow on a torus}, Mat. Zametki \textbf{44}
+(1988), 147--149.
+\bibitem{Wadsley} A.~W.~Wadsley, \emph{Geodesic foliations by circles},
+J. Differential Geom. \textbf{10} (1975), 541--549.
+\end{thebibliography}
+
+\end{document}

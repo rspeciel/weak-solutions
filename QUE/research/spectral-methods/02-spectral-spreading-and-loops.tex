@@ -1,0 +1,1023 @@
+\documentclass[11pt]{article}
+\input{../../support/research_preamble.tex}
+\theoremstyle{definition}
+\newtheorem{target}[theorem]{Unproved target}
+\theoremstyle{remark}
+
+\hypersetup{pdftitle={Spectral criteria, spreading, and multiplication loops},pdfauthor={}}
+\setcounter{tocdepth}{2}
+\title{Spectral criteria, spreading, and multiplication loops\\[0.6em]\large Triple products and quantum unique ergodicity}
+\author{}
+\date{28 October 2026}
+\begin{document}
+\nocite{DJ2018,DJN2022,GSnotes,Zelditch2005,Reznikov2004,Zelditch2004,Zworski}
+\maketitle
+\researchnotice
+\tableofcontents
+\clearpage
+\section{Scope and conventions}
+\label{spec:scope}
+
+\status{Research record. The identities and reductions below are proved from the stated inputs; the final decay targets remain unproved.}
+
+Let $M$ be a closed connected Riemannian manifold, and specialize to a
+closed surface of curvature $-1$ whenever hyperbolic dynamics is used. Put
+$P=\sqrt\Delta$, where $\Delta=-\operatorname{div}\nabla$, and choose an
+orthonormal eigenbasis $P\phi_j=\mu_j\phi_j$. Inner products are linear in
+the first argument. Thus
+\[
+ c_{ijk}=\int_M\phi_i\phi_j\overline{\phi_k}\,dV,
+ \qquad \langle M_{\phi_i}\phi_j,\phi_k\rangle=c_{ijk}.
+\]
+For a real basis the tensor is fully symmetric. Write $G_t$ for geodesic
+flow on $S^*M$, $\pi:S^*M\to M$ for projection, and $L$ for normalized
+Liouville measure. An exact frequency eigenspace is
+$\mathcal E_r=\ker(P-r)$, with orthogonal projector $\Pi_r$.
+
+The distinction between a chosen eigenbasis and all unit vectors of
+$\mathcal E_r$ is essential. Statements called intrinsic QUE here concern
+every normalized exact eigenfunction, including arbitrary vectors in a
+multiple eigenspace. Spectral sums over output frequencies use whole
+eigenspace projectors whenever basis independence matters.
+
+For the later nonlinear route, see
+\href{run:19-exact-spectral-amplification.tex}{Note~19,
+\emph{Exact spectral amplification and long-time averaging}}. It gives
+strip-amplifier inequalities, whole-eigenspace trace targets, and a
+stronger all-time averaging theorem, together with countermodels to
+exact-return shortcuts. The required geometric trace estimate remains
+unproved.
+
+\section{One short endpoint time contains all phase observables}
+\label{spec:endpoints}
+
+Fix $0<t_0<\operatorname{inj}(M)$ and define
+\begin{align}
+ T_{ab}&=M_{\overline{\phi_a}}e^{it_0P}M_{\phi_b}e^{-it_0P},
+ \label{spec:Tab}\\
+ s_{ab}(z)&=\overline{\phi_a(\pi z)}\,
+                 \phi_b(\pi G_{t_0}z).
+ \label{spec:sab}
+\end{align}
+Egorov's theorem gives $T_{ab}\in\Psi^0(M)$ with principal symbol
+$s_{ab}$. Expanding the middle multiplication gives the exact matrix
+formula
+\begin{equation}
+ \langle T_{ab}\phi_k,\phi_m\rangle
+ =\sum_\ell e^{it_0(\mu_\ell-\mu_k)}
+          c_{bk\ell}\overline{c_{am\ell}}.
+ \label{spec:endpoint-tensor}
+\end{equation}
+The series is the matrix coefficient of a bounded operator and also
+converges by Cauchy--Schwarz. Thus scalar multiplication data, supplemented
+by the eigenvalues, already encode a family of genuinely directional
+observables.
+
+\begin{proposition}[Endpoint completeness]
+\label{spec:endpoint-completeness}
+The linear span of the functions $s_{ab}$ is dense in $C(S^*M)$ in the
+uniform topology, and is dense in $C^k(S^*M)$ for each fixed finite $k$.
+\end{proposition}
+
+\begin{proof}
+The endpoint map
+\[
+ \iota_{t_0}:S^*M\longrightarrow M\times M,
+ \qquad z\longmapsto(\pi z,\pi G_{t_0}z)
+\]
+is a smooth embedding: the two endpoints recover the initial unit vector
+by the inverse exponential map, since their distance is $t_0$ and
+$t_0<\operatorname{inj}(M)$. A smooth function on the image extends
+smoothly to $M\times M$. Its double eigenfunction expansion can be
+approximated in any prescribed $C^k$ norm by finite sums of products
+$\overline{\phi_a(x)}\phi_b(y)$. Restriction gives the assertion; smooth
+approximation also yields uniform density for continuous functions.
+\end{proof}
+
+\begin{proposition}[A scalar-tensor criterion for full QUE]
+\label{spec:endpoint-QUE}
+Intrinsic QUE is equivalent to
+\begin{equation}
+ \bigl\|\Pi_r T_{ab}\Pi_r-L(s_{ab})\Pi_r\bigr\|\longrightarrow0
+ \quad (r\to\infty)
+ \label{spec:operator-criterion}
+\end{equation}
+for every fixed pair $a,b$.
+\end{proposition}
+
+\begin{proof}
+Under intrinsic QUE, every normalized vector in a high eigenspace has
+the correct expectation against $T_{ab}$. Otherwise a sequence of vectors
+witnessing a failure has a defect measure contradicting QUE. Numerical
+radius controls operator norm, so this gives the full compression norm,
+even though $T_{ab}$ need not be selfadjoint. Conversely,
+\eqref{spec:operator-criterion} identifies every defect measure with $L$
+on the dense family of Proposition~\ref{spec:endpoint-completeness}.
+Continuity of integration identifies the measures on all continuous
+symbols.
+\end{proof}
+
+The full compression is necessary if one wants a basis-independent
+statement. Diagonal entries in one chosen basis do not control arbitrary
+superpositions in a degenerate eigenspace.
+
+\subsection{Explicit hyperbolic centering}
+
+On a surface of curvature $-1$, the fibre average of an eigenfunction
+along a geodesic circle is a scalar multiple of that eigenfunction:
+\[
+ \frac1{2\pi}\int_0^{2\pi}
+ \phi_b(\exp_x(t v_\theta))\,d\theta=s_b(t)\phi_b(x),
+\]
+where
+\begin{equation}
+ s_b''(t)+\coth(t)s_b'(t)+E_b s_b(t)=0,
+ \qquad s_b(0)=1,\quad s_b'(0)=0,
+ \qquad E_b=\mu_b^2.
+ \label{spec:spherical-ode}
+\end{equation}
+Consequently,
+\begin{equation}
+ L(s_{ab})=\frac{\delta_{ab}}{V}s_b(t_0).
+ \label{spec:spherical-center}
+\end{equation}
+Thus both the observable matrix and its proposed limiting value are
+expressible using the scalar tensor and the spectrum. This removes any
+need to supply a separate tensor of direction-dependent test functions
+for the logical formulation of QUE.
+
+\subsection{A uniform domination criterion}
+
+Let $T_H$ be a finite linear combination of the $T_{ab}$, with principal
+symbol $s_H$.
+
+\begin{proposition}[Domination implies QUE]
+\label{spec:domination}
+Assume geodesic flow is ergodic for $L$. If there is one constant $C$ such
+that, for every finite combination $H$,
+\begin{equation}
+ \limsup_{r\to\infty}\sup_{\substack{u\in\mathcal E_r\\\|u\|_2=1}}
+ |\langle T_Hu,u\rangle|\le C\|s_H\|_{L^2(L)},
+ \label{spec:domination-estimate}
+\end{equation}
+then intrinsic QUE holds.
+\end{proposition}
+
+\begin{proof}
+For any quantum limit $\mu$, the functional $s_H\mapsto\mu(s_H)$ is
+bounded on a dense subspace of $L^2(L)$ by the same constant $C$.
+It extends to $L^2(L)$, so $d\mu=g\,dL$ for some $g\in L^2(L)$.
+Invariance makes $g$ invariant, and ergodicity makes it constant.
+Normalization gives $g=1$.
+\end{proof}
+
+\status{Conditional route. No estimate of the form
+\eqref{spec:domination-estimate}, with one constant for all tests, was
+proved. Allowing a separate constant for every test would make the
+criterion ineffective.}
+
+\section{Spectral-gap measures and analytic tails}
+\label{spec:gap-measures}
+
+For a fixed $A\in\Psi^0(M)$ and $u\in\mathcal E_r$, $\|u\|_2=1$,
+define the positive finite measure
+\begin{equation}
+ \nu_{A,u}=\sum_{\omega\in\operatorname{Spec}P}
+       \|\Pi_\omega Au\|_2^2\,\delta_{\omega-r}.
+ \label{spec:gap-measure}
+\end{equation}
+For a multiplier $A=M_f$, write $\nu_{f,u}=\nu_{M_f,u}$.
+Its total mass is $\|Au\|_2^2$, rather than necessarily one. Its Fourier
+transform is the exact quantum correlation
+\begin{equation}
+ \widehat\nu_{A,u}(t)
+ =\langle e^{it(P-r)}Au,Au\rangle
+ =\langle A^*e^{itP}Ae^{-itP}u,u\rangle.
+ \label{spec:gap-Fourier}
+\end{equation}
+For $f=\phi_a$ and a basis input $u=\phi_j$, this measure groups the
+numbers $|c_{aj\ell}|^2$ by their output frequency. The projection
+formulation preserves invariance under changes of basis within every
+output eigenspace. In particular,
+\[
+ \nu_{A,u}(\{0\})=\|\Pi_r Au\|_2^2
+ \ge |\langle Au,u\rangle|^2.
+\]
+The atom includes transitions to the whole input eigenspace, not only the
+displayed diagonal coefficient. Related spectral localization and off-diagonal
+questions occur in \cite[Section~8]{Reznikov2004} and
+\cite{Zelditch2004}; the correspondence and criteria below are given
+with their arguments.
+
+\begin{proposition}[Fixed-time quantum--classical correspondence]
+\label{spec:quantum-classical}
+Let $a$ be the principal symbol of $A$ restricted to $S^*M$. If $u_j$
+has semiclassical measure $\mu$, then
+\begin{equation}
+ \nu_{A,u_j}\rightharpoonup\nu_{a,\mu},\qquad
+ \widehat\nu_{a,\mu}(t)
+ =\int_{S^*M}(a\circ G_t)\overline a\,d\mu.
+ \label{spec:general-gap-law}
+\end{equation}
+The limiting measure is the Koopman spectral measure of $a$ on
+$L^2(\mu)$, with total mass $\|a\|_{L^2(\mu)}^2$.
+\end{proposition}
+\begin{proof}
+The spectral theorem and exact eigenvalue equation give
+\begin{equation}
+ \int_\R\tau^2\,d\nu_{A,u}(\tau)
+ =\|(P-r)Au\|_2^2=\|[P,A]u\|_2^2\le\|[P,A]\|^2.
+ \label{spec:second-moment}
+\end{equation}
+The commutator has order zero, so this gives uniform tightness.
+For every fixed $t$, Egorov \cite{Zworski} and \eqref{spec:gap-Fourier} identify the
+limiting Fourier transform with \eqref{spec:general-gap-law}.
+The same statement at $t=0$, or the argument applied to $A^*A$, gives
+convergence of total masses. Tightness and uniqueness of Fourier
+transforms of finite measures identify every subsequential limit.
+No long-time Egorov estimate is used.
+\end{proof}
+
+If $\mathcal I_\mu$ is the flow-invariant sigma-algebra, the spectral
+and mean ergodic theorems give
+\begin{equation}
+ \nu_{a,\mu}(\{0\})
+ =\|\mathbb E_\mu(a\mid\mathcal I_\mu)\|_{L^2(\mu)}^2.
+ \label{spec:zero-atom}
+\end{equation}
+For ergodic $\mu$ this equals $|\mu(a)|^2$; for a nonergodic measure it
+can be larger. Every finite-energy measure in \eqref{spec:gap-measure}
+is discrete, whereas its classical weak limit can have an absolutely
+continuous part.
+
+\status{External input. We use the analytic-multiplier norm in the cited draft.}
+For a real analytic metric and a normalized eigenfunction $f$ of frequency
+$\mu_f$, the manuscript \cite{GSnotes} proves, for small fixed
+$\epsilon>0$,
+\begin{equation}
+ \|e^{\epsilon P}M_f e^{-\epsilon P}\|_{L^2\to L^2}
+ \le C(1+\mu_f)^A e^{\epsilon\mu_f}.
+ \label{spec:analytic-multiplier}
+\end{equation}
+For this fixed eigenfunction multiplier $f$ on an analytic metric, the
+conjugations of both signs are bounded, the second being obtained by
+adjoints and complex conjugation. Hence
+\begin{equation}
+ \int e^{2\epsilon|\tau|}\,d\nu_{f,u}(\tau)\le C_f,
+ \label{spec:exponential-moment}
+\end{equation}
+uniformly over exact normalized inputs $u$. More generally, the analytic
+conjugation argument for a fixed analytic base observable $f$
+\cite[public preprint, Section~4.1]{GSnotes} gives bounded operators
+$B_{\pm\tau}=e^{\pm\tau P}M_fe^{\mp\tau P}$ for small $\tau>0$.
+Then
+\[
+ \int e^{2\tau|\omega|}\,d\nu_{f,u}(\omega)
+ \le\|B_\tau\|^2+\|B_{-\tau}\|^2,
+\]
+because $e^{\pm\tau(P-r)}fu=B_{\pm\tau}u$ and
+$e^{2\tau|s|}\le e^{2\tau s}+e^{-2\tau s}$.
+The exponential assertion
+uses the analytic-multiplier hypothesis just stated. For a general
+smooth multiplier $f$, the estimates used instead are the polynomial
+tails
+\begin{equation}
+ \sum_{|\omega-r|>R}\|\Pi_\omega(fu)\|_2^2
+ \le C_{f,N}R^{-2N}.
+ \label{spec:smooth-tail}
+\end{equation}
+Indeed,
+$(P-r)^N(fu)=\operatorname{ad}_P^N(M_f)u$, and the iterated commutator is
+an order-zero operator.
+
+These estimates concern large gaps. The diagonal coefficient has zero
+gap, and the triangle defect
+\[
+ \max\{0,\mu_a-\mu_j-\mu_k,
+             \mu_j-\mu_a-\mu_k,\mu_k-\mu_a-\mu_j\}
+\]
+also vanishes when $k=j$ and $j$ is sufficiently large. Substitution
+into a forbidden-region bound therefore gives no diagonal decay.
+An entrywise triple-product estimate must not be summed over growing
+spectral multiplicities without an operator bound such as
+\eqref{spec:analytic-multiplier}.
+
+\begin{proposition}[Classical exponential moments]
+\label{spec:classical-exponential}
+Assume the metric is real analytic. For every real analytic $f$ on
+$S^*M$, there are $\tau,C>0$ such that
+\[
+ \int_\R e^{2\tau|\omega|}\,d\nu_{f,\mu}(\omega)\le C
+\]
+for every geodesic-invariant probability $\mu$.
+\end{proposition}
+\begin{proof}
+Analyticity on the compact analytic manifold gives constants $C_0,R>0$
+with $\|X^nf\|_\infty\le C_0 n!R^{-n}$ for every $n$.
+The spectral theorem implies
+\[
+ \int\omega^{2n}\,d\nu_{f,\mu}
+ =\|X^nf\|_{L^2(\mu)}^2\le C_0^2(n!)^2R^{-2n}.
+\]
+Expand $\cosh(2\tau\omega)$ in a positive series and use
+$(n!)^2/(2n)!\asymp\sqrt{n+1}\,4^{-n}$. The series converges uniformly
+in $\mu$ for $\tau<R$. Finally,
+$e^{2\tau|\omega|}\le2\cosh(2\tau\omega)$.
+\end{proof}
+The analytic-metric hypothesis is used in the factorial bounds for
+$X^nf$. Under merely smooth metric hypotheses, the corresponding
+exponential estimate remains unproved here.
+Thus exponential tails hold classically even for periodic-orbit
+measures and Liouville-plus-orbit mixtures. Neither these tails nor
+finite-window spreading excludes an atom at zero. The central criteria
+below isolate that remaining issue.
+
+\subsection{The gap statistics that QUE would impose}
+
+\begin{proposition}[Liouville spectral measure under QUE]
+\label{spec:QUE-gap-law}
+If a sequence $u_j$ has Liouville quantum limit, then $\nu_{f,u_j}$
+converges weakly to the Koopman spectral measure $\nu_{f,L}$ defined by
+\begin{equation}
+ \int e^{it\tau}\,d\nu_{f,L}(\tau)
+ =\int_{S^*M}\overline{f(\pi z)}f(\pi G_tz)\,dL(z).
+ \label{spec:classical-gap-law}
+\end{equation}
+For a normalized nonconstant scalar eigenfunction $f=\phi_a$ on a
+hyperbolic surface, this Fourier transform is $s_a(t)/V$, where
+$s_a$ is the even extension of the solution of
+\eqref{spec:spherical-ode}. In particular the limiting gap measure is
+absolutely continuous, with continuous density
+\[
+ \frac1{2\pi V}\int_{\R}e^{-it\tau}s_a(t)\,dt.
+\]
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{spec:quantum-classical} with $\mu=L$.
+The radial averaging formula gives $s_a(t)/V$. The two characteristic exponents of the radial equation at
+infinity are $-1/2\pm\sqrt{1/4-E_a}$. Since $E_a>0$, both have strictly
+negative real part; at the repeated root there is an additional
+polynomial factor. Thus $s_a\in L^1(\R)$, which gives the density.
+\end{proof}
+
+More generally, weak mixing makes the limiting measure for any centered
+fixed smooth $f$ nonatomic. Weak convergence to a nonatomic finite
+measure, together with tightness, implies
+\[
+ \sup_{\omega\in\operatorname{Spec}P}
+       \|\Pi_\omega(fu_j)\|_2^2\longrightarrow0.
+\]
+Indeed a sequence of atoms of mass at least $\epsilon$ would have
+bounded locations after discarding a uniformly small tail, and a
+convergent subsequence of their locations would create an atom in the
+weak limit. This statement has no quantitative rate. For a noncentered
+$f$, the classical measure also contains the atom
+$|V^{-1}\int_M f\,dV|^2\delta_0$.
+
+This gives a direct description of what QUE requires of the squared
+triple coefficients at bounded frequency gaps. It is strictly more
+specific than the finite-window spreading theorem below. Conversely,
+for every nonconstant scalar eigenfunction, convergence of its gap
+measure to the above nonatomic law forces the corresponding diagonal
+triple coefficient to vanish. The scalar-to-phase rigidity result in
+the companion document then upgrades those scalar diagonal conclusions
+to full QUE. This converse uses positivity of the gap measure and the
+separate rigidity argument, not an inference from a signed Fourier
+transform alone.
+
+\subsection{Matrix-valued gap laws and polarization}
+
+For a finite family of scalar eigenfunctions define the complex measures
+\begin{equation}
+ \nu_{ab,u}=\sum_{\omega\in\operatorname{Spec}P}
+ \langle\Pi_\omega(\phi_bu),\Pi_\omega(\phi_au)\rangle
+ \,\delta_{\omega-r}.
+ \label{spec:matrix-gap}
+\end{equation}
+The matrix $(\nu_{ab,u})_{a,b}$ is a positive matrix-valued measure:
+for any fixed vector $z=(z_b)$ and $f_z=\sum_bz_b\phi_b$,
+\[
+ z^*(\nu_{ab,u})z=\nu_{f_z,u}.
+\]
+In particular its diagonal consists of the positive gap measures
+already considered. Its entries are basis-independent sums of the
+signed products $c_{bu\ell}\overline{c_{au\ell}}$ within each output
+eigenspace. Cauchy--Schwarz bounds their total variations and their tails
+by the corresponding diagonal masses.
+
+The exact Fourier identity is
+\begin{equation}
+ \int e^{it\tau}\,d\nu_{ab,u}(\tau)
+ =\langle M_{\overline{\phi_a}}e^{itP}
+          M_{\phi_b}e^{-itP}u,u\rangle.
+ \label{spec:matrix-gap-Fourier}
+\end{equation}
+Under QUE its limit on a hyperbolic surface is
+\[
+ \int_{S^*M}\overline{\phi_a(\pi z)}
+       \phi_b(\pi G_tz)\,dL(z)
+ =\frac{\delta_{ab}}V s_b(t).
+\]
+Thus QUE predicts a diagonal matrix of classical spherical spectral
+measures, not merely the total size of individual rows. Complex
+polarization recovers every entry from the positive laws for linear
+combinations of the multipliers. With the inner-product convention used
+here, the explicit measure identity is
+\begin{align*}
+ 4\nu_{ab,u}
+ ={}&\nu_{\phi_b+\phi_a,u}-\nu_{\phi_b-\phi_a,u}\\
+ &+i\nu_{\phi_b+i\phi_a,u}-i\nu_{\phi_b-i\phi_a,u}.
+\end{align*}
+
+Conversely, convergence of all these matrix-valued laws to their
+Liouville values implies the endpoint criterion at the one fixed short
+time $t_0$. Endpoint completeness then recovers the entire phase-space
+measure. This converse works before using the special scalar-to-phase
+rigidity of hyperbolic surfaces; on a general closed manifold the
+Liouville cross-correlations replace the displayed spherical formula.
+Intrinsic QUE requires these conclusions for every sequence of unit
+vectors in exact eigenspaces, not only for the vectors of one chosen
+basis. The matrix-valued formulation records precisely which signed
+triple-product information is retained when directional observables are
+reconstructed from scalar multiplication data.
+
+\section{QUE is equivalent to absence of central gap concentration}
+Throughout this section and the resolvent formulation below, assume that
+geodesic flow is ergodic for $L$, as on the hyperbolic surface.
+For $A\in\Psi^0(M)$ with $L(a)=0$, define
+\[
+ \mathcal C_A(\varepsilon)=
+ \limsup_{r\to\infty}
+ \sup_{\substack{u\in \mathcal E_r\\\|u\|=1}}
+ \|\mathbf1_{[r-\varepsilon,r+\varepsilon]}(P)Au\|_2^2.
+\]
+\begin{proposition}[Central-window criterion]\label{spec:central-criterion}
+QUE is equivalent to
+\begin{equation}\label{spec:central}
+ \lim_{\varepsilon\downarrow0}\mathcal C_A(\varepsilon)=0
+ \quad\hbox{for every }A\in\Psi^0(M)\hbox{ with }L(a)=0.
+\end{equation}
+It suffices to impose this condition on selfadjoint centered operators;
+then decompose an arbitrary operator into its real and imaginary parts.
+\end{proposition}
+\begin{proof}
+The exact eigenvector $u$ belongs to every displayed window, so
+\[
+ |\langle Au,u\rangle|^2
+ \le \|\mathbf1_{[r-\varepsilon,r+\varepsilon]}(P)Au\|^2.
+\]
+Hence \eqref{spec:central} implies intrinsic QUE, after subtracting
+$L(a)\Id$.
+
+Conversely, if \eqref{spec:central} fails, choose shrinking windows
+carrying mass at least $c>0$ along exact unit eigenvectors $u_j$ with
+$r_j\to\infty$. Under QUE, Proposition~\ref{spec:quantum-classical}
+gives $\nu_{A,u_j}\rightharpoonup\nu_{a,L}$. For every fixed
+$\delta>0$, the closed-set inequality gives
+\[
+ c\le\limsup_j\nu_{A,u_j}([-\delta,\delta])
+ \le\nu_{a,L}([-\delta,\delta]).
+\]
+Let $\delta\downarrow0$. By \eqref{spec:zero-atom}, ergodicity and
+$L(a)=0$ make the last limit zero, a contradiction.
+\end{proof}
+
+\begin{remark}[Order of limits]
+The window width tends to zero \emph{after} the high-energy limit.
+The input is an exact eigenvector. Neither the theorem nor its proof asserts
+that the two-sided operator norm
+$\|\mathbf1_I(P)A\mathbf1_I(P)\|$ tends to zero for a logarithmic window $I$.
+Scarred logarithmic quasimodes obstruct that stronger assertion
+as detailed in Note~05, \emph{Dynamical obstructions}.
+\end{remark}
+
+
+\begin{remark}[Scope of the scalar-to-phase reduction]
+Note~06 proves that a geodesic-invariant probability with uniform base
+projection is Liouville on a closed oriented surface whose geodesic flow
+is Liouville ergodic. Its detailed Herglotz--Cayley proof includes the
+fixed-mode regularity, formal transport, and invariant \(L^2\) boundary
+arguments. The endpoint and central-window criteria above have independent
+phase-space proofs. Base-only reductions below explicitly use the
+rigidity theorem of Note~06.
+\end{remark}
+
+\subsection{A nonergodic zero-frequency obstruction}
+For a nonergodic limit, \eqref{spec:zero-atom} can exceed $|\mu(a)|^2$.
+The excess may be carried by quantum gaps tending to zero but larger
+than $1/\log(1/h)$. For example,
+\[
+ \delta_{\omega_h},\qquad
+ \omega_h=(\log(1/h))^{-1/2},
+\]
+converges weakly to $\delta_0$, whereas averaging its phase over
+$R_h\asymp\log(1/h)$ makes it tend to zero. Weak convergence therefore
+does not determine which part of a limiting zero atom survives
+logarithmic averaging. This is the obstruction to extracting a single
+ergodic component while retaining suitably sharp spectral localization.
+For an ergodic limit, the zero atom is only $|\mu(a)|^2$, already
+accounted for by the diagonal coefficient; the exact long-time
+averaging lemma in Note~05 is consistent with this distinction.
+
+\section{A positive resolvent formulation and an unproved target}
+\label{spec:resolvent}
+
+For use in the resolvent formulation, set
+\[
+ Q_A(\varepsilon,R)=
+ \sup_{\substack{r\ge R,\;u\in\mathcal E_r\\\|u\|_2=1}}
+       \nu_{A,u}([-\varepsilon,\varepsilon]).
+\]
+Its limit as $R\to\infty$ exists by monotonicity and equals the
+high-frequency limit superior used in the central-window criterion.
+Write $A_t=e^{itP}Ae^{-itP}$.
+
+For $\eta>0$ define
+\begin{align}
+ \mathcal R_A(\eta,u)
+ &:=\eta\,\Ima
+   \inner{(P-r-i\eta)^{-1}Au}{Au}\notag\\
+ &=\int_\R\frac{\eta^2}{\xi^2+\eta^2}
+                              \dd\nu_{A,u}(\xi)\geq0.
+ \label{spec:positive-resolvent}
+\end{align}
+The sign is positive because the resolvent is evaluated at
+$r+i\eta$, that is, its denominator is $P-r-i\eta$.
+Let
+\[
+ \mathcal R_A(\eta,R)=
+ \sup_{\substack{r\geq R,\;Pu=ru\\ \norm{u}_2=1}}
+ \mathcal R_A(\eta,u).
+\]
+Positivity gives, for all $\varepsilon,\eta>0$,
+\begin{equation}\label{spec:window-resolvent}
+ Q_A(\eta,R)\leq2\mathcal R_A(\eta,R),\qquad
+ \mathcal R_A(\eta,R)
+ \leq Q_A(\varepsilon,R)
+                +\frac{\eta^2}{\varepsilon^2}\norm{A}^2.
+\end{equation}
+The first inequality uses the lower bound $1/2$ for the kernel on
+$[-\eta,\eta]$; the second splits the integral at
+$[-\varepsilon,\varepsilon]$.
+
+\begin{corollary}[Equivalent resolvent criterion]\label{spec:resolvent-criterion-thm}
+QUE holds if and only if, for every fixed centered $A\in\Psi^0(M)$,
+\begin{equation}\label{spec:resolvent-criterion}
+ \lim_{\eta\downarrow0}\ \lim_{R\to\infty}
+                       \mathcal R_A(\eta,R)=0.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The first inequality in \eqref{spec:window-resolvent} proves one
+implication from Proposition~\ref{spec:central-criterion}. For the other, first
+take $R\to\infty$ in the second inequality, then
+$\eta\downarrow0$ with $\varepsilon$ fixed, and finally
+$\varepsilon\downarrow0$.
+\end{proof}
+
+Here is a quantitative statement sufficient to settle the problem. It
+is a target, not a theorem of this note.
+
+\begin{target}[Uniform positive-resolvent decay]\label{spec:resolvent-target}
+For every fixed centered $A\in\Psi^0(M)$, prove that there exist
+$\alpha_A>0$, $C_A<\infty$, and nonnegative errors $e_A(R,\eta)$ such
+that, for $0<\eta\leq1$,
+\begin{equation}\label{spec:resolvent-target-estimate}
+ \mathcal R_A(\eta,R)\leq C_A\eta^{\alpha_A}+e_A(R,\eta),
+ \qquad
+ \lim_{R\to\infty}e_A(R,\eta)=0
+ \quad\hbox{for each fixed }\eta>0.
+\end{equation}
+\end{target}
+
+Any modulus tending to zero may replace $C_A\eta^{\alpha_A}$; no power
+law is needed for QUE. The error condition in
+\eqref{spec:resolvent-target-estimate} is not asserted to be uniform as
+$\eta\downarrow0$. Nevertheless, the specified iterated limits suffice.
+The elementary resolvent bound gives only
+$\mathcal R_A(\eta,u)\leq\norm{A}^2$, with no decay in $\eta$.
+
+The time-domain identity
+\begin{equation}\label{spec:poisson-time}
+ \mathcal R_A(\eta,u)=\frac{\eta}{2}
+ \int_{\R}e^{-\eta|t|}\,
+          \inner{A^*A_tu}{u}\dd t
+\end{equation}
+follows from the Fourier transform of
+$\eta^2/(\xi^2+\eta^2)$. Its integral is real and nonnegative by
+\eqref{spec:positive-resolvent}, although the integrand need not be.
+Formula \eqref{spec:poisson-time} shows why the scale $1/\eta$ arises.
+Classical mixing controls the corresponding correlation integrated
+against $L$; it does not by itself replace an individual quantum
+state by $L$ in this formula. Such a replacement was justified
+above only \emph{under the assumption of QUE} in the forward direction
+of the equivalence. Using it to prove
+\eqref{spec:resolvent-target-estimate} would be circular.
+
+\subsection{Base-only targets using scalar-to-phase rigidity}
+Using the separately recorded rigidity theorem in Note~06, each of the following is equivalent to QUE on the present
+hyperbolic surface:
+\begin{enumerate}
+\item Spatial QUE for every fixed real smooth $f$ with
+$\int_Mf\,dV=0$, uniformly over unit vectors in exact eigenspaces.
+\item The central-window criterion for $A=M_f$ and every such $f$.
+\item The positive-resolvent criterion for $A=M_f$ and every such $f$.
+\end{enumerate}
+Indeed, the transition and resolvent inequalities imply spatial QUE;
+a microlocal subsequential limit then has uniform base projection, and
+the rigidity theorem identifies it with $L$. Conversely, full QUE gives
+the phase-space criteria already proved. Finite eigenfunction sums are
+uniformly dense among smooth base tests, so fixed nonconstant
+base eigenfunctions suffice. For a complex eigenvector $u=v+iw$,
+$|u|^2=v^2+w^2$ and $\|v\|_2^2+\|w\|_2^2=1$; thus real starting
+vectors suffice for the spatial assertion. This does not extend the
+evenness assumption of the individual magnetic raising recurrence to
+arbitrary complex starting vectors.
+
+\section{Uniform spreading beyond any fixed number of narrow windows}
+\label{spec:spreading}
+
+\subsection{Density-one support growth and the missing mass estimate}
+\label{spec:support-versus-mass}
+
+Fix a real $L^2(dV)$-orthonormal eigenbasis and a nonconstant test
+$\phi_m$, $m>0$. The Gram-matrix mechanism of
+\cite[public preprint, Proposition~3.2]{GSnotes}, combined with quantum ergodicity and mixing,
+gives
+\begin{equation}\label{spec:density-one-support}
+ \#\{\ell:c_{mj\ell}\ne0\}\longrightarrow\infty
+ \quad\text{as }j\to\infty\text{ along a density-one subsequence}.
+\end{equation}
+This is a deduction from that mechanism and quantum ergodicity, rather
+than a separately stated theorem of the cited paper. To see the
+obstruction to a bounded support, take a quantum-ergodic subsequence.
+Proposition~\ref{spec:quantum-classical} makes its gap measures converge
+to the Liouville spectral measure of $\phi_m\circ\pi$, which is nonatomic
+by mixing. A subsequence with at most $K$ output coefficients would
+instead have a limiting measure supported on at most $K$ frequencies,
+by tightness. Its total mass tends to $1/V>0$, a contradiction.
+The standard diagonal extraction lets one choose one density-one
+subsequence for every fixed $m$.
+
+This is the support-growth observation used in the research program.
+It gives neither a rate uniform in $m$ nor an individual product with
+infinite support. Note~06 records the related, already known mean-square
+and density-one decay of $c_{jjm}$, and distinguishes it from the
+unproved full-sequence assertion required for QUE.
+
+Even support growth for every high input would not alone force any
+specified coefficient to tend to zero. For example, the probability
+measures
+\begin{equation}\label{spec:atom-with-growing-support}
+ p_N=\frac12\delta_0+
+       \frac1{2N}\sum_{k=1}^N\delta_{1+k/N}
+\end{equation}
+have an increasing number of nonzero atoms and uniformly bounded
+exponential moments, while their mass at zero remains $1/2$.
+Their weak limit is $\frac12\delta_0$ plus half of uniform measure on
+$[1,2]$, so even a positive absolutely continuous remainder does not
+eliminate the central atom. These are models for the logical limitation
+of support and spreading information; they are not asserted to be
+realizable rows of a geometric triple-product tensor.
+
+\subsection{Uniform spreading for every exact input}
+
+The full-support theorem of Dyatlov--Jin gives full support for every
+quantum limit on a closed hyperbolic surface \cite{DJ2018}. The corresponding
+input for negatively curved surfaces is available in
+\cite{DJN2022}. Combine this with weak mixing of Liouville geodesic flow.
+
+\begin{theorem}[Uniform finite-window spreading]
+\label{spec:finite-window}
+Fix $A\in\Psi^0(M)$ whose principal symbol $a$ on $S^*M$ is
+nonconstant, and an integer $K\ge1$. There are
+$\rho,\delta,r_0>0$ such that, for every normalized $u\in\mathcal E_r$,
+$r\ge r_0$, and every choice of real centers
+$\alpha_1,\ldots,\alpha_K$,
+\begin{equation}
+ \nu_{A,u}\left(\R\setminus\bigcup_{q=1}^K
+       [\alpha_q-\rho,\alpha_q+\rho]\right)\ge\delta.
+ \label{spec:finite-window-bound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Suppose the conclusion fails. There are exact unit inputs $u_j$ with
+$r_j\to\infty$ whose gap measures put all but $1/j$ of their mass in
+$K$ windows of radius $1/j$. Pass to a semiclassical limit $\mu$;
+Proposition~\ref{spec:quantum-classical} gives
+$\nu_{A,u_j}\rightharpoonup\nu_{a,\mu}$, with uniform tightness.
+After taking a subsequence, each window center converges in the
+extended real line. Centers escaping to infinity carry no limiting
+mass. Testing against compactly supported continuous functions
+disjoint from the finite limiting centers shows that $\nu_{a,\mu}$
+is supported on at most $K$ points.
+
+Choose $K+1$ distinct fixed times $t_0,\ldots,t_K$. On a spectral
+measure with at most $K$ atoms, some nonzero exponential polynomial
+$p(\tau)=\sum_{q=0}^K z_qe^{it_q\tau}$ vanishes. The Koopman spectral
+identity then gives
+\[
+ \int\left|\sum_{q=0}^K z_q a\circ G_{t_q}\right|^2d\mu=0.
+\]
+Full support of $\mu$ and continuity make this combination vanish
+everywhere, hence in $L^2(L)$. Integrating against $L$ and subtracting
+the resulting constant relation gives the same identity for $a-L(a)$.
+Its Koopman spectral measure for $L$ is nonzero because
+$a$ is nonconstant, and nonatomic by weak mixing. But a nonzero
+exponential polynomial with distinct times has only isolated real
+zeros and cannot vanish almost everywhere for such a measure.
+This is a contradiction.
+\end{proof}
+
+The theorem is uniform in the input vector and in arbitrarily placed
+window centers. It is stronger than saying that $Au$ cannot have a fixed
+finite spectral support. Its constants may deteriorate with $K$, and it
+does not imply an inverse-participation bound of order $1/r$. A positive
+atom at zero, accompanied by a sufficiently spread remainder, is
+compatible with the conclusion for every fixed $K$.
+
+For a nonconstant analytic principal symbol, Note~13,
+\emph{One analytic observable, entropy, and spectral spreading}, proves
+the stronger conclusion that the remaining positive mass can be chosen
+independently of $K$. Its widths and energy thresholds may still depend
+on $K$; the proof uses a uniform positive absolutely continuous component
+of every classical limiting gap measure. It gives no estimate for a
+growing $K=K(r)$ and still permits the atom \eqref{spec:zero-atom}.
+
+Full support is the bridge in this proof: a smooth relation holding
+for a quantum limit must hold everywhere, where weak mixing of $L$
+excludes it. Compactness of the gap laws then makes the obstruction
+uniform in both the exact input and the window centers.
+
+\section{An exact multiplication-loop identity}
+\label{spec:loops}
+
+Choose finitely many real $f_a\in C^\infty(M)$ such that
+\[
+ \sum_{a=1}^d f_a^2=1,
+ \qquad F=(f_1,\ldots,f_d):M\longrightarrow S^{d-1}
+ \quad\text{is nonconstant}.
+\]
+For example, $(\cos(\epsilon\phi_k),\sin(\epsilon\phi_k))$ works for a
+nonconstant scalar eigenfunction $\phi_k$ and sufficiently small
+$\epsilon>0$. These functions are determined by the multiplication
+algebra, but are not generally finite eigenfunction sums. We do not
+assume that the algebraic eigenfunction span is closed under products.
+
+Fix a real eigenbasis for notation and define
+\begin{align}
+ F^a_{\ell j}&=\langle f_a\phi_j,\phi_\ell\rangle,
+ &p_{j\ell}&=\sum_a|F^a_{\ell j}|^2,
+ \label{spec:p-def}\\
+ K^{(j)}_{\ell m}&=\sum_aF^a_{\ell j}\overline{F^a_{mj}}.
+ \label{spec:K-def}
+\end{align}
+The matrix $p$ is symmetric and stochastic. For every $j$, $K^{(j)}$ is
+positive semidefinite, has trace one, and has rank at most $d$.
+
+Let $A=A^*\in\Psi^0(M)$ be fixed and centered, $L(\sigma(A))=0$, and set
+$b_j=\langle A\phi_j,\phi_j\rangle$. Choose an even nonnegative
+$w\in C_c^\infty(\R)$ with integral one, and set
+$w_T(t)=T^{-1}w(t/T)$. Our Fourier-transform convention is
+$\widehat w(s)=\int w(t)e^{its}\,dt$; evenness removes the sign ambiguity.
+Put
+\begin{align}
+ \mathcal C_j(T)&=
+ \sum_{\ell\ne m}\widehat w\bigl(T(\mu_\ell-\mu_m)\bigr)
+       K^{(j)}_{\ell m}A_{m\ell},
+ \label{spec:C-def}\\
+ \mathcal R_j(T)&=\frac12\int w_T(t)\sum_a
+ \langle[F_a(t),[F_a(t),A]]\phi_j,\phi_j\rangle\,dt,
+ \label{spec:R-def}\\
+ F_a(t)&=e^{itP}M_{f_a}e^{-itP},
+ \qquad A_{m\ell}=\langle A\phi_\ell,\phi_m\rangle.
+ \nonumber
+\end{align}
+The cross sum is interpreted as a trace pairing minus its absolutely
+convergent diagonal. This interpretation avoids any unjustified
+absolute summation of the off-diagonal terms.
+
+\begin{proposition}[Exact loop identity]
+\label{spec:loop-identity}
+For every eigenbasis vector,
+\begin{equation}
+ (1-p_{jj})b_j
+ =\sum_{\ell\ne j}p_{j\ell}b_\ell
+       +\mathcal C_j(T)+\mathcal R_j(T).
+ \label{spec:loop-exact}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The partition identity remains true after conjugation:
+$\sum_aF_a(t)^2=I$. Hence
+\[
+ A-\sum_aF_a(t)AF_a(t)
+ =\frac12\sum_a[F_a(t),[F_a(t),A]].
+\]
+Take the expectation on $\phi_j$, average in $t$, and expand
+$F_a(t)\phi_j$ in the eigenbasis. Diagonal terms are
+$\sum_\ell p_{j\ell}b_\ell$; the other terms are
+\eqref{spec:C-def}. Move $p_{jj}b_j$ to the left.
+\end{proof}
+
+For a scalar multiplication observable, the cross term is a signed
+cubic contraction of multiplication matrices. If the multipliers and
+observable are scalar eigenfunctions, those matrices are slices of the
+original triple tensor. For an endpoint observable it is a quartic
+contraction of that tensor. Under phase changes of eigenbasis vectors,
+the phases around a closed contraction cancel. The loop therefore
+retains coherent information that is lost upon replacing each entry by
+its absolute square.
+
+\subsection{The double commutator is negligible at a small logarithmic time}
+
+For fixed $t$, the double commutator is of order $-2$ because the
+principal symbols are scalar. Quantitative Egorov estimates bound the
+relevant symbol seminorms by $Ce^{C|t|}$. Applied to a frequency-$r$
+eigenfunction, the negative order supplies a factor $r^{-2}$, with
+controlled remainders. Consequently, for sufficiently small fixed
+$c>0$ depending on the fixed tests,
+\begin{equation}
+ \mathcal R_j(c\log\mu_j)=o(1),
+ \label{spec:Ehrenfest-error}
+\end{equation}
+uniformly over unit vectors in the relevant exact eigenspaces. This
+argument only uses a small logarithmic time. It makes no claim of a
+general beyond-Ehrenfest Egorov theorem.
+
+\subsection{Resonance localization without a spectral-dimension loss}
+
+Choose $\chi\in C_c^\infty(\R)$ equal to one on $[-1,1]$ and supported
+in $[-2,2]$. Replace $\widehat w(s)$ in \eqref{spec:C-def} by
+$\chi(s/B)\widehat w(s)$. For every $N$ the resulting error is
+\begin{equation}
+ O_N(B^{-N})\|A\|,
+ \label{spec:Schur-tail}
+\end{equation}
+uniformly in the spectral dimension, $j$, and $T$.
+
+Indeed, the inverse Fourier transform of
+$(1-\chi(s/B))\widehat w(s)$ has $L^1$ norm $O_N(B^{-N})$.
+The associated Schur multiplier is an average of the conjugations
+$A\mapsto e^{itTP}Ae^{-itTP}$, so its operator norm is bounded by that
+$L^1$ norm. Pair with the positive trace-one matrix $K^{(j)}$.
+This is why estimating the off-diagonal sum by the sum of absolute
+values is inappropriate: that replacement can introduce a dimension
+factor and discards the available operator structure.
+
+For $T=c\log r$, only gaps
+$|\mu_\ell-\mu_m|\le2B/(c\log r)$ remain after truncation.
+For fixed $B$, the discarded error is small uniformly, but is not
+automatically $o_r(1)$. The legitimate order of limits is first
+$r\to\infty$, then $B\to\infty$.
+
+\section{Known ingredients for the loop estimate}
+\label{spec:loop-inputs}
+
+\subsection{A uniform amount of nonself return}
+
+The identity
+\begin{equation}
+ 1-p_{jj}
+ =\frac12\iint|F(x)-F(y)|^2
+       |\phi_j(x)|^2|\phi_j(y)|^2\,dV_xdV_y
+ \label{spec:variance-partition}
+\end{equation}
+and full support show that
+\begin{equation}
+ 1-p_{jj}\ge\kappa>0
+ \label{spec:nonself}
+\end{equation}
+for all sufficiently high normalized exact eigenfunctions. Otherwise a
+quantum-limit subsequence would have a spatial marginal supported on a
+single level set of the nonconstant map $F$. This contradicts full
+support. Compactness gives a uniform $\kappa$.
+
+\subsection{Tails and local quantum variance}
+
+The commutator argument of \eqref{spec:smooth-tail} gives
+\begin{equation}
+ \sum_{|\mu_\ell-r|>R}p_{j\ell}\le C_NR^{-2N}.
+ \label{spec:p-tail}
+\end{equation}
+For fixed $R$ and a fixed centered $A$, local-window quantum ergodicity
+gives
+\begin{equation}
+ V_A(r,R):=\sum_{|\mu_\ell-r|\le R}|b_\ell|^2=o_R(r).
+ \label{spec:local-variance}
+\end{equation}
+The standard trace proof is basis-uniform: bound the squared diagonal
+entries by the trace of the square of a time-averaged observable,
+apply the local Weyl law in a fixed window, and then let the averaging
+time tend to infinity. The unit-window formulation is discussed in
+\cite{Zelditch2005}. Fixed-window counting on the hyperbolic surface is
+$O_R(r)$.
+
+Define the off-diagonal inverse participation quantity
+\begin{equation}
+ D_j(R)=\sum_{\substack{\ell\ne j\\|\mu_\ell-r|\le R}}p_{j\ell}^2,
+ \qquad r=\mu_j.
+ \label{spec:D-def}
+\end{equation}
+For $R$ sufficiently large and fixed, \eqref{spec:nonself} and
+\eqref{spec:p-tail} imply that the mass in this sum before squaring is
+bounded below. Cauchy--Schwarz and the counting bound therefore give
+$D_j(R)\gtrsim_R r^{-1}$. This lower bound identifies the natural scale;
+it supplies no upper bound of the same order.
+
+\section{The concentration--coherence dichotomy}
+\label{spec:dichotomy}
+
+Splitting the diagonal sum in \eqref{spec:loop-exact} into a fixed
+frequency window and its complement, then applying Cauchy--Schwarz in
+the window, gives
+\begin{equation}
+ \kappa|b_j|
+ \le\sqrt{D_j(R)V_A(r,R)}
+ +|\mathcal C_j(c\log r)|+o(1)
+ +C_N\|A\|R^{-2N}.
+ \label{spec:master-loop}
+\end{equation}
+
+\begin{corollary}[Necessary mechanism for an exceptional sequence]
+\label{spec:exceptional}
+Suppose $|b_j|\ge\epsilon>0$ on a sequence with $r\to\infty$.
+Choose $R$ large enough that the final tail in
+\eqref{spec:master-loop} is smaller than a prescribed fraction of
+$\kappa\epsilon$. Along any subsequence where
+$\mathcal C_j(c\log r)$ is sufficiently small, one must have
+$rD_j(R)\to\infty$. Otherwise a nonvanishing resonant coherent term
+persists along a subsequence.
+\end{corollary}
+
+This is a precise division of the difficulty into two mechanisms.
+The first is concentration of multiplication coefficients on an
+exceptionally small collection of nearby eigenstates. The second is
+coherence among near-resonant signed loops. Full support and ordinary
+quantum ergodicity do not eliminate either mechanism.
+
+\begin{proposition}[A sufficient pair of estimates]
+\label{spec:loop-sufficient}
+Suppose for each fixed centered test $A$, with uniformity over all
+unit vectors and basis choices in exact eigenspaces, that
+\[
+ D_j(R)=O_R(r^{-1})\quad\text{for every fixed sufficiently large }R,
+ \qquad \mathcal C_j(c\log r)=o(1).
+\]
+Then $\langle A\phi_j,\phi_j\rangle\to0$. It suffices more generally
+that $D_j(R)V_A(r,R)=o(1)$, followed by $R\to\infty$.
+\end{proposition}
+
+\status{Unproved targets. Neither the inverse-participation upper bound
+nor the coherent-loop decay was obtained. They must not be presented as
+consequences of quantum ergodicity, full support, or the cubic theorem.}
+
+The first proposed bound is stronger than qualitative QUE. There is no
+justification here for calling its logarithm-free form an automatic
+random-wave prediction, or an already available arithmetic estimate.
+The second term is tightly linked to the original bias by the exact
+identity; rewriting that identity is not an independent cancellation
+argument. In fact, once the negligible double commutator is accounted
+for, averaging the loop to logarithmic times does not by itself make
+its value small.
+
+Exact degeneracies are included among the resonances: terms with
+$\ell\ne m$ but $\mu_\ell=\mu_m$ remain. Discarding them would silently
+assume simple spectrum and would invalidate an intrinsic QUE argument.
+
+\section{What this line contributes to the larger program}
+
+The endpoint criterion shows that scalar multiplication and propagation
+encode all directional observables. The spreading theorem proves a
+uniform obstruction to finite spectral concentration. The loop identity
+then retains the signs and phases needed to distinguish true quantum
+coherence from a model involving only independent squared
+coefficients. These are complementary facts, not interchangeable
+estimates.
+
+The later scalar-to-phase rigidity argument in this collection reduces
+the final QUE target to fixed scalar diagonal coefficients. It does not
+invalidate the endpoint or loop constructions: endpoints still give an
+explicit scalar-tensor representation of general phase tests, and the
+loop identity remains a possible route to bounding the scalar
+diagonal. What changes is the logical burden: one no longer needs a
+separate decay theorem for every angular component once scalar
+equidistribution is established.
+
+The unresolved step is a quantitative inequality that uses the actual
+multiplication algebra, its positivity, and its compatibility across
+several rows to rule out both mechanisms in
+Corollary~\ref{spec:exceptional}. The preceding statements do not supply
+that inequality. They specify the information it must preserve and
+the scales on which it must act.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

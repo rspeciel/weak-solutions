@@ -1,0 +1,409 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Minimal Filling Conjecture: Normalization, Variation, and Surgery},
+  pdfauthor={},
+  pdfsubject={Exact normalization and cut-and-cap tools for the filling area conjecture},
+  pdfkeywords={minimal filling, boundary distance, cut and cap, conformal variation}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Length}{\operatorname{Length}}
+\newcommand{\dd}{\,d}
+
+\title{Gromov's Filling Area Conjecture for the Circle:\\
+Normalization, Variation, and Surgery}
+\author{}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note collects the exact geometric reductions used throughout the
+minimal-filling project.  Boundary-distance domination and exact boundary
+normalization have the same sharp area infimum; seams can be smoothed from
+above; and cutting a nonseparating curve and adding two hemispherical caps
+lowers genus at area cost \(\ell^2/\pi\).  We also record the convexity of a
+fixed conformal antipodal branch, the failure of convexity when the antipodal
+assignment moves with the metric, complete cut-system consequences, and a
+singular collar obstruction.  All unconditional statements below are proved
+here.  The one branchwise estimate explicitly labeled conditional assumes the
+filling-area bound in one lower genus.
+\end{abstract}
+
+\tableofcontents
+
+\section{Boundary-distance formulations}
+
+Put
+\[
+ C=\mathbb R/2\pi\mathbb Z,
+ \qquad
+ d_C(s,t)=\min_{k\in\mathbb Z}|s-t+2\pi k|.
+\]
+Let \(M\) be a compact, connected, oriented, smooth Riemannian surface with
+exactly one boundary component, and let
+\(\iota:C\to\partial M\) preserve orientation.
+
+The original admissibility condition is
+\begin{equation}\label{eq:domination}
+ d_g(\iota(s),\iota(t))\geq d_C(s,t)
+ \qquad(s,t\in C).
+\end{equation}
+The exact normalization is
+\begin{equation}\label{eq:exact}
+ \iota^*(g|_{\partial M})=ds^2,
+ \qquad
+ d_g(\iota(s),\iota(t))=d_C(s,t).
+\end{equation}
+
+\subsection{Antipodal pairs suffice}
+
+\begin{lemma}[Antipodal reduction]\label{lem:antipodal}
+Assume that \(\iota\) is an arclength isometry from \(C\) to
+\(\partial M\).  Then \eqref{eq:exact} holds if and only if
+\begin{equation}\label{eq:antipodal}
+ d_g(\iota(s),\iota(s+\pi))\geq\pi
+ \qquad(s\in C).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The necessity is immediate.  Conversely, fix \(s,t\) and put
+\(\ell=d_C(s,t)\leq\pi\).  The boundary arc gives
+\[
+ d_g(\iota(s),\iota(t))\leq\ell.
+\]
+The shorter boundary distance from \(t\) to \(s+\pi\) is \(\pi-\ell\), so the
+triangle inequality and \eqref{eq:antipodal} give
+\[
+ \pi
+ \leq d_g(\iota(s),\iota(s+\pi))
+ \leq d_g(\iota(s),\iota(t))+\pi-\ell.
+\]
+Thus \(d_g(\iota(s),\iota(t))\geq\ell\), and equality follows.
+\end{proof}
+
+\subsection{Dominating smoothing}
+
+\begin{lemma}[Dominating seam smoothing]\label{lem:smoothing}
+Let \(h\) be a continuous positive-definite metric on a compact surface,
+smooth away from finitely many smooth seams.  Let \(U\) be a neighborhood of
+the seams whose closure is disjoint from a distinguished boundary component
+on which \(h\) is smooth.  For every \(\varepsilon>0\) there is a smooth metric
+\(h_\varepsilon\) such that
+\begin{enumerate}
+\item \(h_\varepsilon=h\) outside \(U\) and near the distinguished boundary;
+\item \(h_\varepsilon\geq h\) as quadratic forms; and
+\item \(\Area(h_\varepsilon)\leq\Area(h)+\varepsilon\).
+\end{enumerate}
+Consequently every \(h_\varepsilon\)-length is at least the corresponding
+\(h\)-length.
+\end{lemma}
+
+\begin{proof}
+Fix a smooth background metric \(h_0\).  Positive definiteness and compactness
+give \(h\geq c h_0\) for some \(c>0\).  Choose a compact set
+\(K\Subset U\) containing every seam and with \(h\) smooth near
+\(\partial K\).  Relative smoothing of continuous tensor fields, performed
+in the interior of \(K\), gives a smooth symmetric tensor
+\(\widetilde h\) which equals \(h\) off \(K\), equals \(h\) near the
+distinguished boundary, and satisfies
+\[
+ \|\widetilde h-h\|_{h_0}<\eta.
+\]
+Choose \(\chi\in C_c^\infty(U)\) with \(\chi=1\) on \(K\), and set
+\[
+ h_\eta=\widetilde h+2\eta\chi h_0.
+\]
+On \(K\) one has \(\widetilde h-h\geq-\eta h_0\), and hence
+\(h_\eta-h\geq\eta h_0\); off \(K\) the two original tensors agree and the
+added term is nonnegative.  Thus \(h_\eta\geq h\) everywhere.  It also agrees
+with \(h\) outside \(U\) and near the distinguished boundary.  For
+\(\eta<c/4\) all metrics remain in a fixed ellipticity class.  In dimension
+two the area density is locally Lipschitz in the matrix entries on such a
+class, so
+\[
+ \Area(h_\eta)-\Area(h)\longrightarrow0
+ \qquad\text{as }\eta\longrightarrow0.
+\]
+Choose \(\eta\) so that the increase is below \(\varepsilon\).
+Quadratic-form domination gives length domination along every absolutely
+continuous curve.
+\end{proof}
+
+\subsection{Thin-collar normalization}
+
+\begin{proposition}[Thin-collar normalization]\label{prop:normalization}
+The infimum of the areas of fillings satisfying \eqref{eq:domination} equals
+the infimum of the areas of exactly normalized fillings satisfying
+\eqref{eq:exact}; the equality holds separately in each orientable genus.
+Moreover, an exact filling may be replaced, at arbitrarily small area cost
+and without changing its genus, by one having a flat product collar near its
+distinguished boundary.
+\end{proposition}
+
+\begin{proof}
+Only the passage from domination to exact normalization needs proof.  The
+induced boundary speed
+\[
+ \lambda(s)=|d\iota(\partial_s)|_g
+\]
+satisfies \(\lambda\geq1\), by applying \eqref{eq:domination} to nearby
+boundary points.  Attach \([0,\eta]\times C\) along
+\(\{0\}\times C\) and give it a metric
+\[
+ dr^2+a(r,s)^2ds^2,
+ \qquad
+ a(0,s)=\lambda(s),\quad a(\eta,s)=1,\quad a\geq1.
+\]
+The outer boundary is the standard circle.  Split any path between two outer
+boundary points at each crossing of the gluing seam.  A collar segment has
+length at least the circular distance between the parameters of its
+endpoints, because projection to \(C\) is nonexpanding.  A segment in the old
+surface has the same lower bound by \eqref{eq:domination}.  Summing and using
+the circle triangle inequality proves that the new surface introduces no
+shortcut; its outer boundary arc supplies equality.  The collar area tends
+to zero with \(\eta\).  Dominating seam smoothing makes the metric smooth
+without creating shortcuts and with arbitrarily small additional area.
+
+Starting from an exact filling, attach instead a flat collar
+\(dr^2+ds^2\) and apply the same argument.
+\end{proof}
+
+\section{Fixed conformal branches}
+
+Fix a smooth background metric \(g_0\), write
+\[
+ g_\rho=\rho^2g_0,
+\]
+and fix a smooth fixed-point-free involution
+\(a:\partial M\to\partial M\).  Let \(\mathcal C_a\) be the positive smooth
+densities satisfying
+\begin{align}
+ \int_{[x,a(x)]_+}\rho\,ds_{g_0}&=\pi,
+ \label{eq:fixed-branch-trace}\\
+ \int_P\rho\,ds_{g_0}&\geq\pi
+ \quad\text{for every path }P:x\leadsto a(x).
+ \label{eq:fixed-branch-path}
+\end{align}
+
+\begin{proposition}[Fixed-branch convexity]
+\label{prop:fixed-branch-convexity}
+The class \(\mathcal C_a\) is convex in the length density.  If
+\(\rho_t=(1-t)\rho_0+t\rho_1\), then
+\[
+ \Area(g_{\rho_t})
+ \leq(1-t)\Area(g_{\rho_0})+t\Area(g_{\rho_1}).
+\]
+For a fixed interior simple closed curve \(\gamma\), the extended-real value
+\[
+ \mathcal A_{\gamma,a}(s)
+ =\inf\left\{\int_M\rho^2\,dA_{g_0}:
+ \rho\in\mathcal C_a,\
+ \int_\gamma\rho\,ds_{g_0}=s\right\}
+\]
+is convex.
+\end{proposition}
+
+\begin{proof}
+Every fixed path length and every boundary-arc length is linear in \(\rho\),
+so the constraints persist under interpolation.  Convexity of the square
+gives the area inequality.  Interpolating two
+\(\varepsilon\)-minimizers with prescribed \(\gamma\)-lengths and then
+letting \(\varepsilon\downarrow0\) proves convexity of the value function.
+\end{proof}
+
+\begin{proposition}[Moving-branch failure]\label{prop:moving-antipode}
+The union of the metric-dependent antipodal branches is not convex in the
+length-density variable.
+\end{proposition}
+
+\begin{proof}
+On the unit disk, let
+\[
+ g_{\mathrm H}=\frac{4|dz|^2}{(1+|z|^2)^2},
+ \qquad
+ \phi_c(z)=\frac{z+c}{1+cz},
+ \qquad 0<c<1,
+\]
+and write
+\[
+ \phi_{\pm c}^*g_{\mathrm H}=u_{\pm c}^2|dz|^2.
+\]
+Both pullbacks are no-shortcut hemispheres.  Their mean
+\[
+ u=\frac{u_c+u_{-c}}2
+\]
+has boundary length \(2\pi\) and is \(\pi\)-periodic on the boundary, so
+\(i\) and \(-i\) are antipodal.  On the imaginary diameter,
+\[
+ u_c(iy)=u_{-c}(iy)
+ =\frac{2(1-c^2)}{(1+c^2)(1+y^2)}.
+\]
+The diameter therefore has length
+\[
+ \int_{-1}^{1}u(iy)\,dy
+ =\pi\frac{1-c^2}{1+c^2}<\pi,
+\]
+and is a shortcut.  This proves nonconvexity of the union of branches, but
+does not by itself prove nonconvexity of an unrestricted minimized value.
+\end{proof}
+
+\section{Cutting and hemispherical capping}
+
+\begin{proposition}[Cut-and-cap surgery]\label{prop:cutcap}
+Let \(M\) be exactly normalized and let
+\(\gamma\subset\operatorname{int}M\) be a smooth simple nonseparating closed
+curve of length \(\ell\).  For every \(\varepsilon>0\) there is an exactly
+normalized filling \(M_\gamma\) of genus one less such that
+\begin{equation}\label{eq:cutcap}
+ \Area(M_\gamma)
+ \leq\Area(M)+\frac{\ell^2}{\pi}+\varepsilon.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Cut along \(\gamma\).  The cut surface has two new boundary curves, each of
+length \(\ell\).  Cap each with a round hemisphere whose equator has
+circumference \(\ell\).  Such a hemisphere has area
+\(\ell^2/(2\pi)\), and the intrinsic distance between two equatorial points
+equals the shorter equatorial arc length.
+
+Consider a path between points of the distinguished boundary in the capped
+surface.  Replace each excursion through a cap by the shorter equatorial arc
+with the same endpoints.  After regluing the two copies of \(\gamma\), the
+result is a path in the original surface of no greater length.  Therefore the
+capped surface preserves all boundary-distance lower bounds.  Its genus is
+one less and the two caps add \(\ell^2/\pi\) in area.  Apply dominating seam
+smoothing at the two seams, with error below \(\varepsilon\).
+\end{proof}
+
+\begin{remark}[Beyond a single cut]
+The general replacement theorem for an arbitrary compact interior region,
+including several interface curves and several components, is proved in
+\texttt{10-topology-replacement-and-surgery-profile.tex}.  The present
+note owns only the single-loop cut-and-cap construction and its complete
+cut-system consequence.
+\end{remark}
+
+\subsection{Complete cut systems}
+
+We use the established disk theorem as an explicit external input: every
+exactly normalized Riemannian disk has area at least \(2\pi\).  Its proof
+belongs to the visual-order argument and is not repeated here.
+
+\begin{corollary}[Complete cut-system inequality]
+\label{cor:complete-cut-system}
+Let \(\gamma_1,\ldots,\gamma_g\) be pairwise disjoint simple closed curves
+whose simultaneous cut leaves a connected genus-zero surface, and put
+\(\ell_j=\Length(\gamma_j)\).  Then
+\begin{equation}\label{eq:complete-cut-system}
+ \Area(M)+\frac1\pi\sum_{j=1}^g\ell_j^2\geq2\pi.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Cut all curves simultaneously and cap the resulting \(2g\) boundary circles
+by round hemispheres.  Replacing every cap excursion by its shorter
+equatorial arc preserves the distinguished boundary distances, while the
+caps add
+\[
+ \frac1\pi\sum_{j=1}^g\ell_j^2.
+\]
+After dominating seam smoothing, the resulting genus-zero surface is an
+exactly normalized disk.  The disk theorem gives
+\eqref{eq:complete-cut-system}.
+\end{proof}
+
+\subsection{A conditional branchwise estimate}
+
+\begin{corollary}[Conditional branchwise lower bound]
+\label{cor:branchwise-lower}
+Assume that every exactly normalized filling of genus \(g-1\) has area at
+least \(2\pi\).  Then, on a fixed genus-\(g\) conformal branch,
+\[
+ \mathcal A_{\gamma,a}(s)\geq2\pi-\frac{s^2}{\pi}
+\]
+for every nonseparating \(\gamma\).
+\end{corollary}
+
+\begin{proof}
+For \(\rho\in\mathcal C_a\), apply
+\eqref{eq:fixed-branch-trace} first at \(x\) and then at \(a(x)\).  The two
+oriented arcs are complementary and each has length \(\pi\); hence the
+boundary has length \(2\pi\), and \(a(x)\) is the arclength antipode of
+\(x\).  Condition \eqref{eq:fixed-branch-path} and the antipodal reduction
+therefore show that \(g_\rho\) is exactly normalized.
+
+Apply cut-and-cap surgery to every metric entering the definition of
+\(\mathcal A_{\gamma,a}(s)\).  The capped surface has genus \(g-1\), so the
+stated lower-genus hypothesis gives
+\[
+ 2\pi
+ \leq \int_M\rho^2\,dA_{g_0}+\frac{s^2}{\pi}+\varepsilon.
+\]
+Let the seam-smoothing error tend to zero and take the infimum over
+\(\rho\).
+\end{proof}
+
+\section[Singular collar obstruction]{A singular quotient-collar obstruction}
+
+\begin{proposition}[Singular quotient-collar obstruction]
+\label{prop:singular-collar}
+Let \(C_L=[0,L]\times C\), let
+\(\rho:C_L\to[0,\infty)\) be continuous and square-integrable with
+\(\rho(0,\theta)=1\), and collapse \(\{L\}\times C\) to a point at zero
+additional cost.  If every broken radial path through that point obeys
+\[
+ \int_0^L\rho(t,\theta)\,dt
+ +\int_0^L\rho(t,\theta+\pi)\,dt
+ \geq\pi,
+\]
+then
+\begin{equation}\label{eq:singular-collar}
+ \int_{C_L}\rho^2\,dt\,d\theta\geq\frac{\pi^3}{2L}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+ R(\theta)=\int_0^L\rho(t,\theta)\,dt.
+\]
+Integration over \([0,\pi]\) gives
+\[
+ \int_C R(\theta)\,d\theta\geq\pi^2.
+\]
+Cauchy--Schwarz on the cylinder then gives
+\[
+ \pi^4
+ \leq\left(\int_{C_L}\rho\right)^2
+ \leq2\pi L\int_{C_L}\rho^2,
+\]
+which is \eqref{eq:singular-collar}.
+\end{proof}
+
+\begin{remark}
+This proposition concerns a singular length quotient.  Applying it to smooth
+collapsing metrics would require a separate convergence theorem preserving
+the radial constraints.  The displayed proof in fact uses only
+square-integrability, nonnegativity, and the broken-radial-path inequalities;
+the stronger regularity and boundary-trace assumptions encode the geometric
+model in which the estimate arose.
+\end{remark}
+
+\end{document}

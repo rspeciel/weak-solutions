@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Extrema of the Dirichlet determinant on polygons}}
+\urlstyle{same}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Hess}{Hess}
+
+\title{Extrema of the Dirichlet determinant\\on polygons}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+
+\begin{abstract}
+The Dirichlet determinant is unbounded above among convex
+$n$-gons of every fixed area. Its infimum is zero for $n\ge4$,
+whereas triangles have an attained positive minimum.
+Regular polygons remain critical, but their local type depends
+on area: equilateral triangles pass from minima to maxima,
+and squares from saddles to maxima.
+The angle-dependent scaling law explains both triangle blowup
+and these changes of stability.
+A Brownian-bridge identity gives the triangle growth estimate;
+the local conclusions follow from scaling and symmetry.
+\end{abstract}
+
+\section{Two theorems}
+
+Write $D(P)=\det_\zeta\Delta_P$ for the zeta determinant of the
+positive Dirichlet Laplacian on $P$.
+Throughout, polygons are convex and have genuine vertices:
+every interior angle lies strictly between $0$ and $\pi$.
+
+\begin{theorem}[Global extrema]\label{thm:global}
+For every $n\ge3$, the determinant is unbounded above among
+$n$-gons of any prescribed positive area.
+For $n\ge4$ its infimum is zero and is not attained.
+Among triangles it attains a positive minimum; for sufficiently
+small area, the equilateral triangle is the unique minimizer,
+up to congruence.
+\end{theorem}
+
+In particular, the regular polygon never maximizes the
+determinant globally. This disproves the fixed-area conjecture
+of Aldana and Rowlett \cite[Conjecture~1]{AR} for every number
+of sides and every area. The two limiting behaviors come from
+thin triangles and thin rectangles; inserting nearly flat
+vertices gives the same examples with any larger number of sides.
+
+Local extrema behave differently. All local statements below
+refer to polygons with the same area and number of sides,
+modulo rigid motions.
+
+\begin{theorem}[Regular polygons]\label{thm:local}
+Every regular polygon is a critical point of the determinant.
+For each fixed $n\ge3$, the regular $n$-gon is not a local
+maximum when its area is sufficiently small.
+
+There are positive transition areas $A_\triangle$ and
+$A_\square$ such that:
+\begin{enumerate}
+\item The equilateral triangle is a strict local minimum for
+$A<A_\triangle$ and a strict local maximum for $A>A_\triangle$.
+\item The square is a saddle for $A<A_\square$ and a strict
+local maximum for $A>A_\square$. It is never a local minimum.
+\end{enumerate}
+The stated local minima and maxima are nondegenerate.
+\end{theorem}
+
+At the transition areas the Hessians are degenerate; their
+higher-order behavior is not determined here.
+The transition areas are not evaluated, so the theorem does not
+classify the unit-area regular polygons.
+
+The link is the dependence of the scaling exponent on the angles.
+For interior angles $\theta_1,\ldots,\theta_n$, the corner heat
+coefficient is \cite[Theorem~1]{BS}
+\begin{equation}\label{eq:q}
+ q(P):=\zeta_P(0)
+ =\frac1{24}\sum_{j=1}^n
+       \left(\frac{\pi}{\theta_j}-\frac{\theta_j}{\pi}\right).
+\end{equation}
+The eigenvalue scaling law gives
+\begin{equation}\label{eq:scaling}
+ \log D(\rho P)=\log D(P)-2q(P)\log\rho.
+\end{equation}
+For triangles of inradius one, we will show that
+$q\asymp |T|$ and $\log D=O(q)$.
+Scaling then gives
+\begin{equation}\label{eq:growth}
+ \log D(T)=q(T)\log\frac{q(T)}{|T|}+O\bigl(q(T)\bigr),
+\end{equation}
+uniformly over all shapes and scales.
+Thus $q\to\infty$ forces divergence at fixed area.
+Near a regular polygon, the convexity of $q$ in the angles
+makes the Hessian of $\log D$ decrease as area increases.
+
+\section{Global extrema}
+
+\paragraph{Triangles.}
+We first prove \eqref{eq:growth}.
+Both sides have the same scaling law, so normalize the inradius
+to one and place the incenter at the origin. Write
+\[
+ T=\{x\in\R^2:n_j\cdot x<1,\ j=1,2,3\},\qquad
+ w_j=\frac{\ell_j}{\ell_1+\ell_2+\ell_3},
+\]
+where $n_j$ are the outward unit normals and $\ell_j$ the side
+lengths. Then $\sum_jw_j=1$ and $\sum_jw_jn_j=0$.
+
+Let $\beta$ be a planar Brownian bridge on $[0,1]$ with covariance
+$2(\min(u,v)-uv)I$, and put
+\[
+ M_j=\max_{0\le u\le1}n_j\cdot\beta(u),\qquad
+ X=\sum_jw_jM_j.
+\]
+The reflection principle gives $\Prob(M_j>u)=e^{-u^2}$ for
+$u\ge0$. Consequently, by convexity,
+\begin{equation}\label{eq:moments}
+ \frac{\pi}{4}\le\E X^2\le1,\qquad \E X^4\le2.
+\end{equation}
+
+For each bridge path, the admissible starting points form
+\[
+ \{x:n_j\cdot x<1-\sqrt t\,M_j,\ j=1,2,3\}.
+\]
+Three parallel displacements of a triangle's sides enclose a
+translated homothetic triangle or the empty set. The relation
+$\sum_jw_jn_j=0$ shows that the homothety ratio here is
+$1-\sqrt t\,X$; if it is nonpositive, the inequalities are
+inconsistent. The bridge representation of the heat kernel
+\cite[(1.5)]{BS} therefore gives, with $A=|T|$,
+\begin{equation}\label{eq:bridge}
+ \Tr(e^{-t\Delta_T})
+ =\frac{A}{4\pi t}\,\E(1-\sqrt t\,X)_+^2.
+\end{equation}
+Taking the Mellin transform yields
+\begin{equation}\label{eq:zeta}
+ \zeta_T(s)=\frac{A}{4\pi}\,
+ \frac{\E X^{2-2s}}{\Gamma(s+1)(s-1)(2s-1)},
+ \qquad 1<\Re s<2.
+\end{equation}
+Some $w_j\ge1/3$, so $X\ge M_j/3$ and
+$\E X^{-p}<\infty$ for $0<p<2$.
+Together with the Gaussian upper tail, this makes the moment
+holomorphic for $\Re s<2$, justifying continuation to zero.
+
+The bounds \eqref{eq:moments} also give
+$\E|X^2\log X^2|=O(1)$, since
+$|x^2\log x^2|\le C(1+x^4)$.
+Evaluating and differentiating \eqref{eq:zeta} at zero gives
+\[
+ q(T)=\frac{A}{4\pi}\E X^2\asymp A,\qquad
+ \log D(T)=O(A)=O\bigl(q(T)\bigr).
+\]
+Since $\log(q(T)/A)=O(1)$ under this normalization,
+\eqref{eq:growth} follows.
+
+At fixed area, every degeneration of triangle shape sends an
+angle to zero and hence $q$ to infinity.
+The determinant is continuous in the interior of the angle
+simplex: with a common bridge, $X$ varies continuously and is
+bounded by $\sup_u|\beta(u)|$, so dominated convergence applies
+to \eqref{eq:zeta} and its derivative at zero.
+Thus the determinant tends to infinity at every degeneration
+and attains a positive minimum.
+
+\paragraph{Adding vertices.}
+Every convex $m$-gon can be approximated by genuine convex
+$n$-gons of the same area and with convergent determinants,
+for each $n\ge m$.
+Indeed, insert $n-m$ fixed distinct points in one side of a
+polygon $Q$ and bend the subdivided side slightly outward
+into a convex chain. For a side $[0,\ell]\times\{0\}$ with
+$Q$ above it, use points
+$(\ell t_j,-\varepsilon t_j(1-t_j))$,
+where $0<t_1<\cdots<t_{n-m}<1$.
+The resulting polygons satisfy
+\[
+ Q\subset P_\varepsilon\subset\rho_\varepsilon Q,
+ \qquad \rho_\varepsilon\longrightarrow1,
+\]
+with dilation about an interior point. Domain monotonicity
+therefore gives heat-trace convergence at every positive time.
+
+The marked limiting vertices are distinct and avoid all
+nonincident edge segments. Hence disjoint corner neighborhoods
+have a uniform positive radius, and the minimum angle stays
+positive. The estimate of \cite[Theorem~1]{BS} gives a uniform
+remainder $O(e^{-c/t})$ in
+\[
+ \Tr(e^{-t\Delta_{P_\varepsilon}})
+ =\frac{|P_\varepsilon|}{4\pi t}
+  -\frac{|\partial P_\varepsilon|}{8\sqrt{\pi t}}
+  +q(P_\varepsilon)+O(e^{-c/t}).
+\]
+All three coefficients converge; each new angle tends to $\pi$
+and contributes zero in \eqref{eq:q}.
+Subtracting these terms near $t=0$ in the Mellin integral, dominated
+convergence gives
+$\zeta'_{P_\varepsilon}(0)\to\zeta'_Q(0)$.
+The bounds are $Ce^{-c/t}/t$ near zero and
+$\Tr(e^{-t\Delta_{P_\varepsilon}})/t\le C/t^2$ at infinity.
+Finally rescale to area $|Q|$; \eqref{eq:scaling} preserves
+determinant convergence.
+
+\paragraph{Rectangles.}
+For sides $\sqrt A\,e^t$ and $\sqrt A\,e^{-t}$, the exact formula
+\cite[Corollary~2.2]{MR} is
+\begin{equation}\label{eq:rectangle}
+ D=\frac{A^{-1/4}}{\sqrt2}\,e^{t/2}\eta(ie^{2t}),\qquad
+ \eta(iy)=e^{-\pi y/12}
+             \prod_{k=1}^\infty(1-e^{-2\pi ky}).
+\end{equation}
+It tends to zero as $t\to\infty$.
+Adding vertices to each fixed thin triangle or rectangle now
+proves the unbounded supremum and the zero infimum asserted
+in Theorem~\ref{thm:global}.
+The triangle minimum was proved above; its uniqueness at small
+area will follow at the end of the next section.
+
+\section{Regular polygons}
+
+The determinant is smooth in the vertices; a short justification
+is given in Appendix~\ref{sec:regularity}.
+At a regular polygon, symmetry makes the vertex gradients
+of $\log D$ radial with equal coefficients, hence proportional
+to the area gradient. This proves criticality at fixed area.
+
+\paragraph{Scaling the Hessian.}
+Fix $n$ and represent all shapes by polygons of area one.
+Let $H_A$ be the constrained Hessian at the regular polygon
+after dilation to area $A$. Equation~\eqref{eq:scaling} gives
+\begin{equation}\label{eq:hessian}
+ H_A=H_1-(\log A)Q,\qquad Q=\Hess q.
+\end{equation}
+At the regular polygon all angles are equal.
+Because their sum is fixed, $dq=0$ and $Q$ is a positive
+multiple of $\sum_j(d\theta_j)^2$.
+Thus $Q\ge0$, with kernel exactly the infinitesimal
+angle-preserving deformations.
+
+Preserving the angles infinitesimally fixes the side directions
+up to a common rotation. The resulting deformations are the $n$
+parallel displacements of the supporting lines; removing
+translations and fixing area leaves $n-3$ parameters.
+The full space has dimension $2n-4$, so $Q$ has rank $n-1$.
+It follows from \eqref{eq:hessian} that sufficiently small
+areas give at least $n-1$ positive directions, and sufficiently
+large areas give at least $n-1$ negative directions.
+In particular, regular polygons of sufficiently small area
+are not local maxima.
+
+\paragraph{Equilateral triangles.}
+For triangles, $Q$ is positive definite.
+Both $H_1$ and $Q$ are permutation-invariant quadratic forms
+on the plane $\sum_jd\theta_j=0$, so $H_1=cQ$ for some real $c$.
+Consequently
+\[
+ H_A=(c-\log A)Q.
+\]
+Taking $A_\triangle=e^c$ proves the asserted transition.
+At the transition the entire Hessian vanishes.
+
+\paragraph{Squares.}
+For the square, $\ker Q$ is the rectangle direction.
+Put $g(y)=\log\eta(iy)$.
+At area one, \eqref{eq:rectangle} gives
+\[
+ \log D=\frac t2+g(e^{2t})-\frac12\log2.
+\]
+Interchanging the sides makes this even in $t$, so
+$g'(1)=-1/4$. The eta product has a strictly concave logarithm,
+hence $g''<0$. The second derivative at $t=0$ is therefore
+\[
+ -1+4g''(1)<0.
+\]
+Thus $H_A$ is strictly negative on $\ker Q$ at every area,
+which already rules out a local minimum.
+
+For large $A$, the whole form $H_A$ is negative definite.
+Indeed, on the unit sphere $H_1$ is negative in a neighborhood
+of $\ker Q$, while $Q$ has a positive lower bound away from
+that neighborhood.
+By \eqref{eq:hessian}, the areas with negative-definite Hessian
+form an interval $(A_\square,\infty)$ with $A_\square>0$.
+At its endpoint the Hessian is negative semidefinite and has
+a nonzero nullvector $v$.
+Since it is negative on $\ker Q$, we have $Q(v,v)>0$.
+For every $A<A_\square$,
+\[
+ H_A(v,v)=\log(A_\square/A)\,Q(v,v)>0.
+\]
+The rectangle direction remains negative, so the square is
+a saddle. This proves Theorem~\ref{thm:local}.
+
+For higher polygons, the same argument shows that the Hessian
+is negative definite at sufficiently large area if and only
+if it is negative definite on the angle-preserving directions.
+Its restriction to those directions is independent of area.
+The sign of this restriction for $n\ge5$ remains undetermined here.
+
+\paragraph{Small-area triangle minima.}
+It remains to prove the uniqueness assertion in
+Theorem~\ref{thm:global}.
+Work at area one and let $E$ be equilateral.
+Strict convexity in \eqref{eq:q} gives $q(T)>q(E)$ for every
+non-equilateral $T$.
+The quotient
+\[
+ \frac{\log D(T)-\log D(E)}{q(T)-q(E)}
+\]
+is bounded below near $E$: its numerator vanishes to second
+order, while the denominator has a
+positive definite quadratic leading term.
+It is bounded on compact sets away from $E$ and tends to
+infinity at degeneration by \eqref{eq:growth}.
+Thus for some $C>0$ and every triangle $T$,
+\[
+ \log D(T)-\log D(E)\ge-C\bigl(q(T)-q(E)\bigr).
+\]
+After dilation to area $A$, the difference is at least
+$(-C-\log A)(q(T)-q(E))$, which is strictly positive for
+non-equilateral $T$ and $A<e^{-C}$.
+
+\clearpage
+\appendix
+\section{Dependence on the vertices}\label{sec:regularity}
+
+For completeness, we justify the smoothness used above.
+Let $f$ be a Schwarz--Christoffel map with three finite
+prevertices fixed. The parameter and vertex spaces both have
+real dimension $2n$, and the vertex map is smooth by
+differentiation of its endpoint integrals.
+Its differential is invertible:
+if every vertex is stationary, so is every angle, and
+$W=\dot f/f'$ extends holomorphically across the prevertices
+$p_j$, with $W(p_j)=-\dot p_j$.
+The stationary side lines make $W$ real on the real axis,
+and $W=O(z^2)$ at infinity.
+Schwarz reflection makes $W$ a real polynomial of degree
+at most two, vanishing at the three fixed prevertices.
+Thus $W=0$, and the inverse function theorem gives smooth
+dependence of the Schwarz--Christoffel data on the vertices.
+
+The first-variation formula of Kokotov and Korikov
+\cite[(4)--(5) and Section~6]{KK}
+expresses $d\log D$ as finite-part Schwarzian integrals
+against the normal velocity, plus a smooth angle term.
+Near a corner of angle $\theta$, the inverse conformal map
+is an analytic function of $s^{\pi/\theta}$, with nonzero
+derivative in that variable and smooth dependence on the vertices.
+Here $s$ is arclength from the corner. Its Schwarzian satisfies
+\[
+ \{z,s\}=\frac{1-(\pi/\theta)^2}{2s^2}
+                 +O(s^{2\pi/\theta-2}).
+\]
+The normal velocity is affine on each side, so only explicit
+$s^{-2}$ and $s^{-1}$ terms require finite-part subtraction.
+Near a fixed genuine convex polygon, the remainder and all
+its parameter derivatives are uniformly integrable:
+the angles stay in a compact subset of $(0,\pi)$, and
+differentiation introduces at worst powers of $\log s$.
+The regularized first variation therefore has smooth
+coefficients, proving the claim.
+
+\begin{thebibliography}{MR25}
+
+\bibitem[AR18]{AR}
+C.~L.~Aldana and J.~Rowlett,
+\emph{A Polyakov formula for sectors},
+J.~Geom.~Anal. \textbf{28} (2018), 1773--1839.
+\href{https://doi.org/10.1007/s12220-017-9888-y}
+{doi:10.1007/s12220-017-9888-y}.
+
+\bibitem[BS88]{BS}
+M.~van den Berg and S.~Srisatkunarajah,
+\emph{Heat equation for a region in $\R^2$ with a polygonal boundary},
+J.~London Math.~Soc. (2) \textbf{37} (1988), 119--127.
+\href{https://doi.org/10.1112/jlms/s2-37.121.119}
+{doi:10.1112/jlms/s2-37.121.119}.
+
+\bibitem[KK26]{KK}
+A.~Kokotov and D.~Korikov,
+\emph{On a polygon version of Wiegmann--Zabrodin formula},
+preprint, version~2, 15 January 2026.
+\href{https://arxiv.org/abs/2503.13718v2}{arXiv:2503.13718v2}.
+
+\bibitem[MR25]{MR}
+G.~M{\aa}rdby and J.~Rowlett,
+\emph{Spectral invariants of integrable polygons},
+J.~Fourier Anal.~Appl. \textbf{31} (2025), article~69.
+\href{https://doi.org/10.1007/s00041-025-10202-6}
+{doi:10.1007/s00041-025-10202-6}.
+
+\end{thebibliography}
+\end{document}
+

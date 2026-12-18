@@ -1,0 +1,148 @@
+% Created: 2026-11-23
+% Edited: 2026-12-15
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}\newcommand{\ev}{\mathrm{ev}}
+\setlength{\emergencystretch}{2em}
+\title{Route triage for a proof of planar Dirichlet P\'olya: first steps on nine routes}
+\author{}\date{23 November 2026}
+\begin{document}\setlength{\emergencystretch}{6em}\maketitle
+
+Let $A=|\Omega|$,
+$N(z)$ is the inclusive Dirichlet count, $W(z)=Az/(4\pi)-N(z)$, $Z(t)$ is
+the heat trace, $D(t)=A/(4\pi t)-Z(t)$, $L(t)=A-4\pi tZ(t)=4\pi tD(t)$
+(the integrated bridge exit probability), and $J(t)$ is the heat content
+loss. Status labels: \emph{derived} means a short complete argument given
+here; \emph{numerical} means floating point, not certified; \emph{heuristic}
+means neither of these.
+
+\section{Smoothing ladder (gamma averages)}
+\textbf{Equivalences (derived).} Rung $s$ of the gamma ladder says
+$\int_0^\infty z^{s-2}e^{-tz}W(z)\,dz\ge0$ for all $t>0$. Since
+$D(t)/t=\int e^{-tz}W\,dz$, the integer rungs are the signs of
+$(-1)^n(D/t)^{(n)}$, and all rungs together say that $D(t)/t$ is
+completely monotone. By Bernstein's theorem this is equivalent to $W\ge0$,
+which is P\'olya. Rung $3$ is equivalent to $tL'\le2L$, i.e.\ to $L(t)/t^2$
+being nonincreasing. Two stronger statements also imply rung $3$:
+\[
+ \text{(H)}\ \ D'\le0\iff L(t)/t\ \downarrow\iff -Z'(t)\le\frac{A}{4\pi t^2},
+ \qquad
+ \text{(H$'$)}\ \ L''\le0\iff t^2\operatorname{Tr}(He^{-tH})\ \downarrow .
+\]
+
+(H$'$) implies (H), and (H) implies rung $3$.
+A sign-changing kernel in either test prevents direct comparison
+by positive integration of the counting deficit.
+
+\textbf{Numerical tests} (\texttt{heat\_tests.py}, \texttt{annulus\_check.py},
+unit area, $t\in[2\cdot10^{-3},2]$; for annuli $t\ge10^{-2}$):
+\begin{itemize}
+\item Domains tested: rectangles of aspect $1,1/2,1/5,1/20,1/100$, the
+disk, and concentric annuli with $a/b=0.02,0.2,0.5,0.8,0.95$.
+\item On every one, (H), (H$'$) and rung $3$ hold. The maximum of
+$tD'/D$ is between $-1.0$ and $-0.50$, against the required bound $1$.
+\item The minimum of $L/J$ is $0.789$ or more on rectangles and the disk,
+compared with the $e/4\approx0.680$ criterion of the shape-$19/7$ file.
+\end{itemize}
+The reported margins apply to the sampled domains and times only.
+
+\textbf{Abstract countermodel (numerical, \texttt{abstract\_cluster.py}).}
+Take a $400$-fold level at $1$ with $A=800\pi$, then a gap to $2$, then the
+exact Weyl density. This spectrum:
+\begin{itemize}
+\item satisfies Li--Yau with equality at the cluster;
+\item satisfies Yang's first inequality at every index;
+\item satisfies the Kac bound $D>0$;
+\item but has $\max tD'/D=1.55$, and negative relative margins
+$-0.0021,-0.0049,-0.0098$ at shapes $5/2$, $19/7$ and $3$.
+\end{itemize}
+
+The numerical cluster test concerns a scalar relaxation. The later
+\href{../all-domains/2026-11-24-sharp-gamma-shape-six.tex}{supplied shape-six argument}
+addresses actual domains. For other
+gamma bounds and obstructions see the
+\href{../overview/failed-approaches.tex}{heat and smoothing entries}.
+\par\textbf{Distance to the top (derived, \texttt{ladder\_extraction.py}).}
+Consider the best bound $\lambda_k\ge c\cdot4\pi k/A$ that one sharp rung
+implies by itself, in the worst case where all lower levels equal
+$\lambda_k$. For gamma shape $s$ this is
+$c=\max_x xQ(s-1,x)/(s-1)$: $c=0.368$ at $s=2$ (the classical heat-trace
+bound) and $0.407$ at $s=19/7$. Beating the November benchmark
+$3.0674\pi k/A$ needs $s\approx66.7$, and $99\%$ needs $s\approx1.2\cdot10^5$.
+
+\section{Power-sum ladder}
+Rung $p$: $\sum_{j\le k}\lambda_j^p\ge(4\pi/A)^pk^{p+1}/(p+1)$.
+\begin{itemize}
+\item \emph{Equivalent form and endpoints (derived).} By Legendre duality
+it is $\int_0^Ez^{p-1}W\,dz\ge0$ for all $E$. Rung $p=1$ is Li--Yau; as
+$p\to\infty$ it becomes P\'olya.
+\item \emph{It implies the gamma ladder (derived).} Mixing the rung over
+
+$E$ against $te^{-tE}$ yields the gamma test at shape $s=p+1$.
+A nonzero positive mixture of gamma kernels cannot itself be a
+compactly supported power-sum kernel.
+\item \emph{Extraction (derived).} Rung $p$ gives
+$c=(p+1)^{-1/p}$, which beats that benchmark at $p\approx8.47$ and reaches
+$99\%$ at $p\approx644$.
+
+\end{itemize}
+\section{Riesz means of order below one}
+\begin{itemize}
+\item \emph{Extraction (derived).} Order $\gamma$ gives
+$c=(\gamma/(1+\gamma))^\gamma$. It beats that benchmark at $\gamma\approx0.118$
+and reaches $99\%$ at $\gamma\approx0.0016$.
+
+\item The positive Riesz kernels are nonzero at zero, whereas the
+gamma kernels of shape $s>2$ vanish there. Positive mixtures in
+the reverse direction cannot recover compact support.
+\end{itemize}
+\section{Boundary transport with holes}
+\textbf{Slit reformulation (derived).} Cut slits $\Sigma$ so that
+$S=\Omega\setminus\Sigma$ is simply connected. Write $K=N_\Omega-N_S$ for
+the kill count and $T=E|\Omega|/(4\pi)-N_S$ for the slack, which is
+positive by Tang--Wang. Then P\'olya for $\Omega$ is exactly $K\le T$.
+
+\textbf{Asymptotic accounting (heuristic).} A slit of length $\ell$ kills
+about $\ell\sqrt E/(2\pi)$ states. This equals its own contribution to
+$T$, so the net slack is the original boundary term $P\sqrt E/(4\pi)$.
+
+\textbf{The project's annulus example} ($E=1$, $b=j_{2,1}+a^3$, $a$ small):
+$N=5$, the cut count is $4$, $T\approx6.59-4=2.59$, and $K=1$. The slit's
+own share is $2\ell/(4\pi)\approx0.82<K$, so slit-local accounting fails
+at low energy. The outer boundary's slack ($\approx2.57$) covers it. The
+total phase budget, $E|A|/(4\pi)\approx6.59$ turns, is not the obstruction;
+representing the hole data is.
+
+Dilation preserves topology and crosses the levels at
+$r=\sqrt{\lambda_j/E}$ for $\lambda_j\le E$, but the moving
+inner boundaries introduce signed contributions. A full-turn
+interpretation is an additional hypothesis.
+\section{Optimizer tests}
+See the \href{2026-11-23-hole-induction.tex}{first-jump argument}
+for the precise filling and cut costs.
+\section{Rejected after first steps}
+\begin{enumerate}
+\item \textbf{Rank by rank via a bisecting cut (numerical,
+\texttt{disk\_rank\_brackets.py}).} On the unit-area disk, every area
+bisector passes through the centre, and the free-cut bracket gives
+$\lambda_4\ge46.12<16\pi$. So the method of Song's preprint cannot give
+rank four. In any case, P\'olya through rank $n$ gives only
+$\Gamma\le1+C\log n/\sqrt n$, by the localization theorem.
+\item \textbf{Equal sharing at an extremal domain.} Localization forces
+near-extremal pieces at every scale above rank $n$, but the error
+$O(\log n/\sqrt n)$ makes this exactly the localization theorem. Nothing
+new follows.
+\item \textbf{Packing by dilated copies} (Vitali; P\'olya's tiling argument
+generalized). This gives $g\le1/\delta_{\mathrm{pack}}$ and averages over
+packing scale laws. It cannot reach the pointwise statement, because
+smaller copies have no lower count bound.
+
+\end{enumerate}
+\section*{Status and open questions}
+The original \href{2026-11-23-route-triage/}{scripts}
+gave floating diagnostics for truncated spectra and scalar examples.
+The smoothing implications and slit accounting leave the uniform
+endpoint open.
+\end{document}

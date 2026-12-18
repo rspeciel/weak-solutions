@@ -1,0 +1,795 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{17}
+
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calK}{\mathcal{K}}
+\newcommand{\calX}{\mathcal{X}}
+\DeclareMathOperator{\Char}{Char}
+\DeclareMathOperator{\Der}{Der}
+
+\title{17. Locally geodesic-orbit geometry from triple products}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $(M,g)$ be closed and connected, let
+$\Delta\varphi_i=\lambda_i\varphi_i$ for a real orthonormal eigenbasis, and put
+$c_{ijk}=\int_M\varphi_i\varphi_j\varphi_k\,dV_g$.  We give an exact
+necessary-and-sufficient condition, expressed in the smooth spectral algebra
+reconstructed from $(\lambda_i,c_{ijk})$, for every geodesic to be locally an
+orbit of a Killing field.  At each reconstructed point $x$, consider the
+$1$-jets $(v,B)$ of actual local derivations commuting with $\Delta$.  The
+condition is that
+\[
+ \bigl\{(v,B):Bv=0\bigr\}\longrightarrow T_xM,
+ \qquad (v,B)\longmapsto v,
+\]
+be onto.  We prove this statement, give an indexed unpacking using
+$c_{ijk}$, and identify the simpler global tensor-stabilizer criterion.  The
+localisation is essential: a closed hyperbolic manifold is locally
+geodesic-orbit but can have no nonzero global Killing field.  The result is a
+full-tensor reconstruction criterion, not a sparsity theorem.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\small
+\textbf{Depends on:} only the conventions of note~1.\qquad
+\textbf{Status:} the iff criteria below are proved.
+\end{center}
+
+\section{Statement of the problem and the necessary caveat}
+
+Throughout, $(M,g)$ is a smooth closed connected Riemannian manifold without
+boundary, and
+\[
+ \Delta=-\diver_g\nabla,
+ \qquad
+ \Delta\varphi_i=\lambda_i\varphi_i,
+ \qquad
+ 0=\lambda_0\leq\lambda_1\leq\cdots,
+\]
+where $\{\varphi_i\}_{i\geq0}$ is a real $L^2(M,dV_g)$-orthonormal basis.  Its
+triple-product constants are
+\begin{equation}\label{eq:triple}
+ c_{ijk}=\int_M\varphi_i\varphi_j\varphi_k\,dV_g,
+ \qquad
+ \varphi_i\varphi_j=\sum_k c_{ijk}\varphi_k .
+\end{equation}
+
+We use the following local variant of the standard GO definition
+\cite[Definition~1]{NikonorovKilling}; the adjective ``locally'' is our
+convention in this note.
+
+\begin{definition}[Locally geodesic-orbit]\label{def:local-go}
+The manifold $(M,g)$ is \emph{locally geodesic-orbit}, abbreviated locally GO,
+if for every $x\in M$ and $v\in T_xM$ there are a neighbourhood $U$ of $x$ and
+a Killing field $K$ on $U$ such that $K_x=v$ and the integral curve of $K$
+through $x$ agrees, for sufficiently small time and with the given affine
+parameter, with the geodesic having initial data $(x,v)$.
+\end{definition}
+
+For the standard global theory and its geodesic lemma, see
+\cite{KowalskiVanhecke,NikonorovStructure}.
+
+The eigenvalues in addition to the constants in \eqref{eq:triple} are
+indispensable.  They specify the Laplacian and enter the formula for the metric.
+
+\begin{caution}[The cubic tensor alone does not see the metric]
+Viewed basis-invariantly and without its eigenvalue labels, the trilinear form
+$\int fhl\,dV$ on $C^\infty(M)$ records multiplication and integration, not the
+Riemannian metric.
+For example, on $\T^2$ the flat metric and
+\[
+ g_u=e^{2u(x)}dx^2+e^{-2u(x)}dy^2,
+ \qquad u(x)=\varepsilon\cos x\quad(\varepsilon\neq0),
+\]
+have the same volume form $dx\,dy$.  Hence they have the same $L^2$ inner
+product and the same multiplication-and-integration trilinear form on
+$C^\infty(\T^2)$, written in two different orthonormal eigenbases.
+The first metric is locally GO, whereas
+\[
+ K_{g_u}=e^{-2u}\bigl(u''-2(u')^2\bigr)
+\]
+is nonconstant, so $g_u$ is not even locally homogeneous and therefore is not
+locally GO.  The correct datum in this note is always the \emph{spectrally
+labelled} pair $(\lambda_i,c_{ijk})$.
+\end{caution}
+
+No simple-eigenvalue assumption is made.  An orthogonal change of basis inside
+each eigenspace changes the displayed array $c_{ijk}$, but every criterion below
+is invariant under that simultaneous block-orthogonal change.
+
+\section{What the full spectral triple data reconstructs}
+
+Let $\calS_\lambda$ be the real Fr\'echet space of coefficient sequences
+\begin{equation}\label{eq:smooth-sequences}
+ \calS_\lambda
+ =\left\{a=(a_i):
+ p_N(a)^2:=\sum_i(1+\lambda_i)^{2N}|a_i|^2<\infty
+ \text{ for every }N\geq0\right\}.
+\end{equation}
+Write $e_i$ for its coordinate vectors, define
+\begin{equation}\label{eq:spectral-algebra}
+ e_i e_j=\sum_k c_{ijk}e_k,
+ \qquad
+ \Delta_{\calS}e_i=\lambda_i e_i,
+\end{equation}
+and extend by Fr\'echet continuity.  Since the datum comes from a closed
+manifold, these operations are well-defined.  Denote the resulting algebra by
+$\calA^\infty_{\calS}$, where $\calS=(\lambda,c)$.
+
+\begin{proposition}[Spectral reconstruction]\label{prop:reconstruction}
+The eigenfunction expansion gives an isomorphism of Fr\'echet algebras with
+operator
+\[
+ (\calA^\infty_{\calS},\Delta_{\calS})\cong(C^\infty(M),\Delta_g),
+ \qquad e_i\longmapsto\varphi_i.
+\]
+The continuous unital real character space
+\[
+ \calX_{\calS}:=\Char_{\R}(\calA^\infty_{\calS}),
+\]
+equipped with its weak-$*$ topology, is canonically $M$, and
+\[
+ T_x\calX_{\calS}
+ =\Der_x(\calA^\infty_{\calS},\R)
+\]
+is canonically $T_xM$.  Finally, the metric is determined by
+\begin{equation}\label{eq:gamma}
+ \Gamma(f,h)
+ :=\frac12\bigl(f\Delta_{\calS}h+h\Delta_{\calS}f
+                     -\Delta_{\calS}(fh)\bigr)
+ =\ip{\nabla f}{\nabla h}_g .
+\end{equation}
+In particular,
+\begin{equation}\label{eq:gamma-indexed}
+ \Gamma(e_i,e_j)
+ =\frac12\sum_k(\lambda_i+\lambda_j-\lambda_k)c_{ijk}e_k.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Elliptic regularity and the spectral theorem identify $C^\infty(M)$ with the
+rapid coefficient space \eqref{eq:smooth-sequences}.  Formula
+\eqref{eq:triple} identifies its multiplication with
+\eqref{eq:spectral-algebra}.  The characters of $C^\infty(M)$ are the point
+evaluations, and point derivations are tangent vectors; see also
+\cite{Grabowski}.  The nonnegative
+Laplacian obeys
+\[
+ \Delta(fh)=f\Delta h+h\Delta f-2\ip{\nabla f}{\nabla h}_g,
+\]
+which proves \eqref{eq:gamma}; substituting eigenfunctions gives
+\eqref{eq:gamma-indexed}.  Since differentials of smooth functions span every
+cotangent space, $\Gamma$ determines the cometric and hence $g$.
+\end{proof}
+
+Recent related work studies spectral reconstruction from eigenfunction triple
+products \cite{Schaefer}; no result from that preprint is used here.
+
+We use the smooth sheaf on $\calX_{\calS}$ reconstructed by this proposition.
+Thus $\calA^\infty_{\calS}(U)$ means $C^\infty(U)$, but with its points, smooth
+structure, multiplication, Laplacian, and metric all obtained from
+$(\lambda,c)$.
+
+The Hessian is also explicit in these operations.  For all smooth $f,h,l$,
+\begin{equation}\label{eq:hessian-gamma}
+\begin{split}
+ 2\operatorname{Hess}f(\nabla h,\nabla l)
+  ={}&\Gamma\bigl(h,\Gamma(f,l)\bigr)
+      +\Gamma\bigl(l,\Gamma(f,h)\bigr)\\
+    &-\Gamma\bigl(f,\Gamma(h,l)\bigr).
+\end{split}
+\end{equation}
+The gradients of smooth functions span the tangent space, so this determines
+the full Hessian.
+
+\section{Local spectral Killing germs}
+
+For an open $U\subset\calX_{\calS}$, define
+\begin{equation}\label{eq:local-killing-algebra}
+ \calK_{\calS}(U)
+ :=\left\{D\in\Der_{\R}^{\mathrm{cont}}
+          \bigl(\calA^\infty_{\calS}(U)\bigr):
+                [D,\Delta_{\calS}]=0\right\}.
+\end{equation}
+Let $\calK_{\calS,x}$ be the Lie algebra of germs at $x$.
+
+\begin{lemma}[Commuting derivations are precisely Killing fields]
+\label{lem:killing-derivations}
+Under Proposition~\ref{prop:reconstruction}, $\calK_{\calS}(U)$ is exactly the
+space of Killing fields on $U$, acting on functions by differentiation.
+Equivalently, a derivation $D$ is in $\calK_{\calS}(U)$ if and only if
+\begin{equation}\label{eq:preserve-gamma}
+ D\Gamma(f,h)=\Gamma(Df,h)+\Gamma(f,Dh)
+ \qquad(f,h\in C^\infty(U)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A derivation of $C^\infty(U)$ is a vector field, say $K$.  If
+$[K,\Delta]=0$, applying $K$ to \eqref{eq:gamma} and using the Leibniz rule
+gives \eqref{eq:preserve-gamma}.  The difference between the two sides of
+\eqref{eq:preserve-gamma} is
+$(\mathcal L_Kg^{-1})(df,dh)$, so $\mathcal L_Kg=0$.  Thus $K$ is Killing.
+Conversely, the local flow of a Killing field consists of local isometries, and
+the Laplace--Beltrami operator is natural under local isometries; differentiating
+the pullback identity gives $[K,\Delta]=0$.
+\end{proof}
+
+For $D\in\calK_{\calS,x}$, its $1$-jet can be written intrinsically as
+\begin{equation}\label{eq:killing-jet}
+ j_x^1D=(v,B),
+ \qquad v=D_x\in T_xM,
+ \qquad B=(\nabla D)_x\in\mathfrak{so}(T_xM).
+\end{equation}
+Let $\mathfrak k^{(1)}_{\calS,x}$ be the finite-dimensional space of all such
+$1$-jets of \emph{actual} germs in $\calK_{\calS,x}$.
+
+\begin{caution}[Actual germs cannot be replaced by arbitrary skew jets]
+At a single point, the first-order Killing equation says only that
+$B\in\mathfrak{so}(T_xM)$.  Allowing every such pair $(v,B)$ and choosing
+$B=0$ would falsely declare every metric locally GO.  Membership in
+$\mathfrak k^{(1)}_{\calS,x}$ includes the curvature compatibility and local
+solvability conditions for the overdetermined Killing equation.  This is the
+first obstruction to a finite pointwise shortcut.
+\end{caution}
+
+Choose local coordinates $f^1,\ldots,f^n$ from the reconstructed algebra and
+put
+\begin{equation}\label{eq:norm-of-derivation}
+ Q^{ab}=\Gamma(f^a,f^b),
+ \qquad (Q_{ab})=(Q^{ab})^{-1},
+ \qquad q_D=Q_{ab}(Df^a)(Df^b).
+\end{equation}
+Then $q_D=|D|_g^2$, independently of the chosen coordinates.  Write
+$\mathfrak m_x$ for the maximal ideal of smooth germs vanishing at $x$.
+
+The following theorem is the local-germ form of the critical-length
+characterization in \cite[Lemmas~4--5]{NikonorovKilling}.
+
+\begin{theorem}[Exact spectral iff for local GO]\label{thm:main}
+For the full spectral triple datum $\calS=(\lambda_i,c_{ijk})$, the following
+are equivalent.
+\begin{enumroman}
+\item $(M,g)$ is locally GO in the sense of Definition~\ref{def:local-go}.
+\item For every $x\in\calX_{\calS}$ and $v\in T_x\calX_{\calS}$, there is a
+germ $D\in\calK_{\calS,x}$ such that
+\begin{equation}\label{eq:critical-norm}
+ D_x=v,
+ \qquad d q_D|_x=0.
+\end{equation}
+\item For every $x$, the map
+\begin{equation}\label{eq:jet-surjectivity}
+ \left\{(v,B)\in\mathfrak k^{(1)}_{\calS,x}:Bv=0\right\}
+ \longrightarrow T_x\calX_{\calS},
+ \qquad (v,B)\longmapsto v,
+\end{equation}
+is onto.
+\item For every $x$ and $v$ there is $D\in\calK_{\calS,x}$ with $D_x=v$ and
+the purely local-algebra condition
+\begin{equation}\label{eq:maximal-ideal}
+ q_D-q_D(x)\in\mathfrak m_x^2.
+\end{equation}
+\end{enumroman}
+Every object in \textup{(ii)--(iv)} is reconstructed from
+$(\lambda_i,c_{ijk})$ by \eqref{eq:spectral-algebra}--\eqref{eq:norm-of-derivation}.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:killing-derivations}, a germ $D\in\calK_{\calS,x}$ is a
+Killing-field germ.  For any Killing field,
+\begin{equation}\label{eq:killing-acceleration}
+ \nabla_DD=-\frac12\nabla |D|^2.
+\end{equation}
+Indeed, for every vector field $Y$, the Killing equation gives
+\[
+ Y\bigl(\tfrac12|D|^2\bigr)
+ =\ip{\nabla_YD}{D}
+ =-\ip{Y}{\nabla_DD}.
+\]
+Thus \eqref{eq:critical-norm} is equivalent to
+$(\nabla_DD)_x=0$.  In the jet notation \eqref{eq:killing-jet}, the latter is
+exactly $Bv=0$.
+
+If the geodesic with initial data $(x,v)$ is an orbit of $D$, its acceleration
+at $x$ vanishes, proving (i)$\Rightarrow$(ii).  Conversely, if
+$(\nabla_DD)_x=0$, the local flow $\Phi_t$ of $D$ consists of isometries,
+preserves $D$, and preserves the Levi--Civita connection.  Hence
+\[
+ (\nabla_DD)_{\Phi_t(x)}=(\Phi_t)_*(\nabla_DD)_x=0.
+\]
+The orbit through $x$ is therefore the geodesic with initial velocity $v$,
+which proves (ii)$\Rightarrow$(i) and the equivalence with (iii).
+
+Finally, for a smooth germ $q$, the condition
+$q-q(x)\in\mathfrak m_x^2$ is equivalent to $dq|_x=0$ by the local Hadamard
+lemma.  This proves the equivalence with (iv).
+\end{proof}
+
+\begin{corollary}[Basis invariance]\label{cor:basis-invariance}
+The condition in Theorem~\ref{thm:main} is invariant under every orthogonal
+change of eigenbasis within the Laplace eigenspaces.
+\end{corollary}
+
+\begin{proof}
+Such a change gives a different coordinate presentation of the same Fr\'echet
+algebra, operator, character space, carré du champ, and sheaf
+$\calK_{\calS}$.  Conditions \eqref{eq:jet-surjectivity} and
+\eqref{eq:maximal-ideal} are intrinsic in those objects.
+\end{proof}
+
+\section{An indexed unpacking}
+
+Theorem~\ref{thm:main} can be written without suppressing the dependence on
+the constants.  Define
+\begin{equation}\label{eq:gamma-coefficients}
+ \gamma_{ij}^{\,r}
+ :=\frac12(\lambda_i+\lambda_j-\lambda_r)c_{ijr}.
+\end{equation}
+If $x\in M$, put $X_i=\varphi_i(x)$.  The character and tangent-vector
+identities are
+\begin{align}
+ X_iX_j&=\sum_r c_{ijr}X_r,
+ \label{eq:character-indexed}\\
+ v_iX_j+X_iv_j&=\sum_r c_{ijr}v_r,
+ \qquad v_i:=d\varphi_i|_x(v).
+ \label{eq:tangent-indexed}
+\end{align}
+The sequences $(X_i)$ and $(v_i)$ define continuous functionals for the
+seminorms in \eqref{eq:smooth-sequences}; all sums below are interpreted through
+the corresponding Fr\'echet-continuous operations.
+
+By \eqref{eq:gamma-indexed},
+\begin{equation}\label{eq:gram-indexed}
+ G_{ij}(X):=\sum_r\gamma_{ij}^{\,r}X_r
+ =\ip{\nabla\varphi_i}{\nabla\varphi_j}_x.
+\end{equation}
+Formula \eqref{eq:hessian-gamma} gives
+\begin{equation}\label{eq:hessian-indexed}
+\begin{split}
+ H_{i;jl}(X)
+ :=\frac12\sum_{r,s}
+ \bigl(&\gamma_{il}^{\,r}\gamma_{jr}^{\,s}
+       +\gamma_{ij}^{\,r}\gamma_{lr}^{\,s}
+       -\gamma_{jl}^{\,r}\gamma_{ir}^{\,s}\bigr)X_s\\
+ ={}&\operatorname{Hess}\varphi_i|_x
+       (\nabla\varphi_j,\nabla\varphi_l).
+\end{split}
+\end{equation}
+In particular, the double sum in \eqref{eq:hessian-indexed} is the iterated
+$C^\infty$ spectral limit obtained by first forming the inner $\Gamma$ in
+\eqref{eq:hessian-gamma}; continuity of $\Gamma$ justifies that limit.
+The gradients $\{\nabla\varphi_j(x)\}$ span $T_xM$.  Consequently every
+$v\in T_xM$ has a representation with finite support
+\begin{equation}\label{eq:alpha-representation}
+ v=\sum_j\alpha_j\nabla\varphi_j(x),
+\end{equation}
+and then
+\begin{align}
+ v_i&=\sum_j\alpha_jG_{ij}(X),
+ \label{eq:v-from-alpha}\\
+ \operatorname{Hess}\varphi_i|_x(v,v)
+ &=\sum_{j,l}\alpha_j\alpha_lH_{i;jl}(X).
+ \label{eq:hess-from-alpha}
+\end{align}
+
+\begin{theorem}[Indexed local-GO criterion]\label{thm:indexed}
+The manifold is locally GO if and only if the following property holds.
+
+For every character $X=(X_i)$, let $x$ be its corresponding reconstructed
+point.  For every $v\in T_X\calX_{\calS}$ and one (equivalently, every) finite
+choice of $(\alpha_j)$ satisfying \eqref{eq:alpha-representation}, there are a
+neighbourhood $U$ of $x$ and smooth functions $k_i\in C^\infty(U)$ with all
+infinite sums converging in the local smooth topology, such that:
+\begin{enumarabic}
+\item the linear assignment on $\operatorname{span}\{\varphi_i\}$ given by
+$\varphi_i\mapsto k_i$ extends continuously to a map
+$\calA^\infty_{\calS}\to C^\infty(U)$;
+\item the multiplication-derivation identities hold:
+\begin{equation}\label{eq:indexed-derivation}
+ \sum_r c_{ijr}k_r=k_i\varphi_j+\varphi_i k_j
+ \qquad\text{on }U;
+\end{equation}
+\item the local eigenfunction identities hold:
+\begin{equation}\label{eq:indexed-killing}
+ \Delta k_i=\lambda_i k_i
+ \qquad\text{on }U;
+\end{equation}
+\item the initial-value identities hold:
+\begin{equation}\label{eq:indexed-initial}
+ k_i(x)=\sum_j\alpha_jG_{ij}(X);
+\end{equation}
+\item if $K$ is the vector field induced by (1)--(2), then the acceleration
+identities hold:
+\begin{equation}\label{eq:indexed-acceleration}
+ Kk_i(x)=\sum_{j,l}\alpha_j\alpha_lH_{i;jl}(X)
+ \qquad\text{for every }i.
+\end{equation}
+\end{enumarabic}
+\end{theorem}
+
+\begin{proof}
+Suppose first that $(M,g)$ is locally GO and let $K$ be a local Killing field
+whose orbit has initial data $(x,v)$.  Set $k_i=K\varphi_i$.  Continuity of a
+first-order differential operator gives (1), the Leibniz rule applied to
+\eqref{eq:triple} gives (2), and $[K,\Delta]=0$ gives (3).  Equations (4) and
+(5) follow from \eqref{eq:v-from-alpha}, \eqref{eq:hess-from-alpha}, and
+\[
+ K^2\varphi_i
+ =\operatorname{Hess}\varphi_i(K,K)+d\varphi_i(\nabla_KK),
+\]
+because $(\nabla_KK)_x=0$.
+
+Conversely, (1)--(2), first on eigenfunction products and then by continuity,
+give a derivation over the restriction map
+$C^\infty(M)\to C^\infty(U)$, hence a unique smooth vector field $K$ on $U$
+with $K\varphi_i=k_i$.  If $f=\sum_i a_i\varphi_i$, with convergence in
+$C^\infty(M)$, continuity of $K$ and $\Delta$ together with (3) gives
+\[
+ \Delta_U(Kf)=\sum_i a_i\lambda_i k_i=K(\Delta_Mf).
+\]
+For $h\in C^\infty(U)$ and $y\in U$, shrink around $y$, multiply $h$ by a
+cutoff supported in $U$, and extend the product globally.  Locality of $K$ and
+$\Delta$ then gives $[K,\Delta]h=0$ near $y$.  Hence the commutator vanishes on
+all local test functions.  Lemma~\ref{lem:killing-derivations}
+therefore makes $K$ Killing.  Conditions (4)--(5) give
+\[
+ d\varphi_i|_x(\nabla_KK)
+ =Kk_i(x)-\operatorname{Hess}\varphi_i|_x(v,v)=0
+ \qquad\text{for every }i.
+\]
+The eigenfunction differentials span $T_x^*M$, so $(\nabla_KK)_x=0$.
+Theorem~\ref{thm:main} completes the proof.
+\end{proof}
+
+There is a shorter coordinate implementation of condition (5).  Choose
+eigenfunctions $z^a=\varphi_{i_a}$, $1\leq a\leq n$, whose differentials are
+independent near $x$, and set
+\begin{equation}\label{eq:indexed-norm}
+ G^{ab}=\Gamma(z^a,z^b),
+ \qquad (G_{ab})=(G^{ab})^{-1},
+ \qquad q=G_{ab}k_{i_a}k_{i_b}.
+\end{equation}
+Then $q=|K|^2$, so \eqref{eq:indexed-acceleration} is equivalent to the single
+coordinate-independent condition $dq|_x=0$.
+
+\section{The global tensor stabilizer, and why it is not enough locally}
+
+There is a simpler matrix condition for \emph{global} Killing fields.  Write
+\begin{equation}\label{eq:global-matrix}
+ D\varphi_i=\sum_a A_{ai}\varphi_a.
+\end{equation}
+For a block-diagonal matrix $A$, continuity of \eqref{eq:global-matrix} on
+$\calA^\infty_{\calS}$ is equivalent to the existence of $C,N<\infty$ such
+that
+\begin{equation}\label{eq:block-growth}
+ \left\|A|_{\calE_\lambda}\right\|_{\mathrm{op}}
+ \leq C(1+\lambda)^N
+ \qquad(\lambda\in\operatorname{Spec}\Delta).
+\end{equation}
+We impose this condition below.
+
+\begin{proposition}[Infinitesimal stabilizer of the triple tensor]
+\label{prop:global-stabilizer}
+The global Killing algebra of $(M,g)$ consists exactly of the matrices $A$
+satisfying \eqref{eq:block-growth} and
+\begin{align}
+ A_{ai}&=-A_{ia},
+ \label{eq:skew}\\
+ (\lambda_a-\lambda_i)A_{ai}&=0,
+ \label{eq:block}\\
+ \sum_p\bigl(
+ A_{pi}c_{pja}+A_{pj}c_{ipa}+A_{pa}c_{ijp}\bigr)&=0
+ \qquad\text{for every }i,j,a.
+ \label{eq:tensor-stabilizer}
+\end{align}
+Equivalently, \eqref{eq:tensor-stabilizer} and \eqref{eq:skew} give the
+derivation identity
+\begin{equation}\label{eq:matrix-derivation}
+ \sum_kc_{ijk}A_{ak}
+ =\sum_pA_{pi}c_{pja}+\sum_qA_{qj}c_{iqa}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+A global Killing field is divergence-free, so it is skew-adjoint on $L^2$,
+giving \eqref{eq:skew}; it commutes with $\Delta$, giving \eqref{eq:block}; and
+\[
+ \int_M D(\varphi_i\varphi_j\varphi_a)\,dV_g=0
+\]
+gives \eqref{eq:tensor-stabilizer}.  Conversely, skew-adjointness and
+\eqref{eq:tensor-stabilizer} imply the Leibniz rule by pairing
+$D(fh)-Df\,h-f\,Dh$ with every smooth test function.  Thus $D$ is a continuous
+derivation; \eqref{eq:block} says that it commutes with $\Delta$.  Apply
+Lemma~\ref{lem:killing-derivations}.
+\end{proof}
+
+The global GO condition therefore has the following fully matrix-valued form.
+For every $x$, every $v$, and a finite $(\alpha_j)$ as in
+\eqref{eq:alpha-representation}, there must be a matrix $A$ satisfying
+\eqref{eq:block-growth}, \eqref{eq:skew}--\eqref{eq:tensor-stabilizer}, and
+\begin{align}
+ \sum_aA_{ai}X_a
+ &=\sum_j\alpha_jG_{ij}(X),
+ \label{eq:global-evaluation}\\
+ \sum_{a,b}A_{ai}A_{ba}X_b
+ &=\sum_{j,l}\alpha_j\alpha_lH_{i;jl}(X)
+ \qquad\text{for every }i.
+ \label{eq:global-acceleration}
+\end{align}
+This is an iff for geodesics to be orbits of \emph{global} one-parameter
+isometry groups.  It becomes an iff for local GO only under an additional
+extension hypothesis saying that every local Killing germ extends globally.
+
+\begin{caution}[The decisive quotient obstruction]
+A closed hyperbolic $n$-manifold, $n\geq2$, is locally symmetric, hence locally
+GO: locally, every geodesic is an orbit of a hyperbolic transvection.  Since
+$\operatorname{Ric}=-(n-1)g$, the Bochner vanishing result
+\cite[Proposition~1]{NikonorovKilling} forces every global Killing field to
+vanish.  Thus its global matrix space
+\eqref{eq:skew}--\eqref{eq:tensor-stabilizer} is zero.  The local Killing fields
+upstairs fail to descend through the deck group.  Therefore replacing the
+sheaf $\calK_{\calS}$ in Theorem~\ref{thm:main} by the global stabilizer in
+Proposition~\ref{prop:global-stabilizer} gives a false local criterion.
+\end{caution}
+
+For the closed manifolds considered here, Definition~\ref{def:local-go} agrees
+with the universal-cover convention used elsewhere in this project.
+
+\begin{proposition}[Local definition versus universal cover]
+\label{prop:universal-cover}
+Let $(M,g)$ be closed and connected.  Then $M$ is locally GO in the sense of
+Definition~\ref{def:local-go} if and only if its universal Riemannian cover
+$\widetilde M$ is a GO manifold in the global sense.
+\end{proposition}
+
+\begin{proof}
+The reverse implication follows by projecting a global Killing field through a
+neighbourhood on which the covering map is an isometry.  For the forward
+implication, the lifted metric is locally GO.  Its local Killing fields span
+every tangent space, so its local-isometry pseudogroup has open orbits;
+connectedness makes that pseudogroup transitive.  Local isometries identify the
+corresponding Killing-germ algebras, hence their dimensions are constant.  Thus
+every point of $\widetilde M$ is $k^*$-regular in Nomizu's terminology.  Since
+$\widetilde M$ is simply connected, Nomizu's smooth global-extension theorem
+\cite{Nomizu} extends every local Killing germ to a global Killing field.
+The cover is complete because $M$ is closed, and global Killing fields on a
+complete Riemannian manifold are complete.  Extending a germ with prescribed
+initial data and zero initial acceleration consequently realizes the entire
+lifted geodesic as its one-parameter orbit.
+\end{proof}
+
+\section{What this does and does not classify}
+
+\begin{checkpoint}[The exact answer]
+Theorem~\ref{thm:main}, or equivalently Theorem~\ref{thm:indexed}, is a genuine
+iff description in the full spectrally labelled triple-product data
+$(\lambda_i,c_{ijk})$.  It is more informative than merely saying that the data
+reconstructs the metric: it identifies the precise local derivation, Killing,
+and geodesic conditions that the constants must support.
+\end{checkpoint}
+
+It is nevertheless a reconstruction-level criterion, not a classification by
+the support sets $\{k:c_{ijk}\neq0\}$ or by a uniform/row-wise bound on their
+sizes.  The latter cannot characterize local GO.  In particular, compact
+hyperbolic manifolds are locally GO but have Anosov geodesic flow, whereas the
+row-bounded hypotheses studied elsewhere in this project force pointwise toral
+geodesic dynamics and exclude Anosov flow.  Conversely, the existing project
+notes prove a row-bounded/GO equivalence only in special test families such as
+left-invariant metrics on $\SU(2)$; the general sparsity-versus-GO problem is
+open.  No such open implication is used in the proofs above.
+
+For real-analytic metrics, Nomizu's Killing-generator theorem \cite{Nomizu}
+gives another version: a Killing germ is determined by a pair $(v,B)$ satisfying
+the full
+curvature-compatibility system, and local GO asks for such a pair with $Bv=0$
+for every $v$.  Since $(\lambda,c)$ reconstructs all metric jets, this is again
+a consequence of the full data.  In the smooth category one must not replace
+actual germs by merely formal jets without a local existence theorem.
+
+\begin{thebibliography}{99}
+
+\bibitem{Grabowski}
+J.~Grabowski,
+\emph{Isomorphisms of algebras of smooth functions revisited},
+Arch. Math. (Basel) \textbf{85} (2005), 190--196.
+\url{https://doi.org/10.1007/s00013-005-1268-3}
+
+\bibitem{KowalskiVanhecke}
+O.~Kowalski and L.~Vanhecke,
+\emph{Riemannian manifolds with homogeneous geodesics},
+Boll. Un. Mat. Ital. B (7) \textbf{5} (1991), 189--246.
+
+\bibitem{NikonorovKilling}
+Yu.~G.~Nikonorov,
+\emph{Geodesic orbit manifolds and Killing fields of constant length},
+Hiroshima Math. J. \textbf{43} (2013), 129--137.
+\url{https://doi.org/10.32917/hmj/1368217953}
+
+\bibitem{NikonorovStructure}
+Yu.~G.~Nikonorov,
+\emph{On the structure of geodesic orbit Riemannian spaces},
+Ann. Global Anal. Geom. \textbf{52} (2017), 289--311.
+\url{https://doi.org/10.1007/s10455-017-9558-0}
+
+\bibitem{Nomizu}
+K.~Nomizu,
+\emph{On local and global existence of Killing vector fields},
+Ann. of Math. (2) \textbf{72} (1960), 105--120.
+\url{https://doi.org/10.2307/1970148}
+
+\bibitem{Schaefer}
+J.~Schaefer,
+\emph{Triple products of eigenfunctions and spectral geometry},
+arXiv:2406.12868 (2024; revised 2026).
+\url{https://arxiv.org/abs/2406.12868}
+
+\end{thebibliography}
+
+\end{document}

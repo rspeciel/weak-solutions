@@ -1,0 +1,496 @@
+% Created: 2026-12-16
+% Edited: none
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\scrN}{N_{\mathrm{scr}}}
+\newcommand{\Op}{\mathcal O}
+\title[Dirichlet screens and transverse modes]{How many transverse modes must carry horizontal energy in a chain of Dirichlet screens?}
+\date{16 December 2026}
+\begin{document}
+\begin{abstract}
+Retaining the horizontal energy of just the propagating transverse
+modes gives the required open-length estimate in height four.
+In large squares the same relaxation can exceed the budget by a
+fixed fraction of the area, even after averaging the sections of
+actual perforated squares. We prove a subquadratic error estimate
+with transverse cutoff three for masks approximable in total length
+by complete rows on long horizontal blocks. The case of unrestricted
+variation on bounded horizontal scales remains open.
+\end{abstract}
+\maketitle
+
+\section{The comparison and its range}
+Take Dirichlet outer walls on $(0,X)\times(0,m)$, $m$ a positive
+integer. At heights $1\le j<m$, impose zero trace except on
+openings $O_j$, each a finite union of open intervals. Write
+$\Op=\sum_j|O_j|$ and $\scrN$ for the Friedrichs count through one
+with multiplicity. In the vertical variable let $P_\Lambda$ project
+onto the normalized Dirichlet sines of frequencies $\nu_l=l\pi/m\le
+\Lambda$. On the screen form domain set
+\[
+ Q_\Lambda(u)=\|P_\Lambda u_x\|^2+\|u_y\|^2-\|u\|^2,\qquad
+ N_\Lambda=\sup\{\dim V: Q_\Lambda|_V\le0\}.
+\]
+All norms here are in the entire rectangle. We only use finite
+dimensional test spaces. For $1\le\Lambda\le\Lambda'$ one has
+$\scrN\le N_{\Lambda'}\le N_\Lambda$. These indices are finite
+by projection onto the retained sines and omission of all screens.
+The omitted transverse form is strictly positive.
+
+For $X=m$ divide the horizontal interval into blocks $I$ of length
+$B\in[1,m]$, with a possible shorter final block. Put
+\[
+ d_B=\sum_{I,j}\min\{|I\cap O_j|,|I\setminus O_j|\}.
+\]
+This is the least total change of row lengths in symmetric difference
+needed to make each row either open or closed throughout each block.
+
+\begin{theorem}\label{repair}
+With an absolute constant $C$, for every square and every such mask,
+\[
+ 4\pi N_3\le \Op+C\big[m+m^2/B+m^{4/3}d_B^{1/3}\big].
+\]
+For rows constant throughout $(0,X)$ one has $4\pi N_3\le\Op$
+for every $X$. In particular the square estimate has error $o(m^2)$
+if $B\to\infty$ and $d_B=o(m^2)$. The same conclusion holds in
+mean if $\mathbb E d_B=o(m^2)$, by concavity.
+\end{theorem}
+
+\begin{theorem}\label{failure}
+There are fixed $\Lambda_*>1$ and $c>0$ such that
+$4\pi N_{\Lambda_*}\ge \Op+c m^2$ for all sufficiently large
+squares with every $p$th row closed and the others open, for a
+suitable fixed integer $p$. Moreover, for the
+\href{../counterexample-searches/2026-12-16-degenerate-square-equivalence.tex}{perforated square families}
+$\mathcal D_n$ there are $D_n\in\mathcal D_n$ such that for all
+sufficiently large $n$,
+\[
+  4\pi\inf_{0\le t<1} N_{\Lambda_*}(t)
+  \ \ge\ |D_n|+c m_n^2
+  \ =\ \int_0^1\Op(t)\,dt+c m_n^2 .
+\]
+Here $m_n=\lceil L_n\rceil+2$ and $O_j(t)$ is the section of
+$D_n+(1,1+t)$ at $y=j$. For these same data $\mathbb E d_{m_n}
+=o(m_n^2)$, so Theorem~\ref{repair} applies.
+\end{theorem}
+
+The loss comes from modes just above the transverse threshold.
+Dropping their horizontal energy makes it cheap to cancel the traces
+of many propagating modes. This is a failure of an upper comparison.
+There is no lower bound on the physical count in Theorem~\ref{failure}.
+
+\section{A finite number of retained modes per unit height}
+We first prove Theorem~\ref{repair}. Identify $v=P_3u$ with its
+vertical coefficient vector depending on $x$. Denote the column of
+samples of the $l$th normalized sine at all interior integer heights
+by $t_l$. For $1\le l<m$ these form an orthonormal basis in
+$\R^{m-1}$. Indices divisible by $m$ have zero samples. The other
+columns agree up to sign with $t_r$ for $l\equiv\pm r\pmod{2m}$,
+$1\le r<m$.
+
+Write $T$ for the matrix with columns $t_l$ for $\nu_l\le3$, and
+\[
+ K=\sum_{\nu_l>3}\frac{t_lt_l^*}{\nu_l^2-1}.
+\]
+The lower bound below uses just $l=2m+r$. For the upper bound each
+of the two progressions per $r$ has frequency step $2\pi$, so
+comparison with the integral after the first term gives
+\begin{equation}\label{cov}
+ (9\pi^2-1)^{-1}I\le K\le
+ \left(\frac{2}{8}+\frac1\pi\int_3^\infty\frac{ds}{s^2-1}\right)I
+ <\frac12 I .
+\end{equation}
+For a set $A$ of closed rows let $T_A$ be row restriction, $K_A$
+the principal submatrix and $W_A=T_A^*K_A^{-1}T_A$, with
+$W_\varnothing=0$. The minimum omitted transverse energy to cancel
+$T_Av$ is $\langle W_Av,v\rangle$. Indeed, after scaling high
+coefficients by $\sqrt{\nu_l^2-1}$, the sample map $S$ satisfies
+$SS^*=K_A$ and the least norm solution is $-S^*K_A^{-1}T_Av$.
+Thus, with $A(x)$ the actual closed set,
+\begin{equation}\label{low}
+ Q_3(u)\ge q_A(v):=\int_0^X
+  \big(\|v'\|^2+\langle[\operatorname{diag}(\nu_l^2-1)
+        +W_{A(x)}]v,v\rangle\big)\,dx.
+\end{equation}
+In particular projection is injective on every nonpositive space.
+Also $0\le W_A\le (9\pi^2-1)I$ by \eqref{cov} and $\|T\|\le1$.
+Adding one row increases $W_A$ by a matrix of rank at most one,
+by the scalar Schur complement, or by projecting the least norm
+problem onto one extra direction.
+
+\subsection{Constant rows}
+Allow either Dirichlet or Neumann horizontal ends on a block of
+length $b$ with fixed $A$. We bound the index of $q_A-\eta\|v\|^2$
+for $0\le\eta\le1$. On a separated horizontal frequency $\xi$
+there is no contribution if $\xi^2>1+\eta$. Otherwise compare
+with the full transverse Dirichlet form at energy $1+\eta-\xi^2$
+with the extra term $16\sum_{j\in A}|u(j)|^2$.
+Eliminating the high sines from that form produces the same low
+diagonal as in the shifted problem, with penalty
+\[
+ T_A^*\big((K_{\xi,\eta})_A+I/16\big)^{-1}T_A,
+ \qquad
+ K_{\xi,\eta}=\sum_{\nu_l>3}
+       \frac{t_lt_l^*}{\nu_l^2-1+\xi^2-\eta}.
+\]
+This follows by the same least norm calculation with an additional
+free residual of weight 16. All omitted weights are positive.
+Since $\xi^2-\eta\le1$,
+\[
+ K-K_{\xi,\eta}\le
+ \sum_{\nu_l>3}\frac{t_lt_l^*}{\nu_l^2(\nu_l^2-1)}
+ \le K/9 < I/16 .
+\]
+Inversion reverses order, so the full form with this penalty has
+at least the shifted low index, by lifting to minimizing extensions.
+
+Now split at the closed rows, allowing independent values on each
+side with Robin coefficient eight on each bank. The original
+penalty is recovered on equal values. On the outer walls one may
+also relax Dirichlet to this Robin condition. For each resulting
+interval of integer height $s$, the positive transverse frequencies
+$z_a$, $a\ge1$, satisfy
+\[
+ s z_a+2\arctan(z_a/8)=a\pi,\qquad
+ z_a\ge a\pi/(s+1/4)
+\]
+by the endpoint conditions on a sine with a phase shift. We claim
+\begin{equation}\label{strip}
+ \sum_{a\ge1}\sqrt{(1-z_a^2)_+}\le (s-1)/4.
+\end{equation}
+For $s=1,2$ the sum vanishes. For $s=3,4$ the first term alone
+is possible and the displayed frequency bound suffices. For $s\ge5$
+put $r=(s+1/4)/\pi$, $k=\lfloor r\rfloor$, $\rho=r-k$, and
+$f(t)=\sqrt{1-(t/r)^2}$ on $[0,r]$. Concavity gives
+\[
+ \frac{\pi r}{4}-\sum_{a=1}^k f(a)
+ \ge \frac{1-f(k)}2+\frac{2\rho}{3} f(k)
+ \ge\frac12-\frac1{3\sqrt{2r}}>\frac5{16}.
+\]
+Indeed on $[k,r]$ use $f(t)\ge f(k)\sqrt{(r-t)/\rho}$ for
+$\rho>0$. Then use $f(k)\le\sqrt{2\rho/r}$ when its coefficient
+is negative and maximize $(1/2-2\rho/3)\sqrt\rho$ at $1/4$.
+This proves \eqref{strip}.
+
+Through $1+\eta$ there are $O(m)$ transverse frequencies in all,
+and the increase of each square root is at most $\sqrt\eta$.
+Summing $s-1$ gives the number of open rows. Horizontal Dirichlet
+counting costs at most $b/\pi$ times the sum of the square roots.
+With Neumann ends add at most one per transverse frequency, including
+any exact thresholds. This proves the constant-row assertion with
+$\eta=0$ and, on a Neumann block, gives
+\begin{equation}\label{block}
+ 4\pi n_{\le0}(q_A-\eta\|\cdot\|^2)
+ \le b\,(m-1-|A|)+C m(1+b\sqrt\eta).
+\end{equation}
+
+\subsection{Changing rows on part of each block}
+On any finite nonpositive space for $q_A$ with global Dirichlet
+ends, give $v$ its $L^2$ norm. Evaluation $E_x:v\mapsto v(x)$
+has norm at most $\sqrt2$, since $\|v'\|\le\|v\|$ and
+$\|v(x)\|^2\le2\|v\|\,\|v'\|$.
+Choose a blockwise constant mask $A'$ attaining $d_B$.
+The increase of $q$ on this space is majorized by a positive form
+of trace $O(d_B)$. Indeed at each $x$ first add the closures
+$A'(x)\setminus A(x)$ and ignore the subsequent decrease.
+Each rank-one increment $W$ costs at most $2(9\pi^2-1)$ in
+$\tr(E_x^*WE_x)$, and the integrated number of changes is $d_B$.
+
+Discarding at most $C d_B/\eta$ directions leaves a nonpositive
+space for $q_{A'}-\eta\|\cdot\|^2$. Allow Neumann cuts between
+blocks and sum \eqref{block}, changing the total open length by at
+most $d_B$. For $d_B>0$ choose $\eta=(d_B/m^2)^{2/3}$.
+If $d_B=0$ no directions need be discarded and we use $\eta=0$.
+Together with \eqref{low} this proves Theorem~\ref{repair}.
+
+\section{Why retaining only the propagating modes fails}
+Fix a large integer $p$ and set $\Lambda_*=1+1/(2p)$.
+Take an inner vertical interval of height $H=Np=m-O(p)$ starting at
+$p$, with its upper endpoint at most $m-2$. Take $N$ maximal with
+these properties. We build trials on this interval with Dirichlet
+conditions at both ends and zero values every $p$ units. They are
+extended by zero to the large box. In the inner interval write
+$\omega_l=l\pi/H$ and use its normalized sine basis.
+
+\subsection{Cancelling all the required traces}
+Keep the inner coefficients $a_l$ for $\omega_l<1$ and write
+$R^2=\operatorname{diag}(1-\omega_l^2)$ on them.
+Group by $l\equiv\pm j\pmod{2N}$, $1\le j<N$.
+The remaining multiples of $N$ already vanish at the required
+heights. Within each group all sample vectors agree up to signs
+$\sigma_l$. Use additional frequencies $1+1/p\le\omega_l\le2$
+in the same group, setting
+\[
+ S_j=\sum_{\rm additional}\frac1{\omega_l^2-1},\qquad
+ b_l=-\frac{\sigma_l\sum_{\rm low}\sigma_i a_i}
+                  {(\omega_l^2-1)S_j}.
+\]
+All required traces cancel. The added transverse energy is
+$\langle C_j a,a\rangle$ with $C_j=\sigma\sigma^*/S_j$ on
+the low coefficients of this group. Uniformly in $N,j$,
+\[
+ S_j\gtrsim p\log p,\qquad \tr C_j=O(1/\log p).
+\]
+Indeed each progression has step $2\pi/p$. The $r$th additional
+frequency above the lower cutoff is at most $1+(1+2\pi r)/p$,
+so the first $\lfloor(p-1)/(2\pi)\rfloor$ terms give the claimed
+harmonic sum. The low group has $O(p)$ elements.
+
+Write $C$ for the direct sum with zero on the multiples of $N$.
+Interlacing gives
+\begin{equation}\label{loss}
+ \tr\sqrt{(R^2-C)_+}\ge H/4-1-O(N/\sqrt{\log p}).
+\end{equation}
+In fact within one group the intervals between ordered eigenvalues
+before and after the rank-one subtraction have disjoint interiors,
+with total length $\tr C_j$. Their integrals of
+$\mathbf 1_{t>0}/(2\sqrt t)$ sum to at most $\sqrt{\tr C_j}$.
+The initial sum is at least $H/4-1$ by decreasing rectangular sums.
+
+\subsection{The projection is in the enclosing square}
+The extra inner frequencies are above the cutoff by $1/(2p)$ or more.
+After extension by zero, each has overlap $O_p(1/m)$ with each
+retained outer sine. Integrate by parts twice on the inner interval.
+The difference of squared frequencies is bounded away from zero
+for fixed $p$, and each endpoint product of a normalized inner
+derivative and an outer value is $O((Hm)^{-1/2})$.
+There are $O(m)$ frequencies on either side, so the corresponding
+projection matrix has Hilbert--Schmidt norm $O_p(1)$.
+The correction map $a\mapsto b$ has norm $O_p(1)$ by the disjoint
+groups and the formula above. For $\varepsilon=1/(10p)$ discard
+$O_p(1)$ low directions, by singular values, to make the projected
+correction have norm at most $\varepsilon$. On the remaining fixed
+subspace $U$ the full projected extension has norm at most
+$1+\varepsilon$. Restricting $R^2-C$ to $U$ loses $O_p(1)$
+in \eqref{loss} by interlacing, since the largest eigenvalue is
+at most one.
+
+For horizontal length $L=m-O(1)$ use Dirichlet ends. On coefficients
+$a(x)\in U$ the trial form is bounded above by
+\[
+ (1+\varepsilon)^2\int\|a'\|^2-
+ \int\langle (R^2-C)a,a\rangle .
+\]
+Diagonalize the compression to $U$, use horizontal sines and count
+integer parts. The extension is injective by the inner low coefficients.
+Consequently
+\begin{equation}\label{many}
+ N_{\Lambda_*}\ge
+ \frac{L}{\pi(1+\varepsilon)}
+ \left(\frac H4-O(N/\sqrt{\log p})-O_p(1)\right)-O(H).
+\end{equation}
+These are conforming piecewise smooth trials. Vanishing at the full
+chosen sections permits separate zero extension of the pieces.
+Fix $p$ so large that the $O(N/\sqrt{\log p})$ term is at most
+$N/8$. Then the lower limit of $4\pi N_{\Lambda_*}/m^2$ is at
+least $(1-1/(2p))/(1+1/(10p))>1-1/p$. This proves the first
+assertion of Theorem~\ref{failure} since the complete mask has
+$\Op=(1-1/p)m^2+O(m)$.
+
+\subsection{The sampled masks}
+In the notation of the square equivalence let $L=L_n=\pi\sqrt{M_n}$,
+$M_n=5^{2n-1}$, $m=m_n$. Use all the layers $(rp-2,rp-1)$ contained
+in $(0,L)$, $r\ge1$. Perforate each grid cell whose closed vertical
+projection lies inside such a layer, deleting only its prescribed
+concentric square of side $(1-1/M_n)L/M_n$.
+The deleted area differs from $L\lfloor(L+1)/p\rfloor$ by
+$O(L^2(L/M_n)+L^2/M_n)=o(L^2)$, by counting the two edge cells
+per layer and all collars.
+
+For any $0\le t<1$ the section at integer $j$ in the translated
+box samples the original height $j-1-t\in(j-2,j-1]$. Hence a
+deleted core can meet it only at $j=rp$. Our inner vertical interval is inside
+$(1+t,1+t+L)$ and we use horizontal interval $(1,1+L)$. Thus
+\eqref{many} applies at every shift. Fubini gives the stated
+integrated failure. This does not require that every selected row
+be blocked for every shift. Indeed take as comparison the mask
+closing every $rp$ row and opening all others. Padding contributes
+$O(m)$ to the expected mismatch. On the chosen layers the missed
+closings integrate to at most the undeleted area there, by Fubini.
+An incomplete end layer contributes at most $O(m)$. Hence
+$\mathbb E d_m=o(m^2)$, completing Theorem~\ref{failure}.
+
+\section{The first three nontrivial heights}
+\begin{proposition}\label{lowh}
+For arbitrary openings and Dirichlet ends, $m\le4$ implies
+$4\pi N_1\le\Op$. For $m=5$ the estimate for $N_1$ can fail even
+when the first row is entirely closed. For $m=6$ it can fail with
+every row constant.
+\end{proposition}
+
+Heights at most three have a strict transverse gap. Write $h=m$ for
+$4\le h\le6$, $\phi(y)=\sqrt{2/h}\sin(\pi y/h)$,
+$z=1-\pi^2/h^2$ and $a=\langle u,\phi\rangle$ on a vertical slice.
+Only $a$ carries horizontal energy in $Q_1$. For the set $A$ of
+closed interior rows the least transverse energy
+$\|u_y\|^2-\|u\|^2$ at fixed $a$ is $V_A|a|^2$, where
+\begin{equation}\label{V}
+ V_A=\frac{z^2}{-z-S},\qquad
+ S=\sum_{[d,e]}
+ \frac{(\phi(d)^2+\phi(e)^2)\cos(e-d)-2\phi(d)\phi(e)}
+ {\sin(e-d)} .
+\end{equation}
+The intervals are consecutive between points of $A\cup\{0,h\}$.
+In fact the form is strictly positive on $\phi^\perp$ by
+$2\pi/h>1$. Its Dirichlet operator $F=-\partial_y^2-1$ on the
+cut intervals is invertible, since no positive integer is a
+multiple of $\pi$. The constrained minimizer at $a=1$ is
+$F^{-1}\phi/\langle F^{-1}\phi,\phi\rangle$.
+The denominator cannot vanish by strict positivity on $\phi^\perp$.
+On each interval $F^{-1}\phi=(g-\phi)/z$, with $g''+g=0$
+and $g=\phi$ at the endpoints. Green's formula gives
+$-z\langle g,\phi\rangle=S$, as the terms with $\phi'$ cancel.
+This proves \eqref{V}.
+
+\subsection{Height four}
+For $k=3-|A|$ open rows, \eqref{V} gives
+\[
+ V_A\ge v_k,\qquad (v_0,v_1,v_2,v_3)=(11,49/25,3/25,-48/125).
+\]
+Projection bounds $N_1$ above by the Dirichlet count through zero of
+$-\partial_x^2+v_{k(x)}$ by the same injectivity argument as
+in \eqref{low}. If this count is $n>0$, its $n$th eigenfunction
+$w$ has $n$ nodal intervals by Sturm oscillation. On each of these,
+$t=w'/w$ runs from $+\infty$ to $-\infty$ with
+$-t'\le t^2-v_{k(x)}$, without a monotonicity assumption. Put
+\[
+ F_0(t)=\max_{1\le k\le3}(t^2-v_k)/k.
+\]
+On $|t|\le\sqrt{11}$ one has $-t'\le k(x) F_0(t)$, including
+$k=0$. Integrate by a primitive of
+$\mathbf1_{|t|<\sqrt{11}}/F_0(t)$, which is Lipschitz. Writing
+$b=\sqrt{3v_2-2v_3}$, $a_*=\sqrt{2v_1-v_2}$, the open length
+charged to each nodal interval is at least
+\begin{align*}
+ \int_{-\sqrt{11}}^{\sqrt{11}}\frac{dt}{F_0(t)}
+ &=2\left(
+  3\int_0^b\frac{dt}{t^2-v_3}
+ +2\int_b^{a_*}\frac{dt}{t^2-v_2}
+ +\int_{a_*}^{\sqrt{11}}\frac{dt}{t^2-v_1}\right)\\
+ &>2(5.047+0.917+0.324)>4\pi .
+\end{align*}
+Summing proves the estimate.
+
+\subsection{Heights five and six}
+In height five close row one everywhere. Open rows $2,3,4$ on a
+central interval and close them on two tails. Formula \eqref{V}
+gives $V_{\{1\}}<-0.45$ and $V_{\{1,2,3,4\}}<11$.
+For the comparison potentials $-r^2=-0.45$ in the centre and
+$11$ on the tails, take central length and individual tail length
+\[
+ b_0=\frac2r\arctan\frac7{2r},\qquad
+ b_1=\frac1{\sqrt{11}}\operatorname{arctanh}\frac{2\sqrt{11}}7 .
+\]
+There is a zero Dirichlet state. Match a cosine about the centre
+to a hyperbolic sine from each endpoint, using logarithmic
+derivative $7/2$ at the left join and $-7/2$ at the right.
+Thus the actual minimized form is strictly negative on the scalar
+state. To obtain a conforming trial, multiply the state by the
+slice minimizers at $a=1$ and interpolate those minimizers across
+arbitrarily short intervals on the central side of each join.
+Their first coefficients stay one and they vanish at the always
+closed row. The extra transverse cost tends to zero, while $Q_1$
+sees no change in horizontal energy. Hence $N_1\ge1$ although
+$\Op=3b_0<12.36<4\pi$. For the actual screen, cutting at row one
+leaves only the height-four problem and an inactive strip.
+
+In height six close rows one and two everywhere, opening the rest.
+Now $V_{\{1,2\}}<-0.608$. Taking the fixed slice minimizer times
+horizontal Dirichlet sines gives
+$\liminf_{X\to\infty}\pi N_1/X\ge\sqrt{0.608}>3/4$.
+Again the physical strip is covered by height four.
+
+\paragraph{Arithmetic.}
+The accompanying \href{2026-12-16-dirichlet-screen-chain/check.py}{rational checker}
+uses \eqref{V} for all eight height-four masks and for the three
+specified masks in heights five and six. The integrals above use
+$\arctan$ or differences of $\operatorname{arctanh}$ at arguments
+strictly between zero and one after inversion where necessary.
+It checks the three lower bounds and $3b_0<12.36$ by interval
+arithmetic and Taylor remainders. Run from the project root with
+\begin{quote}\small
+\texttt{PYTHONDONTWRITEBYTECODE=1 python3}\\
+\hspace*{1em}\nolinkurl{research/circular-holes/2026-12-16-dirichlet-screen-chain/check.py}
+\end{quote}
+on one line. No computation enters Theorems~\ref{repair} and~\ref{failure}.
+
+\section{Scope and literature}
+The \href{2026-12-16-parallel-screens.tex}{parallel screen calculation}
+eliminates the interiors of strips at fixed horizontal frequency.
+Here we retain horizontal differentiation on a prescribed set of
+vertical modes. Neither comparison prices arbitrary masks with
+the required constant so far. If the bound of Theorem~\ref{repair}
+holds with $o(m^2)$ in place of its error for all sampled masks,
+the \href{../counterexample-searches/2026-12-16-degenerate-square-equivalence.tex}{square equivalence and its screen corollary}
+give planar Dirichlet P\'olya. The condition on $d_B$ is a genuine
+restriction. For example alternating open and closed horizontal
+intervals of length one on all rows have $d_B/m^2\to1/2$
+for any $B\to\infty$.
+
+A search on 16 December 2026 for spectral counting and mode
+estimates on strips coupled through windows located P.~Exner
+and S.~A.~Vugalter,
+\href{https://arxiv.org/pdf/funct-an/9709003}{\emph{Bound-state
+asymptotic estimates for window-coupled Dirichlet strips and layers}},
+Theorem~2.1 and formulas (2.13)--(2.16). For two infinite Dirichlet
+strips coupled by finitely many windows, their theorem gives one
+simple discrete eigenvalue for small enough window parameter
+$2\sum a_j^2$, with $a_j$ the half-widths. Their lower estimate
+separates the lowest transverse sine and keeps kinetic energy
+to control asymmetric windows. The present bounds concern fixed
+energy, bounded boxes and an unbounded number of rows. No result
+from that paper is used. This comparison makes no novelty claim.
+
+\section*{Status and open questions}
+\begin{description}\raggedright
+\item[Question.] Theorems~\ref{repair},
+\ref{failure} and Proposition~\ref{lowh}.
+\item[Status.] Restricted upper estimates proved and the
+propagating-mode relaxation refuted. Unrestricted screens and the
+physical conjecture remain open.
+\item[Hypotheses.]
+Unit spacing and energy, integer height, Dirichlet outer walls,
+inclusive count with multiplicity. Theorem~\ref{repair} specifies
+the required approximation by complete rows.
+\item[Inputs.]
+Square equivalence, parallel screens, frontier and failure register.
+Min--max, trace and sine expansions, interlacing, Sturm oscillation.
+\item[Conclusion.]
+Cutoff three handles all masks with $d_B=o(m^2)$ at growing $B$.
+No estimate here makes the error subquadratic for general masks.
+\item[Obstructions.]
+Cancelling traces with modes just above the threshold costs
+$O(1/\log p)$ per group in the transverse form. The resulting
+upper comparison fails even with the infimum over shifts against
+the integrated budget.
+\item[Code and data.] This run and the same-named
+directory containing \texttt{check.py}.
+\item[Numerical evidence.]
+The only arithmetic certificate checks the explicit constants of
+Proposition~\ref{lowh}. No unavailable input is needed.
+\item[Checks and limitations.]
+The rational checker passed for the eleven masks, three slope
+integrals and two length comparisons. Two pdfLaTeX passes in a
+temporary directory gave clean final diagnostics. An initial
+review caught the shift offset in the layers. The corrected
+choice is $(rp-2,rp-1)$. Independent recheck of the corrected
+sampling, eventual quantifier, both theorems and the finite-height
+proof reported no remaining gap. The reviewer also read and
+replayed the checker.
+No formal proof.
+\item[Next step.]
+In \eqref{low} keep the bounded rank-one changes of $W_A$ but
+estimate the index over many changing rows without charging the
+entire mismatch $d_B$. The test is positive density of variations
+on bounded horizontal scales.
+\end{description}
+\end{document}

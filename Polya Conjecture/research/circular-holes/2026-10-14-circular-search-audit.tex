@@ -1,0 +1,55 @@
+% Created: 2026-10-14
+% Edited: 2026-11-19, 2026-12-15
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\hypertarget{circular-domain-search-audit--14-october-2026}{%
+\section{Circular-domain search audit --- 14 October 2026}\label{circular-domain-search-audit--14-october-2026}}
+\setlength{\emergencystretch}{4em}
+\paragraph{A missing cluster on the same mesh.}
+For 19 nearly packed holes a 160-mode request jumped from
+$3526.692$ to $3750.569$ at position 139.
+The 320- and 480-mode requests agree in their first \textbf{320} values to relative discrepancy \texttt{1.22e-14}. Both return 15 values near \texttt{3526.69204962}, at positions 136--150; the original request returned only three before jumping to a higher value. The maximum relative discrepancy between the original and guarded first 160 values is \texttt{0.081401}.
+
+The refined 512-mode run gives ratio $1.624075067$ at position 150. Thus the change from $1.784058726$ to $1.639109693$ occurs on the \textbf{same mesh}, while the further change to $1.624075067$ is associated with changing the polygon boundary and mesh. They must not be attributed together to spatial discretization error. In particular, the original coarse shrinking comparison that appeared to improve the ratio to approximately \texttt{1.64630} is overturned by the original geometry's guarded value \texttt{1.63911}.
+
+For the 37-hole configuration \texttt{hex\_l3\_p0.98\_a0.00}, a 480-mode same-mesh request agrees with the original first 160 values to relative discrepancy \texttt{6.67e-15}. Its tested prefix minimum remains \texttt{1.985123010} at position 126; the refined mesh gives \texttt{1.972529705} there. No omission was observed in that tested prefix.
+
+The replay is implemented in \href{2026-10-14-circular-search-audit/cluster_replay.py}{cluster\_replay.py}, with \href{2026-10-14-circular-search-audit/cluster_audit_results.json}{combined receipts}, full 320/480-mode JSON receipts, meshes and spectra, and the 320-mode 19-hole eigenvectors retained beside this report. Running \texttt{cluster\_replay.py\ -\/-rerun} recomputes these three same-mesh controls; without that flag it verifies and compares their saved outputs.
+
+Small residuals and mass orthogonality concern returned vectors.
+Missing modes can mask a surplus even on the discrete domain.
+An independently validated trial subspace can still prove a surplus.
+
+\paragraph{Geometry checks.}
+The implementation under review is \href{2026-10-14-high-perimeter-circular-search/computations/circular_fem.py}{circular\_fem.py}. It uses conforming quadratic triangular elements, a polygon inscribed in the unit outer circle, and polygons circumscribed about the circular holes. The area used in the Pólya comparison is the original circular-domain area, not the smaller mesh area.
+
+The original centroid checks alone would not establish triangle containment. The independent \href{2026-10-14-circular-search-audit/audit.py}{audit script} instead checks the minimum distance from \textbf{each retained triangle} to \textbf{each hole center}, including the center-inside-triangle case, and checks every vertex lies within the outer disc. It also checks boundary-edge incidence and reconstructs the complete excluded quadratic boundary degrees of freedom.
+
+The script independently replays full triangle-circle containment and boundary elimination for all eight high-rank meshes, both final 640-mode meshes, and the largest-perimeter 127-hole mesh. All passed. It also verifies that the 61- and 127-hole 256/512-mode comparisons use identical meshes and degrees of freedom: their maximum relative prefix changes are \texttt{1.29e-14} and \texttt{1.23e-14} respectively.
+
+For concentric annuli with $r=.35,.6$, scanning the zeros of
+$J_m(q)Y_m(rq)-Y_m(q)J_m(rq)$ with steps $.08,.053$ and angular
+multiplicities $1,2,2,\ldots$ gave the expected positive FEM error
+through rank 80. Maximum relative errors were about $.001921,.004464$.
+These are floating checks, without certified root isolation.
+The complete results, spectra, and geometry receipts are in \href{2026-10-14-circular-search-audit/audit_results.json}{audit\_results.json}. The two control meshes and finite-element spectra are retained in \texttt{data/annulus\_r0.35.npz} and \texttt{data/annulus\_r0.6.npz}.
+
+\href{2026-10-14-circular-search-audit/followup_audit.py}{followup\_audit.py} checks all available broad, perimeter, high-rank and many-hole records for the requested stored-array lengths, positivity and ordering, normalization, best-position summaries, exact agreement between JSON and \texttt{.npz} arrays, and saved residual thresholds. It records source-file hashes so each result names its actual input snapshot. These are \textbf{stored-record consistency checks}, not a check that all lower finite-element modes were returned.
+\end{document}

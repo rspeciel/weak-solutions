@@ -1,0 +1,965 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[left=1in,right=1in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\pa}{\partial}
+\newcommand{\La}{\Lambda}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\pair}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cP}{\mathcal{P}}
+
+\theoremstyle{plain}
+\newtheorem{target}{Target}[section]
+\newtheorem{proposed}[target]{Proposed lemma}
+\newtheorem{checkpoint}[target]{Checkpoint}
+
+\theoremstyle{definition}
+\newtheorem{established}[target]{Established result}
+\newtheorem{heuristic}[target]{Heuristic}
+\newtheorem{failure}[target]{Failure criterion}
+\newtheorem{warning}[target]{Warning}
+
+\title{03. Proof Program for the Smooth Anisotropic Calder\'on Problem}
+\author{}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This module records the proof-side program for the full-data,
+zero-frequency anisotropic Calder\'on problem on smooth compact manifolds of
+dimension \(n\geq3\).  It seeks to turn
+boundary-jet determination into genuine collar rigidity through an exact
+Riccati evolution for interior Dirichlet-to-Neumann maps, and then to
+globalize by layer stripping and the Poisson embedding.  Its first
+checkpoints are a product-collar linearization and a perturbative
+near-Euclidean theorem.  The conformal subproblem is owned by Module~04 and
+counterexample routes by Module~05.  Established results, proposed lemmas,
+heuristics, and failure criteria are marked as such throughout.  No claim is
+made here that the proof program has been completed.
+\end{abstract}
+
+\tableofcontents
+
+\section{The target, the gauge, and the present status}
+
+\paragraph{Status convention.}
+Definitions and displayed derivations are given directly.  Claims used
+as mathematical input are marked \emph{Established result}; steps not
+currently proved are marked \emph{Proposed lemma}, \emph{Checkpoint}, or
+\emph{Heuristic}; and decisive obstructions are marked
+\emph{Failure criterion} or \emph{Warning}.  In particular, no proposed
+lemma in this note is being asserted as a theorem.
+
+\subsection{Geometric formulation of the data}
+
+Let \(M\) be a smooth, compact, connected \(n\)-dimensional manifold with
+nonempty smooth boundary, where \(n\geq3\), and let \(g\) be a smooth
+Riemannian metric on \(M\).  We use the sign convention
+\[
+  \Delta_g u
+  =
+  |g|^{-1/2}\pa_i
+  \bigl(|g|^{1/2}g^{ij}\pa_j u\bigr).
+\]
+Thus \(-\Delta_g\) is nonnegative with Dirichlet boundary conditions.
+For \(f\in H^{1/2}(\pa M)\), let \(u_f\in H^1(M)\) be the unique solution
+of
+\[
+  \Delta_g u_f=0\quad\text{in }M,
+  \qquad
+  u_f|_{\pa M}=f.
+\]
+The Dirichlet-to-Neumann map is
+\[
+  \La_g:H^{1/2}(\pa M)\longrightarrow H^{-1/2}(\pa M),
+  \qquad
+  \La_gf=\pa_{\nu_g}u_f|_{\pa M},
+\]
+where \(\nu_g\) is the outward unit normal.  Equivalently,
+\begin{equation}\label{eq:dn-energy}
+  \pair{\La_gf}{k}
+  =
+  \int_M \pair{\nabla u_f}{\nabla u_k}_g\,dV_g.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:markov-properties}
+  \La_g1=0,\qquad
+  \La_g=\La_g^*,\qquad
+  \pair{\La_gf}{f}\geq0.
+\end{equation}
+These zero-frequency identities will be treated as structural data, not
+as incidental properties.
+
+When two manifolds \(M_1,M_2\) are compared, a fixed diffeomorphism
+\(\phi:\pa M_1\to\pa M_2\) is part of the experiment.  Pulling boundary
+functions and distributions back by \(\phi\), the assertion
+\(\La_{g_1}=\La_{g_2}\) always means equality under this prescribed
+boundary identification.  To simplify notation, we identify the two
+boundaries and write \(\phi=\Id\).
+
+\subsection{The unavoidable gauge}
+
+If \(F:M\to M\) is a diffeomorphism satisfying
+\(F|_{\pa M}=\Id\), then the change-of-variables formula gives
+\begin{equation}\label{eq:gauge}
+  \La_{F^*g}=\La_g.
+\end{equation}
+Consequently, a metric can at best be recovered up to the action of
+\[
+  \Diff_0(M)
+  :=
+  \{F\in\Diff(M):F|_{\pa M}=\Id\}.
+\]
+This is an equality of boundary operators under a fixed identification,
+not merely an equality of their spectra.
+
+\begin{target}[The smooth anisotropic Calder\'on conjecture]
+\label{target:main}
+Let \((M_j,g_j)\), \(j=1,2\), be smooth compact connected Riemannian
+manifolds of dimension \(n\geq3\) with identified boundaries.  Prove that
+\[
+  \La_{g_1}=\La_{g_2}
+  \quad\Longrightarrow\quad
+  F^*g_2=g_1
+\]
+for a diffeomorphism \(F:M_1\to M_2\) whose boundary restriction is the
+prescribed identification.
+\end{target}
+
+The word ``smooth'' in Target~\ref{target:main} is decisive.  In the
+real-analytic category the metric is fixed by its Taylor series on a
+collar and analytic continuation can propagate the boundary
+identification.  A smooth tensor can vanish to infinite order on
+\(\pa M\) and nevertheless be nonzero at every positive normal depth.
+
+\subsection{What is known and what is not}
+
+\begin{established}[Analytic and structured positive results]
+\label{est:analytic}
+Lee and Uhlmann proved an anisotropic uniqueness theorem for
+real-analytic conductivities under the global hypotheses in
+\cite{LeeUhlmann1989}.  Lassas and Uhlmann subsequently proved the
+topology-free compact connected real-analytic result in dimension
+\(n\geq3\), modulo boundary-fixing isometry
+\cite{LassasUhlmann2001}.  Smooth uniqueness is also known under
+additional geometric equations or structures, including Einstein
+metrics and several transversally anisotropic settings
+\cite{GuillarmouSaBarreto2009,DSFKSU2009,DSFKLS2016}.
+None of these theorems proves Target~\ref{target:main} for an arbitrary
+smooth metric.
+\end{established}
+
+\begin{established}[Poisson embedding]
+\label{est:poisson}
+For a smooth compact connected manifold, the map
+\[
+  \cP_g:M^\circ\longrightarrow\mathcal D'(\pa M),
+  \qquad
+  \cP_g(x)(f)=u_f(x),
+\]
+is a smooth embedding.  Moreover, if the Poisson images of two metrics
+can be identified in the manner specified in
+\cite{LassasLiimatainenSalo2020}, the induced identification is a
+boundary-fixing isometry in dimension \(n\geq3\).  The missing smooth
+step is to obtain equality of those images from equality of the outer
+DN maps.
+\end{established}
+
+\begin{warning}[A withdrawn claimed solution]
+\label{warn:withdrawn}
+A preprint claiming the general anisotropic theorem was withdrawn in
+September 2024.  The arXiv record states that the argument is incorrect
+\cite{UhlmannZhai2024}.  It is not a result and will not be used as an
+input.
+\end{warning}
+
+\begin{warning}[Related 2026 counterexamples are not counterexamples to
+the target]
+\label{warn:2026}
+Daud\'e, Enciso, Helffer, Kamran, and Nicoleau construct smooth and
+Gevrey nonuniqueness for a metric with a fixed nonconstant potential and
+for anisotropic conductivity at a fixed nonzero frequency
+\cite{DEHKN2026}.  Their work explicitly leaves the classical
+zero-frequency smooth anisotropic problem open.  In particular, it
+invalidates any collar argument that ignores the special identities
+\eqref{eq:markov-properties}, but it does not invalidate a genuinely
+zero-frequency argument.
+\end{warning}
+
+\subsection{Five distinctions that every proposed argument must pass}
+
+Every calculation below will be audited against the following list.
+
+\begin{enumerate}
+  \item[\textbf{A1.}] \textbf{Zero versus nonzero frequency.}
+        The equation is \(\Delta_g u=0\), not
+        \((-\Delta_g-\lambda)u=0\) for a fixed \(\lambda\neq0\).
+  \item[\textbf{A2.}] \textbf{Full versus partial boundary data.}
+        Equality means equality of the entire operator on \(\pa M\).
+        Disjoint-set or same-patch partial-data counterexamples do not
+        settle this problem.
+  \item[\textbf{A3.}] \textbf{Smooth uniform ellipticity versus singularity.}
+        Degenerate transformation-optics metrics are outside the target.
+  \item[\textbf{A4.}] \textbf{Exact operator equality versus weaker coincidences.}
+        Isospectrality, unitary conjugacy, and an arbitrarily small
+        operator error are not equality under the prescribed boundary
+        identification.
+  \item[\textbf{A5.}] \textbf{Nongauge nonuniqueness.}
+        Any proposed pair must be proved inequivalent under
+        \(\Diff_0(M)\).
+\end{enumerate}
+
+\section{Established analytic inputs}
+
+\subsection{A metric Alessandrini identity}
+
+Work temporarily in a fixed coordinate domain and write
+\[
+  A(g)^{ij}=|g|^{1/2}g^{ij}.
+\]
+If \(u_1\) is \(g_1\)-harmonic with boundary value \(f\), and \(u_2\) is
+\(g_2\)-harmonic with boundary value \(k\), integration by parts gives
+\begin{equation}\label{eq:metric-alessandrini}
+  \pair{(\La_{g_1}-\La_{g_2})f}{k}
+  =
+  \int_M
+  \bigl(A(g_1)^{ij}-A(g_2)^{ij}\bigr)
+  \pa_i u_1\,\pa_j u_2\,dx,
+\end{equation}
+provided the boundary densities and the boundary identification are
+handled consistently.  Intrinsically, one can fix a reference density
+and regard \(A(g)\) as a symmetric contravariant tensor density.
+
+\begin{warning}[The unknown is in the principal part]
+\label{warn:principal}
+For high-frequency harmonic ansatzes, both derivatives in
+\eqref{eq:metric-alessandrini} can have size \(\tau\).  A metric
+perturbation therefore contributes at order \(\tau^2\); it cannot simply
+be placed among lower-order CGO errors.  Any near-Euclidean nonlinear
+argument must either solve the perturbed principal equation uniformly or
+use an inverse-function framework with a uniform linear estimate.
+\end{warning}
+
+\subsection{Boundary determination}
+
+Choose boundary normal coordinates \((r,y)\), where \(r\geq0\) is
+distance measured into \(M\).  Then
+\begin{equation}\label{eq:normal-form}
+  g=dr^2+h(r,y,dy).
+\end{equation}
+The DN map is an elliptic pseudodifferential operator of order one and,
+with the outward normal convention used above,
+\begin{equation}\label{eq:principal-symbol}
+  \sigma_1(\La_g)(y,\eta)=|\eta|_{h(0)}.
+\end{equation}
+The lower-order symbol terms recursively determine the normal
+derivatives of \(h\) at \(r=0\), after boundary-normal gauges are
+identified.
+
+\begin{established}[Boundary jets]
+\label{est:jets}
+If \(\La_{g_1}=\La_{g_2}\), then after a boundary-fixing gauge change the
+metrics have the same complete Taylor series in boundary normal
+coordinates:
+\[
+  \pa_r^m h_1(0,y)=\pa_r^m h_2(0,y),
+  \qquad m=0,1,2,\ldots.
+\]
+The statement follows from the full-symbol factorization of the
+Laplace--Beltrami operator; see
+\cite{LeeUhlmann1989,JoshiLionheart2005}.
+\end{established}
+
+\begin{warning}[Infinite-order agreement is not a collar]
+\label{warn:flat}
+For example, \(e^{-1/r^2}T(y)\), extended by zero at \(r=0\), is a smooth
+tensor flat at \(r=0\) but nonzero for \(r>0\).  Consequently,
+Theorem~\ref{est:jets} alone supplies no open set on which the two smooth
+metrics agree.  This is exactly where analytic continuation enters the
+real-analytic proofs and exactly where a smooth proof needs a new idea.
+\end{warning}
+
+\subsection{Runge approximation and harmonic separation}
+
+\begin{established}[Runge approximation]
+\label{est:runge}
+Unique continuation for the Laplace--Beltrami operator implies the
+standard Runge density statement: harmonic functions generated from an
+open boundary source set are dense, on a relatively compact interior
+region, among functions harmonic on a slightly larger neighborhood,
+subject to the usual connectivity condition on the complement.  This
+allows global boundary solutions to approximate local harmonic probes.
+\end{established}
+
+Runge approximation has two roles in the proposed proof.  First, it lets
+one test local tensor coefficients using globally accessible harmonic
+functions.  Second, after a geometric layer is known, it supplies the
+density required to transfer the Cauchy data to the new interior
+interface.  It also implies that harmonic functions separate interior
+points and tangent vectors, which underlies
+Theorem~\ref{est:poisson}.
+
+\section{Primary proof route: an exact DN flow}
+
+\subsection{Interior DN maps and the sign convention}
+
+Let a normal collar be parameterized by \(0\leq r<r_0\), with
+\(g=dr^2+h(r)\), and set
+\[
+  M_r=\{x\in M:\dist_g(x,\pa M)\geq r\},
+  \qquad
+  \Sigma_r=\pa M_r.
+\]
+We restrict to a collar interval before the normal exponential map
+develops focal points.  The outward unit normal of the remaining
+interior \(M_r\) along \(\Sigma_r\) is
+\[
+  \nu_r=-\pa_r.
+\]
+Let \(\La(r)\) be the DN map of \(M_r\) on \(\Sigma_r\), pulled back to
+\(\Sigma_0\) by the normal flow.  Its natural self-adjointness is with
+respect to the moving measure \(dS_{h(r)}\), even after this pullback.
+With
+\begin{equation}\label{eq:laplace-collar}
+  \Delta_g
+  =
+  \pa_r^2+a(r,y)\pa_r+\Delta_{h(r)},
+  \qquad
+  a(r,y)=\pa_r\log\sqrt{\det h(r,y)},
+\end{equation}
+the trace \(f(r)=u|_{\Sigma_r}\) of a harmonic function satisfies
+\begin{equation}\label{eq:trace-flow}
+  \pa_r f=-\La(r)f.
+\end{equation}
+Differentiating \eqref{eq:trace-flow} gives
+\[
+  \pa_r^2f=-\bigl(\pa_r\La(r)\bigr)f+\La(r)^2f.
+\]
+On the other hand, \eqref{eq:laplace-collar} and harmonicity give
+\[
+  \pa_r^2f=a\La(r)f-\Delta_{h(r)}f.
+\]
+Therefore the exact evolution, with this choice of normal and
+Laplacian, is
+\begin{equation}\label{eq:riccati}
+  \boxed{
+  \pa_r\La(r)
+  =
+  \La(r)^2-a(r)\La(r)+\Delta_{h(r)}.}
+\end{equation}
+The order-two principal terms in
+\(\La(r)^2+\Delta_{h(r)}\) cancel.  Reversing the normal or using the
+nonnegative Laplacian changes the displayed signs; subsequent arguments
+must use the convention in \eqref{eq:riccati} consistently.
+
+For a fixed Hilbert-space formulation, let
+\[
+  J_r=\frac{dS_{h(r)}}{dS_{h(0)}},
+  \qquad
+  U_rf=J_r^{1/2}f,
+  \qquad
+  \widehat\La(r)=U_r\La(r)U_r^{-1}.
+\]
+Then \(\widehat\La(r)\) is self-adjoint on
+\(L^2(\Sigma_0,dS_{h(0)})\).  Since
+\((\pa_rU_r)U_r^{-1}=a/2\), its exact flow is
+\begin{equation}\label{eq:riccati-fixed-space}
+  \pa_r\widehat\La
+  =
+  \widehat\La^2
+  -\frac12\bigl(a\widehat\La+\widehat\La a\bigr)
+  +\widehat\Delta_h,
+  \qquad
+  \widehat\Delta_h=U_r\Delta_{h(r)}U_r^{-1}.
+\end{equation}
+One may work with either \eqref{eq:riccati} or
+\eqref{eq:riccati-fixed-space}, but not mix their lower-order terms.
+
+\subsection{The difference equation and the hidden smoothing data}
+
+For \(j=1,2\), write
+\[
+  g_j=dr^2+h_j(r),\qquad
+  a_j=\pa_r\log\sqrt{\det h_j},
+  \qquad
+  \La_j(r)=\La_{g_j}(r),
+\]
+and set \(K(r)=\La_1(r)-\La_2(r)\).  Subtracting
+\eqref{eq:riccati} yields
+\begin{align}
+  \pa_rK
+  ={}&
+  \La_1K+K\La_2-a_1K
+  \nonumber\\
+  &-(a_1-a_2)\La_2
+  +\Delta_{h_1}-\Delta_{h_2}.
+  \label{eq:difference-riccati}
+\end{align}
+The principal symbol of \(K(r)\) contains \(h_1(r)-h_2(r)\), and the
+successive symbol terms contain its normal derivatives.  At \(r=0\),
+\[
+  K(0)=0
+\]
+by the measured data, while Theorem~\ref{est:jets} says that every formal
+normal derivative of the metric difference vanishes there.
+
+The full Schwartz kernel of a first-order elliptic DN map has two
+qualitatively different pieces:
+\[
+  \La(r)=\La_{\mathrm{diag}}(r)+\La_{\mathrm{sm}}(r).
+\]
+Here \(\La_{\mathrm{diag}}\) is conormal to the diagonal and is determined
+modulo smoothing terms by the complete symbol.  The off-diagonal and
+smoothing remainder contains global information about harmonic
+propagation through the unrecovered interior.  Boundary determination
+controls the first piece to infinite order; the open problem sits in the
+second.
+
+\begin{proposed}[Zero-frequency smooth collar rigidity]
+\label{prop:scr}
+Let \(g_j=dr^2+h_j(r)\) be smooth uniformly elliptic metrics in two
+normal collars with the same outer boundary, and assume that they extend
+to smooth compact connected manifolds.  If their zero-frequency outer
+DN maps agree, then there is an \(\varepsilon>0\) such that, after the
+boundary normal gauges have been identified,
+\[
+  h_1(r)=h_2(r)
+  \quad\text{and}\quad
+  \La_1(r)=\La_2(r),
+  \qquad 0\leq r<\varepsilon.
+\]
+\end{proposed}
+
+Proposition~\ref{prop:scr} is the decisive missing lemma in this proof
+program.  It is intentionally stated for DN maps that arise from genuine
+zero-frequency Laplace problems on compact interiors.  It is not a
+claim about arbitrary solutions of an abstract pseudodifferential
+Riccati equation.
+
+\subsection{Proposed kernel estimate}
+
+Microlocally, the smoothing part of
+\eqref{eq:difference-riccati} has the model form
+\begin{equation}\label{eq:smoothing-model}
+  \pa_rK_{\mathrm{sm}}
+  =
+  |D_y|_{h(r)}K_{\mathrm{sm}}
+  +
+  K_{\mathrm{sm}}|D_y|_{h(r)}
+  +\text{metric coupling}
+  +\text{lower-order terms}.
+\end{equation}
+In Schwartz-kernel coordinates \((y,z)\), the first two terms have
+principal part \((|D_y|+|D_z|)K_{\mathrm{sm}}\).  The desired estimate
+would combine \eqref{eq:difference-riccati} with symbol reconstruction:
+\begin{equation}\label{eq:schematic-carleman}
+  \|(H,K)\|_{X_\tau(0,\varepsilon)}
+  \leq
+  C\tau^{-1}
+  \|\cE(H,K)\|_{Y_\tau(0,\varepsilon)}
+  +C\mathcal B_0(H,K),
+\end{equation}
+where
+\[
+  H=h_1-h_2,
+\]
+\(\cE(H,K)=0\) denotes the difference flow together with the equations
+recovering \(H\) from the symbol of \(K\), and \(\mathcal B_0\) contains
+the Cauchy data at \(r=0\).  A weight singular at the outer boundary is
+intended to rule out a nonzero branch emerging flatly from \(r=0\).
+Once the linear estimate is established, the collar is shortened so
+that the quadratic terms can be absorbed.
+
+\begin{heuristic}[Why the estimate is plausible]
+\label{heur:kernel}
+For the frozen product model, expansion in boundary eigenfunctions turns
+the leading smoothing equation into scalar first-order equations with
+rates \(\sqrt{\mu_p}+\sqrt{\mu_q}\).  Zero initial data uniquely
+determines each coefficient.  The symbol equations determine the
+diagonal singularity, so the only candidate for a flat nonuniqueness
+branch lies in a smoothing Fr\'echet-scale remainder.  A successful
+estimate must control the derivative loss in that scale; formal
+coefficientwise uniqueness is not enough.
+\end{heuristic}
+
+\begin{warning}[The genuinely zero-frequency input]
+\label{warn:zero-input}
+An estimate based only on ellipticity and
+\eqref{eq:difference-riccati} would be unconvincing in light of
+Theorem~\ref{warn:2026}.  The proof must incorporate
+\[
+  \La_j(r)1=0,\qquad
+  \La_j(r)=\La_j(r)^*,\qquad
+  \La_j(r)\geq0,
+\]
+for every connected interior \(M_{j,r}\), as well as the fact that the
+quadratic form of \(\La_j(r)\) is the trace Dirichlet form of a local
+strongly elliptic energy.  Here adjoints and positivity are taken with
+respect to \(dS_{h_j(r)}\), or equivalently after the unitary
+conjugation in \eqref{eq:riccati-fixed-space}.  No known theorem currently
+shows that these properties control the smoothing kernel.  A useful
+formulation may characterize which positive pseudodifferential operators
+actually occur as zero-frequency DN maps, rather than treating all
+Riccati trajectories equally.
+\end{warning}
+
+\subsection{Transfer to an interior interface}
+
+Assume that the metrics have already been identified on a layer \(U\)
+between the measured boundary \(\Gamma_0=\pa M\) and a smooth interior
+interface \(\Gamma_1\).  Let the DN operator of the known layer, acting
+on the disjoint union \(\Gamma_0\sqcup\Gamma_1\), be written in blocks:
+\[
+  \La_U
+  =
+  \begin{pmatrix}
+    A&B\\
+    C&D
+  \end{pmatrix}.
+\]
+Let \(\La_{\mathrm{int}}\) be the DN map of the unrecovered interior on
+\(\Gamma_1\), with the normal pointing out of that interior.  Matching
+the fluxes across \(\Gamma_1\) gives the Schur-complement formula
+\begin{equation}\label{eq:schur}
+  \La_M
+  =
+  A-B(D+\La_{\mathrm{int}})^{-1}C,
+\end{equation}
+on the subspace on which the inverse is defined, with constants handled
+by quotienting or by fixing mean zero.  Formula \eqref{eq:schur} is the
+operator version of domain decomposition for the Dirichlet energy.
+
+\begin{proposed}[Interface transfer]
+\label{prop:transfer}
+If the two metrics and their identifications agree on \(U\), and their
+outer DN maps agree on \(\Gamma_0\), then their Cauchy data spaces on
+\(\Gamma_1\) agree.  Equivalently, after constants are normalized, the
+two unrecovered interiors have the same DN map on \(\Gamma_1\).
+\end{proposed}
+
+The proof should not rely on a formal inversion of \(B\) or \(C\).
+Instead, one first proves the identity for traces generated by global
+harmonic functions and then uses Theorem~\ref{est:runge} to obtain dense
+boundary traces on \(\Gamma_1\).  Elliptic continuity closes the identity.
+Writing this argument carefully is an independent checkpoint; it
+prevents a hidden controllability assumption from entering the layer
+stripping.
+
+\subsection{Poisson embedding and the global step}
+
+If Proposition~\ref{prop:scr} holds at every smooth interface, it can be
+combined with Proposition~\ref{prop:transfer} to extend a local isometry
+inward.  Parallel hypersurfaces eventually encounter focal points,
+changes of topology, or cut loci, so iteration in one global distance
+coordinate is not sufficient.  The Poisson embedding supplies a
+coordinate-free continuation space.
+
+\begin{proposed}[Maximal Poisson continuation]
+\label{prop:global}
+Use collar rigidity to identify a nonempty open part of
+\(\cP_{g_1}(M_1^\circ)\) and \(\cP_{g_2}(M_2^\circ)\).  Extend this common
+part maximally using local interfaces and Runge approximation.  Harmonic
+separation should make two continuations that reach the same point agree,
+eliminating monodromy.  The maximal common image should then be both open
+and closed in each Poisson image.  Connectedness and compactness would
+give equality of the images, and Theorem~\ref{est:poisson} would produce
+the global boundary-fixing isometry.
+\end{proposed}
+
+The topological and compactness steps in
+Proposition~\ref{prop:global} must be proved, not described by an appeal
+to analytic continuation.  In particular, one must show that the local
+interface transfer remains valid near points where a chosen foliation
+ceases to be regular.
+
+\section{Hierarchical proof checkpoints}
+
+\subsection{Linearization and infinitesimal gauge}
+
+Let \(g_t=g+th+O(t^2)\), where \(h\) is a symmetric covariant two-tensor.
+Differentiating the energy form while using stationarity of harmonic
+extensions gives
+\begin{equation}\label{eq:metric-linearization}
+  \pair{D\La_g[h]f}{k}
+  =
+  \int_M
+  \left(
+    \frac12(\Tr_g h)g^{ij}-h^{ij}
+  \right)
+  \pa_i u_f\,\pa_j u_k\,dV_g.
+\end{equation}
+If \(X\) is a vector field with \(X|_{\pa M}=0\), then
+\[
+  h=\mathcal L_Xg
+\]
+lies in the kernel of \eqref{eq:metric-linearization}.  A linear
+uniqueness statement must therefore impose a boundary-normal, solenoidal,
+or Bianchi gauge.
+
+\begin{established}[Euclidean two-gradient kernel]
+\label{est:euclidean-kernel}
+For compactly supported symmetric conductivity perturbations in a
+Euclidean domain, the annihilator of products of two harmonic gradients
+is precisely the infinitesimal diffeomorphism gauge.  In conductivity
+variables the gauge tensors have the form
+\[
+  C=DV+(DV)^T-(\diver V)I,
+  \qquad V|_{\pa M}=0.
+\]
+This is the symmetric part of the two-gradient characterization in
+\cite{CarsteaFeizmohammadi2023}.  It is a linearized Euclidean theorem,
+not nonlinear anisotropic uniqueness and not a theorem on arbitrary
+backgrounds.
+\end{established}
+
+\subsection{Checkpoint I: a product collar}
+
+Let
+\[
+  g_0=dr^2+h_0
+\]
+on \([0,L]\times Y\), and let
+\[
+  -\Delta_{h_0}\phi_p=\mu_p\phi_p,
+  \qquad
+  0=\mu_0<\mu_1\leq\mu_2\leq\cdots.
+\]
+Away from the far boundary, the leading harmonic profiles are
+\[
+  e^{-r\sqrt{\mu_p}}\phi_p(y).
+\]
+Substituting two such solutions into
+\eqref{eq:metric-linearization} produces weighted moments of the
+coefficients of a gauge-fixed perturbation, with normal weights
+\[
+  e^{-r(\sqrt{\mu_p}+\sqrt{\mu_q})}.
+\]
+The response of a perturbation flat at \(r=0\) is therefore encoded by
+discrete samples of Laplace transforms.  It is not enough to invoke
+analyticity of the Laplace transform: an analytic function can vanish on
+an unbounded discrete set.  One must prove the appropriate
+M\"untz-type completeness and show that the tangential matrix elements
+separate every gauge-fixed tensor component.
+
+\begin{checkpoint}[Gauge-fixed product-collar injectivity]
+\label{check:product}
+Prove that if \(h\) is supported in a sufficiently thin product collar,
+is flat at the outer boundary, satisfies a fixed linear gauge, and
+\[
+  D\La_{g_0}[h]=0,
+\]
+then \(h=0\) in a smaller collar.  The proof must include the zero
+boundary mode, the far-boundary reflection terms, multiplicities of
+\(\mu_p\), and the exact tensor selection rules.
+\end{checkpoint}
+
+This is the earliest point at which the main proof route can fail
+decisively.  It is also computationally accessible: on a sphere or flat
+torus, the matrix elements can be written explicitly and the proposed
+completeness statements can be tested before developing general
+paradifferential machinery.
+
+\subsection{Checkpoint II: variable collars}
+
+Assuming Checkpoint~\ref{check:product}, the next target is a tame
+estimate stable under a variable family \(h_0(r)\).  A plausible order is:
+
+\begin{enumerate}
+  \item prove the estimate for a sufficiently small \(C^k\) perturbation
+        of a product collar;
+  \item microlocalize simultaneously in the normal variable and on
+        \(T^*Y\);
+  \item conjugate the leading first-order factors to a diagonal model;
+  \item control commutators and the smoothing remainder in a scale of
+        Sobolev spaces;
+  \item remove the smallness assumption by shortening the collar and
+        freezing coefficients locally.
+\end{enumerate}
+
+\begin{checkpoint}[Linearized smooth collar rigidity]
+\label{check:linear-collar}
+For every smooth background collar, prove that a gauge-fixed tensor
+which is flat at the outer boundary and has zero linearized DN data
+vanishes on a smaller collar.  The estimate must be quantitative enough
+to absorb the quadratic remainder in
+\eqref{eq:difference-riccati}.
+\end{checkpoint}
+
+\subsection{Checkpoint III: a near-Euclidean model theorem}
+
+A second, partly independent validation route is to work on a smooth
+strictly convex domain \(\Omega\subset\R^n\) with metrics in a small
+neighborhood of the Euclidean metric.  After imposing a solenoidal or
+Bianchi gauge, one seeks a uniform estimate
+\begin{equation}\label{eq:linear-stability}
+  \|h\|_{X}
+  \leq
+  C\|D\La_g[h]\|_{Y}
+\end{equation}
+for gauge-fixed tensors, possibly with a controlled loss of derivatives.
+The probes may be Euclidean CGO solutions, Gaussian-beam solutions
+associated to a convex foliation, or both.  At the linear level their
+products should reduce the problem to the solenoidal injectivity of an
+appropriate tensor transform.  The normal-gauge and local tensor
+X-ray framework in \cite{StefanovUhlmannVasy2021} is a relevant model,
+but it does not by itself identify the nonlinear DN map with that
+transform.
+
+\begin{proposed}[Perturbative model theorem]
+\label{prop:near-euclidean}
+There should be a \(C^k\)-neighborhood \(\mathcal U\) of the Euclidean
+metric, with fixed boundary normalization, such that
+\[
+  g_1,g_2\in\mathcal U,\qquad
+  \La_{g_1}=\La_{g_2}
+\]
+implies \(g_1=F^*g_2\) for some \(F|_{\pa\Omega}=\Id\).
+\end{proposed}
+
+The intended nonlinear closure is not to discard the principal
+perturbation as a lower-order term.  Instead one would:
+
+\begin{enumerate}
+  \item construct a smooth local gauge slice for the
+        \(\Diff_0(\Omega)\)-action;
+  \item prove \eqref{eq:linear-stability} uniformly for all metrics in a
+        small neighborhood;
+  \item prove a tame quadratic estimate for
+        \(\La_{g+h}-\La_g-D\La_g[h]\);
+  \item use absorption if there is no derivative loss, or a Nash--Moser
+        inverse theorem if the estimate is tame with loss.
+\end{enumerate}
+
+Even if Proposition~\ref{prop:near-euclidean} does not extend to arbitrary
+metrics, it would be a meaningful special theorem and a stringent check
+on the gauge, signs, tensor identities, and nonlinear estimates used in
+the collar program.
+
+\subsection{Proof-route milestones and kill criteria}
+
+\begin{enumerate}
+  \item[\textbf{P1.}] Prove Checkpoint~\ref{check:product}.
+  \item[\textbf{P2.}] Prove Checkpoint~\ref{check:linear-collar} first perturbatively
+        and then for arbitrary short collars.
+  \item[\textbf{P3.}] Prove Proposition~\ref{prop:near-euclidean} as an independent
+        validation theorem.
+  \item[\textbf{P4.}] Prove the nonlinear collar
+        Proposition~\ref{prop:scr}.
+  \item[\textbf{P5.}] Prove the Runge/Schur interface
+        Proposition~\ref{prop:transfer}.
+  \item[\textbf{P6.}] Complete the maximal Poisson continuation in
+        Proposition~\ref{prop:global}.
+\end{enumerate}
+
+\begin{failure}[Nongauge linearized collar kernel]
+\label{fail:linear-kernel}
+If a nonzero gauge-fixed tensor, flat at the boundary and supported in an
+arbitrarily thin collar, satisfies \(D\La_g[h]=0\), then the proposed
+linear Carleman estimate is false.  Such a tensor is also the natural
+first input for the counterexample program.
+\end{failure}
+
+\begin{failure}[Nonunique admissible Riccati trajectories]
+\label{fail:riccati}
+If two nonidentical smooth uniformly elliptic metric/DN trajectories have
+the same initial DN operator and both satisfy self-adjointness,
+nonnegativity, annihilation of constants, and the trace-energy
+realizability condition, then Proposition~\ref{prop:scr} is false.
+\end{failure}
+
+\begin{failure}[Uncontrolled smoothing remainder]
+\label{fail:smoothing}
+If every candidate estimate for \eqref{eq:difference-riccati} loses an
+off-diagonal smoothing term not recoverable from the metric symbol or
+from zero-frequency positivity, then the Riccati route does not close.
+That term should be isolated as a possible nonlinear modulus for a
+counterexample rather than hidden in ``lower-order terms.''
+\end{failure}
+
+\section{Proof-side order of work}
+
+The canonical counterexample program is separated into Module~05.  For
+the positive direction, the efficient order is
+\[
+  \text{product-collar linearization}
+  \longrightarrow
+  \text{variable-collar estimate}
+  \longrightarrow
+  \text{nonlinear collar rigidity}
+  \longrightarrow
+  \text{interface transfer}
+  \longrightarrow
+  \text{Poisson globalization}.
+\]
+The near-Euclidean theorem should be pursued in parallel as a model
+result and as a check on the gauge and nonlinear estimates.
+
+Three failures would force a genuine change of strategy: a nongauge
+kernel for the gauge-fixed collar linearization; nonunique admissible
+metric/DN trajectories with the same initial operator; or an
+off-diagonal smoothing remainder that cannot be controlled from the
+zero-frequency data.  Formal equality of full symbols is not enough in
+the last case.  These are mathematical kill criteria, not merely
+technical inconveniences.
+
+\section{Conclusion}
+
+The proof program has one central unresolved implication: boundary-jet
+determination plus equality of the full outer DN operator must be
+upgraded to equality on an actual collar.  The exact Riccati equation
+organizes this question, but does not prove backward uniqueness.  If
+the collar step succeeds, interface transfer and the Poisson embedding
+give a coherent globalization route; each remains a separate theorem
+to be proved.  No unrestricted smooth uniqueness claim is made here.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{LeeUhlmann1989}
+J.~M. Lee and G.~Uhlmann,
+\emph{Determining anisotropic real-analytic conductivities by boundary
+measurements},
+Comm. Pure Appl. Math. \textbf{42} (1989), no.~8, 1097--1112.
+\href{https://doi.org/10.1002/cpa.3160420804}
+{doi:10.1002/cpa.3160420804}.
+
+\bibitem{LassasUhlmann2001}
+M.~Lassas and G.~Uhlmann,
+\emph{On determining a Riemannian manifold from the
+Dirichlet-to-Neumann map},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{34} (2001), no.~5, 771--787.
+\href{https://doi.org/10.1016/S0012-9593(01)01076-X}
+{doi:10.1016/S0012-9593(01)01076-X}.
+
+\bibitem{LassasLiimatainenSalo2020}
+M.~Lassas, T.~Liimatainen, and M.~Salo,
+\emph{The Poisson embedding approach to the Calder\'on problem},
+Math. Ann. \textbf{377} (2020), 19--67.
+\href{https://doi.org/10.1007/s00208-019-01818-3}
+{doi:10.1007/s00208-019-01818-3}.
+
+\bibitem{JoshiLionheart2005}
+M.~S. Joshi and W.~R.~B. Lionheart,
+\emph{An inverse boundary value problem for harmonic differential
+forms},
+Asymptot. Anal. \textbf{41} (2005), 93--106.
+\href{https://doi.org/10.3233/ASY-2005-660}
+{doi:10.3233/ASY-2005-660}.
+
+\bibitem{GuillarmouSaBarreto2009}
+C.~Guillarmou and A.~S\'a Barreto,
+\emph{Inverse problems for Einstein manifolds},
+Inverse Probl. Imaging \textbf{3} (2009), no.~1, 1--15.
+\href{https://doi.org/10.3934/ipi.2009.3.1}
+{doi:10.3934/ipi.2009.3.1}.
+
+\bibitem{DSFKSU2009}
+D.~Dos Santos Ferreira, C.~E. Kenig, M.~Salo, and G.~Uhlmann,
+\emph{Limiting Carleman weights and anisotropic inverse problems},
+Invent. Math. \textbf{178} (2009), 119--171.
+\href{https://doi.org/10.1007/s00222-009-0196-4}
+{doi:10.1007/s00222-009-0196-4}.
+
+\bibitem{DSFKLS2016}
+D.~Dos Santos Ferreira, Y.~Kurylev, M.~Lassas, and M.~Salo,
+\emph{The Calder\'on problem in transversally anisotropic geometries},
+J. Eur. Math. Soc. \textbf{18} (2016), 2575--2629.
+\href{https://doi.org/10.4171/JEMS/649}
+{doi:10.4171/JEMS/649}.
+
+\bibitem{CarsteaFeizmohammadi2023}
+C.~I. C\^arstea and A.~Feizmohammadi,
+\emph{A density property for tensor products of gradients of harmonic
+functions and applications},
+J. Funct. Anal. \textbf{284} (2023), no.~2, Article 109740.
+\href{https://doi.org/10.1016/j.jfa.2022.109740}
+{doi:10.1016/j.jfa.2022.109740}.
+
+\bibitem{StefanovUhlmannVasy2021}
+P.~Stefanov, G.~Uhlmann, and A.~Vasy,
+\emph{Local and global boundary rigidity and the geodesic X-ray
+transform in the normal gauge},
+Ann. of Math. (2) \textbf{194} (2021), no.~1, 1--95.
+\href{https://doi.org/10.4007/annals.2021.194.1.1}
+{doi:10.4007/annals.2021.194.1.1}.
+
+\bibitem{GordonHerbrichWebb2021}
+C.~Gordon, P.~Herbrich, and D.~Webb,
+\emph{Steklov and Robin isospectral manifolds},
+J. Spectr. Theory \textbf{11} (2021), no.~1, 39--61.
+\href{https://doi.org/10.4171/JST/335}
+{doi:10.4171/JST/335}.
+
+\bibitem{GreenleafLassasUhlmann2003}
+A.~Greenleaf, M.~Lassas, and G.~Uhlmann,
+\emph{On nonuniqueness for Calder\'on's inverse problem},
+Math. Res. Lett. \textbf{10} (2003), no.~5--6, 685--693.
+\href{https://doi.org/10.4310/MRL.2003.v10.n5.a11}
+{doi:10.4310/MRL.2003.v10.n5.a11}.
+
+\bibitem{KohnShenVogeliusWeinstein2008}
+R.~V. Kohn, H.~Shen, M.~S. Vogelius, and M.~I. Weinstein,
+\emph{Cloaking via change of variables in electric impedance
+tomography},
+Inverse Problems \textbf{24} (2008), no.~1, 015016.
+\href{https://doi.org/10.1088/0266-5611/24/1/015016}
+{doi:10.1088/0266-5611/24/1/015016}.
+
+\bibitem{GKLU2008}
+A.~Greenleaf, Y.~Kurylev, M.~Lassas, and G.~Uhlmann,
+\emph{Isotropic transformation optics: approximate acoustic and quantum
+cloaking},
+\href{https://arxiv.org/abs/0806.0085}{arXiv:0806.0085}.
+
+\bibitem{DaudeKamranNicoleau2019}
+T.~Daud\'e, N.~Kamran, and F.~Nicoleau,
+\emph{Non-uniqueness results for the anisotropic Calder\'on problem with
+data measured on disjoint sets},
+Ann. Inst. Fourier (Grenoble) \textbf{69} (2019), no.~1, 119--170.
+\href{https://doi.org/10.5802/aif.3240}
+{doi:10.5802/aif.3240}.
+
+\bibitem{DaudeKamranNicoleau2021}
+T.~Daud\'e, N.~Kamran, and F.~Nicoleau,
+\emph{The anisotropic Calder\'on problem on 3-dimensional conformally
+St\"ackel manifolds},
+J. Spectr. Theory \textbf{11} (2021), no.~4, 1669--1726.
+\href{https://doi.org/10.4171/JST/384}
+{doi:10.4171/JST/384}.
+
+\bibitem{DEHKN2026}
+T.~Daud\'e, A.~Enciso, B.~Helffer, N.~Kamran, and F.~Nicoleau,
+\emph{A sharp regularity threshold for uniqueness in Riemannian
+Calder\'on-type problems},
+\href{https://arxiv.org/abs/2605.21705}{arXiv:2605.21705}, 2026.
+
+\bibitem{UhlmannZhai2024}
+G.~Uhlmann and J.~Zhai,
+\emph{On the anisotropic Calder\'on's problem},
+\href{https://arxiv.org/abs/2409.01583}{arXiv:2409.01583}, 2024,
+withdrawn; the arXiv record states that the argument is incorrect.
+
+\end{thebibliography}
+
+\end{document}

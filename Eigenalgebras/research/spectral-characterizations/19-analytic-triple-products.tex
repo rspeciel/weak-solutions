@@ -1,0 +1,1169 @@
+% Standalone source. Compile with pdfLaTeX until references stabilize
+% (normally three passes from a clean directory). No external bibliography is needed.
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exponential spectral multiplication and real-analytic metrics},
+  pdfsubject={Triple-product decay and intrinsic real analyticity},
+  pdfkeywords={Laplace eigenfunctions, triple products, real-analytic metrics}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\dd}{\,d}
+\newcommand{\dV}{\,dV_g}
+\newcommand{\HS}{\mathfrak{S}_2}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\spanC}{span_{\C}}
+\DeclareMathOperator{\Op}{Op}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Id}{Id}
+
+\title[Exponential spectral multiplication and analyticity]
+{Exponential spectral multiplication\nobreakspace and real-analytic metrics}
+\date{}
+\subjclass[2020]{58J50, 35P20, 35S30, 53C21}
+\keywords{Laplace eigenfunctions, triple products, real-analytic metrics,
+Grauert tubes, Egorov's theorem}
+
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+We characterize real-analytic Riemannian metrics on closed smooth manifolds
+by exponential decay of eigenfunction triple products. The relevant
+quantity is the defect in the triangle inequality for the square roots
+of the eigenvalues. Equivalently, for each fixed eigenfunction,
+multiplication has exponentially decaying matrix entries away from the
+frequency diagonal, with an arbitrary fixed polynomial loss allowed.
+The forward implication follows from the Poisson isomorphism on a
+Grauert tube. For the converse, the matrix estimate gives a holomorphic
+half-wave conjugation in a weak Sobolev topology. Smooth real-time
+Egorov and an elementary holomorphic approximation lemma imply analytic
+restrictions to geodesics. Finitely many eigenfunction jets then recover
+an analytic metric in normal coordinates. We also give a finite-multiplier
+criterion, basis-independent and higher-product formulations, and a
+comparison with existing decay results and with finite spectral products.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{The characterization}\label{sec:main}
+
+Let $(M,g)$ be a smooth closed connected Riemannian manifold of dimension
+$n\geq1$. We use the nonnegative Laplacian
+\[
+ \Delta=-\operatorname{div}_g\nabla,\qquad P=\sqrt\Delta,
+\]
+and an orthonormal eigenbasis $(\varphi_j)_{j\geq0}$ of $L^2(M;\C)$:
+\[
+ \Delta\varphi_j=\lambda_j\varphi_j,\qquad
+ \rho_j=\sqrt{\lambda_j},\qquad
+ 0=\rho_0\leq\rho_1\leq\cdots.
+\]
+The inner product is linear in its first argument. Set
+\begin{equation}\label{eq:triple}
+ c_{ijk}=\int_M\varphi_i\varphi_j\overline{\varphi_k}\dV.
+\end{equation}
+A real basis is allowed but is not required. In a real basis the constants
+are fully symmetric; in a complex basis we will not use that symmetry.
+
+For $r=(r_1,r_2,r_3)\in[0,\infty)^3$, define
+\begin{align}
+ d(r)&=\max\{0,r_1-r_2-r_3,r_2-r_1-r_3,r_3-r_1-r_2\},\label{eq:defect}\\
+ d_{ijk}&=d(\rho_i,\rho_j,\rho_k)
+ =\bigl(2\max\{\rho_i,\rho_j,\rho_k\}-\rho_i-\rho_j-\rho_k\bigr)_+.
+ \label{eq:defect-indices}
+\end{align}
+Thus $d_{ijk}=0$ precisely when the three frequencies satisfy the
+nonstrict triangle inequalities.
+
+Throughout this note, \emph{$g$ is real analytic} means that $M$ admits a
+real-analytic atlas compatible with its given smooth structure in which
+the metric is analytic. This is an intrinsic property of the metric, not
+a regularity assertion in an arbitrarily prescribed atlas.
+
+\begin{theorem}\label{thm:characterization}
+For a smooth closed connected Riemannian manifold $(M,g)$ and any fixed
+orthonormal Laplace eigenbasis, the following are equivalent.
+\begin{enumerate}
+\item[(i)] The metric $g$ is real analytic in a compatible analytic atlas.
+\item[(ii)] There are $a,C>0$ and $N\geq0$ such that
+\begin{equation}\label{eq:triangle-bound}
+ |c_{ijk}|\leq C(1+\rho_i+\rho_j+\rho_k)^N e^{-a d_{ijk}}
+ \qquad(i,j,k\geq0).
+\end{equation}
+\item[(iii)] For every $i$, there are $a_i,C_i>0$ and $N_i\geq0$ such that
+\begin{equation}\label{eq:gap-poly}
+ |c_{ijk}|\leq C_i(1+\rho_j+\rho_k)^{N_i}
+                 e^{-a_i|\rho_j-\rho_k|}
+ \qquad(j,k\geq0).
+\end{equation}
+\item[(iv)] For every $i$, there are $a_i,C_i>0$ such that
+\begin{equation}\label{eq:gap-pure}
+ |c_{ijk}|\leq C_i e^{-a_i|\rho_j-\rho_k|}
+ \qquad(j,k\geq0).
+\end{equation}
+\end{enumerate}
+If these conditions hold, the rates in \textup{(iv)} can be chosen
+independent of $i$. More precisely, there are $a_0>0$ and $L\geq0$ such
+that, for each $0<a<a_0$, a constant $C_a$ satisfies
+\begin{equation}\label{eq:sharp-prefactor}
+ |c_{ijk}|\leq C_a
+ (1+\min\{\rho_i,\rho_j,\rho_k\})^L e^{-a d_{ijk}}.
+\end{equation}
+The same constants work for any three eigenfunctions of unit $L^2$ norm
+in the indicated eigenspaces; they need not belong to the chosen basis.
+\end{theorem}
+
+The order of quantifiers in \eqref{eq:gap-poly} matters: the multiplier
+index $i$ is fixed, and both $j$ and $k$ vary. No control on the dependence
+of $a_i,C_i,N_i$ on $i$ is assumed. In particular, the assertion is stronger
+than exponential decay of the expansion of each separately fixed product.
+
+One elementary implication is worth recording now. From
+\[
+ d_{ijk}\geq |\rho_j-\rho_k|-\rho_i
+\]
+we obtain
+\begin{equation}\label{eq:triangle-to-gap}
+ e^{-a d_{ijk}}\leq e^{a\rho_i}e^{-a|\rho_j-\rho_k|}.
+\end{equation}
+Consequently \textup{(ii)} implies \textup{(iii)}. Clearly \textup{(iv)}
+also implies \textup{(iii)}. We prove the analytic forward implication
+in Section~\ref{sec:forward}, and \textup{(iii)} implies \textup{(i)} in
+Sections~\ref{sec:holomorphy}--\ref{sec:metric}.
+
+\section{Relation to existing decay results}\label{sec:literature}
+
+\subsection{Smooth spectral localization}
+
+Lu, Sogge, and Steinerberger \cite{LuSoggeSteinerberger2019} prove that
+products of low-frequency eigenfunctions can be approximated in a
+controlled low-dimensional spectral space. Their estimates also treat
+products of more than two factors.
+
+Wyman \cite[Theorem~1.3 and Corollary~1.4]{Wyman2022} gives a sharper
+geometric description. For the measure
+\begin{equation}\label{eq:triple-measure}
+ \mu=\sum_{i,j,k}|c_{ijk}|^2
+                 \delta_{(\rho_i,\rho_j,\rho_k)},
+\end{equation}
+the mass of translated unit cubes decays faster than every power in
+any closed cone strictly outside the triangle region. In particular,
+for every $\epsilon>0$ and every $B>0$,
+\begin{equation}\label{eq:wyman-tail}
+ \sum_{\rho_k\geq(1+\epsilon)(\rho_i+\rho_j)}|c_{ijk}|^2
+ \leq C_{\epsilon,B}(1+\rho_i+\rho_j)^{-B}
+\end{equation}
+after an immaterial adjustment at zero frequency. The constants are not
+claimed uniform as the cone approaches the boundary of the triangle
+region.
+
+There is also a simple smooth counterpart of the fixed-multiplier
+condition. For every $f\in C^\infty(M)$ and every integer $m\geq0$,
+\begin{equation}\label{eq:smooth-gap}
+ |\langle f\varphi_j,\varphi_k\rangle|
+ \leq C_{f,m}(1+|\rho_j-\rho_k|)^{-m}.
+\end{equation}
+Indeed, $\ad_P^m(M_f)$ is a classical pseudodifferential operator of
+order zero, hence is bounded on $L^2$, and
+\[
+ (\rho_k-\rho_j)^m\langle f\varphi_j,\varphi_k\rangle
+ =\langle\ad_P^m(M_f)\varphi_j,\varphi_k\rangle.
+\]
+For gaps smaller than one, use $\|M_f\|=\|f\|_\infty$.
+The pseudodifferential facts used here and below are standard; see
+\cite[Chapters~4--5, 11, and 14]{Zworski2012}.
+Smoothness alone supplies no factorial control on $C_{f,m}$.
+
+\subsection{Analytic spectral localization}
+
+Seeley's spectral characterization of analytic functions
+\cite{Seeley1969}, also discussed in the introduction of
+\cite{CharronPagano2025}, gives exponential spectral decay for a fixed
+analytic function on an analytic manifold. Thus a separately fixed
+product of eigenfunctions has exponentially decaying Fourier
+coefficients. Zelditch \cite[Proposition~1 and Section~11.2]{Zelditch2012}
+relates such estimates to holomorphic extension to Grauert tubes.
+
+Charron and Pagano \cite[Theorem~1.1]{CharronPagano2025} prove, in our
+frequency convention, estimates of the form
+\begin{equation}\label{eq:cp}
+ \left|\int_M\psi_0\prod_{\ell=1}^{m}\psi_\ell\dV\right|
+ \leq \exp\left(-c\sigma_0+C\sum_{\ell=1}^{m}\sigma_\ell\right),
+\end{equation}
+for normalized positive-frequency eigenfunctions, with constants
+depending on the manifold. Their paper also controls the norm of the
+product and the number of coefficients needed to recover a prescribed
+portion of its mass. The positive-frequency convention permits
+absorption of fixed prefactors; constants must be treated separately
+when zero-frequency factors are included.
+
+The distinction relevant here is between the two different exponential
+constants in \eqref{eq:cp} and the common coefficient of all frequencies
+in \eqref{eq:sharp-prefactor}. Estimate \eqref{eq:cp} gives decay past a
+sufficiently large multiple of the input frequency sum. The Poisson
+argument below gives decay in the \emph{additive triangle defect}, up to
+a polynomial prefactor. This stronger form supplies the converse.
+We do not infer the converse from \eqref{eq:cp} alone.
+
+\subsection{The analytic input for the forward implication}
+
+The only analytic microlocal input in the forward proof is the
+Grauert-tube Poisson isomorphism, in the precise Sobolev form of
+\cite[Theorem~7.1]{Zelditch2012}. For further treatments of the Poisson
+transform and of Boutet de Monvel's extension theorem, see
+\cite{Stenzel2015,Lebeau2018}. The converse uses no complexified geodesic
+flow and no analytic pseudodifferential calculus.
+
+The equivalence proved in this note is not attributed to these papers.
+The literature comparison does not establish publication priority for
+the characterization or for its formulations below.
+
+\section{Analytic metrics imply exponential decay}\label{sec:forward}
+
+Suppose first that $n\geq2$ and $g$ is analytic. For all sufficiently small
+$a>0$, let $M_a$ be the Grauert tube of radius $a$, and put
+\[
+ \kappa=\frac{n-1}{4}.
+\]
+Write $\mathcal O^r(\partial M_a)$ for the Hardy--Sobolev space of
+holomorphic boundary values with the $H^r(\partial M_a)$ norm. The Poisson
+isomorphism asserts that
+\begin{equation}\label{eq:poisson-isomorphism}
+ Q_a:H^s(M)\longrightarrow
+       \mathcal O^{s+\kappa}(\partial M_a),\qquad
+ Q_a u=(e^{-aP}u)^\C\big|_{\partial M_a},
+\end{equation}
+is a bounded bijection with bounded inverse, for every $s\in\R$.
+We use the equivalent spectral Sobolev norm
+\[
+ \|u\|_{H^s}=\|(1+P)^s u\|_{L^2}.
+\]
+In particular,
+\begin{equation}\label{eq:poisson-eigenfunction}
+ Q_a\psi=e^{-a\sigma}\psi^\C
+ \quad\text{when }P\psi=\sigma\psi.
+\end{equation}
+Choose $a$ below a fixed common extension radius, so that each eigenfunction
+is holomorphic on a neighborhood of $\overline{M_a}$.
+
+\begin{lemma}\label{lem:conjugated-multiplier}
+If $f$ extends holomorphically to a neighborhood of $\overline{M_a}$,
+then
+\begin{equation}\label{eq:B-definition}
+ B_f(a)=Q_a^{-1}M_{f^\C}Q_a
+\end{equation}
+is bounded on $L^2(M)$ and satisfies
+\begin{equation}\label{eq:B-intertwining}
+ e^{-aP}B_f(a)=M_f e^{-aP}.
+\end{equation}
+There are an integer $r$ and a constant $C_a$ such that
+\begin{equation}\label{eq:B-multiplier-bound}
+ \|B_f(a)\|_{L^2\to L^2}
+ \leq C_a\|f^\C\|_{C^r(\partial M_a)}.
+\end{equation}
+For any normalized eigenfunction $f$ of frequency $\sigma$, one has
+\begin{equation}\label{eq:B-eigenfunction-bound}
+ \|B_f(a)\|_{L^2\to L^2}
+ \leq C_a(1+\sigma)^L e^{a\sigma}
+\end{equation}
+for a fixed finite $L$, independent of $f$ and $a$ in the allowed range.
+The constants $C_a$ may depend on $a$.
+\end{lemma}
+
+\begin{proof}
+For an integer $r$ sufficiently large compared with $\kappa$,
+multiplication by a $C^r$ function is bounded on $H^\kappa$.
+Since $f^\C$ is holomorphic, multiplication preserves holomorphic
+boundary values. Taking $s=0$ in \eqref{eq:poisson-isomorphism} proves
+\eqref{eq:B-multiplier-bound}.
+
+The equality $Q_aB_f(a)u=f^\C Q_a u$ is an equality of holomorphic boundary
+values. Restriction of the corresponding holomorphic functions to $M$
+gives \eqref{eq:B-intertwining}. It is enough initially to take $u$ a
+finite spectral sum; density gives the identity for all $u\in L^2$.
+Equivalently, on its natural domain,
+\[
+ B_f(a)=e^{aP}M_f e^{-aP}.
+\]
+This equality is a consequence of the bounded operator construction,
+not a formal use of an unbounded exponential.
+
+Choose an integer $L$ so large that
+\[
+ L+\kappa>r+\frac{2n-1}{2}.
+\]
+Sobolev embedding on $\partial M_a$ and
+\eqref{eq:poisson-isomorphism} at order $s=L$ imply
+\[
+ \|f^\C\|_{C^r}
+ =e^{a\sigma}\|Q_af\|_{C^r}
+ \leq C_a e^{a\sigma}\|Q_af\|_{H^{L+\kappa}}
+ \leq C_a e^{a\sigma}(1+\sigma)^L.
+\]
+Increasing $L$ when necessary proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:analytic-estimates}
+If $g$ is analytic, then \eqref{eq:gap-pure} and
+\eqref{eq:sharp-prefactor} hold. The rate in \eqref{eq:gap-pure} may be
+chosen common to all multiplier indices.
+\end{proposition}
+
+\begin{proof}
+Taking a matrix element of \eqref{eq:B-intertwining} gives
+\begin{equation}\label{eq:B-matrix}
+ \langle B_f(a)\varphi_j,\varphi_k\rangle
+ =e^{a(\rho_k-\rho_j)}
+                  \langle f\varphi_j,\varphi_k\rangle.
+\end{equation}
+For $\rho_k\geq\rho_j$, this bounds the coefficient by
+$\|B_f(a)\|e^{-a(\rho_k-\rho_j)}$. For the opposite ordering, use
+\[
+ \overline{\langle f\varphi_j,\varphi_k\rangle}
+ =\langle\overline f\,\varphi_k,\varphi_j\rangle
+\]
+and apply the same argument to $\overline f$. This proves
+\eqref{eq:gap-pure}, including for complex eigenfunctions, with any
+fixed sufficiently small $a$.
+
+For the sharper symmetric estimate, let $u,v,w$ be any normalized
+complex eigenfunctions with frequencies
+\[
+ \alpha\leq\beta\leq\gamma.
+\]
+Apply \eqref{eq:B-matrix} with multiplier $u$, input $v$, and output
+$\overline w$. By \eqref{eq:B-eigenfunction-bound},
+\begin{equation}\label{eq:trilinear-off-cone}
+ \left|\int_Muvw\dV\right|
+ \leq C_a(1+\alpha)^L
+            e^{-a(\gamma-\beta-\alpha)}.
+\end{equation}
+Independently,
+\[
+ \left|\int_Muvw\dV\right|\leq\|u\|_\infty
+ \leq C(1+\alpha)^L
+\]
+by a fixed Sobolev estimate, after enlarging $L$. Taking the better of
+these two bounds replaces $\gamma-\beta-\alpha$ in the exponent by its
+positive part. Finally apply this trilinear assertion to the three
+functions $\varphi_i,\varphi_j,\overline{\varphi_k}$, in increasing
+frequency order. This proves \eqref{eq:sharp-prefactor} without any
+symmetry assumption on the array $c_{ijk}$.
+
+When $n=1$, arclength identifies $(M,g)$ with a circle. Every eigenspace
+is spanned by at most two Fourier exponentials. Products have no spectral
+support outside the triangle region, and normalized eigenfunctions have
+uniformly bounded sup norms. The asserted estimates then follow directly,
+with $L=0$ and any fixed positive rate. This also handles the
+one-dimensional case without a convention for Hardy spaces on the two
+components of a tube boundary.
+\end{proof}
+
+\section{Gap decay and weak holomorphic conjugation}\label{sec:holomorphy}
+
+In this section the metric is only smooth. For $f\in C^\infty(M;\C)$,
+write
+\[
+ m_{kj}(f)=\langle f\varphi_j,\varphi_k\rangle,\qquad
+ A_f(t)=e^{itP}M_f e^{-itP},\quad t\in\R.
+\]
+Then
+\begin{equation}\label{eq:A-matrix}
+ \langle A_f(t)\varphi_j,\varphi_k\rangle
+ =e^{it(\rho_k-\rho_j)}m_{kj}(f).
+\end{equation}
+We say that $f$ satisfies an \emph{exponential gap estimate} when, for
+some $a,C>0$ and $N\geq0$,
+\begin{equation}\label{eq:general-gap}
+ |m_{kj}(f)|\leq C(1+\rho_j+\rho_k)^N
+                       e^{-a|\rho_j-\rho_k|}
+ \qquad(j,k\geq0).
+\end{equation}
+
+\begin{lemma}\label{lem:weak-holomorphy}
+If \eqref{eq:general-gap} holds, choose an integer $s>N+n/2$.
+Then $A_f$ extends holomorphically to $|\operatorname{Im}z|<a$ with
+values in $\mathcal L(H^s,H^{-s})$. For every $b<a$,
+\begin{equation}\label{eq:weak-uniform}
+ \sup_{|\operatorname{Im}z|\leq b}
+ \|A_f(z)\|_{H^s\to H^{-s}}<\infty.
+\end{equation}
+Conversely, such a holomorphic extension, locally bounded near a closed
+vertical segment $\{iy:|y|\leq b\}$, gives
+\begin{equation}\label{eq:weak-to-gap}
+ |m_{kj}(f)|\leq C_b(1+\rho_j)^s(1+\rho_k)^s
+                        e^{-b|\rho_k-\rho_j|}.
+\end{equation}
+Thus existence of an exponential gap estimate is equivalent to
+holomorphic half-wave conjugation with some fixed finite Sobolev loss.
+\end{lemma}
+
+\begin{proof}
+For $z$ in the strip, define the matrix
+\begin{equation}\label{eq:HS-matrix}
+ K_{kj}(z)=(1+\rho_k)^{-s}(1+\rho_j)^{-s}
+             e^{iz(\rho_k-\rho_j)}m_{kj}(f).
+\end{equation}
+On $|\operatorname{Im}z|\leq b<a$, its absolute value is at most
+\[
+ C(1+\rho_j)^{N-s}(1+\rho_k)^{N-s}
+             e^{-(a-b)|\rho_j-\rho_k|}.
+\]
+The spectral counting estimate
+\begin{equation}\label{eq:counting}
+ \#\{j:\rho_j\leq R\}\leq C(1+R)^n
+\end{equation}
+shows that
+\[
+ \sum_j(1+\rho_j)^{-2(s-N)}<\infty.
+\]
+Hence $K(z)$ is Hilbert--Schmidt, uniformly on each smaller strip.
+For any fixed derivative order, differentiating \eqref{eq:HS-matrix}
+only inserts a power of $\rho_k-\rho_j$, absorbed by the remaining
+exponential after a further arbitrarily small strip restriction.
+The series therefore defines a holomorphic $\HS(L^2)$-valued map.
+
+Define
+\[
+ A_f(z)=(1+P)^sK(z)(1+P)^s:H^s\longrightarrow H^{-s}.
+\]
+Its real-time matrix elements agree with \eqref{eq:A-matrix}, so it
+extends the original conjugated multiplier. This proves
+\eqref{eq:weak-uniform}.
+
+Conversely, uniqueness of scalar holomorphic continuation gives
+\[
+ \langle A_f(z)\varphi_j,\varphi_k\rangle
+ =e^{iz(\rho_k-\rho_j)}m_{kj}(f).
+\]
+If $\rho_k\geq\rho_j$, evaluate at $z=-ib$; otherwise evaluate at $z=ib$.
+The $H^s\to H^{-s}$ bound and
+$\|\varphi_j\|_{H^s}=(1+\rho_j)^s$ give
+\eqref{eq:weak-to-gap}.
+\end{proof}
+
+\begin{remark}\label{rem:weak-not-strong}
+Entrywise exponential decay does not by itself give an immediate Schur
+test on $L^2$: the number of eigenvalues in a frequency window grows
+polynomially. The Hilbert--Schmidt argument deliberately introduces a
+finite Sobolev loss. No $L^2$-operator holomorphy is assumed in the
+converse.
+\end{remark}
+
+\section{From weak holomorphy to analytic geodesic restrictions}
+\label{sec:geodesic}
+
+The following elementary lemma is the analytic part of the converse.
+It is a quantitative overconvergence argument, not a statement about
+pointwise limits of arbitrary holomorphic functions.
+
+\begin{lemma}[Holomorphic approximation]\label{lem:approximation}
+Let $T,b>0$, and let
+\[
+ \mathcal R=\{z\in\C:|\operatorname{Re}z|\leq2T,
+                          \ |\operatorname{Im}z|\leq b\}.
+\]
+Suppose $F_\ell$ is holomorphic on a neighborhood of $\mathcal R$ for
+each integer $\ell\geq0$. Suppose that, for some $C>0$, $K\geq0$,
+$\delta>0$, and a function $F$ on $[-2T,2T]$,
+\begin{equation}\label{eq:approximation-assumptions}
+ \sup_{\mathcal R}|F_\ell|\leq C2^{K\ell},\qquad
+ \sup_{[-2T,2T]}|F_\ell-F|\leq C2^{-\delta\ell}.
+\end{equation}
+Then $F$ extends holomorphically to a neighborhood of $[-T,T]$.
+The neighborhood and a bound for the extension can be chosen uniformly
+for families satisfying \eqref{eq:approximation-assumptions} with the
+same constants.
+\end{lemma}
+
+\begin{proof}
+Set $D_\ell=F_{\ell+1}-F_\ell$. Enlarging $C$ once gives
+\[
+ |D_\ell|\leq C2^{-\delta\ell}\quad\text{on }[-2T,2T],
+ \qquad
+ |D_\ell|\leq C2^{K\ell}\quad\text{on }\mathcal R.
+\]
+In the upper half-rectangle
+\[
+ \mathcal R^+=\{z:|\operatorname{Re}z|<2T,\quad
+                              0<\operatorname{Im}z<b\},
+\]
+let $\theta(z)$ be the harmonic measure of the three sides other than
+the real bottom side. The two-constants theorem, applied to the
+subharmonic function $\log|D_\ell|$, gives
+\begin{equation}\label{eq:two-constants}
+ |D_\ell(z)|\leq
+ C2^{\ell[-\delta+(K+\delta)\theta(z)]}.
+\end{equation}
+Zeros of $D_\ell$ cause no difficulty, by regularization or the usual
+subharmonic maximum principle.
+
+The function $\theta$ tends to zero continuously along every compact
+subinterval of $(-2T,2T)$. Choose $\eta>0$ so small that
+\[
+ \theta(z)<\frac{\delta}{2(K+\delta)}
+ \quad\text{when }|\operatorname{Re}z|\leq T,
+                          \quad0<\operatorname{Im}z\leq\eta.
+\]
+The same argument in the lower half-rectangle gives, together with the
+real-axis bound,
+\[
+ |D_\ell(z)|\leq C2^{-\delta\ell/2}
+ \quad\text{for }|\operatorname{Re}z|\leq T,
+                          \quad|\operatorname{Im}z|\leq\eta.
+\]
+Consequently $F_0+\sum_{\ell\geq0}D_\ell$ converges normally in the
+interior of this smaller rectangle and equals $F$ on its real segment.
+To include its endpoints in an open neighborhood, apply the same
+construction with a real half-width strictly between $T$ and $2T$.
+Every choice and bound is uniform in a parameter family as stated.
+\end{proof}
+
+\begin{proposition}\label{prop:geodesic-analyticity}
+Let $g$ be smooth, and let $f\in C^\infty(M;\C)$ satisfy
+\eqref{eq:general-gap}. There are $r_f,C_f>0$ such that for every
+$q\in S^*M$ the function
+\[
+ t\longmapsto f(\pi G^tq)
+\]
+extends holomorphically to $|t|<r_f$, with modulus at most $C_f$ there.
+Here $G^t$ is the Hamiltonian flow of $|\xi|_g$ and $\pi:S^*M\to M$
+is the projection. In particular,
+\begin{equation}\label{eq:geodesic-factorial}
+ \sup_{q\in S^*M}
+ \left|\left.\frac{d^m}{dt^m}\right|_{t=0}
+                     f(\pi G^tq)\right|
+ \leq C_f R_f^m m!
+ \qquad(m\geq0)
+\end{equation}
+for some $R_f>0$.
+\end{proposition}
+
+\begin{proof}
+Let $s$ be as in Lemma~\ref{lem:weak-holomorphy}. For each
+$q\in S^*M$, choose normalized coherent states $u_{h,q}$ with
+semiclassical concentration at $q$, uniformly using finitely many
+coordinate patches. For $0<h\leq h_0$,
+\begin{equation}\label{eq:coherent-sobolev}
+ \|u_{h,q}\|_{L^2}=1,\qquad
+ \|u_{h,q}\|_{H^s}\leq C h^{-s}.
+\end{equation}
+For example, in coordinates centered at the base point of $q=(x_q,\xi_q)$,
+one takes a normalized, smoothly cut off Gaussian wave packet
+\[
+ h^{-n/4}\chi(x-x_q)
+ \exp\!\left(\frac{i\langle x-x_q,\xi_q\rangle}{h}
+                  -\frac{|x-x_q|^2}{2h}\right),
+\]
+with the smooth density incorporated in its normalization.
+The covectors stay in a compact set away from the zero section.
+
+For real $t$ in a fixed compact interval, smooth Egorov gives
+\[
+ A_f(t)\in\Psi^0(M),\qquad
+ \sigma_0(A_f(t))(q)=f(\pi G^tq).
+\]
+Coherent-state evaluation of its principal symbol therefore yields
+\begin{equation}\label{eq:coherent-egorov}
+ \langle A_f(t)u_{h,q},u_{h,q}\rangle
+ =f(\pi G^tq)+O(h^{1/2}),
+\end{equation}
+uniformly in $q$ and in that real time interval. To see the rate,
+the principal symbol varies by $O(h^{1/2})$ over the wave packet,
+while the lower-order symbol contributes $O(h)$ after localization
+away from zero frequency. The smooth symbol seminorms are uniform on
+a compact time interval. These are the usual real-time Egorov and
+coherent-state estimates; see \cite[Chapters~5 and~11]{Zworski2012}.
+
+Define, using the Sobolev duality pairing,
+\[
+ F_{h,q}(z)=\langle A_f(z)u_{h,q},u_{h,q}\rangle.
+\]
+It is holomorphic in a strip by Lemma~\ref{lem:weak-holomorphy}, and
+\eqref{eq:coherent-sobolev} gives
+\begin{equation}\label{eq:coherent-complex-growth}
+ |F_{h,q}(z)|\leq C h^{-2s}
+\end{equation}
+on every fixed smaller closed strip, uniformly in $q$ and in
+$\operatorname{Re}z$.
+Choose a rectangle strictly inside this strip and set
+$h_\ell=h_0 2^{-\ell}$. Equations
+\eqref{eq:coherent-egorov}--\eqref{eq:coherent-complex-growth} satisfy
+Lemma~\ref{lem:approximation} with $K=2s$ and $\delta=1/2$.
+Its uniform version produces a common complex neighborhood and bound
+for $t\mapsto f(\pi G^tq)$. Cauchy's estimate on a smaller disk gives
+\eqref{eq:geodesic-factorial}.
+\end{proof}
+
+\begin{remark}
+The proof neither complexifies $G^t$ nor estimates high derivatives of
+the smooth metric by factorials. It uses only a fixed real-time
+semiclassical error $O(h^{1/2})$, together with polynomial growth of the
+holomorphic approximants. The approximation lemma is the step that
+converts this information into analyticity.
+\end{remark}
+
+\section{Recovering an analytic metric}\label{sec:metric}
+
+\subsection{Analyticity in smooth normal coordinates}
+
+\begin{lemma}\label{lem:normal-analyticity}
+Let $f\in C^\infty(M;\C)$ have the uniform holomorphic geodesic
+restrictions of Proposition~\ref{prop:geodesic-analyticity}. For every
+$p\in M$, the function
+\[
+ u(x)=f(\exp_p x)
+\]
+is real analytic near $0\in T_pM$.
+\end{lemma}
+
+\begin{proof}
+Identify $T_pM$ linearly and isometrically with $\R^n$. The function $u$
+is initially only smooth. Write its homogeneous Taylor polynomials as
+\[
+ q_m(x)=\frac1{m!}D^m u(0)[x,\ldots,x].
+\]
+For a real unit vector $v$, $u(tv)$ is the restriction of $f$ to the
+unit-speed geodesic with initial vector $v$. Cauchy's estimate and
+homogeneity give
+\begin{equation}\label{eq:homogeneous-bound}
+ |q_m(x)|\leq C_f(R_f|x|)^m\qquad(x\in\R^n).
+\end{equation}
+Moreover, the one-variable Taylor series along each radial line gives
+\begin{equation}\label{eq:radial-equality}
+ u(x)=\sum_{m\geq0}q_m(x)
+\end{equation}
+for sufficiently small real $x$, with one common radius.
+
+For completeness, \eqref{eq:homogeneous-bound} gives convergence as an
+ordinary multivariable analytic series, not merely convergence along
+lines. If $T_m$ is the symmetric $m$-linear form associated to $q_m$,
+real polarization gives
+\[
+ \|T_m\|\leq\frac{m^m}{m!}
+                \sup_{|x|\leq1}|q_m(x)|
+ \leq C_f(eR_f)^m.
+\]
+For $z=x+iy\in\C^n$, its complexification consequently satisfies
+\[
+ |q_m^\C(z)|
+ \leq C_f(eR_f)^m(|x|+|y|)^m
+ \leq C_f(\sqrt2 eR_f|z|)^m.
+\]
+Thus the series in \eqref{eq:radial-equality} converges normally in a
+complex ball. Its restriction to a smaller real ball is $u$.
+\end{proof}
+
+\subsection{Finite eigenfunction jets determine the Laplacian}
+
+Set
+\[
+ D=\frac{n(n+1)}2+n.
+\]
+The relevant jets omit the function value and consist of first and
+second derivatives. In invariant notation they are
+\begin{equation}\label{eq:jet-vector}
+ J_p(f)=\bigl(df(p),\nabla^2 f(p)\bigr)
+ \in\bigl(T_p^*M\oplus\operatorname{Sym}^2T_p^*M\bigr)\otimes\C.
+\end{equation}
+Changing to partial derivatives in any smooth chart is an invertible
+triangular change of these jet coordinates.
+
+\begin{lemma}\label{lem:finite-jets}
+There is a finite subset $I$ of the indices of any orthonormal
+eigenbasis such that
+\begin{equation}\label{eq:jet-spanning}
+ \spanC\{J_p(\varphi_i):i\in I\}
+ =\bigl(T_p^*M\oplus\operatorname{Sym}^2T_p^*M\bigr)\otimes\C
+ \qquad(p\in M).
+\end{equation}
+At any one point, $D$ eigenfunctions suffice.
+\end{lemma}
+
+\begin{proof}
+The algebraic spectral span
+\[
+ \A(M)=\bigoplus_{\lambda\in\Spec\Delta}^{\mathrm{alg}}
+                  \ker(\Delta-\lambda)
+\]
+is dense in $C^\infty(M)$, since spectral expansions converge in every
+Sobolev norm. Prescribed first and second jets at a point are realized
+by a smooth function supported in a coordinate neighborhood.
+The image of $\A(M)$ under the continuous jet map is therefore dense
+in the $D$-dimensional jet space. Being a linear subspace of a
+finite-dimensional space, that image is closed, so it is the whole
+space. Its spanning set of eigenfunction jets contains a basis of
+$D$ elements. Independence persists in a neighborhood of the point.
+Choose finitely many such neighborhoods by compactness and take the
+union of their finite index sets.
+\end{proof}
+
+\begin{proposition}[Finite-multiplier criterion]\label{prop:finite-test}
+Let $I$ satisfy \eqref{eq:jet-spanning}. If \eqref{eq:gap-poly} holds
+for every $i\in I$, then $g$ is real analytic in a compatible atlas.
+Conversely, an analytic metric satisfies those estimates for every
+finite set of multiplier indices.
+\end{proposition}
+
+\begin{proof}
+Fix $p\in M$ and choose $D$ indices from $I$ whose jets at $p$ are
+independent. Denote the corresponding eigenfunctions by
+$\psi_1,\ldots,\psi_D$, with
+$\Delta\psi_\ell=\nu_\ell\psi_\ell$.
+In the smooth normal chart $x\mapsto\exp_p x$, every $\psi_\ell$ is
+analytic near $0$ by Proposition~\ref{prop:geodesic-analyticity} and
+Lemma~\ref{lem:normal-analyticity}. Intersect these finitely many
+neighborhoods.
+
+Write the coordinate expression of the Laplacian as
+\begin{equation}\label{eq:laplace-coordinates}
+ \Delta=-\sum_{a,b=1}^n g^{ab}(x)\partial_a\partial_b
+                  +\sum_{a=1}^n b^a(x)\partial_a.
+\end{equation}
+There are $D$ unknown coefficients: the $g^{ab}$ with $a\leq b$, and
+the $b^a$. The $D$ eigenfunction equations form a linear system
+\begin{equation}\label{eq:jet-system}
+ -\sum_{a=1}^n g^{aa}\partial_a^2\psi_\ell
+ -2\sum_{a<b}g^{ab}\partial_a\partial_b\psi_\ell
+ +\sum_{a=1}^n b^a\partial_a\psi_\ell
+ =\nu_\ell\psi_\ell,
+ \qquad 1\leq\ell\leq D.
+\end{equation}
+The coefficient matrix is analytic. At $p$ it is invertible by jet
+independence; the displayed factors $-1$, $-2$, and $1$ only rescale
+its columns. After shrinking the chart it remains invertible.
+Analytic inversion of this finite matrix shows that $g^{ab}$ and
+$b^a$ are analytic. The positive definite matrix $(g^{ab})$ has analytic
+inverse, so the metric coefficients $g_{ab}$ are analytic as well.
+A complex eigenbasis causes no issue: the invertible linear system may
+be complex, while its uniquely determined solution is the given real
+coefficient vector.
+
+The resulting charts are analytically compatible. Indeed, a transition
+map $F$ is a smooth local isometry between two analytic metrics.
+For each point $x$ and all sufficiently small $v$,
+\[
+ F\bigl(\exp_x^{(1)}v\bigr)
+ =\exp_{F(x)}^{(2)}(dF_xv).
+\]
+The two exponential maps are analytic because their geodesic equations
+have analytic coefficients, and are local analytic diffeomorphisms
+near the zero vectors. In this identity $dF_x$ is a fixed linear map.
+It follows that $F$ is analytic near $x$. The inverse is handled in the
+same way. Thus these charts give the required compatible atlas.
+
+The converse is Proposition~\ref{prop:analytic-estimates}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:characterization}]
+Proposition~\ref{prop:analytic-estimates} proves
+\textup{(i)}$\Rightarrow$\textup{(ii)},\textup{(iv)} and the stronger
+estimate \eqref{eq:sharp-prefactor}. Equation
+\eqref{eq:triangle-to-gap} gives
+\textup{(ii)}$\Rightarrow$\textup{(iii)}, and
+\textup{(iv)}$\Rightarrow$\textup{(iii)} is immediate.
+Under \textup{(iii)}, choose the finite set of
+Lemma~\ref{lem:finite-jets} and apply Proposition~\ref{prop:finite-test}.
+This proves \textup{(iii)}$\Rightarrow$\textup{(i)}.
+\end{proof}
+
+\begin{remark}
+Only finitely many multiplier matrices need to be tested, but each of
+those matrices is infinite: both remaining spectral indices must still
+vary. The finite-multiplier criterion is not a criterion based on
+finitely many triple-product constants.
+\end{remark}
+
+\section{Equivalent formulations and further consequences}
+\label{sec:consequences}
+
+\subsection{Independence of the eigenbasis}
+
+Theorem~\ref{thm:characterization} shows that existence of the stated
+estimates in one basis is equivalent to their validity in every basis.
+This remains true for complex unitary changes within eigenspaces.
+The constants in a particular fixed-multiplier estimate need not be
+preserved under such a change; the geometric property is preserved.
+The forward estimate \eqref{eq:sharp-prefactor} is already uniform over
+all normalized vectors in the relevant eigenspaces.
+
+There is a completely basis-independent scalar formulation. For three
+frequencies $r_1,r_2,r_3$ in $\Spec P$, put
+\begin{equation}\label{eq:blocks}
+ S(r_1,r_2,r_3)=
+ \sum_{\substack{\rho_i=r_1,\ \rho_j=r_2,\ \rho_k=r_3}}
+                                  |c_{ijk}|^2.
+\end{equation}
+This is the squared Hilbert--Schmidt norm of the multiplication tensor
+restricted to the three eigenspaces. The last factor is conjugated, as
+in \eqref{eq:triple}; unitary changes of basis therefore leave it unchanged.
+
+\begin{corollary}\label{cor:measure-characterization}
+The metric $g$ is analytic if and only if, for some $a,C>0$ and $N\geq0$,
+\begin{equation}\label{eq:measure-bound}
+ \mu\bigl(\tau+[0,1]^3\bigr)
+ \leq C(1+\tau_1+\tau_2+\tau_3)^N e^{-a d(\tau)}
+ \qquad\bigl(\tau\in[0,\infty)^3\bigr).
+\end{equation}
+Equivalently, one may impose this type of estimate on
+$S(r_1,r_2,r_3)$ at all spectral triples.
+\end{corollary}
+
+\begin{proof}
+For an analytic metric, square \eqref{eq:triangle-bound} and sum over a
+unit cube. By \eqref{eq:counting}, the number of terms is at most a fixed
+power of $1+\tau_1+\tau_2+\tau_3$. From \eqref{eq:defect}, the function
+$d$ is $1$-Lipschitz for the $\ell^1$ norm. Thus
+$|d(r)-d(\tau)|\leq3$ inside the cube, and the extra exponential factor
+is bounded. This proves \eqref{eq:measure-bound}, after renaming constants
+and exponents.
+
+Conversely, the cube based at $(\rho_i,\rho_j,\rho_k)$ contains the
+nonnegative contribution $|c_{ijk}|^2$. Taking square roots in
+\eqref{eq:measure-bound} gives \eqref{eq:triangle-bound}. The same
+argument, using only polynomial eigenspace multiplicity bounds, applies
+to \eqref{eq:blocks}.
+\end{proof}
+
+Unlike rapid decay in fixed triangle-bad cones, condition
+\eqref{eq:measure-bound} controls the approach to the triangle boundary
+through the actual defect.
+
+\subsection{An additive spectral-tail estimate}
+
+For $T\geq0$, let $\mathbf1_{(T,\infty)}(P)$ be the spectral projector
+onto frequencies exceeding $T$.
+
+\begin{corollary}\label{cor:tail}
+If $g$ is analytic, then, for each sufficiently small $a>0$, there are
+$C_a,L$ such that, for all $i,j$,
+\begin{equation}\label{eq:weighted-product}
+ \|e^{aP}(\varphi_i\varphi_j)\|_{L^2}
+ \leq C_a(1+\min\{\rho_i,\rho_j\})^L e^{a(\rho_i+\rho_j)}.
+\end{equation}
+Consequently, for every $R\geq0$,
+\begin{equation}\label{eq:additive-tail}
+ \left\|\mathbf1_{(\rho_i+\rho_j+R,\infty)}(P)
+                         (\varphi_i\varphi_j)\right\|_{L^2}
+ \leq C_a(1+\min\{\rho_i,\rho_j\})^L e^{-aR}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Suppose $n\geq2$ and $\rho_i\leq\rho_j$. By
+\eqref{eq:B-intertwining},
+\[
+ \varphi_i\varphi_j
+ =e^{a\rho_j}e^{-aP}B_{\varphi_i}(a)\varphi_j.
+\]
+Thus the product belongs to the domain of $e^{aP}$, and
+\eqref{eq:B-eigenfunction-bound} gives \eqref{eq:weighted-product}.
+Interchange $i,j$ if necessary. On frequencies exceeding
+$\rho_i+\rho_j+R$, the factor $e^{-aP}$ has norm at most
+$e^{-a(\rho_i+\rho_j+R)}$, which proves \eqref{eq:additive-tail}.
+For $n=1$, exact Fourier support below $\rho_i+\rho_j$ and the uniform
+sup norm bound prove both estimates directly.
+\end{proof}
+
+The conjugated-multiplier argument avoids the spectral-counting loss
+that would arise from summing individual coefficient bounds.
+
+\subsection{Products with arbitrarily many factors}
+
+The Poisson argument also gives a polygon-defect estimate.
+
+\begin{proposition}\label{prop:higher-products}
+Suppose $g$ is analytic and $q\geq3$. Let $\psi_1,\ldots,\psi_q$ be
+normalized complex eigenfunctions, with frequencies ordered as
+$\sigma_1\leq\cdots\leq\sigma_q$. For each sufficiently small $a>0$,
+\begin{equation}\label{eq:polygon-bound}
+ \left|\int_M\prod_{r=1}^q\psi_r\dV\right|
+ \leq C_a^{q-2}\prod_{r=1}^{q-2}(1+\sigma_r)^L
+ \exp\!\left[-a\left(\sigma_q-\sum_{r<q}\sigma_r\right)_+\right],
+\end{equation}
+where $C_a$ and $L$ are independent of $q$ and the eigenfunctions.
+\end{proposition}
+
+\begin{proof}
+Iterating \eqref{eq:B-intertwining} gives
+\[
+ e^{-aP}B_{\psi_1}(a)\cdots B_{\psi_{q-2}}(a)\psi_{q-1}
+ =e^{-a\sigma_{q-1}}\prod_{r<q}\psi_r.
+\]
+Pairing with $\overline{\psi_q}$ and using
+\eqref{eq:B-eigenfunction-bound} bounds the integral by
+\[
+ C_a^{q-2}\prod_{r=1}^{q-2}(1+\sigma_r)^L
+       e^{-a(\sigma_q-\sum_{r<q}\sigma_r)}.
+\]
+The elementary $L^\infty$ bound on the first $q-2$ factors and
+Cauchy--Schwarz on the final two factors give the same prefactor without
+the exponential. Take the better estimate, increasing $C_a,L$ once to
+cover both. For $n=1$ the same conclusion follows directly from Fourier
+support and the uniform sup norm bound, as in
+Proposition~\ref{prop:analytic-estimates}.
+\end{proof}
+
+\subsection{Analytic functions on an analytic manifold}
+
+\begin{corollary}\label{cor:functions}
+On a closed analytic Riemannian manifold, a smooth function $f$ is real
+analytic if and only if its multiplication matrix satisfies
+\eqref{eq:general-gap}. Equivalently, one may require the same estimate
+with $N=0$.
+\end{corollary}
+
+\begin{proof}
+For $n\geq2$, an analytic $f$ has a holomorphic extension to a sufficiently
+small tube, as does $\overline f$. Lemma~\ref{lem:conjugated-multiplier}
+and \eqref{eq:B-matrix} give the estimate with $N=0$. For $n=1$, use
+arclength coordinates: the Fourier coefficients of $f$ decay exponentially,
+and each eigenfunction is a combination of at most two Fourier modes.
+The inequality $|m-\ell|\geq\bigl||m|-|\ell|\bigr|$ for Fourier indices
+gives the same gap bound in any eigenbasis.
+Conversely, Proposition~\ref{prop:geodesic-analyticity} and
+Lemma~\ref{lem:normal-analyticity} show that $f$ is analytic in normal
+coordinates. For an analytic metric, those normal charts are analytic
+in the given analytic structure.
+\end{proof}
+
+\section{Relation to finite spectral products}\label{sec:finite-products}
+
+The AI-generated reference draft \emph{Sparse Eigenfunction Products}
+\cite{GreilhuberSpeciel} proves, in its corollary on analytic regularity
+in Section~2.4 (``Sparse eigenproducts''), that
+\begin{equation}\label{eq:finite-algebra}
+ \A(M)\A(M)\subset\A(M)
+ \quad\Longrightarrow\quad
+ g\text{ is real analytic in a compatible atlas}.
+\end{equation}
+That proof uses a finite analytic quasilinear elliptic system.
+In spectral coordinates $x^a\in\A(M)$, the identity
+\begin{equation}\label{eq:carre-du-champ}
+ g^{ab}=\frac12\left(x^a\Delta x^b+x^b\Delta x^a
+                               -\Delta(x^ax^b)\right)
+\end{equation}
+puts the inverse metric into a finite spectral span. Finitely many
+eigenfunctions containing these quantities then satisfy the closed
+elliptic system displayed there. The argument depends on exact
+algebraic closure, not on a bound for the locations of the spectral
+supports.
+
+Theorem~\ref{thm:characterization} combines with \eqref{eq:finite-algebra}
+to give the following consequence.
+
+\begin{corollary}\label{cor:finite-products}
+If every pairwise eigenfunction product has finite spectral support,
+then all estimates in Theorem~\ref{thm:characterization} hold. In
+particular, the conclusion applies to finite-product examples for which
+no uniform support-cardinality bound exists.
+\end{corollary}
+
+\begin{proof}
+Pairwise finiteness in one eigenbasis is equivalent to
+\eqref{eq:finite-algebra}, since each eigenspace is finite dimensional.
+Apply \eqref{eq:finite-algebra} and then the analytic forward implication.
+\end{proof}
+
+This is not a direct summability consequence of pairwise finiteness:
+without quantitative information, the finite supports could a priori
+occur at arbitrarily large frequencies. Analyticity is the intermediate
+geometric input that supplies the uniform estimates.
+
+There is also a parallel with the half-wave part of
+\cite{GreilhuberSpeciel}. Exact sparse multiplication bounds the rank of
+the orbit of $A_f(t)$ on each eigenfunction. Egorov then yields a finite
+translation spectrum on geodesics. Here an exponential matrix bound
+instead yields weak strip holomorphy of $A_f$, and Egorov together with
+Lemma~\ref{lem:approximation} yields analytic geodesic restrictions.
+The subsequent recovery of the metric uses finitely many jets and does
+not require a torus action or a uniform sparsity bound.
+
+\section{Scope, examples, and unresolved weaker hypotheses}
+\label{sec:scope}
+
+\subsection{The frequency variable and the allowed region}
+
+The estimates involve $\rho_j=\sqrt{\lambda_j}$, not the eigenvalue
+$\lambda_j$ itself and not the enumeration index $j$.
+There can be no exponential decay in all three frequencies: choosing
+$\varphi_0=\Vol(M)^{-1/2}$ gives
+\[
+ c_{0jj}=\Vol(M)^{-1/2}\qquad(j\geq0).
+\]
+These triples have zero triangle defect, as they should.
+
+For a flat torus, complex Fourier modes multiply by addition of their
+frequency vectors, so the triple products vanish outside the triangle
+region. This remains true for arbitrary choices within eigenspaces.
+The characterization does not assert that the triangle defect is always
+the sharp decay exponent or that the largest allowable rate equals the
+maximal Grauert-tube radius. Only a positive rate, and in the forward
+argument sufficiently small tube radii, are used.
+
+\subsection{Intrinsic analyticity is essential}
+
+A smooth change of coordinates can make an analytic metric nonanalytic
+in a previously chosen atlas while leaving all spectral multiplication
+data unchanged. Thus no spectral statement of this kind can detect
+analyticity in an arbitrary externally fixed atlas.
+
+Genuinely nonanalytic metrics nevertheless exist. On a flat two-torus,
+choose a nonzero smooth function $\eta$ supported in a proper coordinate
+disk and set $g=e^{2\eta}g_{\mathrm{flat}}$. It is flat on an open set,
+but its curvature
+\[
+ K_g=-e^{-2\eta}(\partial_1^2+\partial_2^2)\eta
+\]
+is not identically zero. If it were analytic in any compatible atlas,
+its analytic curvature tensor would vanish everywhere by connectedness,
+a contradiction. Products with flat tori give analogous examples in
+all dimensions $n\geq2$. The theorem implies that for every eigenbasis
+of such a metric, at least one multiplier fails
+\eqref{eq:gap-poly} for every choice of its constants. The proof does
+not identify that multiplier explicitly.
+
+\subsection{Separately fixed products}
+
+The following weaker condition is not settled by the argument:
+\begin{equation}\label{eq:pairwise-only}
+ \forall i,j\ \exists C_{ij},a_{ij}>0\quad
+ |c_{ijk}|\leq C_{ij}e^{-a_{ij}\rho_k}\quad\forall k.
+\end{equation}
+It says that every separately fixed eigenfunction product is an analytic
+vector for $P$: it belongs to the domain of $e^{bP}$ for some $b>0$.
+Indeed, \eqref{eq:pairwise-only} implies this for any $b<a_{ij}$ by
+\eqref{eq:counting}, and the reverse implication follows from a single
+weighted $L^2$ coefficient bound.
+
+The obstruction to applying our proof is exact: \eqref{eq:pairwise-only}
+provides no strip and no fixed Sobolev loss that work uniformly as the
+input index $j$ varies. Even the exponential rate may collapse to zero.
+Lemma~\ref{lem:weak-holomorphy} therefore cannot be invoked.
+Seeley's characterization assumes an already analytic elliptic operator
+and cannot be used to infer the analyticity of a merely smooth metric
+from \eqref{eq:pairwise-only}. No implication or counterexample for this
+weaker hypothesis is claimed here.
+
+\subsection{Decay only beyond a larger cone}
+
+Nor does the proof settle a converse from a coarse estimate such as
+\begin{equation}\label{eq:coarse-cone}
+ |c_{ijk}|\leq C\exp[-c\rho_k+B(\rho_i+\rho_j)]
+\end{equation}
+with $B>c>0$, or from exponential decay imposed only when
+$\rho_k\geq A(\rho_i+\rho_j)$ for some $A>1$.
+For a fixed multiplier, these estimates leave uncontrolled the part
+of the matrix with large additive frequency gap but with the two large
+frequencies still below the prescribed ratio threshold. Such a gap can
+be proportional to the input frequency. Neither estimate directly supplies the
+strip bound required by the matrix construction above. This is a limitation of the present
+proof, not a counterexample to the corresponding possible converse.
+The matched-coefficient case $B=c$ is different: exchanging input and
+output and conjugating the fixed multiplier gives the gap estimate.
+For a complex eigenbasis, expand the conjugate multiplier in its
+finite-dimensional eigenspace; this changes only the multiplier-dependent
+constant. Thus that case is covered by the characterization.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{CharronPagano2025}
+P.~Charron and F.~Pagano,
+\emph{On the concentration of the Fourier coefficients for products of
+Laplace--Beltrami eigenfunctions on real-analytic manifolds},
+J. Funct. Anal. \textbf{288} (2025), no.~5, Paper No.~110792.
+\href{https://doi.org/10.1016/j.jfa.2024.110792}
+{doi:10.1016/j.jfa.2024.110792};
+\href{https://arxiv.org/abs/2403.18663}{arXiv:2403.18663}.
+
+\bibitem{GreilhuberSpeciel}
+\emph{Sparse Eigenfunction Products},
+AI-generated reference draft, Section~2.4, ``Sparse
+eigenproducts,'' and its corollary on analytic regularity.
+For the elliptic bootstrap, see also Note~04, \emph{Real analyticity,
+and eigenfunctions as coordinates}, and the checkpoint following its
+analytic bootstrap lemma.
+
+\bibitem{Lebeau2018}
+G.~Lebeau,
+\emph{A proof of a result of L.~Boutet de Monvel},
+in \emph{Algebraic and Analytic Microlocal Analysis},
+Springer Proc. Math. Stat., vol.~269, Springer, Cham, 2018,
+pp.~541--574.
+\href{https://doi.org/10.1007/978-3-030-01588-6_11}
+{doi:10.1007/978-3-030-01588-6\_11}.
+
+\bibitem{LuSoggeSteinerberger2019}
+J.~Lu, C.~D.~Sogge, and S.~Steinerberger,
+\emph{Approximating pointwise products of Laplacian eigenfunctions},
+J. Funct. Anal. \textbf{277} (2019), no.~9, 3271--3282.
+\href{https://doi.org/10.1016/j.jfa.2019.05.025}
+{doi:10.1016/j.jfa.2019.05.025};
+\href{https://arxiv.org/abs/1811.10447}{arXiv:1811.10447}.
+
+\bibitem{Seeley1969}
+R.~T.~Seeley,
+\emph{Eigenfunction expansions of analytic functions},
+Proc. Amer. Math. Soc. \textbf{21} (1969), no.~3, 734--738.
+\href{https://doi.org/10.1090/S0002-9939-1969-0240835-4}
+{doi:10.1090/S0002-9939-1969-0240835-4}.
+
+\bibitem{Stenzel2015}
+M.~B.~Stenzel,
+\emph{The Poisson transform on a compact real analytic Riemannian
+manifold},
+Monatsh. Math. \textbf{178} (2015), no.~2, 299--309.
+\href{https://doi.org/10.1007/s00605-015-0798-4}
+{doi:10.1007/s00605-015-0798-4}.
+
+\bibitem{Wyman2022}
+E.~L.~Wyman,
+\emph{Triangles and triple products of Laplace eigenfunctions},
+J. Funct. Anal. \textbf{282} (2022), no.~8, Paper No.~109404.
+\href{https://doi.org/10.1016/j.jfa.2022.109404}
+{doi:10.1016/j.jfa.2022.109404};
+\href{https://arxiv.org/abs/2103.03336}{arXiv:2103.03336}.
+
+\bibitem{Zelditch2012}
+S.~Zelditch,
+\emph{Pluri-potential theory on Grauert tubes of real analytic
+Riemannian manifolds, I},
+in \emph{Spectral Geometry}, Proc. Sympos. Pure Math., vol.~84,
+Amer. Math. Soc., Providence, RI, 2012, pp.~299--339.
+\href{https://doi.org/10.1090/pspum/084/1363}
+{doi:10.1090/pspum/084/1363};
+\href{https://arxiv.org/abs/1107.0463}{arXiv:1107.0463}.
+The Poisson Sobolev isomorphism used here is Theorem~7.1
+(p.~27 of the arXiv version).
+
+\bibitem{Zworski2012}
+M.~Zworski,
+\emph{Semiclassical Analysis},
+Graduate Studies in Mathematics, vol.~138,
+Amer. Math. Soc., Providence, RI, 2012.
+\href{https://doi.org/10.1090/gsm/138}{doi:10.1090/gsm/138}.
+
+\end{thebibliography}
+\end{document}

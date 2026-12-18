@@ -1,0 +1,516 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\Xc}{\mathbb X}
+\newcommand{\DN}{\Lambda}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\contr}{\mathbin{\lrcorner}}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{exa}[thm]{Example}
+
+\title{The Anti-Bicanonical Construction for DNC Surfaces}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Let $(S,g)$ be a smooth, compact, connected, oriented Riemannian surface
+with nonempty boundary.  The metric and orientation determine a complex
+structure $J$ on $S$.  We orient $\partial S$ by the outward-normal-first
+convention, write $\nu$ for the outward unit normal, and set
+\[
+    T=J\nu.
+\]
+Thus $T$ is the positively oriented unit tangent on every boundary
+component.  Let $\widehat S$ be the Schottky double of the resulting
+bordered Riemann surface, and let $K_S$ and $K_{\widehat S}$ denote the
+corresponding canonical bundles.
+
+The purpose of this section is to prove the following dimension-two
+obstruction.  It replaces the vacuous order-zero symbol obstruction that
+occurs when the boundary is one-dimensional.
+
+
+\begin{thm}[Anti-bicanonical obstruction]
+\label{surf:thm:anti-bicanonical}
+Suppose that \(S\) is DNC.  Then there is a nonzero holomorphic section
+\[
+  \widehat Q\in H^0\bigl(\widehat S,K_{\widehat S}^{-2}\bigr).
+\]
+\end{thm}
+
+The section in the theorem is forced by the boundary geometry.  Put
+\[
+    V=T^{1,0}=\frac12(T-iJT)\in K_S^{-1}\big|_{\partial S}
+\]
+and define
+\begin{equation}
+\label{surf:eq:q-definition}
+    \mathfrak q:=V^{\otimes2}
+    \in C^\infty\bigl(\partial S,K_S^{-2}\bigr).
+\end{equation}
+We will first extend $\mathfrak q$ holomorphically across $S$ and then
+reflect the extension across the boundary.
+
+\section{The boundary identity and holomorphic Wronskians}
+
+Write $\OO^\infty(S)$ for the functions holomorphic on $S^\circ$ and
+smooth up to $\partial S$.  All operators in this subsection are
+complexified, and all boundary pairings are extended complex bilinearly:
+\[
+    (a,b)_{\mathrm{bil}}
+    =\int_{\partial S}ab\,\dd s.
+\]
+In particular, there is no complex conjugation in this pairing.  The
+complexifications of the boundary Laplacian and the Dirichlet-to-Neumann
+map remain symmetric for it.
+
+\begin{lem}[Boundary identity]
+\label{surf:lem:boundary-identity}
+If $S$ is DNC, then for all $f,g\in\OO^\infty(S)$,
+\begin{equation}
+\label{surf:eq:boundary-identity}
+    \int_{\partial S}T^2f\,Tg\,\dd s=0.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+A holomorphic function is harmonic, so it is the harmonic extension of its
+boundary trace.  With the convention $df\circ J=i\,df$, one has
+\[
+    Tf=df(J\nu)=i\,\partial_\nu f,
+    \qquad
+    \DN_S(f|_{\partial S})=-iTf.
+\]
+Moreover, because $T$ is the unit-speed derivative on the
+one-dimensional closed manifold $\partial S$,
+\[
+    \Delta_{\partial S}=-T^2.
+\]
+The DNC identity and symmetry of the two operators therefore give
+\begin{align*}
+0
+&=\int_{\partial S}
+  \bigl([\Delta_{\partial S},\DN_S]f\bigr)g\,\dd s\\
+&=\int_{\partial S}(\DN_Sf)(\Delta_{\partial S}g)\,\dd s
+  -\int_{\partial S}(\Delta_{\partial S}f)(\DN_Sg)\,\dd s\\
+&=i\int_{\partial S}
+  \bigl(Tf\,T^2g-T^2f\,Tg\bigr)\,\dd s.
+\end{align*}
+Integration by parts on every boundary circle yields
+\[
+    \int_{\partial S}Tf\,T^2g\,\dd s
+    =-\int_{\partial S}T^2f\,Tg\,\dd s,
+\]
+which proves \eqref{surf:eq:boundary-identity}.
+\end{proof}
+
+For $f,g\in\OO^\infty(S)$, define in a local holomorphic coordinate $z$
+\begin{equation}
+\label{surf:eq:wronskian}
+    \cW(f,g)
+    =\bigl(f_{zz}g_z-f_zg_{zz}\bigr)(\dd z)^3.
+\end{equation}
+This is a globally defined holomorphic cubic differential.  Indeed, if
+$z=z(w)$ is a holomorphic coordinate change, then
+\[
+    f_{ww}g_w-f_wg_{ww}
+    =\bigl(f_{zz}g_z-f_zg_{zz}\bigr)z_w^3.
+\]
+Contracting the first two slots of a cubic differential with
+$\mathfrak q$ produces a $(1,0)$-form along the boundary, which we
+integrate with the induced boundary orientation.
+
+\begin{lem}[Wronskian annihilation]
+\label{surf:lem:wronskian-annihilation}
+If the boundary identity \eqref{surf:eq:boundary-identity} holds, then
+\[
+    \int_{\partial S}\mathfrak q\contr\cW(f,g)=0
+    \qquad
+    \text{for all }f,g\in\OO^\infty(S).
+\]
+\end{lem}
+
+\begin{proof}
+In a local holomorphic coordinate, write
+\[
+    V=\tau\,\partial_z,
+    \qquad
+    \tau=\dd z(T).
+\]
+For a holomorphic function $f$,
+\[
+    Tf=\tau f_z,
+    \qquad
+    T^2f=(T\tau)f_z+\tau^2f_{zz}.
+\]
+The terms involving $T\tau$ cancel in the skew combination, and hence
+\begin{align*}
+T^2f\,Tg-Tf\,T^2g
+&=\tau^3\bigl(f_{zz}g_z-f_zg_{zz}\bigr)\\
+&=\bigl(\mathfrak q\contr\cW(f,g)\bigr)(T).
+\end{align*}
+It follows that
+\begin{align*}
+\int_{\partial S}\mathfrak q\contr\cW(f,g)
+&=\int_{\partial S}
+  \bigl(T^2f\,Tg-Tf\,T^2g\bigr)\,\dd s\\
+&=2\int_{\partial S}T^2f\,Tg\,\dd s,
+\end{align*}
+where the second equality is integration by parts.  The last integral
+vanishes by Lemma~\ref{surf:lem:boundary-identity}.
+\end{proof}
+
+\section{Wronskians span the cubic differentials}
+
+Choose a point $p$ in the interior of the reflected half of $\widehat S$
+and set
+\[
+    X=\widehat S\setminus\{p\}.
+\]
+This is a connected open Riemann surface containing a neighborhood of
+$\overline S$.  By the theorem of Gunning and Narasimhan
+\cite{GunningNarasimhan}, there is a holomorphic immersion
+\[
+    F:X\longrightarrow\C.
+\]
+Thus $\dd F$ is nowhere zero.  Only the immersion property is used; \(F\)
+need not be injective.  Let $D$ be the globally defined
+holomorphic vector field on $X$ characterized by
+\begin{equation}
+\label{surf:eq:D-definition}
+    \dd F(D)=1.
+\end{equation}
+
+\begin{lem}[Two-Wronskian decomposition]
+\label{surf:lem:wronskian-spanning}
+Every
+\[
+    \eta\in\OO^\infty(S,K_S^3)
+\]
+is a sum of two Wronskians of functions in $\OO^\infty(S)$.
+\end{lem}
+
+\begin{proof}
+Because $\dd F$ is nowhere zero, there is a unique
+$h\in\OO^\infty(S)$ such that
+\[
+    \eta=h(\dd F)^3.
+\]
+For $c\in\C\setminus\{0\}$ and $H\in\OO^\infty(S)$, differentiation in
+the local coordinate $F$ gives
+\begin{equation}
+\label{surf:eq:exponential-wronskian}
+    \cW\bigl(e^{cF},e^{-cF}H\bigr)
+    =-c(D-c)(D-2c)H\,(\dd F)^3.
+\end{equation}
+The scalar coefficient on the right is
+\[
+    -cD^2H+3c^2DH-2c^3H,
+\]
+which is the direct expansion of the left-hand side.
+
+The polynomial identity
+\begin{equation}
+\label{surf:eq:bezout}
+ \frac{x+3}{12}(x-1)(x-2)
+ +\frac{3-x}{12}(x+1)(x+2)=1
+\end{equation}
+now gives an explicit decomposition.  Set
+\[
+    H_+=\frac{D+3}{12}h,
+    \qquad
+    H_-=\frac{3-D}{12}h.
+\]
+Applying \eqref{surf:eq:exponential-wronskian} with $c=1$ and $c=-1$
+and using \eqref{surf:eq:bezout}, we obtain
+\[
+    h(\dd F)^3
+    =-\cW\bigl(e^F,e^{-F}H_+\bigr)
+     +\cW\bigl(e^{-F},e^F H_-\bigr).
+\]
+All functions in this formula are holomorphic on $S^\circ$ and smooth up
+to $\partial S$, because $F$ and $D$ are holomorphic on a neighborhood
+of $\overline S$.
+\end{proof}
+
+Lemmas~\ref{surf:lem:wronskian-annihilation} and
+\ref{surf:lem:wronskian-spanning} imply
+\begin{equation}
+\label{surf:eq:annihilates-all-cubics}
+    \int_{\partial S}\mathfrak q\contr\eta=0
+    \qquad
+    \text{for every }\eta\in\OO^\infty(S,K_S^3).
+\end{equation}
+
+\section{A boundary Morera criterion}
+
+\begin{prop}[Boundary Morera criterion]
+\label{surf:prop:extension-to-S}
+Let
+\[
+    r\in C^\infty(\partial S,K_S^{-2})
+\]
+and suppose that
+\begin{equation}\label{surf:eq:morera-hypothesis}
+    \int_{\partial S}r\contr\eta=0
+    \qquad
+    \text{for every }\eta\in\OO^\infty(S,K_S^3).
+\end{equation}
+Then \(r\) is the boundary value of a section in
+\(\OO^\infty(S,K_S^{-2})\).  In particular, \(\mathfrak q\) is the
+boundary value of a section
+\[
+    Q\in\OO^\infty(S,K_S^{-2}).
+\]
+\end{prop}
+
+\begin{proof}
+Because $D$ never vanishes, there is a unique
+$a\in C^\infty(\partial S;\C)$ such that
+\[
+    r=aD^{\otimes2}
+    \qquad\text{on }\partial S.
+\]
+Taking \(\eta=h(\dd F)^3\) in
+\eqref{surf:eq:morera-hypothesis} gives
+\[
+    \int_{\partial S}ah\,\dd F=0
+    \qquad
+    \text{for every }h\in\OO^\infty(S).
+\]
+Every $\omega\in\OO^\infty(S,K_S)$ has the unique form
+$\omega=h\,\dd F$, so
+\begin{equation}
+\label{surf:eq:a-annihilates-oneforms}
+    \int_{\partial S}a\omega=0
+    \qquad
+    \text{for every }\omega\in\OO^\infty(S,K_S).
+\end{equation}
+
+Let $u\in C^\infty(S;\C)$ be the harmonic extension of $a$.  Since $u$
+is harmonic on a Riemann surface, the $(1,0)$-form
+$\partial\overline u$ is holomorphic and smooth up to the boundary.  We
+may therefore use it as the test form in
+\eqref{surf:eq:a-annihilates-oneforms}.  Since $u=a$ on $\partial S$,
+Stokes' theorem gives
+\begin{align*}
+0
+&=\int_{\partial S}u\,\partial\overline u\\
+&=\int_S\dd\bigl(u\,\partial\overline u\bigr)\\
+&=\int_S\overline\partial u\wedge\partial\overline u.
+\end{align*}
+Here $\dd(\partial\overline u)=0$ and
+$\partial u\wedge\partial\overline u=0$ in complex dimension one.  In a
+holomorphic coordinate $z=x+iy$,
+\[
+    \overline\partial u\wedge\partial\overline u
+    =2i|u_{\overline z}|^2\,\dd x\wedge\dd y.
+\]
+It follows that $u_{\overline z}=0$, so $u$ is holomorphic.  The section
+\[
+    R:=uD^{\otimes2}
+\]
+is therefore holomorphic, smooth up to $\partial S$, and has boundary
+value \(r\).  Taking \(r=\mathfrak q\) and using
+\eqref{surf:eq:annihilates-all-cubics} gives the stated section \(Q\).
+\end{proof}
+
+\section{Global reflection and the degree obstruction}
+
+\begin{prop}[Reflection of the prescribed boundary value]
+\label{surf:prop:reflection}
+Let
+\[
+    Q\in\OO^\infty(S,K_S^{-2})
+\]
+have boundary value \(V^{\otimes2}\).  Then \(Q\) extends to a nonzero
+holomorphic section
+\[
+    \widehat Q\in H^0(\widehat S,K_{\widehat S}^{-2}).
+\]
+\end{prop}
+
+\begin{proof}
+Let
+\[
+    \rho:\widehat S\longrightarrow\widehat S
+\]
+be the antiholomorphic involution that interchanges the two halves of the
+Schottky double and fixes their common boundary.  Write $S_+=S$ for the
+original half and $S_-=\rho(S_+)$.
+
+\emph{The boundary coefficient is real.}
+Choose a reflection-symmetric holomorphic coordinate $z=x+iy$ on the
+double such that
+\[
+    \partial S=\{y=0\},
+    \qquad
+    \rho(z)=\overline z.
+\]
+On the original half, write
+\[
+    g=e^{2\phi}|\dd z|^2.
+\]
+The sign depends on which side of the real axis represents $S_+$, but
+along the boundary one has
+\[
+    T=\pm e^{-\phi}\partial_x,
+    \qquad
+    V=\pm e^{-\phi}\partial_z.
+\]
+Consequently,
+\begin{equation}
+\label{surf:eq:q-real}
+    \mathfrak q=e^{-2\phi}(\partial_z)^{\otimes2}
+    \qquad\text{on }\partial S.
+\end{equation}
+In particular, its coefficient is real and strictly positive.
+
+\emph{Define the section on the entire reflected half.}
+Let $z:U_+\to\C$ be any holomorphic coordinate in the interior of $S_+$
+and put $U_-=\rho(U_+)$.  Then
+\[
+    w=\overline{z\circ\rho}:U_-\longrightarrow\C
+\]
+is a holomorphic coordinate.  If
+\[
+    Q=A(z)(\partial_z)^{\otimes2}
+    \qquad\text{on }U_+,
+\]
+define
+\begin{equation}
+\label{surf:eq:global-reflection}
+    Q_-=\overline{A(\overline w)}(\partial_w)^{\otimes2}
+    \qquad\text{on }U_-.
+\end{equation}
+The coefficient in \eqref{surf:eq:global-reflection} is holomorphic in
+$w$.
+
+This definition is independent of the coordinate.  Indeed, suppose
+$\widetilde z=\psi(z)$ and
+\[
+    Q=\widetilde A(\widetilde z)
+      (\partial_{\widetilde z})^{\otimes2}.
+\]
+The contravariant tensor transformation law is
+\[
+    \widetilde A(\psi(z))
+    =A(z)\bigl(\psi'(z)\bigr)^2.
+\]
+On the reflected half,
+\[
+    \widetilde w=\overline{\psi(\overline w)},
+    \qquad
+    \frac{\dd\widetilde w}{\dd w}
+      =\overline{\psi'(\overline w)}.
+\]
+Conjugating the coefficient transformation at $z=\overline w$ gives
+\[
+    \overline{\widetilde A(\psi(\overline w))}
+    =\overline{A(\overline w)}
+      \bigl(\overline{\psi'(\overline w)}\bigr)^2,
+\]
+which is precisely the transformation law for
+\eqref{surf:eq:global-reflection}.  Hence these local definitions glue
+to a holomorphic section $Q_-$ on all of $S_-^\circ$.
+
+\emph{Compatibility across a boundary collar.}
+Return to a reflection-symmetric coordinate and write
+\[
+    Q=A(z)(\partial_z)^{\otimes2}
+\]
+on $S_+$.  In this chart the reflected coordinate $w$ is the restriction
+of the same double coordinate $z$ to $S_-$, and the coefficient of $Q_-$
+is $\overline{A(\overline z)}$.  Equation \eqref{surf:eq:q-real} says
+that $A$ has real boundary values.  The classical Schwarz reflection
+theorem therefore makes
+\[
+    \widehat A(z)=
+    \begin{cases}
+       A(z),&z\in S_+,\\
+       \overline{A(\overline z)},&z\in S_-,
+    \end{cases}
+\]
+holomorphic across the boundary.  Thus
+\[
+    \widehat Q=
+    \begin{cases}
+       Q,&\text{on }S_+,\\
+       Q_-,&\text{on }S_-,
+    \end{cases}
+\]
+is a global holomorphic section of $K_{\widehat S}^{-2}$.  It is nonzero
+because its boundary value $V^{\otimes2}$ is nowhere zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{surf:thm:anti-bicanonical}]
+The DNC condition gives the boundary identity in
+Lemma~\ref{surf:lem:boundary-identity}.  The Wronskian annihilation and
+spanning lemmas then give \eqref{surf:eq:annihilates-all-cubics}.
+Proposition~\ref{surf:prop:extension-to-S} produces a holomorphic section
+\(Q\) with boundary value \(V^{\otimes2}\), and
+Proposition~\ref{surf:prop:reflection} produces the nonzero section
+\(\widehat Q\) on the double.
+\end{proof}
+
+\begin{rmk}[Degree consequence]
+If \(G\) is the genus of \(\widehat S\), then
+\[
+  \deg K_{\widehat S}^{-2}=4-4G.
+\]
+The nonzero section therefore forces \(G\leq1\).  Together with
+\(\chi(\widehat S)=2\chi(S)\), equivalently
+\[
+  G=2g+b-1,
+\]
+this gives the same disc-or-annulus conclusion proved independently by the
+winding argument in \path{02-surface-topology.tex}.
+\end{rmk}
+
+\begin{rmk}[The one-sided anti-bicanonical section]
+The short proof in \path{02-surface-topology.tex} also recovers the one-sided anti-bicanonical section in one line.  Let
+\(K_S\) be the canonical bundle, let \(D\) be the holomorphic vector
+field defined by \(dF(D)=1\), and put
+\[
+    V=T^{1,0},
+    \qquad
+    Q=A\,D^{\otimes2}.
+\]
+Since \(dF(V)=TF\), one has \(V=(TF)D\) on the boundary, and therefore
+\[
+    Q|_{\partial S}=V^{\otimes2}.
+\]
+The winding proof above uses only the scalar coefficient \(A\), so
+neither reflection nor a degree calculation on the double is needed.
+\end{rmk}
+\bibliographystyle{plain}
+\bibliography{bib}
+
+\end{document}

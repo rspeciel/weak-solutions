@@ -1,0 +1,670 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\,d}
+\newcommand{\iu}{\mathrm{i}}
+\newcommand{\Aff}{\mathsf H}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Prob}{\mathcal P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+
+\title{Horocycle Affinity and the Liouville Component\\
+\large A measure-theoretic rigidity identity and a conditional QUE criterion}
+\author{}
+\date{10 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a geodesic-invariant probability measure on the unit tangent bundle
+of a closed hyperbolic surface, we prove that its singular component is
+mutually singular with every nontrivial horocycle translate.  Consequently,
+the Hellinger affinity with any such translate is exactly the mass of
+the Liouville component.  The proof uses the minimum-norm vector in the convex hull of square-root
+densities of rational translates, followed by compact horocycle unique
+ergodicity.  Upper semicontinuity of affinity gives a
+conditional criterion for positive quantum lifts.  An explicit unitary
+model shows why oscillatory matrix coefficients alone cannot replace
+the required overlap of absolute values.  No overlap estimate sufficient
+for QUE is established here.
+\end{abstract}
+
+\section{Geometry and measure conventions}
+
+Let \(G=\mathrm{PSL}_2(\R)\), let \(\Gamma<G\) be a torsion-free cocompact
+lattice, and write
+\[
+ Z=\Gamma\backslash G.
+\]
+Identify \(Z\) with the unit tangent bundle of the closed oriented
+hyperbolic surface \(\Gamma\backslash\mathbb H^2\).
+Let \(L\) be normalized Haar measure.  Put
+\[
+ a_t=\begin{pmatrix}e^{t/2}&0\\0&e^{-t/2}\end{pmatrix},
+ \qquad
+ n_s=\begin{pmatrix}1&s\\0&1\end{pmatrix},
+ \qquad
+ A_t(x)=xa_t,\quad N_s(x)=xn_s.
+\]
+Composition of these right point actions satisfies
+\begin{equation}\label{eq:conjugacy}
+ A_t\circ N_s\circ A_{-t}=N_{e^{-t}s}.
+\end{equation}
+The sign in the exponent is determined by the order of composition;
+only the resulting dilation of \(s\) will matter.  For a measure \(\mu\),
+write \(N_{s*}\mu=(N_s)_*\mu\), and similarly for \(A_t\).
+
+All measures below are finite Radon measures.  For finite positive
+measures \(\mu,\eta\), define their Hellinger affinity by
+\begin{equation}\label{eq:affinity}
+ \Aff(\mu,\eta)=
+ \int_Z\sqrt{\frac{d\mu}{d\lambda}\frac{d\eta}{d\lambda}}\dd\lambda,
+ \qquad \lambda\geq\mu,\eta.
+\end{equation}
+The result does not depend on the common dominating measure.
+It is symmetric, invariant under simultaneous pushforward by a
+bimeasurable bijection, and satisfies
+\[
+ 0\leq\Aff(\mu,\eta)\leq\sqrt{\mu(Z)\eta(Z)},\qquad
+ \Aff(\mu,\eta)=0\ \Longleftrightarrow\ \mu\perp\eta.
+\]
+These statements follow directly from \eqref{eq:affinity}, change of
+variables, and Cauchy--Schwarz.
+
+We use the full total-variation norm
+\[
+ \|\sigma\|_{\TV}=|\sigma|(Z)
+   =\sup_{\substack{f\in C(Z)\\\|f\|_\infty\leq1}}
+      \left|\int_Z f\dd\sigma\right|
+\]
+for finite signed measures.  Thus mutually singular probabilities
+have total-variation distance \(2\).
+
+The dynamical input is compact horocycle unique ergodicity:
+\begin{equation}\label{eq:unique}
+ \text{every finite positive \(N_s\)-invariant measure on \(Z\)
+ is a nonnegative multiple of \(L\).}
+\end{equation}
+This is Furstenberg's theorem \cite{Furstenberg}.
+
+Compactness is used both for horocycle unique ergodicity in the form
+\eqref{eq:unique} and for the limiting arguments.  The document does
+not assert the same classification on noncompact quotients, where
+additional horocycle-invariant measures and escape of mass must be
+addressed.
+
+\section{Exact measurement of the Liouville component}
+
+\begin{lemma}\label{lem:ac}
+If a finite positive measure \(\eta\ll L\) is geodesic invariant,
+then \(\eta=\alpha L\) for some \(\alpha\geq0\).
+\end{lemma}
+
+\begin{proof}
+Writing \(\eta=fL\), approximation of \(f\in L^1(L)\) by continuous
+functions shows
+\[
+ \|N_{s*}\eta-\eta\|_{\TV}\longrightarrow0
+ \qquad(s\to0).
+\]
+For fixed \(s\), geodesic invariance and \eqref{eq:conjugacy} make this
+norm equal to
+\(\|N_{e^{-t}s*}\eta-\eta\|_{\TV}\) for every \(t\).
+Letting \(t\to+\infty\) makes the norm zero.
+Hence \(\eta\) is horocycle invariant, and \eqref{eq:unique} applies.
+\end{proof}
+
+Let \(\nu\in\Prob(Z)\) be geodesic invariant.  Uniqueness of Lebesgue
+decomposition relative to \(L\), and invariance of \(L\), make both
+components geodesic invariant.  Lemma~\ref{lem:ac} therefore writes the
+decomposition as
+\begin{equation}\label{eq:decomposition}
+ \nu=\alpha L+\xi,\qquad
+ 0\leq\alpha\leq1,\quad \xi\perp L,\quad \xi(Z)=1-\alpha.
+\end{equation}
+
+\begin{theorem}[Affinity identity]\label{thm:identity}
+For \(\nu\) as in \eqref{eq:decomposition}, every \(s\ne0\) satisfies
+\begin{equation}\label{eq:identity}
+ \boxed{\quad
+ \Aff(\nu,N_{s*}\nu)=\alpha,\qquad
+ \|\nu-N_{s*}\nu\|_{\TV}=2(1-\alpha).
+ \quad}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The three positive measures \(L,\xi,N_{s*}\xi\) are pairwise mutually
+singular: singularity relative to \(L\) is preserved by \(N_s\), and
+the remaining assertion is Theorem~\ref{thm:singular} in
+Appendix~\ref{app:singular}.
+Computing affinity with respect to \(L+\xi+N_{s*}\xi\), the only
+common part is \(\alpha L\), giving \(\Aff=\alpha\).
+The difference \(\nu-N_{s*}\nu=\xi-N_{s*}\xi\) has total variation
+\(\xi(Z)+N_{s*}\xi(Z)=2(1-\alpha)\).
+\end{proof}
+
+\begin{corollary}\label{cor:TV}
+A geodesic-invariant probability measure \(\nu\) equals \(L\) if and
+only if \(s\mapsto N_{s*}\nu\) is continuous at \(0\) in total variation.
+It is also enough that
+\(\Aff(\nu,N_{s_\ell*}\nu)\to1\) for some nonzero \(s_\ell\to0\).
+\end{corollary}
+
+\begin{proof}
+Both statements follow immediately from the constant values in
+\eqref{eq:identity}; for \(L\) the statements are automatic.
+\end{proof}
+
+\section{Semicontinuity and positive quantum lifts}
+
+\begin{lemma}[Variational formula]\label{lem:usc}
+For finite positive measures \(P,Q\) on a compact space \(Z\),
+\begin{equation}\label{eq:variational}
+ \Aff(P,Q)=
+ \inf_{\substack{f\in C(Z)\\f>0}}
+ \frac12\left(\int_Z f\dd P+\int_Z f^{-1}\dd Q\right).
+\end{equation}
+In particular, affinity is jointly upper semicontinuous for weak
+convergence of finite positive measures.
+\end{lemma}
+
+A proof is given in Appendix~\ref{app:variational}.
+
+Suppose \(q_j\in L^2(Z,L)\), \(\|q_j\|_2=1\), and put
+\[
+ m_j=|q_j|^2L.
+\]
+In a quantum application these are chosen positive lifts whose weak
+limits are the relevant semiclassical measures.  The conclusions
+below require this relationship; they do not follow merely from the
+normalization of \(q_j\).
+Define the overlap of absolute values by
+\begin{equation}\label{eq:overlap}
+ \mathcal H_j(s)
+ =\Aff(m_j,N_{s*}m_j)
+ =\int_Z |q_j(x)|\,|q_j(N_{-s}x)|\dd L(x).
+\end{equation}
+It lies in \([0,1]\).
+
+\begin{proposition}\label{prop:criterion}
+Assume \(m_j\rightharpoonup\nu\), where \(\nu\) is geodesic invariant,
+and write \(\nu=\alpha L+\xi\) as in \eqref{eq:decomposition}.
+Then for every fixed \(s\ne0\),
+\begin{equation}\label{eq:criterion}
+ \alpha\geq\limsup_{j\to\infty}\mathcal H_j(s).
+\end{equation}
+Moreover, for any nonnegative \(\chi\in L^1(\R)\) with
+\(\int_\R\chi(s)\dd s=1\),
+\begin{equation}\label{eq:averaged}
+ \alpha\geq
+ \limsup_{j\to\infty}
+       \int_\R\chi(s)\mathcal H_j(s)\dd s.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For fixed \(s\), continuity of \(N_s\) gives
+\(N_{s*}m_j\rightharpoonup N_{s*}\nu\).
+Lemma~\ref{lem:usc} and Theorem~\ref{thm:identity} give
+\[
+ \limsup_j\mathcal H_j(s)
+ \leq\Aff(\nu,N_{s*}\nu)=\alpha.
+\]
+For \eqref{eq:averaged}, use \(0\leq\mathcal H_j\leq1\) and the reverse
+Fatou inequality.  The exceptional parameter \(s=0\) has Lebesgue
+measure zero.
+\end{proof}
+
+\begin{corollary}[Conditional quantum conclusions]\label{cor:quantum}
+Suppose all weak subsequential limits of \(m_j\) are geodesic invariant.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item If \(\liminf_j\mathcal H_j(s)\geq c>0\) for one fixed
+nonzero \(s\), every such limit has Liouville component of mass
+at least \(c\).
+\item If
+\[
+ \lim_{\substack{s\to0\\s\ne0}}\liminf_{j\to\infty}\mathcal H_j(s)=1,
+\]
+then \(m_j\rightharpoonup L\).  The same conclusion follows from
+\(\mathcal H_j(s)\to1\) at one fixed nonzero \(s\).
+\item It is sufficient that
+\[
+ \lim_{s\to0}\sup_j\|N_{s*}m_j-m_j\|_{\TV}=0.
+\]
+\end{enumerate}
+If these \(m_j\) are positive lifts of an arbitrary eigenfunction
+sequence with the correct semiclassical limits, conclusion
+\textup{(ii)} or \textup{(iii)} proves QUE for that sequence.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:criterion} along a convergent subsequence.
+A full-sequence lower limit is no larger than the upper limit along
+that subsequence, so (i) and (ii) follow.
+For (iii), total variation is weakly lower semicontinuous by its
+dual characterization with continuous test functions.  Thus any
+subsequential limit \(\nu\) obeys
+\[
+ \|\nu-N_{s*}\nu\|_{\TV}
+ \leq\liminf_j\|m_j-N_{s*}m_j\|_{\TV},
+\]
+and Corollary~\ref{cor:TV} applies.
+\end{proof}
+
+\subsection{Available positive lifts}
+
+The positivity requirement is not merely hypothetical.  In the phase
+conventions of Han \cite[Lemma~4.4]{Han}, let \(v_{j,m}\) be the normalized
+\(K\)-types associated to
+\(\Delta\phi_j=(r_j^2+\tfrac14)\phi_j\), with \(h_j=r_j^{-1}\).
+Set
+\[
+ q_{j,M}=(2M+1)^{-1/2}\sum_{|m|\le M}v_{j,m}.
+\]
+Orthogonality gives \(\|q_{j,M}\|_2=1\).  For the adapted
+eigenfunction distribution \(W_j\), the cited estimate is
+\[
+ \left|W_j(f)-\int_Z f|q_{j,M}|^2\dd L\right|
+ \le C\log(2+M)(M^{-1}+h_jM)\|f\|_{C^2}.
+\]
+Taking \(M=\lfloor h_j^{-1/2}\rfloor\) makes the error tend to zero for
+each fixed smooth \(f\).  These positive measures therefore have the
+correct semiclassical limits.  Their existence does not give the
+horocycle overlap estimate; that is the remaining task.
+The phases here are those of the cited construction, and are not
+silently identified with a different normalization of raising operators.
+
+\section{Block phases and a square-function criterion}
+\label{sec:block-phases}
+
+The stability and randomization statements below are proved. Their
+conclusion about the Liouville component is conditional on a
+square-function estimate that remains unproved.
+
+The phases of a positive lift need not be chosen once and for all.
+There is a class of phase changes for which the limit is unaffected,
+uniformly over all phase choices. Retain the orthonormal Han $K$-types
+$v_{j,m}$ in $L^2(Z,L)$ and put $n=2M+1$.
+Partition the integers $[-M,M]$ into consecutive blocks of length
+$\ell$, except possibly the last block, where $1\le\ell\le n$.
+Write $b(m)$ for the block containing $m$, and define
+\begin{equation}\label{eq:block-lift}
+ q_{j,M,\ell,\zeta}
+ =n^{-1/2}\sum_{|m|\le M}\zeta_{b(m)}v_{j,m},
+ \qquad |\zeta_b|=1.
+\end{equation}
+Every such vector has norm one. The letter $\ell$ here denotes block
+length; $L$ continues to denote Liouville probability.
+
+\begin{proposition}[Uniform stability under block phases]
+\label{prop:block-stability}
+For a fixed smooth test $f=\sum_{k\in\mathbb Z}f_k$, decomposed into
+$K$-weights, there is the uniform estimate
+\begin{equation}\label{eq:block-stability}
+ \left|\int_Z f\bigl(|q_{j,M,\ell,\zeta}|^2
+                   -|q_{j,M,\ell,1}|^2\bigr)\dd L\right|
+ \le\frac4\ell\sum_{k\in\mathbb Z}|k|\|f_k\|_\infty.
+\end{equation}
+Consequently, if $M_j\to\infty$, $M_j/r_j\to0$, and
+$\ell_j\to\infty$ with $\ell_j\le2M_j+1$, all the measures
+$|q_{j,M_j,\ell_j,\zeta}|^2L$ have the correct semiclassical limits,
+uniformly in the block phases.
+\end{proposition}
+
+\begin{proof}
+For a test of weight $k$, only pairs $(m,m+k)$ contribute.
+Their phase factors agree with the unmodified lift whenever both
+indices are in the same block. At most $|k|$ such pairs cross each
+block boundary, and there are at most $n/\ell$ boundaries. Each
+matrix element has modulus at most $\|f_k\|_\infty$ and each phase
+difference has modulus at most two. This proves
+\eqref{eq:block-stability}, with the displayed harmless larger
+constant, for one weight. Summing over weights is legitimate since
+$f$ is smooth and the series on the right converges.
+
+For the zero-phase lift, Han's diagonal shift estimate
+\cite[equation (4.7)]{Han} gives, at every fixed weight $k$,
+\[
+ \int_Z f_k|q_{j,M,\ell,1}|^2\dd L
+ =\left(1-\frac{|k|}{2M+1}\right)W_j(f_k)+O_{f_k}(M/r_j)
+\]
+when $|k|\le2M$. The fixed-weight argument, followed by smooth
+approximation, proves the asserted limit when $M\to\infty$ and
+$M=o(r_j)$. This is also a special case of the weighted positive-lift
+lemma in \emph{Representation theory and invariant-measure regularity}.
+Equation~\eqref{eq:block-stability} then proves the claim for all
+phases at once. No spectral simplicity or reality assumption is used.
+\end{proof}
+
+Define the block vectors and their square function by
+\begin{equation}\label{eq:block-square-function}
+ w_{j,b}=n^{-1/2}\sum_{m\in b}v_{j,m},\qquad
+ S_{j,M,\ell}=\sum_b|w_{j,b}|^2.
+\end{equation}
+Orthogonality gives $\int_ZS_{j,M,\ell}\dd L=1$.
+The value of its square-root integral is not determined by this
+normalization: concentration can make that integral small.
+
+\begin{proposition}[Random phases reduce a lower bound to a square function]
+\label{prop:block-randomization}
+For every $j,M,\ell$, some block phases satisfy
+\begin{equation}\label{eq:block-L1}
+ \|q_{j,M,\ell,\zeta}\|_1
+ \ge\frac1{\sqrt2}\int_Z\sqrt{S_{j,M,\ell}}\dd L.
+\end{equation}
+In particular, suppose $M_j,\ell_j$ satisfy
+Proposition~\ref{prop:block-stability} and, for the actual automorphic
+block vectors,
+\begin{equation}\label{eq:missing-square-function}
+ \liminf_{j\to\infty}\int_Z\sqrt{S_{j,M_j,\ell_j}}\dd L\ge c>0.
+\end{equation}
+Then every quantum limit of the original scalar sequence has a
+Liouville component of mass at least $c^2/2$.
+\end{proposition}
+
+\begin{proof}
+Take the $\zeta_b$ independently with the uniform distribution on the
+unit circle. At each point $x$, set $Q(x)=\sum_b\zeta_bw_{j,b}(x)$
+and $S(x)=\sum_b|w_{j,b}(x)|^2$. The second and fourth moments are
+\[
+ \mathbb E|Q(x)|^2=S(x),\qquad
+ \mathbb E|Q(x)|^4
+ =2S(x)^2-\sum_b|w_{j,b}(x)|^4\le2S(x)^2.
+\]
+Interpolation, or H\"older's inequality applied to these two moments,
+gives $\mathbb E|Q(x)|\ge\sqrt{S(x)/2}$. Integration and Fubini
+prove that at least one phase choice satisfies \eqref{eq:block-L1}.
+
+Select such phases at each $j$. By
+Proposition~\ref{prop:block-stability}, their positive lifts have the
+original quantum limits. Along a subsequence converging to
+$\nu=\alpha L+\xi$, the variational formula
+\eqref{eq:variational} gives
+\[
+ \limsup_j\|q_{j,M_j,\ell_j,\zeta_j}\|_1
+ =\limsup_j\Aff(|q_{j,M_j,\ell_j,\zeta_j}|^2L,L)
+ \le\Aff(\nu,L)=\sqrt\alpha.
+\]
+Combine this with \eqref{eq:block-L1} and
+\eqref{eq:missing-square-function}.
+\end{proof}
+
+Condition~\eqref{eq:missing-square-function} is an explicit missing
+estimate for automorphic functions. The randomization and the
+$L^2$ normalization do not prove it. Even if established with some
+$c>0$, it would give only a positive Liouville component, whereas QUE
+requires its mass to be one. No simultaneous logarithmic
+wavefunction-stationarity estimate is asserted for these block-phase
+lifts: phase jumps can change that residual. For real scalar sequences
+one may symmetrize the resulting positive measures by the flip, without
+altering their quantum limits; their absolute-value square-root
+integral cannot decrease by concavity.
+
+\section{Why an ordinary matrix coefficient is insufficient}
+
+Let \(R_s q=q\circ N_{-s}\), a unitary action on \(L^2(Z,L)\).
+The triangle inequality gives only
+\begin{equation}\label{eq:coefficient}
+ |\langle q_j,R_s q_j\rangle|
+ \leq \mathcal H_j(s).
+\end{equation}
+Decay of the left-hand side supplies no positive limiting lower bound
+on the right-hand side.
+The following explicit unitary model shows complete phase cancellation
+while the absolute-value overlap tends to one.
+
+\begin{proposition}[A cancellation model]\label{prop:cancellation}
+For \(r>0\), define unitary operators on \(L^2(\R,du)\) by
+\begin{equation}\label{eq:model}
+ (T_{r,s}v)(u)
+ =|1+su|^{-1-2\iu r}
+      v\!\left(\frac{u}{1+su}\right).
+\end{equation}
+The formula is interpreted almost everywhere and satisfies
+\(T_{r,s}T_{r,t}=T_{r,s+t}\).
+Fix \(v\in C_c^\infty(\R)\) with \(\|v\|_2=1\), and set
+\[
+ v_M(u)=M^{1/2}v(Mu).
+\]
+If \(M\to\infty\) and \(r/M\to\infty\), then for every fixed \(s\ne0\)
+and every integer \(N\geq1\),
+\begin{align}
+ |\langle v_M,T_{r,s}v_M\rangle|
+   &\leq C_{N,s,v}(M/r)^N, \label{eq:rapid}\\
+ \int_\R |v_M(u)|\,|T_{r,s}v_M(u)|\dd u
+   &\longrightarrow1. \label{eq:absolute}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The change of variable \(u\mapsto u/(1+su)\), whose derivative is
+\((1+su)^{-2}\), proves unitarity.  Direct multiplication of the
+factors gives the group law.
+After \(z=Mu\), the coefficient is
+\[
+ \int_\R \overline{v(z)}
+   |1+sz/M|^{-1-2\iu r}
+   v\!\left(\frac{z}{1+sz/M}\right)\dd z.
+\]
+For large \(M\), \(1+sz/M>0\) on the fixed compact support contributed
+by \(\overline v\).
+Write the integral as
+\[
+ \int_\R A_M(z)
+       \exp\!\left(\iu\frac rM\Phi_M(z)\right)\dd z,
+\]
+where
+\[
+ A_M(z)=\overline{v(z)}(1+sz/M)^{-1}
+             v\!\left(\frac{z}{1+sz/M}\right),
+ \qquad
+ \Phi_M(z)=-2M\log(1+sz/M).
+\]
+The amplitudes have uniformly bounded derivatives of every fixed
+order and common compact support.  Also
+\[
+ \Phi_M'(z)=\frac{-2s}{1+sz/M}
+\]
+is bounded away from zero there, with uniformly bounded derivatives
+of every fixed order.
+Repeated integration by parts, with large parameter \(r/M\), proves
+\eqref{eq:rapid}.
+
+For the absolute overlap the phase disappears.  The same substitution
+gives
+\[
+ \int_\R |v(z)|(1+sz/M)^{-1}
+             \left|v\!\left(\frac{z}{1+sz/M}\right)\right|\dd z,
+\]
+which tends to \(\int|v|^2=1\) by dominated convergence.
+\end{proof}
+
+The operators \eqref{eq:model} are the usual line-model unipotent
+operators; the proposition uses only the displayed formula.
+If a unitary intertwiner embeds such a model in an automorphic
+representation, it preserves the ordinary coefficient in
+\eqref{eq:rapid}.  It does not, in general, preserve pointwise absolute
+values or the integral in \eqref{eq:absolute}.  Thus the model
+calculation proves a cancellation limitation, not an automorphic
+overlap estimate.
+
+\appendix
+\section{Singular measures and their horocycle translates}\label{app:singular}
+
+\begin{theorem}\label{thm:singular}
+Let \(\xi\) be a finite positive measure on \(Z\) such that
+\[
+ A_{t*}\xi=\xi\quad(t\in\R),\qquad \xi\perp L.
+\]
+Then
+\[
+ \xi\perp N_{s*}\xi\qquad\text{for every }s\ne0.
+\]
+\end{theorem}
+
+\begin{proof}
+Set \(m=\xi(Z)\); the case \(m=0\) is immediate.
+By \eqref{eq:conjugacy}, geodesic invariance, and invariance of affinity
+under pushforward,
+\[
+ \Aff(\xi,N_{s*}\xi)
+ =\Aff(\xi,N_{e^{-t}s*}\xi).
+\]
+The same affinity is unchanged when \(s\) is replaced by \(-s\), because
+one may push both measures forward by \(N_{-s}\) and interchange them.
+Consequently there is a single \(c\in[0,m]\) such that
+\begin{equation}\label{eq:constant}
+ \Aff(\xi,N_{s*}\xi)=c\qquad(s\ne0).
+\end{equation}
+We prove \(c=0\).
+
+\paragraph{One dominating measure.}
+Enumerate the rationals without repetition as \(q_1,q_2,\ldots\),
+including \(0\), and set
+\begin{equation}\label{eq:theta}
+ \xi_q=N_{q*}\xi,\qquad
+ \theta=\sum_{j=1}^\infty 2^{-j}\xi_{q_j}.
+\end{equation}
+Then \(\theta(Z)=m\), every rational translate \(\xi_q\) is absolutely
+continuous with respect to \(\theta\), and \(\theta\perp L\).
+The last assertion follows because each \(\xi_q\perp L\), while the sum
+is countable.
+
+For \(q\in\Q\), the measures \(N_{q*}\theta\) and \(\theta\) are
+equivalent: translating by \(q\) merely permutes the family indexed by
+\(\Q\), and all its weights are positive.  Define
+\begin{equation}\label{eq:unitary}
+ \rho_q=\frac{dN_{q*}\theta}{d\theta},\qquad
+ (U_q f)(x)=\rho_q(x)^{1/2} f(N_{-q}x).
+\end{equation}
+This is a well-defined unitary operator on \(L^2(\theta)\).
+Indeed, quasi-invariance makes composition well defined modulo null
+sets, and change of variables gives
+\[
+ \|U_qf\|_{L^2(\theta)}^2
+ =\int_Z |f(N_{-q}x)|^2\dd(N_{q*}\theta)(x)
+ =\int_Z |f(y)|^2\dd\theta(y).
+\]
+The Radon--Nikodym chain rule gives \(U_qU_r=U_{q+r}\).
+The action preserves nonnegative functions and obeys
+\begin{equation}\label{eq:squarepush}
+ |U_qf|^2\theta=N_{q*}(|f|^2\theta).
+\end{equation}
+No unitary action of irrational translations on this particular
+Hilbert space is assumed.
+
+\paragraph{A constant Gram matrix.}
+For \(q\in\Q\), let
+\[
+ v_q=\sqrt{\frac{d\xi_q}{d\theta}}\in L^2(\theta).
+\]
+Then \(U_qv_r=v_{q+r}\), and \eqref{eq:constant} gives
+\begin{equation}\label{eq:gram}
+ \langle v_q,v_r\rangle=
+ \begin{cases}
+ m,&q=r,\\
+ c,&q\ne r.
+ \end{cases}
+\end{equation}
+Let $C$ be the closed convex hull of $\{v_q:q\in\Q\}$ in
+$L^2(\theta)$. For a finite convex combination with distinct indices,
+\eqref{eq:gram} gives
+\[
+ \left\|\sum_j a_jv_{q_j}\right\|^2
+ =c+(m-c)\sum_j a_j^2\ge c,
+ \qquad a_j\ge0,\quad\sum_j a_j=1.
+\]
+Equal-weight combinations of $N$ distinct vectors have squared norm
+$c+(m-c)/N$. Hence the minimum squared norm in $C$ is $c$.
+The Hilbert-space projection theorem gives a unique minimizing vector
+$w\in C$, with $w\ge0$ and $\|w\|^2=c$.
+Each $U_q$ permutes the generating vectors and therefore maps $C$ onto
+itself. Unitarity and uniqueness of the minimizer imply $U_qw=w$ for
+every $q\in\Q$.
+
+\paragraph{Return to measures.}
+Set \(\tau=w^2\theta\).  It is a finite positive measure of mass \(c\),
+is singular to \(L\), and is invariant under every rational \(N_q\)
+by \eqref{eq:squarepush}.
+For \(f\in C(Z)\) and rationals \(q_\ell\to s\in\R\), compactness and
+continuity of the flow imply
+\[
+ f\circ N_{q_\ell}\longrightarrow f\circ N_s
+ \quad\text{uniformly on }Z.
+\]
+Thus \(\tau(f\circ N_s)=\tau(f)\): the measure \(\tau\) is invariant
+under the entire horocycle flow.
+By \eqref{eq:unique}, \(\tau=cL\).
+Since also \(\tau\perp L\), one has \(c=0\).
+Equation \eqref{eq:constant} and the zero-affinity criterion prove the
+theorem for every real \(s\ne0\).
+\end{proof}
+
+\section{Proof of the variational formula}\label{app:variational}
+
+\begin{proof}
+Let \(\lambda=P+Q\), \(p=dP/d\lambda\), and \(q=dQ/d\lambda\).
+The arithmetic--geometric mean inequality gives the lower bound
+in \eqref{eq:variational}.
+For \(\varepsilon>0\), the bounded positive measurable function
+\[
+ f_\varepsilon=
+       \sqrt{\frac{q+\varepsilon}{p+\varepsilon}}
+\]
+has its values in a compact interval \([c_\varepsilon,C_\varepsilon]
+\subset(0,\infty)\).  Its objective in \eqref{eq:variational}
+converges to \(\int\sqrt{pq}\dd\lambda\) as
+\(\varepsilon\downarrow0\), by dominated convergence; for example
+\[
+ p f_\varepsilon
+ \leq\sqrt{p(q+\varepsilon)}
+ \leq\sqrt{pq}+\sqrt{\varepsilon p},
+\]
+and the other term has the analogous bound.
+For fixed \(\varepsilon\), approximate \(f_\varepsilon\) in
+\(L^1(\lambda)\) by continuous functions and clip them into
+\([c_\varepsilon,C_\varepsilon]\).
+The reciprocal map is Lipschitz on this interval, so their objectives
+converge to the objective of \(f_\varepsilon\).
+This proves the reverse inequality in \eqref{eq:variational}.
+
+For each fixed positive continuous \(f\), the objective is continuous
+in the pair \((P,Q)\) for the weak topology.  Its infimum is upper
+semicontinuous.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Furstenberg}
+H.~Furstenberg,
+\emph{The unique ergodicity of the horocycle flow},
+in \emph{Recent Advances in Topological Dynamics}
+(Proc.\ Conf., Yale Univ., New Haven, Conn., 1972),
+Lecture Notes in Mathematics, vol.~318,
+Springer, Berlin, 1973, pp.~95--115.
+\href{https://doi.org/10.1007/BFb0061726}{doi:10.1007/BFb0061726}.
+
+\bibitem{Han}
+X.~Han,
+\emph{Schr\"odinger group along the horocycles and Egorov's theorem on
+compact hyperbolic surfaces}, preprint, 2026, Lemma~4.4.
+\href{https://arxiv.org/abs/2611.04131v1}{arXiv:2611.04131v1}.
+
+\end{thebibliography}
+\end{document}

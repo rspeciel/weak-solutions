@@ -1,0 +1,755 @@
+% Created: 2026-10-14
+% Edited: 2026-11-19, 2026-12-15
+% Merged from: RESULT.md; robin_topology_roadmap.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{target}[theorem]{Research target}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\G}{\mathcal G}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\reg}{\mathrm{reg}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\title{Dirichlet P\'olya through curvature--Robin instability\protect\\
+\large A complete reduction and a programme for transferring topological instability}
+\author{}
+\date{14 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+}\makeatother
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope.} Topology forces a negative direction for the compact
+curvature--Robin form. The unresolved step is to transfer it to the
+optimizer Hessian, including the signed resonant response, positive
+spectral Hessian and dilation correction.
+
+\section{The target and the proposed contradiction}
+For a nonempty bounded open set $U\subset\R^2$, let
+$0<\lambda_1(U)\le\lambda_2(U)\le\cdots$ be the eigenvalues, with
+multiplicity, of the Friedrichs Dirichlet Laplacian with form domain
+$H^1_0(U)$. The objective is
+\begin{equation}\label{eq:polya}
+ |U|\lambda_k(U)\ge4\pi k\qquad(k\ge1).
+\end{equation}
+No boundary regularity, connectedness, finite connectivity, or convexity
+is assumed. All areas and boundary measures are unnormalized Euclidean
+measures. Strict and closed counts are distinguished whenever needed;
+the main reduction uses ordered eigenvalues and so has no convention
+at a counting jump to resolve.
+
+\section{External inputs and a regular minimizing counterexample}
+The substantial imported results are the following.
+\begin{enumerate}
+\item Tang--Wang \cite[Theorem 1.2]{TW} assert
+$|V|\lambda_j(V)>4\pi j$ for every bounded nonempty simply connected
+planar domain. The weak consequence suffices here. This is an external
+preprint input, not a proof reconstructed below.
+\item Mazzoleni--Pratelli \cite[Theorem A]{MP} give a bounded area-one
+quasi-open minimizer for a lower semicontinuous, coordinatewise increasing
+function of the first $k$ Dirichlet eigenvalues. Open and quasi-open
+infima agree.
+\item Kriventsov--Lin \cite[Theorem 1.1, Lemma 2.6, Theorem 9.4]{KL}
+give a connected open representative and finitely many analytic boundary
+curves in dimension two for the translation-invariant penalized problem
+$F(\lambda_1,\ldots,\lambda_k)+|V|$, with positive upper and lower bounds
+on all coordinate derivatives. Their regularity result does not require
+simple selected eigenvalues.
+\end{enumerate}
+The constants in the last input may depend on the rank and the objective.
+There is no imported uniform reach, curvature, separation, or spectral-gap
+estimate. The quasi-open minimization is a device for obtaining a regular
+representative; no regularity is imposed on the original set $U$.
+
+\subsection{A finite smooth approximation to the top eigenvalue}
+Suppose
+\begin{equation}\label{eq:initialdeficit}
+ \frac{|U|\lambda_k(U)}{4\pi k}\le1-\delta,
+ \qquad 0<\delta<\tfrac12.
+\end{equation}
+Choose
+\begin{equation}\label{eq:parameters}
+ \eta=\delta/8,\qquad p\ge2\text{ an integer},\qquad
+ k^{1/p}\le1+\delta/4,\qquad b_j=2-j/k.
+\end{equation}
+For $k=1$, $p=2$ is allowed. On the positive cone define
+\begin{equation}\label{eq:objective}
+ s(x)=\left(\sum_{j=1}^k x_j^p\right)^{1/p},\qquad
+ \G(x)=s(x)+\frac\eta k\sum_{j=1}^k b_jx_j.
+\end{equation}
+The function is smooth, homogeneous of degree one, and strictly increasing.
+For ordered positive coordinates,
+\begin{equation}\label{eq:Gbounds}
+ x_k\le\G(x)\le(k^{1/p}+2\eta)x_k\le(1+\delta/2)x_k.
+\end{equation}
+Its derivatives satisfy
+\begin{equation}\label{eq:Gderivative}
+ g_j(x)=\partial_j\G=(x_j/s)^{p-1}+\frac\eta k b_j,
+ \qquad \eta/k\le g_j\le1+2\eta/k.
+\end{equation}
+At a tie $x_j=x_{j+1}$ the derivative drops strictly:
+$g_j-g_{j+1}=\eta/k^2$. This small asymmetric term has a purpose beyond
+nondegeneracy: it excludes multiplicities at a local minimum.
+
+\begin{proposition}[Replacement and retained deficit]\label{prop:replacement}
+Under the stated external inputs, a violation
+\eqref{eq:initialdeficit} supplies a bounded connected analytic global
+area-one minimizer $S$ of $\G$ such that
+\begin{equation}\label{eq:retained}
+ \frac{\lambda_k(S)}{4\pi k}
+ \le(1+\delta/2)(1-\delta)<1-\delta/2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Area-one comparison with scaled $U$ gives \eqref{eq:retained}
+by \eqref{eq:Gbounds}. For $f=\G(S)$ scaling gives $|V|\G(V)\ge f$,
+so $f^{1/4}S$ minimizes $\G(V)+|V|$ at $2\sqrt f$.
+Apply the regularity input via \eqref{eq:Gderivative}. A monotone
+extension by positive parts suffices outside the spectral cone.
+\end{proof}
+
+\subsection{Why the selected spectrum is actually simple}
+\begin{proposition}\label{prop:simplicity}
+Every smooth local minimizer of $c\G+|V|$, $c>0$, satisfies
+\begin{equation}\label{eq:simple}
+ \lambda_1<\lambda_2<\cdots<\lambda_k<\lambda_{k+1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For the full argument see the
+\href{2026-10-14-optimizer-topology-roadmap.tex}{optimizer reduction}
+and \cite[Remark 3.5]{KL}. Put $a_j=c\partial_j\G$ through $k$ and
+zero thereafter. For each entire selected block $I=[r,s]$ let $v_I$
+list its real orthonormal basis's normal derivatives. Smooth outward
+and inward unit-mass bumps concentrating at $x$ give limiting
+Hadamard matrices $\mp v_I(x)v_I(x)^T$. Ordered right derivatives
+assign the nonzero contribution to $r$ and $s$, respectively.
+Thus $\sum_I a_r|v_I|^2\le1\le\sum_I a_s|v_I|^2$ pointwise.
+A multiple selected block has $a_r>a_s$, even across $k$, forcing
+$v_I=0$ everywhere against Cauchy uniqueness.
+\end{proof}
+Stationarity weights of a nonsmooth objective do not justify using
+the Hessian of a smooth weighted sum.
+
+\subsection{Normalize once and retain global minimality}
+Scale $S$ to $D$ so that $x_k:=\lambda_k(D)=1$. Set
+\begin{equation}\label{eq:normalization}
+ A=|D|,\quad x_j=\lambda_j(D),\quad g=\G(x),\quad c=A/g,
+ \qquad \J(V)=c\G(\lambda(V))+|V|.
+\end{equation}
+Then $D$ globally minimizes $\J$, and
+\begin{equation}\label{eq:global}
+ |V|\G(\lambda(V))\ge A g\quad\text{for every admissible }V,
+ \qquad \J(D)=2A,
+ \qquad A<4\pi k(1-\delta/2).
+\end{equation}
+The number $c$ is fixed throughout a shape variation. In particular the
+objective must not be renormalized independently at each varied domain.
+
+\begin{lemma}[Arbitrarily large ranks with a fixed deficit]\label{lem:replication}
+It suffices to exclude the retained minimizing counterexamples at all
+sufficiently large ranks, for each fixed $\delta>0$.
+\end{lemma}
+\begin{proof}
+Disjoint replication multiplies both area and rank by $m$,
+preserving the eigenvalue with multiplicity. Reapply replacement at
+$mk$. Neither $p$ nor regularity estimates need be uniform.
+\end{proof}
+
+\section{Curvature--Robin instability detects every hole}\label{sec:robin}
+Let $D$ now be any bounded connected smooth planar domain, with boundary
+$\Gamma_0,\Gamma_1,\ldots,\Gamma_h$. The normal $\nu$ points out of
+the material domain. Define signed curvature by
+$D_\tau\nu=\kappa\tau$. Thus an outer circle has curvature $1/R$
+and an inner circle has curvature $-1/r$. Gauss--Bonnet gives
+\begin{equation}\label{eq:GB}
+ \int_{\partial D}\kappa\dd s=2\pi(1-h).
+\end{equation}
+Let $P_0f$ be harmonic extension of a boundary function $f$, and let
+$\Lambda_0f=\partial_\nu(P_0f)$ be the harmonic Dirichlet-to-Neumann map.
+It is defined as a map $H^{1/2}(\partial D)\to H^{-1/2}(\partial D)$,
+with the usual self-adjoint realization on $L^2(\partial D)$.
+Its boundary quadratic form is
+\begin{equation}\label{eq:Bform}
+ \B(f)=\ip{f}{\Lambda_0f}+\int_{\partial D}\kappa f^2\dd s
+ =\int_D|\nabla P_0f|^2+\int_{\partial D}\kappa f^2\dd s.
+\end{equation}
+All functions and bilinear forms below are real; complex versions follow
+by sesquilinear polarization.
+
+\begin{proposition}[Explicit compact instability]\label{prop:compactinstability}
+If $h\ge1$, there is a smooth strictly positive boundary function $f$
+such that $\B(f)<0$.
+\end{proposition}
+\begin{proof}
+If $h\ge2$, take $f=1$. Since $\Lambda_0 1=0$,
+$\B(1)=2\pi(1-h)<0$.
+If $h=1$, then $\B(1)=0$ but
+\[
+ \B(1,\kappa)=\int_{\partial D}\kappa^2\dd s=:K_2>0.
+\]
+Indeed $\kappa$ cannot vanish identically on a compact smooth closed
+boundary curve. For $f_t=1-t\kappa$,
+\begin{equation}\label{eq:oneholetrial}
+ \B(f_t)=-2tK_2+t^2\B(\kappa)<0
+\end{equation}
+for all sufficiently small $t>0$. Further decreasing $t$ ensures
+$1-t\kappa>0$ on the compact boundary.
+\end{proof}
+No eigenvalue asymptotics, convexity of a hole, or separation estimate is
+used. In particular the one-hole case is not lost when the total signed
+curvature is zero.
+
+\subsection{The relation to the Robin Laplacian and Mendes's theorem}
+For $v\in H^1(D)$ define
+\[
+ q_R(v)=\int_D|\nabla v|^2+\int_{\partial D}\kappa v^2\dd s.
+\]
+It is the form of $-\Delta$ with Robin condition
+$\partial_\nu v+\kappa v=0$. Write $v=P_0f+v_0$, with
+$v_0\in H^1_0(D)$. Harmonicity gives the exact decomposition
+\begin{equation}\label{eq:indexidentification}
+ q_R(v)=\B(f)+\int_D|\nabla v_0|^2.
+\end{equation}
+Thus its negative index is precisely that of $\Lambda_0+\kappa$.
+Both indices are finite on a fixed smooth compact domain.
+
+Mendes \cite[Theorem 1]{Mendes} proves a broader statement for complete
+planar domains with compact smooth boundary. In the compact connected
+case needed here, every nondisk topology is unstable, and if there are
+$r$ boundary components the negative index is at least
+$\lceil(r-2)/2\rceil$. Together with instability, for $h\ge1$ this yields
+\begin{equation}\label{eq:Mendesindex}
+ n_-(\Lambda_0+\kappa)\ge
+ \max\{1,\lceil(h-1)/2\rceil\}.
+\end{equation}
+The source writes the equation as $\Delta v+\mu v=0$; its negative
+eigenvalues therefore have exactly the sign of the form $q_R$ above.
+The assertion does not say that every simply connected domain is stable.
+The compact negative direction needed for our main route is already
+proved in Proposition~\ref{prop:compactinstability}.
+
+\subsection{Harmonic vector fields and useful extra directions}
+Let $\mathcal H_T(D)$ consist of smooth fields $X=(a,b)$ satisfying
+$\operatorname{div}X=0$, $\partial_xb-\partial_ya=0$, and
+$X\cdot\nu=0$ on the boundary. Hodge theory gives dimension $h$
+\cite{Schwarz}.
+Their scalar components are harmonic. Curl-freeness and tangency give
+\[
+ \ip{\nabla_\nu X}{X}
+ =\ip{\nabla_X X}{\nu}=-\kappa|X|^2,
+\]
+and integration by parts yields
+\begin{equation}\label{eq:harmonicfield}
+ \B(a|_{\partial D})+\B(b|_{\partial D})=0.
+\end{equation}
+The two terms need not vanish separately. This is a useful source of
+correlated trial functions and underlies topological index arguments;
+it is not itself a negative direction. Nor is $X$ a nonzero shape speed:
+it is tangent. The scalar coordinate traces may instead be used as normal
+speeds, or a rotated field may be used with its actual normal component.
+
+For example, if $\omega_i$ is the harmonic measure of $\Gamma_i$,
+then $\nabla\omega_i$ has normal speed $\partial_\nu\omega_i$ and
+zero total flux, while its rotation by $\pi/2$ is tangent. These speeds
+are distinct from functions constant on a boundary component.
+Confusing them would change both the curvature integral and the response.
+
+\section{The actual optimizer Hessian}\label{sec:hessian}
+Return to the minimizing $D$ in \eqref{eq:normalization}--\eqref{eq:global}.
+Take real $L^2(D)$-orthonormal eigenfunctions $u_j$, $j\le k$, and put
+\begin{equation}\label{eq:weights}
+ p_j=\partial_\nu u_j,\qquad a_j=c\partial_j\G(x)>0.
+\end{equation}
+The symbol $p_j$ is a boundary function, whereas $p$ is the finite exponent
+in the objective. For a smooth normal speed $f$, write
+\begin{equation}\label{eq:firstvariation}
+ \ell_j(f)=-\int_{\partial D}fp_j^2\dd s,
+ \qquad m(f)=\int_{\partial D}f\dd s.
+\end{equation}
+Hadamard's formula (see \cite[Chapter 5]{HP}) and stationarity give
+\begin{equation}\label{eq:Bernoulli}
+ \sum_{j=1}^k a_jp_j^2=1\quad\text{on }\partial D,
+ \qquad \sum_j a_jx_j=A,
+ \qquad \sum_j a_j\ell_j(f)=-m(f).
+\end{equation}
+The second identity follows from Euler homogeneity, or from the dilation
+speed $d=x\cdot\nu$ and Rellich's identity.
+
+\subsection{Resonant eigenfunction response}
+For each simple $x_j$, the Eulerian derivative $w_j=w_j(f)$ is the unique
+solution
+\begin{equation}\label{eq:response}
+ \begin{cases}
+ (-\Delta-x_j)w_j=\ell_j(f)u_j&\text{in }D,\\
+ w_j=-fp_j&\text{on }\partial D,\\
+ \displaystyle\int_Dw_ju_j=0.&
+ \end{cases}
+\end{equation}
+Compatibility follows from Green's identity. Define
+$q_j(v,w)=\int_D(\nabla v\cdot\nabla w-x_jvw)$.
+These responses generally have nonzero boundary trace.
+
+For the normal graph $x\mapsto x+tf(x)\nu(x)$, direct differentiation gives
+\begin{equation}\label{eq:eigensecond}
+ \lambda_j''(f)=2q_j(w_j)+\int_{\partial D}\kappa p_j^2f^2\dd s.
+\end{equation}
+Indeed the material derivative of $p_j$ is
+$\partial_\nu w_j+f\partial_{\nu\nu}u_j$, with
+$\partial_{\nu\nu}u_j=-\kappa p_j$ on the boundary. Differentiating
+$-\int fp_j^2$ and the boundary measure gives
+$-2\int fp_j\partial_\nu w_j+\int\kappa p_j^2f^2$.
+The first integral equals $2q_j(w_j)$ by \eqref{eq:response} and
+orthogonality. This also fixes the curvature sign on inner components.
+
+\subsection{The positive spectral Hessian must remain}
+Let $H=D^2\G(x)$. Its explicit formula is
+\begin{equation}\label{eq:H}
+ H_{ij}=(p-1)\left[s^{1-p}x_i^{p-2}\delta_{ij}
+ -s^{1-2p}x_i^{p-1}x_j^{p-1}\right].
+\end{equation}
+Cauchy--Schwarz shows $H\succeq0$, and $\ker H=\R x$.
+The linear term in $\G$ contributes nothing to $H$.
+Using $A''(f)=\int\kappa f^2$ and \eqref{eq:Bernoulli}, the full
+chain rule gives
+\begin{equation}\label{eq:Q}
+ \Q(f)=\J''(f)
+ =2\sum_j a_jq_j(w_j(f))+2\int_{\partial D}\kappa f^2\dd s
+ +c\,\ell(f)^TH\ell(f)\ge0.
+\end{equation}
+The last term is positive, not an error that can be discarded when
+trying to prove instability. It vanishes exactly when $\ell(f)\in\R x$.
+At a stationary domain the Hessian of the full functional depends only
+on the first normal speed; second-order acceleration changes it by a
+first variation, which is zero.
+
+\subsection{Optimize the dilation direction}
+Dilation and homogeneity give
+\begin{equation}\label{eq:dilation}
+ \Q(d,d)=8A,\qquad \Q(f,d)=4m(f).
+\end{equation}
+For the mixed identity, differentiate
+$\J(sD_t)=cs^{-2}\G(D_t)+s^2|D_t|$ at $s=1,t=0$ and use stationarity.
+Therefore stability gives the stronger necessary condition
+\begin{equation}\label{eq:Qeffective}
+ \Q_{\rm eff}(f):=\Q(f)-2m(f)^2/A\ge0.
+\end{equation}
+It is attained by adding $-m(f)d/(2A)$ to the speed. This is equivalently
+the fixed-area second variation obtained by rescaling the varied set.
+Since $\ell(d)=-2x$ and $Hx=0$, dilation does not remove the positive
+spectral-Hessian term.
+
+\section{A boundary operator for the full response}\label{sec:operator}
+The precise operator to compare with $\Lambda_0$ must incorporate the
+resonant normalization, not evaluate an ordinary Dirichlet-to-Neumann map
+at its pole.
+
+\begin{definition}[Regularized resonant map]\label{def:regularized}
+For $g\in H^{1/2}(\partial D)$ let $v_j(g)$ solve
+\begin{equation}\label{eq:vdefinition}
+ (-\Delta-x_j)v_j(g)=\beta_j(g)u_j,\quad
+ \operatorname{Tr}v_j(g)=g,\quad v_j(g)\perp u_j,
+ \qquad \beta_j(g)=\int_{\partial D}gp_j\dd s.
+\end{equation}
+Define $\Lambda_j^{\reg}g=\partial_\nu v_j(g)$, using weak conormal
+traces when necessary.
+\end{definition}
+Compatibility has a \emph{positive} sign: for any trace-$g$ function,
+$\ip{(-\Delta-x_j)v}{u_j}=\int gp_j$.
+An $H^1$ lifting and the reduced Dirichlet resolvent prove existence and
+uniqueness. Green's identity shows
+\begin{equation}\label{eq:regform}
+ q_j(v_j(g),v_j(h))=\ip{g}{\Lambda_j^{\reg}h},
+\end{equation}
+so the map is symmetric. In particular
+$q_j(w_j(f))=\ip{p_jf}{\Lambda_j^{\reg}(p_jf)}$; the minus sign in
+the response boundary trace cancels quadratically.
+
+If $\Lambda(z)$ denotes the ordinary Helmholtz map off the Dirichlet
+spectrum, then near the simple eigenvalue
+\begin{equation}\label{eq:pole}
+ \Lambda(z)=\frac{p_j\otimes p_j}{z-x_j}
+                  +\Lambda_j^{\reg}+O(z-x_j).
+\end{equation}
+Indeed $\ip{P_zg}{u_j}=\int gp_j/(z-x_j)$, and the constant term in
+the solution has exactly \eqref{eq:vdefinition}. The positive residue
+means that this quadratic form tends to $-\infty$ from below the pole.
+
+Let $M_{p_j}$ be multiplication by $p_j$, let
+$Lf=(\ell_1(f),\ldots,\ell_k(f))^T$, and let
+$(1\otimes1)f=\left(\int f\dd s\right)1$. Define
+\begin{equation}\label{eq:T}
+ \boxed{\quad
+ \mathcal T=\sum_{j=1}^k a_jM_{p_j}\Lambda_j^{\reg}M_{p_j}
+       +\frac c2L^*HL-\frac1A(1\otimes1).
+ \quad}
+\end{equation}
+Then the exact, volume-compensated stability condition is
+\begin{equation}\label{eq:boundaryHessian}
+ \boxed{\quad\frac12\Q_{\rm eff}(f)
+ =\ip{f}{(\mathcal T+\kappa)f}\ge0.\quad}
+\end{equation}
+The notation $\mathcal T+\kappa$ means addition of the curvature
+multiplication operator. All equalities first hold for smooth speeds,
+and extend at the form level where the displayed maps are continuous.
+
+\subsection{An exact comparison with the harmonic map}
+Set
+\begin{equation}\label{eq:Cdefinition}
+ \mathcal C=\mathcal T-\Lambda_0,
+ \qquad C(f)=\ip{f}{\mathcal C f}.
+\end{equation}
+The Bernoulli identity gives the algebraic decomposition
+\begin{align}\label{eq:commutator}
+ \mathcal C={}&\sum_j a_jM_{p_j}(\Lambda_j^{\reg}-\Lambda_0)M_{p_j}
+ +\frac12\sum_j a_j[M_{p_j},[\Lambda_0,M_{p_j}]]\notag\\
+ &+\frac c2L^*HL-\frac1A(1\otimes1).
+\end{align}
+To verify the double commutator, expand it and use
+$\sum a_jM_{p_j}^2=I$. No sign is asserted for that term.
+For a fixed smooth domain, the principal symbols of the regularized
+maps are $|\xi|$, so \eqref{eq:Bernoulli} makes the principal symbol
+of $\mathcal T$ equal to that of $\Lambda_0$. The difference is lower
+order. Equality of principal symbols gives no estimate on the finitely
+many negative curvature--Robin directions: those are exactly where
+the lower-order correction matters.
+
+\section{Convergent formulas and spectral cancellations}\label{sec:comparison}
+The following computation makes the comparison usable without expanding
+a nonzero-trace response in the Dirichlet energy norm.
+
+\begin{proposition}[Harmonic-lift comparison]\label{prop:harmoniclift}
+For smooth boundary $g$, let $h=P_0g$ and
+$h_n=\ip{h}{u_n}_{L^2(D)}$. At a simple selected eigenvalue $x_j$,
+\begin{equation}\label{eq:harmoniccomparison}
+ \ip{g}{(\Lambda_j^{\reg}-\Lambda_0)g}
+ =x_j|h_j|^2-\sum_{n\ne j}
+       \frac{x_j\lambda_n}{\lambda_n-x_j}|h_n|^2.
+\end{equation}
+For each fixed $D,j,g$ the series converges absolutely.
+\end{proposition}
+\begin{proof}
+Put $\beta=h_j$, $\phi=h-\beta u_j$, and let $R_j$ be the inverse
+of $-\Delta-x_j$ on the Dirichlet subspace $u_j^\perp$, extended by zero
+on $u_j$. Harmonicity gives
+$\int gp_j=-x_j\beta$, and
+$(I-P_j)(-\Delta-x_j)\phi=-x_j\phi$.
+Thus $v_j(g)=\phi+x_jR_j\phi$. The lifting identity is
+\[
+ q_j(v_j(g))=q_j(\phi)-x_j^2\ip{\phi}{R_j\phi}.
+\]
+Since $q_j(h,u_j)=-x_j\beta$,
+\[
+ q_j(\phi)=\ip{g}{\Lambda_0g}-x_j\norm h^2+2x_j\beta^2.
+\]
+Insert the $L^2$ spectral expansion of $R_j$, which is legitimate for
+the source $\phi\in L^2$, and simplify. The coefficients
+$x_j\lambda_n/(\lambda_n-x_j)$ are bounded for fixed $j$ as
+$n\to\infty$, and only finitely many lower modes occur. This proves
+absolute convergence from $h\in L^2$.
+\end{proof}
+
+Define the symmetric boundary overlaps
+\begin{equation}\label{eq:overlaps}
+ d_{jn}(f)=\int_{\partial D} f p_jp_n\dd s.
+\end{equation}
+Green's formula gives
+$\ip{P_0(p_jf)}{u_n}=-d_{jn}(f)/\lambda_n$. Consequently
+\begin{equation}\label{eq:overlapcomparison}
+ \ip{p_jf}{(\Lambda_j^{\reg}-\Lambda_0)(p_jf)}
+ =\frac{\ell_j(f)^2}{x_j}
+ -\sum_{n\ne j}\frac{x_jd_{jn}(f)^2}
+                         {\lambda_n(\lambda_n-x_j)}.
+\end{equation}
+This is an exact formula, not a termwise energy expansion of $w_j$.
+For a fixed smooth speed its tail can be controlled using the harmonic
+extension and lower bounds on omitted eigenvalues.
+
+\subsection{Pair selected modes before estimating gaps}
+Let
+\[
+ C_{\rm geom}(f)=\sum_j a_j\ip{p_jf}{\Lambda_0(p_jf)}
+                       -\ip f{\Lambda_0f}.
+\]
+It is the double-commutator contribution in \eqref{eq:commutator}.
+Pair the terms $(j,n)=(i,j)$ and $(j,i)$ when both indices are selected.
+Equations \eqref{eq:Bernoulli} and \eqref{eq:overlapcomparison} give
+\begin{align}\label{eq:fullcorrection}
+ C(f)={}&C_{\rm geom}(f)+V(f)+\frac c2\ell(f)^TH\ell(f)\notag\\
+ &+\sum_{1\le i<j\le k}
+ \frac{a_jx_j^2-a_ix_i^2}{x_ix_j(x_j-x_i)}d_{ij}(f)^2\notag\\
+ &-\sum_{j=1}^k\sum_{n>k}
+ \frac{a_jx_j}{\lambda_n(\lambda_n-x_j)}d_{jn}(f)^2,
+\end{align}
+where the explicit variance is
+\begin{equation}\label{eq:variance}
+ V(f)=\sum_j\frac{a_j\ell_j(f)^2}{x_j}
+             -\frac{(\sum_j a_j\ell_j(f))^2}{A}\ge0.
+\end{equation}
+Weighted Cauchy--Schwarz and $\sum a_jx_j=A$ prove the sign.
+It vanishes if and only if $\ell(f)$ is proportional to $x$.
+Thus the same constraint kills both this variance and the positive
+spectral-Hessian term. It is not guaranteed to preserve a negative
+Robin direction.
+
+The last double sum in \eqref{eq:fullcorrection} is nonpositive,
+because $\lambda_{k+1}>x_k$. It should be retained when it pays for
+the positive terms. Dropping it gives a valid upper bound, potentially
+far too weak for the desired comparison.
+
+For the norm part of $a_j$, the pair coefficient contains
+\[
+ c s^{1-p}\frac{x_j^{p+1}-x_i^{p+1}}
+                    {x_ix_j(x_j-x_i)}.
+\]
+This is a divided difference with a finite limit as $x_j\downarrow x_i>0$.
+The tie-breaking term can be written, for $i<j$,
+\begin{equation}\label{eq:tiepair}
+ \frac{c\eta}{k}
+ \left[\frac{b_j(x_j+x_i)}{x_ix_j}
+       +\frac{(b_j-b_i)x_i}{x_j(x_j-x_i)}\right].
+\end{equation}
+Its potentially singular part is \emph{negative}. Hence bounding every
+response by the absolute inverse gap introduces a fictitious adverse
+cost between selected modes. This cancellation does not prove the full
+bound: the remaining divided differences, the positive Hessian, and
+the boundary multipliers can still be large. It does identify a concrete
+calculation that should precede any norm estimate.
+
+\section{The globally sufficient comparison target}\label{sec:target}
+Let $B=\Lambda_0+\kappa$ on $L^2(\partial D)$ and let $E_-(D)$ be its
+finite-dimensional negative spectral subspace. Its eigenfunctions are
+smooth for the analytic domains under consideration. Proposition
+\ref{prop:compactinstability} makes $E_-(D)\ne\{0\}$ whenever $h\ge1$.
+For $f\in E_-(D)\setminus\{0\}$ define
+\begin{equation}\label{eq:ratio}
+ \rho_D(f)=\frac{C(f)}{-\B(f)}.
+\end{equation}
+The denominator is strictly positive. There is no asserted sign for the
+numerator.
+
+\begin{target}[Transfer of a topological negative direction]\label{target:transfer}
+Suppose a strict violation supplies a fixed $0<\delta<1/2$ and the
+retained minimizing domains constructed above. For every rank needed
+in that construction, choose a global minimizer satisfying
+\eqref{eq:normalization}--\eqref{eq:global}. If it has a hole, prove
+\begin{equation}\label{eq:mainmissing}
+ \inf_{f\in E_-(D)\setminus\{0\}}\rho_D(f)<1.
+\end{equation}
+It is sufficient that this holds at every sufficiently large rank for
+each fixed $\delta$, for one retained minimizer at each such rank.
+\end{target}
+Equivalently, on $E_-(D)$ let $G_-=-B|_{E_-}>0$. The target is
+\[
+ \lambda_{\min}\bigl(G_-^{-1/2}\mathcal C|_{E_-}G_-^{-1/2}\bigr)<1,
+\]
+where the compression of $\mathcal C$ is understood. The stronger
+operator inequality $\mathcal C\le0$ on $E_-$ would suffice but is
+not required. Neither is domination on all boundary data required.
+
+\begin{theorem}[Exact payoff]\label{thm:payoff}
+Assume the external inputs in Section 2 and Target~\ref{target:transfer}.
+Then \eqref{eq:polya} holds for every nonempty bounded open planar set.
+\end{theorem}
+\begin{proof}
+A violation gives a fixed $\delta$ and the regular minimizing
+counterexample $D$, using replication if the target is only asymptotic
+in rank. If $D$ has a hole, choose $f$ from
+\eqref{eq:mainmissing}. Then
+\[
+ \tfrac12\Q_{\rm eff}(f)=\B(f)+C(f)<0,
+\]
+contradicting minimizing stability. Hence $D$ is simply connected.
+The external simply connected inequality contradicts
+$A\lambda_k(D)<4\pi k$. This returns to the original arbitrary open
+set without any added regularity or topology assumption.
+\end{proof}
+
+The target is weaker than classifying every spectral optimizer as simply
+connected. It is restricted to a carefully selected family retaining a
+P\'olya deficit. It is nevertheless a substantive new estimate, not a
+consequence of $\mathcal T$ and $\Lambda_0$ having the same principal symbol.
+At a stable optimizer, the reverse inequality $C(f)\ge-\B(f)$ holds on
+every negative Robin direction. The investigation must exploit the
+deficit or global minimality to contradict that reverse inequality.
+
+\subsection{Explicit sufficient tests before spectral diagonalization}
+The following tests are stronger than necessary but have no hidden
+spectral construction.
+For $h\ge2$, it is enough to prove
+\begin{equation}\label{eq:constanttest}
+ C(1)<2\pi(h-1).
+\end{equation}
+For $h=1$, it is enough to find a positive $t$ for which
+\begin{equation}\label{eq:curvaturetest}
+ C(1-t\kappa)<2tK_2-t^2\B(\kappa).
+\end{equation}
+These tests use arbitrary boundary speeds, so they imply instability
+even though $1$ or $1-t\kappa$ need not lie in $E_-$.
+Their advantage is an explicit negative geometric budget; their danger
+is that $C(1)$ may already be positive. Taking $t$ smaller then does not
+make \eqref{eq:curvaturetest} automatic.
+
+More generally a finite span containing these functions and selected
+Robin eigenfunctions can be tested by the full matrices of $B$ and
+$\mathcal C$. A strictly negative value is sufficient. Positivity on
+that finite span does not exclude a useful direction elsewhere.
+
+\section{Obstructions to transfer}\label{sec:mechanisms}
+The sphere-valued map $\mathbf p=(\sqrt{a_j}p_j)_j$ turns
+$C_{\rm geom}(f)$ into the harmonic-extension energy difference
+between $f\mathbf p$ and $f$. Its sign is uncontrolled. Retain the
+negative complementary tail and the selected divided differences in
+\eqref{eq:fullcorrection}. The deficit enters through
+$\sum a_jx_j=A<4\pi k(1-\delta/2)$, beyond $|\mathbf p|=1$.
+Requiring $\ell(f)\in\R x$ cancels $V(f)$ and $\ell(f)^TH\ell(f)$.
+The at most $k-1$ constraints preserve a negative direction if
+$\dim E_->k-1$, with the multiplier and off-diagonal costs still
+present. Otherwise auxiliary speeds may exhaust the Robin gain.
+A Schur complement must include all response cross terms.
+\subsection{Harmonic-field commutators}
+For a harmonic measure $\omega$, set $X=\nabla\omega$ and
+$f=X\cdot\nu$. Then $m(f)=0$ and
+\[
+ \phi_j=-X\cdot\nabla u_j,\qquad
+ \operatorname{Tr}\phi_j=-fp_j,\qquad \phi_j\perp u_j,
+ \qquad(-\Delta-x_j)\phi_j=2D^2\omega:D^2u_j.
+\]
+The orthogonality uses $\operatorname{div}X=0$ and $u_j=0$ on the boundary.
+The source follows by differentiating the eigenfunction equation.
+Writing $z_j=(I-P_j)(-\Delta-x_j)\phi_j$, the exact response energy is
+\begin{equation}\label{eq:liftenergy}
+ q_j(w_j)=q_j(\phi_j)-\ip{z_j}{R_jz_j}.
+\end{equation}
+Rotate $X$ to $Y$ tangent to the boundary. For
+$\psi_j=-Y\cdot\nabla u_j\in H^1_0(D)\cap u_j^\perp$, the corresponding
+normal speed is zero, and
+$q_j(\psi_j)=\ip{(-\Delta-x_j)\psi_j}{R_j(-\Delta-x_j)\psi_j}$.
+Subtracting this exact zero-response identity from
+\eqref{eq:liftenergy} is a way to organize the trace-free planar Hessian
+$D^2\omega$. Both signs of $R_j$ remain. No inequality is obtained merely
+by rotating a field.
+
+\subsection{Global alternatives}
+By \eqref{eq:global}, filling area $b$ forces
+\begin{equation}\label{eq:fillcomparison}
+ A\G(D)/(A+b)\le\G(V)\le\G(D).
+\end{equation}
+A contradiction requires beating the lower endpoint with all $k$
+levels, including mass corrections. Alternatively, the
+\href{2026-10-14-capacity-optimizer-roadmap.tex}{square bracketing argument}
+for the $R$-neighborhood $D^R$ gives
+\begin{equation}\label{eq:outer}
+ N_D^\le(E)\le|D^R|(\sqrt E+2\pi/R)^2/(4\pi).
+\end{equation}
+At $E=1$, $R=16\pi/\delta$ this forces
+$|D^R|/A>1+\delta/4$. Fixed-width annuli with growing radii show
+why local smoothness cannot force the reverse bound.
+\section{What a strict comparison must control}\label{sec:regimes}
+For $h=1$ the trial $1-t\kappa$ already has negative Robin energy
+for small positive $t$. For $h\ge2$, use $1$. Constant inner speeds
+$z_i$ contribute $-2\pi\sum z_i^2$ in curvature but the full response
+couples all components. The index bound \eqref{eq:Mendesindex} controls
+the dimension of a negative space, without controlling the correction.
+No uniform gap, hole radius or injectivity radius follows from individual
+smoothness. Pair selected modes before estimating denominators, to
+retain the favorable singular term from the tie-breaking weights.
+
+For an isolated radial branch on a disk, unit outward speed gives
+$\lambda'=-2\lambda/R$, $\lambda''=6\lambda/R^2$. Translation of a
+stationary optimizer gives zero full Hessian. For an individual branch
+one must include the acceleration of the translated normal graph.
+Angular doublets on annuli do not satisfy the simplicity hypothesis.
+A nonzero-trace lifting cannot be assigned the Dirichlet spectral
+energy series. An omitted reduced-resolvent tail needs a source norm
+and certified lower bound on the omitted spectrum.
+
+\begin{thebibliography}{99}
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar Domains},
+preprint (2026), Theorem 1.2.
+\href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1}.
+\bibitem{MP}
+D.~Mazzoleni and A.~Pratelli,
+\emph{Existence of minimizers for spectral problems},
+J. Math. Pures Appl. \textbf{100} (2013), 433--453, Theorem A.
+\href{https://doi.org/10.1016/j.matpur.2013.01.008}{doi:10.1016/j.matpur.2013.01.008}.
+\href{https://cvgmt.sns.it/media/doc/paper/1703/Mazzoleni_Pratelli.pdf}{Author manuscript}.
+\bibitem{KL}
+D.~Kriventsov and F.~Lin,
+\emph{Regularity for Shape Optimizers: The Nondegenerate Case},
+Comm. Pure Appl. Math. \textbf{71} (2018), 1535--1596.
+Theorem 1.1, Lemma 2.6, Remark 3.5, and Theorem 9.4 in
+\href{https://arxiv.org/abs/1609.02624v2}{arXiv:1609.02624v2}.
+\href{https://doi.org/10.1002/cpa.21743}{doi:10.1002/cpa.21743}.
+\bibitem{Mendes}
+A.~Mendes,
+\emph{Index estimates for planar domains with Robin boundary condition},
+preprint (2026), Theorem 1 and Section 2.
+\href{https://arxiv.org/abs/2606.25994}{arXiv:2606.25994}.
+\bibitem{HP}
+A.~Henrot and M.~Pierre,
+\emph{Shape Variation and Optimization: A Geometrical Analysis},
+European Mathematical Society, 2018.
+\href{https://doi.org/10.4171/178}{doi:10.4171/178}.
+\bibitem{Schwarz}
+G.~Schwarz,
+\emph{Hodge Decomposition---A Method for Solving Boundary Value Problems},
+Lecture Notes in Mathematics 1607, Springer, 1995.
+\href{https://doi.org/10.1007/BFb0095978}{doi:10.1007/BFb0095978}.
+\end{thebibliography}
+
+\section*{Status and open questions}
+Target~\ref{target:transfer} requires strict negativity after the
+whole correction on one selected minimizing counterexample at each
+required rank. The \href{2026-10-14-optimizer-execution.tex}{later
+harmonic certificate} retains both finite-dimensional penalties. Its
+multiplier correction is nonnegative. The strict sign remains open.
+
+The original review read Mendes's Theorem~1 with proof and checked
+the stated hypotheses of the other imported results. Two reviewers
+checked the conditional payoff and consequential formulas, including
+the Robin sign, resonant compatibility and residue, harmonic lift,
+dilation and selected-pair coefficients. No numerical spectra or
+formal certificates enter these checks.
+
+\end{document}

@@ -1,0 +1,233 @@
+% Created: 2026-09-11
+% Edited: 2026-10-05, 2026-12-15, 2026-12-16
+\documentclass[11pt]{article}
+% Presentation layer formerly shared as shared/polya_attempt_common.inc (inlined 5 October 2026).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.13}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{attempt}[theorem]{Proof attempt}
+\newtheorem{gap}[theorem]{First gap}
+\newtheorem{warning}[theorem]{Warning}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\definecolor{provedgreen}{RGB}{0,105,70}
+\definecolor{conditionalorange}{RGB}{175,90,0}
+\definecolor{gapred}{RGB}{165,25,25}
+\definecolor{heuristicgray}{RGB}{85,85,85}
+
+\newcommand{\StatusProved}{\textcolor{provedgreen}{\textsc{Proved}}}
+\newcommand{\StatusConditional}{\textcolor{conditionalorange}{\textsc{Conditional}}}
+\newcommand{\StatusGap}{\textcolor{gapred}{\textsc{Gap}}}
+\newcommand{\StatusOpen}{\textcolor{gapred}{\textsc{Open}}}
+\newcommand{\StatusHeuristic}{\textcolor{heuristicgray}{\textsc{Heuristic}}}
+\newcommand{\StatusRefuted}{\textcolor{gapred}{\textsc{Refuted route}}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Area}{\lvert\Omega\rvert}
+\newcommand{\countD}{N_{\Omega}}
+\newcommand{\Riesz}{\mathcal R}
+\newcommand{\PW}{\operatorname{PW}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status:} #1.\par\smallskip}
+\newcommand{\firstgap}[1]{\par\smallskip\noindent\textbf{First unsupported step:} #1\par\smallskip}
+\newcommand{\BZ}{\mathcal B}
+\newcommand{\T}{{\mathbb T_\Lambda}}
+\newcommand{\IDS}{\mathcal N}
+\title{The full counting cost of dilute planar Dirichlet holes\\
+\large A fixed-energy obstruction for periodic counterexample searches}
+\author{}
+\date{5 September 2026}
+\begin{document}
+\maketitle
+
+\section{Statement and scope}
+\status{\StatusProved\ under the fixed-geometry hypotheses below}
+Fix a lattice \(\Lambda\subset\R^2\) of covolume \(A_0\), and identify
+its quotient with the flat torus \(\T\). Fix \(s\ge1\), and let
+\(x_1,\ldots,x_s\) be
+distinct torus points. Let each \(K_\ell\) be a fixed bounded Lipschitz
+open set containing the origin, and fix \(p_\ell>0\).
+For sufficiently small \(r>0\) the holes
+\[
+ H_{\ell,r}=x_\ell+r^{p_\ell}\overline{K_\ell}
+\]
+are disjoint and contained in disjoint coordinate neighborhoods.
+Their complement is the material domain on the torus, periodically
+extended to the plane. Define
+\[
+ \mathcal V_r=\{u\in H^1(\T):u=0\text{ a.e. on every }H_{\ell,r}\},
+\]
+with zero extension across holes, and let \(A_r(q)\) be the Dirichlet
+operator associated with
+\[
+ a_q(u,v)=\int_\T(\nabla+iq)u\cdot
+                          \overline{(\nabla+iq)v},\qquad u,v\in\mathcal V_r.
+\]
+Here \(q\) ranges over a physical Brillouin cell \(\BZ\) for the
+reciprocal lattice \(\Lambda^*\), where
+\(|\BZ|=4\pi^2/A_0\).
+Write
+\[
+ \IDS_r(E)=\frac1{|\BZ|}\int_\BZ
+        \#\{j:\lambda_{j,r}(q)<E\}\dd q,\qquad
+ S=\sum_{\ell=1}^s\frac1{p_\ell}.
+\]
+
+\begin{theorem}\label{thm:ids}
+For each fixed \(E>0\), as \(r\downarrow0\),
+\begin{equation}\label{eq:ids}
+ \IDS_r(E)=\frac{A_0E}{4\pi}
+             -\frac{S}{2|\log r|}
+             +o(|\log r|^{-1}).
+\end{equation}
+The exact material area is
+\[
+ A_r=A_0-\sum_{\ell=1}^s|K_\ell|r^{2p_\ell}.
+\]
+In particular, \(\IDS_r(E)<A_rE/(4\pi)\) for every sufficiently
+small \(r>0\), with \(E\) and the displayed geometry fixed.
+\end{theorem}
+
+The remainder and the threshold may depend on \(E,\Lambda,K_\ell,x_\ell\)
+and \(p_\ell\). The theorem is not uniform as \(E\to0\), \(E\to\infty\),
+centers approach one another, shapes degenerate, or exponents vary.
+In particular it does not decide a wavelength-scale regime such as
+\(E\asymp r^{-2}\), or the finite parameter \(r=.14\) tested in note 28.
+No claim of novelty is made.
+
+\begin{proof}
+Write $\eps=|\log r|^{-1}$, $d=2\pi S/A_0$ and
+$b_q=a_q+\langle\cdot,\cdot\rangle$. The norms are uniformly
+equivalent to $H^1$ on compact sets of twists. Only finitely many
+free waves $u=A_0^{-1/2}e^{iG\cdot x}$ of energy
+$\lambda=|G+q|^2$, $G\in\Lambda^*$, meet a fixed bounded window.
+Let $w$ be the $b_q$-projection of $u$ onto $\mathcal V_r$,
+$f=u-w$, $c=b_q(f,f)$. Uniformly on this finite family,
+\[
+ c=d\eps+o(\eps),\qquad \|f\|_2^2=o(c).
+\]
+Indeed, enclose each hole between concentric disks of radii
+$\alpha_\ell r^{p_\ell},\beta_\ell r^{p_\ell}$, within disjoint
+fixed balls of radius $R$. The cutoff $\chi_\ell$ from one on the
+larger disk to zero at $R$, linear in log radius, costs
+$2\pi/(p_\ell|\log r|+O(1))$ in gradient energy and
+$O(\eps^2+r^{2p_\ell})$ in squared mass. Testing with
+$u\sum\chi_\ell$ gives the upper bound by minimality. For the mass,
+any sequence of $f/\sqrt c$ has a subsequence converging weakly
+in $H^1$, strongly in $L^2$, with $q\to q_*$. The limit is
+$b_{q_*}$-orthogonal to every smooth test off the centers. These
+are dense by the same cutoffs, so the limit vanishes. Thus
+$c=\|\nabla f\|_2^2+o(c)$. On each inner annulus the angular mean
+of $f$ has endpoint values $u(x_\ell)+o(1)$ and $o(1)$ by the
+prescribed trace and the fixed-radius trace inequality. Radial
+Cauchy--Schwarz gives energy at least
+$2\pi(A_0^{-1}+o(1))/\log(R/(\alpha_\ell r^{p_\ell}))$.
+Summing proves both estimates.
+
+Projection gives $\langle f,u\rangle=c/(\lambda+1)$, so
+\[
+ \|w\|^2=1-2c/(\lambda+1)+\|f\|^2,\qquad
+ \mathcal R(w)-\lambda=
+ \frac{c-(\lambda+1)\|f\|^2}{\|w\|^2}=c+o(c).
+\]
+Every ordered eigenvalue in the window increases by $O(\eps)$,
+including at crossings. Multiply the whole free initial space by
+$1-\sum\chi_\ell$. The mass and energy matrices change entrywise
+by $O(\eps)$ since both $\|\nabla\chi_\ell\|_1$ and
+$\|\chi_\ell\|_1$ are $O(\eps)$ and the free family is finite.
+Use min--max and domain inclusion.
+
+On a simple branch with uniform free gap, projection against
+material tests gives $(A_r(q)-\lambda)w=(\lambda+1)f$ on the
+material. Its squared residual is $o(c)$ even centered at
+$\mathcal R(w)$. In the spectral expansion outside the one nearby
+eigenvalue, distance to that eigenvalue is bounded by a fixed
+multiple of squared distance to $\mathcal R(w)$ by the preserved
+gap. Thus the actual shift is $d\eps+o(\eps)$ uniformly there.
+
+The finitely many free circles at $E$ have only finitely many
+intersections in local charts of the twist torus. Remove radius
+$\eta$ neighborhoods of these crossings. Lost modes there lie
+in strips of squared-energy width $O(\eps)$, with total area
+$O(\eta\eps)$ as $r\to0$ for fixed $\eta$, including tangencies.
+Elsewhere squeeze the loss between widths
+$d\eps\pm o_\eta(\eps)$ by the simple-branch estimate.
+Unfolding the full circle and taking $\eta\downarrow0$, coarea
+gives loss $d\eps\,\pi/|\BZ|+o(\eps)=S\eps/2+o(\eps)$.
+The same squeeze handles inclusive endpoints. Free unfolding gives
+$A_0E/(4\pi)$, and removed area is $o(\eps)$.
+\end{proof}
+
+For the two triangles of Note 28 with covolume four and exponents
+$1,p$, the loss coefficient is $(1+1/p)/2$. The
+\href{2026-11-17-signed-frequency-tests.tex}{square-torus successor}
+handles growing energy under different hypotheses.
+
+\section{A full-count shape diagnostic not yet executed}
+\status{\StatusConditional\ on regular shape and band hypotheses}
+For a smooth periodic hole boundary, assume the relevant Bloch bands
+are simple and smooth near a fixed energy \(E\), with nonvanishing
+quasi-momentum gradient on their energy surfaces. Let \(u_{j,q}\)
+be normalized in cell \(L^2\), and let \(V\) be outward normal velocity
+from the material. Hadamard's formula and coarea formally, and under
+these hypotheses differentiably, give
+\begin{align*}
+ \delta\left(\IDS(E)-\frac{AE}{4\pi}\right)
+ &=\int_{\partial\Omega_{\rm cell}}
+       V(s)\left(\rho_E(s)-\frac{E}{4\pi}\right)\dd s,\\
+ \rho_E(s)&=\frac1{|\BZ|}\sum_j
+       \int_{\{\lambda_j(q)=E\}}
+       \frac{|\partial_\nu u_{j,q}(s)|^2}
+            {|\nabla_q\lambda_j(q)|}\dd\sigma(q).
+\end{align*}
+The normal derivative can equivalently be computed before undoing the
+periodic gauge because the Dirichlet boundary value is zero.
+The sum over every Fermi surface is essential; optimizing a single
+band's normal flux does not optimize the full count.
+No such gradient optimization was executed in the present search.
+The polygonal meshes of note 28 would require a justified shape
+derivative or direct differentiation of their full finite matrices.
+A smoothed spectral objective could guide discovery but would not
+certify the discontinuous counting inequality.
+
+\section{Source boundary and next calculation}
+The primary bounded-domain result
+of Abatangelo--Bonnaillie-No\"el--L\'ena--Musolino
+\cite[Theorem 1.1]{ABLM} identifies the leading shift of a simple
+Dirichlet eigenvalue with a relative \(u\)-capacity.
+That prior statement was checked in the preprint.
+The periodic proof above treats the full mass and crossings directly.
+No quantitative bound follows for $r=.14,E\approx97.844679$.
+\begin{thebibliography}{9}
+\bibitem{ABLM}
+L. Abatangelo, V. Bonnaillie-No\"el, C. L\'ena and P. Musolino,
+\emph{Asymptotic behavior of \(u\)-capacities and singular perturbations
+for the Dirichlet-Laplacian}, ESAIM Control Optim. Calc. Var.
+\textbf{27} (2021), S25.
+\href{https://doi.org/10.1051/cocv/2020078}{doi:10.1051/cocv/2020078};
+\href{https://arxiv.org/abs/1911.06686}{arXiv:1911.06686},
+Theorem 1.1, p.~3 of the inspected preprint.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,433 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{1}
+
+\title{01. Definitions, notation, and what the product constants remember}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Depends on:} nothing.\qquad
+\textbf{Used in:} every other note.
+\end{center}
+
+\medskip
+
+This note fixes notation for the whole project and records the elementary
+algebraic observations that motivate it.  Nothing here is difficult; the point
+is that the objects be pinned down once and for all.
+
+\section{The manifold and its Laplacian}
+
+Throughout, $(M,g)$ is a smooth closed connected Riemannian manifold of
+dimension $n\ge1$.  We use the \emph{nonnegative} Laplace--Beltrami operator
+and its square root,
+\[
+    \Delta=-\diver_g\nabla,
+    \qquad
+    P=\sqrt\Delta,
+    \qquad
+    U(t)=e^{-itP}.
+\]
+\emph{Throughout the project, $\lambda$ always denotes an eigenvalue of
+$\Delta$, never of $P$.}  So an eigenfunction with $\Delta\varphi=\lambda
+\varphi$ has $P\varphi=\sqrt\lambda\,\varphi$, and $\sqrt\lambda$ is the
+quantity that plays the role of a frequency: it is $\sqrt\lambda$, not
+$\lambda$, that scales like an inverse wavelength.  Semiclassical arguments
+therefore use the small parameter $h=\lambda^{-1/2}$.
+
+We write $S^*M$ for the unit cosphere bundle, identified with the unit
+tangent bundle by $g$, so a point of $S^*M$ is a pair $z=(x,v)$ with
+$\abs{v}_g=1$.  The unit-speed geodesic flow is $G^t:S^*M\to S^*M$, its generating
+vector field is $X$, and $\pi:S^*M\to M$ is the footpoint projection, so that
+\[
+    d\pi_{(x,v)}X(x,v)=v .
+\]
+A function $u$ on $M$ is viewed on $S^*M$ by pullback, written $u\circ\pi$.
+Note $\dim S^*M=2n-1$.
+
+\section{The two kinds of product basis}
+
+Two conditions recur, one uniform and one not.  Both are stated as conditions on
+a \emph{basis}: the manifold is then said to \emph{admit} such a basis.  Keeping
+the two apart matters --- they have very different consequences, and most of the
+confusion in this subject comes from sliding between them.
+
+\begin{definition}[$N$-product basis]\label{def:npb}
+Let $N\ge1$.  A real $L^2(M)$-orthonormal basis
+\[
+    \calB=\{\varphi_j\}_{j\ge0},
+    \qquad
+    \Delta\varphi_j=\lambda_j\varphi_j,
+    \qquad
+    0=\lambda_0\le\lambda_1\le\cdots\to\infty,
+\]
+of Laplace eigenfunctions is an \emph{$N$-product basis} if for \emph{every}
+pair $i,j$ the product $\varphi_i\varphi_j$ lies in the real span of at most $N$
+elements of $\calB$.  We say $(M,g)$ \emph{admits an $N$-product basis} if some
+such $\calB$ exists, and we then call $\calB$ the \emph{distinguished basis}.
+\end{definition}
+
+\begin{definition}[Finite product basis]\label{def:fpb}
+An $L^2(M;\C)$-orthonormal basis $\calB$ of Laplace eigenfunctions is a
+\emph{finite product basis} if for every pair $i,j$ the product
+$\varphi_i\varphi_j$ is a finite linear combination of elements of $\calB$,
+with no bound imposed on the number of terms.
+\end{definition}
+
+\begin{caution}[Two phrases one letter apart]\label{caution:phrases}
+``$M$ admits a finite product basis'' and ``$M$ admits an $N$-product basis for
+some finite $N$'' are \emph{different} statements, and the difference is the
+whole subject.  The first allows the number of terms to grow without bound as
+the eigenvalues grow; the second does not.  Throughout the project the second is
+always written out in full --- never abbreviated to ``a finite $N$-product
+basis'', a phrase which is not used at all.
+\end{caution}
+
+Unlike Definition~\ref{def:npb}, Definition~\ref{def:fpb} is not really an
+existence statement, because it does not depend on which basis is chosen.
+
+\begin{proposition}[Admitting a finite product basis is basis-independent]
+\label{prop:fpb-basis-free}
+For a closed $(M,g)$ the following are equivalent.
+\begin{enumroman}
+\item Some orthonormal eigenbasis of $L^2(M;\C)$ is a finite product basis.
+\item Every orthonormal eigenbasis of $L^2(M;\C)$ is a finite product basis.
+\item For all $\lambda,\mu\in\Spec\Delta$ there is a finite
+$F_{\lambda,\mu}\subset\Spec\Delta$ with
+$\calE_\lambda(M)\,\calE_\mu(M)\subset\bigoplus_{\nu\in F_{\lambda,\mu}}
+\calE_\nu(M)$, where
+$\calE_\lambda(M)=\{f\in C^\infty(M;\C):\Delta f=\lambda f\}$.
+\item The algebraic span $\calA(M)=\bigoplus^{\mathrm{alg}}_\lambda
+\calE_\lambda(M)$ is closed under pointwise multiplication.
+\end{enumroman}
+\end{proposition}
+
+\begin{proof}
+(iii) and (iv) are restatements of each other.  Assume (iv) and let $\calB$ be
+any orthonormal eigenbasis.  Each $\varphi_i\varphi_j$ lies in $\calA(M)$, hence
+in a finite sum of eigenspaces; each eigenspace is finite dimensional and is
+spanned by the members of $\calB$ it contains, since $\calB$ is complete and
+distinct eigenspaces are orthogonal.  So $\varphi_i\varphi_j$ is a finite
+combination of elements of $\calB$, giving (ii), and (ii) trivially gives (i).
+Assume (i) for a basis $\calB$.  Given $u\in\calE_\lambda$ and
+$v\in\calE_\mu$, both are finite combinations of members of $\calB$, by the same
+spanning remark; so $uv$ is a finite combination of products
+$\varphi_i\varphi_j$, each of which is a finite combination of members of
+$\calB$.  Hence $uv$ meets only finitely many eigenspaces, which is (iii).
+\end{proof}
+
+\begin{remark}[The bounded condition \emph{is} basis-dependent]
+\label{rem:basis-dependence}
+The contrast with Proposition~\ref{prop:fpb-basis-free} is sharp.
+Definition~\ref{def:npb} asserts the \emph{existence} of a distinguished basis
+and is not a property of an arbitrary eigenbasis: on a flat torus with large
+eigenvalue multiplicities the Fourier modes multiply sparsely, while a basis
+obtained by mixing inside a large eigenspace need not.  Dropping the uniform
+bound destroys exactly this sensitivity to the choice of basis, which is one
+way to see why the two problems behave so differently.
+\end{remark}
+
+\begin{caution}
+The point of Definition~\ref{def:fpb} is \emph{not} that a product $fg$ has an
+eigenfunction expansion --- every smooth function on a closed manifold has one.
+The point is that the expansion has finite spectral support.  And the point of
+Definition~\ref{def:npb} is not finiteness but \emph{uniformity}: a single $N$
+works for all pairs.  An $N$-product basis is a finite product basis; the
+converse fails badly.  Round spheres and all compact homogeneous spaces admit
+finite product bases (products of matrix coefficients decompose through finite
+tensor product decompositions) but, as note~10 shows, spheres admit no
+$N$-product basis for any finite $N$: their product complexity is finite pair by
+pair and unbounded overall.
+\end{caution}
+
+For a fixed basis element it is convenient to have a sharper parameter than
+$N$:
+\begin{equation}\label{eq:kappa}
+    \kappa_i
+    =\sup_{j\ge0}
+     \#\{\ell:\ip{\varphi_i\varphi_j}{\varphi_\ell}_{L^2(M)}\ne0\}.
+\end{equation}
+The basis $\calB$ is an $N$-product basis exactly when $\kappa_i\le N$ for every
+$i$.  Several statements below are true with $N$ replaced by the smaller
+$\kappa_i$, and we record them that way when it costs nothing.
+
+\section{Triple products}
+
+For an orthonormal eigenbasis put
+\begin{equation}\label{eq:cijk}
+    c_{ijk}=\int_M\varphi_i\varphi_j\varphi_k\dd V_g,
+    \qquad\text{so that}\qquad
+    \varphi_i\varphi_j=\sum_kc_{ijk}\varphi_k .
+\end{equation}
+Thus $\calB$ is an $N$-product basis exactly when each product has spectral
+support of size at most $N$.  The array $(c_{ijk})$ is a rigid object:
+
+\begin{proposition}[Reconstruction]\label{prop:reconstruction}
+The spectrum of $\Delta$ together with the constants $c_{ijk}$ in some
+orthonormal eigenbasis determines $(M,g)$ up to isometry.
+\end{proposition}
+
+\begin{proof}[Sketch]
+Let $V$ be the abstract vector space on symbols $e_i$ with $\Delta e_i=
+\lambda_ie_i$.  Then
+\[
+    \bigcap_{k\ge0}\operatorname{Dom}(\Delta^k)
+    =\Bigl\{\textstyle\sum_ia_ie_i:\sum_i\abs{a_i}^2\lambda_i^{2k}<\infty
+      \text{ for all }k\Bigr\},
+\]
+with multiplication determined by $c_{ijk}$, recovers $C^\infty(M)$ as a
+Fr\'echet algebra.  Its maximal ideal space is the underlying topological
+space; the smooth structure comes from finite eigenfunction embeddings
+(note~4); and the metric comes from the carr\'e-du-champ identity
+\begin{equation}\label{eq:carre-du-champ}
+    \Gamma(f,h):=\tfrac12\bigl(f\Delta h+h\Delta f-\Delta(fh)\bigr)
+    =\ip{\nabla f}{\nabla h}_g,
+\end{equation}
+since differentials of smooth functions span $T^*_xM$ at every point.
+\end{proof}
+
+\begin{proposition}[The isometry group is visible in the algebra]
+\label{prop:isometry-group}
+Let $\calG_{\mathrm{alg}}=\{A\in\Aut_{\R\text{-alg}}C^\infty(M):A\Delta=\Delta
+A\}$.  Then $\calG_{\mathrm{alg}}\cong\Isom(M,g)$.  In the eigenbasis,
+$\Isom(M,g)$ is the group of block-orthogonal transformations of the Laplace
+eigenspaces preserving all the tensors $c_{ijk}$.
+\end{proposition}
+
+\begin{proof}
+An isometry acts by pullback, preserves products and commutes with $\Delta$.
+Conversely an algebra automorphism of $C^\infty(M)$ is induced by a
+diffeomorphism; if it commutes with $\Delta$ it preserves the right-hand side
+of \eqref{eq:carre-du-champ}, hence preserves $g$.
+\end{proof}
+
+\begin{caution}[Do not expect this group to be the one we construct]
+\label{caution:not-isometries}
+Proposition~\ref{prop:isometry-group} produces a genuine group of isometries of
+$M$, but admitting an $N$-product basis does not obviously force it to be
+positive-dimensional.
+The torus groups built in note~5 and note~6 act in the first instance on
+geodesic-flow orbit closures \emph{inside $S^*M$}; a priori they neither
+descend to $M$ nor are independent of the orbit closure.  Making them descend
+is exactly the content of note~7, and it is the hardest step in the subject.
+Even on a flat torus the base translation depends on the fibre direction, since
+$G^t(x,v)=(x+tv,v)$.
+\end{caution}
+
+\section{The model example}
+
+\begin{example*}\label{ex:torus}
+On $\T^n=\R^n/2\pi\Z^n$, put $V=\vol(\T^n)$ and choose one representative
+$\Lambda_+$ from each pair $\{k,-k\}$ with
+$0\ne k\in\Z^n$.  Then
+\[
+    V^{-1/2},\qquad
+    (2/V)^{1/2}\cos(k\cdot x),\quad
+    (2/V)^{1/2}\sin(k\cdot x)
+    \quad(k\in\Lambda_+)
+\]
+is a real orthonormal eigenbasis.  The usual unnormalised identities, for
+example
+\[
+    \cos(k\cdot x)\cos(l\cdot x)
+    =\tfrac12\cos\bigl((k+l)\cdot x\bigr)+\tfrac12\cos\bigl((k-l)\cdot x\bigr),
+\]
+and their sine analogues show that every product has at most two basis
+components.  So flat tori admit a real $2$-product basis.  Equivalently, in
+the normalised complex basis
+$e_k(x)=V^{-1/2}e^{i\ip{k}{x}}$ one has
+$e_ke_l=V^{-1/2}e_{k+l}$: multiplication of basis elements \emph{is} addition
+in the dual lattice.  Every construction in this project should be read as an
+attempt to recover that picture from the sparsity hypothesis alone.
+\end{example*}
+
+By contrast, the allowed harmonic degrees in a product of degree-$k$ and
+degree-$l$ spherical harmonics are
+\[
+    k+l,\ k+l-2,\ldots,\abs{k-l},
+\]
+and suitable products have nonzero components in an unbounded number of these
+degrees.  Note~10 gives the basis-independent obstruction needed later.
+
+\section{The hyperoperation}
+
+The distinguished basis defines a bounded hyperoperation on the index set,
+\begin{equation}\label{eq:hyperop}
+    i*j=\{k:c_{ijk}\ne0\},
+    \qquad\#(i*j)\le N,
+\end{equation}
+commutative and, in the appropriate sense, associative.  On a flat torus, in
+the complex Fourier basis, this is addition in $\Lambda^*$; on a compact flat
+manifold it is addition of hidden lattice vectors modulo a finite holonomy
+orbit (note~9).  The recurring heuristic of the project is that
+\eqref{eq:hyperop} should always be a finite quotient of an abelian group
+operation, and that the geometry follows by dualising.  Notes~6--8 realise this
+heuristic analytically rather than algebraically: instead of unfolding the
+hyperalgebra, they build the torus directly in phase space.
+
+\end{document}

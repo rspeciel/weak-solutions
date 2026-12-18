@@ -1,0 +1,418 @@
+% Created: 2026-10-15
+% Edited: 2026-11-19, 2026-12-15, 2026-12-16
+% Merged from: RESULT.md; compact_core_roadmap.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A compact-core roadmap to Polya for eccentric annuli}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{inputthm}[theorem]{Accepted input}
+\newtheorem{task}[theorem]{Task}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\nneg}{n_{-}}
+\newcommand{\nnonpos}{n_{\leq0}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Polya}{P\'olya}
+\newcommand{\Om}{\Omega}
+\numberwithin{equation}{section}
+\title{A compact-core roadmap to \Polya\ for eccentric annuli}
+\author{}
+\date{15 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\maketitle
+\par\noindent\textbf{Scope.} For one strictly interior round hole
+the \href{2026-10-18-eccentric-proof-simplification.tex}{all-rank proof}
+and \href{2026-10-19-eccentric-verification.tex}{corrected verification}
+settle the strict inequality. The reductions below concern alternative
+methods. Their unresolved estimates are local to those methods.\par
+\section{Target, conventions, and the logical status of this roadmap}
+
+By scaling and rigid motion, every eccentric circular annulus has the form
+\begin{equation}\label{eq:domain}
+ \Om_{r,d}=B(0,1)\setminus\overline{B((d,0),r)},
+ \qquad 0<r<1,\quad 0\le d<1-r.
+\end{equation}
+Write
+\[
+ A_r=\pi(1-r^2),\qquad h=1-r,\qquad g=1-r-d.
+\]
+Here $g$ is the minimum distance between the circles. The positive
+Dirichlet Laplacian is the Friedrichs operator associated with
+$\int_{\Om}|\nabla u|^2$ on $H^1_0(\Om)$. Eigenvalues are ordered with
+multiplicity, starting at $j=1$. All physical counting functions are
+\emph{inclusive}:
+\[
+ N_{r,d}(E)=\#\{j:\lambda_j(r,d)\le E\},\qquad
+ D(t)=N_{B(0,1)}(t^2).
+\]
+The desired theorem is
+\begin{equation}\label{eq:target}
+ \lambda_j(r,d)\ge\frac{4j}{1-r^2}
+ \qquad\text{for every admissible $(r,d)$ and every $j\ge1$.}
+\end{equation}
+The strategy aims at the stronger, strict inequality. Define
+\begin{equation}\label{eq:gap}
+ F_j(r,d)=(1-r^2)\lambda_j(r,d)-4j,
+ \qquad E_j(r)=\frac{4j}{1-r^2}.
+\end{equation}
+Then
+\begin{equation}\label{eq:strict-test}
+ F_j(r,d)>0\quad\Longleftrightarrow\quad
+ N_{r,d}(E_j(r))\le j-1.
+\end{equation}
+\section{What a compact parameter reduction buys}
+Suppose the strict test holds at every threshold $k=\sqrt{E_j(r)}\ge K$
+for one $K>0$ independent of $(r,d)$, as in the
+\href{2026-12-15-one-hole-phase-estimates.tex}{uniform shell argument}.
+A failing rank must have $k^2=4j/(1-r^2)<K^2$, so $j<K^2/4$.
+The \href{2026-12-15-disk-screens-and-searches.tex}{disk screen}
+covers $r\le41/200$. The
+\href{2026-12-15-thin-annulus-geometry.tex}{sector derivation}
+uses $h\le10^{-4}$ and $h^2 k\le1/3$.
+Taking that estimate as input, $h\le\min(10^{-4},1/\sqrt{3K})$
+excludes every remaining threshold. Thus the radii lie in a compact
+subinterval of $(0,1)$. For each remaining rank, continuity and
+strictness at concentric and tangent configurations give positive
+collars. The tangent limit requires the form-domain argument in the
+\href{2026-10-18-eccentric-correlations-instability-roadmap.tex}{compactification proof}.
+Neither compactness nor an unevaluated $K$ gives a numerical list.
+On a compact region with strict margins the box test below will
+succeed under refinement if the verifier converges to the true count
+at a separated threshold. A sufficient comparison need not converge
+to that count.
+
+\section{A certificate that covers a whole parameter box}
+\label{sec:boxes}
+
+Let
+\[
+ C=[r_-,r_+]\times[d_-,d_+],\qquad
+ d_c=\tfrac12(d_-+d_+),\qquad
+ \varepsilon=\tfrac12(d_+-d_-),\qquad
+ \widehat r=r_- -\varepsilon.
+\]
+Assume $\widehat r>0$, $r_+<1$, and
+$d_c+\widehat r<1$. Only the admissible part of $C$ need be covered.
+Define the anchor domain
+\[
+ \widehat\Om_C=B(0,1)\setminus
+                 \overline{B((d_c,0),\widehat r)}.
+\]
+For every $(r,d)\in C$, the triangle inequality gives
+$B((d_c,0),\widehat r)\subset B((d,0),r)$. Consequently
+\begin{equation}\label{eq:box-inclusion}
+ \Om_{r,d}\subset\widehat\Om_C,
+ \qquad\lambda_j(r,d)\ge\lambda_j(\widehat\Om_C).
+\end{equation}
+
+\begin{proposition}[Exact box test]\label{prop:box}
+For
+\begin{equation}\label{eq:box-energy}
+ E_{C,j}=\frac{4j}{1-r_+^2},
+\end{equation}
+either of the equivalent certificates
+\[
+ \lambda_j(\widehat\Om_C)>E_{C,j},\qquad
+ N_{\widehat\Om_C}(E_{C,j})\le j-1
+\]
+proves strict \Polya\ at rank $j$ throughout the admissible part of
+$C$.
+\end{proposition}
+\begin{proof}
+Since $1-r^2\ge1-r_+^2$, \eqref{eq:box-inclusion} gives
+$(1-r^2)\lambda_j(r,d)\ge(1-r_+^2)
+\lambda_j(\widehat\Om_C)>4j$.
+\end{proof}
+
+The test energy uses the smallest area in the parameter box, not the
+larger area of the anchor domain. It therefore includes the full cost
+of passing to a superset. The anchor's own \Polya\ inequality would
+not be sufficient by itself. Rectangles with a tangent anchor can have
+$d_-$ decreased, when permissible, or have the anchor hole radius
+reduced to obtain strict separation; the additional area cost is
+handled by the same test and vanishes under refinement.
+
+\paragraph{Cheap preliminary tests.}
+Test disk subtractionNext test disk subtraction at the
+anchor:
+\begin{equation}\label{eq:disk-screen}
+ D(\sqrt{E_{C,j}})-D(\widehat r\sqrt{E_{C,j}})\le j-1.
+\end{equation}
+Disk counts can be certified by Bessel-zero isolation, including
+both angular multiplicities and an omitted-order bound.  Only pairs surviving these tests need
+the more expensive methods below. Failure of any sufficient test
+does not indicate failure of \Polya.
+
+\section{Preferred spectral verifier: negative directions of a boundary operator}
+\label{sec:boundary-index}
+
+This method exploits an exact obstacle-index identity. It only needs
+enough strictly negative directions of an explicitly known operator.
+It does not need to compute the complete annulus spectrum.
+
+For a fixed strictly separated geometry write $D_0=B(0,1)$,
+$K=B((d,0),r)$, $\Gamma=\partial K$. If
+$E\notin\sigma(-\Delta^D_{D_0})$, define
+\begin{equation}\label{eq:single-layer}
+ S_E=\gamma(-\Delta^D_{D_0}-E)^{-1}\gamma^*
+ \quad\text{on }L^2(\Gamma).
+\end{equation}
+Here $\gamma$ is interior trace, $\gamma^*$ is interpreted as a
+surface distribution, and the resolvent is its variational
+extension. Equivalently, $S_E$ is the single-layer operator of the
+outer-disk Green function. It is compact self-adjoint and has finite
+strictly negative index.
+
+\begin{proposition}[Inclusive obstacle identity]\label{prop:index}
+For $E>0$ outside the outer-disk spectrum,
+\begin{equation}\label{eq:index}
+ N_{r,d}(E)+D(r\sqrt E)
+ =D(\sqrt E)-\nneg(S_E).
+\end{equation}
+The annulus and inner disk may have eigenvalues at $E$. Their counts
+are inclusive; the index $\nneg$ counts strictly negative directions.
+\end{proposition}
+\begin{proof}
+First avoid all three spectra. The disk form
+$q_E(u)=\int_{D_0}(|\nabla u|^2-E|u|^2)$ splits orthogonally into
+the zero-trace forms on $K$ and $\Om$, and the form on their common
+interface trace. The latter is the sum $T_E$ of their
+Dirichlet-to-Neumann operators, using each piece's outward normal.
+Thus $N_{D_0}^{<}(E)=N_K^{<}(E)+N_{\Om}^{<}(E)+\nneg(T_E)$.
+The Green solution with interface source $f$ has trace $S_Ef$ and
+total outward interface flux $f$, so $T_ES_E=I$ on the trace spaces.
+Their negative indices agree, proving the nonresonant identity.
+
+Between outer-disk poles, $S_E$ is norm-continuous and
+\[
+ \ip{S'_Ef}{f}
+ =\norm{(-\Delta^D_{D_0}-E)^{-1}\gamma^*f}_{L^2(D_0)}^2\ge0.
+\]
+Also $\ip{S_Ef}{f}=q_E(v)$ for the Green solution $v$; this maps a
+negative boundary subspace injectively into a negative disk-form
+subspace, proving finiteness of its index. Monotonicity prevents new
+negative directions to the right, and continuity preserves the
+existing finite negative subspace for a sufficiently small increment.
+Thus $\nneg(S_E)$ is constant immediately to the right of $E$.
+Taking nonresonant energies decreasing to $E$ makes all physical
+counts inclusive and gives \eqref{eq:index}.
+\end{proof}
+
+\subsection{Explicit matrix and a finite certificate}
+
+Put $k=\sqrt E$. In the normalized arclength basis
+$e^{in\theta}/\sqrt{2\pi r}$ on $\Gamma$,
+\begin{equation}\label{eq:green-matrix}
+\begin{split}
+ (S_E)_{n\ell}=\frac{\pi r}{2}\biggl[&
+ -J_n(kr)Y_n(kr)\delta_{n\ell}\\
+ &+J_n(kr)J_\ell(kr)
+ \sum_{m\in\Z}\frac{Y_m(k)}{J_m(k)}
+                 J_{m-n}(kd)J_{m-\ell}(kd)\biggr].
+\end{split}
+\end{equation}
+For clarity, this comes from the real disk Green kernel
+\[
+ G_E(z,y)=-\tfrac14Y_0(k|z-y|)
+ +\tfrac14\sum_{m\in\Z}\frac{Y_m(k)}{J_m(k)}
+                  g_m(z)\overline{g_m(y)},
+ \quad g_m(z)=J_m(k|z|)e^{im\arg z},
+\]
+and the addition formula
+$g_m(d+re^{i\theta})=\sum_nJ_{m-n}(kd)J_n(kr)e^{in\theta}$.
+There is no division by an inner Bessel factor $J_n(kr)$; inner-disk
+resonances therefore create no artificial pole. At $d=0$ the matrix
+is diagonal. In this concentric case, as $E\to0$, its diagonal tends to $-r\log r$ for
+$n=0$ and $r(1-r^{2|n|})/(2|n|)$ for $n\ne0$, providing sign and
+normalization checks.
+
+Compress to $|n|\le M_b$, and choose a full-column-rank matrix $Z$
+whose columns specify $p$ boundary trial functions. If outward-rounded
+arithmetic proves
+\begin{equation}\label{eq:negative-cert}
+ -Z^*S_E^{(M_b)}Z\succeq\eta I_p\qquad\text{for some }\eta>0,
+\end{equation}
+then $\nneg(S_E)\ge p$. Consequently
+\begin{equation}\label{eq:index-upper}
+ N_{r,d}(E)\le D(\sqrt E)-D(r\sqrt E)-p.
+\end{equation}
+For the anchor and energy in \eqref{eq:box-energy}, it is enough to
+certify
+\begin{equation}\label{eq:p-needed}
+ p\ge\max\{0,D(\sqrt E)-D(\widehat r\sqrt E)-j+1\}.
+\end{equation}
+Exact disk counts may be replaced by a rigorous outer upper count
+and inner lower count.
+
+There are two different tails here. Omitted boundary trial modes need
+no sign estimate: adding them can only increase the true negative
+index. But each entry of the finite matrix contains an infinite
+translation series in $m$, and that series \emph{must} be rigorously
+enclosed. For fixed $n,\ell$ and $d<1$ its large-order tail has a
+geometric factor with polynomial corrections. Derive explicit
+Bessel bounds for this tail, or use validated quadrature of the
+regular correction after explicitly separating the logarithmic
+free-space kernel. An unbounded truncation error is not a
+certificate. Near a disk pole, choose a slightly larger certified
+nonpole energy $E'>E_{C,j}$; proving $N(E')\le j-1$ still suffices.
+
+\paragraph{Implementation order.}
+Validate the diagonal concentric case and the zero-energy limits;
+then validate matrix-entry tails on a genuinely eccentric example;
+then certify a negative trial space with a visible margin; finally
+propagate it to a whole box using Proposition~\ref{prop:box}.
+Numerical eigenvectors may suggest $Z$, but the final positivity
+test for $-Z^*S_E^{(M_b)}Z$ must be rigorous. On a compact separated
+family, finite boundary trial spaces approximate every strictly
+negative subspace, so this is a convergent method for any fixed
+strictly successful rank test away from outer poles.
+
+\section{Independent fallback: a conformal-cylinder Schur bound}
+\label{sec:cylinder}
+
+This alternative has an elementary, explicit bound for omitted
+spectral modes. It can check selected certificates independently or
+handle cells where the boundary representation is inconvenient.
+
+For a strictly separated geometry set
+\begin{align*}
+ \Delta&=\sqrt{(1-(d+r)^2)(1-(d-r)^2)},\\
+ q&=\frac{2d}{1+d^2-r^2+\Delta},\qquad
+ \alpha=\frac{2r}{1-d^2+r^2+\Delta},\qquad \ell=-\log\alpha.
+\end{align*}
+Then $0\le q<1$, $0<\alpha<1$, and
+$z\mapsto(z+q)/(1+qz)$ maps $\alpha<|z|<1$ onto $\Om_{r,d}$.
+Putting $z=e^{x+i\theta}$ gives the weighted-cylinder eigenproblem
+\[
+ H_0u=Ewu,\qquad H_0=-\partial_x^2-\partial_\theta^2,
+ \quad -\ell<x<0,
+\]
+with Dirichlet conditions at both ends and periodic $\theta$, where
+\begin{equation}\label{eq:weight}
+ w(x,\theta)=\frac{(1-q^2)^2e^{2x}}
+                  {|1+qe^{x+i\theta}|^4},\qquad
+ \int_{-\ell}^0\int_0^{2\pi}w\dd\theta\dd x=\pi(1-r^2).
+\end{equation}
+The Dirichlet energy is unchanged by the conformal map. Therefore
+\begin{equation}\label{eq:cylinder-inertia}
+ N_{r,d}(E)=\nnonpos(H_0-Ew).
+\end{equation}
+Useful exact bounds are
+\[
+ w_{\max}=\left(\frac{1+q}{1-q}\right)^2,
+ \qquad w_{\min}=\frac{(1-q^2)^2\alpha^2}{(1+q\alpha)^4}.
+\]
+
+Use the orthonormal basis
+\[
+ \phi_{n,m}=\frac1{\sqrt{\pi\ell}}
+       \sin\left(\frac{n\pi(x+\ell)}\ell\right)e^{im\theta},
+ \quad n\ge1,\ m\in\Z,
+ \qquad \mu_{n,m}=(n\pi/\ell)^2+m^2.
+\]
+Let $P$ retain $1\le n\le N$, $|m|\le M_c$, and $Q=I-P$. Set
+\begin{equation}\label{eq:tailgap}
+ \Lambda_Q=\min\left\{\left(\frac{(N+1)\pi}{\ell}\right)^2,
+           \left(\frac\pi\ell\right)^2+(M_c+1)^2\right\},
+ \qquad\gamma=\Lambda_Q-Ew_{\max}.
+\end{equation}
+Choose cutoffs with a certified $\gamma>0$, and let $W_P=PwP$.
+Then
+\begin{equation}\label{eq:scalar-Schur}
+ B_0=PH_0P-EW_P-
+       \frac{E^2(w_{\max}-w_{\min})^2}{4\gamma}I
+ \quad\Longrightarrow\quad
+ N_{r,d}(E)\le\nnonpos(B_0).
+\end{equation}
+Indeed $Q(H_0-Ew)Q\ge\gamma Q$, so its Schur complement is
+\[
+ S=PH_0P-EW_P-E^2PwQ\bigl(Q(H_0-Ew)Q\bigr)^{-1}QwP\ge B_0.
+\]
+The scalar penalty follows from
+$PwQ=P(w-c_0)Q$, $c_0=(w_{\max}+w_{\min})/2$.
+A sharper matrix penalty is
+$E^2\gamma^{-1}(Pw^2P-W_P^2)$.
+
+For a rank-$j$ test, enclose a Hermitian matrix $B_{\mathrm{low}}$
+with $B_{\mathrm{low}}\le B_0$ and certify at least
+$\dim P-j+1$ strictly positive eigenvalues. This proves
+$N(E)\le j-1$. A midpoint matrix minus a certified operator-norm
+error times the identity is one way to obtain the form lower bound.
+Both angular parity sectors and all mass couplings must be retained.
+
+The entries of $W_P$ reduce to one-dimensional integrals using
+\[
+ w(x,\theta)=\sum_{s\in\Z}w_s(x)e^{is\theta},\qquad
+ w_s(x)=(1-q^2)^2e^{2x}(-qe^x)^{|s|}
+ \frac{(|s|+1)+(1-|s|)q^2e^{2x}}{(1-q^2e^{2x})^3}.
+\]
+Validated quadrature, a positive tail gap, and verified finite-matrix
+inertia produce a complete certificate. If a rank-$j$ test is strictly
+successful, the $j$th eigenvalue of $H_0-Ew$ is positive. By min--max,
+the $j$th eigenvalue of every compression of dimension at least $j$
+is bounded below by that number. The scalar penalty tends to zero
+as both cutoffs grow, so strict successful tests are eventually
+detected. The uncorrected Galerkin matrix gives a lower count, hence
+cannot establish the required upper count.
+
+\begin{thebibliography}{9}
+\bibitem{FLPSannuli}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. \textbf{113} (2026), no.~2, e70425.
+\href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425};
+\href{https://arxiv.org/html/2505.21737v2}{arXiv:2505.21737v2}.
+Theorem~1.1 supplies the concentric boundary theorem; Section~8
+provides a precedent for rigorous finite parameter coverage.
+
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar Domains},
+preprint (2026),
+\href{https://arxiv.org/html/2610.13139v1}{arXiv:2610.13139v1}.
+Theorem~1.2 supplies strict \Polya\ for the tangent crescents, including
+their nonsmooth contact points.
+
+\bibitem{CdV}
+Y.~Colin de Verdi\`ere,
+\emph{On the remainder in the Weyl formula for the Euclidean disk},
+\href{https://arxiv.org/abs/1104.2233v2}{arXiv:1104.2233v2} (2011).
+The two-term disk counting formula has remainder $O(t^{2/3})$ in
+frequency $t$; an explicit constant is an additional task here.
+
+\bibitem{FLPSphase}
+N.~Filonov, M.~Levitin, I.~Polterovich, and D.~A.~Sher,
+\emph{Uniform enclosures for the phase and zeros of Bessel functions
+and their derivatives},
+SIAM J. Math. Anal. \textbf{56} (2024), 7644--7682.
+\href{https://doi.org/10.1137/24M1642032}{doi:10.1137/24M1642032};
+\href{https://arxiv.org/html/2402.06956v2}{arXiv:2402.06956v2}.
+Theorem~1.4, (1.9)--(1.11), gives the explicit phase enclosure used
+in the original phase comparison.
+\end{thebibliography}
+
+\end{document}

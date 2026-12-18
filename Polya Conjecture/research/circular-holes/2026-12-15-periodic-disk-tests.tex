@@ -1,0 +1,2249 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15
+% Merged from: 2026-11-19-bandlimited-periodic-packing.tex, 2026-11-20-subwavelength-packing-profile.tex, 2026-11-20-round-hole-radius-classes.tex, 2026-11-20-six-radii-at-one-energy.tex, 2026-11-19-universal-periodic-masks.tex, 2026-11-19-weyl-moduli.tex, 2026-11-20-perimeter-from-hole-generations.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{partAtheorem}{Theorem}
+\newtheorem{partAlemma}[partAtheorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{partBtheorem}{Theorem}
+\newtheorem{partBlemma}{Lemma}
+\newtheorem{partBcorollary}{Corollary}
+\theoremstyle{plain}
+\newtheorem{partCtheorem}{Theorem}
+\newtheorem{partCcorollary}[partCtheorem]{Corollary}
+\theoremstyle{plain}
+\newtheorem{partDtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partEtheorem}{Theorem}
+\newtheorem{partElemma}[partEtheorem]{Lemma}
+\newtheorem{partEproposition}[partEtheorem]{Proposition}
+\theoremstyle{plain}
+\newtheorem{partFtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partGtheorem}{Theorem}
+\begin{document}
+\section*{Periodic arrays, radius classes and universal tests}
+Use the packing and radius restrictions to test witnesses. A margin controlled by the inverse gap in wavelengths need not be small on a degenerating array. Compare the separate December drafts for large separation and fine perforations.
+
+\textbf{Reading guide.} Each part uses its own notation and numbering. Checks refer to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{A periodic counting bound from bandwidth and disk packing}
+\item \hyperlink{part-2}{The packing density of small round holes and the sharp counting profile}
+\item \hyperlink{part-3}{Round-hole radius classes and the spectral cost of filling them}
+\item \hyperlink{part-4}{An explicit energy and six prescribed radii at the $99$-percent threshold}
+\item \hyperlink{part-5}{One periodic array of round Dirichlet obstacles tests planar P\'olya}
+\item \hyperlink{part-6}{A computable drum and the two one-sided moduli of Weyl's law}
+\item \hyperlink{part-7}{Round holes at separated scales and the perimeter available at each generation}
+\end{enumerate}
+
+% ==== Part 1: 2026-11-19-bandlimited-periodic-packing.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\N}{\mathcal N}
+\newcommand{\dd}{\,\mathrm d}
+\hypertarget{part-1}{}
+\section*{1\quad A periodic counting bound from bandwidth and disk packing}
+{\small\textit{2026-11-19}}\par
+
+Let a planar lattice have cell area $V$. Remove the periodic translates
+of $m\ge1$ closed disks of radii $r_i>0$, one representative per
+orbit. Assume that the gap between every two distinct disks in the
+whole plane is at least $d>0$, including translates of the same
+representative. Write $A=V-\pi\sum_i r_i^2$ and let $\N(E)$ denote
+the Dirichlet eigenvalue count through $E$ per cell, averaged over
+normalized Bloch twists. For the unit disk define the exterior
+phase surplus $\Delta(u)=\xi_{\overline B_1}(u)-u/4$, and put
+\[
+ H(k)=\frac{Ak^2}{4\pi}-\sum_i\Delta(r_i^2k^2),\qquad k\ge0 .
+\]
+Fourier bandwidth uses the phase $e^{-isk}$. An admissible
+majorant at $K>0$ is a real even function $\phi$ with Fourier
+support compactly contained in $(-2d,2d)$ which majorizes
+$\chi_K=\mathbf1_{[-K,K]}$, including the endpoints. We treat
+Schwartz majorants and smooth majorants whose derivatives of every
+order, including order zero, are $O_{\phi,j}((1+|k|)^{-4})$.
+
+\begin{partAtheorem}\label{p1-main}
+There is an absolute constant $C$ for which
+\begin{equation}
+ \N(K^2)\le H(K)+A\left(\frac{K}{4d}
+               +C\frac{\log(2+Kd)}{d^2}\right).                 \label{p1-upper}
+\end{equation}
+If $\N(K^2)>(1+\epsilon)AK^2/(4\pi)$ and $0<\epsilon\le1$,
+then $Kd\le C'/\epsilon$. The same necessary condition holds on
+a finite rectangular array of complete cells with Dirichlet outside.
+
+Conversely, fix $M<\infty$. For every admissible majorant with
+$\|\phi\|_\infty\le M$, uniformly over all the above geometries as
+$Kd\to\infty$,
+\begin{equation}
+ \int_{[0,\infty)}\phi(k)\,\dd\N(k^2)
+ \ge \frac{AK^2}{4\pi}+
+ \left(\frac14-\frac1{2\pi}-o_M(1)\right)\frac{AK}{d}.
+                                                               \label{p1-obstruction}
+\end{equation}
+Thus the upper bound on the sharp count obtained by integrating
+such a majorant cannot reach the sharp material-area term at
+large $Kd$. This statement concerns the proposed upper bound.
+More generally, if an admissible majorant yields an upper bound
+at most $AK^2/(4\pi)$, then for sufficiently large $Kd$ it must
+satisfy $\sup_{0\le k\le L_0/d}\phi(k)\ge c Kd$ for absolute
+constants $L_0,c>0$.
+\end{partAtheorem}
+
+\section{Periodic short-time interactions and trace tests}
+Let $\ell(E)=VE/(4\pi)-\N(E)$, a nonnegative loss by free filling
+and unfolding the free twisted plane waves. With $R$ the range of
+a unit-time planar bridge for $\Delta$ and $\pi_\Lambda$ projection
+to the torus, the Laplace transform of $\ell(E)\dd E$ is
+\[
+ \frac{1}{4\pi t^2}
+ \mathbb E\left|\pi_\Lambda\left(\bigcup_i(B_i-\sqrt t R)\right)\right|.
+\]
+Indeed the transform of a count is its heat trace divided by $t$.
+Twist integration cancels nonzero windings, leaving the ordinary
+plane bridge hitting the periodic obstacle. For each singleton
+$\xi_{B_i}(E)\dd E$ the corresponding formula uses the plane
+sausage area. These formulas and the Gaussian support lemma used
+below are given in the
+\href{2026-12-15-obstacle-interactions.tex}{Part~2, shortest-tour note}.
+
+The sum of the singleton areas can differ from the projected union
+only if $\operatorname{diam}(\sqrt t R)\ge d$. This covers both
+overlap of different singleton sausages and wraparound of a single
+one. For fixed $d$,
+\[
+ \limsup_{t\downarrow0}4t\log
+ \mathbb P\{\operatorname{diam}(\sqrt t R)\ge d\}\le-4d^2 .
+\]
+Indeed fix $\eta>0$ and sample on a regular mesh of $J$ intervals.
+Outside an exceptional event of probability
+$CJ\exp(-cJ\eta^2/t)$, each point of the scaled bridge is
+within $\eta$ of the preceding mesh point. This follows by writing
+the bridge as $\sqrt{2t}(W(s)-sW(1))$ and using Gaussian increment
+and maximum bounds. For two fixed mesh points whose parameters
+differ by $v$, the displacement is a centered planar Gaussian with
+coordinate variance $2tv(1-v)\le t/2$. Its radial tail at
+$d-2\eta>0$ is at most $\exp(-(d-2\eta)^2/t)$. Sum over the
+finite mesh pairs, choose $J$ sufficiently large, and then let
+$\eta\downarrow0$. The sum of sausage areas is bounded by
+$\pi\sum_i(r_i+\sqrt t\sup|R|)^2$, with bounded moments of every
+finite order for $0<t\le1$. H\"older with arbitrarily large exponent
+preserves the preceding upper exponential rate for the difference
+of the two heat transforms, including the factor $t^{-2}$.
+
+The even cosine transform in $\sqrt E$ of
+$(\sum_i\xi_{B_i}(E)-\ell(E))\dd E$ thus vanishes for $|s|<2d$.
+Indeed all these measures have polynomial growth, and the
+Gaussian moment argument in the shortest-tour note maps
+$s\mapsto e^{-s^2}$: the upper exponential bound puts the transformed
+distribution's support in $[0,e^{-4d^2}]$. Evenness and the
+separate treatment there of delta derivatives at $s=0$ give the
+claimed gap. No lower rate for the periodic interaction is required.
+
+For even Schwartz $\phi$ of bandwidth strictly less than $2d$,
+the function $-\phi'(k)/(2k)$ is even Schwartz with the same
+bandwidth. In fact $\phi'(0)=0$ and
+$\phi'(k)/k=\int_0^1\phi''(vk)\dd v$, which preserves the Fourier
+support interval. Applying the gap to this test and integrating
+by parts yields the exact Stieltjes identity
+\begin{equation}
+ \int_{[0,\infty)}\phi(k)\,\dd\N(k^2)=
+                  \int_0^\infty\phi(k)\,\dd H(k).              \label{p1-trace}
+\end{equation}
+Here $H(0)=0$ and the positive-area obstacles exclude a zero
+eigenvalue by Neumann Poincar\'e after zero extension in the cell
+(or extend the counts by zero to the left). Disk scaling was used
+to identify $H$. For the stated polynomial-decay tests apply the
+Schwartz identity to $\phi(k)\psi(\delta k)$, with $\psi$ even
+Schwartz of compact Fourier support and $\psi(0)=1$. Small $\delta$
+preserves the strict bandwidth. Free filling and the disk growth
+bounds below give quadratic growth in $k$ for the total variations
+on either side of \eqref{p1-trace}. Dominated convergence gives
+\eqref{p1-trace} for $\phi$ itself.
+
+\section{The single-disk input}
+The \href{../all-domains/2026-09-11-proof-synthesis.tex}{disk
+phase calculation, equation on strict energy concavity}, proves
+$\Delta(0)=0$, $\Delta'(u)>0$ and $\Delta''(u)<0$ for $u>0$.
+This uses the disk angular Wronskian, Nicholson's representation
+and its leading Weyl slope, with scattering normalization as in
+\href{https://doi.org/10.1137/23M1547147}{Galkowski, Marchand,
+Wang and Zworski, Sections 1.1 and 3.1}.
+
+We include a derivation of the coefficient
+\begin{equation}
+ \Delta(x^2)=x/2+o(x)\quad(x\to\infty).                        \label{p1-disk}
+\end{equation}
+For a fixed compact bridge range $R$, let $h_R(\theta)$ be its
+support function. For small $s$, the disks $B_1+sa$, $a\in R$,
+all contain the origin. The radial function of their union is the
+maximum over $a$ of
+$s\,a\cdot\theta+\sqrt{1-s^2|a-(a\cdot\theta)\theta|^2}$,
+where $\theta$ is a unit vector. Thus
+$(|B_1+sR|-\pi)/s\to\int_{S^1}h_R(\theta)\dd\theta$.
+The quotient is bounded for $s\le1$ by
+$\pi(2\sup|R|+(\sup|R|)^2)$, allowing expectation.
+Reflection of the one-dimensional generator-$\Delta$ bridge gives
+$\mathbb P(h_R(\theta)>z)=e^{-z^2}$ for $z>0$ and hence
+$\mathbb E h_R(\theta)=\sqrt\pi/2$. The area-subtracted disk
+transform $F(t)=\int e^{-tE}\Delta(E)\dd E$ therefore satisfies
+$F(t)\sim\sqrt\pi/(4t^{3/2})$ at zero, by taking $s=\sqrt t$.
+The positive measures $q^{-1}\Delta(q^2u)\dd u$ have transforms
+$q^{-3}F(t/q^2)\to\sqrt\pi/(4t^{3/2})$. Local compactness,
+the tail bound at $t/2$, and Laplace uniqueness give vague
+convergence to $\tfrac12\sqrt u\,\dd u$. Monotonicity of $\Delta$
+squeezes the scaled value at $u=1$ between interval averages
+on either side and gives \eqref{p1-disk}.
+
+\section{A majorant with controlled first moment}
+For every $K>0$ and $T=2d$ there is an admissible majorant with
+$\|\phi\|_\infty\le C$ and
+\begin{equation}
+ \int_0^\infty k(\phi-\chi_K)(k)\dd k
+ \le \pi K/T+C T^{-2}\log(2+KT).                              \label{p1-approx}
+\end{equation}
+Here is a direct verification using Beurling's sign majorant. Put
+$\operatorname{sinc}x=\sin(x)/x$ with value one at zero, and
+\[
+ B(z)=\left(\frac{\sin\pi z}{\pi}\right)^2
+ \left[\sum_{n\ge0}\frac1{(z-n)^2}
+       -\sum_{n<0}\frac1{(z-n)^2}+\frac2z\right] .
+\]
+Its removable singularities are filled in; $B(0)=1$. This is
+entire of type $2\pi$: the bracket is uniformly bounded away
+from fixed-radius disks about the integers, and the maximum
+principle covers these disks after cancellation. By the partial
+fraction identity for $\csc^2(\pi x)$, for $x>0$,
+\[
+ B(x)-1=2(\sin(\pi x)/\pi)^2
+ \left[\frac1x-\sum_{n\ge1}(x+n)^{-2}\right].
+\]
+Integral comparison bounds the bracket between zero and $x^{-2}$.
+Also $B(x)+B(-x)=2\operatorname{sinc}^2(\pi x)$. Therefore
+$0\le B(x)-\operatorname{sgn}(x)\le2\operatorname{sinc}^2(\pi x)$
+off zero, and the two half-line integrals of the excess sum to
+$\int_{\mathbb R}\operatorname{sinc}^2(\pi x)\dd x=1$.
+
+Assume $KT\ge8$ and put $\eta=T/(KT)^2$, $T_0=T-8\eta$ and
+$\delta=T_0/(2\pi)$. The bounded, even, entire majorant
+\[
+ \phi_0(k)=\tfrac12\big[B(\delta(k+K))+B(\delta(K-k))\big]
+\]
+has type $T_0$ and also majorizes the \emph{inclusive} indicator
+at $\pm K$ by $B(0)=1$. Its half-line excess has integral
+$1/(2\delta)=\pi/T_0$ and is bounded by
+$C\sum_\pm(1+T|k\pm K|)^{-2}$. To make its first moment finite put
+\[
+ b(k)=\operatorname{sinc}^4(\eta k)/
+                     \operatorname{sinc}^4(\eta K),\qquad
+ \phi(k)=b(k)\phi_0(k).
+\]
+We have $b\ge1$ on $[-K,K]$ and $0\le b\le1+C(\eta K)^2$ everywhere.
+The product has Fourier support in $[-T_0-4\eta,T_0+4\eta]$ by
+the Paley--Wiener theorem. The bounded entire-type factor $\phi_0$
+has bounded derivatives on the real line by the displayed complex
+bounds and Cauchy's formula. The sinc factor and all its derivatives
+are $O_{\eta,j}((1+|k|)^{-4})$. Thus $\phi$ is admissible.
+
+Decompose $\phi-\chi_K=b(\phi_0-\chi_K)+(b-1)\chi_K$.
+The last term costs $O(\eta^2K^4)=O(T^{-2})$ in its first moment.
+For the first term use $k\le K+(k-K)_+$ on the half-line. Its
+constant-weight part costs at most
+$K(1+C(\eta K)^2)\pi/T_0\le\pi K/T+C/T^2$. For $u=k-K\ge0$
+the remaining integral is bounded by a constant times
+\[
+ \int_0^\infty u(1+Tu)^{-2}\min(1,(\eta u)^{-4})\dd u
+ \le C T^{-2}\big(1+\log(1+T/\eta)\big).
+\]
+Splitting at $1/\eta$ proves this estimate and \eqref{p1-approx}.
+For $KT<8$, take
+$\phi(k)=\operatorname{sinc}^4(Tk/64)/
+             \operatorname{sinc}^4(TK/64)$
+with weighted cost $O(T^{-2})$.
+
+By strict disk monotonicity,
+$\dd H(k)=Ak\,\dd k/(2\pi)-\sum_i\dd\Delta(r_i^2k^2)
+\le Ak\,\dd k/(2\pi)$. Positivity of the ordinary counting measure,
+\eqref{p1-trace} and \eqref{p1-approx} give
+\[
+ \N(K^2)\le\int\phi(k)\dd\N(k^2)
+       =H(K)+\int_0^\infty(\phi-\chi_K)\dd H
+       \le H(K)+A\big(K/(4d)+C d^{-2}\log(2+Kd)\big).
+\]
+This proves \eqref{p1-upper} and the asserted tolerance condition,
+absorbing absolute factors and treating $Kd\le1$ directly.
+For a rectangular array of $n_1$ by $n_2$ whole cells, imposing
+Dirichlet on its perimeter gives a subspace of each supercell twist
+form space. Finite Fourier decomposition of the cell translations
+and twist averaging give the supercell mean count $n_1n_2\N(E)$,
+and its material area is $n_1n_2 A$. This gives the same conclusion
+for the ordinary Dirichlet count on that array.
+
+\section{The lower price of a one-sided test}
+For every admissible $\phi$ of bandwidth at most $T$ and $KT\ge1$,
+\begin{equation}
+ \int_0^\infty k(\phi-\chi_K)(k)\dd k
+                         \ge \pi K/T-C/T^2.                     \label{p1-price}
+\end{equation}
+Let $x_0>0$ maximize $\sin^2 x/x$ on $x>0$. Thus
+$w(k)=K\sin^2(x_0k/K)/\sin^2 x_0$ is even and nonnegative,
+$w(k)\le |k|$, $w(\pm K)=K$, and $\|w''\|_\infty\le C/K$.
+Choose $J=\lceil(KT+2x_0)/\pi\rceil+1$ and $h=2K/J$.
+The product $w\phi$ has bandwidth at most $T+2x_0/K<2\pi/h$.
+Poisson summation on the grid $-K+h\mathbb Z$ gives
+\[
+ \int_{\mathbb R}w\phi=h\sum_{j\in\mathbb Z}
+                  (w\phi)(-K+jh)\ \ge h\sum_{j=0}^J w(-K+jh).
+\]
+The smoothness and decay in the definition guarantee convergence
+of the sums. The trapezoidal rule shows that the last sum, including
+its factor $h$, equals $\int_{-K}^K w+hK+O(h^2)$, using the bound
+on $w''$. Subtract $\int w\chi_K$, divide by two and use
+$hK/2\ge\pi K/T-C/T^2$ to prove \eqref{p1-price}.
+
+It remains to compare the actual signed slope $\dd H$ with this
+price, uniformly in geometry. Inflating each disk by $d/2$ preserves
+disjoint interiors including all lattice translates, so
+\begin{equation}
+ A\ge \pi d\sum_i r_i+\pi m d^2/4.                              \label{p1-packing}
+\end{equation}
+For every $\eta>0$, \eqref{p1-disk} gives
+$\Delta(x^2)\le(1/2+\eta)x+C_\eta$ at all $x\ge0$. Hence
+\begin{equation}
+ \sum_i\Delta(r_i^2K^2)\le
+             (1/(2\pi)+o(1))AK/d\qquad(Kd\to\infty),             \label{p1-margin}
+\end{equation}
+uniformly by \eqref{p1-packing}, first fixing and then sending $\eta$
+to zero. Concavity also gives
+$2kr_i^2\Delta'(r_i^2 k^2)\le2\Delta(r_i^2k^2)/k
+\le C(r_i+1/k)$ for $k>0$. Consequently for $L\ge1$
+\[
+ H'(k)\ge (1-C/L)\frac{Ak}{2\pi}\quad(k\ge L/d),\qquad
+ \int_0^{L/d}|\dd H|\le C A(L^2+L+1)/d^2.
+\]
+The low-frequency bound follows by integrating the smooth free
+term and summing the increasing disk surpluses at $L/d$.
+For $0\le\phi\le M$, the contribution of this low interval to
+$\int(\phi-\chi_K)\dd H$ is at least $-C_M A(L^2+L+1)/d^2$.
+Its contribution to the nonnegative integral in \eqref{p1-price} is
+at most $M L^2/(2d^2)$. Using \eqref{p1-price} with $T=2d$ on the
+remaining interval and choosing $L=(Kd)^{1/4}$ gives
+\[
+ \int_0^\infty(\phi-\chi_K)\dd H
+                 \ge (1/4-o_M(1))AK/d .
+\]
+Finally \eqref{p1-trace} and \eqref{p1-margin} give \eqref{p1-obstruction}.
+For the last assertion of the theorem, take $L_0$ fixed so large
+that $(1-C/L_0)/4>1/(2\pi)$ in the high-frequency slope bound.
+In the estimates on $[0,L_0/d]$ only
+$M_{\rm low}=\sup_{0\le k\le L_0/d}\phi(k)$ is used.
+The preceding argument now gives a positive constant times $AK/d$
+above the target, less $C_{L_0}(1+M_{\rm low})A/d^2$, using
+\eqref{p1-margin} for all sufficiently large $Kd$. This proves
+the necessary size of a low-frequency peak even without any
+high-frequency amplitude restriction.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} The periodic and finite-array estimates, the weighted uncertainty bound and the uniform majorant obstruction are proved.
+\par\textbf{Limit.} At large
+$Kd$ every uniformly bounded one-sided majorant pays at least
+$(1/4-o(1))AK/d$, whereas the combined singleton margin is at most
+$(1/(2\pi)+o(1))AK/d$.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-11-20-subwavelength-packing-profile.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\hypertarget{part-2}{}
+\section*{2\quad The packing density of small round holes and the sharp counting profile}
+{\small\textit{2026-11-20}}\par
+
+Let $Q=(0,1)^2$ and $N_U(E)=\#\{j:\lambda_j^D(U)\le E\}$.
+Write
+\[
+ f(a)=\sup_{U\subset Q\ {\rm open},\,|U|=a,\,e>0}
+               4\pi N_U(e)/e,\qquad \Phi(a)=f(a)-a .
+\]
+The \href{../all-domains/2026-12-15-area-profiles.tex}
+{Part~1, area profile theorem} gives $f(0)=0$, $f(1)=1$, concavity,
+monotonicity and Lipschitz constant at most two. P\'olya on all
+bounded open planar sets is equivalent to $f(a)=a$ at any one
+$0<a<1$. Its unrestricted counting ratio is $\Gamma=f'(0+)$.
+In the following spectral limits all hole closures are disjoint
+and lie in the interior of the square.
+
+\begin{partBtheorem}\label{p2-all}
+Let $d_m$ be the supremum of the densities of square-periodic
+plane packings by disks of at most $m$ distinct radii.
+For every $m\ge1$, $0<H<d_m$, $E_n\to\infty$ and any positive
+upper radius bounds $r_n$ satisfying $r_n\sqrt{E_n}\to0$,
+\[
+ \lim_{n\to\infty}\ \sup_K\frac{4\pi N_{Q\setminus K}(E_n)}{E_n}
+                   = f(1-H/d_m).
+\]
+Here $K$ has area exactly $H$, at most $m$ radii, all at most $r_n$,
+and has no placement or separation restriction beyond disjointness.
+One has $d_1=d=\pi/\sqrt{12}$ and $1-(1-d)^m\le d_m<1$.
+\end{partBtheorem}
+
+\begin{partBtheorem}\label{p2-scales}
+Fix $m$ and $0<H<D_m:=1-(1-d)^m$. Set $E_n=n^2$ and prescribe
+the $m$ radii and their possible centers in advance by
+\[
+  \pi r_{i,n}^2=Hn^{-2(i+1)},\qquad
+  \mathcal L_{i,n}=2(1+1/n)r_{i,n}
+      \big(\mathbb Z(1,0)+\mathbb Z(1/2,\sqrt3/2)\big),
+                   \quad 1\le i\le m .
+\]
+Over subsets of these sites with their indicated radii and exact
+total area $H$, the same limit equals $f(1-H/D_m)$.
+In particular every optimization at a fixed $n$ is over a finite
+collection. The geometric coefficient $D_m$ is exact for this
+hierarchy. Theorem~\ref{p2-all} allows adjacent sizes of comparable
+magnitude and makes no claim that $d_m=D_m$ in that setting.
+\end{partBtheorem}
+
+\section*{Local disk density}
+Two facts about packing are used in the spectral proof. First, if
+the largest radius is $r$, the area of the holes intersected with
+any square of side $s$ is at most $d_m(s+4r)^2$. Keep all disks
+meeting the square and repeat them in a square period slightly
+larger than $s+4r$, then decrease its side to $s+4r$ in the
+bound. Second, for $m$ levels with maximum radius tending to zero
+and each adjacent ratio $r_{i+1}/r_i\to0$, the local upper density
+on every fixed square is at most $D_m+o(1)$.
+
+For the latter fact, the hexagonal density bounds any one level.
+For level $i>1$ cover a fixed square of side $s$ by grid squares
+of side $l=(r_{i-1}r_i)^{1/2}$. The squares meeting an earlier
+circle boundary occupy area $o(1)$: the $O(l)$ collar of a disk of
+radius $r\ge r_{i-1}$ costs $O(rl+l^2)$ and the sum of the disk
+areas in a fixed enlargement is bounded. Squares meeting the outer
+boundary also cost $o(1)$. On the other available squares level $i$
+occupies at most $d(1+4r_i/l)^2$ of their area. Thus each level
+leaves at least $1-d$ of the previously free area, up to $o(1)$.
+The estimates are uniform in the position of the fixed square and
+the placements. Repetition of the lower construction below in a
+square period gives $d_m\ge D_m$.
+
+For completeness, in a periodic packing of congruent disks, the
+bounded Voronoi polygons about the centers contain the disks.
+A $k$-gon containing the radius-$r$ disk about its site has area
+at least $r^2 k\tan(\pi/k)$: move the sides inward to tangency
+(discard redundant sides) and use Jensen's inequality on the
+angles between successive outward normals. The function
+$x\tan(\pi/x)$ is decreasing and convex for $x\ge3$ by
+differentiation. The mean side count is at most six by Euler's
+formula on a period torus and vertex degree at least three.
+Thus the mean cell area is at least $2\sqrt3 r^2$. Large finite
+patches of a triangular lattice in a square period approach this
+density even if a positive separation is required.
+
+Here is also a compactness proof that $d_m<1$. A family of radii in
+$[b,1]$ with $b>0$ has a uniform density gap. In a square of side
+four the number of intersecting disks is uniformly bounded; after
+allowing tangencies their possible configurations are compact.
+None covers the square: deleting the finitely many disk contact
+points from its interior leaves a connected set, whereas distinct
+closed disks would partition that set into disjoint relatively
+closed sets, and a single disk cannot contain it. Hence the maximum
+covered area is strictly below sixteen. Average translates to get
+the same density gap for a periodic packing. Induct now on $m$.
+In a sequence allegedly approaching one normalize the largest
+radius to one and take limits of all radii. If some tend to zero,
+the large-radius group has a uniform gap, while the small-radius
+group has density bound at most $d_{m-1}$. Tile on a scale tending
+to zero but much larger than the largest small radius, apply the
+periodization bound on tiles outside the large disks and charge
+boundary tiles to their collars as above. This bounds the joint
+mean density by $a+d_{m-1}(1-a)+o(1)$, where $a$ is the large-disk
+fraction, uniformly bounded below one. Square averages can be
+taken over arbitrarily many periods for each packing. This proves
+the strict gap.
+
+\section*{Compactness at the wavelength scale}
+We give a common proof for both theorems. Measure distances in
+units $1/\sqrt{E_n}$, so the big square has side $\sqrt{E_n}$ and
+the cutoff is one. On any fixed square $B$ of side $s$, any weak-star
+limit $\rho$ of the hole indicators satisfies $0\le\rho\le D$,
+where $D=d_m$ or $D_m$ as appropriate. Indeed the preceding upper
+bounds apply on every subsquare and give this claim by differentiation.
+They include disks crossing the boundary of $B$.
+
+At any fixed cutoff $z>0$ the uniform local estimate is
+\begin{equation}\label{p2-local}
+ 4\pi N_{B\setminus K}(z)
+ \le z s^2 f\!\left(\max\{0,1-|K\cap B|/(Ds^2)\}\right)+o(1).
+\end{equation}
+Here $o(1)$ tends to zero for fixed $z,s$ as the scaled largest
+radius tends to zero (and adjacent ratios tend to zero for the
+hierarchy). To see uniformity, take a sequence, translate $B$
+to a fixed square, and pass to a subsequence on which the bounded
+integer count is fixed, say $k$, and the indicators have a weak-star
+limit. Extend an orthonormal basis of the occupied space by zero
+into $H^1_0(B)$. The limits along a subsequence are orthonormal
+by strong $L^2$ compactness. The energy on their span is bounded
+above by $z$ times the mass by weak lower semicontinuity.
+For each limit $u$, $\int_B\rho |u|^2=0$ follows by strong
+convergence and exact vanishing on the holes. Hence the combined
+nonzero set of the limits has measure at most
+$s^2-D^{-1}\int_B\rho$.
+
+To pass from this measurable set to the open-set definition of
+$f$, collect the basis as a vector $U$. Apply a smooth cutoff
+$T_\tau(U)=U\chi(|U|/\tau)$, zero for $|U|\le\tau$ and the
+identity above $2\tau$. These vectors converge in $H^1$ as
+$\tau\downarrow0$ since the gradients of the components vanish
+a.e.\ on their common zero set. For each fixed $\tau$ approximate
+$U$ strongly in $H^1$ by smooth compactly supported vectors $V$.
+Then $T_\tau(V)\to T_\tau(U)$ in $H^1$, by bounded derivatives
+and dominated convergence along a subsequence. The open set
+$\{|V|>\tau/2\}$ contains the new supports and has excess measure
+over $|\{U\ne0\}|$ at most $4\|U-V\|^2/\tau^2$.
+At any slightly raised energy all $k$ directions therefore fit
+in an open set of this measure plus an arbitrarily small error.
+Rescale $B$ to the unit square, use continuity of $f$ and lower
+the test energy back to $z$. This proves \eqref{p2-local}.
+
+For completeness take a grid of side $L$ in wavelength units,
+enlarge each tile by $w=\sqrt L$ on each side, and use the
+sine/cosine partition of the
+\href{../all-domains/2026-12-15-area-profiles.tex}{Part~1, profile proof}.
+For $L$ sufficiently large it preserves total squared mass and
+increases total energy by at most $C/w^2$ times the mass.
+Thus the global count is bounded by the sum of the padded
+Dirichlet counts at $z=1+C/w^2$. Apply \eqref{p2-local} to the
+full padded squares meeting the big square, forgetting the
+outer boundary locally. Their total area $A_n$ satisfies
+$A_n/E_n\to(1+2w/L)^2$ for fixed $L$. The summed hole areas
+are at least $H E_n$. Clipping the local density arguments at
+zero costs $o(1)$ per tile by the local geometric bound, and
+the number of tiles is $O_L(E_n)$. Jensen and monotonicity of
+$f$ give the upper limit of $z(A_n/E_n) f(1-H E_n/(D A_n))+o(1)$
+in the normalized count. Sending $L\to\infty$ proves the upper
+bound. For sequences of cutoffs in a compact positive interval
+in the original unit square, the direct local compactness
+argument instead applies at the limiting energy, with no tiling.
+
+\section*{Realizing the profile and the prescribed sites}
+Let $a=1-H/D$. Choose an open witness of area $a$ at energy $e$
+in $Q$, raise the energy slightly to $e'$, and approximate its
+occupied space by compactly supported smooth trials. Their
+supports fit in a finite union $V$ of closed rectangles inside
+the witness with $|V|<a$. Place these trials in the full grid
+tiles of side $\sqrt{e'/E_n}$ in $Q$ by rescaling. In wavelength
+units each motif now has fixed size and a fixed polygonal protected
+set, its scaled copy of $V$.
+
+For Theorem~\ref{p2-all}, choose a periodic packing of density $b$
+with $b(1-|V|)>H$. Use strictly separated disks, shrinking
+uniformly a little if needed. Use a period arbitrarily small
+relative to the wavelength and compatible with the given positive
+radius bound. Keep only disks in whole periods inside the
+complement of the protected set in each motif, choosing the
+period cell or adding a boundary buffer to accommodate disks
+which straddle period edges. The discarded area is $o(1)$ of
+the total since the motif boundary and the protected boundary
+are fixed polygons in scaled coordinates. The available hole
+area exceeds $H$ for large $n$. Shrink all their radii by a
+common factor to get area exactly $H$. This retains the radius
+count and all protected trial spaces.
+
+For Theorem~\ref{p2-scales} use the indicated global lattices, without
+any dilation of their radii. In each full motif and at level $i$
+keep every admissible disk strictly outside the protected set
+and the older disks, with closure strictly inside the motif. The
+fundamental cells of the triangular lattice have diameter $O(r_{i,n})$
+and disk-to-cell area ratio $d/(1+1/n)^2$. In wavelength units,
+the area lost by requiring clearance from the motif and protected
+boundaries is $o(1)$ per motif. Clearance from older disk boundaries
+has area $O_m(r_{i,n}/r_{i-1,n})$ times the motif area, by summing
+their collars; step one has only the fixed polygonal boundaries.
+Every point admitting this clearance has an eligible nearest site.
+Consequently the available level fills at least $d$ of the remaining
+free area up to an $o(1)$ error per motif. All bounds are uniform
+under lattice translations. After $m$ levels the available hole
+fraction is at least $(1-|V|) D_m-o(1)>H$. Across this list keep
+disks from larger to smaller radii until area $H$ is reached.
+At level $i$, $H$ and all earlier selected areas are integer
+multiples of $\pi r_{i,n}^2$, so the stopping rule hits it exactly.
+The same local filling construction without a protected set gives
+the claimed lower bound on $d_m$, using a small margin inside a
+square period before repeating the selected configuration.
+
+In both cases the trial functions extend by zero between motifs.
+Their normalized total count has lower limit at least $4\pi N_U(e)/e'$.
+Decrease $e'$ to $e$ and take the supremum. This proves both
+theorems, including multiplicities and inclusive endpoints.
+
+\section*{Consequences for the ordinary count}
+\begin{partBlemma}\label{p2-rate}
+There is an absolute $C$ such that for congruent disks of radius $r$,
+area $H<d$, and $t=r\sqrt E$ sufficiently small,
+\[
+ \frac{4\pi N_{Q\setminus K}(E)}{E}
+ \le f(1-H/d)+C t^{4/11}\log(2/t)^{2/11}.
+\]
+The error is uniform in the centers, their number, the area fraction
+and $E>0$.
+\end{partBlemma}
+\begin{proof}
+Only $E\ge\lambda_1(Q)$ need be considered. Tile $Q$ by squares
+of side $l=1/b$, $b$ a positive integer, with
+$l\sqrt E$ between $v/2$ and $v$, where
+$v=t^{7/11}\log(2/t)^{-2/11}$. Then $r/l\to0$ uniformly.
+Assign each center to one cell using a half-open convention and
+let $A$ be the union of unmarked cells, $a=|A|$. The disks centered
+in any one cell have total area at most $d(l+2r)^2$ by periodization.
+It follows that $a\le 1-H/d+C t/v$.
+
+For a marked cell $C_0$, the concentric triple cell contains
+an entire hole. On this larger square, extend a Dirichlet trial
+by zero outside $Q$ and into all holes. Cauchy--Schwarz along
+rays starting on that circle, followed by radial integration,
+gives
+\[
+ \int_{C_0}|u|^2\le C l^2\log(5l/r)\int_{3C_0}|\nabla u|^2 .
+\]
+The larger squares have bounded overlap. Thus on the entire
+occupied subspace $\int_{Q\setminus A}|u|^2\le\alpha\int_Q|u|^2$,
+where $\alpha=Cv^2\log(2v/t)\to0$.
+
+We explain the profile version of the
+\href{../all-domains/2026-12-15-green-function-tests.tex}
+{Part~1, exterior-barrier transfer}. Put $B=\alpha^{-5/7}$ and
+$E'=E(1+B\alpha)/(1-\alpha)$. On the occupied space,
+\[
+ \int_Q |\nabla u|^2+BE\int_{Q\setminus A}|u|^2
+                      \le E'\int_A |u|^2.
+\]
+If $a=0$ there are no occupied modes. Otherwise, after scaling
+to interior threshold one, the relative barrier height is
+$b_0=BE/E'$. Use the generalized eigenproblem of this form with
+outer Dirichlet data on the scaled square, and take all $n$ modes
+through one, orthonormal on the scaled $A$. For the vector $U$ of
+these modes, the same proof as on the plane gives
+$\int_{A^c}|U|\le b_0^{-1}\int_A|U|$ in the scaled square:
+the source of $(-\Delta+b_0)U$ is supported in $A$ and bounded
+in length by $(b_0+1)|U|$. The positive Dirichlet resolvent has
+$L^1$ norm at most $1/b_0$ by heat domination. Subtract the
+integral on $A$. The Dirichlet solutions are continuous and zero
+on the boundary, for instance by odd reflection of the $L^2$
+right hand side across square sides and local $H^2$ regularity.
+The vector-truncation proof of the cited transfer lemma now applies
+inside the square. Explicitly, with $s=\beta^{3/2}\sqrt{n/|A|}$
+in scaled units and $\beta=b_0^{-2/5}$, the set $\{|U|>s\}$
+has area at most $(1+\beta)|A|$ and has at least $(1-\beta)n$
+modes through $(1-\beta)^{-2}$. The rank estimate follows by
+shortening the vector of a basis orthogonal, on $A$, to its
+low-mode projection by length $s$, exactly as in the transfer
+lemma. Undoing the scaling, the new open set is inside $Q$.
+Consequently
+\[
+ \frac{4\pi N_{Q\setminus K}(E)}{E}
+ \le \frac{E'/E}{(1-\beta)^3}\,
+          f\!\left(\min\{1,(1+\beta)a\}\right).
+\]
+Both $E'/E-1$ and $\beta$ are $O(\alpha^{2/7})$. Monotonicity and the
+two-Lipschitz bound on $f$ give the claim, since
+$t/v+\alpha^{2/7}=O(t^{4/11}\log(2/t)^{2/11})$.
+\end{proof}
+
+For one radius and $H=1/2$, the sharp limiting count divided by
+$E/(4\pi)$ is $f(1-\sqrt3/\pi)$. Under full P\'olya it equals
+$1-\sqrt3/\pi$, strictly less than the physical material fraction
+$1/2$. Conversely that limiting upper bound at this one density
+would prove full P\'olya by concavity. For $H=3/4$, the existing
+\href{../all-domains/2026-10-12-doppler-coefficient-improvement.tex}
+{unrestricted coefficient} gives
+$f(1-H/d)\le1.31(1-H/d)<0.23<1-H$. Thus there is a fixed
+$\epsilon>0$ for which every such equal-radius material domain
+satisfies strict P\'olya at each $E>0$ with $r\sqrt E<\epsilon$.
+Otherwise take a sequence with $r\sqrt E\to0$ and use either the
+large-energy upper estimate or compactness at bounded energy.
+Below the ground energy of $Q$ the count is zero.
+At regular energy the negative circle-trace index in this regime
+equals $N_Q(E)-N_{Q\setminus K}(E)$ by the
+\href{../general-routes/2026-12-15-filling-and-interface-tests.tex}
+{Part~3, joint Green identity}; every disk ground level exceeds $E$.
+Lemma~\ref{p2-rate} therefore gives a collective lower bound on the
+index with its finite-scale error.
+
+\paragraph{Six neighbors around a spectrally optimal hole.}
+There is a geometric consequence even when the value of $f$ is
+unknown. In a congruent family of radius $r$ fix $0<\epsilon<1/4$.
+Call a disk defective if no rotation puts six other centers within
+$\epsilon r$ of the six sites of the regular hexagon of circumradius
+$2r$ about its center, one neighbor at each site. Let $H_b$ be
+the total area of the defective disks. In the high-energy,
+subwavelength setting of Theorem~\ref{p2-all} one has, on every
+subsequence for which $H_b\to h_b$,
+\begin{equation}\label{p2-rigid}
+ \limsup \frac{4\pi N_{Q\setminus K}(E)}E
+       \le f(1-H/d-c_\epsilon h_b)
+\end{equation}
+for a constant $c_\epsilon>0$. In particular at $H=1/2$ every
+maximizing sequence has a fraction of defective disks tending
+to zero, with no assumption on the truth of P\'olya.
+
+To prove this assertion, rescale momentarily to radius one. Write
+$\varphi(x)=x\tan(\pi/x)$ and let a periodic Voronoi cell have
+area $v$ and $k$ sides. Its defect
+$v-\varphi(6)-\varphi'(6)(k-6)$ is nonnegative by the packing
+proof. For any integer $k\ne6$ it is bounded below by a strictly
+positive absolute constant, by strict convexity and $\varphi'(6)<0$.
+For $k=6$, area tending to $\varphi(6)$ forces the six supporting
+lines to tend, up to rotation, to those of the regular hexagon
+circumscribed around the unit disk. Indeed cells with bounded area
+have bounded diameter: the convex hull of a distant point with a
+perpendicular diameter of the included unit disk already has area
+at least that point's distance from the center. Take a convergent
+subsequence of the six normals and their bounded offsets. The
+limiting polygon contains the unit disk and has at most six sides.
+An area minimizer must have six sides by strict decrease of
+$\varphi$, and equality in the tangency and Jensen arguments makes
+it the regular circumscribed hexagon. All six original supporting
+lines therefore converge to its sides. Each actual Voronoi side is
+the perpendicular bisector to a neighboring center, so the disk
+is eventually nondefective. This proves that every defective site
+costs at least a fixed positive defect. Summing the defect estimate
+over a period and using $\sum(k-6)\le0$ gives
+\[
+     H/d+c_\epsilon H_b\le \text{period area}
+\]
+with $H,H_b$ here the two areas in that period. Periodize the disks
+meeting a test square as in the local bound. Badness of sites at
+distance more than $4r$ from its boundary depends only on centers
+inside the patch. Sites in the boundary strip have total area
+$O(sr+r^2)$ for a square of side $s$. Hence every wavelength-scale
+weak-star limit of $d^{-1}{\bf1}_K+c_\epsilon{\bf1}_{K_b}$ is at most
+one. All trial functions vanish on its support in the same limiting
+sense used in \eqref{p2-local}. Repeating that proof and the padded-tile
+sum with this weight proves \eqref{p2-rigid}. The argument also gives
+$1-H/d-c_\epsilon h_b\ge0$.
+Finally set $a=1-H/d$. Whenever $f(a)<1$, concavity gives
+$f(a)-f(a-x)\ge x(1-f(a))/(1-a)$ for $0\le x\le a$.
+At $H=1/2$, $f(a)\le1.31a<1$. This proves the asserted necessary
+local order. It leaves both the arrangement of different crystalline
+regions and the shape of the open region supporting the modes free.
+
+If $H$ may vary, the supremal limiting surplus is positive for some
+$H$ in the hierarchical model if and only if
+\[
+  \sup_{0\le a<1}\frac{\Phi(a)}{1-a}>(1-d)^m .
+\]
+Indeed the normalized surplus is exactly
+$\Phi(a)-(1-D_m)(1-a)$ at $H=D_m(1-a)$. At the fixed fraction $H=1/2$
+every strict failure of full P\'olya occurs in a sufficiently
+long finite hierarchy: $\Phi(1/2)>0$, $D_m\to1$, and $f$ is
+continuous. The limiting test uses the physical area $1/2$.
+In particular one may prescribe in advance any sequence of allowed
+level counts $m(n)\to\infty$, however slowly. The first fixed $m$
+levels suffice for every sufficiently large $n$ if a strict witness
+exists. Conversely a strict excess anywhere on these masks is an
+ordinary bounded planar counterexample.
+
+Quantitatively, the \href{../all-domains/2026-12-15-area-profiles.tex}
+{Part~2, area-profile compaction estimate} shows that six levels suffice when
+$\Gamma\ge100/99$. The \hyperlink{part-4}
+{Part~4, finite-energy theorem} gives a normalized count above
+$1/2+2.4\cdot10^{-8}$ already at $n=10^{28}$ under the same hypothesis.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} The two profile formulas and the stated consequences are proved. The sign of $\Phi$ on unrestricted domains remains open.
+\par\textbf{Inputs.} \href{../overview/strategy.tex}{Strategy}, \href{../overview/failed-approaches.tex}{failure register}, \href{../all-domains/2026-12-15-area-profiles.tex}{Part~1, area profile}, \hyperlink{part-3}{Part~3, earlier radius classes} and the unrestricted coefficient linked above.
+\par\textbf{Gap.} Disk
+packing density determines exactly how much area is unavailable to
+the limiting finite-energy space. Lemma~\ref{p2-rate} bounds the finite-scale
+error; \eqref{p2-rigid} forces six almost tangent neighbors at all but
+a vanishing fraction of sites in equal-radius half-area maximizing
+sequences. Determining $f(1/2)$ remains open.
+\par\textbf{Limit.} Replacing
+a removed region by congruent disjoint microscopic disks leaves a
+positive compulsory area of gaps. A bound at physical area alone
+in this one-radius model need not yield $f(a)\le a$.
+\par\textbf{Computation.} The density
+and limits have analytic proofs. The bound $\Gamma<1.31$ uses the
+project's earlier computer-assisted theorem.
+\par\textbf{Checks.} Checked local
+packing, variable disk ratios, weak-star support, endpoints,
+the area normalization, exact divisibility and simultaneous limits.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-11-20-round-hole-radius-classes.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\area}[1]{\lvert #1\rvert}
+\hypertarget{part-3}{}
+\section*{3\quad Round-hole radius classes and the spectral cost of filling them}
+{\small\textit{2026-11-20}}\par
+
+Let $N_U(E)=\#\{k:\lambda_k(U)\le E\}$ count the eigenvalues of the
+Friedrichs Dirichlet Laplacian of a bounded planar open set, with
+multiplicity. Write $Q=(0,1)^2$ and
+$S_U(E)=N_U(E)-E\area U/(4\pi)$. We give a necessary size condition
+on holes in a witness with positive $S_U(E)$, then construct examples
+in which each of many separated radius classes individually accounts
+for the entire loss of occupied levels. The construction applies to
+any prescribed smooth surviving open set and any fixed finite list of
+energies.
+
+\section{What the individual disk deficits can pay}
+Suppose that $D$ is obtained from $Q$ by removing finitely many
+pairwise disjoint interior closed disks of radii $r_i$. Write
+$A=\area D$, $H=1-A$, $x_i=r_i\sqrt E$ and
+$e(x)=x^2/4-N_{B(0,1)}(x^2)$. Zero extension of the occupied spaces
+of $D$ and of every open disk into $Q$ gives
+\begin{equation}\label{p3-bud}
+ S_D(E)-S_Q(E)\le\sum_i e(x_i).
+\end{equation}
+This preserves the square's own counting deficit. The same argument
+works with any bounded open host in place of $Q$. The disk estimates
+$0<e(x)\le x^2/4$ and $e(x)<x$ for $x>0$ use the inclusive count.
+The \href{2026-10-14-hole-count-reduction.tex}{hole-count source,
+Appendix A} and the
+\href{2026-10-19-two-hole-deficit-handoff.tex}{two-hole handoff,
+Part II, disk deficits} give the phase and zero-count inputs and
+their endpoint conventions.
+
+\begin{partCtheorem}\label{p3-size}
+For every $R>0$, set $B=S_D(E)-S_Q(E)$. Then
+\[
+ \sum_{x_i<R}e(x_i)\ \ge\ B-\frac{EH}{\pi R}.
+\]
+If $R>4$ and $H_{<R}=\sum_{x_i<R}\pi r_i^2$, the sharper
+material balance is
+\[
+ (1-4/R)H_{<R}\ge 4\pi B/E-4H/R .
+\]
+In particular if $A=H=1/2$ and $S_D(E)=\delta AE/(4\pi)>0$,
+holes with $r_i\sqrt E<8/\delta$ contribute at least $S_D(E)/2$
+in total disk deficit, and their area is at least $\delta A/2$.
+\end{partCtheorem}
+\begin{proof}
+The indices $x_i\ge R$ satisfy
+$\sum e(x_i)\le R^{-1}\sum x_i^2=E(H-H_{<R})/(\pi R)$,
+where both sums run over these indices. Apply \eqref{p3-bud}, then use
+$\sum_{x_i<R}e(x_i)\le EH_{<R}/(4\pi)$. The square has $S_Q(E)\le0$
+by the Dirichlet lattice count.
+\end{proof}
+
+There is a further constraint when \emph{every} single filling has
+nonpositive surplus at the same $E$. Adding the space of the filled
+disk to the occupied space of $D$ shows $S_D(E)\le e(x_i)$ for each
+$i$. Hence, for $S_D(E)>0$,
+\[
+ S_D(E)\bigl(S_D(E)-S_Q(E)\bigr)
+ \le S_D(E)\sum_i e(x_i)\le\sum_i e(x_i)^2< EH/\pi .
+\]
+This bound uses the removed area and the host deficit. The
+\href{2026-10-19-uniform-hole-cap.tex}{minimum-hole study} retains
+different restrictions using material area and hole count. A witness
+with positive surplus need not be terminal under filling.
+
+\section{Each radius class can cause the entire counting loss}
+\begin{partCtheorem}\label{p3-shell}
+Let $F\Subset Q$ be a nonempty smooth open set with finitely many
+boundary components, and fix $0<H<1-\area F$, $M\ge1$ and
+$0<\theta\le1$. For every sufficiently large power of two $J$, there
+is a sequence of finite perforations with $J$ classes
+$\B_{n,1},\ldots,\B_{n,J}$ of pairwise disjoint interior closed
+round disks in $Q\setminus\overline F$. Each class has exactly one
+radius and total area $H/J$. The largest radius tends to zero and
+every ratio of successive radii tends to infinity, taking larger
+over smaller. Centers lie on dyadic grids. Any two disks of radii
+$r\ge r'$ satisfy
+\begin{equation}\label{p3-sep}
+  \operatorname{dist}(B,B')\ge M r^{1-\theta}(r')^\theta .
+\end{equation}
+If $H$ is dyadic, all radii come from the one fixed list
+$\pi r_\ell^2=2^{-2^\ell}$, independently of $F,H,M,\theta,J$.
+For general $H$ multiply the listed areas by $H$.
+
+For $I\subset\{1,\ldots,J\}$ let $G_{n,I}$ be $Q$ with the disks in
+the indicated classes removed. These domains are connected and
+$\area{G_{n,I}}=1-H\area I/J$, where $\area I$ denotes cardinality.
+For each $k\ge1$,
+\[
+ \lambda_k(G_{n,I})\longrightarrow\lambda_k(F)
+ \qquad(\varnothing\ne I\subset\{1,\ldots,J\}),
+\]
+uniformly over this finite family. At each fixed $E>0$, for all large $n$,
+\begin{equation}\label{p3-counts}
+ N_{G_{n,I}}(E)=
+ \begin{cases}
+ N_Q(E),&I=\varnothing,\\
+ N_F(E),&I\ne\varnothing .
+ \end{cases}
+\end{equation}
+This includes $E\in\sigma(-\Delta_F)$ and simultaneous evaluation at
+any prescribed finite set of energies. For nonempty $I$, the strict
+count below $E$ eventually also equals the inclusive $N_F(E)$, and
+the occupied orthogonal projections, extended by zero in $L^2(Q)$,
+converge in operator norm to the occupied projection of $F$.
+\end{partCtheorem}
+
+\begin{proof}
+Put $O=Q\setminus\overline F$ and $V=\area O>H$. Put $c=1$ for
+dyadic $H$ and $c=H$ otherwise. At stage $n$ take the $J$ radii
+$r_j$ with $\pi r_j^2=c2^{-2^{n+j-1}}$ in order of decreasing
+size, suppressing $n$ in $r_j$. The desired numbers of disks
+$T_j=H/(J\pi r_j^2)$ are integers for all large $n$. Choose a dyadic
+side $s$ between $\sqrt{r_1}$ and $2\sqrt{r_1}$. Keep the mesh
+squares whose closures lie in $O$. Their number $m_s$ satisfies
+$V_s=m_s s^2\to V$ by interior exhaustion up to mesh lines.
+For each $j$, distribute $T_j$ across these squares as evenly as
+possible. If $t_{j,C}$ is the assigned number in $C$, then
+\begin{equation}\label{p3-localarea}
+ \pi t_{j,C}r_j^2=\frac{H}{JV_s}s^2+O(r_j^2)
+\end{equation}
+uniformly in $C$. In particular every class occurs in every retained
+square for large $n$.
+
+We verify that all assignments fit. Choose a constant $B_0$ in
+$[M+4,2(M+4))$ such that $b_j=B_0r_j$ is dyadic for every $j$.
+This is possible since the $r_j$ are a fixed multiple of integral
+powers of two. Use the lattice $b_j\mathbb Z^2$. Set
+$\gamma=1-H/V>0$ and choose $J$ so
+$H/(\pi JV)<\gamma/(4B_0^2)$. Place classes in descending order.
+A center in $C$ must have distance at least $(M+2)r_j$ to its
+boundary. Exclude also the disks about previously placed centers of
+radius $r_i+r_j+M r_i^{1-\theta}r_j^\theta$, for $i<j$ in $C$.
+
+Enlarge each exclusion by $2b_j$, also at the cell boundary.
+The old disks themselves use at most $(H/V+o(1))s^2$ by
+\eqref{p3-localarea}. The additional area of their enlarged annuli
+is bounded by
+\[
+ C_{M,J}s^2\sum_{i<j}(r_j/r_i)^\theta=o(s^2),
+\]
+since $t_{i,C}r_i^2=O(s^2)$, $r_j/r_i\to0$, and
+$r_j+2b_j+M r_i^{1-\theta}r_j^\theta
+\le C_M r_i(r_j/r_i)^\theta$. The boundary strip costs
+$O_M(sr_j)=o(s^2)$. All these estimates hold uniformly in $C$,
+with $J$ fixed as $n\to\infty$. At least $\gamma s^2/2$ area remains
+after enlargement. Rounding each remaining point to its nearest
+lattice site gives an admissible center for the original exclusions.
+Each site's square of points has area $b_j^2$. Thus there are at
+least $\gamma s^2/(2b_j^2)$ admissible sites, more than $t_{j,C}$
+by \eqref{p3-localarea} and the choice of $J$. Choose any required
+number. Equal-radius disks have center separation at least $b_j$
+in the same square. Distinct squares have a boundary clearance
+of at least $M$ times the larger disk radius from that disk alone.
+This proves \eqref{p3-sep}, exact area and strict containment. A finite
+collection of mutually separated interior disks leaves $Q$ connected.
+
+Fix one class $j$. Every retained cell $C$ contains a disk of
+radius $r_j$ of this class. If $v\in H^1(C)$ vanishes on that disk,
+radial integration around its center gives
+\begin{equation}\label{p3-radial}
+ \int_C |v|^2\le s^2\log(\sqrt2s/r_j)\int_C |\nabla v|^2 .
+\end{equation}
+In each direction that meets material outside the disk, integrate
+the radial derivative from $r_j$ using Cauchy--Schwarz with weight
+$\rho\,d\rho$, then integrate $\rho\,d\rho$ up to the cell edge,
+at distance at most $\sqrt2s$. This applies by Sobolev slicing since
+the disk is interior and $C$ convex. The coefficient in \eqref{p3-radial}
+is $O_{c,J}(r_1(1+\lvert\log r_1\rvert))=o(1)$ uniformly in $j$.
+
+For single-class complements $G_{n,\{j\}}$, zero-extend into
+$H_0^1(Q)$. Every sequence bounded in this space has a subsequence
+weakly convergent there and strongly convergent in $L^2(Q)$.
+For functions in the single-class form domains, summing
+\eqref{p3-radial} shows that this limit vanishes on $O$: every compact
+subset of $O$ is covered up to null mesh lines by retained cells
+for sufficiently small $s$. The smooth boundary of $F$ identifies
+the limiting subspace with zero-extended $H_0^1(F)$, by the zero
+trace characterization. For any $k$ the first $k$ orthonormal
+eigenfunctions have energy bounded by $\lambda_k(F)$ since
+$F\subset G_{n,\{j\}}$. Take a simultaneous subsequential limit
+along the lower limit of the $k$th eigenvalues. The limits stay
+orthonormal and weak lower semicontinuity bounds the energy of
+every linear combination by this lower limit times its squared
+norm. Min--max gives convergence to $\lambda_k(F)$. For $j\in I$,
+$F\subset G_{n,I}\subset G_{n,\{j\}}$ gives the same conclusion.
+
+Write $k=N_F(E)$. If $k>0$ the first $k$ levels of every $G_{n,I}$
+are already at most $E$ by inclusion. For $I\ne\varnothing$
+the $(k+1)$st level eventually exceeds $E$ by convergence, also
+when $k=0$. Finiteness of the class and energy lists proves
+\eqref{p3-counts}.
+
+For completeness, $\lambda_k(G_{n,I})<\lambda_k(F)$ for every
+$k$: the larger set is connected and contains a nonempty open
+set disjoint from $\overline F$. If equality held, some nonzero
+element of the first $k$ modes of $F$, extended by zero, would be
+orthogonal to the first $k-1$ modes of $G_{n,I}$. Its quotient would
+equal $\lambda_k(G_{n,I})$ and it would be an eigenfunction there.
+Vanishing on an open set contradicts unique continuation. This
+gives the strict-count assertion. To check the projections, along
+any subsequence take strongly convergent subsequences of all the
+first $N_F(E)$ orthonormal eigenfunctions. Test each eigenfunction
+equation against $H_0^1(F)$, a common subspace of every form domain.
+The limits are orthonormal eigenfunctions on $F$ at energies at most
+$E$, hence form a basis of its occupied space. The finite sums of
+their rank-one orthogonal projections converge in norm. Every
+subsequence admits such a subsequence with the same limiting projection.
+\end{proof}
+
+\section{Percolation and a reduction of the full target}
+If each entire radius class is retained independently with probability
+$p$, then at each fixed energy and all sufficiently large $n$,
+\[
+ \mathbb E N_{G_{n,I}}(E)=N_F(E)+(1-p)^J\bigl(N_Q(E)-N_F(E)\bigr).
+\]
+This is an identity for deletion by classes. It retains correlations
+between all holes having the same radius. For example, one can choose
+$F$ sufficiently small and $\lambda_1(Q)<E<\lambda_1(F)$, so every
+single class causes the same strictly positive counting loss as the
+full configuration.
+
+Suppose an ordinary half-area $D\subset Q$ has $S_D(E)>0$. Increase
+$E$ slightly to $E'$ so that $k=N_D(E)> E'/(8\pi)$. Finite-dimensional
+approximation in $H_0^1(D)$ gives a $k$-dimensional span of smooth
+compactly supported trials with maximal quotient below $E'$.
+Enclose their supports in a smooth $F\Subset D$ (a regular smooth
+cutoff superlevel suffices), with $\area F<1/2$. Thus $N_F(E')\ge k$.
+Apply Theorem~\ref{p3-shell} with $H=1/2$. For all large $n$ the complete
+configuration still violates at $E'$, with its material area exactly
+$1/2$. Filling any $l<J$ entire classes leaves the count unchanged
+while increasing material area by $l/(2J)$. Hence all such fillings
+with $lE'/(8\pi J)<k-E'/(8\pi)$ still violate. Every individual
+disk eventually has ground energy above $E'$, so each
+radius class then contributes exactly $E'/(8\pi J)$ to the right
+side of \eqref{p3-bud}. For any fixed multiplicative radius interval,
+eventually at most one class fits in it. The positive amount in
+Theorem~\ref{p3-size} can therefore be distributed among arbitrarily many
+widely separated scales.
+
+The \href{../all-domains/2026-12-15-area-profiles.tex}
+{Part~1, half-area profile reduction} transfers any strict planar violation
+to a half-area square witness. Consequently testing all the full
+configurations of Theorem~\ref{p3-shell} with $H=1/2$ and any fixed
+$M,\theta$ suffices for full planar P\'olya. One can impose any
+prescribed upper bound on $r_1\sqrt{E'}$. The derivative of a
+count under filling a class, measured by its finite difference, can
+depend on the presence of every other class. An argument using
+pointwise radii or pairwise separation still needs to control this
+collective effect.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Proved size bound, existence theorem and exact finite-energy identities. Existence of a P\'olya violation is open.
+\par\textbf{Inputs.} Project strategy, failure register and map; the disk-deficit and half-area reductions linked above. The \href{../all-domains/2026-12-15-incomplete-geometric-data.tex} {Part~2, finite-curve data construction} uses the same local radial inequality for another class of joint observations.
+\par\textbf{Gap.} Theorems~\ref{p3-size} and \ref{p3-shell} give a cumulative radius
+restriction and an exact counting law for all class subsets.
+Bounding the full occupied space at sharp material area remains open.
+\par\textbf{Limit.} A bounded number of fixed-width logarithmic radius intervals need
+not carry a fixed proportion of the deficit forced by a witness.
+Single-class counting losses may coincide completely.
+\par\textbf{Computation.} No numerical
+input in the construction. The disk bound is used from its cited
+source. No hypothetical witness is used as numerical evidence.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-11-20-six-radii-at-one-energy.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\G}{\Gamma}
+\newcommand{\R}{\mathbb R}
+\hypertarget{part-4}{}
+\section*{4\quad An explicit energy and six prescribed radii at the $99$-percent threshold}
+{\small\textit{2026-11-20}\quad\href{2026-11-20-six-radii-at-one-energy/}{Scripts and evidence}}\par
+
+Write $N_D(E)$ for the inclusive Friedrichs Dirichlet count and
+$\G=\sup_{D,E}4\pi N_D(E)/(|D|E)$ over bounded nonempty open
+planar sets and positive energies.
+Let $Q=(0,1)^2$. For positive integer $n$ prescribe the six radii
+and their possible centers by
+\[
+  \pi r_i^2=\tfrac12 n^{-2(i+1)},\qquad
+  \mathcal L_i=2(1+1/n)r_i\big(\mathbb Z(1,0)
+                  +\mathbb Z(1/2,\sqrt3/2)\big),\quad 1\le i\le6.
+\]
+\begin{partDtheorem}
+If $\G\ge100/99$, then for \emph{every} integer $n\ge10^{28}$
+there is a union $K$ of disjoint closed disks in $Q$, with radii
+and centers from the corresponding six lists and $|K|=1/2$, such that
+\[
+             \frac{4\pi N_{Q\setminus K}(n^2)}{n^2}>
+                         \frac12+2.4\cdot10^{-8}.
+\]
+In particular the single choice $n=10^{28}$ suffices.
+\end{partDtheorem}
+The family at that choice of $n$ is finite, but has not been
+enumerated. The
+\hyperlink{part-2}{Part~2, packing profile}
+describes the limit of these arrays; here each sufficiently large
+array at an explicit scale retains a prescribed positive surplus.
+
+\section{A quantitative rectangle input}
+The \href{../all-domains/2026-12-15-area-profiles.tex}
+{Part~2, strip-localization and one-axis compaction estimates} give a rectangle
+$R$ of area $P$ containing an open $U$ with the following data,
+in units where the tested energy is one:
+\begin{equation}\label{p4-input}
+  a=|U|/P,\quad k=N_U(1),\quad
+  4\pi k/P-a>8.69\cdot10^{-7},\qquad
+  \sqrt P<30200,\quad \max\operatorname{side}(R)<201000 .
+\end{equation}
+Here are the size and surplus calculations to fix uniformity.
+Use the localization partition at $s_1=1/2000$, $b_1=2/3$,
+transition width $w<6.2$, on rectangles of sides $4500,200000$.
+The partition and its signed form comparison apply verbatim to the
+distance from the rectangle grid. The area fraction of its edge
+layer is at most $f_0=12.4(1/4500+1/200000)$. Charging the layer
+at the global ratio $\G$ gives a localized piece of ratio above
+$1.0048$ at $1+s_1$, since
+\[
+ \tfrac{100}{99}[1-(1+s_1+b_1)f_0]-(1+s_1)1.0048
+                      =130801/2430000000>0.
+\]
+Indeed otherwise the translated-grid estimate on every original
+domain, followed by its supremum, gives the reverse inequality with
+$\G$ on the left in place of $100/99$. Rescale this rectangle to
+energy one. Its sides are then below $4502$ and $200051$. Call its
+material area $A$. The one-axis compaction with energy allowance
+$10^{-4}$ and parameter $9$ preserves its selected rank, uses area
+at most $A$, retains the short side, and permits a long enclosing side
+at most $1.2A$. One may instead keep the original rectangle if its
+long side is smaller. Rescale the output once more so its energy
+is one. Now
+\[
+ |U|\le1.0001 A,\quad 4\pi k>1.0048A,\quad
+ P\le1.0001(4502)\min(200051,1.2A).
+\]
+In particular $P<9.1\cdot10^8$, and the normalized surplus exceeds
+$[(1.0048/1.0001)-1]/(4502\cdot1.2)>8.69\cdot10^{-7}$,
+as asserted. The ordinary rectangle count gives
+$k/P\le1/(4\pi)<0.08$. Since $k\ge1$, each side of $R$ exceeds
+$\pi$ by its ground eigenvalue formula.
+
+\section{Protecting the spectral subspace with a uniform collar}
+Contract $U$ by $c=1-10^{-10}$ about the center of $R$. On the
+contracted set take the rescaled real orthonormal occupied modes
+$u_1,\ldots,u_k$ extended by zero to the plane. On their unit sphere
+$q(u)\le c^{-2}$. Write
+\[
+ s=2\cdot10^{-12},\qquad t=3.5\cdot10^{-16},\qquad
+ \psi_t(x)=\frac{3}{\pi t^2}(1-|x|/t)_+,\qquad
+ v_i=u_i*\psi_t,\qquad \rho=(\textstyle\sum v_i^2)^{1/2}.
+\]
+The kernel has mass one, support radius $t$, and $\|\psi_t\|_2<1/t$.
+The smoothed functions still have compact support in $R$, since
+the contraction creates a side clearance greater than $t$.
+For any unit real combination denote the corresponding functions
+by $u,v$. The translation estimate and convolution contraction give
+\[
+ \|v-u\|_2\le t/c,\qquad \|\nabla v\|_2\le 1/c,\qquad
+ \|\nabla v\|_\infty\le 1/(ct).
+\]
+The last inequality follows by convolution with the vector gradient
+of $u$. Taking the supremum over all unit coefficient vectors shows
+that $\rho$ is $2/t$-Lipschitz without a factor depending on $k$.
+Put $F=\{\rho>s\}$ and $B=\{\rho\ge s\}\Subset R$.
+
+For $T_s v=\operatorname{sgn}(v)(|v|-s)_+$ we have
+$T_sv\in H^1_0(F)$: the analogous functions at level $s+\epsilon$
+have compact support in $F$, converge in $L^2$, and remain bounded
+in $H^1$. Its norm is at least $1-t/c-s\sqrt P$ and its energy is
+at most $c^{-2}$. Thus each such nonzero function has quotient
+strictly below $e'=1+1.22\cdot10^{-7}$. The map from the unit
+coefficient sphere to $T_sv$ is odd and continuous in $L^2$.
+If the rank below $e'$ on $F$ were less than $k$, its orthogonal
+projection composed with that map would vanish somewhere by
+Borsuk--Ulam, contradicting the strict quotient bound. Consequently
+$N_F(e')\ge k$ and \eqref{p4-input} yields
+\begin{equation}\label{p4-count}
+          4\pi k/(P e')>a+7.46\cdot10^{-7}.
+\end{equation}
+
+For $\sigma=st/4=1.75\cdot10^{-28}$ the closed
+$\sigma$-neighborhood $B^{+\sigma}$ is contained in
+$\{\rho\ge s/2\}$ by the Lipschitz bound. Off the contracted
+$U$, $\int\rho^2\le k(t/c)^2$ by the translation estimate on
+each mode. It follows that
+\begin{equation}\label{p4-area}
+           |B^{+\sigma}|/P\le c^2a+
+                  4(k/P)t^2/(s^2c^2)<a+10^{-8}.
+\end{equation}
+This bound holds in the whole plane, including near any tile edge.
+
+\section{Tiling and filling at the required energy}
+Scale the protected motif by $l=\sqrt{e'}/n$. Tile as much of the
+left rectangle $(0,.49)\times(0,1)$ as possible using full copies
+of $lR$ in an axis-aligned array. Their total area $b$ satisfies
+$.489<b\le .49$: each maximal unused width is less than $201001/n$.
+Put $a_* = 1/2-3.4\cdot10^{-7}$. In the right strip of width $.51$
+take a full-width rectangle $R_0$ of area $a_*-ba$. This is
+strictly between zero and $.51$ as $0\le a\le1$ and $b\le.49$.
+As further protected set take its closure. Its strict Dirichlet
+count, multiplied by $4\pi/n^2$, is at least its area minus $6/n$.
+Indeed in a momentum quarter ellipse with semiaxes $X,Y$ the
+strict positive-quadrant lattice count is at least $\pi XY/4-X-Y$
+by flooring column heights and the decreasing right-endpoint sum.
+Here $X=n\operatorname{width}(R_0)/\pi$ and
+$Y=n\operatorname{height}(R_0)/\pi$ and the width plus height
+is less than $1.5$ (its height is less than $0.5/0.51$).
+
+As long as the disks avoid the global protected set $K_0$, the union
+of these scaled copies of $B$ and $\overline{R_0}$, the Dirichlet
+spaces on the disjoint scaled $F$'s and $R_0$ inject by zero
+extension into the final domain. The linear occupied spaces add,
+as the nonlinear truncation argument has already been applied
+inside each individual $F$. Their normalized total is greater than
+\[
+          a_*+.489(7.46\cdot10^{-7})-6/n
+                         >1/2+2.4\cdot10^{-8}.
+\]
+It remains to pack precisely $1/2$ area in the available region.
+The largest radius satisfies $4r_1/l<1.6/n<\sigma$. Therefore
+\eqref{p4-area}, summed over the full tiles, bounds the area of the
+$4r_1$-neighborhood of $K_0$ by
+\[
+             B_*=a_*+.49\cdot10^{-8}+20r_1.
+\]
+The rectangle's collar contributes at most $20r_1$ by its perimeter
+and the area of four quarter-circles. The whole-plane estimate and
+subadditivity justify this bound even if a collar meets the
+neighboring motif or the outside of $Q$.
+
+Proceed through levels from largest to smallest. At each level keep
+all disks with centers in its lattice, closure in $Q$, and positive
+distance from $K_0$ and all earlier disks. Same-level disks are
+strictly separated by the prescribed lattice pitch. If the total
+area used before the level is $p$, its new area is at least
+\[
+ d_n(1-B_*-10/n-p),\qquad
+ d_n=\frac{\pi/\sqrt{12}}{(1+1/n)^2}.
+\]
+To see this, discard the $4r_i$ collars of the outer boundary,
+protected set, and old disks. The outer collar in $Q$ costs
+$16r_i<1/n$. Each old disk has radius $R\ge n r_i$ and its
+outer collar has relative area at most $8/n+16/n^2<9/n$.
+Since $p\le1$, the remaining area has the lower bound in
+parentheses. Every remaining point has an eligible nearest lattice
+site, at distance less than $2r_i$. The Voronoi cells of eligible
+sites therefore cover this area, up to null boundaries, and their
+disk-to-cell area ratio is $d_n$. Iterating gives available area
+at least
+\[
+ (1-B_*-10/n)\big(1-(1-d_n)^6\big)>1/2 .
+\]
+Indeed $1-d_n<.0932$, $.0932^6<6.57\cdot10^{-7}$, and the
+inequality already holds at $n=10^{28}$ with $r_1$ bounded by
+$n^{-2}$. The total $1/2$ and all amounts used at earlier levels
+are integer multiples of each next disk area $n^{-2(i+1)}/2$.
+Thus at the first crossing one can retain exactly the required
+number of disks at that level and stop. Avoidance, strict
+separation, the exact area, and all trials survive this truncation.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Proved conditional implication from $\G\ge100/99$. The hypothesis and the existence of any violating domain remain open.
+\par\textbf{Inputs.} \href{../overview/strategy.tex}{Strategy}, \href{../overview/failed-approaches.tex}{failure register}, the linked compaction and packing theorems, and \href{../all-domains/2026-12-15-cuts-and-localization.tex} {Part~1, finite-rank localization}.
+\par\textbf{Gap.} A $99$-percent failure forces normalized count above
+$1/2+2.4\cdot10^{-8}$ even on the array at $n=10^{28}$.
+Its maximum count still needs an upper bound.
+\par\textbf{Limit.} A limiting profile by itself supplies no uniform finite index
+without controlling the buffer and size of a realizing trial space.
+\par\textbf{Files.} This note and its
+\href{2026-11-20-six-radii-at-one-energy/verify.py}{arithmetic verifier}.
+\par\textbf{Computation.} All finite comparisons are rational estimates. No array has been
+enumerated and no candidate domain is reported.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 5: 2026-11-19-universal-periodic-masks.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathcal N}
+\hypertarget{part-5}{}
+\section*{5\quad One periodic array of round Dirichlet obstacles tests planar P\'olya}
+{\small\textit{2026-11-19}}\par
+
+Write $N_D(E)$ for the inclusive Friedrichs Dirichlet count with
+multiplicities, $W_D(E)=|D|E/(4\pi)$ and $S_D=N_D-W_D$.
+Planar P\'olya is $S_D(E)\le0$ for every bounded open $D\subset\R^2$
+and every $E>0$. We construct one periodic set before any spectral test.
+Its obstacles are disjoint round disks of dyadic radii and one limit
+point per cell. If planar P\'olya fails, every twist of this same set
+has an excess larger than any given multiple of $\sqrt E$ on common
+windows. A one-sided $O(\sqrt E)$ bound for the twist-averaged excess
+on this array remains open.
+
+\section{Finite masks and boundary conditions}
+
+Let $Q$ be a period parallelogram and $K$ a closed periodic set.
+Write $N_{K,\theta}(E)$ for the quasiperiodic Dirichlet count off $K$,
+and $\N_K(E)$ for its mean in normalized Haar measure. Forms are
+closures of smooth sections supported away from $K$. Their zero
+extensions lie in the corresponding ambient torus form space.
+
+\begin{partElemma}\label{p5-lem:box}
+If planar P\'olya holds, then $\N_K(E)\le |Q\setminus K|E/(4\pi)$.
+\end{partElemma}
+\begin{proof}
+Use an $L$ by $L$ supercell, $L$ integral. For each supercell twist
+$\beta$, finite Fourier transformation in the translations gives the
+orthogonal sum of the $L^2$ cell fibers with $L\theta=\beta$ modulo
+$2\pi$. Choose its low-energy orthonormal basis from these summands.
+Every basis element has the same mass $L^{-2}$ on each cell.
+A boundary layer $B$ of $w=\lceil\sqrt L\rceil$ cells has at most
+$CwL$ cells. If $P$ is the supercell spectral projection through $E$,
+then $\operatorname{tr}P1_BP\le C(w/L)\operatorname{rank}P$.
+Discard its eigenvectors on $\operatorname{ran} P$ with eigenvalue
+above $\delta=(w/L)^{1/2}$. At least
+$(1-C\delta)\operatorname{rank}P$ dimensions remain. On their
+span, $\|1_Bu\|^2\le\delta\|u\|^2$.
+
+Choose a cutoff $\chi$ supported strictly inside the supercell, equal
+to one off $B$, with $0\le\chi\le1$ and $|\nabla\chi|\le C_Q/w$.
+Its image of the retained subspace is a Dirichlet trial space by
+the form closure above. Its Rayleigh quotients are at most
+$E_L=(\sqrt E+C_Q/w)^2/(1-\delta)$.
+Apply planar P\'olya to the open supercell material with outer
+Dirichlet edges. Average in $\beta$ and divide by $L^2$, obtaining
+$(1-C\delta)\N_K(E)\le |Q\setminus K|E_L/(4\pi)$.
+Pass to the limit. The argument includes flat bands and rough obstacles.
+\end{proof}
+
+\begin{partEproposition}\label{p5-prop:masks}
+Either of the following restricted periodic area inequalities at all
+energies is equivalent to planar P\'olya:
+\begin{enumerate}
+\item disjoint congruent closed squares, centered on selected cells
+of a square grid, each a common contraction of its cell;
+\item congruent closed round disks on selected vertices of a triangular
+lattice of spacing $h$, each of radius $h/\sqrt3$.
+\end{enumerate}
+In the second statement distinct disks may overlap, the multiplicity is
+at most two almost everywhere, and all threefold contacts can instead
+be avoided by permitting radii $(1-\eta)h/\sqrt3$, $\eta\downarrow0$.
+In both tests the obstacle diameter times $\sqrt E$ can be required
+to be arbitrarily small. A strict planar violation produces a common
+violation for every twist.
+\end{partEproposition}
+\begin{proof}
+If there is a violation, choose $k$ and $E>\lambda_k(D)$ with
+$k>|D|E/(4\pi)$. Finite-dimensional approximation in $H^1_0(D)$
+and a smooth inner neighborhood of the supports give a smooth
+$D_0\Subset D$ with $\lambda_k(D_0)<E$. Enclose it strictly in
+a period cell. Extend its functions by zero into each fiber.
+
+For the square test, select the grid tiles disjoint from
+$\overline{D_0}$ on the period torus. Their $(1-\eta)$ contractions
+leave at most the $\sqrt2h$ outer collar of $D_0$ and
+$2\eta|Q|$ extra material. Compatible periods and arbitrarily fine
+grids can be chosen. For the disk test use a cell with triangular
+lattice periods and select every covering disk disjoint from
+$\overline{D_0}$ on the torus. The full family covers, since the
+Voronoi hexagon has circumradius $h/\sqrt3$. Hence extra material
+lies in the $2h/\sqrt3$ outer collar. Three disks meet only at the
+circumcenters of elementary triangles: three lattice sites in a
+radius $h/\sqrt3$ disk must have mutual separations $h$, since the
+next lattice distance is $\sqrt3 h$. Contracting the covering disks
+adds at most the sum of the removed annular areas, $O(\eta)|Q|$,
+and eliminates triple contacts. The collar area tends to zero.
+Thus the $k$ trials beat the area budget whatever the twist.
+Lemma~\ref{p5-lem:box} gives the converse directions.
+\end{proof}
+
+\section{One predetermined array with disjoint round holes}
+
+Let $Q=(0,1)^2$. Enumerate all tuples $(M,e,\tau,k)$ consisting of
+a finite nonempty mask $M$ of pairwise disjoint closed disks strictly
+inside $Q$, with dyadic centers and dyadic-power radii, rationals
+$e>0$, $\tau>1$, and a positive integer $k$. Here and below a
+dyadic-power radius is $2^{-n}$ with $n$ integral.
+Enumerate by increasing binary description length and repeat finite
+prefixes of this enumeration so each tuple occurs infinitely often.
+The order of ties may be lexicographic. Put $D_M=Q\setminus M$.
+
+\begin{partElemma}\label{p5-lem:dense}
+If planar P\'olya fails, the list contains a tuple such that
+\begin{equation}\label{p5-eq:margin}
+ N_{D_M}(e)-|D_M|\tau e/(4\pi)>1/k .
+\end{equation}
+\end{partElemma}
+\begin{proof}
+Use a translated and rescaled smooth inner witness $D_0\Subset Q$,
+retaining a strict eigenvalue and area margin as in
+Proposition~\ref{p5-prop:masks}. Choose rational $e$ in this gap.
+The open exterior $Q\setminus\overline{D_0}$ can be filled up to
+arbitrarily small area error by the allowed disjoint disks.
+Indeed closed dyadic tiles strictly inside an open remainder exhaust
+its area as their mesh decreases. Cover at least half its area by
+such tiles at one mesh $a$ and place their concentric closed disks of
+radius $a/4$. Disks from successive rounds are disjoint, and each
+round removes at least $\pi/32$ of the remainder. Finite repetition
+therefore suffices. The smooth boundary has area zero.
+The resulting $D_M$ contains $D_0$ and has arbitrarily small extra
+area, leaving room for $\tau>1$ and $1/k>0$ in \eqref{p5-eq:margin}.
+\end{proof}
+
+\begin{partEtheorem}\label{p5-thm:one}
+There is a predetermined bounded connected $U\subset Q$ obtained by
+removing pairwise disjoint closed disks of dyadic-power radii and
+their unique interior accumulation point. Set
+$K_*=(\overline Q\setminus U)\cap Q$ and repeat it periodically,
+keeping cell edges open. The periodic material is connected. The
+following are equivalent:
+\begin{enumerate}
+\item planar Dirichlet P\'olya on all bounded open sets;
+\item $S_U(E)=O(\sqrt E)$ from above as $E\to\infty$;
+\item $\N_{K_*}(E)-|U|E/(4\pi)=O(\sqrt E)$ from above as $E\to\infty$.
+\end{enumerate}
+Under failure there exist a fixed $\tau>1$ and $E_n\to\infty$ such
+that on every interval $[E_n,\tau E_n]$, the infimum over the
+interval of $S_U(E)/\sqrt E$ tends to infinity. The same lower bound
+holds simultaneously for every individual twist of $K_*$.
+\end{partEtheorem}
+
+\begin{proof}
+Fix $p=(1/4,1/4)$. At stage $j$, the previous holes are outside the
+closed reserve $p+[0,A]^2$, initially $A=1/2$. All side lengths for
+the construction are dyadic powers. In coordinates based at $p$,
+let $B=(A/2,A)\times(0,A/2)$, with side $d=A/2$. For the tuple
+$(M,e,\tau,k)$ at this stage put
+\[
+ \Delta=\frac{\pi d^2}{4k\tau e}.
+\]
+Choose the largest dyadic-power $b$ with $b\le A/4$ and $b^2<\Delta$.
+Reserve $p+[0,b]^2$ for all later stages. In the rest of $Q$ outside
+the old closed disks, $\overline B$ (translated by $p$), and the new
+closed reserve, choose finitely many closed equal dyadic grid squares
+with disjoint interiors strictly inside this open set, missing area
+less than $\Delta$. Use all eligible squares at the first sufficient
+mesh. This only involves geometry; the finite circular and polygonal
+boundaries have area zero.
+
+For a rectangle of sides $a,c$ and frequency $t>0$, summing the
+decreasing quarter-ellipse heights over positive integers and
+flooring them gives
+\[
+ N_{(0,a)\times(0,c)}(t^2)\ \ge\ ac t^2/(4\pi)-(a+c)t/\pi.
+\]
+Indeed right endpoint sampling misses at most the height $ct/\pi$
+and rounding loses at most $at/\pi$. Let $C$ be the sum of
+$(a+c)/\pi$ for the selected squares.
+
+Tile $B$ with $m^2$ open cells of side $\ell=d/m$, where $m$ is a
+power of two. Remove a translated $\ell M$ in each, keeping the
+cell edges open. At energy $z e/\ell^2$, $1\le z\le\tau$,
+put $t=\sqrt{ze}/\ell$. Use the $m^2$ cell Dirichlet subspaces
+and the earlier selected squares by zero extension. The only uncharged
+material outside these pieces has area at most $b^2+\Delta$.
+For any later completion in the reserve this gives
+\[
+ S_U(t^2)\ge
+ m^2\left(N_{D_M}(e)-\frac{|D_M|\tau e}{4\pi}\right)
+ -Ct-\frac{(b^2+\Delta)\tau e}{4\pi\ell^2}
+ \ge m^2\left(N_{D_M}(e)-\frac{|D_M|\tau e}{4\pi}
+                         -\frac1{8k}\right)-Ct .
+\]
+Choose the first dyadic-power $m$ large enough that
+$7m^2/(8k)>(C+j)m\sqrt{\tau e}/d$ and that this window
+lies above all previous windows and above $j$. No spectral data
+enter this choice. Replace $A$ by $b$ and repeat.
+
+The holes are locally finite off $p$. Their closures are disjoint
+and strictly inside $Q$; all radii remain dyadic powers. Their
+diameters and distances to $p$ tend to zero with the stages.
+The interiors of $Q$ minus the old disks and the closed current
+reserve form an increasing connected exhaustion of $U$. Each is
+path connected by detours around finitely many disjoint compact
+interior disks and one square. Periodic repetitions connect across
+the free cell edges. One may impose the Dirichlet closure away
+from $p$; a point has zero planar $H^1$ capacity.
+
+If P\'olya fails, use the infinitely many occurrences of the tuple
+from Lemma~\ref{p5-lem:dense}. Their whole windows have
+$S_U(t^2)>jt$. Cell Dirichlet trial spaces embed into every periodic
+fiber, with identical material area. If P\'olya holds, it gives
+$S_U\le0$ directly and Lemma~\ref{p5-lem:box} gives the averaged
+periodic assertion.
+\end{proof}
+
+\section{A transverse channel estimate fails for a wavy strip}
+
+A possible approach to the periodic upper bound is to charge the
+classical longitudinal phase volume of every instantaneous
+Dirichlet transverse channel. A smooth zero-field scalar example
+violates this stronger comparison at a first band edge.
+Take periods $2\pi$ in both coordinates and material strips
+$0<y<w(x)=\pi+\epsilon\cos x$, repeated vertically. For
+$E_\epsilon=5/4-\epsilon/(2\pi)$ and all small $\epsilon>0$,
+\begin{equation}\label{p5-eq:strip}
+ \N_K(E_\epsilon)\ge1,\qquad
+ \frac1\pi\int_0^{2\pi}\sum_{n\ge1}
+ \sqrt{\big(E_\epsilon-(\pi n/w(x))^2\big)_+}\,dx
+ =1-\epsilon/\pi+O(\epsilon^2).
+\end{equation}
+Vertical twists do not affect a strip fiber. For a longitudinal
+quasiperiodic function $F$, take the normalized transverse trial
+$F(x)(2/w(x))^{1/2}\sin(\pi y/w(x))$. Its exact mass is
+$\int|F|^2$, and its energy is
+\[
+ \int_0^{2\pi}\left[|F'|^2+
+ \left(\frac{\pi^2}{w^2}+
+ \left(\frac14+\frac{\pi^2}3\right)\frac{(w')^2}{w^2}\right)|F|^2\right]dx .
+\]
+The mixed term vanishes by transverse normalization and the zero
+at the moving endpoint. The potential equals
+$1-2\epsilon\cos x/\pi+O(\epsilon^2)$ uniformly. By conjugation
+we may take the longitudinal momentum representative as
+$1/2-s$ with $0\le s\le1/2$. In the two Fourier modes with
+momenta $1/2-s,-1/2-s$, the smaller Ritz value is
+\[
+ 5/4+s^2-\sqrt{s^2+(\epsilon/\pi)^2}+O(\epsilon^2).
+\]
+It is at most $5/4-\epsilon/\pi+O(\epsilon^2)$ since
+$s^2+(\epsilon/\pi)^2\ge(s^2+\epsilon/\pi)^2$ in this range
+for small $\epsilon$. Thus every twist has a state below
+$E_\epsilon$. Only $n=1$ contributes to the integral in
+\eqref{p5-eq:strip}; uniform Taylor expansion of the positive square
+root around $1/4$ gives the stated value. The true material area is
+$2\pi^2$ per cell and its P\'olya budget tends to $5\pi/8>1$.
+The surplus in \eqref{p5-eq:strip} concerns the transverse comparison.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} The equivalences and strip obstruction are proved; the fixed-array spectral bound and full P\'olya remain open.
+\par\textbf{Inputs.} Project overview and
+failure registers; the November 17 signed-frequency investigation,
+especially its Floquet reduction, shrinking reserves and conditional
+fixed-domain witness. The construction here cycles through all
+motifs and advertised margins before learning any spectral signs.
+\par\textbf{Limit.} Instantaneous
+transverse volumes miss first-order Bragg splitting in a smooth strip.
+The disjoint square reduction uses tile area exhaustion; the
+single-radius circular reduction given here uses pair overlap.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 6: 2026-11-19-weyl-moduli.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+
+\hypertarget{part-6}{}
+\section*{6\quad A computable drum and the two one-sided moduli of Weyl's law}
+{\small\textit{2026-11-19}}\par
+
+For a bounded open $U\subset\mathbb R^2$ put
+$S_U(E)=N_U^{\le}(E)-|U|E/(4\pi)$ for the ordinary Friedrichs
+Dirichlet count. A modulus from above is a function $T$ on the
+positive integers with
+\[
+           E\ge T(n)\quad\Longrightarrow\quad S_U(E)/E\le 1/n
+           \qquad(E>0).
+\]
+For a modulus from below replace $S_U$ by $-S_U$.
+Primitive recursive functions include all fixed finite towers of
+exponentials, functions defined by bounded loops using those
+functions, and much faster functions. Their finite expressions,
+formed by composition and primitive recursion from the initial
+functions, can be enumerated, and evaluation of an expression on
+an integer terminates. The uniform evaluation algorithm need only be
+computable.
+
+\begin{partFtheorem}
+There is a single prescribed, computably presented connected bounded
+planar drum $U$ for which the following statements are equivalent.
+\begin{enumerate}
+\item Dirichlet P\'olya holds on every bounded open planar set at
+every rank.
+\item The Weyl law on $U$ has a primitive recursive modulus from above.
+\item There are constants $C,E_0$ with $S_U(E)\le CE/\log\log E$
+for $E\ge E_0>e$.
+\item The weighted integral
+$\int_2^\infty (S_U(E))_+\log^* E\,dE/E^2$ is finite.
+\end{enumerate}
+Unconditionally, $\int_1^\infty(S_U(E))_+\,dE/E^2<\infty$.
+Here $\log^*$ counts base-two logarithms until the result is at most
+one. This same drum always has a computable two-sided modulus, and it
+never has a primitive recursive modulus from below. Under failure
+of the conjecture, the violations of each proposed primitive
+recursive upper modulus occur on whole intervals $[E_j,\tau E_j]$
+with a fixed $\tau>1$. The lower-modulus failures also occur on such
+intervals, unconditionally.
+\end{partFtheorem}
+
+The drum is a square with disjoint closed circular holes of dyadic
+centers and dyadic-power radii, accumulating at a single interior
+point. Its area and boundary admit primitive recursive forward
+approximations in absolute error and Hausdorff distance, respectively.
+The theorem singles out a one-sided remainder much weaker than a
+perimeter-scale remainder. Nothing here proves that upper remainder.
+
+\section{Programming the scales}
+We use the finite-mask density lemma of the adjacent
+\hyperlink{part-5}{Part~5, universal array
+construction}. Specifically, in $Q=(0,1)^2$ enumerate all finite masks
+$M$ of nonempty, disjoint closed disks compactly contained in $Q$,
+with dyadic centers and dyadic-power radii. Set $a_M=|Q\setminus M|$.
+If P\'olya fails, some such $M$, rational $e>0$, rational $\tau>1$,
+and integer $k>0$ satisfy
+\begin{equation}
+         N^D_M(e)-a_M\tau e/(4\pi)>1/k .                    \tag{1}
+\end{equation}
+Here $D$ imposes Dirichlet boundary on the square as well as the
+holes. To recall the reason, smooth compactly supported trial
+functions preserve a strict violation. Enclose their supports in
+a smooth inner witness, rescale it into $Q$ and fill its open
+exterior to arbitrarily small area error by
+disjoint dyadic disks, using successive packings inside the open
+remainder. Choose the energy interval within the strict margin.
+
+List all proposed tuples repeatedly, with no spectral test. For a
+primitive recursive presentation, number the positive stages by
+$s=0,1,\ldots$, unpair $s$ by the ordinary Cantor pairing,
+and decode the first entry as a proposed finite rational
+tuple, substituting a fixed valid tuple for every invalid code.
+Encode a mask as an explicit list of disks.
+Use ordinary binary finite-string coding and check disk separation
+and containment by rational squared distances. They
+occupy alternate stages of the construction, called positive stages.
+At a positive stage use $\beta=1/k$. Every other stage uses the same
+negative test: one central disk of radius $1/4$, $e=1,\tau=3/2$,
+and $\beta=1/20$. With Neumann boundary on the outer square and
+Dirichlet boundary on this disk, the lowest eigenvalue exceeds $3/2$.
+Indeed extend a form function by zero across the disk. Its variance
+on the square is at least $(\pi/16)\|u\|^2$, by Cauchy--Schwarz
+on the material. Neumann Poincar\'e gives the bound
+$\pi^3/16>3/2$. Also $a_Me/(4\pi)>1/20$ in this test.
+
+Let $T_1,T_2,\ldots$ be a computably evaluable enumeration of all
+unary primitive recursive functions. Fix $p=(1/4,1/4)$ and start
+with the closed reserve $p+[0,1/2]^2$. At stage $j$ write $A$ for
+the current reserve side. All previous holes are outside it. Inside
+it, use the square $B=p+(A/2,A)\times(0,A/2)$ of side $d=A/2$.
+At this stage all later holes will be confined to $C=p+[0,b]^2$.
+Choose a positive rational $\eta$ with
+\[
+             2\eta < \pi\beta d^2/(\tau e)
+\]
+and a dyadic-power $b\le A/4$ with $b^2<\eta$. For definiteness
+take $\eta=\min(1,\beta d^2/(2\tau e))$ and the largest admissible $b$.
+These quantities and the successive reserves are primitive recursive
+in the stage number. For example the binary length of the denominator
+of $\eta$ plus the exponent of $A$ plus three bounds the dyadic search.
+In $B$ put an $m$ by $m$ array of copies of the chosen mask with
+scaling factor $\ell=d/m$; only the disks are removed, leaving the
+cell seams open. The integer $m$ will be a power of two.
+
+Here are estimates uniform in $m$ and all future decisions. Outside
+$B$ and $C$, cut by a finite dyadic square mesh aligned with their
+sides. For the lower estimate use tile interiors with closures
+strictly inside the material outside $B,C$, with Dirichlet edges.
+For the upper estimate use full Neumann squares, omitting tiles
+contained in previous holes. A form function extends by zero across
+the old holes and then restricts to these squares. This is an
+isometry in mass and energy before relaxing the edge conditions.
+Since there are only finitely many previous circles and straight
+edges, one can choose the mesh so that the area errors in both
+comparisons are below $\eta$. This choice is effective, for example
+by enlarging all the finitely many boundaries by twice the mesh
+diagonal and bounding their total collar area. For $C$ impose no
+lower count and use its full Neumann square for the upper count.
+Its material-area uncertainty is at most $b^2$. Positive quadrant
+lattice counting on each square of side $h$ gives its Dirichlet
+and Neumann counts at $t^2$ within $O(ht+1)$ of $h^2t^2/(4\pi)$:
+unit lattice squares inscribe and circumscribe quarter disks within
+a $\sqrt2$ radial error, including the axes. Thus the total
+non-area error off $B$ is bounded by an effectively specified
+$C_j(t+1)$, independent of $m$.
+
+In $B$ use the Dirichlet cell counts from below and the cell counts
+$N^{ND}_M$ with outer Neumann edges from above, still Dirichlet on
+the disks. For $e/\ell^2\le t^2\le\tau e/\ell^2$ we obtain
+\begin{align*}
+ S_U(t^2)&\ge m^2\big(N^D_M(e)-a_M\tau e/(4\pi)\big)
+          -(\eta+b^2)t^2/(4\pi)-C_j(t+1),\\
+ S_U(t^2)&\le m^2\big(N^{ND}_M(\tau e)-a_Me/(4\pi)\big)
+          +(\eta+b^2)t^2/(4\pi)+C_j(t+1).
+\end{align*}
+These are ordinary bracketing inequalities on the complete drum, valid
+irrespective of what is built at later stages. In particular there
+is no interchange of a count limit with a geometric limit.
+
+Before choosing $m$, choose the least increasing integer $n_j$ with
+$j/n_j<\beta d^2/(2\tau e)$. Compute
+$H_j=\max_{i\le j}T_i(n_j)$, a terminating calculation that can
+be very large. Choose a preliminary dyadic $m_0$ so large that the window begins
+beyond $H_j$, $j$, and the preceding window, and that
+$C_j(m_0\sqrt{\tau e}/d+1)<\beta m_0^2/4$. Fix the first scale
+passing strict rational sufficient tests (round upper error constants
+up). Use $m=2^{s_j}m_0$, where $s_j$ is an increasing computation
+clock as specified below. Increasing $m$ preserves every comparison.
+The area error is already
+less than $\beta m^2/4$. Consequently, on the entire window,
+\[
+ \frac{S_U(E)}{E}>\frac{j}{n_j}\quad\hbox{if (1) holds},\qquad
+ \frac{-S_U(E)}{E}>\frac{j}{n_j}\quad\hbox{at every negative stage}.
+\]
+Continue in $C$ and remove the limit point $p$. Off $p$ the disks
+are locally finite. The material outside the successive closed
+reserves is an increasing union of connected open sets obtained
+by detouring around finitely many interior disks and the reserve.
+It exhausts $U$. For any required spatial accuracy, a sufficiently
+late reserve has smaller diameter; the boundary outside it consists
+of explicitly given circles and the square boundary. The uncertainty
+in area is at most the reserve area.
+
+\section{Reading the one-sided moduli}
+If the conjecture holds, $S_U(E)\le0$ identically. Under failure
+a single positive tuple satisfying (1) occurs infinitely often.
+For every fixed $i$, all its occurrences with $j\ge i$ violate the
+putative modulus $T_i$ at tolerance $1/n_j$ past its declared
+threshold. The corresponding $\tau$ is the same at every occurrence.
+The negative stages prove the unconditional assertion from below
+in exactly the same way, using $\tau=3/2$. An upper bound
+$S_U(E)\le C E/\log\log E$ would supply a primitive recursive upper
+threshold, for example a sufficiently large integer double
+exponential in $n$ with constants enlarged to include the beginning
+of the asymptotic range. Conversely, full P\'olya gives zero for
+both positive-part integrals. If it fails, the function taking $n$
+to a tower of $n+1$ twos occurs in the primitive recursive list.
+At every sufficiently late occurrence of the witnessing tuple one
+has $\log^*E\ge n_j$ throughout its window. The weighted integral
+on that window alone exceeds $j\log\tau$. This proves all the
+equivalences. The same argument works for any nondecreasing weight
+$w$ for which $w(E)\ge n$ past a primitive recursive threshold.
+
+There is nonetheless a terminating procedure for a \emph{two-sided}
+threshold at each $n$. Compute stages until the remaining reserve
+area is less than $1/n$ times a sufficiently small fixed constant.
+Use the same finite inner Dirichlet and outer Neumann mesh argument
+outside the reserve with area error below this tolerance, omitting
+or filling the reserve. This gives
+$|S_U(t^2)|\le t^2/(2n)+C_n(t+1)$ with computable $C_n$. Solving
+the elementary inequality $C_n(t+1)\le t^2/(2n)$ gives the
+threshold. There is no primitive recursive upper bound on \emph{this
+two-sided rate}, even if P\'olya holds, by the negative stages.
+Thus an effective two-sided bracketing algorithm, by itself, cannot
+settle the one-sided question.
+
+More generally the construction works for any given uniformly
+computable list of total candidate moduli in place of the primitive
+recursive list. It does not diagonalize against every total computable
+function. Such a list cannot be both uniformly computable and
+exhaustive, and the two-sided algorithm above applies to the constructed
+drum whenever the list is uniformly total.
+
+\section{An unconditional integral bound from above}
+Write $h=|M|$ for the hole fraction of a mask with $v$ disks.
+In its block $B$ put Neumann conditions on the outside and keep
+all the holes Dirichlet. Denote its count by $N_B^{ND}$ and its
+excess above $(1-h)d^2E/(4\pi)$ by $S_B^{ND}$. Set $z=\ell^2E$.
+Cutting all cell boundaries gives the gap $N_B^{ND}=0$ if
+$z<\pi^2h$: zero extension across $M$ gives variance at least
+$h$ times the squared norm, as for the central disk. At any
+energy, filling every hole in the whole block gives
+\[
+ S_B^{ND}(E)\le h d^2 E/(4\pi)+C(d\sqrt E+1).                 \tag{2}
+\]
+At $z\ge1$ there is also a uniform one-cell estimate
+\[
+ N^{ND}_M(z)\le (1-h)z/(4\pi)+C(1+v)z^{3/4}.                \tag{3}
+\]
+Partition the unit cell into squares of side comparable to
+$z^{-1/4}$; for instance use a dyadic mesh immediately below that
+value. Omit the tiles wholly inside holes and use Neumann counts
+on the others by zero extension. The excess area lies within twice
+the mesh diagonal of a circle and is at most $C v z^{-1/4}$ by
+the elementary annular area bound (all radii are at most one).
+Summed square lattice errors are at most
+$C(z^{1/2}z^{1/4}+z^{1/2})$. This proves (3). Impose Neumann
+seams in $B$ and multiply (3) by $m^2$.
+
+Combining the gap, (2) and (3) gives
+\[
+ S_B^{ND}(E)\le C(d\sqrt E+1)+C d^2 E\,F_{h,v}(z),\qquad
+ F_{h,v}(z)={\bf1}_{z\ge\pi^2h}
+ \begin{cases}
+ h,&z<1,\\
+ \min\{h,(1+v)z^{-1/4}\},&z\ge1.
+ \end{cases}
+\]
+The integral of $F_{h,v}(z)\,dz/z$ over the whole positive axis
+is at most $C(1+\log(1+v))$. Below one, use
+$h\log_+(1/(\pi^2h))\le 1$. Above one split at $(1+v)^4$.
+This estimate is independent of the microscopic scale $\ell$.
+
+At energy $E\ge1$ stop at the first reserve of side at most
+$E^{-1/2}$. There are $O(1+\log E)$ earlier stages. Outside the
+first reserve there are four rectangles. At each stage the part
+of the old reserve outside $B$ and $C$ consists, up to seams, of
+three rectangles with total perimeter $O(A)$. Their summed
+perimeters and the sum of block sides are bounded independently
+of the stopping time. Cut these rectangles with Neumann edges.
+The last reserve, filled and given Neumann edges, contributes
+$O(1)$ states. For rectangles, lattice summation gives an upper
+count of area times $E/(4\pi)$ plus $C((a+b)\sqrt E+1)$ for
+sides $a,b$: estimate the positive lattice quadrant by its area
+and add both axes. We obtain the pointwise, upper-only bound
+\[
+  (S_U(E))_+\le C(\sqrt E+1+\log E)
+       +CE\sum_j d_j^2 F_{h_j,v_j}(\ell_j^2E).
+\]
+All terms on the right are nonnegative, permitting extension to
+the whole list and termwise integration. The Cantor code and explicit
+disk list give $v_j\le j+C$, and the reserves shrink at least
+geometrically. Thus $\sum_jd_j^2(1+\log(1+v_j))<\infty$.
+Integration against $dE/E^2$ proves the unweighted assertion.
+The proof also applies to arbitrary choices of the microcell sizes
+with the same reserve geometry and this summability condition.
+
+This finite integral also distinguishes the actual spectrum from
+exact stationary Fourier samples \emph{on this same drum}.
+The compact obstacle lies strictly inside $Q$.
+Thus $U-U=Q-Q$: for $x\in Q-Q$, choose an inside concentric
+square sufficiently close to $Q$ that its boundary is in $U$
+and the square and its translate by $x$ have overlapping interiors.
+Two distinct translates with overlapping interiors have intersecting
+boundaries, and $x=0$ is immediate. By the
+\href{../general-routes/2026-12-15-sampling-and-tiles.tex}
+{Part~1, Fourier sampling theorem}, the optimal number of exact nodes in
+a translated frequency disk of radius $\sqrt E$ is identical on
+$U$ and $Q$. It is at least $N_Q^<(E)$, and its excess above
+$|U|E/(4\pi)$ is consequently at least
+$(1-|U|)E/(4\pi)+o(E)$. Even the unweighted positive-part
+integral computed with this upper estimate diverges.
+
+There is a sharp asymmetry even without the weight. Write $G$ for
+the right side of the preceding upper bound, so that
+$\int_1^\infty G(E)\,dE/E^2<\infty$. At a negative stage $j$,
+its block is included before the stopping reserve as soon as
+$E\ge4/d_j^2$. Until $E<\pi^3/(16\ell_j^2)$ the block has zero
+states. In the preceding bracketing we may retain its actual
+negative contribution, obtaining
+$S_U(E)\le G(E)-(1-\pi/16)d_j^2E/(4\pi)$ throughout this interval.
+Consequently
+\[
+ \int_1^\infty (S_U(E))_-\,\frac{dE}{E^2}
+ \ \ge\ \frac{1-\pi/16}{4\pi}d_j^2
+       \log\!\left(\frac{\pi^3m_j^2}{64}\right)
+       -\int_1^\infty G(E)\,\frac{dE}{E^2}.
+\]
+At every sufficiently late negative stage the clock tests $2^{n_j}$,
+so $m_j^2>d_j^2 2^{n_j}$ while $d_j^2n_j\ge c j$ by the tolerance
+choice. The right side tends to infinity. Partial summation, using
+$N_U(T)/T\le N_Q(T)/T\le1/(4\pi)$, yields
+\[
+ \sum_{\lambda_k(U)\le T}\lambda_k(U)^{-1}
+             -\frac{|U|}{4\pi}\log T\longrightarrow-\infty .
+\]
+
+\section{A cell estimate that fails at the weighted endpoint}
+Let one unit cell contain a central disk of radius $2^{-16}$.
+Its outer-Neumann ground energy is below one. Indeed use a function
+equal to zero on the disk and one outside radius $1/4$, interpolated
+linearly in $\log r$. Its mass is at least $1-\pi/16$ and its energy
+is $2\pi/(14\log 2)<1-\pi/16$. For scaled energies $1\le z\le3/2$,
+cutting every cell with Neumann seams therefore gives a block count
+of at least $m_j^2$. Its positive excess over the block area term
+divided by $E$ is at least $c d_j^2$ for an absolute $c>0$.
+The tuple with this mask, $e=1$, $\tau=3/2$, $k=2$ repeats.
+On those windows $\log^*E\ge n_j$ eventually, and $d_j^2 n_j\ge c'j$.
+Thus a weighted estimate obtained by charging the positive excess
+of each independently cut block fails even on this single family of
+windows. It fails at the level of the actual cut counts.
+
+Keeping the periodic transmissions fixes this particular error for
+\emph{every} mask. In a unit square fiber with twist
+$\theta\in[-\pi,\pi]^2$ let $\mu=|\theta|^2$. The other free
+modes have energy at least $\pi^2$. For any unit vector supported
+on the material its squared projection on the lowest plane wave
+is at most $a=1-h$, by Cauchy--Schwarz. For $\mu<\pi^2$ the energy
+is therefore at least $a\mu+(1-a)\pi^2$. If $\mu\ge\pi^2$ the
+free ground energy already bounds all states. For
+$0<z<\pi^2/(1+a)$ at most one band can contribute, and
+$\mu>a z$ excludes that band since
+$a^2 z+(1-a)\pi^2>z$. Averaging the remaining disk
+$|\theta|^2\le az$ gives the sharp material-area upper count
+$az/(4\pi)$. The endpoint follows by the same argument with weak
+inequality and the null circle of twists; $a<1$ for these masks.
+This calculation covers the problematic cut window above. The
+\href{2026-12-15-capacity-and-charge-localization.tex}{Part~4, low-frequency
+compression criterion} gives a multiband extension under an
+additional matrix inequality. The general multiband comparison
+is open.
+
+\paragraph{Replacing the outer Neumann boundary of a whole block.}
+Let $\mathcal N_M$ be the unit-cell count with the holes Dirichlet,
+averaged over normalized Bloch twists. For $G=d\sqrt E\ge16$,
+uniformly in the mask and number of cells,
+\[
+ N_B^{ND}(E)\le m^2\mathcal N_M\big((1+C G^{-1/2})\ell^2E\big)
+                  +C G^{3/2}.                                  \tag{4}
+\]
+Indeed the diagonal of the spectral projector through $E$ is at
+most $C E$ almost everywhere. Bound the projector by
+$\exp(1)\exp(-H/E)$, dominate the killed heat kernel by that of the
+full Neumann square, and sum its cosine series at time $1/E$.
+The latter is bounded by $C(d^{-1}+\sqrt E)^2$.
+The trace of the projector localized to the outer strip of width
+$E^{-1/2}$ is consequently at most $CG$. Compress multiplication
+by the strip indicator to the low spectral subspace and discard
+its eigenvectors with eigenvalue above $\delta=G^{-1/2}$. At most
+$CG^{3/2}$ dimensions are lost.
+
+On the remaining subspace multiply by a Lipschitz cutoff $\chi$
+that vanishes near the outside, is one off this strip, and has
+$|\nabla\chi|\le C\sqrt E$. For a unit vector $u$ in it,
+$\|\chi u\|^2\ge1-\delta$. The exact form identity gives
+\[
+ q(\chi u)=\operatorname{Re}\langle Hu,\chi^2u\rangle+
+            \int |\nabla\chi|^2|u|^2\le E+CE\delta .
+\]
+Here $u$ is a linear combination of actual eigenvectors through
+$E$, so $\|Hu\|\le E$. The cutoff trials embed in every outer twist
+on the $m$ by $m$ supercell. Finite Fourier decomposition of the
+cell translations and averaging that twist gives (4).
+
+Consequently the only contributions requiring a weighted estimate
+are actual periodic excesses. Put $G_j=d_j\sqrt E$,
+$z'_j=(1+C G_j^{-1/2})\ell_j^2E$, and $a_j=1-h_j$. The same
+rectangle decomposition as above gives, for $E\ge1$,
+\[
+ (S_U(E))_+\le C E^{3/4}+C\log(2+E)+
+ \sum_{j:G_j\ge16}m_j^2
+       \left(\mathcal N_{M_j}(z'_j)-\frac{a_jz'_j}{4\pi}\right)_+ .
+                                                                    \tag{5}
+\]
+Indeed the inflated area term and the discarded dimensions each
+cost at most $C G_j^{3/2}$, and $\sum_jd_j^{3/2}<\infty$.
+Among the stages preceding the stopping reserve, those with
+$G_j<16$ have uniformly bounded whole-square Neumann counts.
+Both errors in (5) are integrable against $\log^*E\,dE/E^2$.
+In the repeated small-hole window $1\le\ell_j^2E\le3/2$,
+$G_j\ge m_j\to\infty$; hence $z'_j$ remains below
+$\pi^2/(1+a_j)$ at every sufficiently late occurrence. The
+one-band estimate makes its summand in (5) exactly zero.
+
+\section{Forward geometry and the inverse collar rate}
+Here are details of the clock, to distinguish the complexity of the
+spectral limit from that of presenting the drum. Use a fixed binary
+machine to carry out the stage computations, counting elapsed steps
+cumulatively. At the instruction that declares a preliminary scale,
+read the current step counter $s_j$ and use the padded scale specified
+above. The counter can equivalently be kept by an interpreter which
+increments it at each simulated instruction and implements a
+clock-read instruction by copying its value. Bounded simulation of
+this fixed machine for $L+3$ steps is primitive recursive, including
+the clock; elementary integer and tape operations suffice.
+
+To approximate the boundary at precision $2^{-L}$, simulate these
+$L+3$ steps. Compute the reserve geometry for the first $L+3$ stages
+from the primitive recursive tuple list alone. At each stage whose
+preliminary scale has been declared, both $m_0$ and the clock are
+available from the simulation. Approximate its finite explicit
+circles by rational point nets to accuracy $2^{-L-2}$, for example
+from a dyadic pixel grid using squared distances to the circle.
+At each remaining stage in this finite prefix, use its entire closed
+square $B$ as a proxy for the circles of that stage. Every microcell
+contains a circle, and its diameter is at most
+$\sqrt2 d\,2^{-(L+3)}$, since its future clock exceeds $L+3$.
+The rest is contained in the last reserve of diameter less than
+$2^{-L-2}$ and can be represented by $p$. Include the outside
+square boundary. Approximating the proxy squares by finite
+rational nets at the same accuracy gives Hausdorff error below
+$2^{-L}$. All loops here have primitive recursive bounds in $L$.
+At the same spatial accuracy the area is even simpler: stage $j$
+removes exactly $d_j^2|M_j|$, independent of $m_j$, and the tail
+area is bounded by the last reserve area. Rational approximations
+of $\pi$ in these finite sums suffice.
+
+In contrast, there is no primitive recursive $b(n)$ for which the
+area of the $2^{-b(n)}$ neighborhood of $\partial U$ is at most
+$1/n$ for every $n$. Otherwise use a dyadic mesh of side
+$h=2^{-b(16n)-2}$ on the unit square. Only tiles within the
+specified collar can be uncertain. Their area contributes at most
+$E/(64\pi n)$ to either bracketing error, and summing the elementary
+square estimates over at most $h^{-2}$ tiles contributes
+$C(\sqrt E/h+h^{-2})$. This supplies a primitive recursive
+two-sided Weyl modulus, contrary to the negative stages. In
+particular $\partial U$ has upper Minkowski dimension two: an
+upper Minkowski dimension less than two would bound its collar
+area by a positive power of the width. Its Hausdorff dimension is
+one, since it is the countable union of circles, four edges and
+one point.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} The equivalences and the failure of every primitive recursive lower modulus on this drum are proved. Its upper modulus in that class remains open.
+\par\textbf{Inputs.} Project strategy, failure register, the finite-mask lemma and reserve construction in \hyperlink{part-5}{Part~5, the universal periodic array}, the previous critical concentration reduction, and the separate finite sharp-constant computation. Only the finite-mask lemma is imported in the proof.
+\par\textbf{Limit.} A computable two-sided convergence rate exists but cannot be
+primitive recursive, due to the explicit Neumann-gapped patches.
+The weaker existence of an arbitrary computable modulus from above
+is therefore automatic and does not give the implication.
+There is also a
+\href{../general-routes/2026-12-15-sampling-and-tiles.tex}{Part~2, Jordan
+translation tile} with the same unconditional lower-rate failure
+and a sharp all-energy upper count by lattice packing.
+\par\textbf{Computation.} No numerical
+spectrum or software execution is an input. The recursively
+specified array is not enumerated in practice.
+\par\textbf{Checks.} Dirichlet lower
+and Neumann upper seams, uniform errors from unfinished stages,
+the order of choosing tolerances and frequencies, the quantifiers
+on total functions, computability of the geometry, and the signed
+upper block estimates through both integration endpoints were checked.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 7: 2026-11-20-perimeter-from-hole-generations.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+
+\hypertarget{part-7}{}
+\section*{7\quad Round holes at separated scales and the perimeter available at each generation}
+{\small\textit{2026-11-20}}\par
+
+Let $B$ be the open unit disk, $N_X(E)$ the inclusive Dirichlet
+count of a bounded planar open set, and
+\[
+ d_X(k)=\frac{|X|k^2}{4\pi}-N_X(k^2),\qquad
+ g(k)=\frac{d_B(k)}k,\qquad G=\sup_{k>0}g(k).
+\]
+The disk P\'olya theorem and the
+\href{2026-10-14-circular-polya.tex}{global disk deficit bound}
+give $0<g(k)<1$. At zero $g(k)\to0$.
+\href{https://numdam.org/item/10.5802/tsg.283.pdf}
+{Colin de Verdière, Theorem 0.1}, gives $g(k)\to1/2$ at infinity.
+One has $G>1/2$ by taking $k$ just below the first disk frequency
+$j_{0,1}>2$; the alternating series of $J_0$ is positive on $[0,2]$.
+All conclusions below are independent of the centers unless a
+previously fixed perforated domain is explicitly used.
+
+\section*{What a single disk subtraction proves}
+If $X'$ is obtained from $X$ by removing disjoint closed interior
+disks of radii $r_i$, orthogonal zero extension from $X'$ and the
+hole interiors into $X$ gives
+\begin{equation}\label{p7-sub}
+ \frac{d_{X'}(k)}k\ge \frac{d_X(k)}k-\sum_i r_i g(k r_i).
+\end{equation}
+We first determine exactly the worst high-frequency cost of finitely
+many separated size scales. In each configuration of a sequence,
+class $j$ consists of $m_{j,n}$ disks of equal radius $r_{j,n}$.
+Assume a fixed $J$, $r_{1,n}\to0$, $r_{j+1,n}/r_{j,n}\to0$,
+and $m_{j,n}r_{j,n}\to s_j\ge0$. Set $S_j=\sum_{i\le j}s_i$,
+$S_0=0$.
+
+\begin{partGtheorem}\label{p7-scale}
+The supremum, over sequences $k_n\to\infty$, of the limsup of the
+sum in \eqref{p7-sub} equals
+\[
+ H=\max\left\{\frac{S_J}{2},\
+           \max_{1\le j\le J}\left(\frac{S_{j-1}}2+G s_j\right)\right\}.
+\]
+If $H<1/2$, all sufficiently late configurations in $B$ satisfy
+strict P\'olya at every energy. If $H>1/2$, the right side of
+\eqref{p7-sub} for $X=B$ is strictly negative along some diverging
+frequency sequence and subsequence of configurations. The supremum
+of $S_J$ attainable with $H<1/2$ is
+\[
+                 1-\left(1-\frac1{2G}\right)^J.
+\]
+In particular $J$ suitably chosen separated scales suffice for every
+total radius strictly below $1-2^{-J}$.
+\end{partGtheorem}
+
+\begin{proof}
+Take a subsequence realizing a limsup and pass further so that each
+$k_nr_{j,n}$ converges in $[0,\infty]$. At most one limit is
+strictly between zero and infinity. A coarser class then contributes
+$s_i/2$, a finer one contributes zero, and the one intermediate class
+contributes at most $G s_j$, even if its frequencies approach a disk
+eigenfrequency. If there is no intermediate class the sum is at most
+$S_J/2$. Conversely, $k_n=n/r_{J,n}$ realizes the terminal term.
+For any $t>0$ take $k_n=t/r_{j,n}$; the contribution tends to
+$S_{j-1}/2+s_jg(t)$. Take the supremum over $t$.
+
+If $H<1/2$, a sequence of failures of the sufficient bound cannot
+have frequencies tending to infinity. For positive frequencies below
+the first disk frequency the perforated count is zero. On each
+remaining compact interval $d_B(k)$ has positive minimum (there are
+only finitely many jumps, inclusive at the jump). The total cost in
+unscaled units is at most $k^2\sum r_i^2/4\to0$. This gives the
+strict conclusion at all frequencies. If $H>1/2$ the preceding
+near-maximizers defeat the sufficient bound. Finally the strict
+inequalities are the recursion $s_j<(1-S_{j-1})/(2G)$, with
+$S_J<1$ then automatic. Iterating the affine map and approaching
+each bound from below gives the stated supremum. Positive target
+class masses are realized by rounding $s_j/r_{j,n}$, and the
+disks of each class fit in any fixed open square for large $n$:
+their combined linear grid span is $O(\sqrt{s_j r_{j,n}}+r_{j,n})$.
+\end{proof}
+
+More generally, consider arbitrary finite lists with
+$\max r_{i,n}\to0$ and $\sum_i r_{i,n}\le S<1$. Suppose that
+for every fixed factor $C>1$,
+\[
+       \sup_{b>0}\sum_{b\le r_{i,n}\le Cb}r_{i,n}\longrightarrow0 .
+\]
+Then all late configurations also satisfy strict P\'olya. In fact
+$g\le1/2+\epsilon$ off some compact subinterval of $(0,\infty)$,
+so the sum in \eqref{p7-sub} is at most $(1/2+\epsilon)S+o(1)$
+uniformly in $k$. Use the preceding compact-frequency argument.
+Without size dispersion, the sharp stable universal cutoff for
+fine lists in this particular test is $S<1/(2G)$: use $g\le G$
+for the upper bound and $J=1$ for sharpness. No assertion at
+equality or about failure of the actual domain inequality follows.
+
+\section*{An all-energy family with infinite total hole radius}
+The limitation $S\le1$ arises from using only the original outer disk
+in \eqref{p7-sub}. Instead one may use the physical boundary already
+created by earlier holes. For a fixed smooth planar open set $X$
+with perimeter $P$, the
+\href{https://nms.kcl.ac.uk/yuri.safarov/Publications/fil_saf.pdf}
+{Filonov--Safarov estimate, Theorem 1.4, (1.2)--(1.3) and proof of
+Theorem 2.1} implies $\liminf d_X(k)/k\ge P/(8\pi)$. The
+\href{2026-11-17-signed-frequency-tests.tex}{fixed-core calculation}
+maps the counting conventions explicitly. Its estimate for one
+fixed perforated core does not pay an infinite tail of radii.
+Here the core grows with the frequency.
+
+\begin{partGtheorem}\label{p7-infinite}
+Fix a point $p\in B$, an open ball about $p$ compactly contained in
+$B$, and any $\delta>0$. Inside that ball one can prescribe a sequence
+of finite generations of fixed round holes and upper bounds on the
+sizes of additional freely placed holes as described below. The total
+removed area is less than $\delta$, while the sum of the fixed hole
+radii diverges. The final domain $X$ and every finite prefix of full
+generations satisfy strict P\'olya. For the infinite domains, uniformly
+over all allowed additional holes,
+\begin{equation}\label{p7-remainder}
+                    d_X(k)/k\longrightarrow+\infty .
+\end{equation}
+The domains are connected, their circles accumulate only at $p$, and
+the additional holes themselves may have divergent total radii.
+\end{partGtheorem}
+
+\begin{proof}
+Choose disjoint open generation squares converging to $p$, one in
+each of a sequence of disjoint circular shells centered at $p$
+within the given ball. Put $X_0=B$. The fixed core $X_j$ is $B$
+with just the first $j$ generations of \emph{fixed} holes removed.
+Write $P_j=|\partial X_j|$. After fixing $X_j$, take
+$T_j\ge T_{j-1}+1$ (with $T_0>j_{0,1}+1$) so large that
+\begin{equation}\label{p7-fs}
+                       d_{X_j}(k)/k\ge P_j/(16\pi),\qquad k\ge T_j .
+\end{equation}
+This choice never uses the positions of any additional holes.
+Choose a small constant $c>0$ after $T_0$, so that $c<P_0/64$,
+$c/T_0<\delta$, and
+\[
+ \frac{c T_0}{4\pi}<
+       \min_{j_{0,1}\le k\le T_0} d_B(k).
+\]
+
+Once $T_{j-1}$ is known, put fixed holes of total radius
+$a_j=P_{j-1}/(128\pi)$ in the $j$th square. Take a sufficiently
+large finite number $m$ of identical radii $a_j/m$ so that they
+fit with clearance in half that square and their area is less than
+$c2^{-j-1}/T_{j-1}$. In the same square allow any finite family of
+additional disjoint disks with
+\[
+       \sum r\le a_j/16,\qquad
+       \pi\sum r^2\le c2^{-j-1}/T_{j-1},
+\]
+disjoint with positive clearance from the fixed disks and square
+edges. These allow total radius exactly $a_j/16$ by taking many
+sufficiently small equal disks in the other half of the square.
+The fixed cores have $P_j=(1+1/64)P_{j-1}\to\infty$.
+The total area of all holes is at most $c/T_0$.
+
+Remove all the closed disks and the point $p$ to form $X$.
+These removed sets are relatively closed by the accumulation
+condition. Given two material points, take an inner circle about $p$
+so small that it avoids both, lies between successive generations,
+and encloses every later one. The disk outside this inner circle with
+only the earlier finitely many disjoint interior disks removed is
+path connected. This proves connectedness. All circle boundaries and
+$p$ have zero area. For the infinite collection, \eqref{p7-sub} still
+holds relative to each core: at a given frequency only finitely many
+disks have occupied modes and the total disk area is summable.
+
+For $T_j\le k<T_{j+1}$ use \eqref{p7-fs} with $X_j$. The additional
+holes in the first $j$ generations cost at most
+$\sum_{i\le j}a_i/16=(P_j-P_0)/(32\pi)$ in \eqref{p7-sub}.
+Generation $j+1$ including its fixed holes costs at most
+$(17/16)P_j/(128\pi)$. For every later disk use the area bound
+$r g(kr)\le kr^2/4$. Their total area is at most $c/T_{j+1}$, so
+their cost is at most $c/(4\pi)$. We obtain
+\[
+ \frac{d_X(k)}k\ge
+ \left(\frac1{16}-\frac1{32}-\frac{17}{2048}\right)\frac{P_j}{\pi}
+ -\frac{c}{4\pi}>\frac{P_j}{64\pi}.
+\]
+The strict comparison uses $c<P_0/64\le P_j/64$.
+This gives \eqref{p7-remainder} and strictness for $k\ge T_0$.
+On $[j_{0,1},T_0]$ the cost in unscaled units is at most
+$k^2c/(4\pi T_0)$, strictly below $d_B(k)$ by construction.
+The counts vanish when $k<j_{0,1}$. For a prefix ending at $n$,
+use the same estimates through $T_n$, and for all $k\ge T_n$ use
+$X_n$ with only the first $n$ additional generations to be charged.
+\end{proof}
+
+If desired, impose $\sum_i r_i\omega(r_i)<\infty$ for any
+prescribed nonnegative $\omega(t)\to0$ as $t\downarrow0$. Use
+an extra maximum radius bound at generation $j$ small enough that
+$(17/16)a_j\sup\omega(r)<2^{-j}$ over allowed radii. The same packing
+and estimates apply. This includes simultaneous summability of every
+power $r_i^{1+\epsilon}$, for instance by choosing a logarithmically
+decaying $\omega$. The construction supplies fixed physical examples.
+It does not bound arbitrary distributions with divergent total radius.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorems~\ref{p7-scale} and \ref{p7-infinite} are proved
+using the stated disk and fixed-domain estimates.
+\par\textbf{Inputs.} the circular disk-deficit bounds, the disk two-term law, the fixed-core calculation linked above, and the \hyperlink{part-3}{Part~3, radius-class investigation}. The latter transfers strict witnesses under fillings rather than proving the positive subtraction budget here.
+\par\textbf{Gap.} The
+single outer disk can pay for nearly its own perimeter distributed
+over size scales. Growing physical cores can support a connected
+strict P\'olya domain with infinite total hole radius and the
+uniformly divergent deficit in \eqref{p7-remainder}.
+\par\textbf{Limit.} An equal
+fine radius tuned just before a disk threshold tests the full $G$.
+Any fixed finite core facing an infinite tail has divergent
+normalized disk cost by taking finite subsums and then $k\to\infty$.
+\par\textbf{Computation.} No simulations
+or certified value of $G$ are required.
+\par\textbf{Checks.} Derived the
+finite-scale supremum including jumps, the area estimates across
+future generations, and the uniform allowance for movable holes.
+No uniform remainder for a varying family of cores was assumed.\par\endgroup
+
+\par\clearpage\endgroup
+\end{document}

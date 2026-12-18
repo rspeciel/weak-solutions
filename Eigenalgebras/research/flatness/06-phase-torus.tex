@@ -1,0 +1,542 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{6}
+
+\title{06. The phase torus on the regular set}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Depends on:} notes 1, 2, 4.\qquad
+\textbf{Proves:} Proposition~\ref{prop:action} (a free analytic $\T^r$-action
+containing the geodesic flow) and Proposition~\ref{prop:contact}
+($r\le n$).\qquad
+\textbf{Used in:} notes 7, 8.
+\end{center}
+
+\medskip
+
+Note~2 says that along each geodesic every basis eigenfunction plays a chord of
+at most $N$ notes.  Note~5 turned that into a torus for each orbit separately.
+Here we do better: on a large open set the notes can be \emph{labelled
+coherently}, and rotating their phases independently produces an honest torus
+action on an open subset of phase space, inside which the geodesic flow is
+straight-line motion.
+
+Throughout, $\psi_1,\ldots,\psi_m\in\calB$ and $f_s=\psi_s\circ\pi$ and $\Psi$
+are as in note~4.  Recall from note~2 that $t\mapsto f_s(G^tz)$ is the
+\emph{geodesic restriction} of $\psi_s$ to the geodesic through $z$; by
+Theorem~2.1 it is an exponential sum with at most $N$ terms.
+
+\section{Two determinant identities}
+
+\begin{lemma}[Gram]\label{lem:gram}
+Vectors $w_0,\ldots,w_N$ in an inner product space are linearly dependent if
+and only if $\det(\ip{w_b}{w_a})_{a,b=0}^N=0$.  In particular, if they lie in a
+subspace of dimension $\le N$, every such determinant vanishes.
+\end{lemma}
+
+\begin{lemma}[Hankel/Vandermonde]\label{lem:hankel}
+If $h(t)=\sum_{\ell=1}^qA_\ell e^{i\tau_\ell t}$ with real $\tau_\ell$, then
+\begin{equation}\label{eq:vandermonde}
+    \bigl(h^{(a+b)}(0)\bigr)_{0\le a,b<q}=V\diag(A_\ell)V^{\mathsf T},
+    \qquad V_{a\ell}=(i\tau_\ell)^a,
+\end{equation}
+whose determinant equals
+$\bigl(\prod_\ell A_\ell\bigr)\prod_{\ell<\ell'}(i\tau_{\ell'}-i\tau_\ell)^2$.
+Hence the Hankel determinant is nonzero exactly when the expansion genuinely
+has $q$ terms, all amplitudes nonzero and all frequencies distinct; and once
+the frequencies are known and distinct, the amplitudes are recovered from the
+derivatives by inverting $V$.
+\end{lemma}
+
+We also use repeatedly that exponential expansions are unique: if
+$\sum_\ell A_\ell e^{i\tau_\ell t}=\sum_\mu B_\mu e^{i\sigma_\mu t}$ for all
+$t$, each side a finite sum with distinct real frequencies and nonzero
+coefficients, the frequency sets and matched coefficients agree.  This follows
+from the Bohr mean value
+\begin{equation}\label{eq:bohr}
+    \lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}e^{-i\mu t}
+    \Bigl(\sum_\ell A_\ell e^{i\tau_\ell t}\Bigr)\dd t
+    =\begin{cases}A_\ell,&\mu=\tau_\ell,\\0,&\text{otherwise},\end{cases}
+\end{equation}
+which is also valid for \emph{uniformly convergent} countable exponential
+series.  Note~7 needs that stronger form.
+
+\section{The regular set}
+
+The number of notes in a geodesic restriction can drop at special points: an
+amplitude may
+vanish, or two frequencies may collide.  Excise those degeneracies.
+
+Let $q_s\le N$ be the maximal number of frequencies occurring in any geodesic
+restriction of $f_s$, and define the Hankel function
+\[
+    H_s(z)=\det\bigl(X^{a+b}f_s(z)\bigr)_{0\le a,b<q_s} .
+\]
+Since $X^kf_s(z)$ is the $k$-th derivative of the geodesic restriction at
+$t=0$,
+Lemma~\ref{lem:hankel} says $H_s(z)\ne0$ exactly when the restriction at $z$ has
+the full complement of $q_s$ distinct frequencies with nonzero amplitudes.
+
+Each $H_s$ is analytic (note~4) and not identically zero, since it is nonzero
+wherever the maximum $q_s$ is attained.  By \textup{(A1)} of note~4,
+\[
+    \calR=\bigcap_{s=1}^m\{H_s\ne0\}
+\]
+is open and dense in $S^*M$.  Time-shifting a restriction multiplies amplitudes by
+unit scalars and preserves frequencies, so $\calR$ is $G^t$-invariant, and each
+connected component of $\calR$ is preserved by every $G^t$, the flow being
+connected to the identity.  \textbf{Fix one connected component $\calU$.}
+
+\section{Labelling the frequencies globally}
+
+\begin{lemma}[Labelling]\label{lem:label}
+On $\calU$ there are analytic real functions
+$\tau_{s,1}<\cdots<\tau_{s,q_s}$ and analytic nowhere-vanishing complex
+functions $h_{s,\ell}$ with
+\begin{equation}\label{eq:labeled-restriction}
+    f_s(G^tz)=\sum_{\ell=1}^{q_s}h_{s,\ell}(z)e^{i\tau_{s,\ell}(z)t}
+    \qquad(z\in\calU,\ t\in\R),
+\end{equation}
+and moreover $X\tau_{s,\ell}=0$ together with
+\begin{equation}\label{eq:amplitude-evolution}
+    h_{s,\ell}(G^tz)=e^{i\tau_{s,\ell}(z)t}h_{s,\ell}(z).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At each $z\in\calU$ the restriction is an exponential sum with exactly $q_s$
+terms,
+hence annihilated by the monic operator $\prod_\ell(\partial_t-i\tau_\ell)$;
+its coefficients $c_j(z)$ solve the linear system
+\[
+    X^{q_s+k}f_s+\sum_{j<q_s}c_jX^{j+k}f_s=0,
+    \qquad k=0,\ldots,q_s-1,
+\]
+whose matrix is the Hankel matrix, of determinant $H_s\ne0$.  Cramer's rule
+makes the $c_j$ analytic on $\calU$.  The numbers $i\tau_{s,\ell}(z)$ are the
+roots of the resulting characteristic polynomial, and they are \emph{simple} on
+$\calU$, so each is locally analytic by the implicit function theorem.
+
+For a \emph{global} labelling, note that the roots are real and pairwise
+distinct at every point of $\calU$, so ordering them by size defines them
+unambiguously on all of $\calU$; the ordered roots agree locally with the
+analytic branches, hence are analytic.  (Without this ordering device one would
+have to worry about monodromy of the roots around loops in $\calU$; realness
+makes the issue evaporate.)
+
+Given the frequencies, the amplitudes solve the Vandermonde system
+$X^af_s=\sum_\ell(i\tau_{s,\ell})^ah_{s,\ell}$, $a<q_s$, invertible because the
+frequencies are distinct; so they are analytic, and nonzero on $\calU$ by
+definition of $\calR$.  Identity \eqref{eq:labeled-restriction} holds for all $t$
+because both sides solve the same ODE with the same initial derivatives.
+Finally, the restriction at $G^tz$ is the one at $z$ shifted in time; comparing
+expansions and using uniqueness plus preservation of the ordering gives
+$\tau_{s,\ell}(G^tz)=\tau_{s,\ell}(z)$ and
+\eqref{eq:amplitude-evolution}.
+\end{proof}
+
+\begin{idea}
+Geodesic flow changes neither which notes are played nor how loudly.  It only
+advances their phases, at rates given by the frequencies.  A finite family of
+independently advancing phases is precisely what a torus describes; the rest of
+this note makes that torus act honestly.
+\end{idea}
+
+\section{How many independent phases?  The frequency lattice}
+
+Collect the frequencies into one analytic map
+\[
+    \tau=(\tau_{s,\ell})_{s,\ell}:\calU\to\R^L,
+    \qquad L=\textstyle\sum_sq_s .
+\]
+Integer relations among the entries reduce the number of independent phases.
+Let $V\subset\R^L$ be the smallest \emph{rational} subspace (one spanned by
+integer vectors) containing $\tau(\calU)$; it exists because intersections of
+rational subspaces are rational.  Put $r=\dim V$.  The lattice
+$\Lambda=V\cap\Z^L$ has rank $r$; choose a $\Z$-basis and put its vectors in
+the columns of $K\in\Z^{L\times r}$.  Since $\tau(z)\in V$ and $K$ is injective
+there is a unique analytic
+\[
+    \omega=(\omega_1,\ldots,\omega_r):\calU\to\R^r,
+    \qquad\tau=K\omega,
+    \qquad\text{explicitly }\omega=(K^{\mathsf T}K)^{-1}K^{\mathsf T}\tau .
+\]
+Row by row,
+\begin{equation}\label{eq:weights}
+    \tau_{s,\ell}=k_{s,\ell}\cdot\omega,
+    \qquad k_{s,\ell}\in\Z^r .
+\end{equation}
+Think of $\omega(z)$ as the \emph{basic} frequencies at $z$ and of
+$k_{s,\ell}$ as the integer recipe expressing each observed note in terms of
+them.
+
+Minimality of $V$ says no nonzero $\kappa\in\Z^r$ has
+$\kappa\cdot\omega\equiv0$ on $\calU$: otherwise $\tau(\calU)$ would lie in the
+rational subspace $K(\kappa^\perp)$ of dimension $r-1$.  Each
+$\kappa\cdot\omega$ is analytic and not identically zero, so its zero set is
+closed with empty interior; by Baire,
+\begin{equation}\label{eq:Uirr}
+    \Uirr=\{z\in\calU:\kappa\cdot\omega(z)\ne0\text{ for all }0\ne\kappa\in\Z^r\}
+\end{equation}
+is a dense $G_\delta$ in $\calU$.  At $z\in\Uirr$ the numbers
+$\omega_1(z),\ldots,\omega_r(z)$ are $\Q$-linearly independent, so by
+Kronecker's theorem $\{t\,\omega(z)\bmod2\pi:t\in\R\}$ is dense in
+$\T^r=\R^r/2\pi\Z^r$.
+
+\begin{lemma}[The rows of $K$ generate $\Z^r$]\label{lem:rows}
+If $\theta_0\in\R^r$ satisfies $k_{s,\ell}\cdot\theta_0\in2\pi\Z$ for every row
+of $K$, then $\theta_0\in2\pi\Z^r$.
+\end{lemma}
+
+\begin{proof}
+$K(\theta_0/2\pi)$ has integer entries by hypothesis and lies in $V$, hence in
+$\Lambda=V\cap\Z^L=K\Z^r$.  Injectivity of $K$ gives $\theta_0/2\pi\in\Z^r$.
+\end{proof}
+
+\begin{remark}[Reality is automatic]\label{rem:reality}
+Since $f_s$ is real, its frequencies occur in pairs $\pm\tau$ with conjugate
+amplitudes, possibly together with a zero frequency of real amplitude.
+Minimality of $V$ promotes this pointwise symmetry to the weights: if
+$\tau_{s,\ell}=-\tau_{s,\ell'}$ identically then
+$(k_{s,\ell}+k_{s,\ell'})\cdot\omega\equiv0$, so $k_{s,\ell'}=-k_{s,\ell}$; and
+a zero frequency has weight $0$.  Hence phase rotation by integer weights sends
+real expansions to real expansions, and the vector
+$\widetilde\Psi_\theta(z)$ below is real.
+\end{remark}
+
+\section{Rotating phases, and landing back in phase space}
+
+For $\theta\in\T^r$ rotate each amplitude by its weight and reassemble in the
+shape of $\Psi$:
+\begin{equation}\label{eq:rotated-Psi}
+    \widetilde\Psi_\theta(z)=
+    \Bigl(
+    \bigl(\textstyle\sum_\ell e^{ik_{s,\ell}\cdot\theta}h_{s,\ell}(z)\bigr)_s,\;
+    \bigl(\textstyle\sum_\ell i\tau_{s,\ell}(z)
+      e^{ik_{s,\ell}\cdot\theta}h_{s,\ell}(z)\bigr)_s
+    \Bigr).
+\end{equation}
+At $\theta=0$ this is $\Psi(z)$, by \eqref{eq:labeled-restriction} and its
+$t$-derivative at $t=0$.
+
+\begin{lemma}\label{lem:lands}
+$\widetilde\Psi_\theta(z)\in\Psi(S^*M)$ for every $z\in\calU$,
+$\theta\in\T^r$.
+\end{lemma}
+
+\begin{proof}
+Let first $z\in\Uirr$ and choose $t_j$ with $t_j\omega(z)\to\theta$ in $\T^r$,
+possible by Kronecker density.  By \eqref{eq:labeled-restriction},
+\eqref{eq:amplitude-evolution} and \eqref{eq:weights},
+\[
+    \Psi(G^{t_j}z)=\widetilde\Psi_{t_j\omega(z)}(z)
+    \longrightarrow\widetilde\Psi_\theta(z),
+\]
+and $\Psi(S^*M)$ is compact, hence closed, so the limit lies in it.  For general
+$z\in\calU$ use density of $\Uirr$, continuity of
+$z\mapsto\widetilde\Psi_\theta(z)$, and closedness of $\Psi(S^*M)$ again.
+\end{proof}
+
+Since $\Psi$ is injective we may define
+\begin{equation}\label{eq:action-def}
+    \Phi_\theta(z)=\Psi^{-1}\bigl(\widetilde\Psi_\theta(z)\bigr)\in S^*M .
+\end{equation}
+
+\begin{proposition}[The phase torus]\label{prop:action}
+The maps $\Phi_\theta$, $\theta\in\T^r$, form a free analytic action of $\T^r$
+on $\calU$.  The labelled data transforms by
+\begin{equation}\label{eq:data-transform}
+    \tau_{s,\ell}(\Phi_\theta z)=\tau_{s,\ell}(z),
+    \qquad
+    h_{s,\ell}(\Phi_\theta z)=e^{ik_{s,\ell}\cdot\theta}h_{s,\ell}(z),
+\end{equation}
+so in particular $\omega(\Phi_\theta z)=\omega(z)$.  The geodesic flow sits
+inside the action as straight-line motion,
+\begin{equation}\label{eq:flow-inside-torus}
+    G^tz=\Phi_{t\omega(z)}(z),
+\end{equation}
+and, writing $Y_1,\ldots,Y_r$ for the infinitesimal generators,
+\begin{equation}\label{eq:X-decomposition}
+    X=\sum_{a=1}^r\omega_a\,Y_a\qquad\text{on }\calU .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{The image point and its data.}  Fix $z\in\Uirr$ and put
+$z'=\Phi_\theta(z)$, a limit of points $G^{t_j}z$ as in
+Lemma~\ref{lem:lands}.  For each fixed $t$, continuity gives
+\[
+    f_s(G^tz')=\lim_jf_s(G^{t+t_j}z)
+    =\sum_\ell e^{ik_{s,\ell}\cdot\theta}h_{s,\ell}(z)e^{i\tau_{s,\ell}(z)t}.
+\]
+The right side is an exponential sum with $q_s$ distinct frequencies and
+nonzero amplitudes, so by uniqueness the restriction of $f_s$ at $z'$ has the
+maximal number of terms; hence $H_s(z')\ne0$ for every $s$, i.e.
+$z'\in\calR$.  Moreover the frequencies at $z'$ equal those at $z$ with the
+same ordering, and the amplitudes are as in \eqref{eq:data-transform}.  For general $z\in\calU$ one must argue in the right order, because the
+left-hand sides of \eqref{eq:data-transform} are only defined once
+$\Phi_\theta(z)$ is known to lie in $\calR$.  Fix $\theta$ and $t$.  The two
+functions
+\[
+    z\mapsto f_s\bigl(G^t\Phi_\theta(z)\bigr),
+    \qquad
+    z\mapsto\sum_\ell e^{ik_{s,\ell}\cdot\theta}h_{s,\ell}(z)
+    e^{i\tau_{s,\ell}(z)t}
+\]
+are continuous on $\calU$ --- the first because $\Phi_\theta=\Psi^{-1}\circ
+\widetilde\Psi_\theta$ with $\Psi^{-1}$ continuous on the compact $\Psi(S^*M)$
+--- and they agree on the dense $\Uirr$ by the first paragraph; by
+\textup{(A2)} of note~4 they agree on all of $\calU$.  Now read the conclusion
+off at an arbitrary $z\in\calU$: the geodesic restriction of $f_s$ at
+$\Phi_\theta(z)$ equals an exponential sum whose data is the
+$\theta$-rotated data \emph{of $z$}, which is nondegenerate because
+$z\in\calR$: exactly $q_s$ distinct frequencies, all amplitudes nonzero.
+Hence $H_s(\Phi_\theta(z))\ne0$ for every $s$, so $\Phi_\theta(z)\in\calR$,
+and uniqueness of expansions gives \eqref{eq:data-transform} at $z$.  Finally,
+the continuous image of the connected torus $\T^r$ under
+$\theta\mapsto\Phi_\theta(z)$ lies in one connected component of $\calR$.
+It contains $\Phi_0(z)=z\in\calU$, so the entire image lies in $\calU$.
+
+\emph{Group law and freeness.}  The data at $\Phi_\theta(z)$ is the
+$\theta$-rotated data at $z$, so applying the definition twice gives
+$\Phi_{\theta'}\Phi_\theta=\Phi_{\theta+\theta'}$, and rotation by
+$\theta\in2\pi\Z^r$ is trivial; so this is a $\T^r$-action.  If
+$\Phi_\theta(z)=z$ then \eqref{eq:data-transform} and nonvanishing of all
+amplitudes force $e^{ik_{s,\ell}\cdot\theta}=1$ for every weight, and
+Lemma~\ref{lem:rows} gives $\theta=0$.  The action is free.
+
+\emph{Analyticity.}  The map $\widetilde\Psi$ is analytic.  Its values lie in
+the compact analytic submanifold $\Psi(S^*M)\subset\R^{2m}$.  By note~4,
+$\Psi$ is an analytic injective
+immersion; the analytic inverse-function theorem in local submanifold charts
+therefore makes $\Psi^{-1}$ analytic on its image.  Hence $\Phi$ is analytic
+and its infinitesimal generators
+\[
+    Y_a=\left.\partial_{\theta_a}\right|_{\theta=0}\Phi_\theta
+\]
+are analytic vector fields on $\calU$.  By freeness and the standard theory
+of compact group actions, each
+orbit is an embedded $r$-torus and the $Y_a$ are pointwise independent along
+it.
+
+\emph{The flow as a line.}  Equation \eqref{eq:flow-inside-torus} is the
+identity $\Psi(G^tz)=\widetilde\Psi_{t\omega(z)}(z)$ from the proof of
+Lemma~\ref{lem:lands}, valid on all of $\calU$; differentiating at $t=0$ gives
+\eqref{eq:X-decomposition}.
+\end{proof}
+
+\begin{checkpoint}
+On the regular set the geodesic flow is completely tamed: it is linear motion
+inside the orbits of a free analytic $\T^r$-action, with point-dependent slope
+$\omega(z)$, constant along each orbit.
+\end{checkpoint}
+
+\begin{caution}
+A single geodesic need not be dense in its full torus orbit.  By
+\eqref{eq:flow-inside-torus} its closure is $\{\Phi_\theta(z):\theta\in H_z\}$,
+where $H_z=\overline{\{t\omega(z)\}}\subset\T^r$ is a subtorus.  Only at points
+of $\Uirr$ is $H_z=\T^r$.  Whenever we need to reason about the whole orbit
+through a single geodesic --- as in the proof of
+Proposition~\ref{prop:contact} and in note~7 --- we stand at a point of
+$\Uirr$.
+\end{caution}
+
+\section{The contact bound}
+
+\begin{proposition}\label{prop:contact}
+$r\le n$.
+\end{proposition}
+
+\begin{proof}
+Pick $z\in\Uirr$ and let $\iota_z:\T^r\to S^*M$, $\iota_z(\theta)=\Phi_\theta(z)$,
+be its orbit map.  Since $\omega$ is constant on orbits, the flow and the
+action commute, and by \eqref{eq:flow-inside-torus} the flow acts on this orbit
+as translation by $t\omega(z)$.  Those translations preserve
+$\iota_z^*\alpha$, since $(G^t)^*\alpha=\alpha$, and they are dense among all
+translations of $\T^r$ because $z\in\Uirr$; by continuity $\iota_z^*\alpha$ is
+invariant under \emph{every} translation, hence has constant coefficients,
+hence is closed:
+\[
+    \iota_z^*d\alpha=d(\iota_z^*\alpha)=0 .
+\]
+Let $W\subset T_z(S^*M)$ be the tangent space of the orbit, of dimension $r$ and
+containing $X_z$ by \eqref{eq:X-decomposition}.  Since $\alpha(X_z)=1$, the
+subspace $W\cap\ker\alpha_z$ has dimension $r-1$, and the display says
+$d\alpha$ vanishes on it: it is isotropic in the symplectic vector space
+$(\ker\alpha_z,d\alpha)$ of dimension $2n-2$.  Isotropic subspaces have at most
+half the dimension, so $r-1\le n-1$.
+\end{proof}
+
+\begin{idea}
+This is one half of a squeeze.  Note~8 produces at least $n$ directions from
+below, using the descent theorem of note~7, and the two bounds meet exactly at
+$r=n$.
+\end{idea}
+
+\end{document}

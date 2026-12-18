@@ -1,0 +1,695 @@
+% Created: 2026-10-07
+% Edited: 2026-10-09, 2026-10-12, 2026-10-14, 2026-10-15, 2026-10-16, 2026-10-18, 2026-10-19, 2026-10-20, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-24, 2026-11-27, 2026-11-28, 2026-12-04, 2026-12-07, 2026-12-11, 2026-12-15, 2026-12-16
+% Purpose: Cross-topic results, proof ideas, and evidence for planar Dirichlet Pólya.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\ev}[1]{\textsf{[#1]}}
+\newcommand{\Nle}{N_{\le}}
+\newcommand{\Nlt}{N_{<}}
+\begin{document}
+\section*{Planar Dirichlet P\'olya}
+This survey compares the arguments and evidence across topics as of
+16 December 2026. See the \href{../frontier/active-questions.tex}{open questions}
+for the perforated-square tests and the \href{research-map.tex}{research map}
+for the full arguments and their checks.
+
+\section{Target and current status}
+
+\textbf{Target.} For every nonempty bounded open $\Omega\subset\mathbb R^2$
+of area $A$, prove or disprove $\lambda_j(\Omega)\ge4\pi j/A$ for all
+$j\ge1$. Equivalently, $\Nle(E)\le AE/(4\pi)$ for all $E>0$. Here
+$H=-\Delta_\Omega^D$ is the Friedrichs Dirichlet Laplacian with form
+domain $H_0^1(\Omega)$, and eigenvalues are counted with multiplicity.
+There is no regularity, connectedness, convexity or topology assumption.
+A disproof requires a strict surplus for the ordinary scalar problem.
+
+\textbf{Status.} Open. The strongest universal bound recorded here is
+\[
+ \frac{A\lambda_j}{4\pi j}\ge\frac{\pi}{4J}>0.94816,\qquad
+ J=\frac{339287602119}{409600000000}.
+\]
+The Riccati sweep, the sixteen-translation multiplier argument and its
+integer certificate have recorded independent checks \ev{cap}.
+The same universal multiplier comparison has a ceiling below $0.9983$.
+A sharp proof by this route would need an additional estimate
+(Section~7). Historical coefficients and formalization scope are
+in Section~9. This briefing reports prior checks.
+
+\textbf{Which cases matter?} The bounded simply connected case is
+covered by Tang--Wang \ev{pre}. Under that input a counterexample needs
+a multiply connected component. Concentric annuli \ev{pub}, eccentric
+annuli and a square with one strictly interior parallel square removed
+\ev{cap}, thin confocal elliptic rings and long stadium rings \ev{aud}
+satisfy strict P\'olya. General doubly connected domains remain open.
+At rank three the internal lower bound is $A\lambda_3\ge37.3701$
+\ev{an+ex}. The stronger external claim $A\lambda_3>12\pi$
+\ev{pre} needs certificate replay. The one-percent finite test is
+unevaluated. The sharp gamma average reaches shape $19/7$ \ev{an+ex}.
+Only selected algebra checks support the supplied shape-six argument
+\ev{sup}. Neither gives the count at a single energy.
+
+\textbf{Evidence.} \ev{pub} published paper. \ev{pre} external preprint.
+\ev{aud} internal analytic proof with recorded independent review, subject
+to its inputs. \ev{an} written analytic argument without a recorded
+independent audit. \ev{sup} supplied manuscript with bounded checks,
+pending full audit. \ev{cap} computer-assisted proof with audit and
+certificate replay or regeneration. \ev{ca} computer-assisted without
+independent replay. \ev{ex} exact finite computation. \ev{num} floating
+point. \ev{cond} conditional on a hypothetical strict violation.
+Agreement among model runs alone supplies no verification.
+
+\section{Finite models and geometric reductions}
+
+\subsection*{Perforated squares and conforming searches}
+The \href{../frontier/active-questions.tex}{square test} fixes the host,
+the spectral level and the sizes of the individual holes at each scale.
+A uniform error of smaller order than the enclosing area would suffice.
+The \href{../counterexample-searches/2026-12-16-square-interface-bound.tex}{interface bound}
+\ev{aud} controls the total length of shared sides between intact and
+perforated cells. It still permits a positive density of changes on
+bounded scales. This is the gap in the
+\href{../circular-holes/2026-12-16-dirichlet-screen-chain.tex}{Dirichlet screen estimate}.
+Section~8 describes a periodic alternative. In the reverse direction,
+the \href{../counterexample-searches/2026-12-16-resonant-grid-masks.tex}{passage cuts}
+leave the joint loss from detached clusters open.
+
+\textbf{Finite conforming searches.}
+Split unit grid squares southwest to northeast. For a finite vertex
+set $J$ use all its continuous affine hats. Charge $A_J$, the full
+area of the incident triangles. For rational $T>0$ let $n$ count
+negative eigenvalues of stiffness minus $T$ times the consistent mass
+matrix. Then $TA_J<4\pi n$ is decisive, and refinement detects any
+strict continuum violation in principle \ev{an}. At mesh $h$ take
+$T=h^2E$. The cubic interpolation comparison using the $0.94816$ bound
+excludes even an inclusive surplus for every such $J$ at
+$T\ge41/25$ \ev{cap}. A small-$T$ search must keep all couplings.
+Removing one or two interior vertices from a full patch saves zero
+area. Two disjoint three-vertex deletions on a $6$-by-$6$ mask give
+both signs of the departure from additive loss. Both signs also occur
+for each of the $1225$ pairs of triangles in the tested interior
+of an $8$-by-$8$ mask at suitable thresholds \ev{ex}. Exchanges and
+larger searches found no certified surplus.
+
+\subsection*{Optimizer instability}
+A first-violating-topology optimizer at the last slot of a cluster of
+multiplicity $m$ admits a calibrated state with real positive
+second-variation index at most $m(m+1)/2-1$ \ev{an}. To get a
+contradiction, use the actual count surplus to force index at least
+$m(m+1)/2$ for every state. The lower-mode resolvent and mixed
+Schur terms have signs that cannot be discarded.
+
+\subsection*{Finite tests for approximate P\'olya}
+Let $\Gamma=\sup_{D,E}4\pi N_{D,\le}(E)/(|D|E)$ over bounded nonempty
+planar open sets and $E>0$. A finite mask test yields either
+$\Gamma\le100/99$ or a strict violation of full P\'olya.
+Weighted cells give a separate sufficient test. In the
+\href{../finite-tests/2026-12-16-collective-hole-counts.tex}{simultaneous hole test},
+a bordered matrix bounds the deletion loss for every subset. The
+maximization over subsets and the continuum comparison for the
+five-point experiments remain open. None of the finite programs
+has established the one-percent bound.
+
+A different localization proposal uses $e=1.001$,
+$x_+=\max(x,0)$ and uniformly translated open Dirichlet tiles of side $128$.
+The conjectured inequality
+\[
+ (4\pi N_D(1)-e|D|)_+
+ \le \mathbb E_\tau\sum_Q(4\pi N_{D\cap Q}(e)-e|D\cap Q|)_+
+       +96|D|/128^2
+\]
+together with $4\pi N_{D\cap Q}(e)\le1.003e|D\cap Q|$ would give
+$\Gamma\le1.009862375<100/99$. Local rank is at most $1262$
+\ev{ex}. The normalized raw cut loss on large filled squares tends
+to $0.0320581\ldots$ and a separate harmonic-interface charge is
+at least $56\pi/128^2$, both above $96/128^2$. A supplied
+Cauchy--Riemann trace balance between cross-interface transport
+and interface defect leaves the joint index open.
+
+\textbf{Four round holes.} A local violation is conjectured to
+transfer at $E=1.002$ to a square of side at most $128$ with at most
+four round holes and ratio greater than $1.001$. The supplied
+finite list, at most one domain per rank, uses an unspecified number
+of holes. Five large disks obstruct general four-disk outer approximation.
+Loss is neither submodular nor supermodular. At regular square energy
+the exact count for material $U$ is $n_{\le1}(M_U)$ for the positive
+matrix of minimum positive-energy corrections to square negative modes.
+The volume-moment relaxation remains open. The corresponding Bloch
+loss uses the joint negative index on the full form-dual annihilator
+of $H_0^1(U)$ to detect positive-capacity sets of zero area \ev{sup}.
+
+For $1.002<E<1.0021$ off the square spectrum, let $\gamma$ be the
+joint circle trace and $\Pi$ the projection to orders $|n|\le128$
+on each circle. The inclusive count with $\Pi\gamma u=0$ is
+$N_Q(E)-n_-(\Pi\gamma(H_Q-E)^{-1}\gamma^*\Pi)$. Removing the interior
+disk counts leaves the nonpositive exterior index with a positive
+high-angular Dirichlet-to-Neumann term. Shrinking radii by $0.96$
+permits comparison at energy at most $1.000215E$, possibly exceeding
+the area budget. The omitted tail above $T>E$ is positive with norm
+at most $(2\sqrt T+2/r_{\min})/(T-E)$ \ev{sup}. The earlier numerical
+tests near a double pole gave $49$ and $51$ negative directions after
+a tail charge, versus $20$ and $22$ needed \ev{num}. A subsequent
+certificate \ev{cap} takes $E=1.00205$, $\ell=\pi\sqrt{1658/(E+\epsilon)}$,
+$|\epsilon|\le10^{-8}$, square side $\ell$, four centres at
+$\{\ell/4,3\ell/4\}^2$, radii $\ell/4-0.01$. Removing the pole
+subspace before inversion gives count $\le274$ throughout, including
+$\epsilon=0$, below an area budget $>280$. The joint index lower
+bounds away from zero are $26$ for positive and $28$ for negative
+$\epsilon$. Separate geometric cuts \ev{cap} give count $\le247$
+at $\epsilon=\pm10^{-8}$, without estimating the trace index.
+Uniform control over independent centres and radii,
+the geometric replacement and the localization step remain open.
+
+\subsection*{Finite normal compressions}
+For positive Hermitian $m\times m$ weights $M_j$ summing to $I$, sites
+$p_j\in\mathbb R^2$ and $H(p)=\sum_j|p-p_j|^2M_j$, the conjectured
+$F(E)=\int n_-(H(p)-EI)\,dp\le\pi mE$ implies the full
+Dirichlet conjecture by spectral truncation and gauge modulation.
+Strict and inclusive counts agree after integration since the
+threshold determinant has a null zero set. The following disk
+conjecture is equivalent \ev{aud}. Compress $\sum_j|z-a_j|^2|v_j|^2$
+to any complex $m$-plane in $\mathbb C^N$ with sites in the closed
+unit disk. Writing $e_k$ for the maximum of its $k$-th eigenvalue
+on that disk, the open bound is $e_k\ge k/m$. One strict area excess forces a fixed relative
+shortfall for every sufficiently large $n$ at $k=n,\ m=n^2$.
+Thus $e_n\ge(1-o(1))/n$ uniformly would suffice. The converse transfer
+from a matrix excess to a scalar Dirichlet violation is open.
+
+The integral matrix bound holds at pairwise distances at least
+$(113/56)\sqrt E$ after coalescing coincident sites \ev{aud}.
+The sharp bound fails for the relaxation keeping only two matrix
+moment inequalities. Flat magnetic cutoffs have strict integrated
+excess \ev{an}. A proof must use the genuine common positive
+weights or another structure that excludes these examples.
+
+\section{Conventions and exact reductions}
+
+Use $\Nlt(E)=\#\{\lambda_i<E\}$, $\Nle(E)=\#\{\lambda_i\le E\}$
+and one-sided limits at thresholds. Test the last index in each
+cluster. Conormals point out of each piece. Min--max, domain
+monotonicity, Faber--Krahn, Krahn--Szeg\H{o} and Li--Yau hold for
+arbitrary bounded open sets. Inner exhaustion and componentwise
+counts reduce the weak conjecture to smooth connected domains with
+finitely many holes. Dilation and disjoint replication preserve
+normalized violations. Fixed-domain Weyl asymptotics lack uniformity.
+If the complement in the sphere has $m+1$ connected components,
+$1\le m<\infty$, cutting a shortest spanning tree gives
+$\Nle(E)\le AE/(4\pi)+C\sqrt{mAE}$ with an absolute constant
+\ev{aud} assuming the simply connected theorem. The sign remains open.
+
+\textbf{Circular domains suffice.} Every strict violation transfers to an
+outer disk minus finitely many disjoint closed interior disks (packing the
+complement in measure plus monotonicity). No bound on hole count, radii,
+separations or rank comes with it.
+
+\textbf{Finite certificates are complete in principle.} For a conforming
+trial space of dimension $j$ with mass and stiffness matrices $M,S$,
+certifying $M\succ0$, $qM-S\succeq0$ and $A_+q<4\pi j$ ($A_+$ an upper area
+bound) proves a violation. Increasing $q$ slightly permits the strict
+test $qM-S\succ0$. Form density gives a rational polygon
+and rational trials for every strict violation. Ritz values bound
+eigenvalues from above. An unfavourable trial space excludes nothing.
+Include all cross terms, lower modes, multiplicities, mass corrections
+and area costs.
+
+\textbf{Computability} \ev{an}. With
+$\mathcal P=\inf_{\Omega,j}|\Omega|\lambda_j/j$, for every $\eta>0$
+a terminating procedure returns rational $L$, a rational polygon $P$
+and $j$ with $L\le\mathcal P\le|P|\lambda_j(P)/j<L+\eta$
+using exact rational inertias on grid blocks. This gives a weaker
+universal bound or a strict counterexample at positive tolerance.
+The test has not been run. Computability leaves equality open.
+
+\section{Simply connected domains and physical transmission}
+
+Tang and Wang (Dirichlet preprint v7) prove $|\Omega|\lambda_j>4\pi j$
+for bounded simply connected planar domains without regularity.
+Their Neumann preprint (v3) proves $|\Omega|\mu_j<4\pi j$ ($\mu_0=0$)
+for bounded simply connected Lipschitz domains. Internal reading of
+both \ev{pre} found no gap. Public formalizations and earlier pinned
+Dirichlet CI checks are separate evidence. Neither was built locally.
+This excludes unions of simply connected domains, including convex
+and conformal-disk candidates.
+
+Dirichlet transport along conformal growth has positive trace-class
+generator of total integrated trace $EA/2$. A resonance of multiplicity
+$m$ costs $m$ completed phase turns, and a positive tail gives strictness.
+The Neumann commutator is indefinite. Its proof uses a Fredholm
+determinant, an integer phase count and rank-one normalization at
+small energy. A separate supplied Dirichlet argument via strict Landau
+counts only sketches its angular Fredholm index lemma \ev{sup}.
+
+\textbf{Annular test.} At $E=1$, inner radius $a$ small, outer
+radius $b=j_{2,1}+a^3$, the physical count is five. For a radial
+slit the completed turns and cut count are each four \ev{aud}.
+The review checked the order-two mechanism and multiplicities
+without a certified radius threshold. Higher orders \ev{sup}.
+For a circular radial branch $-\nu^2$ with $4<\nu^2<17/4$,
+multiplication by $\sin(\theta/2)$ yields at most three nonpositive
+directions from the five occupied angular modes. Imposing zero
+evaluation on the slit retains four \ev{aud}. The winding multiplier
+for consecutive eigenvalues compares different energies. Entire waves
+plus all multipoles at one point per hole have dense boundary traces
+off the Dirichlet spectrum. The coupled phase budget remains open.
+
+\textbf{Physical index for one hole} \ev{aud}. Fix smooth Jordan
+domains $H\Subset F$, set $\Omega=F\setminus\overline H$ and take
+$E=k^2$ off all three spectra. Write $N_D=N_{D,\le}(E)$.
+For $D=F,H$ and a positively oriented boundary parametrization $z$,
+solve $V'=-ik(z'S^*+\bar z'S)V/2$ with $V(0)=I$ for the unilateral
+shift $S$ on $\ell^2(\mathbb N_0)$. Let $\theta_j(D)\in(0,2\pi)$
+be the nonzero angles of $V(\mathrm{end})^*$, with multiplicity.
+Set $p_D(x)=\#\{\theta_j(D)>x\}$ and $q_D(x)=N_D+p_D(x)$.
+Baur's Jordan identity (Theorem~1.1, arXiv:2612.01944) gives
+$\int_0^{2\pi}q_D(x)\,dx/(2\pi)=E|D|/(4\pi)$.
+With outward conormals and zero exterior trace,
+\[
+ G=N_F-N_H-N_\Omega=n_-(\Lambda_\Omega+\Lambda_H)
+ \quad\text{on the hole boundary}.
+\]
+A sufficient open inequality for one hole is
+\[
+ G\ge\sup_{0<x<2\pi}(p_H(x)-p_F(x)).\tag{B1}
+\]
+Indeed, this says $N_\Omega\le q_F(x)-q_H(x)$ for every shift,
+and its average is P\'olya. The supremum is the minimal number
+of wraps over all unitary identifications of the two angle
+lists, by matching ordered angles. A geometric slit need not
+implement the matching. For each fixed pair and frequency the
+angles, ordered decreasingly with multiplicity, satisfy
+$(j!\sqrt{\theta_j(D)})^{1/j}\to k\,\mathrm{cap}(\overline D)/2$
+with logarithmic capacity normalized by $\mathrm{cap}(\overline B_r)=r$.
+One has $p_F(x)-p_H(x)\to+\infty$ at zero, leaving finitely many
+jumps to test. It suffices to examine downward jumps of
+$q_F-q_H$, retaining coincidences. The cutoff depends on geometry
+and frequency. Already for two disks
+inside a larger disk the analogous supremum with the sum of
+the two hole counts can be infinite.
+
+\textbf{Flux and slits} \ev{aud}. At $x=2\pi\beta$, $0<\beta<1$,
+$q_F(x)-q_H(x)$ bounds the inclusive count with matching
+Aharonov--Bohm flux $\beta$ for smooth boundaries. The scalar
+count at zero flux need not be below the flux average, as the
+ground level of a concentric annulus shows. For several holes,
+positive shifts $s_j$ with $t=\sum s_j<1$ give an analogous bound
+$q_F(2\pi(1-t))-\sum q_{H_j}(2\pi(1-s_j))$ on the count with
+matching fluxes. Uniform marginals for $t$ and all $s_j$ are
+impossible by taking expectations. Comparison of $G$ with the
+angle discrepancy at zero flux remains open.
+
+In the order-two example above a four-arc slit \ev{cap} attains five
+completed turns, while every radially nondecreasing slit gives
+at most four. For a fixed smooth simply connected host, finitely many fixed
+interior centres and fixed energy band $0<E\le K$, one tree of
+slits pays the strict count by turns throughout the band when all
+disjoint smooth closed Jordan holes lie in radius-$a$ balls about the centres
+and have total area at least $\eta a^2$ for fixed $\eta>0$ and
+sufficiently small $a$. This does not control fixed large holes.
+Releasing two slits together can recover arbitrarily many levels
+even if neither alone recovers any.
+
+\section{Eccentric annuli}
+
+\textbf{Theorem} \ev{cap}. For $\Omega_{r,d}=B(0,1)\setminus
+\overline{B(de_1,r)}$, $0<r<1$, $0\le d<1-r$,
+$(1-r^2)\lambda_j>4j$ for every $j$. Tangencies and several holes
+are excluded. An analytic and source audit and exhaustive certificate
+regeneration on 19 October 2026 assume the arithmetic libraries,
+compiler and hardware. There is no formalization or referee report.
+
+With $c_m(t)=(Y_m-iJ_m)/(Y_m+iJ_m)$ evaluated at $t$,
+$L_\ell(k,\mu)=\sum_m|c_m(k)-c_{m-\ell}(\mu)|^2$,
+$\mathcal B(t)$ the sum of continuous Hankel phases divided by
+$\pi$ starting at zero, $\mu=rk$ and $x=dk$, one has
+\[
+\Nle(k^2)\le\mathcal B(k)-\mathcal B(\mu)-\frac1{3\pi}\sum_\ell
+J_\ell(x)^2L_\ell(k,\mu).
+\]
+The weights sum to one. On $k^2-\mu^2=4j$ it suffices to have
+$\inf_\ell L_\ell>3\pi(\mathcal B(k)-\mathcal B(\mu)-j)$.
+By $\mathcal B'(t)\le t/2+3/5$ the right side is at most
+$9\pi\delta/5$, $\delta=k-\mu$. Reflection removes the offset.
+The disk bound $\lambda_j(\mathbb D)>4j+1$ (Filonov--Levitin--Polterovich--Sher
+above frequency $10$, Barta and Sturm below) excludes $\mu\le1$ and
+$\delta\le3/2$ at $j\ge3$. An analytic estimate with exact replay gives
+$L_0(k,k-\delta)>149k/100-23\ge27k/20+5$ for $k\ge200$,
+$3/2\le\delta\le k/4$. Computations cover phase derivatives,
+reflection, the disk envelope and compact two-frequency regions.
+A computer-free proof remains open. The zeroth phase derivative
+diverges like $1/[2t(\log(t/2)+\gamma)^2]$. The common-phase
+area target fails at $k=77/20$, $\mu=131/50$ (count $2$ against
+$79581/40000$). A half-line Jacobi exact-area proof for concentric
+annuli \ev{sup} has no known eccentric bridge.
+
+\section{Other restricted results}
+
+\textbf{Thin outer annulus with arbitrary removals} \ev{aud}. Let
+$G=B_1\setminus\overline{B(c,1-h)}$, $|c|\le h$, $\varnothing\ne\Omega
+\subset G$ open, $b=|G|-|\Omega|$. If $h\le10^{-4}$ and
+$(h^2+b)\sqrt E\le10^{-6}$, counting is strict at $E$ (tangency allowed).
+So with at most $M$ holes, violating sequences tending to zero area have
+rank $\gtrsim_M h^{-3}$.
+
+At rank three, the external strict inequality claimed by L.~Song
+\ev{pre} needs replay of four certificates with negative controls
+and verification of the strip coarea lemma. The internal bound
+in Section~1 falls short of $12\pi$.
+
+The supplied rank-two sweep kernel $\cos(\sqrt E(y-z)/3)\sqrt E/4$
+is claimed to give the sharp inclusive count if
+$\sqrt E\,\operatorname{diam}I_x\le3\pi$ for almost every section in
+one direction, possibly disconnected \ev{sup}. A longer interval
+has at least three positive transverse directions. This and the
+two supplied periodic arguments in Section~8 had their finite
+inequalities checked on 15 December, without full analytic audit.
+
+\section{Reusable all-domain analytic structure}
+
+\textbf{The sweep and its limitation} \ev{cap}. At unit energy fix
+a bounded even nonnegative compactly supported Fourier multiplier
+$b$, positive on an interval. On every finite union of bounded open
+intervals $I$ compress by zero extension, $B=1_I b(-i\partial_y)1_I$.
+The sufficient test
+\[
+ \|Bu\|^2\ge\|u\|^2-\|u'\|^2\qquad (u\in H^1_0(I))
+\]
+gives coefficient $\pi/(4\int_0^\infty b)$ relative to P\'olya.
+A matrix Riccati phase plus the completed count grows at rate at
+most $\operatorname{tr} B/\pi$ and cannot increase at interfaces.
+The older supplied constructions claim $0.93098\ldots$ and, with
+one translation, $0.93439\ldots$ \ev{sup}. The certificate in
+Section~1 combines sixteen translations. A periodic test forces
+$\int_0^\infty b>\pi/4+0.0014$ even for bounded even nonnegative
+integrable $b$ satisfying the same test on all such $I$.
+
+At a regular product cut let $Z$ be the Neumann-to-Dirichlet map
+of the preceding piece, Dirichlet elsewhere. Cuts in smooth connected domains approximate
+every real self-adjoint finite-rank map with smooth compactly
+supported range in a topology testing the signed phase correction
+\ev{aud}. Thus a local rate bound on actual trajectories still
+requires the full test above. For $b(p)=\sqrt{(1-p^2)_+}$, the
+radian phase $\operatorname{tr}\arctan(B^{1/2}ZB^{1/2})$ can gain
+more than one quarter of the area swept between identical sections
+across a single hole. Both preceding mixed problems can have positive
+form, with other holes farther upstream. A new approach could
+charge the cost of preparing the data.
+
+\textbf{Cut coordinates.} At $E=\lambda_k<\lambda_{k+1}$ let
+$S=\sum_{i\le k}\lambda_i$, $r=S/(kE)$, $t=AE/(4\pi k)$. Then $r>1/4$ and
+$t\ge2r/(4r-1)$, so cuts with $r\le1/2$ satisfy P\'olya. With $c_{ij}=\int\bar zu_iu_j$,
+Bergman projection $P$, $p_i=\|Pu_i\|^2$, $h_i=4p_i/\lambda_i$ one has
+$\sum_j(\lambda_j-\lambda_i)|c_{ij}|^2=2$,
+$\sum_j(\lambda_j-\lambda_i)^2|c_{ij}|^2=4\lambda_i$. With the exact area
+trace $\sum h_i=A/\pi$ \ev{sup},
+$t\ge2r/(4r-1)+E\mathcal R_k/(4k)$, $\mathcal R_k=\sum_{i>k}h_i$. The
+target $\mathcal R_k\ge2k(1/E-1/(4S/k-E))$ is false on square-plus-disk
+domains (which satisfy P\'olya). The inequality $\mathcal R_k\ge(2S-kE)/E^2$ is open and
+would give $\lambda_j>3.5\pi j/A$, weaker than Section~1. Every bound $E\mathcal R_k\ge c\sum_{i\le
+k}p_i$, $c>0$, fails by homogenization (with $r\to1/2$). For
+$\rho=\sum_{i\le k}u_i^2$ the heat kernel gives $\rho\le eE/(4\pi)$.
+The newer directional localization bound \ev{aud} gives
+$t\ge j_{0,1}^2/4-O((1-r)^{1/4})$ as $r\uparrow1$, with
+$t>1$ for $1-r\le10^{-5}$, uniformly in domain and rank.
+Equal disks attain the limiting constant.
+
+\section{Coupled screens and collective obstacles}
+
+\textbf{Boundary form for the periodic screen test.}
+Use periods $L,m$ with $L>0$, $m$ a positive integer. Prescribe
+zero trace on $G_r$ in each horizontal circle at $y=r$ for $0\le r<m$.
+The \href{../frontier/decisive-lemmas.tex}{two-twist comparison (S)}
+asks whether the mean inclusive count at one is bounded by the
+total open length divided by $4\pi$. On row $r$ use the admissible
+$H^{1/2}$ trace $v_r$ vanishing on $G_r$, with horizontal Fourier
+coefficients $v_{rj}$ at $p_j=2\pi j/L+\beta$. Set
+$v_m=e^{i\alpha}v_0$, $q_j=\sqrt{1-p_j^2}$ with positive imaginary
+part outside the band and continuous limits at zero. Use independent
+uniform $\alpha\in[0,2\pi)$ and $\beta\in[-\pi/L,\pi/L)$.
+The strip interiors with Dirichlet
+endpoints have positive shifted form. Subtracting the Helmholtz
+extensions leaves exactly the nonpositive index of
+\[
+ \sum_{r=0}^{m-1}\sum_{j\in\mathbb Z}\frac{q_j}{\sin q_j}
+ \left[\cos q_j(|v_{rj}|^2+|v_{r+1,j}|^2)
+          -2\operatorname{Re}(\overline{v_{rj}}v_{r+1,j})\right].
+\]
+The \href{../frontier/decisive-lemmas.tex}{two-row calculation (S2)}
+reduces the vertical average to singular values of one block.
+For three or more rows the same trace occurs on two bonds.
+The estimate holds when every row is either completely open
+or completely closed. For general openings, the
+\href{../frontier/obstructions.tex}{spacing and twist examples}
+show why the horizontal average and the choice of spacing matter.
+With row spacing $d$ and vertical period $md$, fix $L,m$ and the
+screens with $0<|G_r|<L$. The large-spacing limit satisfies
+$\liminf_{d\to\infty}(Lmd/(4\pi)-\mathbb E N_{\rm screens,\le}(1))
+\ge 32\sum_r|G_r|/(33\pi^2)$ \ev{aud}. This supplies no estimate
+at unit spacing. The horizontal frequencies on adjacent rows
+must be coupled.
+
+\textbf{Period restriction} \ev{aud}, assuming the finite sweep.
+At energy one the inclusive two-twist mean on any open material
+of a flat torus with a primitive period $\le3\pi/2$ is at most
+its material area over $4\pi$. This excludes a physical periodic
+surplus in that regime. The corresponding area bound for the
+screen domain charges the entire cell, so (S) is stronger.
+
+\textbf{Exterior phase.} For any finite union $K$ of mutually
+separated closed disks, let $\Xi_K(s)=-(2\pi i)^{-1}\log\det S_K(s)$
+use exterior Dirichlet scattering with outgoing first-kind Hankel
+functions, lifted continuously from zero. A principal argument loses
+whole turns. The bound $\Xi_K(s)\ge |K|s^2/(4\pi)$ at every $s>0$
+for all such $K$ would suffice \ev{an}. A violation in a room
+would give a packing of its complement in a cell whose large
+repeated patches have an extensive phase deficit. Conversely a strict
+phase deficit promotes to a bounded violation. For fixed disks
+compactly inside a unit cell let $F(E)$ be the inclusive twist
+mean of the material count, $F(E-)$ the strict mean, $K_R$ the
+repetition in all full cells inside $B_R$. At $E=s^2>0$,
+\[
+ \frac E{4\pi}-F(E)\le\liminf_{R\to\infty}\frac{\Xi_{K_R}(s)}{\pi R^2}
+ \le\limsup_{R\to\infty}\frac{\Xi_{K_R}(s)}{\pi R^2}
+ \le\frac E{4\pi}-F(E-)
+\]
+\ev{aud} with the circle trace and asymptotic inputs.
+For the same fixed motif the Dirichlet count on an $n$ by $n$
+array satisfies $d_n(E+\delta)\ge n^2 F(E)-O_{E,\delta}(n)$
+for fixed $\delta>0$. Thus if $4\pi F(E)>E(1-|K|)$, choose $\delta$
+within the strict margin, then take $n$ large. For other geometries
+justify the transfer separately.
+The repeated four-disk test has an extensive phase surplus
+\ev{cap} under those inputs. More generally it holds for full
+square-grid cells of side $a$ inside $B_R$, or fixed square blocks
+of such cells, with one centred disk per cell of radius in
+$[2499a/5000,a/2)$, for fixed $0<sa\le64$ and large $R$.
+
+\textbf{Directional index for periodic obstacles} \ev{sup}.
+Write $\mathcal N_K(E)$ for the inclusive count per lattice cell of
+area $A$ averaged over normalized Bloch twists, with Dirichlet
+conditions on $K$. At every energy the first argument claims
+\[
+ \mathcal N_K(E)\le \frac{E(A-|K|)}{4\pi}
+    -c\sum_i\min\{Er_i^2,\sqrt E\,r_i\}
+\]
+for finitely many disks per cell with all centre distances, including
+periodic images, at least $C(r_i+r_j)$ for absolute unspecified
+$C>1,c>0$. First-order propagation gives a mean index for each
+direction. Principal angles charge the split against the disk phase.
+The regular resolvent remainder needs large separation. Check its
+uniform norm for many small disks before relying on the claim.
+
+On a square torus a second argument claims
+$A-4\pi\mathcal N_K(E)/E\ge .05672|K|$ for any closed obstacle.
+For each $0<\theta<.05672$ it claims coefficient one if every
+axis-parallel square of side $l_\theta/\sqrt E$ in the periodic array
+has obstacle fraction at most $\theta$, for some $l_\theta>0$.
+In particular factor $4.2$ suffices for disks with
+$\sqrt E\max_i r_i\le\rho_*$ for an unspecified $\rho_*>0$.
+A Dirichlet trial space on the cut cell works at every twist. A bound
+on the mean leaves individual twisted counts and the outgoing phase
+problem open.
+
+In a unit square torus the small-obstacle loss is asymptotic to
+$C_E(K)/(4\pi)$ as the $(-\Delta+E)$-capacity tends to zero,
+uniformly for $E\ge1$ \ev{an}. The sharp mean count for any closed
+square-periodic obstacle of period $P$ is available for
+$P^2E\le2\pi^2$ \ev{ex}. Occupied modulations of an area charge
+can predict a mean exceeding $6.43666$ for a strip of width $1/10$
+at $81\pi^2$ when the true count is zero \ev{ex}.
+
+\section{The Doppler bound and its scalar obstruction}
+
+The older nonnegative Doppler witness gives
+$A\lambda_j/(\pi j)>6596868440064/2150618428331=3.06742858\ldots$
+\ev{ca}. Its scalar Fourier caps use mass and centred moments.
+The outward-rounded checker assumes binary64 arithmetic with
+correctly rounded square roots. The earlier multishift coefficient
+$3.011904759596654\ldots$ has independent analytic and exact
+certificate checks. Lean covers 129 supporting theorems and,
+separately, 116 multishift theorems without the final assembly.
+Neither formalizes the current bound or P\'olya.
+The scalar Doppler relaxation loses common Euclidean structure.
+The flat model $f(q)=\mathbf1_{[0,\sqrt y]}(q)/(1+q^2)$, $y$ the
+positive root of $y=2\log(1+y)$, caps the coefficient of $\pi j/A$
+at $8/y\approx3.18362$. It is an abstract model. Signed duals
+need tail control above the cut. Sampled coefficients failed off-grid.
+
+\section{Obstructions to proposed mechanisms}
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Periodic loss} \ev{sup}. Even ignoring closed channels,
+a single angle-independent parameter caps the dense two-charge
+coefficient at $8/\pi^2$. Anglewise optimization is nonlocal and
+may fail upon compression. At separation one a fixed positive
+bonus proportional to removed area is impossible since tiny disks
+can fill almost the whole cell.
+\item \textbf{Supplied obstructions of 11 December} \ev{sup}.
+Small holes in every direction through a null Besicovitch set obstruct
+a common transverse operator in one direction even with operator
+and direction adapted to the domain. Scalar weights satisfying
+both Fourier moments, all nonnegative-shift resolvent caps, the
+full Doppler identity and finite wave speed allow excess. The circular
+magnetic index with vanishing flux corrections never beats bracketing.
+Entrywise matrix estimates fail at three collinear sites. Exterior
+monodromy of the polynomial Fock oscillator has extra fixed vectors.
+In high dimension the supplied bounds cover one large rotational
+symmetry and require $k\ge((0.42-o(1))\sqrt d)^d$ for a violation.
+\item \textbf{Unsmoothing.} Abstract spectra obey heat and Riesz
+bounds while violating the count. Li--Yau, Yang and Kac cannot
+give gamma rungs above $2$ or power-sum rungs above $1$.
+Two scalar moments, multiplicities, positive traces, divergent
+third moments and normality still allow excess. Seek polarization
+or common Euclidean support.
+\item \textbf{Auxiliary positivity.} Spin-two hyponormality and
+the full Cauchy weak-Schatten estimate fail on the disk. The
+commutator-trace lower bound fails at rank one. Square-plus-disk
+examples defeat full-shadow and mean-only arguments.
+\item \textbf{Truncation.} Degree $o(R)$ misses angular sectors
+on large fixed-width annuli. Wavelength-scale frequencies can
+suffice there. Finite Fourier moments may overcount a striped
+obstacle even with empty hard spectrum. Diagonal resolvent tests
+double-count a common pole.
+\item \textbf{Interfaces.} Serial rectangles allow arbitrarily large
+joint index with vanishing pairwise indices. Galerkin negative
+indices give lower bounds. For rooms linked by long thin tubes,
+every translation of a fixed-orientation square grid of side $L$
+can lose at least
+\[
+ c|D|E\min\big(1,\sqrt{\log(1/s)}/(L\sqrt E)\big)
+\]
+states between the uncut count at $E$ and the cut count at $(1+s)E$.
+This rules out paying for the cut by boundary length alone.
+\item \textbf{Phases.} A certified three-disk phase derivative can
+be negative without an area violation. Regular feedback preserves
+the deficient annular turn count. The homothetic angular generator
+has exponentially large spectral projections. Transverse operators
+can be indefinite. The filled problem with potential $E\mathbf1_\Omega$
+can have unbounded negative index at small $E|\Omega|$, contradicting
+only an auxiliary harmonic-filling estimate.
+\item \textbf{Geometry.} Filling can increase $A\lambda_j$.
+Stationary annuli prevent favourable first variation. Parallel
+collapse can leave a positive-capacity segment.
+\item \textbf{Local data.} Equal-area ensembles even in connected
+disks with round holes can agree in joint law on any fixed number
+of complete sections along bounded-turning curves, yet one has
+no levels through $E$ and the other retains any initial count
+in expectation. A common displacement of equal round holes
+can realize any Boolean function in the count up to an additive
+integer with identical material laws on fewer points than input
+bits. Squared-kernel tests can miss positive capacity.
+\item \textbf{Numerics.} Check meshes, clusters, phase lifts,
+off-grid errors and the mass matrix. A diagonal-mass error once
+produced a false periodic surplus.
+\end{itemize}
+
+\section{Counterexample frontier}
+
+No search has certified a domain violating the conjecture.
+
+\textbf{Collective losses.} At energy one let $L(K)$ denote the
+loss of inclusive count upon removing $K$ from a fixed host.
+For $R=78$ in a disk, take two staggered regular rings of $138$
+round holes each, of hole radius $1.598$ and centre radii $73.570$
+and $76.400$. The losses separately are at least $224$ and $121$,
+jointly between $224$ and $226$. The deficit $A/(4\pi)-N_{\le}(1)$
+after removing both rings is still at least $81.801324$ \ev{cap}.
+Numerous positive estimates for the excess in small compressions
+vanished on increasing the angular cutoff \ev{num}. An upper
+bound on a count cannot certify an excess.
+
+For each $0<c<\pi/2$ there is a fixed radius $a>0$ such that in
+all sufficiently large $B_R$ two rings of disjoint disks of radius
+$a$ can satisfy $L(K_0\cup K_1)=L(K_0)$ while $L(K_1)>cR$
+\ev{aud}. The tangent inner polygon blocks the outer region.
+Compactness preserves its count for small positive gaps, without
+a uniform aperture. The inner comparison alone precludes a surplus.
+For each fixed $s\ge2$ one can choose $s$ smooth spiral holes so each
+nonempty group costs exactly the same, with unbounded improvement
+in the disk deficit only for the full collection. Its count equals
+that of an annulus of smaller area \ev{aud}.
+
+\textbf{A reduction conditional on failure} \ev{cond} \ev{aud}.
+At energy one there would be smooth connected violations with
+arbitrarily small positive surplus, prescribed multiplicity
+$m\ge2$, and arbitrarily small congruent smooth strictly convex
+holes on a common square grid, of arbitrarily large total area.
+Every nonempty filling would have strictly negative surplus.
+A filling of total area at most $4\pi$ must then preserve the count
+by integrality, while adding exactly $m$ levels just below one.
+The construction starts with a violating minimal set of grid holes,
+replicates it and attaches a square through a narrow neck. Boundary
+variations on the square tune the multiplicity. Thus a high
+multiplicity can be arranged remotely. It does not identify the
+source of the surplus.
+
+\textbf{Finite exclusions} \ev{cap}. In the unit square let $K$
+contain closed axis-parallel square cores of side $1/40$ centred on $k\ge1$ sites
+of $(1/8,1/8)+\{0,1,2,3\}^2/4$, with $K$ compactly inside the cell.
+For $|e-65|\le1/128$, $e=E/(4\pi^2)$, the inclusive periodic mean
+is below $\pi e-0.23k$, sufficient for $|K|\le k/900$.
+In a Dirichlet unit square remove four equal axis-parallel closed
+squares of side in $(0,1/2)$ centred at $\{1/4,3/4\}^2$.
+Strict P\'olya holds for $|E/\pi^2-M|\le10^{-3}$ at all
+$M\le1700$ with at least six ordered positive representations
+as a sum of two squares.
+
+A strict violation would survive on a smooth inner witness placed
+inside a square. Pack its exterior in the square up to arbitrarily
+small area by finitely many arbitrarily fine disks. Shrinking those
+disks by $1/C$ leaves at most $(1-C^{-2})$ times the cell area in
+additional material, with the trial space unchanged. Thus a sharp
+bound for factors $C_n\downarrow1$ would suffice even with a separate
+positive radius cutoff at each $n$. A fixed factor of $4.2$ leaves
+this argument short.
+
+\textbf{Fixed periodic triangular hole}
+\ev{ex}. In the lattice spanned by $(2,0),(1,7/4)$ remove the triangle with
+vertices $(1,301/600),(107/100,749/1200),(93/100,749/1200)$.
+The hole area is $343/40000$ and material area $139657/40000$.
+Two replayed exact integer certificates prove that the inclusive mean
+count is below its area budget for $0<E\le120$. Each uses a different
+supported source (disk or square), a signed free resolvent with positive tails enclosed and all required phase--energy boxes. The claim is for this geometry and the periodic
+mean, with endpoints as stated. Earlier sampled Ritz counts gave peak
+ratio about $0.989$ and did not exclude a continuum surplus.
+Thin orthogonal strip grids of width $\le1/11$ are excluded analytically.
+\textbf{Scattering promotion.} A collective outgoing loss
+$\Xi_K(s)<|K|s^2/(4\pi)$ at one frequency for a smooth obstacle with
+connected exterior would give a perforated-square counterexample. Dilute tiny holes, rectangular teeth and fixed-profile corrugations
+are excluded. General finite-radius coherent clusters remain open.
+
+\textbf{Flat sign-line obstruction.} A real flat line with nontrivial
+holonomy around punctures has a counting excess on a smooth bounded
+planar base at $E=144/25$. The conforming cell witness was replayed in
+exact arithmetic ($229993/250000$ parameter boxes certified at $23/4$).
+Given those cell bounds and the scalar area identity, an independent
+review found no gap in the symmetry count, transfer and persistence of
+the trace. Thus real conjugation, local coordinate identities and that
+trace permit excess. The ordinary scalar domain problem has trivial
+holonomy around holes. The globally scalar Cauchy kernel is a potential
+extra input. A quantitative inequality using it remains open.
+
+\end{document}

@@ -1,0 +1,470 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\D}{\mathbb D}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\AlgArea}{\operatorname{AlgArea}}
+\newcommand{\dd}{\,d}
+\newcommand{\calW}{\mathcal W}
+
+\title{Two-Distance Fold Budgets,\\
+the Abel Visual Identity, and Signed Multiplicity}
+\author{}
+\date{July 2026}
+
+\hypersetup{
+  pdftitle={Two-Distance Fold Budgets, the Abel Visual Identity, and Signed Multiplicity},
+  pdfauthor={},
+  pdfsubject={An exact pairwise fold budget, a sharp Abel boundary identity, and signed multiplicity},
+  pdfkeywords={filling area, distance functions, fold budget, Abel summation, visual map, signed multiplicity}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note first proves an exact two-distance fold budget: the signed boundary
+degree fixes a parallelogram area, while every Jacobian sheet with the
+opposite relative orientation is charged a second time.  It then proves the
+sharp Abel identity for the visual maps associated with the boundary-distance
+profiles of an exactly normalized filling.  All infinite differential forms
+are constructed at a fixed Abel radius \(0<r<1\), with explicit uniform tail
+estimates that justify distributional exactness and weak Stokes.  The
+resulting density is identified with the signed multiplicity of the harmonic
+visual extension.  A complete parameterized measurability argument makes the
+integrated excess estimate rigorous.  No topological conclusion is asserted
+here.
+\end{abstract}
+
+\section{Distance-profile and visual notation}
+
+Put
+\[
+ C=\mathbb R/2\pi\mathbb Z,
+ \qquad
+ d_C(s,t)=\min_{k\in\mathbb Z}|s-t+2\pi k|.
+\]
+Let \((M,g)\) be a compact connected oriented smooth Riemannian surface with
+one boundary component, and let
+\(\iota:C\to\partial M\) be orientation preserving.  Assume
+\begin{equation}\label{eq:exact-boundary}
+ d_g(\iota(s),\iota(t))=d_C(s,t)
+ \qquad(s,t\in C).
+\end{equation}
+For \(\alpha\in C\), set
+\[
+ u_\alpha(p)=d_g(p,\iota(\alpha)).
+\]
+Each profile is \(1\)-Lipschitz and satisfies
+\begin{equation}\label{eq:eikonal}
+ |du_\alpha(p)|=1
+\end{equation}
+at every interior differentiability point.  Call \(p\) \emph{regular} if
+\(u_\alpha\) is differentiable at \(p\) for almost every \(\alpha\) and weak
+differentiation of the Fourier coordinates below is represented by
+integration of \(du_\alpha\).  Rademacher's theorem, Fubini, and weak
+differentiation under the integral show that regular points form a full-area
+subset of \(M\).
+
+For \(n\geq1\), define
+\begin{equation}\label{eq:XY}
+ X_n(p)=\frac1\pi\int_Cu_\alpha(p)\cos(n\alpha)\dd\alpha,
+ \qquad
+ Y_n(p)=\frac1\pi\int_Cu_\alpha(p)\sin(n\alpha)\dd\alpha.
+\end{equation}
+At a regular point choose an oriented orthonormal frame \((e_1,e_2)\) and set
+\begin{equation}\label{eq:q}
+ q_p(\alpha)
+ =du_\alpha(e_1)+i\,du_\alpha(e_2)\in\mathbb S^1
+\end{equation}
+for almost every \(\alpha\).  Let \(q_{p,r}\) be its Poisson smoothing at
+radius \(0<r<1\), and define
+\begin{equation}\label{eq:W}
+ \calW_r(p)=\frac1\pi\AlgArea(q_{p,r}),
+ \qquad
+ \AlgArea(c)=\frac12\int_0^{2\pi}\det(c,c')\dd\alpha.
+\end{equation}
+Changing the oriented orthonormal frame rotates \(q_p\), so
+\(\calW_r(p)\) is frame independent.
+
+\section{An exact two-distance fold budget}
+
+Fix \(\alpha,\beta\in C\) with
+\[
+ t=d_C(\alpha,\beta)\in(0,\pi),
+\]
+and record the orientation of the ordered pair by
+\begin{equation}\label{eq:pair-sign}
+ \sigma_{\alpha\beta}=
+ \begin{cases}
+ 1,&\beta=\alpha+t\pmod{2\pi},\\
+ -1,&\beta=\alpha-t\pmod{2\pi}.
+ \end{cases}
+\end{equation}
+Consider the Lipschitz map
+\[
+ F_{\alpha\beta}=(u_\alpha,u_\beta):M\longrightarrow\mathbb R^2.
+\]
+At a common differentiability point, in an oriented orthonormal frame
+\((e_1,e_2)\), put
+\begin{equation}\label{eq:pair-Jacobian}
+ J_{\alpha\beta}
+ =(du_\alpha\wedge du_\beta)(e_1,e_2).
+\end{equation}
+The Lipschitz bounds give \(|J_{\alpha\beta}|\leq1\) almost everywhere.
+
+\begin{lemma}[Boundary parallelogram]\label{lem:boundary-parallelogram}
+The signed Euclidean area enclosed by
+\(F_{\alpha\beta}\circ\iota\), with its boundary parametrization, is
+\[
+ \sigma_{\alpha\beta}Q(t),
+ \qquad
+ Q(t)=2t(\pi-t).
+\]
+Consequently,
+\begin{equation}\label{eq:pair-stokes}
+ \int_M du_\alpha\wedge du_\beta
+ =\sigma_{\alpha\beta}\,2t(\pi-t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First suppose \(\sigma_{\alpha\beta}=1\).  Rotate the boundary parameter so
+that \(\alpha=0\) and \(\beta=t\).  The complete piecewise description is
+\[
+ F_{0t}(\iota(s))=
+ \begin{cases}
+  (s,t-s),&0\leq s\leq t,\\
+  (s,s-t),&t\leq s\leq\pi,\\
+  (2\pi-s,s-t),&\pi\leq s\leq\pi+t,\\
+  (2\pi-s,2\pi-s+t),&\pi+t\leq s\leq2\pi.
+ \end{cases}
+\]
+Thus the curve runs linearly through
+\[
+ A=(0,t),\quad B=(t,0),\quad
+ C=(\pi,\pi-t),\quad D=(\pi-t,\pi).
+\]
+Its shoelace sum is
+\begin{align*}
+ 2\operatorname{Area}(ABCD)
+ &=\det(A,B)+\det(B,C)+\det(C,D)+\det(D,A)\\
+ &=4t(\pi-t),
+\end{align*}
+so the parametrized curve has positive signed area \(2t(\pi-t)\).
+If \(\sigma_{\alpha\beta}=-1\), interchanging \(\alpha\) and \(\beta\)
+produces the positively ordered case and swaps the two coordinates of \(F\);
+the signed area therefore changes sign.
+
+Finally, weak Stokes for the Lipschitz distance functions gives
+\[
+ \int_M du_\alpha\wedge du_\beta
+ =\int_{\partial M}u_\alpha\,du_\beta,
+\]
+and the boundary integral is precisely this signed area.
+\end{proof}
+
+\begin{theorem}[Pairwise orientation-reversal cost]
+\label{thm:fold-budget}
+For every ordered pair as above,
+\begin{equation}\label{eq:fold-budget}
+ \boxed{
+ \Area(M)
+ \geq2t(\pi-t)
+ +2\int_M\bigl(-\sigma_{\alpha\beta}J_{\alpha\beta}\bigr)_+\dd A.
+ }
+\end{equation}
+In particular, for quarter-circle separation \(t=\pi/2\),
+\begin{equation}\label{eq:quarter-fold-budget}
+ \Area(M)\geq\frac{\pi^2}{2}
+ +2\int_M\bigl(-\sigma_{\alpha\beta}J_{\alpha\beta}\bigr)_+\dd A.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put \(K=\sigma_{\alpha\beta}J_{\alpha\beta}\).  Since
+\(|K|=|J_{\alpha\beta}|\leq1\),
+\[
+ \Area(M)\geq\int_M|K|\dd A.
+\]
+The identity \(|K|=K+2(-K)_+\), followed by
+Lemma~\ref{lem:boundary-parallelogram}, gives \eqref{eq:fold-budget}.
+The function \(2t(\pi-t)\) is maximal at \(t=\pi/2\), proving
+\eqref{eq:quarter-fold-budget}.
+\end{proof}
+
+\begin{remark}[Content and limitation of the pairwise budget]
+The first term in \eqref{eq:fold-budget} is forced by the boundary degree.
+Every sheet whose Jacobian orientation is opposite to that degree is then
+paid for a second time.  This is an exact decomposition of the Jacobian mass,
+but not the missing sharp theorem: even its maximal base term is only
+\(\pi^2/2<2\pi\), and it leaves unused area on the round hemisphere.
+
+Cyclic order is intrinsically a three-point property.  A negative determinant
+for one pair of visual directions need not represent an order inversion:
+an orientation-preserving circle homeomorphism can send a short parameter
+interval across an angular interval longer than \(\pi\), making the sine of
+the endpoint-angle difference negative while preserving circular order.
+Conversely, an inverted triple need not force a large negative part for any
+preselected pair.  The theorem is therefore an auxiliary local constraint on
+realizable visual jets, potentially useful in a multi-pair or finite-rank
+certificate, but a naive average of it cannot be sharp.
+\end{remark}
+
+\section{Fixed-radius Abel forms}
+
+Since \(M\times C\) is compact, the number
+\[
+ D_0=\sup_{p\in M,\,\alpha\in C}u_\alpha(p)
+\]
+is finite.
+
+\begin{lemma}[Uniform fixed-radius convergence]\label{lem:fixed-r}
+The coordinates in \eqref{eq:XY} satisfy
+\begin{equation}\label{eq:coordinate-bounds}
+ \|X_n\|_\infty,\|Y_n\|_\infty\leq\frac{4D_0}{\pi},
+ \qquad
+ \|dX_n\|_\infty,\|dY_n\|_\infty\leq\frac4\pi.
+\end{equation}
+For \(0<r<1\), set
+\begin{align}
+ \Omega_{r,N}
+ &=\sum_{n=1}^Nnr^{2n}\,dX_n\wedge dY_n,\label{eq:OmegaN}\\
+ \Lambda_{r,N}
+ &=\frac12\sum_{n=1}^Nnr^{2n}
+ (X_n\,dY_n-Y_n\,dX_n).\label{eq:LambdaN}
+\end{align}
+Then these sequences converge in \(L^\infty\) to forms
+\(\Omega_r\) and \(\Lambda_r\), and
+\begin{align}
+ \|\Omega_r-\Omega_{r,N}\|_\infty
+ &\leq\frac{16}{\pi^2}\sum_{n>N}nr^{2n},\label{eq:Omega-tail}\\
+ \|\Lambda_r-\Lambda_{r,N}\|_\infty
+ &\leq\frac{16D_0}{\pi^2}\sum_{n>N}nr^{2n}.\label{eq:Lambda-tail}
+\end{align}
+Moreover, \(\Omega_r=d\Lambda_r\) distributionally and weak Stokes applies
+to the limiting pair.
+\end{lemma}
+
+\begin{proof}
+The first coordinate bound follows from
+\[
+ \int_0^{2\pi}|\cos(n\alpha)|\dd\alpha
+ =\int_0^{2\pi}|\sin(n\alpha)|\dd\alpha=4
+\]
+and \(|u_\alpha|\leq D_0\).  Weak differentiation under the integral,
+together with \(|du_\alpha|\leq1\), gives the differential bounds.
+The norm of each summand in \(\Omega_{r,N}\) is at most
+\(16nr^{2n}/\pi^2\).  The two terms in each summand of
+\(\Lambda_{r,N}\), including the factor \(1/2\), give the bound
+\(16D_0nr^{2n}/\pi^2\).  Since
+\(\sum_{n\geq1}nr^{2n}<\infty\) for fixed \(r<1\), the two series converge
+in \(L^\infty\) and satisfy \eqref{eq:Omega-tail}--\eqref{eq:Lambda-tail}.
+For every \(N\),
+\[
+ d\Lambda_{r,N}=\Omega_{r,N}.
+\]
+Passing to the \(L^\infty\) limits against compactly supported smooth test
+forms proves distributional exactness.  The same uniform convergence passes
+the finite weak Stokes formulas to the limit.
+\end{proof}
+
+\begin{remark}[No uniform sharp-radius estimate]
+The estimates in Lemma~\ref{lem:fixed-r} justify all limiting operations at
+each fixed \(r<1\).  Their right-hand sides are not uniform as
+\(r\uparrow1\), and no such uniformity is used below.
+\end{remark}
+
+\section{The sharp Abel visual identity}
+
+\begin{theorem}[Sharp Abel visual identity]\label{thm:visual}
+For every \(0<r<1\),
+\begin{equation}\label{eq:visual-identity}
+ \int_M\calW_r\dd A
+ =B(r):=\frac{16}{\pi}
+ \sum_{\substack{n\geq1\\n\ {\rm odd}}}
+ \frac{r^{2n}}{n^2}.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:B-limit}
+ B(r)\uparrow2\pi
+ \qquad\text{as }r\uparrow1.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+At a regular point write the cosine--sine coefficients of
+\(du_\alpha(e_1)\) as \((a_n,b_n)\), and those of
+\(du_\alpha(e_2)\) as \((c_n,d_n)\).  Fourier orthogonality and
+Lemma~\ref{lem:fixed-r} give
+\[
+ \Omega_r(e_1,e_2)
+ =\sum_{n\geq1}nr^{2n}(a_nd_n-b_nc_n)
+ =\frac1\pi\AlgArea(q_{p,r})
+ =\calW_r(p).
+\]
+
+The elementary triangular-wave coefficient calculation for the normalized
+boundary profile is recorded in the Fourier-calibration note and is not
+repeated here.  Its exact boundary-action consequence for the present
+fixed-radius primitive is
+\[
+ \int_{\partial M}\Lambda_r
+ =\frac{16}{\pi}
+ \sum_{\substack{n\geq1\\n\ {\rm odd}}}\frac{r^{2n}}{n^2}.
+\]
+Weak Stokes, justified by Lemma~\ref{lem:fixed-r}, now proves
+\eqref{eq:visual-identity}.  Finally,
+\[
+ \sum_{\substack{n\geq1\\n\ {\rm odd}}}\frac1{n^2}
+ =\frac{\pi^2}{8},
+\]
+and monotone convergence proves \eqref{eq:B-limit}.
+\end{proof}
+
+The boundary action is sharp, but \(\calW_r\) is a signed density rather than
+a pointwise bounded calibration.
+
+\begin{proposition}[Overrotation forces loss of positive embeddedness]
+\label{prop:overrotation-nonembedded}
+Let \(c:C\to\overline\D\) be a \(C^1\) embedded loop.  If \(c\) has positive
+boundary orientation, then
+\[
+ \frac1\pi\AlgArea(c)\leq1;
+\]
+For the opposite orientation, the normalized area is nonpositive.
+Consequently, if \(\calW_r(p)>1\), the smoothed visual loop
+\(\alpha\mapsto q_{p,r}(\alpha)\) is not a positively oriented embedded loop.
+\end{proposition}
+
+\begin{proof}
+Green's theorem identifies \(\AlgArea(c)\) with the signed Euclidean area of
+the Jordan domain bounded by \(c\).  That domain lies in the unit disk, so its
+area is at most \(\pi\).  Reversing the orientation changes the sign.
+\end{proof}
+
+\section{Signed visual multiplicity}
+
+Let \(Q_p:\D\to\overline\D\) be the harmonic extension of the measurable
+boundary map \(q_p\).  Thus
+\[
+ q_{p,r}(\alpha)=Q_p(re^{i\alpha}).
+\]
+
+\begin{proposition}[Signed visual multiplicity]\label{prop:multiplicity}
+Fix a regular point \(p\) and \(0<r<1\), and write
+\[
+ B_r=\{z\in\mathbb C:|z|<r\}.
+\]
+For almost every \(y\in\mathbb R^2\), let
+\[
+ N_{p,r}(y)=
+ \sum_{z\in B_r:\,Q_p(z)=y}
+ \operatorname{sgn}\operatorname{Jac}Q_p(z),
+\]
+with critical preimages omitted.  Then \(N_{p,r}\in L^1\), it vanishes
+outside \(\overline\D\), and
+\begin{equation}\label{eq:signed-multiplicity}
+ \pi\calW_r(p)=\int_\D N_{p,r}(y)\dd y.
+\end{equation}
+
+Suppose in addition that
+\[
+ \Area(M)=2\pi-\delta,\qquad \delta>0,
+\]
+and that \(B(r)>\Area(M)\).  Then the multiplicities admit a jointly
+measurable representative and satisfy
+\begin{equation}\label{eq:multiplicity-excess}
+ \int_M\int_\D (N_{p,r}(y)-1)_+\dd y\dd A(p)
+ \geq
+ \pi\bigl[\delta-(2\pi-B(r))\bigr].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For fixed \(r<1\), \(Q_p\) is smooth on a neighborhood of
+\(\overline{B_r}\).  Green's theorem and the signed area formula give
+\[
+ \pi\calW_r(p)
+ =\int_{B_r}\operatorname{Jac}Q_p\dd A
+ =\int_{\mathbb R^2}N_{p,r}(y)\dd y.
+\]
+The harmonic maximum principle places the image in \(\overline\D\), so
+\(N_{p,r}\) vanishes outside that disk.  Its integrability follows by
+comparison with unsigned multiplicity and the area formula for
+\(|\operatorname{Jac}Q_p|\).  Since \(\pi=\int_\D1\dd y\),
+\eqref{eq:signed-multiplicity} implies
+\begin{equation}\label{eq:pointwise-excess}
+ \pi(\calW_r(p)-1)_+
+ \leq\int_\D(N_{p,r}(y)-1)_+\dd y.
+\end{equation}
+
+The sharp Abel identity gives
+\[
+ \int_M(\calW_r-1)\dd A
+ =B(r)-(2\pi-\delta)
+ =\delta-(2\pi-B(r)).
+\]
+Once joint measurability is established, integrate
+\eqref{eq:pointwise-excess} and use \(f_+\geq f\) to obtain
+\eqref{eq:multiplicity-excess}.
+
+It remains to justify that parameterized integration.  Choose a Borel
+full-measure set of regular points and a jointly Borel representative of
+\(q_p(\alpha)\) there, using measurable oriented orthonormal frames on a
+countable coordinate cover; set it to zero on the complement.  The Poisson
+formula makes \((p,z)\mapsto Q_p(z)\) and its \(z\)-derivatives jointly Borel
+and smooth in \(z\).  Let \(\chi_m\) be smooth approximate identities on
+\(\mathbb R^2\), with supports shrinking to the origin, and set
+\[
+ D_m(p,y)=\int_{B_r}
+ \chi_m(Q_p(z)-y)\operatorname{Jac}Q_p(z)\dd z.
+\]
+Each \(D_m\) is jointly Borel.  The signed area formula rewrites it as the
+convolution of \(\chi_m\) with the Brouwer degree.  Outside the smooth curve
+\(Q_p(\partial B_r)\), that degree is locally constant; hence, for all
+sufficiently large \(m\),
+\[
+ D_m(p,y)=\deg(Q_p,B_r,y).
+\]
+At every regular value the degree agrees with \(N_{p,r}(y)\).  Define
+\[
+\widetilde N_{p,r}(y)=\limsup_{m\to\infty}D_m(p,y).
+\]
+This function is jointly Borel.  For each regular \(p\), it equals the
+Brouwer degree off
+\(Q_p(\partial B_r)\).  That boundary image has planar measure zero, and
+Sard's theorem shows that the degree agrees with the signed multiplicity at
+almost every remaining \(y\).  Thus \(\widetilde N\) is the required jointly
+measurable representative; below it is again denoted by \(N\).
+
+Finally, the Poisson derivatives are bounded uniformly in \(p\) at fixed
+\(r\), because \(|q_p|\leq1\).  The unsigned area formula consequently gives
+\[
+ \int_M\int_{\mathbb R^2}|N_{p,r}(y)|\dd y\dd A(p)
+ \leq
+ \int_M\int_{B_r}|\operatorname{Jac}Q_p(z)|\dd z\dd A(p)
+ <\infty.
+\]
+Thus every application of Fubini above is justified.
+\end{proof}
+
+\begin{remark}[Exact content and limitation]
+Formula~\eqref{eq:multiplicity-excess} is stronger than the mere existence of
+an order inversion: it quantifies excess signed sheet number.  It does not
+close the filling problem.  Positive and negative sheets may cancel, and the
+multiplicity variable \(y\) does not retain the radial lengths of the
+minimizing geodesic spokes that create a fold.
+\end{remark}
+
+\end{document}

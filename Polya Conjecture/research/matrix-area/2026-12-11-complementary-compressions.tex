@@ -1,0 +1,553 @@
+% Created: 2026-12-11
+% Edited: 2026-12-11, 2026-12-15, 2026-12-16
+% Origin: Note 07 of the Planar-Polya-TeX series, supplied on 2026-12-11 and filed here as a run.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.12in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{16,71,89}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\id}{I}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Rev}{\mathcal R}
+\newcommand{\Area}{\mathcal A}
+\newcommand{\repo}[2]{#2, \nolinkurl{research/matrix-area/#1.tex}}
+\title[Matrix area and complementary compressions]{Matrix area, radial moments and complementary compressions}
+\begin{document}
+\begin{abstract}
+For a quadratic matrix pencil admitting a common center we compute
+the integral of its spectral projection and the first Riesz mean.
+A three-site example shows why a bound on each diagonal entry
+cannot replace the conjectured trace bound. We give a formula for
+the contribution of the moving eigenspaces on regular level curves.
+Finally, passing to a complementary subspace induces an involution
+on polynomials on the simplex. In codimension one we obtain an
+equivalent family of simplex averages and prove the four-label average.
+\end{abstract}
+\maketitle
+
+\section{The pencil}
+
+Let $a_1,\ldots,a_N\in\R^2$ and let $W_j$ be positive semidefinite
+Hermitian matrices of size $m$ with $\sum_j W_j=\id$. Write
+\[
+ F(p)=\sum_j |p-a_j|^2 W_j
+      =|p|^2\id-2p\cdot A+B,\qquad
+ A=(X,Y)=\sum_j a_j W_j,\qquad B=\sum_j |a_j|^2W_j.
+\]
+Splitting the weights into rank-one summands realizes $F$ as an
+orthogonal compression of a diagonal pencil, allowing repeated sites.
+In particular $D=B-X^2-Y^2\succeq0$. For $E>0$ put
+\[
+ \Area(E)=\int_{\R^2}\tr\mathbf 1_{\{F(p)<E\}}\dd p .
+\]
+The matrix area conjecture $\Area(E)\le\pi mE$ would imply planar
+Dirichlet P\'olya by the modulation argument in \cite[\S3]{area}.
+Both questions remain open. The threshold determinant has nonzero
+leading term $|p|^{2m}$, so the choice of strict or inclusive counting
+does not affect this integral.
+
+\section{A common center and an operator identity}
+
+The scalar trace formula in \cite[\S5]{research} has an operator
+version. In fact one can compute every signed radial moment.
+
+\begin{theorem}\label{thm:center}
+Let $H$ be Hermitian and assume $F(p_0)\preceq H$ for some $p_0$.
+Then
+\begin{align}
+ \int_{\R^2}\mathbf 1_{\{F(p)-H<0\}}\dd p
+     &=\pi(H-D), \label{eq:operator}\\
+ \int_{\R^2}\tr(H-F(p))_+\dd p
+     &=\frac{\pi}{2}\tr(H-D)^2
+          -\frac{\pi}{6}\norm{[X,Y]}_{\HS}^2. \label{eq:riesz}
+\end{align}
+These identities hold for arbitrary Hermitian $X,Y,B$ in the
+quadratic pencil, without a representation by weights.
+\end{theorem}
+
+\begin{proof}
+Translate $p_0$ to zero, which preserves $D$ and $[X,Y]$. In these
+coordinates let $C=H-B\succeq0$, $T=\omega\cdot A$ for $\omega\in S^1$,
+and $P(r)=\mathbf 1_{\{F(r\omega)-H<0\}}$. We claim that for all
+integers $k\ge1$,
+\begin{equation}\label{eq:radial}
+ M_k:=\int_{\R}r^{k-1}\operatorname{sgn}(r)P(r)\dd r
+      =[t^k]\bigl(-\log(\id-2tT-t^2 C)\bigr).
+\end{equation}
+Indeed, for $\operatorname{Im}w>0$ the matrix
+$K(w)=w\id-2T-C/w$ has strictly positive imaginary part.
+With principal logarithms set $L(w)=\log K(w)-(\log w)\id$.
+The inequalities $0\preceq\operatorname{Im}\log K\preceq\pi\id$
+follow from the resolvent integral for the logarithm, applied to
+$K$ and $-K$, since $\log K-\log(-K)=i\pi\id$.
+Here $\operatorname{Im}M=(M-M^*)/(2i)$. Off zero and the finitely many
+real roots of the threshold determinant the upper boundary value is
+\[
+ \operatorname{Im}L(r+i0)=\pi\operatorname{sgn}(r)P(r).
+\]
+This follows by splitting the spectrum of the limiting invertible
+Hermitian matrix $K(r)$ into its positive and negative parts and
+continuing the upper branch of the logarithm on each part.
+Poisson uniqueness for bounded harmonic functions, applied to
+quadratic forms, and $L(i\infty)=0$ now give
+\[
+ L(w)=\int_{\R}\frac{\operatorname{sgn}(r)P(r)}{r-w}\dd r.
+\]
+The integrand has bounded support in $r$. Expansion at infinity
+proves \eqref{eq:radial}.
+
+In particular $M_2=C+2T^2$. Integrate over
+$\omega=(\cos\theta,\sin\theta)$ for $0\le\theta<\pi$ to obtain
+\eqref{eq:operator}. For the second identity, the radial integral is
+\[
+ \tr(CM_2+2TM_3-M_4)
+  =\tr\left(\tfrac12 C^2+2CT^2+\tfrac43 T^4\right)
+\]
+by \eqref{eq:radial} and cyclicity. The only fourth-order average needed is
+\[
+ \frac{4}{3\pi}\int_0^\pi\tr T^4\dd\theta
+ =\tfrac12\tr(X^2+Y^2)^2-\tfrac16\norm{[X,Y]}_{\HS}^2,
+\]
+obtained by grouping the six words with two letters of each kind.
+This gives \eqref{eq:riesz}.
+\end{proof}
+
+\section{Failure of a diagonal bound}
+
+Let $P$ project onto a subspace of $\C^N$ and take
+$W_j=(Pe_j)(Pe_j)^*$ on $\ran P$, with $e_j$ the coordinate vectors.
+A bound by $\pi E$ for the quadratic form of the integrated projection
+on every normalized $Pe_j$ would imply the conjecture by summation.
+Even this restricted strengthening fails.
+
+\begin{proposition}\label{prop:three}
+For the collinear sites $0,1,-2$ and the projection onto
+$v^\perp$, $v=(1,\sqrt2,1)^{\mathsf T}/2$, let $u$ be the normalized
+projection of the first coordinate vector. There is $E_0>0$ such that
+\[
+ \int_{\R^2}\ip{u}{\mathbf 1_{\{F(p)<E\}}u}\dd p>\pi E
+\]
+for every $E<E_0$ sufficiently close to $E_0$.
+\end{proposition}
+
+\begin{proof}
+Set $A_0=\diag(0,1,-2)$ and $w=-A_0v/\norm{A_0v}$.
+In the orthonormal basis $u,w$ one has
+\[
+ X=\begin{pmatrix}0&1/\sqrt2\\1/\sqrt2&-1\end{pmatrix},
+ \qquad Y=0,\qquad B=X^2+\diag(0,3/2).
+\]
+The eigenvalues $\lambda_-<\lambda_+$ of $F(x,y)$ are simple
+everywhere. The off-diagonal entry vanishes only at $x=-1/2$,
+where the second diagonal entry exceeds the first by $3/2$.
+The function $\lambda_+$ is strongly convex since
+$\lambda_+(p)-|p|^2$ is a supremum of affine functions. Let
+$p_0$ be its unique minimizer and $E_0=\lambda_+(p_0)>0$.
+At $x=-1/2$ its $x$-derivative is $2(x+1)=1$. Thus the top
+eigenprojection $P_+(p_0)$ has positive weight on $u$.
+
+For $E\ge E_0$, \eqref{eq:operator} gives equality with $\pi E$
+since $Du=0$. The contribution of $\lambda_+$ has strictly positive
+right derivative at $E_0$, namely
+\[
+ c=\frac{2\pi\ip{u}{P_+(p_0)u}}
+          {\sqrt{\det\nabla^2\lambda_+(p_0)}}.
+\]
+This is the change of variables at a nondegenerate minimum.
+On the other hand $E_0$ is a regular value of $\lambda_-$.
+Indeed if $\lambda_-(p)=E_0$ then $p\ne p_0$, and evaluating
+the quadratic pencil on the corresponding eigenvector yields
+\[
+ (p-p_0)\cdot\nabla\lambda_-(p)\ge |p-p_0|^2
+\]
+by $F(p_0)\preceq E_0\id$. The lower contribution is therefore
+continuously differentiable near $E_0$ and has derivative $\pi-c$
+there. Below $E_0$ only this contribution survives, proving the claim.
+\end{proof}
+
+The trace inequality itself holds for matrix size $m=2$ \cite{volume}.
+
+\section{Turning of the regular level curves}
+
+We record the term that accounts for motion of the eigenspaces in
+the signed area formula of \cite{volume}. Assume that every occurrence
+of the eigenvalue $E$ is simple and has nonzero spatial gradient.
+Orient the resulting curves with the occupied side on the left.
+Let $n=(\cos\theta,\sin\theta)$ be the outward unit normal,
+$t=(-\sin\theta,\cos\theta)$ the tangent, and $s$ arclength.
+Use the signed differential $\dd\theta$, also at inflections.
+On each curve let $P_i$ be the rank-one projection at $E$ and write
+\[
+ b=\tr(P_i A),\quad c=\tr(P_i B),\quad
+ \sigma=c-|b|^2,\quad h=p\cdot n,\quad r=|p-b|.
+\]
+Subscripts $n,t$ denote components in the moving frame. Let
+$\chi=(2\pi)^{-1}\sum\oint\dd\theta$, summed over all curves.
+
+\begin{proposition}\label{prop:turn}
+With this notation,
+\begin{align}
+ \pi mE-\Area(E)
+ &=\pi E(m-\chi)+\frac12\sum\oint\sigma\dd\theta \notag\\
+ &\quad+\frac12\sum\oint
+     \tr\bigl((b_t A_n-(2h-b_n)A_t)\dd P_i\bigr).
+ \label{eq:turn}
+\end{align}
+For fixed Hermitian $M$ the variation in this formula is
+\begin{equation}\label{eq:move}
+ \tr(M\,\mathrm dP_i)
+    =4\sum_{j\ne i}
+       \frac{\operatorname{Re}((A_t)_{ij}M_{ji})}{\lambda_j-E}\dd s
+\end{equation}
+in any instantaneous orthonormal eigenbasis of $F(p)$.
+\end{proposition}
+
+\begin{proof}
+The eigenvalue gradient is $2(p-b)$, so $p=b+rn$ and
+$r^2=E-\sigma$. With $x\times y=x_1y_2-x_2y_1$, Green's formula gives
+\[
+ 2\Area(E)=\sum\oint p\times\mathrm dp
+   =\sum\oint\bigl(r^2\dd\theta+b\times\mathrm db+2r\,t\cdot\mathrm db\bigr).
+\]
+The second equality uses integration by parts on each closed curve.
+The identity $\mathrm db=\tr(A\,\mathrm dP_i)$ gives \eqref{eq:turn}.
+Differentiating the eigenprojection along the curve gives
+\eqref{eq:move}, since the off-diagonal entries of
+$\partial_s F$ are those of $-2A_t$.
+\end{proof}
+
+There is also a formula that retains the individual weights.
+Put $w_j=\tr(P_i W_j)$ along the curve. Then
+\begin{align}
+ \pi mE-\Area(E)
+ &=\pi E(m-\chi)+\sum\oint
+        \left(\sum_j w_j(a_{j,t}-b_t)^2\right)\dd\theta \notag\\
+ &\quad-\frac12\sum\oint\sum_j
+      (2h-a_{j,n})a_{j,t}\dd w_j. \label{eq:sites}
+\end{align}
+Indeed $\mathrm dh=b_t\dd\theta$ and
+$2\Area(E)=\sum\oint(E-c+2h b_n)\dd\theta$ by integration by parts
+in $p=hn+b_t t$. Differentiating $(2h-a_{j,n})a_{j,t}$ proves
+\eqref{eq:sites}. Neither the turning measure nor the final term
+has a prescribed sign.
+
+\section{The involution on the simplex}
+
+For a projection $P$ on $\C^N$ write $[\ell]_P$ for the compression
+of $\diag(\ell_1,\ldots,\ell_N)$ to $\ran P$. On polynomials on
+$\Delta=\{q_j\ge0,\ \sum q_j=1\}$ define a functional by polarization,
+\[
+ \W_P((\ell\cdot q)^k)=\tr[\ell]_P^k,\qquad \W_P(1)=\rank P .
+\]
+It respects the simplex relation because $[\mathbf1]_P=\id$.
+For the original sites put
+\[
+ v(q)=\sum_j q_j |a_j|^2-\left|\sum_j q_j a_j\right|^2 .
+\]
+
+\begin{theorem}\label{thm:parity}
+There is a polynomial involution $\Rev$ such that
+\begin{equation}\label{eq:complement}
+ \W_{\id-P}(f)=\sum_j f(e_j)+\W_P(\Rev f).
+\end{equation}
+It acts by $-1$ on affine functions and by $(-1)^k$ on the
+eigenspace of eigenvalue $-k(k-1)$, $k\ge2$, of the neutral
+Wright--Fisher operator
+\[
+ \mathcal L=\sum_{i,j}q_i(\delta_{ij}-q_j)\partial_i\partial_j .
+\]
+\end{theorem}
+
+\begin{proof}
+If $P_q$ projects onto $(\sqrt{q_1},\ldots,\sqrt{q_N})^{\mathsf T}$,
+define $(\Rev f)(q)=\W_{\id-P_q}(f)-\sum_j f(e_j)$.
+For $u=\sum_i q_i\ell_i$ and $u^*=\sum_i q_i/\ell_i$ one obtains
+\begin{equation}\label{eq:log}
+ \Rev\log u=\log u^*
+\end{equation}
+as a power series near $\ell=\mathbf1$. Indeed the complementary
+minor identity, or a Schur complement, gives
+\[
+ \det[\ell]_{\id-P}=\left(\prod_i\ell_i\right)
+                 \det[(1/\ell_i)_i]_P .
+\]
+Take logarithms and first use $P=P_q$. Comparing coefficients in
+\eqref{eq:log} shows that $\Rev$ preserves polynomial degree
+filtrations. The general determinant identity now gives
+\eqref{eq:complement} coefficientwise. Replacing each $\ell_i$ by
+$1/\ell_i$ in \eqref{eq:log} gives $\Rev^2=\id$ on polynomials.
+
+To check commutation with $\mathcal L$, put
+$D_0=\sum_i\partial_{\ell_i}$ and $V_0=\sum_i\ell_i^2\partial_{\ell_i}$.
+Then
+\[
+ \mathcal L\log u=1+V_0D_0\log u,\qquad
+ V_0D_0\log u^*=2-\frac{\sum_i q_i/\ell_i^2}{(u^*)^2}.
+\]
+Since $\Rev1=-1$, this proves $\Rev\mathcal L=\mathcal L\Rev$.
+In degree $k$ modulo lower degrees, $\mathcal L$ acts by
+$-k(k-1)$ and \eqref{eq:log} gives the multiplier $(-1)^k$ for
+$k\ge1$. For $k\ge2$ the eigenvalue differs from all those in
+lower degrees, so the claimed action follows. The affine case
+follows directly from the definition.
+\end{proof}
+
+\subsection*{The connection with area}
+The following smooth formulation removes any need to apply a
+distribution to a function with a corner. For smooth compactly
+supported $f$ on $\R^N$ put
+\[
+ \W_P(f)=(2\pi)^{-N}\int_{\R^N}
+     \widehat f(\xi)\tr\exp(i[\xi]_P)\dd\xi ,
+ \qquad \widehat f(\xi)=\int e^{-i\xi\cdot q}f(q)\dd q .
+\]
+This distribution is supported on $\Delta$ and has the prescribed
+polynomial moments. Indeed, replacing the exponential by
+$[(e^{i\xi_j/n})_j]_P^n$ gives transforms of finite measures on
+$\Delta$ and converges to the displayed exponential by the
+first-order product formula. The powers have operator norm at most
+one, so Fourier inversion and dominated convergence apply.
+Differentiation of the transform at zero gives the moments.
+
+Take a smooth function $\eta$ on $\R$, compactly supported and
+nonnegative and nonincreasing on $[0,\infty)$. Put
+$h(s)=\int_0^s\eta(t)\dd t$. Writing
+$F(p)=[(|p-a_j|^2)_j]_P$, one has
+\begin{equation}\label{eq:smooth}
+ \W_P(h\circ v)=m h(\infty)-
+        \frac1\pi\int_{\R^2}\tr\eta(F(p))\dd p ,
+ \qquad m=\rank P.
+\end{equation}
+In fact $\W_P(\eta(\ell\cdot q))=\tr\eta([\ell]_P)$ by the
+one-dimensional Fourier formula. Integrate this identity in $p$
+with $\ell_j=|p-a_j|^2$ and use
+\[
+ \sum_j q_j |p-a_j|^2=
+   \left|p-\sum_j q_j a_j\right|^2+v(q)
+\]
+on the simplex. One may insert a smooth cutoff equal to one near
+$\Delta$ throughout, and use a fixed compact $p$-region since
+$\sum_j q_j$ stays bounded away from zero there. The functional
+depends only on values on the simplex by the finite-measure
+approximation above. This proves \eqref{eq:smooth}. Nonnegativity of
+its left side for all such $\eta$ is equivalent to the matrix area
+conjecture, by layer cake in one direction and smooth approximation
+of the threshold in the other.
+
+\section{Hyperplanes and averages over faces}
+
+Let $P$ project onto the orthogonal complement of a unit vector
+with squared coordinate moduli $q_j$. Put
+\[
+ L_q(E)=\left|\left\{p\in\R^2:
+       \sum_j\frac{q_j}{|p-a_j|^2-E}<0\right\}\right|.
+\]
+The denominator circles are omitted. Inertia under the Schur
+complement gives $\Area(E)=N\pi E-L_q(E)$, as in
+\cite{four}. For a nonempty subset $S$ of the labels write
+\[
+ H_S(E)=\Exp_{t\in\Delta_S}\min(E,v(t)),
+\]
+using the uniform probability measure on the face supported on $S$.
+Repeated sites keep separate labels.
+
+\begin{theorem}\label{thm:faces}
+For $q$ uniform on $\Delta$,
+\begin{equation}\label{eq:face}
+ \Exp_q L_q(E)-\pi E
+   =\pi\sum_{\varnothing\ne S\subset\{1,\ldots,N\}}
+              (-1)^{|S|}H_S(E).
+\end{equation}
+Nonnegativity of the alternating sum for every finite list of
+sites, allowing repetitions, is equivalent to the hyperplane case
+of the matrix area conjecture.
+\end{theorem}
+
+\begin{proof}
+For distinct nonzero $d_i$ and $t$ uniform on $\Delta_S$,
+\[
+ \Prob\left(\sum_{i\in S} t_i d_i<0\right)
+   =\sum_{\substack{i\in S\\d_i<0}}
+                \prod_{j\in S\setminus\{i\}}\frac{d_i}{d_i-d_j}.
+\]
+Indeed $t$ is the normalization of independent mean-one exponential
+variables. The characteristic function of the unnormalized linear
+combination is $\prod_{i\in S}(1-i\xi d_i)^{-1}$, where $i$ in the
+factor $i\xi$ denotes the imaginary unit. Partial fractions give
+the formula. Summing over nonempty $S$ with signs $(-1)^{|S|+1}$
+gives
+\[
+ \sum_{d_i<0}\prod_{j\ne i}\frac{d_j}{d_j-d_i}
+   =\Prob\left(\sum_j q_j/d_j<0\right)
+\]
+by the same formula for the reciprocal nodes.
+Take $d_j=|p-a_j|^2-E$. For distinct sites the excluded equalities
+are confined to lines and circles. Integrating in $p$, each face
+probability contributes $\pi(E-H_S(E))$ by completing the square.
+This proves \eqref{eq:face}. Coincident sites follow by continuity.
+Indeed all sets lie in a fixed bounded region under bounded perturbations,
+and for each fixed $q$ the zeros of the reciprocal sum have measure
+zero after clearing denominators, since the leading coefficient is one.
+
+If the hyperplane inequality holds, \eqref{eq:face} immediately gives
+the asserted sign. Conversely, replace the sites by groups of
+repetitions in proportions approaching any prescribed $q$, as the
+total number of labels tends to infinity. The sums of the uniform
+simplex weights within each group converge in probability to $q_j$
+by the exponential representation. Since $L_q(E)$ is bounded and
+continuous in $q$ by the same null-set argument, the averaged inequality
+passes to the prescribed weights.
+\end{proof}
+
+\begin{corollary}\label{cor:four}
+For every four sites, $\Exp_q L_q(E)\ge\pi E$ for uniform $q$.
+\end{corollary}
+
+\begin{proof}
+Rescale to $E=1$. Write $H_k$ for the average of $H_S(1)$ over the
+$k$-element subsets. The function $t\mapsto\min(1,v(t))$ is concave.
+Thus $H_4\ge H_3$. Indeed given $t\in\Delta$, delete index $i$ with
+probability $(1-t_i)/3$ and renormalize the others. The conditional
+mean of the resulting vector is $t$. For $t$ uniform, the resulting
+law is uniform on a uniformly selected three-label face, by independence
+of $t_i$ and the normalized remaining coordinates.
+
+On any three-label face let $u_i$ be one quarter of the squared
+length of the $i$th side of the triangle of sites. The face mean is
+at most $\min(1,\sum_i u_i/3)$ since $\Exp(t_i t_j)=1/12$ for
+$i\ne j$. The mean on an edge with parameter $u$ equals
+\[
+ f(u)=\int_0^1\min(1,4us(1-s))\dd s
+     =\frac{2u}{3}\left[1-(1-1/u)_+^{3/2}\right],
+\]
+with $f(0)=0$. We claim that
+$\min(1,\sum_i u_i/3)\le 2\sum_i f(u_i)/3$.
+By monotonicity and concavity of $f$, it suffices to scale a
+nonzero triple to $\sum_i u_i=3$. The triangle inequality then
+gives $u_i\le2$. Concavity on the polygon
+$\{0\le u_i\le2,\ \sum u_i=3\}$ gives
+$\sum_i f(u_i)\ge f(2)+f(1)>3/2$, by considering its vertices.
+Averaging yields $H_3\le2H_2$. Since $H_1=0$, the right side of
+\eqref{eq:face} divided by $\pi$ is
+$6H_2-4H_3+H_4\ge6H_2-3H_3\ge0$.
+\end{proof}
+
+The four-label average does not address arbitrary prescribed weights
+on four sites. The passage to prescribed weights in
+Theorem~\ref{thm:faces} uses arbitrarily many labels.
+
+\section*{Status and open questions}
+\begin{description}\raggedright
+\item[Question.] Identities and tests for the matrix
+area conjecture $\Area(E)\le\pi mE$. Claims: (i) if $F(p_0)\preceq H$
+for some $p_0$, then $\int\mathbf 1_{\{F(p)-H<0\}}\dd p=\pi(H-D)$ and
+the Riesz mean identity~\eqref{eq:riesz}, for arbitrary Hermitian
+$X,Y,B$ (Theorem~\ref{thm:center}); (ii) for sites $0,1,-2$ and the
+projection onto $v^\perp$, $v=(1,\sqrt2,1)^{\mathsf T}/2$, the diagonal
+entry of the integrated projection on the normalized $Pe_1$ exceeds
+$\pi E$ for $E$ slightly below the threshold $E_0$
+(Proposition~\ref{prop:three}); (iii) a turning formula for
+$\pi mE-\Area(E)$ on regular level curves, \eqref{eq:turn} and
+\eqref{eq:sites} (Proposition~\ref{prop:turn}); (iv) an involution
+$\Rev$ on polynomials on the simplex with
+$\W_{\id-P}(f)=\sum_jf(e_j)+\W_P(\Rev f)$, acting by $(-1)^k$ on the
+Wright--Fisher eigenspaces (Theorem~\ref{thm:parity}), and the smooth
+area formula~\eqref{eq:smooth}, whose nonnegativity for all admissible
+$\eta$ is equivalent to the conjecture; (v) for uniform $q$,
+$\Exp_qL_q(E)-\pi E=\pi\sum_S(-1)^{|S|}H_S(E)$, and nonnegativity for
+all finite site lists is equivalent to the hyperplane case
+(Theorem~\ref{thm:faces}); (vi) the four-site uniform average
+$\Exp_qL_q(E)\ge\pi E$ (Corollary~\ref{cor:four}).
+\item[Status.] Proved, as claimed by the note; the matrix area
+conjecture, its hyperplane case and the four-site case with prescribed
+weights remain open (supplied 2026-12-11; not independently audited).
+\item[Hypotheses.] Finite sites
+in $\R^2$, positive semidefinite $W_j$ with $\sum_jW_j=\id$ (repeated
+sites allowed), strict or inclusive counts (equal integrals), $E>0$.
+Theorem~\ref{thm:center} needs a common center $F(p_0)\preceq H$.
+Proposition~\ref{prop:turn} assumes every occurrence of the eigenvalue
+$E$ is simple with nonzero gradient. Theorem~\ref{thm:faces} and
+Corollary~\ref{cor:four} concern codimension one with $q$ uniform on the
+simplex, not prescribed weights.
+\item[Inputs.]
+\nolinkurl{research/matrix-area/2026-11-24-matrix-area-conjecture.tex}
+(modulation argument, conjecture implies P\'olya);
+\nolinkurl{research/matrix-area/2026-11-24-matrix-area-research-note.tex}
+(scalar trace formula generalized by Theorem~\ref{thm:center});
+\nolinkurl{research/matrix-area/2026-12-04-matrix-volume-conjecture.tex}
+(trace inequality for $m=2$, signed area formula);
+\nolinkurl{research/matrix-area/2026-12-15-small-matrix-tests.tex} (part~4)
+(inertia identity $\Area(E)=N\pi E-L_q(E)$).
+\item[Conclusion.] As claimed:
+exact formulas under a common center, an equivalent simplex-average form
+of the hyperplane case, and its four-label average. Unresolved: the trace
+inequality without a common center, the sign of the alternating face sum
+for five or more labels, and four sites with prescribed weights.
+\item[Obstructions.] A bound by
+$\pi E$ on each diagonal entry $\ip{u}{\int\mathbf 1_{\{F<E\}}u}$,
+$u=Pe_j/\norm{Pe_j}$, which would imply the conjecture by summation,
+fails for three collinear sites in codimension one: equality holds for
+$E\ge E_0$ by~\eqref{eq:operator} since $Du=0$, and below $E_0$ only the
+lower branch survives, with derivative $\pi-c<\pi$. The turning measure
+and the eigenprojection term in~\eqref{eq:turn} and~\eqref{eq:sites}
+have no prescribed sign.
+\item[Numerical evidence.] The note uses no
+numerical evidence, certificates or data files.
+\item[Checks and limitations.] Filed and compiled
+with pdfLaTeX on 2026-12-11; no independent proof audit, literature check
+or certificate run in this filing. Observation from reading, not an
+audit: the scalar trace formula cited as \cite[\S5]{research} appears in
+the cited file as the proposition of its Section~1 (``An exact area
+identity''); its Section~5 is the oscillator formulation.
+\item[Next step.] Prove or refute
+nonnegativity of $\sum_S(-1)^{|S|}H_S(E)$ in~\eqref{eq:face} for five
+labels, or find a sign-controlled bound for the turning terms
+in~\eqref{eq:turn}.
+\end{description}
+
+\begin{thebibliography}{9}
+\bibitem{area}
+R.~Speciel, \emph{Planar Dirichlet P\'olya}, research collection,
+\repo{2026-11-24-matrix-area-conjecture}{A matrix area conjecture and the planar P\'olya conjecture},
+24 November 2026.
+\bibitem{research}
+R.~Speciel, research collection,
+\repo{2026-11-24-matrix-area-research-note}{The matrix area conjecture for planar Dirichlet P\'olya},
+24 November 2026.
+\bibitem{volume}
+R.~Speciel, research collection,
+\repo{2026-12-04-matrix-volume-conjecture}{A matrix-volume conjecture and the Dirichlet P\'olya conjecture},
+4 December 2026.
+\bibitem{four}
+R.~Speciel, research collection,
+\repo{2026-12-15-small-matrix-tests}{The four-site inverse-area problem (part~4)},
+27 November 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newcommand{\cref}[1]{\autoref{#1}}
+\newcommand{\Cref}[1]{\autoref{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{proposal}[theorem]{Proposal}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sys}{\operatorname{sys}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\gradc}{\operatorname{grad}_{\!c}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\dd}{\,d}
+\newcommand{\e}{\mathrm e}
+
+\title{A Compactness Obstruction for Finite Spectral Windows}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct uniformly bounded conformal oscillations that are invisible to
+every fixed part of the Laplace spectrum while the logarithms of the
+zeta determinants tend to \(-\infty\).  Consequently, centered values of changing finite spectral
+windows do not by themselves provide equicoercivity.
+\end{abstract}
+
+\section{Why the compactness hypothesis is necessary}
+\label{sec:compactness-obstruction}
+
+High-frequency conformal oscillations can be uniformly bounded in amplitude
+while becoming invisible to every fixed portion of the spectrum.  The next
+argument shows why finite-window values alone cannot supply the common
+compactness hypothesis used in determinant-comparison arguments.
+
+\subsection{Weak-* continuity of weighted eigenvalues}
+
+Let \(g\) be a fixed smooth metric on a closed connected oriented surface
+\(M\).  For a density \(\rho\) satisfying
+\[
+  0<c\leq\rho\leq C<\infty,
+\]
+define the weighted eigenvalues by
+\begin{equation}
+\label{eq:minmax}
+  \lambda_k(\rho)
+  :=
+  \inf_{\substack{E\subset H^1(M)\\ \dim E=k+1}}
+  \ \sup_{0\neq f\in E}
+  \frac{
+    \int_M|\nabla f|_g^2\,\dd A_g
+  }{
+    \int_Mf^2\rho\,\dd A_g
+  }.
+\end{equation}
+
+\begin{lemma}[Weak-* continuity]
+\label{lem:weak-star}
+Suppose
+\[
+  0<c\leq\rho_\ell,\rho\leq C<\infty,
+  \qquad
+  \rho_\ell\rightharpoonup^*\rho
+  \quad\text{in }L^\infty(M).
+\]
+Then, for every fixed \(k\geq0\),
+\[
+  \lambda_k(\rho_\ell)\longrightarrow\lambda_k(\rho).
+\]
+\end{lemma}
+
+\begin{proof}
+For the upper bound, take \(E\) to be the span of the first \(k+1\)
+weighted eigenfunctions for \(\rho\).  On the unit sphere of this
+finite-dimensional space, the denominator forms
+\[
+  f\longmapsto\int_Mf^2\rho_\ell\,\dd A_g
+\]
+converge uniformly to the form with density \(\rho\).  The min--max
+principle gives
+\[
+  \limsup_{\ell\to\infty}\lambda_k(\rho_\ell)
+  \leq\lambda_k(\rho).
+\]
+
+For the lower bound, pass to a subsequence realizing the liminf and choose
+weighted eigenfunctions
+\[
+  \phi_{0,\ell},\ldots,\phi_{k,\ell}
+\]
+orthonormal in \(L^2(\rho_\ell\dd A_g)\).  The preceding upper bound and
+the uniform density bounds make these functions bounded in \(H^1(M)\).
+After taking a further subsequence,
+\[
+  \phi_{j,\ell}\rightharpoonup\phi_j\ \text{in }H^1,
+  \qquad
+  \phi_{j,\ell}\to\phi_j\ \text{in }L^2.
+\]
+The products
+\(\phi_{i,\ell}\phi_{j,\ell}\) converge in \(L^1\).  Combining this with
+weak-* convergence gives
+\[
+  \int_M\phi_i\phi_j\rho\,\dd A_g=\delta_{ij}.
+\]
+For \(a=(a_0,\ldots,a_k)\), put
+\[
+  \psi_\ell:=\sum_ja_j\phi_{j,\ell},
+  \qquad
+  \psi:=\sum_ja_j\phi_j.
+\]
+Weighted spectral orthogonality gives
+\[
+  \int_M|\nabla\psi_\ell|^2\,\dd A_g
+  =
+  \sum_{j=0}^ka_j^2\lambda_j(\rho_\ell)
+  \leq\lambda_k(\rho_\ell)|a|^2.
+\]
+Weak lower semicontinuity and weighted orthonormality of the limits give
+\[
+  \int_M|\nabla\psi|^2\,\dd A_g
+  \leq
+  \left(\liminf_{\ell\to\infty}\lambda_k(\rho_\ell)\right)|a|^2,
+  \qquad
+  \int_M\psi^2\rho\,\dd A_g=|a|^2.
+\]
+The span of the \(\phi_j\) is therefore an admissible
+\((k+1)\)-dimensional min--max space, proving
+\[
+  \lambda_k(\rho)
+  \leq\liminf_{\ell\to\infty}\lambda_k(\rho_\ell).
+\]
+\end{proof}
+
+\subsection{An oscillatory conformal sequence}
+
+\begin{proposition}[Finite spectral invisibility]
+\label{prop:oscillation}
+Let \(g\) be any smooth area-one metric on \(M\).  There are smooth
+area-one metrics \(g_\ell\) conformal to \(g\) such that, for every fixed
+\(k\),
+\begin{equation}
+\label{eq:eigen-convergence}
+  \lambda_k(g_\ell)\longrightarrow\lambda_k(g),
+\end{equation}
+but
+\begin{equation}
+\label{eq:det-collapse}
+  \log\det'\Delta_{g_\ell}\longrightarrow-\infty.
+\end{equation}
+The conformal densities are uniformly bounded above and below by positive
+constants.
+\end{proposition}
+
+\begin{proof}
+Choose a coordinate chart \(U\), a rectangle \(Q\Subset U\), and
+\(\eta\in C_c^\infty(U)\) with \(\eta\equiv1\) on \(Q\).  Fix
+\(a\in(0,1/2)\), and set
+\[
+  q_\ell(x):=a\eta(x)\sin(\ell x_1),
+\]
+extended by zero outside \(U\).  Define
+\[
+  c_\ell
+  :=
+  \left(\int_M(1+q_\ell)\,\dd A_g\right)^{-1},
+  \qquad
+  \rho_\ell:=c_\ell(1+q_\ell),
+  \qquad
+  g_\ell:=\rho_\ell g.
+\]
+Then \(\Area_{g_\ell}(M)=1\).  The Riemann--Lebesgue lemma gives
+\[
+  q_\ell\rightharpoonup^*0,
+  \qquad
+  c_\ell\to1,
+  \qquad
+  \rho_\ell\rightharpoonup^*1.
+\]
+Because \(a<1/2\), the densities \(\rho_\ell\) have uniform positive upper
+and lower bounds.
+
+In two dimensions,
+\[
+  \int_M|\nabla f|_{g_\ell}^2\,\dd A_{g_\ell}
+  =
+  \int_M|\nabla f|_g^2\,\dd A_g,
+  \qquad
+  \int_Mf^2\,\dd A_{g_\ell}
+  =
+  \int_Mf^2\rho_\ell\,\dd A_g.
+\]
+Thus the spectrum of \(g_\ell\) is exactly the weighted spectrum in
+\cref{eq:minmax}.  Apply \cref{lem:weak-star} with \(\rho=1\) to obtain
+\cref{eq:eigen-convergence}.
+
+Write \(g_\ell=e^{2u_\ell}g\), where
+\[
+  u_\ell
+  =
+  \frac12\log c_\ell
+  +\frac12\log(1+q_\ell).
+\]
+The functions \(u_\ell\) are uniformly bounded in \(L^\infty\).  On \(Q\),
+\[
+  \partial_{x_1}u_\ell
+  =
+  \frac{a\ell\cos(\ell x_1)}
+       {2(1+a\sin(\ell x_1))}.
+\]
+Uniform ellipticity of \(g\) on \(Q\) gives
+\[
+  \int_M|\nabla u_\ell|_g^2\,\dd A_g
+  \geq
+  c\ell^2
+  \int_Q\cos^2(\ell x_1)\,\dd x_1\dd x_2
+  \geq c'\ell^2
+\]
+for all sufficiently large \(\ell\).  The normalized Polyakov formula
+\cite{OPS} is
+\[
+  \log\det'\Delta_{g_\ell}
+  -\log\det'\Delta_g
+  =
+  -\frac1{12\pi}
+  \int_M\left(
+    |\nabla u_\ell|_g^2+2K_gu_\ell
+  \right)\dd A_g.
+\]
+The curvature term is uniformly bounded because \(u_\ell\) is uniformly
+bounded, whereas the Dirichlet energy diverges.  This proves
+\cref{eq:det-collapse}.
+\end{proof}
+
+\subsection{Diagonal failure of centered value coercivity}
+
+\begin{corollary}[Centered finite-window values do not enforce compactness]
+\label{cor:no-equicoercivity}
+Let \(N_m\to\infty\), and for each \(m\) let
+\[
+  G_m:(0,\infty)^{N_m}\longrightarrow\mathbb R
+\]
+be continuous.  For every fixed smooth area-one \(g\), there are smooth
+area-one conformal metrics \(\widehat g_m\) such that
+\begin{align}
+  G_m(
+    \lambda_1(\widehat g_m),\ldots,
+    \lambda_{N_m}(\widehat g_m)
+  )
+  -
+  G_m(
+    \lambda_1(g),\ldots,\lambda_{N_m}(g)
+  )
+  &\longrightarrow0,
+  \label{eq:G-close}\\
+  \log\det'\Delta_{\widehat g_m}
+  &\longrightarrow-\infty.
+  \label{eq:det-diagonal}
+\end{align}
+In particular, the sequence \(\widehat g_m\) has no \(C^\infty\)-convergent
+subsequence in the space of smooth positive-definite metrics.  Equivalently,
+if
+\[
+  \widetilde G_m(x_1,\ldots,x_{N_m})
+  :=
+  G_m(x_1,\ldots,x_{N_m})
+  -
+  G_m(\lambda_1(g),\ldots,\lambda_{N_m}(g)),
+\]
+then
+\[
+  \widetilde G_m(
+    \lambda_1(\widehat g_m),\ldots,\lambda_{N_m}(\widehat g_m)
+  )
+  \longrightarrow0.
+\]
+Thus, after the natural additive normalization, the corresponding
+near-zero value sets---and the superlevel sets
+\(\{\widetilde G_m\geq-1\}\) relevant to maximization---are not uniformly
+precompact.
+\end{corollary}
+
+\begin{proof}
+Use the single oscillatory sequence from \cref{prop:oscillation}.  For each
+\(m\), convergence of its first \(N_m\) eigenvalues, continuity of
+\(G_m\), and determinant collapse allow a simultaneous choice of
+\(\ell_m\geq m\) such that the absolute value in \cref{eq:G-close} is at
+most \(1/m\) and
+\[
+  \log\det'\Delta_{g_{\ell_m}}\leq-m.
+\]
+Set \(\widehat g_m=g_{\ell_m}\).  This proves both displayed limits.
+Continuity of the determinant in the \(C^\infty\) topology rules out a
+smoothly convergent subsequence.
+\end{proof}
+
+\subsection{Interpretation}
+
+The result does not say that exact critical points or exact optimizers must
+degenerate.  It says that \emph{values of finite-window functionals alone}
+after additive normalization cannot exclude oscillation at frequencies
+beyond the window.  A global
+compactness theorem must use additional structure, such as the exact
+balance equation, second variation, a weighted eigenfunction map, or a
+multiscale condition.
+
+\begin{thebibliography}{9}
+
+\bibitem{OPS}
+B.~Osgood, R.~Phillips, and P.~Sarnak,
+\emph{Extremals of determinants of Laplacians},
+J. Funct. Anal. \textbf{80} (1988), no.~1, 148--211.
+
+\end{thebibliography}
+
+\end{document}

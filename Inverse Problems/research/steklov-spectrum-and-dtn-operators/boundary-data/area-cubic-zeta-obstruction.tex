@@ -1,0 +1,1473 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb S^1}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title{Planar Steklov area beyond the quadratic zeta calculation\\
+An exact cubic obstruction and several positive routes}
+\author{}
+\date{3 September 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The ordinary Steklov spectrum is not known to determine Euclidean area for a
+smooth simply connected planar domain.  Hu--Shi--Tang have constructed
+noncongruent isospectral domains in this class, even strictly convex
+real-analytic pairs arbitrarily \(C^\infty\)-close to the disk, but their
+theorem does not compare the paired areas \cite{HuShiTang2026}.  This note tests the most direct
+proposed route: reconstruction of area from the standard negative-even zeta
+invariants.  The quadratic result at the disk extends positively through
+Fourier cutoff four.  At cutoff five, however, there is an exact all-order-in-
+the-index identity.  It produces two real-analytic geometric weight families
+with equal perimeter and equal jets through order three of every standard
+zeta invariant \(Z_m\), while their areas differ by
+\(-53\pi t^3/120+O(t^4)\).  In fact, after perimeter normalization, their
+spectral-zeta germs agree through cubic order as meromorphic functions of
+the spectral parameter.  The fifth double disk cluster nevertheless has
+different cubic splittings for the two paths.  Thus this is not an
+isospectral construction: it proves that scalar zeta traces leave traceless
+cluster jets invisible and identifies the first precise failure of the naive
+zeta-jet induction.
+
+Several complementary exact results are recorded.  On an analytic
+one-frequency outer-function family, the pair \((L,Z_1)\) determines area
+for fixed frequency, and \((L,Z_1,Z_2)\) also determines the frequency on
+every prescribed finite union near the disk.  Area is the coefficient of the zero-energy
+massive Dirichlet-to-Neumann determinant, a distinguished matrix element of
+the static operator, and the first principal minor of the Grunsky operator.
+These formulas isolate data that the ordinary eigenvalue list does not
+presently recover.  Finally, the smooth wave trace at fixed perimeter carries
+all nontrivial planar information in its smoothing remainder, so ordinary
+symbol and singularity calculations cannot see area.
+\end{abstract}
+
+\tableofcontents
+
+\section{Status and conclusions}
+
+Let \(\Omega\subset\mathbb R^2\) be a bounded smooth simply connected domain,
+and list its Steklov spectrum with multiplicity as
+\[
+ 0=\sigma_0<\sigma_1\leq\sigma_2\leq\cdots.
+\]
+The question considered here is
+\begin{equation}\label{eq:target}
+ \Spec(\Omega)=\Spec(\widetilde\Omega)
+ \quad\Longrightarrow\quad
+ \Area(\Omega)=\Area(\widetilde\Omega).
+\end{equation}
+It remains open in this class.  The Hu--Shi--Tang examples settle shape
+nonuniqueness but do not, as stated, settle \eqref{eq:target}
+\cite{HuShiTang2026}.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.19\textwidth}
+                >{\raggedright\arraybackslash}p{0.71\textwidth}}
+\toprule
+\textsc{Proved here} & The cubic area formula; the all-\(m\) cubic path
+formula for \(Z_m\); cubic area recovery through Fourier cutoff four; an exact
+cutoff-five collision for the entire spectral-zeta germ with different area;
+exact separation of that pair by the fifth cluster's cubic splitting;
+exact area recovery on an exponential outer family; the massive determinant
+coefficient; and the one-mode area monotonicity of the canonical zeta flow.\\
+\textsc{Cited input} & Spectrality of perimeter and \(Z_m\), weighted-circle
+reduction, the planar Steklov asymptotics, the disk-topology determinant
+formula, the canonical zeta flow, and the Grunsky finite-section determinant
+identity.\\
+\textsc{Not proved} & Any scalar-zeta collision whose individual Steklov
+eigenvalue jets also agree while its area jet differs, exact equality of the
+zeta functions away from \(t=0\), existence of a nontrivial isospectral
+deformation, or implication \eqref{eq:target}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The strongest negative conclusion is therefore limited but exact:
+the proposed induction
+\[
+ \text{jets of }(L,Z_1,Z_2,\ldots)
+ \quad\Longrightarrow\quad
+ \text{jets of area}
+\]
+fails at cubic order even if all complex values of the scalar spectral zeta
+function are used.  Additional matrix-valued compatibility inside the double
+disk clusters is still available to the full spectrum.  The strongest
+positive conclusion is that this failure does
+not occur through cutoff four, and it does not occur on the explicit
+exponential outer families of Section~\ref{sec:exponential}.
+
+\section{Conformal weights and spectral invariants}
+\label{sec:setup}
+
+Choose a Riemann map \(f:\D\to\Omega\) and put
+\begin{equation}\label{eq:weight}
+ \rho(e^{i\theta})=|f'(e^{i\theta})|,
+ \qquad a=\rho^{-1}.
+\end{equation}
+With \(D=-i\partial_\theta\) and \(\Lambda=|D|\), the Steklov spectrum is the
+spectrum of the self-adjoint operator
+\begin{equation}\label{eq:Aa}
+ A_a=a^{1/2}\Lambda a^{1/2}
+ \quad\text{in }L^2(\T,d\theta).
+\end{equation}
+The perimeter is
+\begin{equation}\label{eq:L}
+ L(a)=\int_0^{2\pi}a(\theta)^{-1}\,d\theta.
+\end{equation}
+For a real smooth weight and \(m\geq1\), set
+\begin{equation}\label{eq:Zm}
+ Z_m(a)=\operatorname{Tr}\big((a\Lambda)^{2m}-(aD)^{2m}\big).
+\end{equation}
+For positive \(a\), each \(Z_m\) is determined by the ordinary Steklov
+spectrum \cite{MalkovichSharafutdinov2015,JollivetSharafutdinov2018}.
+We also use the meromorphic spectral zeta function
+\begin{equation}\label{eq:full-zeta}
+ \zeta_a(s)=\operatorname{Tr}'(A_a^{-s})
+ =\sum_{j\geq1}\sigma_j(a)^{-s},
+\end{equation}
+initially for \(\Real s>1\).  At perimeter \(2\pi\), the difference
+\(\zeta_a(s)-2\zeta_{\mathrm R}(s)\) is entire
+\cite{JollivetSharafutdinov2022}.
+Our Fourier convention is
+\begin{equation}\label{eq:fourier}
+ \widehat h_j=\frac1{2\pi}\int_0^{2\pi}
+ h(\theta)e^{-ij\theta}\,d\theta.
+\end{equation}
+
+Put \(\ell=-\log a=\log\rho\).  The normalized outer derivative with
+boundary modulus \(\rho\) is
+\begin{equation}\label{eq:outer}
+ F_a(z)=\exp\left(\widehat\ell_0+2\sum_{n\geq1}
+ \widehat\ell_nz^n\right).
+\end{equation}
+If \(F_a(z)=\sum_{n\geq0}d_nz^n\), then
+\begin{equation}\label{eq:outer-area}
+ \Area(a)=\int_\D|F_a|^2\,dA
+ =\pi\sum_{n\geq0}\frac{|d_n|^2}{n+1}.
+\end{equation}
+The primitive of \(F_a\) need not be univalent for an arbitrary weight.  We
+call \(a\) \emph{geometric} when it is realized by a univalent primitive.
+The scale-invariant area functional is
+\begin{equation}\label{eq:J}
+ J(a)=\frac{4\pi\Area(a)}{L(a)^2}.
+\end{equation}
+
+Multiplication of \(a\) by a positive constant \(c\) gives
+\begin{equation}\label{eq:scaling}
+ L(ca)=c^{-1}L(a),\qquad
+ Z_m(ca)=c^{2m}Z_m(a),\qquad
+ J(ca)=J(a).
+\end{equation}
+
+\section{The cubic calculation}
+\label{sec:cubic}
+
+Consider a real path
+\begin{equation}\label{eq:additive-path}
+ a_t=1+tq+\frac{t^2}{2}b+O(t^3),
+ \qquad
+ \widehat q_0=\widehat q_1=\widehat b_0=\widehat b_1=0.
+\end{equation}
+Negative Fourier coefficients are the conjugates of the positive ones.  The
+mode-zero assumptions remove scaling, and the mode-one assumptions remove
+the infinitesimal disk-automorphism directions.
+
+\subsection{Area uses a weighted real bispectrum}
+
+Put
+\begin{equation}\label{eq:wk}
+ w_k=\frac{k-1}{k+1},\qquad k\geq1.
+\end{equation}
+
+\begin{proposition}[Cubic outer-area formula]
+\label{prop:cubic-area}
+For \eqref{eq:additive-path},
+\begin{align}
+ J(a_t)={}&1-2t^2\sum_{k\geq2}w_k|\widehat q_k|^2
+ \notag\\
+ &+t^3\Bigg[
+ -2\sum_{k\geq2}w_k
+   \Real(\widehat q_k\overline{\widehat b_k})
+ \notag\\
+ &\hspace{1.25cm}
+ +2\sum_{p,q\geq1}
+ \left(w_p+w_q+w_{p+q}+\frac{p+q-3}{p+q+1}\right)
+ \Real\bigl(\widehat q_p\widehat q_q
+             \overline{\widehat q_{p+q}}\bigr)
+ \Bigg]+O(t^4).
+ \label{eq:cubic-area}
+\end{align}
+Thus the first phase-sensitive area data are the real bispectral quantities
+\(\Real(\widehat q_p\widehat q_q\overline{\widehat q_{p+q}})\).
+\end{proposition}
+
+\begin{proof}
+First use logarithmic coordinates
+\[
+ \log a_t=tq+\frac{t^2}{2}r+O(t^3).
+\]
+Expanding \eqref{eq:outer} and \eqref{eq:L}, using Parseval on the circle and
+Bergman orthogonality in the disk, gives
+\begin{align*}
+ J(a_t)={}&1-2t^2\sum_{k\geq2}w_k|\widehat q_k|^2
+ -2t^3\sum_{k\geq2}w_k
+       \Real(\widehat q_k\overline{\widehat r_k})\\
+ &+2t^3\sum_{p,q\geq1}\frac{p+q-3}{p+q+1}
+ \Real(\widehat q_p\widehat q_q
+       \overline{\widehat q_{p+q}})+O(t^4).
+\end{align*}
+The cubic velocity cancels because the first variation of \(J\) at the disk
+vanishes.  For the additive path,
+\(r=b-q^2\).  Substituting this identity and symmetrizing the convolution
+\(\widehat{q^2}\) over the three members of every resonant triple adds
+\(w_p+w_q+w_{p+q}\) to the bispectral coefficient.  This is
+\eqref{eq:cubic-area}.
+\end{proof}
+
+\subsection{An exact all-\(m\) arc formula}
+
+Let \(N=2m\).  For a closed ordered increment tuple
+\(\boldsymbol j=(j_1,\ldots,j_N)\), put
+\[
+ s_0=0,\qquad s_r=j_1+\cdots+j_r\quad(1\leq r\leq N-1)
+\]
+and
+\begin{equation}\label{eq:path-coeff}
+ \mathcal N_N(\boldsymbol j)=
+ \sum_{n\in\mathbb Z}
+ \left(\prod_{r=0}^{N-1}|n+s_r|
+       -\prod_{r=0}^{N-1}(n+s_r)\right).
+\end{equation}
+The sum is finite.  The ordered path formula is
+\begin{equation}\label{eq:path-sum}
+ Z_m(a)=
+ \sum_{j_1+\cdots+j_N=0}
+ \mathcal N_N(j_1,\ldots,j_N)
+ \widehat a_{j_1}\cdots\widehat a_{j_N}.
+\end{equation}
+This is proved in the companion file
+\texttt{../spectral-fibers/finite-fourier-models.tex}; it follows
+directly by expanding the two traces in the Fourier basis.
+
+The quadratic coefficient is
+\begin{equation}\label{eq:Cmk}
+ C_m(k)=2N
+ \sum_{\substack{1\leq d\leq N-1\\d\ {\rm odd}}}
+ \sum_{s=1}^{k-1}s^{N-d}(k-s)^d.
+\end{equation}
+For the cubic term, let \(n=p+q\) and define, for positive
+\(\alpha+\beta+\gamma=N\),
+\begin{align}
+ \Phi_{\alpha,\beta,\gamma}(p,q)
+ ={}&2\mathbf 1_{\alpha\ {\rm odd}}
+ \sum_{s=1}^{p-1}s^\alpha(p-s)^\beta(n-s)^\gamma
+ \notag\\
+ &+2\mathbf 1_{\alpha+\beta\ {\rm odd}}
+ \sum_{s=p+1}^{n-1}s^\alpha(s-p)^\beta(n-s)^\gamma,
+ \label{eq:Phi}
+\end{align}
+and
+\begin{equation}\label{eq:Em}
+ E_m(p,q)=2N
+ \sum_{\substack{\alpha+\beta+\gamma=N\\
+                   \alpha,\beta,\gamma\geq1}}
+ \Phi_{\alpha,\beta,\gamma}(p,q).
+\end{equation}
+
+\begin{theorem}[All-\(m\) cubic zeta formula]
+\label{thm:cubic-zeta}
+For every \(m\geq1\),
+\begin{align}
+ Z_m(a_t)={}&t^2\sum_{k\geq2}C_m(k)|\widehat q_k|^2
+ \notag\\
+ &+t^3\left[
+ \sum_{k\geq2}C_m(k)
+ \Real(\widehat q_k\overline{\widehat b_k})
+ +\sum_{p,q\geq1}E_m(p,q)
+ \Real(\widehat q_p\widehat q_q
+       \overline{\widehat q_{p+q}})
+ \right]+O(t^4).
+ \label{eq:cubic-zeta}
+\end{align}
+The sums are finite when \(q,b\) are trigonometric polynomials.
+\end{theorem}
+
+\begin{proof}
+The quadratic contribution is \eqref{eq:Cmk}.  Polarizing that quadratic
+form and substituting \(tq+t^2b/2\) gives the first cubic sum in
+\eqref{eq:cubic-zeta}.
+
+It remains to evaluate paths with nonzero increments
+\((p,q,-p-q)\).  Fix this cyclic orientation.  The \(N\) prefix factors
+occupy the three levels \(0,p,p+q\) with positive multiplicities
+\(\alpha,\beta,\gamma\).  At the base index \(-s\), the sign defect is
+nonzero on exactly two finite arcs.  For \(1\leq s<p\), only the level-zero
+factors are negative, giving the first sum in \eqref{eq:Phi}; for
+\(p<s<p+q\), the level-zero and level-\(p\) factors are negative, giving the
+second sum.  There are \(N\) cyclic rotations.  The conjugate orientation
+gives the same real monomial and supplies the factor two in \eqref{eq:Em}.
+For \(p\ne q\), the reverse cyclic orientation is the separately ordered
+term \((q,p)\) in \eqref{eq:cubic-zeta}.  This accounts for every cubic
+closed path exactly once.
+\end{proof}
+
+\subsection{A positive result through cutoff four}
+
+Assume that \(\widehat q_k=0\) for \(k\notin\{2,3,4\}\), and set
+\begin{equation}\label{eq:cutoff4-coordinates}
+ x_k=\Real(\widehat q_k\overline{\widehat b_k}),
+ \qquad
+ y=\Real(\widehat q_2^2\overline{\widehat q_4}).
+\end{equation}
+
+\begin{proposition}[Cubic area recovery at cutoff four]
+\label{prop:cutoff4}
+The cubic coefficients of \(Z_1,\ldots,Z_4\), with columns
+\((x_2,x_3,x_4,y)\), form the matrix
+\begin{equation}\label{eq:cutoff4-matrix}
+ \begin{pmatrix}
+ 4&16&40&0\\
+ 16&160&736&384\\
+ 36&1008&8856&6336\\
+ 64&5440&95104&78336
+ \end{pmatrix},
+\qquad
+ \det=3185049600\ne0.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:cutoff4-recovery}
+ [t^3]J=
+ -\frac{539}{1800}[t^3]Z_1
+ +\frac{1423}{36000}[t^3]Z_2
+ -\frac{2}{675}[t^3]Z_3
+ +\frac1{12000}[t^3]Z_4.
+\end{equation}
+In particular, equality of the four cubic zeta jets forces equality of the
+cubic area jet on this Fourier cutoff.
+\end{proposition}
+
+\begin{proof}
+Equations \eqref{eq:Cmk} and \eqref{eq:Em} give
+\eqref{eq:cutoff4-matrix}.  Formula \eqref{eq:cubic-area} gives the area row
+\[
+ \left(-\frac23,-1,-\frac65,\frac{44}{15}\right).
+\]
+Exact elimination of \eqref{eq:cutoff4-matrix} gives
+\eqref{eq:cutoff4-recovery}.
+\end{proof}
+
+\subsection{The exact cutoff-five defect}
+
+\begin{lemma}[Closed coefficient formulas and the null identity]
+\label{lem:null-identity}
+For \(N=2m\),
+\begin{align}
+ C_m(2)&=N^2,
+ \label{eq:C2closed}\\
+ C_m(3)&=\frac{8N}{3}(2^N-1),
+ \label{eq:C3closed}\\
+ C_m(5)&=\frac{16N}{15}(4^N-1)
+          +\frac{24N}{5}(3^N-2^N),
+ \label{eq:C5closed}\\
+ E_m(2,2)&=\frac N2(3^{N+1}-12N-3),
+ \label{eq:E22closed}\\
+ E_m(2,3)&=\frac N{45}
+ (64\,4^N+108\,3^N-528\,2^N-120N+356).
+ \label{eq:E23closed}
+\end{align}
+Consequently, for every \(m\geq1\),
+\begin{equation}\label{eq:null-identity}
+ \boxed{
+ 56C_m(2)+6C_m(3)-4C_m(5)
+ +8E_m(2,2)+3E_m(2,3)=0.}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first three formulas follow from \eqref{eq:Cmk}; the last two follow from
+the two finite arc sums in \eqref{eq:Phi}.  After substitution in
+\eqref{eq:null-identity}, the coefficients of
+\(N^2\), \(N2^N\), \(N3^N\), \(N4^N\), and \(N\) vanish separately.
+Thus the identity is exact for every \(N\), not a finite-rank numerical
+observation.
+\end{proof}
+
+We now give the geometric collision.  All omitted positive Fourier
+coefficients are zero, and negative coefficients are conjugates.  Define
+\begin{align}
+ &\widehat q_2=\widehat q_3=\widehat q_4=1,
+ \qquad \widehat q_5=\frac3{16},
+ \label{eq:q-data}\\
+ &\widehat b_2=7,
+ \qquad \widehat b_3=\frac34,
+ \qquad \widehat b_4=0,
+ \qquad \widehat b_5=-\frac83,
+ \label{eq:b-data}
+\end{align}
+and
+\begin{equation}\label{eq:qtilde-data}
+ \widehat{\widetilde q}_2=\widehat{\widetilde q}_3=1,
+ \qquad
+ \widehat{\widetilde q}_4=i,
+ \qquad
+ \widehat{\widetilde q}_5=\frac{3i}{16},
+ \qquad \widetilde b=0.
+\end{equation}
+Put
+\begin{equation}\label{eq:raw-collision}
+ a_t=1+tq+\frac{t^2}{2}b,
+ \qquad
+ \widetilde a_t=1+t\widetilde q.
+\end{equation}
+
+\begin{theorem}[Cubic zeta-jet collision with different area]
+\label{thm:cubic-collision}
+For all sufficiently small real \(t\), there are positive normalizations
+\(a_t^\circ=\alpha(t)a_t\) and
+\(\widetilde a_t^\circ=\widetilde\alpha(t)\widetilde a_t\) such that
+\begin{enumerate}
+ \item \(L(a_t^\circ)=L(\widetilde a_t^\circ)=2\pi\) exactly;
+ \item both weights are realized by real-analytic univalent planar domains;
+ \item for every fixed \(m\geq1\),
+ \begin{equation}\label{eq:all-m-collision}
+ Z_m(a_t^\circ)-Z_m(\widetilde a_t^\circ)=O(t^4);
+ \end{equation}
+ \item the corresponding areas satisfy
+ \begin{equation}\label{eq:area-collision}
+ \Area(a_t^\circ)-\Area(\widetilde a_t^\circ)
+ =-\frac{53\pi}{120}t^3+O(t^4).
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The two velocities have the same Fourier magnitudes.  Thus their quadratic
+zeta jets agree.  For the cubic data, write
+\[
+ x_k=\Real(\widehat q_k\overline{\widehat b_k})
+      -\Real(\widehat{\widetilde q}_k
+             \overline{\widehat{\widetilde b}_k}).
+\]
+Then
+\begin{equation}\label{eq:null-vector}
+ (x_2,x_3,x_4,x_5)=
+ \left(7,\frac34,0,-\frac12\right)
+ =\frac18(56,6,0,-4).
+\end{equation}
+The only resonant positive triples are \(2+2=4\) and \(2+3=5\), and
+\begin{align}
+ \Delta\Real(\widehat q_2^2\overline{\widehat q_4})
+ &=1=\frac18\,8,
+ \label{eq:B22}\\
+ 2\Delta\Real(\widehat q_2\widehat q_3
+                 \overline{\widehat q_5})
+ &=\frac38=\frac18\,3.
+ \label{eq:B23}
+\end{align}
+The factor two in \eqref{eq:B23} is for the two ordered pairs
+\((2,3)\) and \((3,2)\).  Moreover,
+\(E_m(p,q)=E_m(q,p)\): reverse the closed path and cyclically relabel its
+vertices in \eqref{eq:path-sum}.  Equation \eqref{eq:null-identity} now gives
+\eqref{eq:all-m-collision} before perimeter normalization.
+
+The area row on the six coordinates in
+\eqref{eq:null-vector}--\eqref{eq:B23} is, by
+Proposition~\ref{prop:cubic-area},
+\[
+ \left(-\frac23,-1,-\frac65,-\frac43,
+       \frac{44}{15},\frac{11}{3}\right).
+\]
+Its pairing with \(\frac18(56,6,0,-4,8,3)\) is
+\begin{equation}\label{eq:minus53}
+ -\frac{53}{120}.
+\end{equation}
+
+Set
+\begin{equation}\label{eq:alpha}
+ \alpha(t)=\frac{L(a_t)}{2\pi},
+ \qquad
+ \widetilde\alpha(t)=\frac{L(\widetilde a_t)}{2\pi}.
+\end{equation}
+Equation \eqref{eq:scaling} gives exact perimeter \(2\pi\).  Since the mean
+velocities vanish, both factors equal \(1+O(t^2)\), while every \(Z_m\) is
+\(O(t^2)\).  Hence scaling cannot change any zeta coefficient through order
+three.  The functional \(J\) is scale-invariant, and for perimeter \(2\pi\)
+one has \(\Area=\pi J\); \eqref{eq:minus53} proves
+\eqref{eq:area-collision}.
+
+For small \(|t|\), the two trigonometric-polynomial weights are positive.
+Their outer derivatives converge uniformly to \(1\) on \(\overline\D\), so
+their real parts are positive.  If \(F\) is either derivative and
+\(z_1\ne z_2\), then
+\[
+ \frac{f(z_2)-f(z_1)}{z_2-z_1}
+ =\int_0^1F(z_1+s(z_2-z_1))\,ds
+\]
+has positive real part.  Thus the primitives are univalent.  Their boundary
+data are real analytic.  Multiplication by the normalization factors only
+rescales the domains.
+\end{proof}
+
+\begin{warning}[Exact logical force]
+Theorem~\ref{thm:cubic-collision} does not show that the two spectra have
+equal jets.  Section~\ref{sec:full-zeta} strengthens the collision to the
+entire scalar spectral-zeta germ, but the double disk eigenvalues retain
+traceless cluster information not seen by scalar traces.
+Proposition~\ref{prop:fifth-cluster} below shows that the fifth cluster
+actually separates this pair at cubic order.  The construction does not show
+exact equality for \(t\ne0\), and it is not a counterexample to area
+audibility.
+\end{warning}
+
+\section{The collision extends to the entire spectral-zeta germ}
+\label{sec:full-zeta}
+
+The negative-even identity has an exact complex interpolation.  Although
+this is stronger than equality of all \(Z_m\)-jets, the multiplicity-two disk
+clusters impose an important limitation recorded below.
+
+For the exactly quadratic unnormalized additive path
+\(a_t=1+tq+t^2b/2\) from \eqref{eq:additive-path}, write
+\begin{align}
+ \zeta_{a_t}(s)={}&2\zeta_{\mathrm R}(s)
+ +t^2\sum_{k\geq2}C_s(k)|\widehat q_k|^2
+ \notag\\
+ &+t^3\left[
+ \sum_{k\geq2}C_s(k)
+ \Real(\widehat q_k\overline{\widehat b_k})
+ +\sum_{p,q\geq1}E_s(p,q)
+ \Real(\widehat q_p\widehat q_q
+       \overline{\widehat q_{p+q}})
+ \right]+O(t^4).
+ \label{eq:full-zeta-expansion}
+\end{align}
+The equality is first justified for \(\Real s>1\) and then continued
+meromorphically.  The remainder is understood locally uniformly in \(s\)
+away from the meromorphic singular set, or equivalently coefficientwise
+after continuation.
+
+\begin{proposition}[The relevant complex zeta coefficients]
+\label{prop:complex-coefficients}
+As meromorphic identities in \(s\),
+\begin{align}
+ C_s(2)&=s^2+4s\zeta_{\mathrm R}(s),
+ \label{eq:Cs2}\\
+ C_s(3)&=4s\zeta_{\mathrm R}(s)
+ +\frac{8s}{3}(1-2^{-s}),
+ \label{eq:Cs3}\\
+ C_s(5)&=4s\zeta_{\mathrm R}(s)
+ +\frac{16s}{15}(1-4^{-s})
+ +\frac{24s}{5}(2^{-s}-3^{-s}),
+ \label{eq:Cs5}\\
+ E_s(2,2)&=-12s\zeta_{\mathrm R}(s)-6s^2
+ +\frac{3s}{2}(1-3^{-s}),
+ \label{eq:Es22}\\
+ E_s(2,3)&=-12s\zeta_{\mathrm R}(s)
+ -\frac{s}{45}\bigl(64\,4^{-s}+108\,3^{-s}
+ -528\,2^{-s}+120s+356\bigr).
+ \label{eq:Es23}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Use the similar operator \(P_a=a\Lambda\), whose nonzero spectrum equals
+that of \(A_a\), and expand \(\operatorname{Tr}f(P_{a_t})\) by a contour
+resolvent formula with \(f(x)=x^{-s}\).  The quadratic coefficient for a
+frequency \(k\) reduces to
+\begin{align}\label{eq:Cs-general}
+ C_s(k)={}&\frac2k\sum_{n\geq1}n(n+k)
+ \bigl(f'(n+k)-f'(n)\bigr)\notag\\
+ &+\sum_{r=1}^{k-1}r(k-r)
+ \frac{f'(k-r)-f'(r)}{k-2r},
+\end{align}
+where the equal-argument quotient is \(f''(r)\).  Telescoping
+\eqref{eq:Cs-general} gives \eqref{eq:Cs2}--\eqref{eq:Cs5}.
+
+The pure cubic contour term is
+\begin{equation}\label{eq:cubic-divided-difference}
+ \sum_{i,j,\ell\ne0}|ij\ell|\,
+ q_{i-j}q_{j-\ell}q_{\ell-i}
+ f[|i|,|i|,|j|,|\ell|],
+\end{equation}
+with confluent divided differences, in particular
+\(f[x,\ldots,x]=f^{(r)}(x)/r!\).  For the triad
+\((2,2,-4)\), exact grouping by the base magnitude \(n\) gives coefficients
+of \(n^{-s}\)
+\[
+ -6s^2-\frac{21}{2}s,\quad -12s,\quad
+ -\frac{27}{2}s,\quad -12s\quad(n\geq4).
+\]
+For \((2,3,-5)\), the corresponding list is
+\[
+ -\frac83s^2-\frac{896}{45}s,\quad -\frac4{15}s,
+ \quad-\frac{72}{5}s,\quad-\frac{604}{45}s,
+ \quad-12s\quad(n\geq5).
+\]
+Summing the stable tails as Riemann zeta functions gives
+\eqref{eq:Es22}--\eqref{eq:Es23}.  Polarization of the quadratic term gives
+the acceleration term in \eqref{eq:full-zeta-expansion}.
+\end{proof}
+
+Remove the common Weyl terms by setting
+\begin{equation}\label{eq:circ-coeff}
+ C_s^\circ(k)=C_s(k)-4s\zeta_{\mathrm R}(s),
+ \qquad
+ E_s^\circ(p,q)=E_s(p,q)+12s\zeta_{\mathrm R}(s).
+\end{equation}
+The formulas in Lemma~\ref{lem:null-identity} are recovered by substituting
+\(s=-N\).  More importantly, direct cancellation of the exponential
+polynomials gives
+\begin{equation}\label{eq:complex-null}
+ 56C_s^\circ(2)+6C_s^\circ(3)-4C_s^\circ(5)
+ +8E_s^\circ(2,2)+3E_s^\circ(2,3)=0
+\end{equation}
+for every complex \(s\).  Restoring the Weyl terms changes the left side to
+\begin{equation}\label{eq:weyl-remainder}
+ 100s\zeta_{\mathrm R}(s).
+\end{equation}
+
+\begin{theorem}[Entire spectral-zeta third-jet collision]
+\label{thm:entire-zeta-collision}
+For the exactly perimeter-normalized paths in
+Theorem~\ref{thm:cubic-collision},
+\begin{equation}\label{eq:entire-zeta-collision}
+ \left.\partial_t^j\zeta_{a_t^\circ}(s)\right|_{t=0}
+ =\left.\partial_t^j\zeta_{\widetilde a_t^\circ}(s)\right|_{t=0},
+ \qquad 0\leq j\leq3,
+\end{equation}
+as an identity of meromorphic functions of \(s\).  Equivalently, it holds
+pointwise away from the common pole; after subtraction of that pole, it is
+an identity of entire functions of \(s\).  Nevertheless,
+\eqref{eq:entire-zeta-collision} does not imply equality of the individual
+Steklov eigenvalue jets.
+\end{theorem}
+
+\begin{proof}
+Equations \eqref{eq:null-vector}--\eqref{eq:B23} and
+\eqref{eq:weyl-remainder} show that the cubic zeta difference of the
+unnormalized paths is
+\begin{equation}\label{eq:raw-zeta-difference}
+ [t^3]\bigl(\zeta_{a_t}(s)-\zeta_{\widetilde a_t}(s)\bigr)
+ =\frac{25}{2}s\zeta_{\mathrm R}(s).
+\end{equation}
+On the other hand,
+\[
+ \frac{L(a_t)}{2\pi}=\langle a_t^{-1}\rangle
+ =1+t^2\left\langle q^2-\frac b2\right\rangle
+ +t^3\langle qb-q^3\rangle+O(t^4).
+\]
+The quadratic coefficients agree for the two paths, while
+\begin{align}\label{eq:alpha-cubic-difference}
+ \Delta[t^3]\frac{L(a_t)}{2\pi}
+ &=2\sum_{k\geq2}x_k
+ -6\sum_{p,q\geq1}\Delta
+ \Real(\widehat q_p\widehat q_q
+       \overline{\widehat q_{p+q}})\notag\\
+ &=2\cdot\frac{29}{4}-6\cdot\frac{11}{8}
+ =\frac{25}{4}.
+\end{align}
+Scaling the weight by \(\alpha\) scales the zeta function by
+\begin{equation}\label{eq:zeta-scaling}
+ \zeta_{\alpha a}(s)=\alpha^{-s}\zeta_a(s).
+\end{equation}
+The disk term is \(2\zeta_{\mathrm R}(s)\), so
+\eqref{eq:alpha-cubic-difference} contributes
+\(-25s\zeta_{\mathrm R}(s)/2\), cancelling
+\eqref{eq:raw-zeta-difference}.  The lower jets already agree.  Exact
+perimeter normalization and the smoothing asymptotics make the remaining
+zeta difference entire in \(s\).
+
+For the limitation, write analytic branches in the \(n\)-th double disk
+cluster as
+\[
+ \lambda_{n,\pm}(t)=n
+ (1+u_{n,\pm}t+v_{n,\pm}t^2+w_{n,\pm}t^3+\cdots).
+\]
+Dirichlet-series uniqueness applied to \eqref{eq:entire-zeta-collision}
+recovers, cluster by cluster, the sums
+\[
+ \sum u,\quad \sum u^2,\quad \sum v,
+ \quad \sum u^3,\quad \sum uv,\quad \sum w.
+\]
+It need not recover the traceless part of \(v\) when the first-order split
+vanishes, nor the traceless part of \(w\).  The model pairs
+\(n\pm ct^2\) and \(n\pm dt^2\) have the same scalar zeta jets through cubic
+order for all \(s\), but different eigenvalue second jets.  Hence the stated
+qualification is essential.
+\end{proof}
+
+\subsection{The fifth cluster sees what scalar traces miss}
+
+The preceding qualification is active for the explicit pair, not merely a
+logical possibility.
+
+\begin{proposition}[Exact cubic separation by one disk cluster]
+\label{prop:fifth-cluster}
+Let \(E_5=\operatorname{span}\{e^{5i\theta},e^{-5i\theta}\}\).  For the
+exactly perimeter-normalized paths in
+Theorem~\ref{thm:cubic-collision}, the two eigenvalue branches issuing from
+the disk eigenvalue \(5\) have unordered expansions
+\begin{align}
+ \left\{\lambda_{5,+}(t),\lambda_{5,-}(t)\right\}
+ &=
+ \left\{5\pm\frac{1415}{144}t^3\right\}+O(t^4),
+ \label{eq:fifth-cluster-a}\\
+ \left\{\widetilde\lambda_{5,+}(t),
+              \widetilde\lambda_{5,-}(t)\right\}
+ &=
+ \left\{5\pm\frac{\sqrt{1031125}}{144}t^3\right\}+O(t^4).
+ \label{eq:fifth-cluster-atilde}
+\end{align}
+In particular, the individual Steklov eigenvalue jets of the two paths
+already differ at order three, even though every scalar spectral-zeta jet
+through that order agrees.
+\end{proposition}
+
+\begin{proof}
+Let \(P=P_{E_5}\), \(Q=I-P\), and
+\[
+ R=Q(5-\Lambda)^{-1}Q.
+\]
+For either unnormalized additive path, put
+\[
+ h_1=\frac q2,\qquad
+ h_2=\frac b4-\frac{q^2}{8},\qquad
+ h_3=\frac{q^3}{16}-\frac{qb}{8}.
+\]
+Expansion of \(a_t^{1/2}\Lambda a_t^{1/2}\) gives
+\[
+ A_{a_t}=\Lambda+tV+t^2W+t^3X+O(t^4),
+\]
+where, writing \(M_h\) for multiplication by \(h\),
+\begin{align*}
+ V&=M_{h_1}\Lambda+\Lambda M_{h_1},\\
+ W&=M_{h_2}\Lambda+\Lambda M_{h_2}
+     +M_{h_1}\Lambda M_{h_1},\\
+ X&=M_{h_3}\Lambda+\Lambda M_{h_3}
+     +M_{h_1}\Lambda M_{h_2}
+     +M_{h_2}\Lambda M_{h_1}.
+\end{align*}
+Here \(PVP=0\).  Direct comparison of coefficients in the eigenvalue
+equation shows that the second effective matrix is
+\[
+ K_2=P(W+VRV)P.
+\]
+When \(K_2\) is scalar, the third effective matrix is
+\begin{equation}\label{eq:K3-effective}
+ K_3=P(X+WRV+VRW+VRVRV)P.
+\end{equation}
+
+All sums in these formulas are finite because \(q,b\) have finite Fourier
+support.  In the ordered basis \((e_5,e_{-5})\), exact substitution gives,
+for both raw paths,
+\[
+ K_2=-\frac{3885}{128}I.
+\]
+For reference, the off-diagonal terms in \(PWP\) and \(PVRVP\) are
+\(-45/1024,45/1024\) for the first path and
+\(45/1024,-45/1024\) for the second, so they cancel exactly.  The three
+parts of \eqref{eq:K3-effective} are
+\[
+\begin{array}{c|c|c}
+ & ([\,\cdot\,]_{++},[\,\cdot\,]_{+-})\text{ for }a_t
+ & ([\,\cdot\,]_{++},[\,\cdot\,]_{+-})\text{ for }\widetilde a_t\\
+\hline
+ PXP
+ &(0,\ 115/32)
+ &(0,\ -5/4+55i/32)\\
+ P(WRV+VRW)P
+ &(-145/2,\ -415/48)
+ &(0,\ 15/4-205i/48)\\
+ PVRVRVP
+ &(165/4,\ 4285/288)
+ &(0,\ -105/16+2395i/288).
+\end{array}
+\]
+Thus the raw third matrices are
+\[
+ \begin{pmatrix}
+ -125/4&1415/144\\
+ 1415/144&-125/4
+ \end{pmatrix},
+ \qquad
+ \begin{pmatrix}
+ 0&-65/16+415i/72\\
+ -65/16-415i/72&0
+ \end{pmatrix}.
+\]
+
+Finally, the exact perimeter factors satisfy
+\[
+ \alpha(t)=1+\frac{777}{128}t^2+\frac{25}{4}t^3+O(t^4),
+ \qquad
+ \widetilde\alpha(t)=1+\frac{777}{128}t^2+O(t^4).
+\]
+Since \(A_{\alpha a}=\alpha A_a\), normalization cancels the common second
+matrix and the diagonal part of the first raw third matrix.  The normalized
+third effective matrices therefore have zero diagonal and the displayed
+off-diagonal entries.  Their eigenvalues are respectively
+\[
+ \pm\frac{1415}{144},
+ \qquad
+ \pm\left|-\frac{65}{16}+\frac{415}{72}i\right|
+ =\pm\frac{\sqrt{1031125}}{144}.
+\]
+The squared numerators \(2002225\) and \(1031125\) differ, proving
+\eqref{eq:fifth-cluster-a}--\eqref{eq:fifth-cluster-atilde}.
+\end{proof}
+
+\section{The positive value \(\zeta_\Omega(2)\)}
+\label{sec:zeta2}
+
+The full ordinary spectrum also supplies
+\begin{equation}\label{eq:zeta2}
+ \zeta_\Omega(2)=\sum_{j\geq1}\sigma_j^{-2}.
+\end{equation}
+It is not one of the polynomial invariants \(Z_m\).
+
+Let
+\begin{equation}\label{eq:G}
+ G(\theta)=-\frac1\pi\log\left(2\left|\sin\frac\theta2\right|\right)
+ =\frac1{2\pi}\sum_{n\ne0}\frac{e^{in\theta}}{|n|}.
+\end{equation}
+The centered Green-kernel formula in the companion polygonal note gives
+\(\zeta_\Omega(2)\) as the squared Hilbert--Schmidt norm, in
+\(L^2(\rho\,d\theta)\) on the \(\rho\)-mean-zero subspace, of the
+pseudoinverse of \(\rho^{-1}|D|\).
+
+\begin{proposition}[The \(\zeta(2)\) Hessian at the disk]
+\label{prop:zeta2-hessian}
+Let \(a_t\) be a positive, twice differentiable path in
+\(C^\infty(\mathbb T)\), and suppose
+\[
+ \log a_t=tq+\frac{t^2}{2}r+o_{C^\infty}(t^2),
+ \qquad \widehat q_0=\widehat q_1=0,
+\]
+where \(q,r\) are real and smooth,
+and put
+\begin{equation}\label{eq:S}
+ S(t)=\frac{12\,\zeta_{\Omega_t}(2)}{L(t)^2}.
+\end{equation}
+Then
+\begin{equation}\label{eq:S-hessian}
+ S(t)=1+\frac{24}{\pi^2}t^2
+ \sum_{n\geq2}\frac{H_{n-1}}{n}|\widehat q_n|^2+o(t^2),
+\end{equation}
+where \(H_j=1+\cdots+1/j\).  In particular, the acceleration cancels.
+\end{proposition}
+
+\begin{proof}
+The Fourier coefficients of \(G^2\) are
+\[
+ \widehat{G^2}_0=\frac1{12},
+ \qquad
+ \widehat{G^2}_n=
+ \frac{H_{n-1}}{\pi^2n}+\frac1{2\pi^2n^2}\quad(n\geq1).
+\]
+Insert \(\rho_t=a_t^{-1}\) in the centered Green-kernel formula.  The
+\(n^{-2}\) part cancels against the centering term, leaving
+\[
+ \left(\frac{2\pi}{L(t)}\right)^2\zeta_{\Omega_t}(2)
+ =\frac{\pi^2}{3}
+ +8t^2\sum_{n\geq2}\frac{H_{n-1}}{n}|\widehat q_n|^2
+ +o(t^2).
+\]
+Multiplication by \(3/\pi^2\) gives \eqref{eq:S-hessian}.
+\end{proof}
+
+For \(n=2,3\), take the genuine conformal-weight path
+\(a_t^{(n)}=e^{t\cos n\theta}\).  It is realized for sufficiently small
+\(t\) by the outer derivative \(f_{n,t}'(z)=e^{-tz^n}\), whose primitive is
+univalent because it is uniformly close to the identity.  The perimeters
+\(L_n(t)=2\pi I_0(t)\) agree exactly.  The two paths have equal
+\(\zeta(2)\) Hessians because
+\[
+ \frac{H_1}{2}=\frac{H_2}{3}=\frac12,
+\]
+but their area Hessian weights are respectively \(1/3\) and \(1/2\).
+Thus \(L\) and \(\zeta(2)\) alone do not determine even the quadratic area
+jet.
+
+The cutoff-five collision passes a stronger test.
+
+\begin{corollary}[The cubic pair also fools \(\zeta(2)\)]
+\label{cor:zeta2-collision}
+For the normalized paths in Theorem~\ref{thm:cubic-collision},
+\begin{equation}\label{eq:zeta2-collision}
+ \zeta_{a_t^\circ}(2)-\zeta_{\widetilde a_t^\circ}(2)=O(t^4).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+On additive paths supported in modes \(2,3,4,5\), direct expansion of the
+centered Green kernel gives, with \(S\) as in \eqref{eq:S},
+\begin{align}\label{eq:zeta2-cubic-row}
+ \pi^2[t^3]S={}&12x_2+12x_3+11x_4+10x_5
+ -64\,\Real(\widehat q_2^2\overline{\widehat q_4})\notag\\
+ &-64\left(2\Real(\widehat q_2\widehat q_3
+                         \overline{\widehat q_5})\right).
+\end{align}
+Pairing this row with the difference vector in
+\eqref{eq:null-vector}--\eqref{eq:B23} gives
+\[
+ 12\cdot7+12\cdot\frac34+10\left(-\frac12\right)
+ -64-64\cdot\frac38=0.
+\]
+Thus the normalized \(S\)-jets agree through order three.  Since the
+perimeters have been made exactly equal, \eqref{eq:zeta2-collision} follows.
+\end{proof}
+
+\section{A positive exact family from outer functions}
+\label{sec:exponential}
+
+Fix \(k\geq2\), \(c>0\), \(0\leq t<\pi/2\), and
+\(\phi\in\mathbb R/2\pi\mathbb Z\).  Define
+\begin{equation}\label{eq:exp-outer}
+ F_{c,t,k,\phi}(z)=c\exp(te^{-i\phi}z^k),
+ \qquad
+ f_{c,t,k,\phi}(z)=\int_0^zF_{c,t,k,\phi}(w)\,dw.
+\end{equation}
+Because \(|\arg F|<\pi/2\), its real part is positive, so the segment-average
+argument makes \(f\) univalent.  The geometric weight is
+\begin{equation}\label{eq:exp-weight}
+ a(\theta)=c^{-1}\exp[-t\cos(k\theta-\phi)].
+\end{equation}
+Let \(I_j\) denote the modified Bessel function.
+
+\begin{theorem}[Fixed-frequency exact area recovery]
+\label{thm:exp-fixed}
+For fixed \(k\geq2\), the pair of ordinary spectral invariants
+\((L,Z_1)\) determines \(t,c\), the domain up to rigid motion, and its area
+within the family \eqref{eq:exp-outer}.  Explicitly,
+\begin{align}
+ L&=2\pi cI_0(t),
+ \label{eq:exp-L}\\
+ Z_1&=\frac{2}{3c^2}\sum_{j\geq1}
+ \big((jk)^3-jk\big)I_j(t)^2,
+ \label{eq:exp-Z1}\\
+ \Area&=\pi c^2\sum_{m\geq0}
+ \frac{t^{2m}}{(m!)^2(km+1)}.
+ \label{eq:exp-area}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The Bessel expansion gives
+\[
+ \widehat a_{jk}=c^{-1}(-1)^jI_j(t)e^{-ij\phi},
+ \qquad \widehat a_n=0\quad(k\nmid n).
+\]
+Equations \eqref{eq:exp-L} and \eqref{eq:exp-Z1} follow from integration and
+the general identity
+\[
+ Z_1(a)=\frac23\sum_{n\geq2}(n^3-n)|\widehat a_n|^2.
+\]
+Define
+\begin{equation}\label{eq:Xk}
+ X_k(t)=L^2Z_1
+ =\frac{8\pi^2}{3}I_0(t)^2
+ \sum_{j\geq1}jk((jk)^2-1)I_j(t)^2.
+\end{equation}
+Every coefficient is positive, and \(I_0,I_j\) are positive and strictly
+increasing for \(t>0\).  Hence \(X_k\) is strictly increasing from zero and
+determines \(t\).  Equation \eqref{eq:exp-L} then determines \(c\).
+Expanding \(F\) in \eqref{eq:outer-area} gives \eqref{eq:exp-area}.
+Finally,
+\[
+ f_{c,t,k,\phi}(e^{i\phi/k}z)
+ =e^{i\phi/k}f_{c,t,k,0}(z),
+\]
+so \(\phi\) only rotates the domain.
+\end{proof}
+
+The exact alternative formula
+\begin{equation}\label{eq:exp-Z1-closed}
+ Z_1=\frac{k^3t^2(I_0(t)^2+I_1(t)^2)
+             -2ktI_0(t)I_1(t)}{6c^2}
+\end{equation}
+follows from the standard sums
+\[
+ \sum_{j\geq1}jI_j^2=\frac t2I_0I_1,
+ \qquad
+ \sum_{j\geq1}j^3I_j^2=\frac{t^2}{4}(I_0^2+I_1^2).
+\]
+The positive series \eqref{eq:Xk}, rather than differentiation of
+\eqref{eq:exp-Z1-closed}, is the clean monotonicity proof.
+
+\begin{theorem}[Local recovery across a finite set of frequencies]
+\label{thm:exp-finite}
+For every \(K\geq2\), there is \(\varepsilon_K>0\) such that on the union
+of \eqref{eq:exp-outer} over \(2\leq k\leq K\) and
+\(0<t<\varepsilon_K\), the triple \((L,Z_1,Z_2)\) determines
+\(k,t,c\), hence congruence and area.  At \(t=0\), all frequencies represent
+the same disk.
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+ C_1(k)=\frac23k(k^2-1),
+ \qquad
+ C_2(k)=\frac4{15}k(k^2-1)(3k^2-2).
+\]
+The disk Hessians and the symmetry \(t\mapsto-t\) give
+\begin{align*}
+ X:=L^2Z_1&=\pi^2C_1(k)t^2+O_k(t^4),\\
+ Y:=L^4Z_2&=4\pi^4C_2(k)t^2+O_k(t^4).
+\end{align*}
+Thus
+\begin{equation}\label{eq:frequency-ratio}
+ \frac{Y}{4\pi^2X}
+ =\frac25(3k^2-2)+O_k(t^2).
+\end{equation}
+The finitely many limiting values in \eqref{eq:frequency-ratio} are
+distinct.  For sufficiently small common \(\varepsilon_K\), disjoint
+neighborhoods of these values identify \(k\).  Theorem~\ref{thm:exp-fixed}
+then recovers \(t,c\).
+\end{proof}
+
+\section{Where area sits in operator and determinant data}
+\label{sec:operator}
+
+\subsection{Area is the zero-energy determinant coefficient}
+
+For \(\lambda\geq0\), let \(\Lambda_\lambda\) be the Dirichlet-to-Neumann
+map for
+\begin{equation}\label{eq:massive}
+ (-\Delta+\lambda)u=0\quad\text{in }\Omega.
+\end{equation}
+
+\begin{theorem}[Massive determinant coefficient]
+\label{thm:massive-det}
+Let \(\mu_0(\lambda)\) be the eigenvalue branch of \(\Lambda_\lambda\)
+issuing from zero.  Then
+\begin{equation}\label{eq:mu0}
+ \mu_0'(0)=\frac{\Area(\Omega)}{L}.
+\end{equation}
+For a smooth topological disk,
+\begin{equation}\label{eq:massive-det-area}
+ \boxed{\det\nolimits_\zeta\Lambda_\lambda
+ =\lambda\Area(\Omega)+o(\lambda),\qquad\lambda\downarrow0.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For boundary value one, integration of \eqref{eq:massive} gives
+\[
+ \langle\Lambda_\lambda1,1\rangle_{L^2(\partial\Omega)}
+ =\lambda\int_\Omega u_\lambda\,dA.
+\]
+Differentiation at zero and Hellmann--Feynman for the normalized constant
+\(L^{-1/2}\) give \eqref{eq:mu0}.  The disk-topology determinant identity
+\begin{equation}\label{eq:static-det}
+ \det{}'_\zeta\Lambda_0=L
+\end{equation}
+is the simply connected case of the conformal determinant theorem
+\cite{GuillarmouGuillope2007}.  Separating the small branch in the zeta
+determinant is legitimate because \(\Lambda_\lambda\) is an analytic family
+of classical elliptic pseudodifferential operators near \(\lambda=0\), and
+the reduced determinant on the complementary spectral subspace is
+continuous.  Thus
+\[
+ \det_\zeta\Lambda_\lambda
+ =\mu_0(\lambda)\det{}'_\zeta\Lambda_0(1+o(1)),
+\]
+which is \eqref{eq:massive-det-area}.
+\end{proof}
+
+The formula is exact for the parametric spectrum.  The ordinary Steklov
+spectrum gives only the eigenvalue list at \(\lambda=0\), not that operator
+or its variation with \(\lambda\); its static determinant is already
+exhausted by perimeter.
+
+\subsection{Area is a distinguished static matrix element}
+
+Let \(\mathcal N=\Lambda_0^\dagger\) be the pseudoinverse on mean-zero
+boundary functions, and let \(\nu=(\nu_1,\nu_2)\) be the Euclidean outward
+unit normal.  The divergence theorem gives
+\(\int_{\partial\Omega}\nu_i\,ds=0\), so each \(\nu_i\) lies in that
+mean-zero space.
+
+\begin{proposition}[Normal-frame identity and an audible upper bound]
+\label{prop:normal-frame}
+One has
+\begin{equation}\label{eq:normal-frame}
+ \boxed{\langle\mathcal N\nu_i,\nu_j\rangle
+ =\delta_{ij}\Area(\Omega).}
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:trace-bound}
+ \boxed{\Area(\Omega)\leq\frac{L}{\sigma_1+\sigma_2}.}
+\end{equation}
+The disk is an equality case.
+\end{proposition}
+
+\begin{proof}
+The coordinate functions satisfy \(\Lambda_0x_i=\nu_i\).  Constants are
+irrelevant when paired with \(\nu_j\), and the divergence theorem gives
+\[
+ \langle\mathcal N\nu_i,\nu_j\rangle
+ =\int_{\partial\Omega}x_i\nu_j\,ds
+ =\delta_{ij}\Area(\Omega).
+\]
+Thus
+\(w_i=\Area(\Omega)^{-1/2}\Lambda_0^{-1/2}\nu_i\) are orthonormal, while
+\[
+ \sum_{i=1}^2\langle\Lambda_0w_i,w_i\rangle
+ =\Area(\Omega)^{-1}\int_{\partial\Omega}|\nu|^2\,ds
+ =\frac{L}{\Area(\Omega)}.
+\]
+Ky Fan's principle gives \(\sigma_1+\sigma_2\leq L/\Area\), proving
+\eqref{eq:trace-bound}.  This is the planar Euclidean case of the trace
+estimate of Shi--Yu \cite{ShiYu2016}.
+\end{proof}
+
+Identity \eqref{eq:normal-frame} explains a recurring obstruction: the full
+static operator sees area, but it sees it relative to two geometrically
+distinguished vectors.  The eigenvalue list does not directly identify those
+vectors.
+
+\section{A microlocal no-go statement}
+\label{sec:microlocal}
+
+\begin{theorem}[All algebraic high-frequency data reduce to perimeter]
+\label{thm:microlocal}
+For a smooth simply connected planar domain of perimeter \(L\),
+\begin{equation}\label{eq:pair-asymptotics}
+ \sigma_{2n-1},\sigma_{2n}
+ =\frac{2\pi n}{L}+O(n^{-\infty}).
+\end{equation}
+Consequently, the difference between its Steklov wave trace and that of the
+equal-perimeter disk is a smooth function of time.
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:pair-asymptotics} is the surface asymptotic theorem of
+Girouard--Parnovski--Polterovich--Sher \cite{GPPS2014}.  The paired
+eigenvalue differences form a Schwartz sequence.  Hence the difference of
+the two exponential trace series, and every time derivative of that
+difference, converges normally on compact time intervals.
+\end{proof}
+
+Thus full-symbol and algebraic WKB expansions, together with singular
+wave-trace data, cannot recover area: every algebraic coefficient and every
+trace singularity is universal at fixed perimeter.  Shape information lies
+in the smoothing-scale spectral remainder.  The zeta defect retains part of
+that remainder, but
+Theorem~\ref{thm:entire-zeta-collision} shows that even its entire scalar
+meromorphic germ has a cubic kernel.  What remains untested is the
+matrix-valued splitting data inside each double disk cluster.
+
+\section{The Grunsky principal-minor route}
+\label{sec:grunsky}
+
+Let \(D\) be a bounded Jordan domain containing zero, and write its exterior
+map as
+\begin{equation}\label{eq:exterior-map}
+ g(z)=r_\infty\left(z+b_0+\sum_{n\geq1}b_nz^{-n}\right),
+ \qquad r_\infty=\operatorname{cap}(D).
+\end{equation}
+Define the Grunsky coefficients and operator by
+\begin{equation}\label{eq:grunsky}
+ \log\frac{g(\zeta)-g(z)}{r_\infty(\zeta-z)}
+ =-\sum_{m,n\geq1}a_{mn}\zeta^{-m}z^{-n},
+ \qquad B_{mn}=\sqrt{mn}\,a_{mn}.
+\end{equation}
+
+\begin{proposition}[Area is the first Grunsky minor]
+\label{prop:grunsky-area}
+One has
+\begin{equation}\label{eq:grunsky-area}
+ \boxed{
+ \Area(D)=\pi r_\infty^2
+ \left(1-\|B^*e_1\|_{\ell^2}^2\right).}
+\end{equation}
+More generally, if
+\begin{equation}\label{eq:coulomb-moment}
+ \mathcal Z_n(D)=
+ \det\left(\int_Dz^{j-1}\overline z^{\,\ell-1}\,dA\right)_{j,\ell=1}^n,
+\end{equation}
+then
+\begin{equation}\label{eq:finite-grunsky}
+ \mathcal Z_n(D)=\frac{\pi^n}{n!}
+ r_\infty^{n(n+1)}
+ \det(I-P_nBB^*P_n).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{eq:finite-grunsky} is Proposition 1.1 of
+Johansson--Viklund \cite{JohanssonViklund2026}.  At \(n=1\), the left side
+is area and the determinant on the right is
+\(1-\langle BB^*e_1,e_1\rangle\), giving
+\eqref{eq:grunsky-area}.  Equivalently, \(a_{1n}=b_n\) and
+\eqref{eq:grunsky-area} is the classical exterior area theorem.
+\end{proof}
+
+For a smooth Weil--Petersson curve, the full determinant satisfies
+\cite{JohanssonViklund2026}
+\begin{equation}\label{eq:loewner-det}
+ \det(I-BB^*)=e^{-I^{\mathrm L}(\partial D)/12},
+\end{equation}
+where \(I^{\mathrm L}\) is Loewner energy.  Hadamard--Fischer and the area
+theorem therefore give the exact near-miss
+\begin{equation}\label{eq:grunsky-bounds}
+ \pi r_\infty^2e^{-I^{\mathrm L}/12}
+ \leq\Area(D)\leq\pi r_\infty^2.
+\end{equation}
+
+Neither capacity nor Loewner energy is known to be Steklov spectral.
+Moreover, the full determinant or even all singular values of \(B\) do not
+determine its distinguished first minor.  For example, the symmetric
+contractions
+\(\operatorname{diag}(r,0)\) and
+\(\operatorname{diag}(0,r)\), with \(0<r<1\), have the same singular values
+and Fredholm
+determinant but different first minors.  This is only an operator-level
+obstruction; no domain realization of that example is asserted.
+
+For a smooth loop \(\gamma\) in the Riemann sphere and a common sphere
+metric \(g\) on its two sides, Wang expresses Loewner energy through the
+circle-relative normalized quantity
+\(\log\det{}'_\zeta N(\gamma,g)-\log\ell_g(\gamma)\), where the Neumann jump
+operator is
+\begin{equation}\label{eq:jump}
+ N(\gamma,g)=\Lambda_{\mathrm{in}}+\Lambda_{\mathrm{out}}
+\end{equation}
+\cite{Wang2019}.  The interior
+Steklov eigenvalues do not directly supply the exterior operator or its
+eigenvector alignment with the interior operator, and are not known to
+determine either.  Even recovery of the
+jump determinant would yield the full determinant in
+\eqref{eq:loewner-det}, while area is the finite principal minor in
+\eqref{eq:grunsky-area}.  The precise proposed bridge is therefore not
+``Steklov determinant to area'', but recovery of the distinguished Grunsky
+vector \(B^*e_1\) from the smoothing part of the interior boundary operator.
+
+\section{A canonical zeta flow and area}
+\label{sec:flow}
+
+Jollivet--Sharafutdinov use the perimeter-preserving flow
+\begin{equation}\label{eq:zeta-flow}
+ \partial_\tau a=-a\Lambda a+(\mathcal Ha)(Da),
+ \qquad
+ \mathcal He^{in\theta}=\operatorname{sgn}(n)e^{in\theta},
+\end{equation}
+to decrease the Steklov zeta defect toward the disk
+\cite{JollivetSharafutdinov2022}.
+
+\begin{proposition}[Area monotonicity on the linear one-mode orbit]
+\label{prop:flow-area}
+For
+\begin{equation}\label{eq:flow-family}
+ a=c(1+\varepsilon\cos(k\theta-\phi)),
+ \qquad c>0,\quad k\geq2,\quad |\varepsilon|<1,
+\end{equation}
+the family is invariant under \eqref{eq:zeta-flow}, with
+\begin{equation}\label{eq:flow-ode}
+ \dot c=-kc^2\varepsilon^2,
+ \qquad
+ \dot\varepsilon=-kc\varepsilon(1-\varepsilon^2),
+ \qquad
+ \dot\phi=0.
+\end{equation}
+The perimeter is constant.  On every geometrically realized part of this
+orbit, \(J=4\pi\Area/L^2\) strictly increases toward one unless
+\(\varepsilon=0\).
+\end{proposition}
+
+\begin{proof}
+Direct substitution in \eqref{eq:zeta-flow} gives
+\eqref{eq:flow-ode} and preserves
+\[
+ L=\frac{2\pi}{c\sqrt{1-\varepsilon^2}}.
+\]
+Write
+\begin{equation}\label{eq:r-x}
+ \varepsilon=\frac{2r}{1+r^2},
+ \qquad -1<r<1,
+ \qquad x=r^2.
+\end{equation}
+Here \(r\) is the unique solution in \((-1,1)\), so \(0\leq x<1\).
+The outer-function calculation gives
+\begin{equation}\label{eq:flow-J}
+ J(x)=(1-x)^2\sum_{m\geq0}
+ \frac{(m+1)^2x^m}{km+1}.
+\end{equation}
+The numbers
+\[
+ p_m(x)=(m+1)(1-x)^2x^m
+\]
+form a probability distribution and
+\begin{equation}\label{eq:NB}
+ J(x)=\mathbb E_x\left[\frac{M+1}{kM+1}\right].
+\end{equation}
+The displayed function of \(M\) is strictly decreasing for \(k\geq2\),
+whereas the negative-binomial distribution \(p_m(x)\) increases
+stochastically with \(x\).  Hence \(J\) strictly decreases with \(x\).
+Equation \eqref{eq:flow-ode} decreases \(|\varepsilon|\), hence \(x\), so the
+area ratio increases toward the disk value one.
+\end{proof}
+
+This suggests the following geometric statement, but does not prove it.
+
+\begin{conjecture}[Flow monotonicity]
+On every interval on which the outer primitive remains univalent, the
+canonical flow \eqref{eq:zeta-flow} does not decrease its outer Bergman area
+at fixed perimeter.
+\end{conjecture}
+
+Even global flow monotonicity would not by itself prove area audibility: the
+flow uses the weight and its Fourier eigenvectors, not only the eigenvalue
+list.  It would, however, give a new Lyapunov functional relating zeta defect
+to the isoperimetric deficit.
+
+\section{The first unresolved implication and a theorem target}
+\label{sec:frontier}
+
+The entire-zeta collision identifies the first unjustified implication in the
+previous zeta program:
+\begin{equation}\label{eq:first-gap}
+ \left.
+ \begin{array}{c}
+ {[t^j]}L={[t^j]}\widetilde L,\\
+ {[t^j]}\zeta_{a_t}(s)={[t^j]}\zeta_{\widetilde a_t}(s)
+ \quad(s\in\mathbb C,\ 0\leq j\leq3)
+ \end{array}
+ \right\}
+ \not\Longrightarrow
+ [t^3]\Area=[t^3]\widetilde\Area.
+\end{equation}
+At poles, the equality in \eqref{eq:first-gap} means equality of meromorphic
+jets, equivalently equality after subtracting the common Weyl pole.  The
+missing input, if area is audible, must therefore be a matrix-valued
+full-spectrum compatibility not encoded by scalar spectral traces.
+
+\begin{openproblem}[Decisive finite-cutoff theorem target]
+\label{op:target}
+Let two real-analytic geometric weight paths through the constant weight have
+velocity supported in Fourier modes \(2,3,4,5\).  If the complete paired
+Steklov eigenvalue clusters have equal jets through order three, prove that
+their normalized areas have equal cubic jets, or construct an explicit
+counterexample.
+\end{openproblem}
+
+The companion note
+\texttt{../rigidity/planar-rigidity-attempt.tex} proves the affine
+subcase \(a_t=1+tq\): for velocity supported in modes \(2,3,4,5\), the cubic
+coefficients of the sums of the clusters issuing from disk eigenvalues
+\(1\) and \(2\) recover both real bispectra and hence the complete cubic
+coefficient of normalized area.  General analytic paths have independent
+acceleration terms, so this exact affine calculation does not close
+Open Problem~\ref{op:target}.
+
+This target is finite-band at the level of perturbing matrix elements but
+retains the infinite sequence of disk clusters.  Theorem
+\ref{thm:entire-zeta-collision} supplies an exact scalar-zeta kernel and proves
+that no further scalar spectral functional obtained from the zeta germ can
+remove it at cubic order.  Proposition~\ref{prop:fifth-cluster} shows that
+this first candidate fails the matrix-valued test: the fifth cluster sees its
+traceless cubic part.  A successful counterexample must therefore satisfy
+the second- and third-order effective-matrix constraints in every double disk
+eigenspace, not only all scalar trace identities.
+
+Two longer routes remain conceptually plausible:
+\begin{enumerate}
+ \item identify the exponentially small cross-Hardy block of the weighted
+ DtN operator with a Hankel or Grunsky operator and recover the distinguished
+ vector \(B^*e_1\);
+ \item for the Hadamard shape densities
+ \[
+ q_{u,v}=\nabla_\tau u\cdot\nabla_\tau v
+ -\sigma^2uv-\sigma\kappa uv,
+ \]
+ prove that the constant function lies in the closed span of all polarized
+ densities over the Steklov eigenspaces.  This would make the first area
+ variation a spectral consequence.
+\end{enumerate}
+The microlocal theorem shows why either route must control the smoothing
+remainder rather than only the symbol.
+
+\appendix
+
+\section{Exact arithmetic audit}
+\label{app:audit}
+
+The following checks were performed independently with rational and Gaussian-
+rational arithmetic.
+\begin{enumerate}
+ \item The ordered path formula \eqref{eq:path-sum} was enumerated at
+ \(N=4,6,8\) for the multisets
+ \[
+ \begin{gathered}
+ \{k,-k,0,\ldots,0\},\qquad
+ \{2,2,-4,0,\ldots,0\},\\
+ \{2,3,-5,0,\ldots,0\}.
+ \end{gathered}
+ \]
+ It reproduced
+ \eqref{eq:C2closed}, \eqref{eq:E22closed}, and
+ \eqref{eq:E23closed} exactly.
+ \item Direct substitution in \eqref{eq:null-identity} was checked both
+ symbolically by the separate exponential bases and numerically at further
+ even \(N\).
+ \item The cutoff-four determinant in \eqref{eq:cutoff4-matrix} and the row
+ identity \eqref{eq:cutoff4-recovery} were checked by exact fraction
+ elimination.
+ \item The outer function, perimeter, and Bergman norm for the two paths in
+ Theorem~\ref{thm:cubic-collision} were expanded independently as truncated
+ Laurent series.  Both quadratic coefficients of the normalized functional
+ \(J=4\pi\Area/L^2\) were
+ \(-2797/960\), and their cubic difference was exactly \(-53/120\).
+ \item The centered Green-kernel formula was expanded independently.  On
+ the six cubic coordinates of Theorem~\ref{thm:cubic-collision}, the row for
+ \(\pi^2[t^3]S\) was
+ \[
+ (12,12,11,10,-64,-64),
+ \]
+ whose pairing with \(\frac18(56,6,0,-4,8,3)\) is zero.
+ \item The contour-resolvent coefficients in
+ Proposition~\ref{prop:complex-coefficients} were checked by exact
+ exponential-base separation.  For the unnormalized weights, pairing the
+ six-coordinate kernel with the cubic zeta row leaves
+ \(\frac{25}{2}s\zeta_{\mathrm R}(s)\).  Exact perimeter normalization has
+ \([t^3](\alpha-\widetilde\alpha)=25/4\), and the scaling factor
+ \(\alpha^{-s}\) contributes the negative of this remainder.  Thus the
+ cancellation holds identically as a meromorphic function of \(s\), not
+ only at negative even integers.
+ \item The effective matrices in Proposition~\ref{prop:fifth-cluster} were
+ evaluated independently from the Fourier matrix elements of \(V,W,X\).
+ The common raw second matrix is \(-3885I/128\); perimeter normalization
+ cancels it exactly.  The two normalized cubic off-diagonal squared moduli
+ are \(2002225/20736\) and \(1031125/20736\), so the fifth-cluster
+ separation is an exact rational certificate.
+\end{enumerate}
+These checks supplement the algebraic proofs; they do not turn the zeta-jet
+collision into equality of the individual split eigenvalue jets.
+
+\bibliographystyle{plain}
+\bibliography{../steklov-references}
+
+\end{document}

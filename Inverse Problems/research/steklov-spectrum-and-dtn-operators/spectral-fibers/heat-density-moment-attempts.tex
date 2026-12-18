@@ -1,0 +1,1610 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{attempt}[theorem]{Attempt}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status: #1.}\ }
+
+\title{Heat-density and moment-map attempts for planar Steklov finiteness:\\
+exact small-time defects, first-cluster rigidity, and tame no-go results}
+\author{}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note continues the second-order cokernel program for Question~5.  The
+global finiteness question is not solved, and no isospectral deformation is
+constructed.
+
+Three rigorous advances are obtained.  First, if
+\(A_a=a^{1/2}|D|a^{1/2}\), \(P_a=a^{1/2}Da^{1/2}\), and
+\(B_a=|P_a|\), then \(A_a-B_a\) is smoothing but its heat contribution is
+not flat at \(t=0\).  Its exact diagonal is
+\[
+ (A_a-B_a)(\theta,\theta)
+ =\frac{c^2-a^2-2aa''+(a')^2}{6a},
+ \qquad c=\frac{2\pi}{\int_0^{2\pi}a^{-1}}.
+\]
+Consequently the first nonconstant small-time heat-density coefficient is
+controlled by
+\(a^2+2aa''-(a')^2\).  This expression is constant exactly for the
+disk-gauge weights \(a=c_0/J_\psi\), where \(\psi\) is the boundary map of
+a disk automorphism.  At the explicit weight
+\[
+ a_*=10+2\cos2\theta+2\cos4\theta-2\sin4\theta,
+\]
+its frequency-eight coefficient is \(-30i\), so no sufficiently small heat
+time supplies the desired perimeter-adjusted cokernel.
+
+Second, a free-boundary minimal-disk argument proves that balance of only
+the first positive eigenspace density already characterizes the same disk
+gauge orbit.  Thus no sufficiently large heat time, and no positive heat
+mixture supported at sufficiently large times, is a cokernel at a nongauge
+weight.  Combining the two ends with analyticity shows that a nongauge
+weight has at most finitely many accidentally balanced individual heat
+times.  At disk gauge, the exact linearization of every single-time
+balance equation, and of every nonzero positive heat mixture, has no kernel
+beyond scale and M\"obius gauge.  Its nonzero Fourier multipliers are
+strictly negative and elliptic of order minus one.  This proves local
+uniqueness in every gauge-fixed finite-Fourier family; the full smooth
+nonlinear tame inverse remains unchecked.
+
+Third, the squared-density moment map is compact from each fixed Sobolev
+space to the corresponding polynomially weighted sequence space.  High
+rank-two Steklov projectors give
+superpolynomial approximate cokernel relations, ruling out a finite-loss
+tame inverse on standard sequence spaces.  The natural second-order forcing
+obeys the leading pair-sum compatibility, however, so this is an inversion
+obstruction rather than a proved spectral obstruction.  Isolated
+intermediate heat times, positive mixtures involving them, and the exact
+range of the full block-valued moment map remain open.  For \(a_*\), an
+exact finite-band scalar test has expansion \(-19t+O(t^2)\), a rigorous
+spectral-tail bound, and stable negative finite-section values across the
+sampled intermediate interval; the finite-section error needed to turn
+this diagnostic into a proof has not been certified.
+\end{abstract}
+
+\section{Setting, conventions, and status}
+
+Work on \(L^2(\T,d\theta/2\pi)\).  Let \(a>0\) be smooth and real, and put
+\begin{equation}\label{eq:A}
+ A=A_a=a^{1/2}|D|a^{1/2},\qquad D=-i\partial_\theta.
+\end{equation}
+Write the distinct eigenvalues as
+\[
+ 0=\lambda_0<\lambda_1<\lambda_2<\cdots,
+ \qquad d_\nu=\dim E_{\lambda_\nu},
+\]
+and, for an orthonormal basis \(u_{\nu,1},\ldots,u_{\nu,d_\nu}\), define
+\begin{equation}\label{eq:rho}
+ \rho_\nu(\theta)=\sum_{\alpha=1}^{d_\nu}
+ |u_{\nu,\alpha}(\theta)|^2.
+\end{equation}
+The definition is independent of the basis.  If
+\begin{equation}\label{eq:Lc}
+ L=\int_0^{2\pi}a(\theta)^{-1}\,d\theta,
+ \qquad c=\frac{2\pi}{L},
+\end{equation}
+then
+\begin{equation}\label{eq:rho0}
+ \rho_0=|u_0|^2=\frac{c}{a},
+ \qquad \int_\T\rho_0\,\frac{d\theta}{2\pi}=1.
+\end{equation}
+
+Let
+\begin{equation}\label{eq:heatdiag}
+ K_t(\theta)=\diag(e^{-tA})(\theta)
+ =\sum_{\nu\geq0}e^{-t\lambda_\nu}\rho_\nu(\theta).
+\end{equation}
+The series converges in \(C^\infty\) for every \(t>0\).  Call a time
+\(t\) \emph{balanced} if
+\begin{equation}\label{eq:balance}
+ K_t=\Tr(e^{-tA})\rho_0.
+\end{equation}
+This is exactly the condition that the perimeter-adjusted heat functional
+in the companion second-order note annihilate every correction direction.
+
+The labels in this note are literal.  ``Proved'' means that the argument
+closes under the displayed hypotheses.  ``Reference input'' identifies a
+theorem used from the literature.  ``Diagnostic'' is not promoted to a
+proof.  ``Gap'' names the first missing implication.
+
+\section{An exactly solvable signed comparison}
+
+Put
+\begin{equation}\label{eq:PB}
+ P=a^{1/2}Da^{1/2},\qquad B=|P|.
+\end{equation}
+Unlike \(A\), the signed operator \(P\) and its absolute value can be
+diagonalized exactly.
+
+\begin{proposition}[Exact comparison spectrum and smoothing remainder]
+\label{prop:normal}
+Define
+\begin{equation}\label{eq:s}
+ s(\theta)=c\int_0^\theta a(\varphi)^{-1}\,d\varphi.
+\end{equation}
+Then \(s(\theta+2\pi)=s(\theta)+2\pi\), and
+\[
+ v_n(\theta)=\left(\frac ca\right)^{1/2}e^{ins(\theta)},
+ \qquad n\in\mathbb Z,
+\]
+is an orthonormal basis satisfying
+\[
+ Pv_n=cnv_n,\qquad Bv_n=c|n|v_n.
+\]
+Moreover
+\begin{equation}\label{eq:R}
+ R:=A-B\in\Psi^{-\infty}(\T).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since \(s'=c/a\), direct differentiation gives \(Pv_n=cnv_n\), and the
+change of variables \(ds=(c/a)d\theta\) gives orthonormality.  This proves
+the assertions about \(P\) and \(B\).
+
+For the smoothing assertion, let \(H=\operatorname{sgn}(D)\), with value
+zero on constants.  Then \(|D|=HD=DH\).  The matrix of
+\([H,M_f]\) in the Fourier basis is
+\[
+ (\operatorname{sgn}m-\operatorname{sgn}n)\widehat f_{m-n}.
+\]
+It is nonzero only when the two indices have opposite signs or one is zero;
+smoothness of \(f\) therefore makes it rapidly decreasing in both indices.
+Thus \([H,M_f]\) is smoothing.  With \(b=a^{1/2}\),
+\[
+ A^2-P^2=bD(HaH-a)Db\in\Psi^{-\infty}.
+\]
+Since \(B^2=P^2\), uniqueness of the positive pseudodifferential square
+root, equivalently the standard resolvent functional calculus, gives
+\(A-B\in\Psi^{-\infty}\).
+\end{proof}
+
+\begin{proposition}[The smoothing term contributes ordinary heat powers]
+\label{prop:heat-expansion}
+In the smoothing-kernel topology,
+\begin{equation}\label{eq:semigroup-series}
+ e^{-tA}-e^{-tB}
+ \sim\sum_{j\geq1}\frac{(-t)^j}{j!}(A^j-B^j)
+ \qquad(t\downarrow0).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:first-heat}
+ K_t(\theta)
+ =\rho_0(\theta)\coth\left(\frac{ct}{2}\right)
+ -tR(\theta,\theta)+O_{C^\infty}(t^2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The exact basis in Proposition~\ref{prop:normal} gives
+\[
+ \diag(e^{-tB})(\theta)
+ =\rho_0(\theta)\sum_{n\in\mathbb Z}e^{-ct|n|}
+ =\rho_0(\theta)\coth(ct/2).
+\]
+Because \(R\) is smoothing, every difference \(A^j-B^j\) is smoothing.
+Duhamel's formula may therefore be differentiated to arbitrary order at
+\(t=0\) in the Fr\'echet topology of smooth kernels, which gives
+\eqref{eq:semigroup-series}.  Taking the diagonal and retaining the first
+term proves \eqref{eq:first-heat}.
+\end{proof}
+
+\begin{warning}[A failed microlocal shortcut]
+The implication
+\[
+ A-B\text{ smoothing}
+ \quad\Longrightarrow\quad
+ e^{-tA}-e^{-tB}=O(t^\infty)
+\]
+is false.  The first correction is \(-tR\).  In particular, the full-symbol
+normal form determines the singular heat coefficients but does not erase
+the positive integral powers of \(t\).  The trace identity
+\[
+ \Tr(A^{2m}-B^{2m})=Z_m(a)
+\]
+is another direct check: the zeta invariants occur as ordinary Taylor
+coefficients of the smoothing heat difference.  This is consistent with the
+surface asymptotics of \cite{GPPS2014}, the heat-calculus distinction in
+\cite{PolterovichSher2015}, and the definition of \(Z_m\) in
+\cite{JollivetSharafutdinov2018}.
+\end{warning}
+
+\section{The exact first heat-density defect}
+
+The diagonal of \(R\) has a closed local expression even though \(R\) is a
+global smoothing operator.
+
+\begin{theorem}[Exact diagonal formula]\label{thm:Rdiag}
+Let
+\begin{equation}\label{eq:J}
+ \mathcal J(a)=a^2+2aa''-(a')^2,
+\end{equation}
+where primes denote \(\theta\)-derivatives.  With kernels taken relative to
+\(d\theta/2\pi\),
+\begin{equation}\label{eq:Rdiag}
+ R(\theta,\theta)=\frac{c^2-\mathcal J(a)(\theta)}{6a(\theta)}.
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:ratio-expansion}
+ \frac{K_t(\theta)}{\rho_0(\theta)}
+ =\coth\left(\frac{ct}{2}\right)
+ +\frac{t}{6c}\bigl(\mathcal J(a)(\theta)-c^2\bigr)
+ +O_{C^\infty}(t^2).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use the normalized arclength variable \(s\) from \eqref{eq:s}, and let
+\(h=s^{-1}\).  The unitary map
+\[
+ (Uf)(\theta)=\rho_0(\theta)^{1/2}f(s(\theta))
+\]
+conjugates \(B\) to \(c|D_s|\).  Off the diagonal, the kernel of \(|D|\)
+relative to normalized circle measure is
+\[
+ -\frac{1}{2\sin^2((x-y)/2)}.
+\]
+It follows that the smooth kernel of \(U^{-1}RU\), off the diagonal and
+hence everywhere by smooth extension, is
+\[
+ -\frac c2\left(
+ \frac{h'(s)h'(s')}
+ {\sin^2((h(s)-h(s'))/2)}
+ -\frac1{\sin^2((s-s')/2)}\right).
+\]
+Taylor expansion at \(s'=s\) gives
+\[
+ \lim_{s'\to s}\left(
+ \frac{h'(s)h'(s')}{\sin^2((h(s)-h(s'))/2)}
+ -\frac1{\sin^2((s-s')/2)}\right)
+ =\frac23\{h,s\}+\frac13(h'^2-1),
+\]
+where \(\{h,s\}=h'''/h'-\frac32(h''/h')^2\) is the Schwarzian
+derivative.  Since \(h'=a/c\) and \(d/ds=(a/c)d/d\theta\),
+\[
+ \{h,s\}=\frac{aa''-\frac12(a')^2}{c^2}.
+\]
+Thus
+\[
+ \diag(U^{-1}RU)=\frac{c^2-\mathcal J(a)}{6c}.
+\]
+Conjugating the smooth kernel back multiplies its diagonal by
+\(\rho_0=c/a\), proving \eqref{eq:Rdiag}.  Substitution into
+\eqref{eq:first-heat} proves \eqref{eq:ratio-expansion}.
+\end{proof}
+
+\begin{theorem}[The first heat coefficient characterizes disk gauge]
+\label{thm:Jclass}
+The following are equivalent for a positive smooth weight \(a\):
+\begin{enumerate}
+\item \(R(\theta,\theta)\) is a scalar multiple of \(\rho_0(\theta)\);
+\item \(\mathcal J(a)\) is constant;
+\item
+\begin{equation}\label{eq:first-harmonic}
+ a(\theta)=A+B\cos\theta+C\sin\theta,
+ \qquad A>\sqrt{B^2+C^2};
+\end{equation}
+\item there are \(c_0>0\) and a disk automorphism with boundary angular
+map \(\psi\) such that
+\begin{equation}\label{eq:disk-gauge}
+ a(\theta)=\frac{c_0}{J_\psi(\theta)},
+ \qquad J_\psi=\psi'(\theta)>0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The equivalence of the first two statements follows from
+\eqref{eq:Rdiag} and \eqref{eq:rho0}.  Suppose
+\(\mathcal J(a)=\gamma\), and write \(a=u^2\) with \(u>0\).  Then
+\[
+ \mathcal J(a)=u^4+4u^3u''=\gamma,
+ \qquad
+ u''+\frac14u=\frac{\gamma}{4u^3}.
+\]
+The quantity
+\[
+ E=(u')^2+\frac14u^2+\frac{\gamma}{4u^2}
+\]
+is constant.  For \(y=u^2=a\), the preceding equation and this first
+integral give
+\[
+ y''+y=2E.
+\]
+Hence \(a\) has the form \eqref{eq:first-harmonic}; positivity gives the
+strict inequality there.  The converse follows by substitution.
+
+Finally, the boundary Jacobian of a disk automorphism is a Poisson kernel,
+\[
+ J_\psi(\theta)=
+ \frac{1-r^2}{1-2r\cos(\theta-\theta_0)+r^2},
+ \qquad 0\leq r<1.
+\]
+Its positive scalar reciprocals are exactly the positive functions in
+\eqref{eq:first-harmonic}.  This proves the last equivalence.
+\end{proof}
+
+\begin{corollary}[No small-time balance off disk gauge]
+\label{cor:small}
+If \(a\) is not of the form \eqref{eq:disk-gauge}, there is
+\(\varepsilon(a)>0\) such that no \(0<t<\varepsilon(a)\) is balanced.
+\end{corollary}
+
+\begin{proof}
+Subtract the circle average from \eqref{eq:ratio-expansion} and divide by
+\(t\).  In \(C^\infty\), the result tends to the nonzero nonconstant part
+of \(\mathcal J(a)/(6c)\).  It therefore cannot vanish for all sufficiently
+small positive \(t\).
+\end{proof}
+
+\begin{corollary}[Exact check at the explicit weight]\label{cor:astar}
+For
+\[
+ a_*=10+2\cos2\theta+2\cos4\theta-2\sin4\theta,
+\]
+the frequency-eight Fourier coefficient of \(\mathcal J(a_*)\) is
+\begin{equation}\label{eq:J8}
+ \widehat{\mathcal J(a_*)}_8=-30i.
+\end{equation}
+In particular, \(a_*\) has no balanced sufficiently small heat time.
+\end{corollary}
+
+\begin{proof}
+The only ordered pair contributing to frequency eight is \((4,4)\), and
+\(\widehat a_{*,4}=1+i\).  In the convolution for
+\(a^2+2aa''-(a')^2\), its coefficient is
+\[
+ \bigl(1-4^2-4^2+4\cdot4\bigr)(1+i)^2
+ =-15(2i)=-30i.
+\]
+Apply Corollary~\ref{cor:small}.
+\end{proof}
+
+\status{Proved, internal} This is an exact small-time exclusion at \(a_*\),
+not a numerical test.  It does not exclude an isolated intermediate time.
+
+\section{First-eigenspace balance forces disk gauge}
+
+Small time sees the smoothing remainder.  Large time sees the first positive
+spectral cluster.  Here a theorem from free-boundary minimal-surface theory
+closes the corresponding rigidity statement.
+
+\begin{theorem}[First-cluster density rigidity]\label{thm:first-cluster}
+Let \(m=d_1\).  Then
+\begin{equation}\label{eq:first-balance}
+ \rho_1=m\rho_0
+\end{equation}
+holds if and only if \(a\) is a disk-gauge weight
+\eqref{eq:disk-gauge}.
+\end{theorem}
+
+\begin{proof}
+Assume \eqref{eq:first-balance}.  Let \(u_1,\ldots,u_m\) be a real
+orthonormal basis of \(E_{\lambda_1}\), and set
+\[
+ \phi_\alpha=(2\pi)^{-1/2}a^{1/2}u_\alpha.
+\]
+Then the \(\phi_\alpha\) are orthonormal in
+\(L^2(a^{-1}d\theta)\), and the weighted eigenvalue equation is
+\[
+ |D|\phi_\alpha=\lambda_1a^{-1}\phi_\alpha.
+\]
+Equation \eqref{eq:first-balance} becomes
+\[
+ \sum_{\alpha=1}^m\phi_\alpha^2=\frac mL.
+\]
+Let \(X:\mathbb D\to\mathbb R^m\) be the vector of their harmonic
+extensions, multiplied by \(\sqrt{L/m}\).  On the circle,
+\begin{equation}\label{eq:free-boundary-data}
+ |X|=1,\qquad X_r=\lambda_1a^{-1}X.
+\end{equation}
+Here \(m\geq2\): for \(m=1\), the connected boundary circle would map
+continuously into \(\{-1,1\}\), making the scalar harmonic function
+constant, contrary to \(\lambda_1>0\).
+
+The Hopf differential vanishes.  Indeed,
+\(Q(z)=z^2X_z\cdot X_z\) is holomorphic, and on \(|z|=1\),
+\[
+ 4Q=|X_r|^2-|X_\theta|^2-2iX_r\cdot X_\theta.
+\]
+The last scalar product is zero by \eqref{eq:free-boundary-data} and
+\(X\cdot X_\theta=0\).  Thus \(Q\) has real boundary values and is
+constant; since \(Q(0)=0\), it vanishes.  Hence \(X\) is a proper branched
+conformal free-boundary minimal disk in the unit ball.
+Indeed, \(\Delta|X|^2=2|\nabla X|^2\), so the strong maximum principle
+gives \(|X|<1\) in the open disk, and the common zeros of the holomorphic
+components of \(X_z\) are isolated unless \(X\) is constant.  If \(m=2\),
+one may regard the target disk as lying in a three-dimensional ball.
+
+Fraser--Schoen's uniqueness theorem \cite{FraserSchoen2015} says that such a
+disk in a Euclidean ball of arbitrary dimension is totally geodesic.  After
+an orthogonal target transformation its image lies in an equatorial
+two-plane.  Since the original \(m\) coordinate functions are linearly
+independent, this forces \(m=2\).  After possibly reflecting that plane,
+\[
+ X=(\Re B,\Im B),
+\]
+The planar conformal harmonic map is holomorphic or antiholomorphic; after
+the target reflection it is a proper holomorphic self-map of the disk, and
+hence \(B\) is a finite Blaschke product of degree \(k\geq1\).  If
+\(B(e^{i\theta})=e^{i\psi(\theta)}\), the Robin condition in
+\eqref{eq:free-boundary-data} gives
+\[
+ \lambda_1a^{-1}=\psi',\qquad \lambda_1L=2\pi k.
+\]
+
+For completeness, the weighted Hersch--Weinstock argument gives
+\(\lambda_1L\leq2\pi\); see also \cite{FraserSchoen2011}.  Choose a disk
+automorphism whose two boundary
+coordinate functions have zero \(a^{-1}d\theta\)-mean.  Use them as trial
+functions for \(\lambda_1\), and add their two Rayleigh inequalities.  Their
+squared boundary values sum to one and their Dirichlet energies sum to
+\(2\pi\), proving the bound.  Therefore \(k=1\), \(B\) is a disk
+automorphism, and
+\[
+ a=\frac{\lambda_1}{J_\psi}.
+\]
+
+Conversely, if \(a=c_0/J_\psi\), the conformal covariance identity
+\[
+ |D|(f\circ\psi)=J_\psi(|D|f)\circ\psi
+\]
+shows that
+\[
+ A_a=U_\psi(c_0|D|)U_\psi^{-1},
+ \qquad U_\psi f=J_\psi^{1/2}(f\circ\psi).
+\]
+Every disk eigenspace has constant projector diagonal, and conjugation by
+\(U_\psi\) changes it to \(d_\nu J_\psi=d_\nu\rho_0\).  In particular
+\eqref{eq:first-balance} holds.
+\end{proof}
+
+\begin{remark}[A simpler obstruction under simplicity]
+If any positive eigenvalue is simple and its density is balanced, a real
+eigenfunction satisfies \(|u|=\rho_0^{1/2}\).  The quotient
+\(u/\rho_0^{1/2}\) is a continuous function with values in \(\{\pm1\}\),
+hence constant, contradicting orthogonality to the ground state.  Theorem
+\ref{thm:first-cluster} removes the simplicity assumption and uses only the
+first cluster.
+\end{remark}
+
+\begin{corollary}[All-time and infinite-time balance]
+\label{cor:alltime}
+The following are equivalent:
+\begin{enumerate}
+\item \(a\) is a disk-gauge weight;
+\item every cluster density is balanced,
+\(\rho_\nu=d_\nu\rho_0\);
+\item every \(t>0\) is balanced;
+\item infinitely many distinct positive times are balanced.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The first three equivalences follow from Theorem~\ref{thm:first-cluster},
+the disk covariance in its proof, and \eqref{eq:heatdiag}.  For the last
+implication, suppose infinitely many times are balanced.  If a subsequence
+tends to zero, Corollary~\ref{cor:small} and Theorem~\ref{thm:Jclass} give
+disk gauge.  If a subsequence tends to infinity, set
+\[
+ f_\nu=\rho_\nu-d_\nu\rho_0.
+\]
+From
+\(\sum_{\nu\geq1}e^{-t\lambda_\nu}f_\nu=0\), multiply by
+\(e^{t\lambda_1}\) and pass along the subsequence to obtain \(f_1=0\);
+Theorem~\ref{thm:first-cluster} again applies.  Otherwise there is an
+accumulation point in \((0,\infty)\).  The same sum is a
+\(C^\infty\)-valued real-analytic function of \(t>0\), so it vanishes
+identically, and in particular \(f_1=0\).
+\end{proof}
+
+\begin{corollary}[Only finitely many accidental times]\label{cor:finite-times}
+At every nongauge weight, the set of balanced heat times is finite.  In
+particular this holds at \(a_*\).
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:small} excludes an interval adjacent to zero.  Also
+\[
+ K_t-\Tr(e^{-tA})\rho_0
+ =e^{-t\lambda_1}f_1+O_{C^\infty}(e^{-t\lambda_2}),
+\]
+and \(f_1\ne0\) by Theorem~\ref{thm:first-cluster}; hence all sufficiently
+large times are excluded.  The zero set is discrete in the remaining
+compact interval: since the defect is not identically zero, a continuous
+linear functional on \(C^\infty\) detects a nonzero scalar real-analytic
+component, and every balanced time lies in its discrete zero set.  A closed
+discrete subset of a compact interval is finite.
+\end{proof}
+
+\begin{corollary}[Late positive mixtures are impossible]
+\label{cor:late-mixtures}
+If \(a\) is nongauge, there is \(T(a)>0\) such that no nonzero finite
+positive measure \(\mu\) supported in \([T(a),\infty)\) satisfies
+\begin{equation}\label{eq:mixture-balance}
+ \int K_t\,d\mu(t)
+ =\left(\int\Tr(e^{-tA})\,d\mu(t)\right)\rho_0.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Let \(g(\lambda)=\int e^{-t\lambda}\,d\mu(t)\).  Since \(\mu\ne0\),
+\(g(\lambda_1)>0\), and
+\[
+ \frac{g(\lambda_\nu)}{g(\lambda_1)}
+ \leq e^{-T(a)(\lambda_\nu-\lambda_1)}.
+\]
+After division by \(g(\lambda_1)\), the defect in
+\eqref{eq:mixture-balance} is
+\[
+ f_1+\sum_{\nu\geq2}
+ \frac{g(\lambda_\nu)}{g(\lambda_1)}f_\nu.
+\]
+Standard elliptic estimates bound every fixed \(C^k\)-norm of \(f_\nu\)
+polynomially in \(\lambda_\nu\).  The tail therefore tends uniformly to
+zero as the lower support bound tends to infinity, while \(f_1\ne0\).
+Choose \(T(a)\) so that the tail has norm less than half that of \(f_1\).
+\end{proof}
+
+\status{Proved, with reference input} The only external geometric input is
+the Fraser--Schoen free-boundary minimal-disk theorem.  For a geometric
+weight \(a=|F'|^{-1}\), disk gauge means precisely that the corresponding
+planar domain is a Euclidean disk up to similarity.  These results rule out
+all-time, small-time, and large-time heat cokernels at \(a_*\), but not an
+isolated intermediate time or a positive mixture using intermediate times.
+
+\subsection{Why the full spectral embedding is not free boundary}
+\label{subsec:spectral-embedding}
+
+The proof of Theorem~\ref{thm:first-cluster} works because every coordinate
+has the \emph{same} Steklov eigenvalue.  A balanced positive multiplier does
+not have this property.  The following calculation identifies the exact
+point at which a tempting harmonic-map extension fails.
+
+Suppose that \(g(\lambda_\nu)>0\) and
+\begin{equation}\label{eq:g-summability}
+ \sum_{\nu\geq1}(1+\lambda_\nu)g(\lambda_\nu)d_\nu<\infty,
+\end{equation}
+and assume the balanced-density identity
+\begin{equation}\label{eq:g-balance}
+ \sum_{\nu\geq0}g(\lambda_\nu)\rho_\nu=C\rho_0.
+\end{equation}
+Put \(v_{\nu,\alpha}=u_{\nu,\alpha}/u_0\), and let
+\(V_{\nu,\alpha}\) be its harmonic extension to the conformal disk.  Since
+\(v_{0,1}=1\), equation \eqref{eq:g-balance} says that the Hilbert-valued
+map
+\begin{equation}\label{eq:Fg}
+ F_g=\bigl(\sqrt{g(\lambda_\nu)}V_{\nu,\alpha}
+       \bigr)_{\nu\geq1,\ 1\leq\alpha\leq d_\nu}
+\end{equation}
+has constant boundary norm
+\begin{equation}\label{eq:Fg-norm}
+ |F_g|^2=C-g(0).
+\end{equation}
+The summability assumption makes \(F_g\) an \(H^1\) harmonic map.  On the
+boundary its coordinates satisfy
+\begin{equation}\label{eq:Fg-robin}
+ \partial_r V_{\nu,\alpha}
+ =\lambda_\nu a^{-1}v_{\nu,\alpha}.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:Fg-mixed}
+ \langle\partial_rF_g,\partial_\theta F_g\rangle
+ =\frac{a^{-1}}2\partial_\theta
+ \left(\sum_{\nu\geq1}\lambda_\nu g(\lambda_\nu)
+       \sum_{\alpha=1}^{d_\nu}v_{\nu,\alpha}^2\right).
+\end{equation}
+The zeroth-moment identity \eqref{eq:Fg-norm} does not make the
+\(\lambda\)-weighted expression in \eqref{eq:Fg-mixed} constant.  More
+decisively, \(\partial_rF_g\) is parallel to \(F_g\) only when all active
+coordinates belong to one eigenvalue cluster.  Indeed, on an open set where
+coordinates from clusters \(\lambda_\nu\) and \(\lambda_\mu\) are both
+nonzero, parallelism and \eqref{eq:Fg-robin} would give
+\(\lambda_\nu=\lambda_\mu\).  Such an open set exists by unique
+continuation if both clusters are active.
+
+\begin{proposition}[The disk refutes the spectral-embedding shortcut]
+\label{prop:disk-embedding-countermodel}
+Let \(S\subset\mathbb N\) contain at least two integers, and let
+\(\gamma_n>0\), \(n\in S\), with
+\(\sum_{n\in S}n\gamma_n<\infty\).  Then
+\begin{equation}\label{eq:disk-multimode-map}
+ X(re^{i\theta})=
+ \bigl(\sqrt{\gamma_n}r^n\cos n\theta,
+       \sqrt{\gamma_n}r^n\sin n\theta\bigr)_{n\in S}
+\end{equation}
+is a conformal harmonic map into a Hilbert space and has constant boundary
+norm.  It is not a free-boundary map into that sphere.
+\end{proposition}
+
+\begin{proof}
+The map is the real form of the Hilbert-valued holomorphic map
+\((\sqrt{\gamma_n}z^n)_{n\in S}\), so it is harmonic and weakly conformal.
+Moreover
+\[
+ |X(e^{i\theta})|^2=\sum_{n\in S}\gamma_n.
+\]
+On the boundary, the two coordinates in the \(n\)-th plane are multiplied
+by \(n\) under \(\partial_r\).  Thus \(\partial_rX\) can be parallel to
+\(X\) only if every active \(n\) is the same, contrary to the hypothesis on
+\(S\).
+\end{proof}
+
+This is the actual disk, not merely a finite model.  Equivalently, for
+\(A=c|D|\), every positive rank-two cluster has
+\(\rho_n=2\rho_0\), and hence every positive trace-class multiplier obeys
+\begin{equation}\label{eq:disk-all-multipliers}
+ \sum_{n\geq0}g(\lambda_n)\rho_n
+ =\left(g(0)+2\sum_{n\geq1}g(cn)\right)\rho_0.
+\end{equation}
+
+\begin{warning}[What the disk example does not say]
+Proposition~\ref{prop:disk-embedding-countermodel} is not a counterexample
+to Steklov rigidity or to Question~5: its weight is already in the disk
+gauge.  It refutes only the implication
+\begin{gather*}
+ \text{constant boundary norm of the full spectral embedding}
+ \\
+ \not\Longrightarrow
+ \text{single-cluster support or a free-boundary map}.
+\end{gather*}
+Even adding vanishing of the Hopf differential does not repair that
+implication.  A rigidity proof must use the special planar congruence or
+Calder\'on structure to obtain the missing vector Robin condition; positivity,
+majorization, and harmonicity alone do not provide it.
+\end{warning}
+
+The next two finite models isolate two further abstract shortcuts that the
+planar problem cannot use without extra structure.
+
+\begin{proposition}[A balanced heat critical point can be a saddle]
+\label{prop:hadamard-saddle}
+Let
+\[
+ H=\frac12\begin{pmatrix}
+ 1&1&1&1\\ 1&-1&1&-1\\ 1&1&-1&-1\\ 1&-1&-1&1
+ \end{pmatrix},
+ \qquad A=H\diag(0,1,2,4)H^{T},
+\]
+on \(\R^4\) with its Euclidean inner product.  Its normalized ground vector
+is \(u_0=(1,1,1,1)^T/2\).  Put \(r=e^{-1}\) and
+\(\kappa=\Tr(e^{-A})=1+r+r^2+r^4\).  For diagonal logarithmic
+congruence variations \(A_s=e^{sQ/2}Ae^{sQ/2}\), define
+\[
+ L(s)=\|e^{-sQ/2}u_0\|^2
+\]
+and define the heat-tail functional along this path by
+\begin{equation}\label{eq:finite-H1}
+ H_1(A_s)=\log L(s)+
+ \sum_{\lambda_j(A_s)>0}E_1(\lambda_j(A_s)),
+ \qquad E_1(x)=\int_x^\infty\frac{e^{-y}}y\,dy.
+\end{equation}
+Along the displayed congruence path it satisfies
+\(H_1'(0)=-\Tr(e^{-A}Q)\).
+Then \(F=H_1-\kappa\log L\) is stationary at \(A\) for every diagonal
+variation, but its logarithmic Hessian is indefinite.  More precisely, for
+\[
+ q_-=(-1,1,-1,1),\qquad q_+=(-1,1,1,-1),
+ \qquad Q_\pm=\diag(q_\pm),
+\]
+one has
+\begin{align}
+ F''[Q_-,Q_-]&=-2r+2r^2-4r^4<0,\label{eq:hadamard-negative}\\
+ F''[Q_+,Q_+]&= 2r-4r^2-2r^4>0.\label{eq:hadamard-positive}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Every entry of \(H\) has squared modulus \(1/4\), so
+\[
+ \diag(e^{-A})=\frac\kappa4(1,1,1,1),
+ \qquad d\log L[Q]=-\frac14\sum_iq_i.
+\]
+These identities prove stationarity.  For either displayed mean-zero sign
+vector,
+\[
+ (\log L)''[Q,Q]=\frac14\sum_iq_i^2=1.
+\]
+
+The exact congruence Hessian is
+\begin{equation}\label{eq:finite-heat-hessian}
+ H_1''[Q,Q]=\frac12\sum_{j,k=0}^3
+ (\lambda_j+\lambda_k)
+ \frac{e^{-\lambda_j}-e^{-\lambda_k}}
+      {\lambda_k-\lambda_j}|Q_{jk}|^2,
+\end{equation}
+with the quotient interpreted as \(e^{-\lambda_j}\) on the diagonal and
+with \(Q_{jk}\) taken in the eigenbasis.  For \(q_-\), the matrix
+\(H^TQ_-H\) couples only \((0,1)\) and \((2,3)\); hence
+\[
+ H_1''[Q_-,Q_-]=(1-r)+3(r^2-r^4).
+\]
+For \(q_+\), it couples only \((0,3)\) and \((1,2)\), giving
+\[
+ H_1''[Q_+,Q_+]=(1-r^4)+3(r-r^2).
+\]
+Subtracting \(\kappa\) proves \eqref{eq:hadamard-negative} and
+\eqref{eq:hadamard-positive}.  The first sign is immediate; the second is
+equivalent to \(1-2e^{-1}-e^{-3}>0\).
+\end{proof}
+
+\status{Proved finite countermodel} Proposition~\ref{prop:hadamard-saddle}
+shows that strict log-geodesic convexity of the unadjusted heat-tail
+functional need not survive the perimeter Lagrange multiplier, even at a
+perfectly balanced point.  It is not an operator of planar Steklov form.
+
+\begin{proposition}[A reversible Markov model with an isolated balanced time]
+\label{prop:markov-countermodel}
+Let \(J\) be the five-by-five all-ones matrix,
+\(P=I-J/5\), and let \(K\) be the symmetric matrix whose only nonzero
+upper-triangular entries are
+\[
+ K_{12}=K_{34}=1,\qquad K_{23}=K_{14}=-1.
+\]
+For \(0<r<1\), put
+\begin{equation}\label{eq:markov-S}
+ S_\varepsilon=J/5+rP+\varepsilon K,
+ \qquad A_\varepsilon=-\log S_\varepsilon.
+\end{equation}
+For every sufficiently small nonzero \(\varepsilon\),
+\(A_\varepsilon\) is a symmetric reversible Markov Laplacian and
+\begin{equation}\label{eq:markov-balanced}
+ \diag(e^{-A_\varepsilon})
+ =\frac{\Tr(e^{-A_\varepsilon})}{5}(1,1,1,1,1),
+\end{equation}
+but the time in \eqref{eq:markov-balanced} is isolated among positive
+balanced times.
+\end{proposition}
+
+\begin{proof}
+The row sums of \(K\) vanish, \(\diag K=0\), and
+\begin{equation}\label{eq:K2diag}
+ \diag K^2=(2,2,2,2,0).
+\end{equation}
+On the constants, \(S_\varepsilon\) is the identity; on their orthogonal
+complement it is \(rI+\varepsilon K\).  Thus, for small
+\(|\varepsilon|\), it is positive definite, stochastic, and entrywise
+positive.  Moreover
+\begin{equation}\label{eq:markov-log}
+ A_\varepsilon=(-\log r)P
+ -\log\bigl(I+(\varepsilon/r)K\bigr).
+\end{equation}
+At \(\varepsilon=0\), every off-diagonal entry of \(A_0\) is
+\((\log r)/5<0\); continuity preserves strict negativity for small
+\(|\varepsilon|\).  Hence \(A_\varepsilon\mathbf1=0\), its off-diagonal
+entries are negative, and it is a reversible Markov Laplacian.
+
+Since \(e^{-A_\varepsilon}=S_\varepsilon\) and \(\diag K=0\), the diagonal
+of the heat kernel at time one is the constant
+\((1+4r)/5\), proving \eqref{eq:markov-balanced}.  On the other hand,
+expansion of \eqref{eq:markov-log} and \eqref{eq:K2diag} gives
+\begin{equation}\label{eq:markov-diag-expansion}
+ \diag A_\varepsilon
+ =\diag A_0+\frac{\varepsilon^2}{2r^2}(2,2,2,2,0)
+ +O(\varepsilon^3),
+\end{equation}
+which is nonconstant for all sufficiently small nonzero \(\varepsilon\).
+Therefore the analytic function
+\[
+ t\longmapsto
+ \diag(e^{-tA_\varepsilon})
+ -\frac{\Tr(e^{-tA_\varepsilon})}{5}\mathbf1
+\]
+is not identically zero.  Its zero at \(t=1\) is consequently isolated.
+\end{proof}
+
+\status{Proved finite countermodel} This refutes an argument based only on
+positivity, reversibility, and the semigroup law.  It is not a Steklov
+counterexample: the special pseudodifferential and conformal structure of
+\(A_a\) is absent.
+
+\section{Exact single-time linearization at disk gauge}
+\label{sec:single-time-linearization}
+
+The preceding countermodels rule out an abstract semigroup proof, but the
+special Steklov congruence has more structure.  At a disk-gauge point, the
+linearization of every single balanced heat-time equation is injective
+modulo the exact scale and M\"obius directions.  The same statement holds
+for every nonzero positive heat mixture.
+
+For a fixed time \(t>0\), write
+\begin{equation}\label{eq:balance-defect}
+ \mathcal B_t(a)=K_t-\Tr(e^{-tA_a})\rho_0(a).
+\end{equation}
+Thus \(t\) is balanced precisely when \(\mathcal B_t(a)=0\).  It is enough
+to linearize at a constant weight: covariance then gives the corresponding
+statement at every disk-gauge weight.
+
+\begin{theorem}[Exact disk linearization at one heat time]
+\label{thm:single-time-linearization}
+Fix \(c_0,t>0\), put \(\tau=c_0t\) and \(r=e^{-\tau}\), and consider the
+logarithmic path
+\[
+ a_s=c_0e^{sq},
+ \qquad
+ q(\theta)=\sum_{k\in\mathbb Z}\widehat q_k e^{ik\theta}.
+\]
+Then
+\begin{equation}\label{eq:linearized-balance-multiplier}
+ \widehat{\left.\frac d{ds}\right|_{s=0}
+ \mathcal B_t(a_s)}_k
+ =\beta_{|k|}(\tau)\widehat q_k.
+\end{equation}
+Here \(\beta_0=\beta_1=0\).  For odd \(k\geq3\),
+\begin{equation}\label{eq:beta-odd}
+ \beta_k(\tau)
+ =-4\sum_{j=1}^{(k-1)/2}
+ \frac{j(k-j)}{k(k-2j)}
+ \bigl(r^j-r^{k-j}\bigr),
+\end{equation}
+whereas for even \(k\geq2\),
+\begin{equation}\label{eq:beta-even}
+ \beta_k(\tau)
+ =-4\sum_{j=1}^{k/2-1}
+ \frac{j(k-j)}{k(k-2j)}
+ \bigl(r^j-r^{k-j}\bigr)
+ -\frac{k}{2}\tau r^{k/2}.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:beta-sign}
+ \beta_k(\tau)<0\qquad(k\geq2,\ \tau>0),
+\end{equation}
+and, for fixed \(\tau>0\),
+\begin{equation}\label{eq:beta-asymptotic}
+ \beta_k(\tau)
+ =-\frac{4r}{(1-r)^2}\frac1k+O_\tau(k^{-2}).
+\end{equation}
+Thus the linearized kernel consists exactly of the constant scale direction
+and the frequency-one infinitesimal disk-automorphism directions.
+\end{theorem}
+
+\begin{proof}
+Scaling reduces the calculation to \(c_0=1\), with time \(\tau\).  In the
+Fourier basis \(e_n=e^{in\theta}\), the unperturbed operator is diagonal
+with eigenvalues \(|n|\), and
+\begin{equation}\label{eq:A-dot-fourier}
+ \dot A_{mn}
+ =\frac{|m|+|n|}{2}\widehat q_{m-n}.
+\end{equation}
+Put
+\[
+ \Phi_\tau(x,y)=
+ \begin{cases}
+ \dfrac{e^{-\tau x}-e^{-\tau y}}{y-x},&x\ne y,\\[5pt]
+ \tau e^{-\tau x},&x=y.
+ \end{cases}
+\]
+Duhamel's formula and restriction of the heat kernel to the diagonal give,
+for \(k\ne0\),
+\begin{equation}\label{eq:K-dot-fourier}
+ \widehat{\dot K_\tau}_k
+ =-\frac{\widehat q_k}{2}
+ \sum_{n\in\mathbb Z}
+ \bigl(|n+k|+|n|\bigr)
+ \Phi_\tau(|n+k|,|n|).
+\end{equation}
+At the constant weight, \(\rho_0=1\),
+\(\Tr(e^{-\tau|D|})=(1+r)/(1-r)\), and
+\(\widehat{\dot\rho_0}_k=-\widehat q_k\) for \(k\ne0\).  The trace
+variation has no nonconstant Fourier coefficient.  Hence the multiplier in
+\eqref{eq:linearized-balance-multiplier} is
+\begin{equation}\label{eq:beta-unsummed}
+ \beta_k(\tau)=\frac{1+r}{1-r}
+ -\frac12\sum_{n\in\mathbb Z}
+ \bigl(|n+k|+|n|\bigr)
+ \Phi_\tau(|n+k|,|n|).
+\end{equation}
+
+Assume \(k\geq1\).  The ranges \(n\geq0\) and \(n\leq-k\) give two equal
+geometric series.  After they are combined with the first term in
+\eqref{eq:beta-unsummed}, their contribution is
+\begin{equation}\label{eq:beta-outer}
+ \frac1k\sum_{j=1}^{k-1}(k-2j)r^j.
+\end{equation}
+The crossing indices \(n=-j\), \(1\leq j\leq k-1\), give paired terms
+\[
+ k\frac{r^j-r^{k-j}}{k-2j}
+ \]
+in the half-sum in \eqref{eq:beta-unsummed}.  When \(k\) is even, the
+central index \(j=k/2\) instead contributes
+\((k/2)\tau r^{k/2}\).  Pairing \(j\) with \(k-j\) also in
+\eqref{eq:beta-outer} and using
+\[
+ \frac{k-2j}{k}-\frac{k}{k-2j}
+ =-\frac{4j(k-j)}{k(k-2j)}
+\]
+proves \eqref{eq:beta-odd} and \eqref{eq:beta-even}.  Every displayed
+summand is strictly negative for \(k\geq2\), while the empty \(k=1\) sum
+vanishes.  The constant coefficient vanishes because
+\(\int_\T\mathcal B_t\,d\theta/2\pi=0\) identically.
+
+Finally, split the sum into \(j\leq k/4\) and \(j>k/4\).  On the first
+range,
+\[
+ \frac{j(k-j)}{k(k-2j)}=\frac jk+O\!\left(\frac{j^2}{k^2}\right)
+\]
+uniformly.  On the second range, the rational coefficient grows at most
+polynomially in \(k\), while \(r^j\), \(r^{k-j}\), and the even central
+term are exponentially small.  Since
+\(\sum_{j\geq1}jr^j=r/(1-r)^2\), this proves
+\eqref{eq:beta-asymptotic}.
+\end{proof}
+
+\begin{corollary}[Positive mixtures retain strict infinitesimal rigidity]
+\label{cor:mixture-linearization}
+Let \(\mu\) be a nonzero finite positive measure supported in
+\([t_0,\infty)\), where \(t_0>0\), and define
+\begin{equation}\label{eq:mixture-defect}
+ \mathcal B_\mu(a)=\int\mathcal B_t(a)\,d\mu(t).
+\end{equation}
+At \(a=c_0\), its frequency-\(k\) linearized multiplier is
+\begin{equation}\label{eq:mixture-beta}
+ \beta_k^\mu=\int\beta_k(c_0t)\,d\mu(t).
+\end{equation}
+It vanishes for \(k=0,1\), is strictly negative for every \(k\geq2\), and
+satisfies
+\begin{equation}\label{eq:mixture-beta-asymptotic}
+ \beta_k^\mu=-\frac{C_\mu}{k}+O_\mu(k^{-2}),
+ \qquad
+ C_\mu=4\int
+ \frac{e^{-c_0t}}{(1-e^{-c_0t})^2}\,d\mu(t)>0.
+\end{equation}
+Thus, after removing frequencies \(0,\pm1\), the derivative is a Fourier
+multiplier isomorphism from \(H^s\) to \(H^{s+1}\) for every \(s\).
+\end{corollary}
+
+\begin{proof}
+Equations \eqref{eq:mixture-beta} and the strict sign follow by linearity
+and positivity of \(\mu\).  The lower support bound makes the remainder in
+\eqref{eq:beta-asymptotic} uniform in \(t\in[t_0,\infty)\), and gives
+\eqref{eq:mixture-beta-asymptotic}.  This asymptotic, together with the
+nonvanishing of every finite multiplier, is exactly the stated Sobolev
+isomorphism.
+\end{proof}
+
+\begin{corollary}[Finite-Fourier local uniqueness]
+\label{cor:finite-fourier-single-time}
+Fix \(N\geq2\), and let \(\mathcal V_N\) be the real trigonometric
+polynomials supported in frequencies
+\(\{\pm2,\ldots,\pm N\}\).  For either a single time \(t>0\), or a
+positive mixture as in Corollary~\ref{cor:mixture-linearization}, there is
+a neighborhood \(\mathcal U\) of \(0\) in \(\mathcal V_N\) such that
+\begin{equation}\label{eq:finite-fourier-local}
+ q\in\mathcal U,\qquad
+ \Pi_N\mathcal B(c_0e^q)=0
+ \quad\Longrightarrow\quad q=0,
+\end{equation}
+where \(\Pi_N\) projects onto the frequencies of \(\mathcal V_N\) and
+\(\mathcal B\) denotes the corresponding single-time or mixture defect.
+In particular, the constant weight is locally the only balanced weight in
+this gauge-fixed finite-Fourier family.
+\end{corollary}
+
+\begin{proof}
+The map
+\[
+ q\longmapsto\Pi_N\mathcal B(c_0e^q)
+\]
+is a smooth map from \(\mathcal V_N\) to itself.  Its derivative at zero is
+diagonal in the Fourier basis, with the nonzero multipliers given by
+Theorem~\ref{thm:single-time-linearization} or
+Corollary~\ref{cor:mixture-linearization}.  The finite-dimensional inverse
+function theorem proves \eqref{eq:finite-fourier-local}.
+\end{proof}
+
+\begin{warning}[The full smooth local theorem still needs analysis]
+\label{warn:single-time-tame-gap}
+The order-minus-one ellipticity in
+\eqref{eq:beta-asymptotic} is strong evidence for local rigidity in the
+full smooth quotient by disk gauge.  It is not by itself a nonlinear
+inverse theorem.  One must still prove that
+\(a\mapsto\mathcal B_t(a)\), or its mixture analogue, is smooth tame with
+the asserted one-derivative gain on a fixed gauge slice and that the
+nearby linearizations possess persistent tame inverses.  Those mapping and
+uniform-inverse statements have not been checked here.  Accordingly, this
+section proves exact infinitesimal rigidity and finite-Fourier local
+uniqueness, not full \(C^\infty\) local isolation and not global
+single-time rigidity.
+\end{warning}
+
+\section{A finite-band diagnostic at the explicit weight}
+\label{sec:finite-band-diagnostic}
+
+The small- and large-time theorems leave at most finitely many balanced
+times for \(a_*\).  The following reduction gives a concrete route to a
+computer-assisted exclusion of those remaining times.  The numerical
+evidence in this section is deliberately kept separate from the proved
+identities and estimates.
+
+Let
+
+\[
+ \mathcal H_0=\{e_0\}^{\perp},\qquad
+ X=M_{a^{1/2}}|D|^{1/2},\qquad
+ \mathcal L=X^*X=|D|^{1/2}M_a|D|^{1/2}
+ \quad\hbox{on }\mathcal H_0.
+\]
+
+The operator \(\mathcal L\) is positive and invertible on
+\(\mathcal H_0\).  All identities below are first identities of quadratic
+forms on \(H^{1/2}(\T)\cap\mathcal H_0\), and then identities of the
+indicated trace-class operators.
+
+\begin{proposition}[Exact finite-band trace test]
+\label{prop:finite-band-test}
+Let \(f\in C^\infty(\T)\) have mean zero, put \(q=af\), and define
+\begin{equation}\label{eq:Cf}
+ \mathcal C_f=|D|^{1/2}M_{a^2f}|D|^{1/2}.
+\end{equation}
+Then balance at time \(t>0\) implies
+\begin{equation}\label{eq:Ff-zero}
+ F_f(t):=\Tr(M_{af}e^{-tA})=0,
+\end{equation}
+and, exactly,
+\begin{equation}\label{eq:finite-band-trace}
+ F_f(t)=\Tr_{\mathcal H_0}
+ \bigl(\mathcal C_f\mathcal L^{-1}e^{-t\mathcal L}\bigr).
+\end{equation}
+In the Fourier basis indexed by \(m,n\in\mathbb Z\setminus\{0\}\),
+\begin{equation}\label{eq:LC-matrices}
+ \mathcal L_{mn}=\sqrt{|mn|}\,\widehat a_{m-n},\qquad
+ (\mathcal C_f)_{mn}=\sqrt{|mn|}\,\widehat{a^2f}_{m-n}.
+\end{equation}
+For \(a=a_*\) and \(f=\cos2\theta\), both matrices are exactly banded:
+\(\mathcal L_{mn}=0\) for \(|m-n|>4\), and
+\((\mathcal C_f)_{mn}=0\) for \(|m-n|>10\).
+\end{proposition}
+
+\begin{proof}
+The polar correspondence between \(XX^*=A\) and
+\(X^*X=\mathcal L\) gives
+\[
+ e^{-tA}(I-P_0)=X\mathcal L^{-1}e^{-t\mathcal L}X^*.
+\]
+The zero mode causes no inverse-domain issue because it has been removed
+from \(\mathcal H_0\), and the two factors \(|D|^{1/2}\) kill it in
+\eqref{eq:Cf}.  Moreover,
+\[
+ \Tr(M_{af}P_0)=\int_\T af\rho_0\,\frac{d\theta}{2\pi}
+ =c\int_\T f\,\frac{d\theta}{2\pi}=0.
+\]
+Cyclicity after the heat factor is inserted now gives
+\[
+ \Tr(M_{af}X\mathcal L^{-1}e^{-t\mathcal L}X^*)
+ =\Tr( X^*M_{af}X\mathcal L^{-1}e^{-t\mathcal L}),
+\]
+and \(X^*M_{af}X=\mathcal C_f\).  This proves
+\eqref{eq:finite-band-trace}.  If the heat density is balanced, its
+pairing with \(af\) is zero by the same mean-zero calculation, proving
+\eqref{eq:Ff-zero}.  Formula \eqref{eq:LC-matrices} is immediate.  Finally,
+\[
+ \widehat{a_*}_0=10,\quad
+ \widehat{a_*}_{\pm2}=1,\quad
+ \widehat{a_*}_4=1+i,\quad
+ \widehat{a_*}_{-4}=1-i,
+\]
+while \(a_*^2\cos2\theta\) is supported in the even frequencies of
+absolute value at most \(10\).
+\end{proof}
+
+\begin{proposition}[Exact small-time scalar coefficient]
+\label{prop:cos2-small-time}
+For \(a=a_*\) and \(f=\cos2\theta\),
+\begin{equation}\label{eq:Fcos2-small}
+ F_{\cos2}(t)=-19t+O(t^2)\qquad(t\downarrow0).
+\end{equation}
+Equivalently, for the perimeter-preserving variation
+\begin{equation}\label{eq:cos2-variation}
+ \dot a=a_*^2\cos2\theta,
+\end{equation}
+the corresponding first variation of the coefficient
+\(\zeta_a(-1)\) is
+\begin{equation}\label{eq:delta-zeta-minus-one}
+ \delta\zeta_a(-1)=19.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Pair \eqref{eq:first-heat} and \eqref{eq:Rdiag} with
+\(a_*f\).  The exactly solvable \(B\)-term vanishes because \(f\) has
+mean zero, and hence
+\begin{equation}\label{eq:Ff-J}
+ F_f(t)=\frac t6\int_\T f(\theta)\mathcal J(a_*)(\theta)
+ \frac{d\theta}{2\pi}+O(t^2).
+\end{equation}
+A finite Fourier convolution gives
+\begin{equation}\label{eq:J-frequency-two}
+ \widehat{\mathcal J(a_*)}_2=-114-54i.
+\end{equation}
+Thus the integral in \eqref{eq:Ff-J} is \(-114\), which proves
+\eqref{eq:Fcos2-small}.  For the logarithmic variation
+\(q=a_*\cos2\theta\), one has \(\dot a=a_*q\) and
+\(\dot L=-\int_\T f\,d\theta=0\).  Also
+\[
+ \left.\frac d{ds}\right|_{s=0}\Tr(e^{-tA_{a_s}})
+ =t\,\partial_tF_f(t).
+\]
+Comparing the coefficient of \(t\) with the defining heat coefficient
+\(-\zeta_a(-1)t\) yields \eqref{eq:delta-zeta-minus-one}.  Thus no
+additional formula for \(\zeta_a(-1)\) is being imported here.
+\end{proof}
+
+\subsection{Numerical diagnostic}
+
+Let \(P_N\) project onto the modes \(0<|n|\leq N\), and set
+\begin{equation}\label{eq:FN}
+ \mathcal L_N=P_N\mathcal LP_N,\qquad
+ \mathcal C_N=P_N\mathcal C_{\cos2}P_N,qquad
+ F_N(t)=\Tr(\mathcal C_N\mathcal L_N^{-1}e^{-t\mathcal L_N}).
+\end{equation}
+The matrices in \eqref{eq:FN} were assembled directly from the exact
+Fourier coefficients in \eqref{eq:LC-matrices}; no angular quadrature or
+finite-difference approximation was used.  They were diagonalized in
+double precision, and the cutoff was increased until the displayed digits
+stabilized.  Representative values are
+
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+\(t\)&cutoff used&\(F_N(t)\)\\
+\midrule
+\(0.01\)&\(N=400\)&\(-0.1545388369\)\\
+\(0.02\)&\(N=200\)&\(-0.2548969676\)\\
+\(0.05\)&\(N=120\)&\(-0.38190455\)\\
+\(0.10\)&\(N=120\)&\(-0.37827627\)\\
+\(0.20\)&\(N=120\)&\(-0.24310858\)\\
+\(0.50\)&\(N=120\)&\(-0.033280323\)\\
+\(1.00\)&\(N=120\)&\(-0.00066193727\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The slowest convergence occurs at \(t=0.01\): the values at
+\(N=80,120,200,400\) were respectively
+\(-0.0590947,-0.147737,-0.154500,-0.154539\).  This is the expected
+small-time cutoff effect, since frequencies of size \(t^{-1}\) still
+contribute.  At the opposite end, the first two computed spectral terms
+are
+\begin{equation}\label{eq:first-two-diagnostic}
+ \begin{array}{c|cc}
+ j&\lambda_j&
+ \langle w_j,\mathcal C_{\cos2}w_j\rangle/\lambda_j\\ \hline
+ 1&8.50405109939&-4.02150490562\\
+ 2&10.11349461095& 3.77567790019.
+ \end{array}
+\end{equation}
+They explain the observed negative large-time sign.
+
+\status{Numerical diagnostic only}
+The computation found \(F_{\cos2}(t)<0\) at every sampled time and is
+consistent with the exact sign in \eqref{eq:Fcos2-small}.  It does not
+prove negativity for every \(t>0\), and therefore does not rule out the
+remaining isolated balanced times.
+
+\subsection{A realistic interval-certification route}
+
+There is a useful rigorous tail estimate.  Put
+\begin{equation}\label{eq:amin-gamma}
+ a_{\min}=8-2\sqrt2\leq\min a_*,\qquad
+ \Gamma=\frac{\|a_*^2\cos2\theta\|_\infty}{a_{\min}}
+ \leq\frac{(12+2\sqrt2)^2}{8-2\sqrt2}.
+\end{equation}
+For every normalized eigenvector \(w_j\) of \(\mathcal L\), with
+eigenvalue \(\lambda_j\), the form inequalities
+\[
+ |\langle w_j,\mathcal C_{\cos2}w_j\rangle|
+ \leq\|a_*^2\cos2\theta\|_\infty
+ \langle w_j,|D|w_j\rangle
+ \leq\Gamma\lambda_j
+\]
+give
+\begin{equation}\label{eq:cj-bound}
+ \left|\frac{\langle w_j,\mathcal C_{\cos2}w_j\rangle}{\lambda_j}
+ \right|\leq\Gamma.
+\end{equation}
+Since \(\mathcal L\geq a_{\min}|D|\), min--max gives
+\(\lambda_j\geq a_{\min}\lceil j/2\rceil\).  Therefore the tail of the
+\emph{exact} spectral expansion satisfies
+\begin{equation}\label{eq:exact-tail-bound}
+ \left|\sum_{j>2N}e^{-t\lambda_j}
+ \frac{\langle w_j,\mathcal C_{\cos2}w_j\rangle}{\lambda_j}\right|
+ \leq
+ \frac{2\Gamma e^{-ta_{\min}(N+1)}}{1-e^{-ta_{\min}}}.
+\end{equation}
+
+A proof by validated numerics could now be divided into three compact
+tasks.
+\begin{enumerate}
+\item On \(0<t\leq t_0\), make the \(O(t^2)\) remainder in
+\eqref{eq:Fcos2-small} explicit by a Duhamel estimate for \(A-B\), proving
+that the term \(-19t\) dominates.
+\item On \([t_0,T]\), enclose finitely many Ritz eigenpairs and their
+coefficients in \eqref{eq:first-two-diagnostic} by interval arithmetic,
+subdivide the \(t\)-interval, and combine those enclosures with
+\eqref{eq:exact-tail-bound}.
+\item On \([T,\infty)\), certify that the negative first term in
+\eqref{eq:first-two-diagnostic} dominates.  Interval enclosures for
+\(\lambda_1,\lambda_2\) and the first coefficient, followed by
+\eqref{eq:exact-tail-bound} for the rest, suffice after increasing \(T\).
+\end{enumerate}
+
+\begin{warning}[First unproved certification estimate]
+\label{warn:finite-section-error}
+Estimate \eqref{eq:exact-tail-bound} controls the tail after the
+\emph{true} eigenpairs; it does not compare those eigenpairs with the
+finite-section eigenpairs of \(\mathcal L_N\).  The first missing
+computer-assisted step is a rigorous, computable bound
+\begin{equation}\label{eq:desired-finite-section-bound}
+ \sup_{t\in[t_0,T]}\left|
+ F_{\cos2}(t)-F_N(t)\right|\leq E_N(t_0,T),
+ \qquad E_N(t_0,T)\longrightarrow0,
+\end{equation}
+with \(E_N\) smaller than the observed negative margin.  A viable route is
+to diagonalize a larger finite section, validate each required Ritz pair
+using its exact banded residual outside the cutoff and a certified spectral
+gap, and then use \eqref{eq:exact-tail-bound} only for the uncomputed true
+spectrum.  This interval implementation has not been carried out.  Plain
+cutoff convergence, however stable, is not a substitute for
+\eqref{eq:desired-finite-section-bound}.
+\end{warning}
+
+\section{The squared-density moment map}
+
+Define
+\begin{equation}\label{eq:T}
+ Tp=\left(\int_\T p(\theta)\rho_\nu(\theta)
+ \frac{d\theta}{2\pi}\right)_{\nu\geq0}.
+\end{equation}
+At a half-turn-periodic weight every \(\rho_\nu\) is periodic, so only the
+periodic part of \(p\) is visible.  This is the scalar cluster-trace map in
+the second-order heat equations; multiple clusters require additional
+matrix equations not seen by \(T\).
+
+\subsection{Finite solvability versus the full range}
+
+\begin{proposition}[Product-density is not surjectivity]\label{prop:omega}
+Let \(\omega=\R^{\mathbb N_0}\) have the product topology.  The map
+\(T:C^\infty(\T)\to\omega\) is continuous.  If every finite collection
+\(\rho_0,\ldots,\rho_N\) is linearly independent, every finite truncation
+of \(T\) is onto and \(\Ran T\) is dense in \(\omega\).  Nevertheless
+\[
+ |(Tp)_\nu|\leq d_\nu\|p\|_{L^\infty}.
+\]
+For a circle operator the multiplicities are eventually at most two, so
+\(\Ran T\subset\ell^\infty\ne\omega\).  Thus the full range is proper and,
+under the finite-independence hypothesis, nonclosed in \(\omega\).
+\end{proposition}
+
+\begin{proof}
+Continuity of each coordinate is immediate.  Finite linear independence
+makes the finite Gram matrix invertible, which solves an arbitrary finite
+moment problem.  The displayed bound follows from
+\(\int\rho_\nu=d_\nu\).  The high spectrum occurs in rank-two clusters by
+the \(|D|+\)smoothing normal form \cite{GPPS2014}; hence individual
+multiplicities are at most two outside a finite window.  Bounded sequences
+form a proper subset of \(\omega\).  Density plus properness gives
+nonclosedness.
+\end{proof}
+
+\begin{warning}[Exact inverse-limit failure]
+Solving every finite moment system proves only product-topology density.
+It does not produce one smooth \(p\) solving the infinite system.  This is
+the same invalid finite-to-infinite passage isolated in the finite-spectral
+and zeta-tail notes.
+\end{warning}
+
+\begin{proposition}[Compactness on naive fixed scales]\label{prop:compact}
+Let \(s>1/2\) and
+\[
+ Y_{-r}=\left\{x:\sum_{\nu\geq0}(1+\nu)^{-2r}|x_\nu|^2<\infty\right\},
+ \qquad r>\frac12.
+\]
+Then \(T:H^s(\T)\to Y_{-r}\) is compact.  If its range is
+infinite-dimensional, that range is not closed.  In particular, no bounded
+right inverse onto an infinite-dimensional naive polynomial sequence space
+can exist.
+\end{proposition}
+
+\begin{proof}
+Sobolev embedding and the preceding moment bound give
+\[
+ |(Tp)_\nu|\leq C_sd_\nu\|p\|_{H^s}.
+\]
+Since \(d_\nu\) is eventually bounded, the tails in \(Y_{-r}\) tend to
+zero uniformly on the \(H^s\) unit ball.  Thus finite-coordinate
+truncations converge to \(T\) in operator norm, proving compactness.  A
+compact operator cannot have closed infinite-dimensional range.
+\end{proof}
+
+\subsection{Exact dual and spectral multipliers}
+
+Elliptic estimates give polynomial \(C^k\)-bounds on \(\rho_\nu\).  Hence,
+for a rapidly decreasing sequence \(\eta=(\eta_\nu)\),
+\begin{equation}\label{eq:Tstar}
+ T^*\eta=\sum_{\nu\geq0}\eta_\nu\rho_\nu
+\end{equation}
+converges in \(C^\infty\), and
+\begin{equation}\label{eq:dual-kernel}
+ \eta\text{ annihilates }\Ran T
+ \quad\Longleftrightarrow\quad T^*\eta=0.
+\end{equation}
+Finite linear independence excludes only finitely supported relations; it
+says nothing about rapidly decreasing infinite relations.
+
+For a rapidly decaying spectral multiplier \(m\),
+\[
+ \diag(m(A))=\sum_\nu m(\lambda_\nu)\rho_\nu.
+\]
+Thus signed multiplier cokernels are exactly special elements of
+\eqref{eq:dual-kernel}.  If \(m\) is a nonzero completely monotone
+trace-class multiplier,
+\[
+ m(\lambda)=\int e^{-t\lambda}\,d\mu(t),\qquad \mu\geq0,
+\]
+then its diagonal is strictly positive because the zero-mode term is
+\(m(0)\rho_0\).  It cannot annihilate all corrections without a perimeter
+term.  After adding perimeter, the equation is precisely
+\eqref{eq:mixture-balance}.  Positivity alone does not refute it: every
+such multiplier is balanced at the disk.  Corollary~\ref{cor:late-mixtures}
+excludes only mixtures supported sufficiently late.
+
+\subsection{High clusters give an approximate, not exact, cokernel}
+
+Let \(\Pi_n\) be the full rank-two spectral projection associated with the
+cluster near \(cn\), combining the two distinct eigenspaces if the cluster
+splits.  The smoothing normal form and Riesz projection calculus give, in
+normalized arclength and for every \(k,N\),
+\begin{equation}\label{eq:projector-asymptotic}
+ \|\diag\Pi_n-2\|_{C^k}=O_{k,N}(n^{-N}).
+\end{equation}
+After returning to \(\theta\), this is
+\begin{equation}\label{eq:pair-density}
+ \rho_n^{\mathrm{pair}}-2\rho_0=O_{C^k,N}(n^{-N}).
+\end{equation}
+Thus the dual vectors which add the two coordinates in the \(n\)-th pair
+and subtract twice the ground coordinate are nonzero approximate cokernel
+vectors with superpolynomially small image under \(T^*\).
+
+More concretely, define
+\begin{equation}\label{eq:Smap}
+ (\mathcal Sp)_n=
+ \int_\T p(\rho_n^{\mathrm{pair}}-2\rho_0)
+ \frac{d\theta}{2\pi}.
+\end{equation}
+Then \(\mathcal S:L^2\to\mathfrak s\), where \(\mathfrak s\) is the
+Schwartz sequence space, is continuous and satisfies
+\[
+ \sup_n n^N|(\mathcal Sp)_n|\leq C_N\|p\|_{L^2}
+ \qquad\text{for every }N.
+\]
+It cannot be onto \(\mathfrak s\): otherwise the open mapping theorem would
+identify the nonnormable Fr\'echet space \(\mathfrak s\) with a Banach
+quotient of \(L^2\).  More directly, a right inverse with finite polynomial
+loss would give \(\|Re_n\|_{L^2}\leq Cn^k\), whereas
+\[
+ 1=|(\mathcal SRe_n)_n|
+ \leq C_Nn^{-N}\|Re_n\|_{L^2},
+\]
+which is impossible for \(N>k\).
+
+\status{Proved scale obstruction} No standard Sobolev/Schwartz formulation
+can invert arbitrary pair-sum data with finite loss.  A codomain which
+builds the actual infinite-smoothing compatibility into its definition is
+not excluded.
+
+\subsection{Why the approximate cokernel does not yet obstruct the forcing}
+
+The natural second-order forcing has the same leading compatibility.  This
+is transparent in the constant model.  Let \(q\) be a real trigonometric
+polynomial supported in odd frequencies \(|k|\leq K\), and let \(C_n(q)\)
+be the trace forcing in the rank-two cluster \(\operatorname{span}
+\{e^{in\theta},e^{-in\theta}\}\).  For \(n>K\), a positive Fourier
+frequency \(k\) contributes
+\[
+ \left(\frac{2n+k}{k}-\frac{2n-k}{k}\right)|\widehat q_k|^2
+ =2|\widehat q_k|^2
+\]
+from \(e^{in\theta}\), and the same amount from
+\(e^{-in\theta}\).  Therefore
+\begin{equation}\label{eq:forcing-compatibility}
+ C_n(q)=4\sum_{k>0}|\widehat q_k|^2
+ =2\int_\T q^2\,\frac{d\theta}{2\pi}
+ =2C_0(q).
+\end{equation}
+For smooth \(q\), the omitted Fourier tail is \(O(n^{-\infty})\).
+
+\begin{proposition}[The natural forcing satisfies the pair compatibility]
+\label{prop:forcing-pair}
+Let \(a\) be smooth and half-turn-periodic, and let \(q\) be smooth and
+anti-periodic.  Sum the scalar second-order trace forcing over the full
+rank-two cluster near \(cn\), calling the result \(C_n(q)\), and put
+\[
+ C_0(q)=\langle u_0,q^2u_0\rangle.
+\]
+Then
+\begin{equation}\label{eq:forcing-asymptotic}
+ C_n(q)-2C_0(q)=O(n^{-\infty}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Conjugate to normalized arclength, where
+\(\widetilde A=c|D_s|+\widetilde R\) and \(\widetilde R\) is smoothing.
+The half-turn decomposition is preserved.  For every sufficiently high
+cluster eigenvalue \(\lambda\), the opposite-sector spectrum stays a
+uniform positive distance from \(\lambda\).  If \(P_\lambda\) is its
+projection and \(Q=M_q\), its scalar trace forcing can be written
+\[
+ \operatorname{Tr}\left[
+ P_\lambda Q
+ \frac{\widetilde A_{\mathrm{opp}}+\lambda}
+      {\widetilde A_{\mathrm{opp}}-\lambda}
+ QP_\lambda\right].
+\]
+The value of the fraction at the ground eigenvalue is \(-1\), so this
+formula includes the zero-mode term with the correct sign.
+
+Riesz projection calculus gives
+\[
+ P_n=P_n^{(0)}+O(n^{-\infty}),\qquad
+ \lambda_{n,\ell}=cn+O(n^{-\infty})
+\]
+in every Sobolev operator norm, where \(P_n^{(0)}\) projects onto
+\(\operatorname{span}\{e^{ins},e^{-ins}\}\).  The opposite-sector reduced
+resolvent in the displayed formula grows at most polynomially in \(n\)
+(in fact the nearest-ladder contribution is \(O(n)\)).  The resolvent
+identity, the smoothing of \(\widetilde R\), and rapid off-diagonal decay
+of multiplication by the smooth \(q\) therefore allow
+\(\widetilde A\), its high projectors, and its high eigenvalues to be
+replaced by \(c|D_s|\), with an \(O(n^{-\infty})\) error after summing the
+rank-two trace.  The far spectral tail is controlled by the same rapid
+matrix-element decay.  The ground state is common to \(\widetilde A\) and
+\(c|D_s|\).  The constant-model calculation
+\eqref{eq:forcing-compatibility}, now applied to the smooth Fourier series
+of \(q\), proves \eqref{eq:forcing-asymptotic}.
+\end{proof}
+
+Thus the pair-sum approximate cokernel does not, by itself, contradict the
+second-order equations.  It shows instead that any right inverse must
+recover information encoded beyond all polynomial orders.  The first
+unjustified step remains a topology-compatible range theorem for the full
+block-valued system.
+
+\section{Attempt ledger and exact conclusion}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.07\textwidth}
+                >{\raggedright\arraybackslash}p{0.26\textwidth}
+                >{\raggedright\arraybackslash}p{0.57\textwidth}}
+\toprule
+ID & Route & Conclusion\\
+\midrule
+H1 & Treat the smoothing heat correction as flat & Refuted.  It has an
+ordinary Taylor expansion beginning with \(-t(A-|P|)\).\\
+H2 & Compute the first diagonal correction & Successful:
+\((A-|P|)(\theta,\theta)=(c^2-\mathcal J(a))/(6a)\).\\
+H3 & Classify proportional first corrections & Successful: proportionality
+is equivalent to the disk-gauge orbit.\\
+H4 & Test the explicit weight & Successful small-time exclusion:
+\(\widehat{\mathcal J(a_*)}_8=-30i\).\\
+H5 & Use all heat times & Successful rigidity theorem: infinitely many
+balanced times already force disk gauge.\\
+H6 & Use the first positive cluster & Successful via a free-boundary minimal
+disk and weighted Hersch--Weinstock: its density is balanced only on disk
+gauge.\\
+H7 & Exclude individual heat times at \(a_*\) & Partial: balanced times form
+a finite set and are absent near zero and infinity; an isolated intermediate
+time is not excluded.\\
+H8 & Use positive heat mixtures & Partial: mixtures supported sufficiently
+late are excluded; mixtures involving bounded times remain open.\\
+H9 & Promote a balanced spectral embedding to a free-boundary map &
+Refuted as a proof mechanism, even on the disk: multimode holomorphic
+embeddings have constant boundary norm and zero Hopf differential but fail
+the vector Robin condition.\\
+H10 & Use abstract convexity after perimeter adjustment & Refuted in the
+four-point Hadamard model: the balanced heat critical point has an
+indefinite exact Hessian.\\
+H11 & Use only positivity, reversibility, and the semigroup law & Refuted by
+a five-state reversible Markov Laplacian with an isolated balanced heat
+time.  This is not a Steklov counterexample.\\
+H12 & Linearize one time or one positive mixture at disk gauge & Successful:
+all nongauge Fourier multipliers are strictly negative and asymptotic to a
+negative constant times \(k^{-1}\).  Finite-Fourier local uniqueness follows;
+the full smooth tame theorem remains open.\\
+H13 & Invert all squared-density moments & Negative on naive scales: the map
+is compact and high paired projectors give superpolynomial approximate
+cokernel relations.\\
+H14 & Turn the approximate cokernel into a second-order obstruction & Not
+obtained: the natural forcing satisfies the leading pair-sum compatibility
+to all polynomial orders.\\
+H15 & Certify the remaining heat times at \(a_*\) & Exact finite-band
+reduction and rigorous spectral-tail bound obtained.  The scalar test
+\(F_{\cos2}(t)\) has exact expansion \(-19t+O(t^2)\) and was negative at
+every sampled time, but a validated finite-section error bound has not yet
+been proved.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{warning}[Final status and first remaining gap]
+Question~5 remains open.  At \(a_*\), the heat-cokernel search is reduced
+from a continuum of individual times to at most finitely many intermediate
+times, but none of those times has been ruled out and no positive mixture
+using them has been classified.  At disk gauge there is no nongauge
+infinitesimal solution for any one time or positive mixture, but promoting
+the order-minus-one linearization to full smooth local rigidity requires
+the tame mapping and persistent-inverse theorem isolated in
+Warning~\ref{warn:single-time-tame-gap}.  More fundamentally, the trace moment map
+does not contain the full second-order matrix conditions at multiple
+eigenvalues.  The first unproved implication is still either:
+\begin{enumerate}
+\item construct an exact rapidly decaying dual relation
+\(\sum\eta_\nu\rho_\nu=0\) whose pairing with the full second-order forcing
+has a definite sign in every nongauge anti-periodic kernel direction; or
+\item characterize the compatible range of the full block moment map and
+construct a persistent tame right inverse, including its beyond-all-orders
+high-pair constraints.
+\end{enumerate}
+The first outcome would support local isolation and hence global finiteness;
+the second could lead to an isospectral deformation and refute it.  Neither
+outcome is proved here.
+\end{warning}
+
+\begin{thebibliography}{9}
+
+\bibitem{FraserSchoen2011}
+A.~Fraser and R.~Schoen,
+\emph{The first Steklov eigenvalue, conformal geometry, and minimal surfaces},
+Adv. Math. \textbf{226} (2011), 4011--4030,
+doi:10.1016/j.aim.2010.11.007; arXiv:0912.5392.
+
+\bibitem{FraserSchoen2015}
+A.~Fraser and R.~Schoen,
+\emph{Uniqueness theorems for free boundary minimal disks in space forms},
+Int. Math. Res. Not. IMRN (2015), no.~17, 8268--8274,
+doi:10.1093/imrn/rnu192; arXiv:1409.1632.
+
+\bibitem{GPPS2014}
+A.~Girouard, L.~Parnovski, I.~Polterovich, and D.~A.~Sher,
+\emph{The Steklov spectrum of surfaces: asymptotics and invariants},
+Math. Proc. Cambridge Philos. Soc. \textbf{157} (2014), 379--389,
+doi:10.1017/S030500411400036X; arXiv:1311.5533.
+
+\bibitem{JollivetSharafutdinov2018}
+A.~Jollivet and V.~Sharafutdinov,
+\emph{Steklov zeta-invariants and a compactness theorem for isospectral
+families of planar domains},
+J. Funct. Anal. \textbf{275} (2018), 1712--1755,
+doi:10.1016/j.jfa.2018.06.019; arXiv:1611.05919.
+
+\bibitem{PolterovichSher2015}
+I.~Polterovich and D.~A.~Sher,
+\emph{Heat invariants of the Steklov problem},
+J. Geom. Anal. \textbf{25} (2015), 924--950,
+doi:10.1007/s12220-013-9451-4; arXiv:1304.7233.
+
+\end{thebibliography}
+
+\end{document}

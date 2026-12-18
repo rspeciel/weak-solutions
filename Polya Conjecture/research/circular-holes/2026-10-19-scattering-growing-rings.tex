@@ -1,0 +1,854 @@
+% Created: 2026-10-19
+% Edited: 2026-11-19, 2026-12-15
+% Merged from: RESULT.md; analysis/REVIEW.md; analysis/canonical_schur.md; analysis/necklace_bracketing.md; analysis/ring_sectors.md; scattering_exterior_geometry_plan.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newcommand{\D}{\mathbb D}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\negind}{n_-}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Collective scattering and exterior geometry\\
+A continuation plan through growing circular necklaces}
+\author{}
+\date{19 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^{\mathrm{3}}}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_{\mathrm{2}}}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+}\makeatother
+\begin{document}
+\maketitle
+The \href{2026-10-20-moving-mixed-annulus.tex}{uniform mixed-annulus law}
+now supplies the remainder for the necklace regime, with the stated
+classical asymptotic inputs and no effective onset. The band gap does
+not control the general interaction phase. Keep the pole terms in the
+sector comparison and distinguish the finite algebra from the
+floating-point scattering evidence.
+
+\section{Objective, conventions, and the immediate decision}
+
+For every nonempty bounded open $\Omega\subset\mathbb R^2$, let
+$H_\Omega$ be the Friedrichs Dirichlet Laplacian, with eigenvalues
+$\lambda_k(\Omega)$ counted with multiplicity. The full target is
+\begin{equation}\label{eq:polya}
+ |\Omega|\lambda_k(\Omega)\ge4\pi k\qquad(k\ge1).
+\end{equation}
+All counts in this document are inclusive:
+$N_\Omega(E)=\#\{k:\lambda_k(\Omega)\le E\}$.
+Thus \eqref{eq:polya} is equivalent to
+$N_\Omega(E)\le|\Omega|E/(4\pi)$ for every $E>0$.
+Neither connectedness nor boundary regularity is an assumption on the
+full target.
+
+Write $\D=B(0,1)$, and let $J_n,Y_n$ be the Bessel functions of the
+first and second kinds, with $j_{n,k}$ the $k$th positive zero of $J_n$.
+The spectral multiplicity is $m_U(E)=\dim\ker(H_U-E)$.
+For a Hermitian matrix or self-adjoint form, $\negind$ denotes its
+negative index, with multiplicity; $\preceq$ denotes quadratic-form
+order and ${}^*$ the adjoint.
+
+The immediate objective is narrower. Put
+\begin{equation}\label{eq:necklace}
+ \begin{gathered}
+ R=\frac{13}{20},\qquad \beta=\frac74,\qquad \alpha=\frac54,
+ \qquad r_m=\frac{\beta}{m},\qquad t_m=\alpha m,\quad E_m=t_m^2,\\
+ \Omega_m=\D\setminus\bigcup_{j=0}^{m-1}
+       \overline{B(R e^{2\pi ij/m},r_m)}.
+ \end{gathered}
+\end{equation}
+The \href{2026-10-20-moving-mixed-annulus.tex}{mixed-annulus theorem}
+supplies \eqref{eq:mixedtarget}. With the band gap this gives
+\begin{equation}\label{eq:payoff}
+ \frac{|\Omega_m|E_m}{4\pi}-N_{\Omega_m}(E_m)
+ \ge \frac{403}{1024}m+o(m).
+\end{equation}
+An effective onset, control for every energy and the general
+interaction bound remain open. The number of holes here is of order
+the square root of the rank.
+\section{The exact scattering problem and its usable inputs}
+
+\subsection{Why circular holes suffice}
+
+It suffices to prove \eqref{eq:polya} on
+\begin{equation}\label{eq:circular}
+ \Omega=\D\setminus\bigcup_{i=1}^m\overline{B(c_i,r_i)},\qquad
+ |c_i|+r_i<1,\quad |c_i-c_j|>r_i+r_j,\quad r_i>0,
+\end{equation}
+for every finite $m$. Indeed, a strict counterexample persists under
+smooth inner approximation. Place that approximation inside a disk,
+pack the open complement in measure by finitely many interior disks,
+and shrink the packing disks slightly to separate their closures.
+The resulting circular domain contains the approximation, and its area
+is arbitrarily close to the latter's area. Domain monotonicity preserves
+the strict violation. Scale the containing disk to $\D$.
+This gives no bound on hole number, radius ratios, or inverse gaps.
+
+The accepted base cases include the disk, bounded simply connected
+domains, their disjoint unions, and eccentric circular annuli. The
+simply connected input is the strict Dirichlet theorem of Tang and
+Wang \cite{TangWang}. These base cases supply no induction in the
+number of holes. The present necklace argument does not depend on the
+eccentric-annulus certificate.
+
+\subsection{The exact integer to recover}
+
+Let $\Gamma=\bigsqcup_i\partial B(c_i,r_i)$ and $\gamma$ be the interior
+trace. At $E>0$ outside the outer-disk spectrum, define the dual
+boundary form
+\[
+ K_E=\gamma(H_\D-E)^{-1}\gamma^*:
+ H^{-1/2}(\Gamma)\longrightarrow H^{1/2}(\Gamma).
+\]
+Its negative index is finite. The accepted inclusive gluing identities
+are
+\begin{align}
+ N_\D(E)&=N_\Omega(E)+\sum_iN_\D(r_i^2E)+\negind(K_E),
+ \label{eq:gluing}\\
+ \dim\ker K_E&=m_\Omega(E)+\sum_i m_{B_i}(E).
+ \label{eq:nullity}
+\end{align}
+Piece eigenvalues at $E$ are allowed. Set
+\begin{equation}\label{eq:target}
+ w(E)=\frac E4\left(1-\sum_i r_i^2\right),\qquad
+ L(E)=\max\left\{0,N_\D(E)-\sum_iN_\D(r_i^2E)-\lfloor w(E)\rfloor\right\}.
+\end{equation}
+Weak P\'olya at $E$ is exactly $\negind(K_E)\ge L(E)$.
+For strict counting, replace $\lfloor w\rfloor$ by $\lceil w\rceil-1$.
+At an outer eigenvalue, pass to energies decreasing to it from above.
+Safe finite certificates use upper bounds on the outer count, lower
+bounds on hole counts, and lower bounds on negative index.
+
+\subsection{Canonical mass and collective elimination}
+
+Fix the centers and let $r_i=r_i(s)$ with $v_i=r_i'(s)>0$.
+For finitely many angular channels $(i,n)$, away from selected zeros
+of $J_n(\sqrt E\,r_i)$, use the densities
+\[
+ \rho_{i,n}(\theta)=
+ \frac{e^{in\theta}}{2\pi r_iJ_n(\sqrt E\,r_i)}.
+\]
+Their complete coupled response has the accepted form
+\begin{equation}\label{eq:canonical}
+ Q=C(E,\mathbf c)-b(E,s),\qquad
+ b=\frac14\diag\frac{Y_n(\sqrt E\,r_i)}{J_n(\sqrt E\,r_i)},
+\end{equation}
+where $C$ is independent of the radii. Define
+\begin{align}
+ A=-Q_s&=\diag\frac{v_i}{2\pi r_iJ_n(\sqrt E\,r_i)^2}>0,
+ &D&=-\diag\partial_E\log|J_n(\sqrt E\,r_i)|,\notag\\
+ M&=\diag\left(2\pi\int_0^{r_i}uJ_n(\sqrt E\,u)^2\dd u\right),
+ &R_c&=D_s=AM.
+ \label{eq:metrics}
+\end{align}
+The subscript on $R_c$ distinguishes connection curvature from the
+necklace radius $R$. The accepted identities are
+\begin{align}
+ Q_E-DQ-QD&=QMQ+V,\qquad V>0, \label{eq:mass}\\
+ A_E&=DA+AD,\qquad V_s=-QM_sQ,\label{eq:dynamics}\\
+ \Tr(R_cA^{-1})&=\Tr M\le\pi\sum_i r_i^2. \label{eq:area}
+\end{align}
+$V$ is the Gram matrix of the exterior fields plus omitted interior
+angular modes. The positive scalar sum over all angular channels in
+\eqref{eq:area} equals the hole area exactly, by
+$\sum_{n\in\Z}J_n(z)^2=1$.
+The canonical infinite matrix is not asserted bounded on ordinary
+$\ell^2$.
+
+More generally, if $-Q_s=A>0$, $W>0$, and
+$Q=\left(\begin{smallmatrix}F&B\\B^*&C_2\end{smallmatrix}\right)$
+with $F$ invertible, the Schur remainder $S=C_2-B^*F^{-1}B$
+satisfies
+\begin{equation}\label{eq:weighted}
+ \negind Q=\negind F+\negind S,\qquad
+ \Tr\!\left(W_{11}(-F_s)^{-1}\right)+
+ \Tr\!\left(W_S(-S_s)^{-1}\right)\le\Tr(WA^{-1}),
+\end{equation}
+where $W_S=W_{22}-W_{21}W_{11}^{-1}W_{12}$.
+The identity and inequality can be iterated while retaining all pivots,
+the final remainder, and their weights. A carried algebraic weight
+is not automatically the derivative of an effective energy connection.
+
+\subsection{Certificates are complete, but availability is not proved}
+
+For a bounded self-adjoint $T$ with $T-I$ Hilbert--Schmidt, set
+\[
+ A_0=-T(T-I)^2(I+T^2)^{-2},\qquad
+ A_{j+1}=A_j+A_j^2(I-A_j).
+\]
+The accepted saturation theorem gives trace-class $A_j$ with
+$A_j\preceq A_{j+1}$ and trace-norm convergence to the negative spectral
+projection. For an integer $L\ge1$,
+\[
+ \negind T\ge L
+ \quad\Longleftrightarrow\quad
+ \Tr A_j>L-1\quad\hbox{for some finite }j.
+\]
+A Sobolev normalization of the full physical boundary form gives such
+a $T=I+C$ with $C$ Hilbert--Schmidt. Finite upper Green compressions
+eventually detect its negative directions. This removes an algebraic
+limitation of a single scalar witness. It does not prove that the
+geometry supplies $L(E)$ negative directions, nor provide uniform
+resolution near degenerating geometry.
+
+\protect\hypertarget{f-analysis-canonical-schur-md}{}{}
+\section{New clarification: the exact Schur mass and the missing information}
+
+\begin{proposition}[Canonical Schur identities]\label{prop:schur}
+Split fixed canonical channels into two sets, so that $A,D,M,R_c$
+are block diagonal. Suppose the pivot $F$ is invertible and put
+\[
+ U=F^{-1}B,\qquad
+ L_Q=\binom{-U}{I},\qquad S=C_2-B^*F^{-1}B.
+\]
+Then
+\begin{align}
+ S_E-D_2S-SD_2&=SM_2S+L_Q^*VL_Q,\label{eq:schurmass}\\
+ -S_s&=A_2+U^*A_1U,\qquad L_Q^*VL_Q>0.\label{eq:schurspeed}
+\end{align}
+Writing $Z=A_1^{1/2}UA_2^{-1/2}$, the precise area loss is
+\begin{equation}\label{eq:loss}
+ \begin{split}
+ \Tr M-\Tr(R_{c,1}A_1^{-1})
+ -\Tr\!\left(R_{c,2}(-S_s)^{-1}\right)
+ =\Tr\!\left(M_2Z^*Z(I+Z^*Z)^{-1}\right)\ge0 .
+ \end{split}
+\end{equation}
+Equality holds exactly when $B=0$.
+\end{proposition}
+
+\begin{proof}
+$QL_Q=(0,S)^T$, and derivatives of $L_Q$ have zero lower block.
+Thus $S_E=L_Q^*Q_EL_Q$ and $S_s=L_Q^*Q_sL_Q$.
+Block diagonality gives
+$L_Q^*(DQ+QD)L_Q=D_2S+SD_2$ and
+$L_Q^*QMQ L_Q=SM_2S$, proving the first two identities.
+Moreover
+$-S_s=A_2^{1/2}(I+Z^*Z)A_2^{1/2}$.
+Since $A_2$ commutes with $M_2$, the remainder's weighted inverse-speed
+trace is $\Tr(M_2(I+Z^*Z)^{-1})$.
+Subtract this and $\Tr M_1$ from $\Tr M$ to obtain
+\eqref{eq:loss}. Positivity of $M_2$ gives the equality criterion.
+\end{proof}
+
+The pivot obeys the corresponding identity
+\[
+ F_E-D_1F-FD_1=FM_1F+(BM_2B^*+V_{11}),
+\]
+with a positive last term. The retained interior metric remains $M_2$,
+while the collective interaction contributes the positive speed
+$U^*A_1U$. In particular
+\[
+ (D_2)_s=A_2M_2,\qquad
+ (-S_s)M_2=A_2M_2+U^*A_1UM_2.
+\]
+The last product need not be Hermitian. One cannot silently regard the
+remainder as a fresh canonical system with the old curvature rule.
+
+At a simple response zero $S(E_0,s_0)x=0$, its root velocity is
+\begin{equation}\label{eq:speed}
+ E'(s_0)=
+ \frac{x^*(A_2+U^*A_1U)x}{x^*L_Q^*VL_Qx}>0.
+\end{equation}
+For a multiple zero these are definite crossing forms on the kernel,
+not one arbitrarily chosen scalar velocity. A finite compression zero
+need not be a physical eigenvalue.
+
+\begin{proposition}[Local identities do not determine crossing speeds]
+\label{prop:freedom}
+Fix the Bessel geometry at a regular point $(E_0,s_0)$ and any
+Hermitian $Q_0$. For every $v>0$, an abstract radius-independent affine
+coefficient $C(E)$ can be chosen so that \eqref{eq:canonical}--\eqref{eq:area}
+hold on a small rectangle, $V>0$, and
+$Q(E_0,s_0)=Q_0$, $V(E_0,s_0)=vI$.
+\end{proposition}
+
+\begin{proof}
+Evaluate subscripts zero at the chosen point and set
+\[
+ C_0=Q_0+b_0,\qquad
+ C_1=(b_E)_0+D_0Q_0+Q_0D_0+Q_0M_0Q_0+vI,\qquad
+ C(E)=C_0+(E-E_0)C_1.
+\]
+Define $V=Q_E-DQ-QD-QMQ$.
+The Bessel identities give $-Q_s=A$, $A_E=DA+AD$, $D_s=AM$,
+independently of $C$. Differentiating yields
+$V_s=-QM_sQ$. At the chosen point $V=vI$, hence $V>0$ on
+a sufficiently small rectangle. The area trace is unchanged.
+\end{proof}
+
+At a simple kernel vector $u$ of $Q_0$, the resulting velocity is
+$u^*A_0u/(v\|u\|^2)$, arbitrarily small or large.
+These affine models have not been realized as physical planar Green
+responses. They refute only an implication from the displayed local
+identities alone. The conceptual issue is precise:
+\emph{$QMQ$ vanishes on the resonance kernel, while its energy crossing
+form is entirely exterior mass.} A proof must connect the area identity
+away from zeros to actual exterior geometry at crossings.
+
+\protect\hypertarget{f-analysis-necklace-bracketing-md}{}{}
+\section{A proved geometric input: the necklace band has a spectral gap}
+
+\subsection{A general radial-ray estimate}
+
+For the moment let $0<R<1$, $r=\beta/m$, $\phi=\pi/m$, and assume
+\[
+ r<R\sin\phi,\qquad R+r<1,\qquad
+ r\ge R(1-\cos\phi).
+\]
+One cell of the perforated band is
+\[
+ C_m=\{R-r<|x|<R+r,\ |\arg x|<\phi\}
+       \setminus\overline{B((R,0),r)} .
+\]
+Impose Dirichlet conditions on the hole arc and Neumann conditions
+on every artificial side. Work with the energy form on $H^1(C_m)$
+with zero trace on the regular hole arcs; no global Lipschitz condition
+at the tangent cusp points is assumed. Define
+\begin{equation}\label{eq:Lgeom}
+ \mathcal L_m^2=
+ \beta^2+2R(R+\beta/m)m^2(1-\cos(\pi/m)).
+\end{equation}
+
+\begin{lemma}[Gap with all artificial sides Neumann]\label{lem:band}
+For every admissible $u$,
+\begin{equation}\label{eq:bandgap}
+ \int_{C_m}|\nabla u|^2\ge
+ m^2\frac{\beta}{\mathcal L_m}
+       \frac{\pi^2}{4(\mathcal L_m-\beta)^2}
+ \int_{C_m}|u|^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $c=(R,0)$. The outer disk and angular wedge are convex and contain
+$c$. At a point $x$ on the inner circle in the wedge,
+\[
+ (x-c)\cdot x=(R-r)(R-r-R\cos(\arg x))\le0.
+\]
+Thus a ray from $c$ can enter the inner disk but cannot exit it while
+remaining in the wedge: such an exit would have positive derivative
+of $|x|^2$. Consequently each ray meets the band outside the hole in
+one interval $r<\rho<\ell(\theta)$.
+The hole lies in the wedge because $r<R\sin\phi$.
+
+The largest distance to $c$ on the closed annular wedge is attained
+at an outer corner. Indeed
+$|x-c|^2=(s-R)^2+2Rs(1-\cos\vartheta)$ is convex in $s=|x|$,
+and the outer radial endpoint gives the larger value. Hence
+$\ell(\theta)\le\mathcal L_m/m$.
+The one-dimensional Dirichlet--Neumann inequality gives
+\[
+ \int_r^\ell |f|^2\rho\dd\rho
+ \le \frac{4\ell(\ell-r)^2}{\pi^2r}
+                  \int_r^\ell |f'|^2\rho\dd\rho,\qquad f(r)=0.
+\]
+Integrate in $\theta$, use the bound on $\ell$, and discard angular
+energy. Sobolev slicing on angular subregions away from the finitely
+many tangencies, followed by exhaustion, justifies the calculation
+on the form domain. No Neumann monotonicity under domain enlargement
+has been used.
+\end{proof}
+
+\subsection{Explicit constants and a robustness statement}
+
+For \eqref{eq:necklace}, every geometric hypothesis above holds for
+$m\ge35$. For example,
+$mR\sin(\pi/m)\ge R(\pi-\pi^3/(6m^2))>\beta$,
+and $R+\beta/m\le7/10$.
+Using $\pi<22/7$,
+\[
+ \mathcal L_m^2\le\beta^2+(22/7)^2R(R+\beta/m)
+ \le\frac{21159}{2800}
+ =\frac{121}{16}-\frac1{175}.
+\]
+Since $\mathcal L\mapsto\beta/[\mathcal L(\mathcal L-\beta)^2]$
+decreases for $\mathcal L>\beta$, Lemma~\ref{lem:band} yields
+\begin{equation}\label{eq:rationalgap}
+ \frac{\lambda_{\rm band}}{m^2}>
+ \frac{7\pi^2}{44}>
+ \frac{172543}{110000}>
+ \frac{25}{16},\qquad m\ge35.
+\end{equation}
+Here $\lambda_{\rm band}$ denotes the lower form bound. The final
+margin is $167/27500$, using $\pi>157/50$.
+Thus the direct sum of all band cells has no spectrum at or below
+$E_m$.
+
+The hole counts also vanish without numerical Bessel information:
+a disk of radius $r$ lies in a square of side $2r$, so
+$\lambda_1(B_r)\ge\pi^2/(2r^2)>E_m$, since
+$E_mr^2=1225/256<\pi^2/2$.
+
+\begin{corollary}[Nonuniform angular placement]\label{cor:irregular}
+Keep $R,\beta,\alpha$ as in \eqref{eq:necklace}, let $m\ge64$, and
+place the centers at arbitrary cyclic angles with consecutive gaps
+$\Delta_j$ satisfying
+\[
+ 2\arcsin(r_m/R)<\Delta_j\le
+ \frac{101}{100}\frac{2\pi}{m},\qquad \sum_j\Delta_j=2\pi.
+\]
+The same band exclusion holds, with radial cuts at the angular
+bisectors between neighboring centers.
+\end{corollary}
+
+\begin{proof}
+Each cell has unequal left and right angles, both at most
+$\phi_{\max}=101\pi/(100m)$. The lower gap condition places the whole
+hole inside its wedge. The inner-circle ray argument still holds,
+since $r_m\ge R(1-\cos\phi_{\max})$.
+Replace $\phi$ by $\phi_{\max}$ in the distance bound. For $m\ge64$
+the squared scaled distance is at most
+\[
+ \frac{49}{16}
+ +(22/7)^2\frac{13}{20}\left(\frac{13}{20}+\frac7{256}\right)
+       \left(\frac{101}{100}\right)^2
+ =\frac{23516031991}{3136000000}<\frac{121}{16}.
+\]
+The remaining gap proof is unchanged.
+\end{proof}
+
+The estimate therefore concerns a geometric barrier, not solely a
+circulant matrix identity. It does not say global eigenfunctions
+vanish in the band.
+
+\subsection{Exact finite counting and scattering consequences}
+
+Write $N_{\mathrm N,B_a}(E)$ for the Neumann count on a disk of radius
+$a$, including the zero eigenvalue. Write $N_{\mathrm{ND},a}(E)$ for
+the count on $a<|x|<1$ with \emph{Neumann inner boundary and Dirichlet
+outer boundary}.
+
+\begin{theorem}[Two radial counts suffice]\label{thm:bracketing}
+For the regular necklace with $m\ge35$, and for every placement in
+Corollary~\ref{cor:irregular}, one has
+\begin{equation}\label{eq:bracket}
+ N_{\Omega_m}(E_m)\le
+ N_{\mathrm N,B_{R-\beta/m}}(E_m)+
+ N_{\mathrm{ND},R+\beta/m}(E_m).
+\end{equation}
+This remains valid when $E_m$ is an outer-disk eigenvalue.
+\end{theorem}
+
+\begin{proof}
+Insert Neumann interfaces at $|x|=R-r_m$ and $|x|=R+r_m$,
+and radial Neumann cuts only in the band. Restriction of the original
+form embeds it into the enlarged direct-sum form domain. The direct
+sum consists of the inner Neumann disk, the outer mixed annulus, and
+the band cells. The last forms are strictly above $E_m$, by
+\eqref{eq:rationalgap}; they contribute no nonpositive directions
+after subtracting $E_m$. Min--max gives the inclusive comparison.
+This form argument does not require a separate compact-resolvent
+assertion for cusp cells.
+\end{proof}
+
+The exact area allowance is
+\begin{equation}\label{eq:budget}
+ w_m=\frac{25m^2}{64}-\frac{1225m}{1024}.
+\end{equation}
+At $m=64$, the first finite certification target is
+\begin{equation}\label{eq:firstcertificate}
+ \boxed{\quad
+ N_{\mathrm N,B_{797/1280}}(6400)+
+ N_{\mathrm{ND},867/1280}(6400)\le1523 .
+ \quad}
+\end{equation}
+The observed sum is $1500$, leaving room for a rigorous upper
+overcount; exact identification of every root is not necessary if
+the certified upper total remains at most $1523$.
+
+At nonresonant outer energies, \eqref{eq:gluing} additionally gives
+the exact lower bound
+\begin{equation}\label{eq:geometricindex}
+ \negind(K_{E_m})\ge
+ N_\D(E_m)-
+ N_{\mathrm N,B_{R-\beta/m}}(E_m)-
+ N_{\mathrm{ND},R+\beta/m}(E_m).
+\end{equation}
+One can replace the right side by its maximum with zero.
+Comparing it with \eqref{eq:target} cancels the outer-disk count.
+This is why this geometric estimate has no detuning denominator.
+
+\section{Asymptotics for the necklace}
+
+For the unit disk, accepted two-term bounds give
+\begin{equation}\label{eq:diskweyl}
+ N_\D(t^2)=\frac{t^2}{4}-\frac t2+O(t^{2/3}),\qquad
+ N_{\mathrm N,\D}(t^2)=\frac{t^2}{4}+\frac t2+o(t).
+\end{equation}
+The first is Theorem~1 of Colin de Verdi\`ere \cite{Colin};
+the second follows, for example, from Guo--Jiang--Wang--Yang,
+Theorem~1.1(1), in dimension two \cite{GJWY}. Its Neumann disk
+remainder is $O_\epsilon(t^{2\theta^*+\epsilon})$, where
+$2\theta^*=0.628966\ldots<1$.
+Exact scaling supplies the moving \emph{inner disk} count, without a
+parameter-uniformity assumption.
+
+\begin{problem}[One-sided moving mixed-annulus remainder]\label{prob:mixed}
+With the fixed constants in \eqref{eq:necklace}, prove
+\begin{equation}\label{eq:mixedtarget}
+ N_{\mathrm{ND},R+\beta/m}(\alpha^2m^2)
+ \le
+ \frac{1-(R+\beta/m)^2}{4}\alpha^2m^2
+ +\frac{R+\beta/m-1}{2}\alpha m+o(m).
+\end{equation}
+\end{problem}
+
+A two-term mixed-annulus Weyl law uniform on a compact interval of
+inner radii around $R$ would suffice. A fixed-radius result does not
+justify substituting $R+\beta/m$. Pure Dirichlet or pure Neumann
+annulus theorems are not being used to supply this mixed-boundary
+estimate. Only a one-sided remainder along this sequence is needed.
+
+\begin{proposition}[Conditional growing-family payoff]\label{prop:payoff}
+If \eqref{eq:mixedtarget} holds, then the geometries covered by
+Theorem~\ref{thm:bracketing} satisfy, as $m\to\infty$,
+\begin{align}
+ N_{\Omega_m}(E_m)
+ &\le \frac{25m^2}{64}-\frac{407m}{256}+o(m),\label{eq:Npayoff}\\
+ w_m-N_{\Omega_m}(E_m)&\ge\frac{403m}{1024}+o(m).
+ \label{eq:reserve}
+\end{align}
+At nonresonant outer energies,
+\begin{equation}\label{eq:indexpayoff}
+ \negind(K_{E_m})\ge\frac{247}{256}m+o(m),
+ \qquad L(E_m)=\frac{585}{1024}m+O(m^{2/3}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The inner disk count is, by scaling \eqref{eq:diskweyl},
+\[
+ \frac{(R-\beta/m)^2}{4}\alpha^2m^2+
+ \frac{R-\beta/m}{2}\alpha m+o(m).
+\]
+Add \eqref{eq:mixedtarget}. The quadratic area terms sum exactly to
+$\alpha^2m^2/4-\alpha^2R\beta m$, and the boundary terms sum to
+$\alpha(R-\tfrac12)m$.
+Thus the linear coefficient in the upper count is
+$\alpha^2R\beta-\alpha(R-\tfrac12)=407/256$.
+Subtract from \eqref{eq:budget} for \eqref{eq:reserve}.
+Finally use \eqref{eq:gluing}, zero hole counts, and the Dirichlet
+disk expansion. The recovered index coefficient is
+$\alpha R(\alpha\beta-1)=247/256$.
+\end{proof}
+
+Geometrically, the material area in the band is
+$\pi(4R\beta-\beta^2)/m$. Its area allowance at $E_m$ is
+$\alpha^2(R\beta-\beta^2/4)m$, while the two artificial interfaces
+and the physical outer boundary contribute
+$\alpha(R-\tfrac12)m$ in the bulk comparison. Their difference is
+the reserve $403m/1024$. This calculation is conditional only where
+the uniform mixed count is used; the exact finite comparison is
+already available.
+
+\protect\hypertarget{f-analysis-ring-sectors-md}{}{}
+\section{A second new tool: isolate outer poles at sublinear rank cost}
+
+This section concerns regular necklaces and constant charges only.
+It is independent of the canonical area theorem and does not prove
+the geometric sign-density estimate it isolates.
+
+\subsection{The exact scalar sectors}
+
+Put $c=\alpha R=13/16$, $z=\alpha\beta=35/16$, and $J=J_0(z)$.
+Using total-charge-one densities $1/(2\pi r_m)$, let $Q_m$ be the
+exact compression of $K_{E_m}$ and $\mathcal A_m=4Q_m$.
+Its cyclic Fourier eigenvalues are
+\begin{equation}\label{eq:cyclic}
+ \begin{split}
+ a_{m,\ell}={}&-JY_0(z)
+ -J^2\sum_{s=1}^{m-1}Y_0\!\left(2cm\sin\frac{\pi s}{m}\right)
+                 e^{-2\pi i\ell s/m}\\
+ &+mJ^2\sum_{n\equiv\ell\ ({\rm mod}\ m)}
+              \frac{Y_n(t_m)}{J_n(t_m)}J_n(cm)^2,\qquad 0\le\ell<m .
+ \end{split}
+\end{equation}
+This follows from the exact disk Green expansion
+\[
+ G_\D(x,y;t^2)=-\frac14Y_0(t|x-y|)
+ +\frac14\sum_{n\in\Z}\frac{Y_n(t)}{J_n(t)}
+ J_n(t|x|)e^{in\arg x}J_n(t|y|)e^{-in\arg y}
+\]
+and circular averaging. For $|n|>t$, the quotient $Y_n(t)/J_n(t)$
+is negative. Keeping all $|n|\le M$ with $M+1>t$ therefore gives an
+upper form, whose negative directions remain negative for the exact
+form. A positive compression supplies no upper bound on full index.
+
+Every centered residue $|q|\le m/2$ already has an outer harmonic
+with $|n|\le cm$. Thus propagating outer support has full sector rank.
+There are $3m/8+O(1)$ sectors with one such alias and
+$5m/8+O(1)$ with two. Abandoning every sector touched by
+$cm<|n|\le t_m$ leaves only $m/2+O(1)$ directions, below the target
+$585m/1024+o(m)$. The following estimate avoids that loss.
+
+\subsection{A crude quotient estimate is sufficient}
+
+\begin{lemma}\label{lem:quotient}
+For $t\ge1$, integer $0\le n\le t$, and
+$\dist(t^2,\{j_{n,k}^2:k\ge1\})\ge1$,
+\[
+ \left|\frac{Y_n(t)}{J_n(t)}\right|\le Ct^3
+\]
+with an absolute constant.
+\end{lemma}
+
+\begin{proof}
+Let $H_n=-\partial_\rho^2-\rho^{-1}\partial_\rho+n^2/\rho^2$
+on $L^2((0,1),\rho\dd\rho)$, regular at zero and Dirichlet at one.
+For $v(\rho)=\rho^n$,
+\[
+ \frac{J_n(t\rho)}{J_n(t)}=v+t^2(H_n-t^2)^{-1}v,\qquad
+ \left\|\frac{J_n(t\rho)}{J_n(t)}\right\|
+ \le\frac{1+t^2}{\sqrt{2(n+1)}}.
+\]
+The quadratic Bessel integral
+\[
+ \int_0^1\rho J_n(t\rho)^2\dd\rho
+ =\frac12\left[J_n'(t)^2+
+                  (1-n^2/t^2)J_n(t)^2\right]
+\]
+therefore bounds $|J_n'(t)/J_n(t)|$ by
+$(1+t^2)/\sqrt{n+1}$.
+The integer-order Schl\"afli representation \cite{DLMF},
+\[
+ Y_n(t)=\frac1\pi\int_0^\pi\sin(t\sin\theta-n\theta)\dd\theta
+ -\frac1\pi\int_0^\infty(e^{nu}+(-1)^ne^{-nu})e^{-t\sinh u}\dd u,
+\]
+gives absolute uniform bounds on $Y_n(t)$ and $Y_n'(t)$ when $n\le t$,
+$t\ge1$. The second integrands are bounded by the integrable functions
+$2e^{-(\sinh u-u)}$ and $2\sinh u\,e^{-(\sinh u-u)}$.
+Finally the Wronskian gives
+\[
+ \frac{Y_n(t)}{J_n(t)}
+ =\frac{\pi t}{2}Y_n(t)
+        \left[Y_n'(t)-\frac{J_n'(t)}{J_n(t)}Y_n(t)\right],
+\]
+which proves the claim.
+\end{proof}
+
+For integer $n>x>0$, contour shifting the integral for $J_n$ also gives
+\begin{equation}\label{eq:evanescent}
+ |J_n(x)|\le e^{-\Psi(n,x)},\qquad
+ \Psi(n,x)=\int_x^n\arcosh(u/x)\dd u.
+\end{equation}
+Indeed, shift $\theta$ to $\theta-i\eta$ in the periodic exponential
+integral and choose $\cosh\eta=n/x$.
+For $0\le h\le x$,
+$\Psi(x+h,x)\ge2h^{3/2}/(3\sqrt x)$, because
+$\arcosh(1+v)\ge\sqrt v$ for $0\le v\le1$.
+Thus for $x=cm$, $n>x+m^{2/3}$,
+\[
+ |J_n(cm)|\le \exp\!\left(-\frac{2}{3\sqrt c}\sqrt m\right).
+\]
+
+\subsection{The reduced modal problem}
+
+Define
+\[
+ M_m=\lfloor cm+m^{2/3}\rfloor,\qquad
+ \mathcal B_m=\{n\bmod m:\exists k,\ |j_{|n|,k}^2-E_m|<1\}.
+\]
+The number of bad sectors is at most the number of disk states in
+that open energy window. By \eqref{eq:diskweyl},
+\begin{equation}\label{eq:badrank}
+ |\mathcal B_m|\le N_\D(E_m+1)-N_\D(E_m-1)=O(m^{2/3}).
+\end{equation}
+Multiplicities are included. Coincident residues can only lower the
+sector count. Let $\mathcal A_m^{\rm low}$ retain $|n|\le M_m$
+in the last sum of \eqref{eq:cyclic}, keeping the full free interaction.
+
+\begin{theorem}[No uniform detuning assumption]\label{thm:poles}
+There are $C,d>0$ such that, for all sufficiently large $m$ with
+$E_m\notin\spec H_\D$, on sectors outside $\mathcal B_m$,
+\[
+ \mathcal A_m\preceq\mathcal A_m^{\rm low}+\epsilon_m I,\qquad
+ \epsilon_m=Cm^4e^{-d\sqrt m}.
+\]
+Consequently
+\begin{equation}\label{eq:polereduction}
+ \negind K_{E_m}\ge
+ \negind(\mathcal A_m^{\rm low}+\epsilon_m I)-O(m^{2/3}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+On a good sector, every omitted $M_m<|n|\le t_m$ has radial
+spectral distance at least one. Lemma~\ref{lem:quotient} and
+\eqref{eq:evanescent} bound its contribution before the prefactor
+$mJ^2$ by $Ct_m^3 e^{-4\sqrt m/(3\sqrt c)}$.
+Each residue has at most three representatives in $[-t_m,t_m]$.
+The omitted $|n|>t_m$ terms are all favorable negative terms.
+This proves the upper comparison with $d=4/(3\sqrt c)$.
+Both matrices are diagonal in the same cyclic basis. Removing bad
+sectors loses at most \eqref{eq:badrank} negative directions; every
+remaining eigenvalue of the upper comparison below zero is a genuine
+negative direction for the constant-charge compression.
+\end{proof}
+
+The low matrix is not an upper form on bad sectors. For large $m$ it
+has one or two retained aliases per sector. The same argument works
+for $t=5m/4+u_m$, $|u_m|\le U$ fixed, using
+$M_m=\lfloor Rt+m^{2/3}\rfloor$ and constants depending on $U$.
+The hole counts still vanish eventually and the leading target is
+unchanged.
+
+\begin{problem}[A sufficient modal density estimate]\label{prob:density}
+Prove, or refute, the existence of $\eta,\delta>0$ such that
+\begin{equation}\label{eq:density}
+ \#\{\ell:a_{m,\ell}^{\rm low}\le-\eta\}
+ \ge\left(\frac{585}{1024}+\delta\right)m+o(m)
+\end{equation}
+along the regular growing necklace.
+\end{problem}
+Together with Theorem~\ref{thm:poles}, this would prove the required
+index for all sufficiently large $m$. A negative margin decreasing
+more slowly than $\epsilon_m$ would also suffice. The free interaction
+and the actual correlated Bessel phases must remain; independent random
+phases or support rank do not prove \eqref{eq:density}.
+
+\section{New diagnostics and how to reproduce them}
+
+\subsection{Growing compressed inertia}
+
+The following are ordinary system-\texttt{libm} evaluations of
+\eqref{eq:cyclic}, with outer cutoff $\lceil t\rceil+6$.
+The exact area budgets use rational arithmetic. None of the Bessel
+counts, signs, or displayed margins is interval certified.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$ & required $L(E_m)$ & negative compressed count &
+single-scale signed score\\
+\midrule
+32&19&25&19.191\\
+64&40&60&51.761\\
+128&79&120&105.792\\
+256&151&238&198.237\\
+512&306&471&396.565\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The complete baseline tested
+$m=8,12,16,24,32,48,64,96,128,192,256,384,512$.
+At $m=32,64,128,256,512$, each of the 41 frequencies
+$t=5m/4+q/40$, $q=-20,\ldots,20$, was also tested with the geometry
+fixed at $r_m=\beta/m$.
+All 205 compressed inertia counts met their corresponding computed
+integer targets in the diagnostic. The minimum index surpluses were
+$6,19,38,82,165$, respectively.
+No distance-to-pole screen was imposed; the smallest sampled
+outer energy distance was about $0.0399$.
+
+For eigenvalues $e_\ell$ of $4Q$, the signed score is
+\[
+ F_\tau=-\sum_\ell\frac{2\tau e_\ell}{e_\ell^2+\tau^2},
+ \qquad \tau=|J_0(tr)Y_0(tr)|.
+\]
+Since the scalar summand is bounded above by the negative-half-line
+indicator, $F_\tau>L-1$ suffices for $L$ negative directions after
+rigorous enclosure. In the window tests it failed at two $m=32$
+frequencies despite sufficient compressed inertia. Completeness of
+saturation does not make this particular score complete.
+
+\subsection{The simpler radial comparison}
+
+Floating separated counts for Theorem~\ref{thm:bracketing} are:
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & inner Neumann disk & outer mixed annulus &
+sum & $\lfloor w_m\rfloor-\text{sum}$\\
+\midrule
+35&187&236&423&13\\
+64&646&854&1500&23\\
+128&2641&3555&6196&50\\
+256&10690&14515&25205&88\\
+512&43018&58575&101593&194\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts agreed at root-sampling steps $0.2$ and $0.1$.
+This is a diagnostic stability check, not proof of root completeness
+or rigorous endpoint separation.
+
+\section*{Status and open questions}
+\href{2026-10-19-scattering-growing-rings/computations/ring_probe.py}{ring\_probe.py} and \href{2026-10-19-scattering-growing-rings/computations/ring_probe.json}{ring\_probe.json} contain the full new growing-ring experiment.
+
+\href{2026-10-19-scattering-growing-rings/computations/bracketing_probe.py}{bracketing\_probe.py} and \href{2026-10-19-scattering-growing-rings/computations/bracketing_probe.json}{bracketing\_probe.json} contain the two separated radial counts.
+
+\protect\hypertarget{f-analysis-review-md}{}{}
+The original independent review checked form domains at the cusps,
+inclusive endpoints, multiplicities, signs, pole-window rank and uneven
+spacing. It took physical gluing, Green and mass formulas as inputs.
+  Primary statement checks covered \href{https://arxiv.org/html/1104.2233v2}{Colin de Verdière's disk remainder}, \href{https://arxiv.org/html/2412.14059v1}{Guo--Jiang--Wang--Yang Theorem 1.1 for the pure Neumann disk}, and the \href{https://dlmf.nist.gov/10.9}{DLMF integral representations} and \href{https://dlmf.nist.gov/10.5}{Wronskian}. Pure-boundary annulus theorems were not substituted for (3). This was not a novelty search or a complete audit of external proofs.
+
+The \href{2026-10-20-necklace-certificate.tex}{rational radial certificate}
+settles the $m=64$ instance. The later mixed-annulus law supplies a
+whole eventual frequency window. Beyond this geometry one needs a
+cover by regions with a spectral gap sufficient to pay the new
+interface costs, or an independent estimate for the full response.
+For the modal approach, retain actual near-pole sectors when testing
+Problem~\ref{prob:density}. Insufficient constant-charge inertia
+could reflect the missing angular channels.
+\begin{thebibliography}{9}
+\bibitem{TangWang}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya Inequality for Simply Connected Planar
+Domains}, arXiv:2610.13139v1 (2026).
+\url{https://arxiv.org/abs/2610.13139v1}.
+The simply connected statement is an accepted background input.
+
+\bibitem{Colin}
+Y.~Colin de Verdi\`ere,
+\emph{On the remainder in the Weyl formula for the Euclidean disk},
+arXiv:1104.2233v2 (2011), Theorem~1.
+\url{https://arxiv.org/pdf/1104.2233}.
+
+\bibitem{GJWY}
+J.~Guo, T.~Jiang, Z.~Wang, and X.~Yang,
+\emph{Bessel functions and Weyl's law for balls and spherical shells},
+arXiv:2412.14059v1 (2024), Theorem~1.1(1).
+\url{https://arxiv.org/html/2412.14059v1}.
+Used for the pure Neumann unit disk, not for
+Problem~\ref{prob:mixed}.
+
+\bibitem{DLMF}
+F.~W.~J.~Olver et al., eds.,
+\emph{NIST Digital Library of Mathematical Functions},
+formulas 10.9.2, 10.9.7, and 10.5.2.
+\url{https://dlmf.nist.gov/10.9},
+\url{https://dlmf.nist.gov/10.5}.
+\end{thebibliography}
+
+\end{document}

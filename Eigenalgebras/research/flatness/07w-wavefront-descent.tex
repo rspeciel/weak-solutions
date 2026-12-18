@@ -1,0 +1,754 @@
+\documentclass[11pt]{amsart}
+% Standalone companion to note 07.
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{7W}
+
+\newcommand{\WFh}{\operatorname{WF}_{h}}
+\newcommand{\Diffh}{\operatorname{Diff}_{h}}
+\newcommand{\onept}{\overline{\R^r}}
+
+\title{07W. Descent by semiclassical wavefront sets}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $\Phi_\theta$ be the phase-torus action on a regular component
+$\calU\subset S^*M$, with generators $Y_1,\ldots,Y_r$.  Note~7 proves that
+the lift of each distinguished eigenfunction is a sum of at most $N$ torus
+characters.  We give an alternative proof that the projected vector
+$d\pi(Y_a)(x,v)$ is independent of the auxiliary fibre direction $v$.
+
+The proof stays upstairs in $S^*M$.  The pullback of a high-frequency
+eigenfunction has semiclassical wavefront set in the conormal bundle to the
+fibres of $\pi$, and that wavefront set is saturated in the fibre variable.
+The finite torus spectrum gives an exact, eigenfunction-dependent polynomial
+differential equation.  After the roots are rescaled by the semiclassical
+parameter, normalized, and passed to a subsequential limit, microlocal
+elliptic regularity confines the wavefront set to finitely many joint-symbol
+levels.  Connectedness of the fibre patch then forces a single level, and
+density of basis-quantum-limit supports gives descent.
+\end{abstract}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Alternative to:} the moment-measure argument in note~7.\qquad
+\textbf{Uses:} note~7, Lemma~7.2; note~2, Lemma~2.4; standard semiclassical
+elliptic regularity.
+\end{center}
+
+\medskip
+
+
+
+\section{What the informal argument needs in order to be correct}
+
+The geometric idea is valid, but four points are essential.
+
+\begin{enumarabic}
+\item One must use the semiclassically scaled operators
+\[
+    h_jD_a,\qquad D_a=-iY_a,\qquad h_j=\lambda_j^{-1/2},
+\]
+not the unscaled vector fields.  The relevant roots are $h_jk$, not $k$.
+
+\item The annihilating polynomial depends on $j$.  Its roots can move or
+escape to infinity.  A normalization and a subsequence extraction are
+therefore required before there is a limiting characteristic set.
+
+\item The principal symbol of $hD_a$ is the scalar function
+\[
+    (z,\eta)\longmapsto \eta(Y_a(z))
+\]
+on $T^*(S^*M)$.  It is not itself a covector.  On a covector pulled back from
+$M$ this scalar becomes
+\[
+    d\pi_z^T\xi(Y_a(z))=\xi(d\pi_zY_a(z)).
+\]
+
+\item The statement that the pullback is ``vertically constant'' must be
+made microlocal: if $(x,\xi)$ is in the semiclassical wavefront set downstairs,
+then $((x,v),d\pi_{(x,v)}^T\xi)$ is in the wavefront set upstairs for every
+$v$ in the fibre patch.  This saturation is the mechanism that lets one vary
+$v$ while keeping $(x,\xi)$ fixed.
+\end{enumarabic}
+
+With these repairs, the argument gives the full joint atomicity statement and
+hence the descent proposition.  No transitivity of the torus action is used.
+
+\section{Standing setup}
+
+Put
+\[
+    Z=S^*M,\qquad \pi:Z\longrightarrow M.
+\]
+Fix a connected regular component $\calU\subset Z$ on which note~6 constructs
+a free analytic $\T^r$-action $\Phi_\theta$.  Let
+\[
+    Y_1,\ldots,Y_r
+\]
+be its infinitesimal generators and put $D_a=-iY_a$.
+
+Fix a product patch
+\[
+    \calP=\{(x,v):x\in B,\ v\in W_x\}\Subset\calU,
+\]
+where the sets $W_x$ correspond, in a local trivialization, to one fixed
+connected open subset of the unit sphere.
+
+Let $\{\varphi_j\}$ be the distinguished real eigenbasis,
+\[
+    \Delta\varphi_j=\lambda_j\varphi_j,
+    \qquad h_j=\lambda_j^{-1/2},
+    \qquad F_j=\varphi_j\circ\pi.
+\]
+Only high-energy indices are considered below, so $h_j\to0$.  With the standard
+smooth fibre density on $S^*M$, the $L^2$ norms of the lifts $F_j$ are
+uniformly bounded; in particular the sequence is $h_j$-tempered.
+
+We import the second use of sparsity from note~7, Lemma~7.2: for every $j$
+there is a set $S_j\subset\Z^r$, with $\#S_j\leq N$, such that
+\begin{equation}\label{eq:finite-characters}
+    F_j=\sum_{k\in S_j}F_{j,k},
+    \qquad
+    F_{j,k}(\Phi_\theta z)=e^{ik\cdot\theta}F_{j,k}(z).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:joint-eigenrelation}
+    D_aF_{j,k}=k_aF_{j,k},
+    \qquad a=1,\ldots,r.
+\end{equation}
+The set $S_j$ contains only the nonzero character components.  It is nonempty:
+if $F_j$ vanished identically on the open set $\calU$, then $\varphi_j$ would
+vanish on the open set $\pi(\calU)$ and hence identically.
+
+We also import note~2, Lemma~2.4: the union of the supports of all basis
+quantum limits is dense in $S^*M$.
+
+\section{The wavefront set of a pullback}
+
+We first isolate the geometric microlocal fact used in the proof.
+
+\begin{lemma}[Pullback saturation]\label{lem:pullback-wf}
+Let $u_j$ be an $h_j$-tempered sequence on $M$ and let $F_j=\pi^*u_j$.
+At finite covectors,
+\begin{equation}\label{eq:pullback-wf}
+    \WFh(F_j)
+    =\bigl\{\bigl(z,d\pi_z^T\xi\bigr):
+       (\pi(z),\xi)\in\WFh(u_j)\bigr\}.
+\end{equation}
+In particular, if $(x,\xi)\in\WFh(u_j)$, then
+\[
+    \bigl((x,v),d\pi_{(x,v)}^T\xi\bigr)\in\WFh(F_j)
+\]
+for every $v$ for which $(x,v)$ lies in the chosen bundle chart.
+\end{lemma}
+
+\begin{proof}
+The statement is local.  Choose coordinates $(x,w)$ on $Z$ adapted to the
+submersion, so that $\pi(x,w)=x$ and $F_j(x,w)=u_j(x)$.  In the local
+Fourier characterization of wavefront set, after shrinking the localization
+one may use product cutoffs.  For such cutoffs
+$\chi(x)\psi(w)$, the semiclassical Fourier transform factors:
+\begin{equation}\label{eq:fourier-factorization}
+    \mathcal F_{h_j}\!\left(\chi(x)\psi(w)F_j(x,w)\right)(\xi,\zeta)
+    =\mathcal F_{h_j}(\chi u_j)(\xi)\,
+      \mathcal F_{h_j}(\psi)(\zeta).
+\end{equation}
+If $\zeta_0\neq0$, the second factor is $O(h_j^\infty)$ in a fixed
+neighborhood of $\zeta_0$, because $\psi$ is smooth.  Thus the wavefront set
+has no nonzero vertical covector.
+
+At $\zeta_0=0$, choose $\psi$ with nonzero integral.  Then
+$\mathcal F_{h_j}(\psi)(0)$ is nonzero, up to the harmless polynomial power
+of $h_j$ dictated by the Fourier-transform normalization.  Therefore rapid
+decay of the left side near $(\xi_0,0)$ is equivalent to rapid decay of
+$\mathcal F_{h_j}(\chi u_j)$ near $\xi_0$.  This proves
+\eqref{eq:pullback-wf}.  The coordinate-invariant form of the covector
+$(\xi,0)$ is $d\pi_z^T\xi$.
+\end{proof}
+
+\begin{lemma}[Quantum-limit support is contained in wavefront]
+\label{lem:support-in-wf}
+Suppose a subsequence $u_j$ has semiclassical measure $\mu$.  Then
+\[
+    \supp\mu\subset\WFh(u_j).
+\]
+For Laplace eigenfunctions with $h_j=\lambda_j^{-1/2}$, the wavefront set is
+contained in the unit cosphere bundle.
+\end{lemma}
+
+\begin{proof}
+If a point is outside $\WFh(u_j)$, every sufficiently small pseudodifferential
+cutoff supported near that point sends $u_j$ to $O(h_j^\infty)$.  Its matrix
+elements therefore tend to zero, so $\mu$ vanishes on a neighborhood of the
+point.  The energy localization follows from
+$(h_j^2\Delta-1)u_j=0$ by semiclassical elliptic regularity.
+\end{proof}
+
+\begin{checkpoint}
+If $(x,\xi)\in\supp\mu$, then the lifted sequence has wavefront at
+\[
+    \bigl((x,v),d\pi_{(x,v)}^T\xi\bigr)
+\]
+for every auxiliary direction $v$.  This is the rigorous content of
+``vertical constancy.''
+\end{checkpoint}
+
+\section{A normalized joint annihilating polynomial}
+
+For a fixed high-energy subsequence, pass first to a further subsequence on
+which
+\[
+    m:=\#S_j
+\]
+is constant.  Thus $1\leq m\leq N$.  Enumerate
+\[
+    S_j=\{k_{j,1},\ldots,k_{j,m}\}
+\]
+and introduce the rescaled character vectors
+\[
+    \alpha_{j,\ell}=h_jk_{j,\ell}\in\R^r.
+\]
+The unscaled vectors $k_{j,\ell}$ need not be bounded, and neither need the
+rescaled vectors $\alpha_{j,\ell}$.  Define
+\begin{equation}\label{eq:qj}
+    q_j(y)
+    =\prod_{\ell=1}^{m}
+      \frac{\abs{y-\alpha_{j,\ell}}^2}
+           {1+\abs{\alpha_{j,\ell}}^2},
+    \qquad y\in\R^r.
+\end{equation}
+The normalization is chosen so that a root escaping to infinity contributes
+a factor converging to $1$, rather than causing the coefficients to diverge.
+
+\begin{lemma}[Compactness of the normalized roots]\label{lem:root-limit}
+After a further subsequence, there are
+\[
+    \alpha_1,\ldots,\alpha_m\in\R^r\cup\{\infty\}
+\]
+such that $\alpha_{j,\ell}\to\alpha_\ell$ in the one-point compactification
+of $\R^r$ for every $\ell$.  On compact subsets of $\R^r$,
+\begin{equation}\label{eq:q-limit}
+    q_j\longrightarrow q
+    :=\prod_{\ell:\,\alpha_\ell\in\R^r}
+      \frac{\abs{y-\alpha_\ell}^2}{1+\abs{\alpha_\ell}^2}
+\end{equation}
+in $C^\infty$.  The limit $q$ is not the zero polynomial, and
+\begin{equation}\label{eq:A-def}
+    A:=q^{-1}(0)
+      =\{\alpha_\ell:\alpha_\ell\in\R^r\},
+\end{equation}
+where repetitions are removed.  In particular $\#A\leq m\leq N$.
+\end{lemma}
+
+\begin{proof}
+The one-point compactification of $\R^r$ is compact and metrizable, so a
+diagonal extraction gives the limits.  For a single factor, if
+$\alpha_j\to\alpha\in\R^r$, convergence is immediate.  If
+$\abs{\alpha_j}\to\infty$, then
+\begin{equation}\label{eq:escaping-factor}
+    \frac{\abs{y-\alpha_j}^2}{1+\abs{\alpha_j}^2}
+    =\frac{\abs{\alpha_j}^2}{1+\abs{\alpha_j}^2}
+     -2\frac{\alpha_j}{1+\abs{\alpha_j}^2}\cdot y
+     +\frac{\abs{y}^2}{1+\abs{\alpha_j}^2}
+    \longrightarrow1
+\end{equation}
+uniformly with all derivatives on compact $y$-sets.  Multiplying the finitely
+many factors proves \eqref{eq:q-limit}.  Every surviving factor is a
+nonzero squared-distance polynomial, so $q$ is nonzero and its zero set is
+exactly the finite set in \eqref{eq:A-def}.
+\end{proof}
+
+Now define the differential operator on $\calU$
+\begin{equation}\label{eq:Qj}
+    Q_j=q_j(h_jD_1,\ldots,h_jD_r).
+\end{equation}
+This expression is unambiguous because the $D_a$ commute.
+
+\begin{lemma}[Exact annihilation]\label{lem:exact-annihilation}
+For every $j$,
+\[
+    Q_jF_j=0\qquad\text{on }\calU.
+\]
+\end{lemma}
+
+\begin{proof}
+Using \eqref{eq:joint-eigenrelation}, polynomial functional calculus on the
+finite character sum gives
+\[
+    Q_jF_j
+      =\sum_{k\in S_j}q_j(h_jk)F_{j,k}.
+\]
+For each $k=k_{j,\ell}\in S_j$, the $\ell$th factor in
+\eqref{eq:qj} vanishes at $y=h_jk$.  Thus every coefficient in the last sum
+is zero.
+\end{proof}
+
+\section{The limiting characteristic set}
+
+Define the joint linear symbol of the torus generators on $T^*\calU$ by
+\begin{equation}\label{eq:ell-joint}
+    \ell(z,\eta)
+      =\bigl(\eta(Y_1(z)),\ldots,\eta(Y_r(z))\bigr)\in\R^r.
+\end{equation}
+The semiclassical principal symbol of $h_jD_a$ is $\eta(Y_a)$.  The full
+symbol of a composition differs from the product of the principal symbols by
+$O(h_j)$, uniformly on compact sets; hence the principal symbol of $Q_j$ is
+\begin{equation}\label{eq:Q-symbol}
+    q_j\bigl(\ell(z,\eta)\bigr).
+\end{equation}
+
+The normalization in \eqref{eq:qj} also gives the uniform symbol estimates
+needed below.  Indeed, each factor has the form displayed in
+\eqref{eq:escaping-factor}; all of its polynomial coefficients are uniformly
+bounded in $\alpha_j$.  Since the degree is at most $2N$, the family $Q_j$ is
+uniformly bounded in the local semiclassical differential class
+$\Diffh^{2N}(\calU)$.
+
+\begin{lemma}[Characteristic inclusion for a varying annihilator]
+\label{lem:varying-elliptic}
+Let $f_j$ be $h_j$-tempered on $\calU$.  Suppose $Q_jf_j=0$, the operators
+$Q_j$ have uniform semiclassical symbol bounds, and their principal symbols
+converge in $C^\infty$ on compact phase-space sets to a function $p$.
+Then
+\[
+    \WFh(f_j)\cap T^*\calU\subset\{p=0\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\rho_0$ satisfy $p(\rho_0)\neq0$.  On a sufficiently small compact
+neighborhood of $\rho_0$, $\abs{p}$ is bounded below.  Principal-symbol
+convergence makes $Q_j$ uniformly elliptic there for all large $j$.  The
+standard semiclassical parametrix construction, with uniform symbol bounds,
+produces a microlocal inverse modulo $O(h_j^\infty)$.  Applying it to
+$Q_jf_j=0$ shows that every smaller microlocal cutoff sends $f_j$ to
+$O(h_j^\infty)$.  Hence $\rho_0\notin\WFh(f_j)$.
+\end{proof}
+
+Applying the lemma to \eqref{eq:Q-symbol} and Lemma~\ref{lem:root-limit}
+gives
+\begin{equation}\label{eq:WF-characteristic}
+    \WFh(F_j)\cap T^*\calU
+    \subset
+    \bigl\{(z,\eta):q(\ell(z,\eta))=0\bigr\}
+    =\bigl\{(z,\eta):\ell(z,\eta)\in A\bigr\}.
+\end{equation}
+
+\begin{caution}[Why the normalization cannot be omitted]
+The exact relation $Q_jF_j=0$ alone does not produce a fixed characteristic
+set, because $S_j$ and its roots vary with $j$.  Without normalization, roots
+escaping to infinity make the polynomial coefficients diverge.  The factors
+in \eqref{eq:qj} convert every escaping root into the harmless limiting
+factor $1$, while finite roots survive as genuine characteristic values.
+\end{caution}
+
+\section{Finite-valued joint symbol on every detected fibre}
+
+For $(x,v)\in\calU$ and $\xi\in S_x^*M$, define
+\begin{equation}\label{eq:Lambda}
+    \Lambda(x,v,\xi)
+      =\bigl(
+          \xi(d\pi_{(x,v)}Y_1(x,v)),\ldots,
+          \xi(d\pi_{(x,v)}Y_r(x,v))
+        \bigr)\in\R^r.
+\end{equation}
+This is exactly the restriction of \eqref{eq:ell-joint} to covectors pulled
+back from $M$:
+\begin{equation}\label{eq:ell-Lambda}
+    \ell\bigl((x,v),d\pi_{(x,v)}^T\xi\bigr)
+    =\Lambda(x,v,\xi).
+\end{equation}
+
+\begin{proposition}[Wavefront atomicity of the joint symbol]
+\label{prop:wavefront-atomicity}
+Let $\mu$ be a basis quantum limit, obtained from a high-energy subsequence of
+the distinguished basis.  After passing to a further subsequence, there is a
+finite set $A_\mu\subset\R^r$, with $\#A_\mu\leq N$, such that
+\begin{equation}\label{eq:finite-values}
+    \Lambda(x,v,\xi)\in A_\mu
+\end{equation}
+for every $(x,\xi)\in\supp\mu$ and every $(x,v)\in\calU$.
+\end{proposition}
+
+\begin{proof}
+Pass to the successive subsequences used in Lemma~\ref{lem:root-limit}.  A
+further subsequence of a sequence converging semiclassically to $\mu$ still
+has the same limit $\mu$.  Let $A_\mu=A$ be the finite set in
+\eqref{eq:A-def}.
+
+Fix $(x,\xi)\in\supp\mu$ and $(x,v)\in\calU$.  By
+Lemma~\ref{lem:support-in-wf}, $(x,\xi)\in\WFh(\varphi_j)$.  By pullback
+saturation, Lemma~\ref{lem:pullback-wf},
+\[
+    \bigl((x,v),d\pi_{(x,v)}^T\xi\bigr)\in\WFh(F_j).
+\]
+The characteristic inclusion \eqref{eq:WF-characteristic} and the identity
+\eqref{eq:ell-Lambda} therefore imply
+\[
+    \Lambda(x,v,\xi)\in A_\mu.
+\]
+\end{proof}
+
+\begin{corollary}[Atomicity of the pushforward measure]
+\label{cor:pushforward-atomicity}
+Let $\chi\in C_c^\infty(\calU)$, and define a finite measure $\rho_\mu$ on
+$\R^r$ by
+\[
+    \int b(y)\dd\rho_\mu(y)
+      =\int_{S^*M}\int_{S_x^*M}
+         \chi(x,v)^2b(\Lambda(x,v,\xi))
+         \dd\sigma_x(v)\dd\mu(x,\xi).
+\]
+Then
+\[
+    \supp\rho_\mu\subset A_\mu,
+    \qquad
+    \#\supp\rho_\mu\leq N.
+\]
+\end{corollary}
+
+\begin{proof}
+The measure is carried by $(x,\xi)\in\supp\mu$ and by points $(x,v)$ in the
+support of $\chi$.  Proposition~\ref{prop:wavefront-atomicity} puts every
+recorded value of $\Lambda$ in $A_\mu$.
+\end{proof}
+
+Thus the wavefront argument proves the same joint atomicity statement as the
+Gram-determinant proof, but it reaches it by a characteristic-set argument
+rather than by moment matrices.
+
+\section{Connectedness and density give descent}
+
+Write
+\[
+    \widetilde V_a(x,v)=d\pi_{(x,v)}Y_a(x,v)\in T_xM.
+\]
+
+\begin{proposition}[Descent]\label{prop:wavefront-descent}
+For each $a=1,\ldots,r$, there is an analytic vector field $V_a$ on $B$ such
+that
+\[
+    \widetilde V_a(x,v)=V_a(x)
+    \qquad ((x,v)\in\calP).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix a basis quantum limit $\mu$ and a point
+$(x,\xi)\in\supp\mu$ with $x\in B$.  By
+Proposition~\ref{prop:wavefront-atomicity}, the continuous map
+\[
+    W_x\longrightarrow\R^r,
+    \qquad v\longmapsto\Lambda(x,v,\xi),
+\]
+takes values in the finite set $A_\mu$.  Since $W_x$ is connected, this map
+is constant.  Hence, for every $a$ and every $v,v'\in W_x$,
+\begin{equation}\label{eq:pairing-constant}
+    \xi\bigl(\widetilde V_a(x,v)-\widetilde V_a(x,v')\bigr)=0.
+\end{equation}
+
+Now choose two smooth sections $v_1,v_2$ of the fibre patch over $B$ and set
+\[
+    g_a(x,\xi)
+      =\xi\bigl(
+          \widetilde V_a(x,v_1(x))
+          -\widetilde V_a(x,v_2(x))
+        \bigr),
+    \qquad (x,\xi)\in S^*B.
+\]
+Equation \eqref{eq:pairing-constant} shows that $g_a$ vanishes on
+$\supp\mu\cap S^*B$ for every basis quantum limit $\mu$.  The union of these
+supports is dense in $S^*M$, so continuity gives $g_a\equiv0$ on $S^*B$.
+For each fixed $x$, $g_a(x,\cdot)$ is linear in $\xi$; vanishing on the unit
+sphere therefore implies vanishing on all of $T_x^*M$.  Covectors separate
+tangent vectors, and hence
+\[
+    \widetilde V_a(x,v_1(x))
+      =\widetilde V_a(x,v_2(x)).
+\]
+The two sections may be chosen to pass through any prescribed pair
+$v,v'\in W_x$.  Thus $\widetilde V_a(x,v)$ is independent of $v\in W_x$.
+Define $V_a(x)$ to be this common value.
+
+Finally, $\widetilde V_a=d\pi(Y_a)$ is analytic, and the analytic submersion
+$\pi:S^*M\to M$ has local analytic sections.  Restricting
+$\widetilde V_a$ to such a section shows that $V_a$ is analytic; fibre
+independence makes the local definitions agree.
+\end{proof}
+
+\begin{checkpoint}
+The proof has the exact logical form suggested by the geometric picture:
+\[
+\begin{gathered}
+\text{finite torus spectrum}\\
+\Downarrow\\[-2pt]
+\text{an exact normalized polynomial equation on }S^*M\\
+\Downarrow\\[-2pt]
+\text{the lifted wavefront set lies over at most $N$ joint-symbol values}\\
+\Downarrow\\[-2pt]
+\text{connectedness of }W_x\text{ forces one value}\\
+\Downarrow\\[-2pt]
+\text{density of quantum-limit supports forces vector-valued descent.}
+\end{gathered}
+\]
+\end{checkpoint}
+
+\section{The scalar constraint in each cotangent fibre}
+
+For a single generator $Y_a$, let
+\[
+    K_{a,j}=\{k_a:k\in S_j\}\subset\Z.
+\]
+The scalar polynomial
+\begin{equation}\label{eq:scalar-polynomial}
+    p_{a,j}(s)
+      =\prod_{\kappa\in K_{a,j}}
+        \frac{s-h_j\kappa}{\sqrt{1+h_j^2\kappa^2}}
+\end{equation}
+annihilates $F_j$ through
+\[
+    p_{a,j}(h_jD_a)F_j=0.
+\]
+After the same normalization and subsequence extraction, it converges on
+compact $s$-sets to a nonzero polynomial $p_a$ with at most $N$ real roots.
+The limiting characteristic set is, at each $z\in\calU$, the finite union of
+fibrewise affine hyperplanes
+\[
+    \bigcup_{c\in p_a^{-1}(0)}
+       \{\eta\in T_z^*Z:\eta(Y_a(z))=c\}.
+\]
+On the conormal bundle to the fibres of $\pi$, this becomes
+\[
+    \xi\bigl(\widetilde V_a(x,v)\bigr)=c.
+\]
+Thus each scalar constraint restricts the covector to a finite union of
+level sets of a linear functional.
+
+The joint polynomial \eqref{eq:qj} is slightly stronger and cleaner for the
+present purpose.  It packages all generators at once and produces at most
+$N$ joint values of $\Lambda$, rather than separate coordinatewise root sets
+whose Cartesian product could have as many as $N^r$ points.
+
+\section{Comparison with the moment proof}
+
+The two proofs start from the same exact finite-dimensional fact
+\eqref{eq:finite-characters}, but encode it differently.
+
+\begin{center}
+\begin{tabular}{@{}p{0.43\textwidth}p{0.43\textwidth}@{}}
+\toprule
+\textbf{Moment/Gram proof} & \textbf{Wavefront proof}\\
+\midrule
+All polynomial derivatives lie in an $N$-dimensional space. & A polynomial
+whose roots are the rescaled characters annihilates the lift exactly.\\[3pt]
+Take Gram matrices and pass their entries to a quantum limit. & Normalize the
+moving roots and pass the annihilating operators to a limiting characteristic
+set.\\[3pt]
+A singular moment matrix implies a measure with at most $N$ atoms. &
+Semiclassical elliptic regularity implies at most $N$ possible joint-symbol
+values on the lifted wavefront set.\\[3pt]
+Requires fibre integration, adjoints, and an energy cutoff. & Is local on
+$\calU$ and needs no fibre cutoff or energy cutoff, but uses the pullback
+formula for $\WFh$ and uniform elliptic parametrices for a varying operator
+family.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The wavefront proof is therefore a genuine alternative, not merely a
+rephrasing of the moment calculation.  It is geometrically direct, but its
+validity depends on keeping the scaling, normalization, and subsequence
+extraction explicit.
+
+\begin{example}[Flat torus]
+Let $M=\T^n$, $Y_a=\partial_{x_a}$, and take a sequence of real Fourier modes
+with lattice vectors $k_j$.  The two torus characters are $k_j$ and $-k_j$,
+while $h_j=\abs{k_j}^{-1}$.  After passing to a subsequence,
+$k_j/\abs{k_j}\to\omega\in S^{n-1}$, and
+\[
+    q_j(y)
+      =\frac{\abs{y-h_jk_j}^2}{1+\abs{h_jk_j}^2}
+       \frac{\abs{y+h_jk_j}^2}{1+\abs{h_jk_j}^2}
+      \longrightarrow
+       \frac14\abs{y-\omega}^2\abs{y+\omega}^2.
+\]
+The limiting zero set is $\{\omega,-\omega\}$.  Since
+$\Lambda(x,v,\xi)=\xi$, the characteristic inclusion says exactly that the
+real Fourier mode has the two semiclassical directions $\pm\omega$.
+\end{example}
+
+\begin{thebibliography}{9}
+
+\bibitem{Zworski}
+M.~Zworski,
+\emph{Semiclassical Analysis},
+Graduate Studies in Mathematics, vol.~138,
+American Mathematical Society, 2012.
+
+\end{thebibliography}
+
+\end{document}

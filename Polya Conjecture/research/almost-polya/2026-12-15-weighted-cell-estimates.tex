@@ -1,0 +1,1902 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15
+% Merged from: 2026-11-28-short-boundary-contacts.tex, 2026-11-28-weighted-faber-krahn-interior.tex, 2026-11-28-original-cutoff-interior-mass.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{partAtheorem}{Theorem}
+\newtheorem{partAlemma}{Lemma}
+\theoremstyle{plain}
+\newtheorem{partBtheorem}{Theorem}
+\newtheorem{partBproposition}[partBtheorem]{Proposition}
+\newtheorem{partBlemma}[partBtheorem]{Lemma}
+\newtheorem{partBconjecture}{Conjecture}
+\theoremstyle{plain}
+\newtheorem{partCtheorem}{Theorem}[section]
+\begin{document}
+\section*{Weighted cells and the first eigenvalue}
+The first part handles boundary placement. The earlier radial estimates supply its inputs. The remaining component problem starts at the third eigenvalue.
+
+\textbf{Reading guide.} Each part uses its own notation and numbering. Checks refer to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{Short boundary contacts in the weighted Faber--Krahn conjecture}
+\item \hyperlink{part-2}{An interior weighted Faber--Krahn bound for the one-percent planar P\'olya test}
+\item \hyperlink{part-3}{Weighted interior mass at the original lattice cutoff}
+\end{enumerate}
+
+% ==== Part 1: 2026-11-28-short-boundary-contacts.tex ====
+% Integrated return: short_boundary_contacts.tex
+% Source handoff: short-boundary-contacts-2026-11-28-01
+% Original TeX SHA-256: be23ad3a2fe925d27be5adb942eb2f9684248ccbbe6a94b808f158fa71179b64
+% Original verifier SHA-256: 9787cfabed63f37d7c5709edc07bf72d7375deb144243c3853bca5d282be8816
+% Companion certificate: short_boundary_contacts.py
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cost}{\mathcal A}
+\newcommand{\opdiag}{\operatorname{diag}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\gs}{g_*}
+\hypertarget{part-1}{}
+\section*{1\quad Short boundary contacts in the weighted Faber--Krahn conjecture}
+{\small\textit{2026-11-28}\quad\href{2026-11-28-short-boundary-contacts/}{Scripts and evidence}}\par
+
+\begin{abstract}
+We prove the remaining short-contact estimate for the weighted
+Faber--Krahn problem on the square lattice, using the previously
+certified continuum mass bound at a single parameter. The main step
+is a Schur complement on the occupied outer sites, retaining their
+tangential Dirichlet energy. A sharp Nash inequality and a rational
+walk comparison then reduce the estimate to a finite collection of
+matrices of order at most $37$. An accompanying integer-arithmetic
+verifier treats all placements of the contacts and establishes a
+uniform strict margin.
+\end{abstract}
+
+\section{Statement and inherited input}
+
+Let $S=\{1,\ldots,n\}^2$, $n=23000$, and let $p:S\to[0,1]$ have
+nonempty support $J$. Set $M=\sum_{z\in S}p_z$. With $u$ extended by
+zero to $S$, the free-host operator $H_p$ has quadratic form
+\[
+ q_p(u)=\sum_{\substack{\{z,w\}\subset S\\|z-w|_1=1}}
+ |u_z-u_w|^2+v\sum_{z\in J}(p_z^{-1}-1)|u_z|^2,
+ \qquad v=\frac9{799}.
+\]
+Edges are unoriented and counted once. Let $B$ count occupied incidences
+with the four sides (a corner counts twice), and let $C$ count occupied
+corners. Put
+\[
+ g=\frac{7200}{718301},\qquad \alpha=\frac{10027}{10000},
+ \qquad \cost(p)=\alpha M+25B+1300C.
+\]
+For a finite field on $\Z^2$, write $H_p^D$ for the operator with zero
+extension to the whole lattice, so that
+\[
+ H_p^D=4\Id-A_J+v\opdiag_{z\in J}(p_z^{-1}-1),
+\]
+where $A_J$ denotes axial adjacency.
+
+For $\nu>0$, let $m(\nu)$ be the infimum of $\int_{\R^2}P$ over
+$0\le P\le1$ and nonzero $U\in H^1(\R^2)$ satisfying
+\begin{equation}\label{p1-eq:admiss}
+ \int |\nabla U|^2+\nu\int |U|^2/P\le(1+\nu)\int |U|^2.
+\end{equation}
+Here $0/0=0$ and a positive numerator at $P=0$ gives $+\infty$.
+Define
+\[
+ h(e)=\frac{e+v}{1-e/6}-v\qquad(0<e<6).
+\]
+The sole inherited quantitative input used below is the continuum mass
+enclosure
+\begin{equation}\label{p1-eq:input}
+ \frac{m(v/h(g))}{h(g)}>1257.
+\end{equation}
+The submitted proof assumes \eqref{p1-eq:input}. Two earlier continuum
+calculations in this project supply it. The
+\hyperlink{part-3}{Part~3, original-cutoff estimate}
+obtains \(m(v/h(g))>12.685\) and
+\(12.685/h(g)>1261.025\). Its \(g_*\) denotes \(h(g)\).
+The \href{2026-11-28-original-cutoff-interior-mass/check_matching.py}
+{radial verifier at \(g\)} encloses the mass of the matched profile.
+The variational argument identifies that profile whenever the minimizer
+has an unsaturated region; the fully saturated case has a larger lower bound.
+
+Independently, the \hyperlink{part-2}
+{Part~2, raised-cutoff proof} and its \href{2026-11-28-weighted-faber-krahn-interior/check_interval.py}
+{rational interval verifier} give \(m(v/h(E))/h(E)>1258.4\) at
+\(E=g+10^{-7}\). Indeed \(h(g)<h(E)\), and \(m\) is nondecreasing:
+after subtracting \(\nu\int |U|^2\) in \eqref{p1-eq:admiss}, the coefficient
+of \(\nu\) is \(\int(P^{-1}-1)|U|^2\ge0\). Hence
+\[
+ \frac{m(v/h(g))}{h(g)}
+ \ge \frac{m(v/h(E))}{h(E)}>1258.4>1257 .
+\]
+Either argument supplies the continuum input directly.
+
+\begin{partAtheorem}\label{p1-thm:main}
+For every nonzero field $p:S\to[0,1]$,
+\[
+ \lambda_1(H_p)\le g\quad\Longrightarrow\quad
+ \cost(p)\ge\frac{4\pi}{g}.
+\]
+In particular, this holds for the alphabet
+$\{0,1/4096,\ldots,1\}$.
+\end{partAtheorem}
+
+\section{Interior spectral estimates}
+
+We first recall the interpolation argument, and then obtain the
+stronger interior gaps needed for short contacts.
+
+\begin{partAlemma}\label{p1-lem:interp}
+If $\lambda_1(H_p^D)\le e<6$, where $e>0$, then
+\[
+ M\ge \frac{m(v/h(e))}{h(e)}.
+\]
+\end{partAlemma}
+\begin{proof}
+Extend a corresponding trial function $u$ and the field by zero to
+$\Z^2$, and let $U,P$ be their bilinear interpolants on the unit
+squares. The one-dimensional linear interpolation mass matrix is
+$\Id-L/6$, where $L$ is the one-dimensional lattice Laplacian. Its
+tensor product gives
+\[
+ \|U\|_2^2\ge\|u\|_{\ell^2}^2-\frac16\langle u,(L_x+L_y)u\rangle
+ \ge (1-e/6)\|u\|_{\ell^2}^2.
+\]
+Here the product term $L_xL_y/36$ is nonnegative, since the two
+nonnegative operators commute. The gradient bound
+$\int|\nabla U|^2\le\langle u,(L_x+L_y)u\rangle$ follows by convexity
+on each square, or by the same tensor product formula. The convexity
+of $(a,b)\mapsto |a|^2/b$ on $b\ge0$ gives
+$\int |U|^2/P\le\sum |u_z|^2/p_z$, and $\int P=M$.
+Consequently,
+\[
+ \int|\nabla U|^2+v\int |U|^2/P
+ \le(e+v)\|u\|_{\ell^2}^2\le(h(e)+v)\|U\|_2^2.
+\]
+The rescaled pair $U(x/\sqrt{h(e)}),P(x/\sqrt{h(e)})$ is admissible
+in \eqref{p1-eq:admiss} for $\nu=v/h(e)$, with mass $h(e)M$.
+\end{proof}
+
+\begin{partAlemma}\label{p1-lem:gap}
+For $g\le e<6$,
+\begin{equation}\label{p1-eq:lower}
+ \frac{m(v/h(e))}{h(e)}\ge
+ \max\left\{1257\frac{h(g)^2}{h(e)^2},
+ \frac{\pi j_{1,1}^2v}{(h(e)+v)^2}\right\},
+\end{equation}
+where $j_{1,1}$ is the first positive zero of $J_1$.
+\end{partAlemma}
+\begin{proof}
+For $0<\nu\le\nu_0$, an admissible pair $(P,U)$ for $m(\nu)$ gives
+an admissible pair $(\widetilde P,U)$ for $m(\nu_0)$, with
+\[
+ \widetilde P=\frac{\nu_0P}{\nu+(\nu_0-\nu)P},\qquad
+ \nu_0(\widetilde P^{-1}-1)=\nu(P^{-1}-1)
+\]
+on $\{P>0\}$. Since $\widetilde P\le(\nu_0/\nu)P$, taking infima
+shows that $m(\nu)\ge(\nu/\nu_0)m(\nu_0)$. Applying this with
+$\nu_0=v/h(g)$ and using \eqref{p1-eq:input} proves the first bound.
+
+For the second, we use the sharp planar Nash inequality of Carlen and
+Loss \cite{p1-CL}:
+\[
+ \|\nabla U\|_2^2\|U\|_1^2\ge\frac{\pi j_{1,1}^2}{4}\|U\|_2^4.
+\]
+For the normalization, put \(j=j_{1,1}\), \(b=J_0(j)\), and take
+\(f=J_0(jr)-b\) on the unit disk, zero outside. The identities
+\(\int_{B_1}J_0(jr)=0\) and \(\int_{B_1}J_0(jr)^2=\pi b^2\)
+give \(\|\nabla f\|_2^2=j^2\pi b^2\),
+\(\|f\|_1^2=\pi^2 b^2\), and \(\|f\|_2^4=4\pi^2 b^4\).
+Their ratio gives the displayed constant for the Carlen--Loss extremizer.
+Equivalently, Theorem~1.1 of Bouin, Dolbeault and Schmeiser \cite{p1-BDS}
+gives \(4/(\pi j^2)\) in the reciprocal form when \(d=2\), since
+the unit disk has area \(\pi\) and its first positive \emph{radial}
+Neumann eigenvalue is \(j^2\).
+It suffices to consider admissible pairs with $\int P<\infty$;
+Cauchy--Schwarz and \eqref{p1-eq:admiss} then imply $U\in L^1$.
+Writing $E=\|\nabla U\|_2^2$ and $L=\|U\|_2^2$, we obtain
+\[
+ \int P\ge\frac{\|U\|_1^2}{\int |U|^2/P}
+ \ge\frac{\pi j_{1,1}^2\nu L^2}{4E((1+\nu)L-E)}
+ \ge\frac{\pi j_{1,1}^2\nu}{(1+\nu)^2}.
+\]
+Both denominator factors are positive for a nonzero admissible $U$.
+Taking the infimum and substituting $\nu=v/h(e)$ proves the claim.
+\end{proof}
+
+Set
+\[
+ \gs=g+10^{-7},\qquad M_B=\frac{4\pi/g-25B}{\alpha}.
+\]
+For each $1\le B\le37$, the verifier chooses a rational
+$\gamma_B>\gs$ at which the right side of \eqref{p1-eq:lower} is at
+least $M_B$. By Lemmas \ref{p1-lem:interp} and \ref{p1-lem:gap}, every
+nonempty finite field of mass $M<M_B$ satisfies
+\begin{equation}\label{p1-eq:gap}
+ \lambda_1(H_p^D)>\gamma_B.
+\end{equation}
+To specify these cutoffs exactly, let
+\[
+ \pi_- = \frac{3141592653}{10^9},\quad
+ \pi_+ = \frac{3141592654}{10^9},\quad j_- = \frac{38317}{10^4}.
+\]
+The verifier takes $\gamma_B$ to be the largest multiple of $10^{-8}$
+in $[0.01,0.04]$ for which
+\begin{equation}\label{p1-eq:rationalgap}
+ \max\left\{1257\frac{h(g)^2}{h(\gamma_B)^2},
+ \frac{\pi_-j_-^2v}{(h(\gamma_B)+v)^2}\right\}
+ \ge\frac{4\pi_+/g-25B}{\alpha}.
+\end{equation}
+Both terms on the left decrease in $\gamma_B$. The rational bounds
+$\pi_-<\pi<\pi_+$ and $j_-<j_{1,1}$ are checked as described in
+Section~\ref{p1-sec:certificate}.
+
+\section{Localization and reflection}
+
+Suppose that $\lambda_1(H_p)\le g$ and $\cost(p)<4\pi/g$.
+Since $1300>4\pi/g$, no corner is occupied.
+
+For $1\le x\le n$, put $\theta_x=\pi(x-1)/(2(n-1))$ and use the
+four products of the two functions $\cos\theta_x,\sin\theta_x$ in
+$x$ and in $y$ as a partition $\{\chi_a\}$ with $\sum_a\chi_a^2=1$.
+The discrete IMS identity gives
+\[
+ \sum_a q_p(\chi_a u)=q_p(u)+
+ \sum_{\{z,w\}\subset S,\,|z-w|_1=1}
+ \operatorname{Re}(u_z\overline{u_w})\sum_a|\chi_a(z)-\chi_a(w)|^2.
+\]
+For an edge the inner sum is $2(1-\cos(\pi/(2(n-1))))$. Since
+$\sum_{\{z,w\}}|u_zu_w|\le2\|u\|^2$, some nonzero $\chi_a u$ has
+Rayleigh quotient at most
+\[
+ g+2\left(\frac{\pi}{2(n-1)}\right)^2<\gs.
+\]
+Each such function vanishes on one vertical and one horizontal side.
+Restricting $p$ to the nonzero support of this trial function preserves
+its energy and cannot increase its cost. We may therefore work with
+a field of cost strictly less than $4\pi/g$, with first eigenvalue
+at most $\gs$, meeting at most two adjacent sides and no corner.
+
+At the raised cutoff, the first bound in \eqref{p1-eq:lower} gives
+$M>1256$ for a Dirichlet field; the numerical inequality
+$1257h(g)^2/h(\gs)^2>1256$ is checked rationally. Reflection across a
+free side, about the line midway between its outer row and the next
+lattice row outside $S$, doubles the mass and preserves the trial
+quotient. If exactly two adjacent sides are met, reflect across both.
+The other sides have zero trace, so the reflected field is a finite
+Dirichlet field on $\Z^2$. Thus $M>1256/2$ for one side and
+$M>1256/4$ for two adjacent sides. The rational inequalities
+\[
+ \alpha\,1256>4\pi/g,\qquad
+ \alpha\,1256/2+25\cdot25>4\pi/g,\qquad
+ \alpha\,1256/4+25\cdot38>4\pi/g
+\]
+leave only the following possibilities:
+\[
+ \begin{array}{ll}
+ \text{one side:}&1\le B\le24,\\
+ \text{two adjacent sides:}&2\le B\le37.
+ \end{array}
+\]
+In both cases the strict cost budget is precisely $M<M_B$.
+
+\section{The boundary Schur complement}
+
+Let $T=J\cap\partial S$ and $I=J\setminus T$. Order the occupied
+vertices with $T$ first. Since there are no occupied corners,
+\begin{equation}\label{p1-eq:block}
+ H_p-\gs\Id=
+ \begin{pmatrix}
+ (3-\gs)\Id-A_T+V_T &-W^*\\
+ -W&H_{p|_I}^D-\gs\Id
+ \end{pmatrix},\qquad
+ V_T=v\opdiag_{z\in T}(p_z^{-1}-1).
+\end{equation}
+The map $W$ couples a contact site to its unique inward neighbour if
+that neighbour is occupied. In the adjacent-side case two contacts
+can have the same inward neighbour; we retain both contributions.
+If $I$ is empty, the first block is positive definite, since
+$\|A_T\|\le2$ and $V_T\ge0$. Otherwise \eqref{p1-eq:gap} applies to the
+interior field. The Schur complement is positive definite provided
+\begin{equation}\label{p1-eq:schur}
+ A_T+W^*(H_{p|_I}^D-\gs\Id)^{-1}W<(3-\gs)\Id.
+\end{equation}
+Unlike the direct boundary Green-matrix test, this formulation retains
+the tangential Dirichlet energy of the contact trace. This is the
+margin that closes the short-contact estimate.
+
+\section{A rational walk comparison}
+
+Fix $B$ and write $\delta=\gamma_B-\gs$, $d=4-\gs$,
+$a=1/(2d)$. Put
+\[
+ D=d\Id+v\opdiag_{z\in I}(p_z^{-1}-1),\qquad
+ Q_I=D^{-1/2}A_ID^{-1/2},\qquad P_I=\tfrac12(\Id+Q_I).
+\]
+The gap \eqref{p1-eq:gap} gives $D-A_I\ge\delta\Id$. For every $u$ with
+$\langle u,A_Iu\rangle\ge0$,
+\[
+ \frac{\langle u,A_Iu\rangle}{\langle u,Du\rangle}
+ \le\frac{\langle u,A_Iu\rangle}
+ {\langle u,A_Iu\rangle+\delta\|u\|^2}\le\frac4{4+\delta}.
+\]
+Since $Q_I$ is symmetric and entrywise nonnegative, this bounds its
+operator norm. The spectrum of $P_I$ therefore lies in $[0,\rho]$,
+where
+\[
+ \rho=\frac12\left(1+\frac4{4+\delta}\right),\qquad
+ c=\frac1{1-\rho}=\frac{2(4+\delta)}{\delta}.
+\]
+For every integer $m\ge1$, spectral calculus gives
+\[
+ (\Id-P_I)^{-1}\le\sum_{k=0}^{m-1}P_I^k+cP_I^m.
+\]
+Let $\Omega\supset I$ be a lattice half-plane or quadrant with
+adjacency $A_\Omega$, and let $L_\Omega=\tfrac12\Id+aA_\Omega$.
+The powers of $P_I$, extended by zero, are dominated entrywise by
+those of $L_\Omega$. Using $D\ge d\Id$ and
+$D-A_I=2D^{1/2}(\Id-P_I)D^{1/2}$, we obtain, for $f\ge0$,
+\begin{equation}\label{p1-eq:walk}
+ \langle f,(H_{p|_I}^D-\gs\Id)^{-1}f\rangle
+ \le a\left(\sum_{k=0}^{m-1}\langle f,L_\Omega^k f\rangle
+                  +c\langle f,L_\Omega^m f\rangle\right).
+\end{equation}
+The right-hand $f$ is extended by zero to $\Omega$. All the kernels
+in this comparison are nonnegative. We may also increase $f$ on the
+right by placing the boundary trace at every inward neighbour,
+including those that are vacant in the original field. At a shared
+neighbour the two trace values are added.
+
+Let $q_k(x,y)$ be the unrestricted walk kernel on $\Z^2$ defined by
+$q_0=\mathbf1_{\{(0,0)\}}$ and
+\[
+ q_{k+1}(x,y)=\tfrac12q_k(x,y)
+      +a\sum_{|(x',y')-(x,y)|_1=1}q_k(x',y').
+\]
+The verifier uses $m=\lfloor 15.2/\gamma_B\rfloor$ and the rational
+kernel
+\begin{equation}\label{p1-eq:U}
+ U_B(x,y)=a\left(\sum_{k=0}^{m-1}q_k(x,y)+cq_m(x,y)\right).
+\end{equation}
+
+\section{Uniform comparison of contact configurations}
+
+\subsection{One side}
+
+For inward neighbours on the first row of the half-plane, the method
+of images gives the kernel of the right side of \eqref{p1-eq:walk} as
+\[
+ F_B(s)=U_B(s,0)-U_B(s,2).
+\]
+The function $F_B$ is nonnegative and nonincreasing for integers
+$s\ge0$. Indeed, write the half-plane walk operator as the sum of two
+commuting operators, the tangential lazy walk and the normal killed
+walk. The tangential kernel $(a,1/2,a)$ is symmetric decreasing, as
+are all its convolution powers: a nonnegative symmetric decreasing
+sequence is a nonnegative linear combination of indicators of
+centered intervals, and convolution preserves this property. The
+normal boundary-to-boundary coefficients are nonnegative. The binomial
+expansion and \eqref{p1-eq:U} now give the assertion.
+
+If the occupied boundary coordinates are $s_1<\cdots<s_B$, then
+$|s_i-s_j|\ge|i-j|$, and adjacency implies $|i-j|=1$. The matrix
+corresponding to \eqref{p1-eq:schur}, with the right side of
+\eqref{p1-eq:walk} in place of the resolvent, is thus bounded entrywise by
+\begin{equation}\label{p1-eq:one}
+ Z_{ij}=F_B(|i-j|)+\mathbf1_{\{|i-j|=1\}}
+                     -(3-\gs)\mathbf1_{\{i=j\}}.
+\end{equation}
+It suffices to certify $Z\le-10^{-4}\Id$ for $1\le B\le24$.
+
+\subsection{Two adjacent sides}
+
+Use coordinates in which the interior comparison domain is
+$\{1,2,\ldots\}^2$. Write the inward neighbours on the two sides as
+$(1,s_i)$, $1\le i\le k$, and $(t_j,1)$, $1\le j\le\ell$, with
+strictly increasing positive coordinates and $k+\ell=B$. Double
+reflection gives the same-side kernel
+\begin{equation}\label{p1-eq:same}
+ F_B(|s_i-s_j|)-F_B(s_i+s_j)
+\end{equation}
+and the cross-side kernel
+\begin{equation}\label{p1-eq:cross}
+ \begin{split}
+ K_B(s,t)={}&U_B(s-1,t-1)-U_B(s+1,t-1)\\
+            &-U_B(s-1,t+1)+U_B(s+1,t+1).
+ \end{split}
+\end{equation}
+These identities include the case $s=t=1$, where the two inward
+neighbours coincide. The negative image term in \eqref{p1-eq:same}
+is retained.
+
+Suppose that the possible positions on one side are enclosed by
+$l_i\le s_i\le u_i$, allowing $u_i=+\infty$. Define
+\[
+ d_{ij}=\max\{|i-j|,\ l_i-u_j,\ l_j-u_i\}.
+\]
+Then $|s_i-s_j|\ge d_{ij}$. By monotonicity, the same-side block of
+the comparison matrix is bounded entrywise by
+\begin{equation}\label{p1-eq:interval}
+ F_B(d_{ij})-F_B(u_i+u_j)+\mathbf1_{\{d_{ij}=1\}}
+                  -(3-\gs)\mathbf1_{\{i=j\}},
+\end{equation}
+where $F_B(+\infty)=0$. For the cross-side block we use the upper
+bound
+\begin{equation}\label{p1-eq:sup}
+ \sup\{K_B(s,t):l_i\le s\le u_i,\ l'_j\le t\le u'_j\},
+\end{equation}
+with the supremum over integer coordinates. There is no direct
+adjacency between the two sides because the corner is vacant.
+
+We enclose all configurations by partitioning each ordered coordinate
+set into bins. A bin $(b,b',r)$ specifies exactly $r$ contacts in
+$(b,b']$, with $b'=+\infty$ permitted. The $j$th coordinate in that
+bin lies between $b+j$ and $b'-r+j$ (or has infinite upper endpoint).
+Initially each side has a single bin $(0,+\infty,k)$ or
+$(0,+\infty,\ell)$. If the comparison matrix is not certified, split
+a bin at a threshold $c_0$, testing every feasible allocation of its
+contacts between $(b,c_0]$ and $(c_0,b']$. The allocation ranges from
+$\max(0,r-(b'-c_0))$ to $\min(r,c_0-b)$, with lower bound zero for
+$b'=+\infty$. Thus the children cover every configuration of the
+parent. The only splits needed are at 12 and 6, first on the first
+side and then on the second at each threshold. In particular, this
+is not an enumeration of individual contact sets or an assumption
+that consecutive sets maximize cross-side interaction.
+
+\section{The finite certificate}\label{p1-sec:certificate}
+
+The accompanying \href{2026-11-28-short-boundary-contacts/short_boundary_contacts.py}
+{\texttt{short\_boundary\_contacts.py}} implements
+\eqref{p1-eq:rationalgap}--\eqref{p1-eq:sup}. We detail the arithmetic
+bounds here to make the computation independently checkable.
+
+\paragraph{Rational constants.}
+Machin's identity and the alternating arctangent series give
+$\pi_-<\pi<\pi_+$. To verify $j_->0$ and $j_-<j_{1,1}$, write
+\[
+ \frac{2J_1(x)}x=\sum_{k\ge0}\frac{(-1)^k t^k}{k!(k+1)!},
+ \qquad t=x^2/4.
+\]
+For $0\le t\le j_-^2/4<4$, the negative derivative of the series is
+bounded below by $1/2-t/6+t^2/48-t^3/720$, using the alternating
+remainder from the fourth term onward. This polynomial decreases on
+$[0,4]$ and is positive at $j_-^2/4$. The series is thus decreasing
+there; its alternating partial sum through degree nine is positive at
+that endpoint. The verifier checks the two endpoint inequalities with
+rational arithmetic.
+
+\paragraph{Spatial truncation.}
+The total weight of one unrestricted walk step is $r=1/2+4a$.
+For $m\le1600$, we have $r^{1600}<9$. The exponential moment of a
+single step in either coordinate, with tilt $5/4$, is
+$r+a/20<126/125$. Hence if either coordinate has absolute value at
+least $N$,
+\begin{equation}\label{p1-eq:tail}
+ q_k(x,y)\le (4/5)^N(126/125)^k.
+\end{equation}
+Compute the walk on $[-256,256]^2$, killing paths on exit. A union
+bound over the exit step and four exit directions gives a uniform
+error no greater than
+\[
+ 4k(4/5)^{257}(126/125)^k<10^{-14}\qquad(0\le k\le1600).
+\]
+In this estimate the unrestricted continuation after exit is included:
+for an exit at step $j$, its total weight is bounded by the tilted
+bound at step $j$ times $r^{k-j}$, which is at most the corresponding
+bound with exponent $k$. Also, for $N=200$ the bound in
+\eqref{p1-eq:tail} is less than $2\cdot10^{-14}$. All these strict
+inequalities are checked rationally.
+
+\paragraph{Fixed-point arithmetic.}
+With $Q_0=2^{48}$, replace $a$ by
+$a_0=Q_0^{-1}\lfloor Q_0a\rfloor$. Store the box kernel in units
+of $Q_0^{-1}$, rounding down the holding term and the sum of the
+adjacency terms separately. If $\varepsilon_k$ is the maximum error
+relative to the exact box kernel, positivity and the total weight
+bound give
+\[
+ \varepsilon_{k+1}\le r\varepsilon_k+(4r^k+2)/Q_0,
+ \qquad \varepsilon_0=0.
+\]
+Unrolling this inequality gives $\varepsilon_k\le54k/Q_0$.
+Including the spatial truncation, the stored kernel $\widetilde q_k$
+satisfies
+\[
+ 0\le q_k-\widetilde q_k\le54k/Q_0+10^{-14}.
+\]
+Consequently the approximation to $U_B$ obtained by substituting
+$\widetilde q_k$ in \eqref{p1-eq:U} is a lower bound, and its error is
+at most
+\begin{equation}\label{p1-eq:err}
+ a\left(\frac{54m(m-1)}{2Q_0}+m10^{-14}
+                 +c\left(\frac{54m}{Q_0}+10^{-14}\right)\right).
+\end{equation}
+The verifier stores lower and upper bounds for $U_B$ as integers in
+units of $10^{-9}$, rounding outward using \eqref{p1-eq:err}. The
+reflection formulas give lower and upper bounds for $F_B$ and upper
+bounds for $K_B$, by using the appropriate endpoint of the interval
+for each signed term. Nonnegative kernels may have their lower
+bounds clipped at zero. For $s,t\le200$, the supremum in \eqref{p1-eq:sup}
+is bounded by taking a maximum over the corresponding finite rectangle.
+If $s>200$ or $t>200$, the quadrant kernel is bounded by the
+unrestricted kernel $U_B(s-1,t-1)$, hence by
+$2\cdot10^{-14}a(m+c)$ using \eqref{p1-eq:tail}. This deals with every
+unbounded bin.
+
+\paragraph{Matrix inequalities.}
+Let $Z$ be any of the resulting symmetric rational upper comparison
+matrices, formed from the rounded bounds in \eqref{p1-eq:one},
+\eqref{p1-eq:interval} and \eqref{p1-eq:sup}, with its diagonal constant
+rounded upward. Its off-diagonal entries are nonnegative. If a vector
+$x>0$ satisfies
+\begin{equation}\label{p1-eq:certificate}
+ (Z+10^{-4}\Id)x<0
+\end{equation}
+componentwise, then $Z<-10^{-4}\Id$. Indeed, for any symmetric matrix
+$Y$ with nonnegative off-diagonal entries and any real vector $y$,
+\[
+ \langle y,Yy\rangle\le\sum_i\frac{(Yx)_i}{x_i}y_i^2,
+\]
+by $2y_iy_j\le(x_j/x_i)y_i^2+(x_i/x_j)y_j^2$.
+
+In the verifier a floating-point linear solver proposes $x$, which
+is rescaled and rounded to a strictly positive integer vector of
+maximum entry at most $10^7$. After multiplying the matrix by $10^9$,
+\eqref{p1-eq:certificate} is checked entirely by integer arithmetic.
+The solver is not a trusted part of the proof. The walk recurrence
+uses signed 64-bit integers with a split multiplication by 24-bit
+pieces, and the conversions to rational kernel bounds use arbitrary
+precision integers. The code checks the bounds excluding overflow;
+in particular every accumulated matrix-vector product has absolute
+value less than $37\cdot4\cdot10^9\cdot10^7<2^{63}$.
+
+\paragraph{Results.}
+The verifier checks all one-side sizes $1\le B\le24$ and all
+adjacent-side sizes $2\le B\le37$, with each possible allocation
+$1\le k\le\lfloor B/2\rfloor$, using symmetry to exchange sides.
+Its output is summarized below.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Single-side tests passed & $24/24$\\
+Adjacent-side totals passed & $36/36$\\
+Adjacent-side nodes visited & $9227$\\
+Adjacent-side leaves certified & $8384$\\
+Maximum subdivision depth reached & $3$\\
+Uniform Schur margin & $10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every visited leaf satisfies \eqref{p1-eq:certificate}; all possible
+contact placements belong to at least one such leaf. To reproduce
+the computation, use Python 3.9 or later with NumPy and SciPy:
+\begin{verbatim}
+python3 -B short_boundary_contacts.py
+\end{verbatim}
+Successful completion prints \texttt{PASS} after the exact checks.
+The number of subdivisions may depend on the floating-point solver;
+any successful run certifies the same inequalities.
+
+\section{Conclusion}
+
+The interior resolvent is entrywise nonnegative, as follows from
+its convergent walk expansion. Thus the quadratic form of
+$A_T+W^*(H_{p|_I}^D-\gs\Id)^{-1}W$ can only increase upon replacing
+a trace by its componentwise absolute value. For a nonnegative trace,
+\eqref{p1-eq:walk} and the entrywise comparison matrices constructed
+above apply, even when some inward neighbours are absent or shared.
+The finite certificate therefore proves
+\[
+ A_T+W^*(H_{p|_I}^D-\gs\Id)^{-1}W
+ \le (3-\gs-10^{-4})\Id.
+\]
+The Schur complement in \eqref{p1-eq:block} is bounded below by
+$10^{-4}\Id+V_T>0$. Hence $H_p-\gs\Id>0$, contradicting the
+localized trial quotient. This proves Theorem~\ref{p1-thm:main}.
+
+As a consequence, the two-mode estimate follows by taking the two
+sign parts of a real second eigenfunction on a connected component.
+The first eigenfunction is strictly positive on that component, so
+the sign parts are both nonzero. Each has Rayleigh quotient at most
+$\lambda_2(H_p)$, by the sign of the off-diagonal matrix entries,
+and their restricted fields have disjoint additive costs. Components
+can be treated separately. More precisely, writing \(D\) for a connected
+component of the occupied graph and \(N_D(g)\) for its eigenvalue count
+through \(g\), including multiplicity, gives
+\[
+ g\,\cost(p)\ \ge\ 4\pi\sum_D\min\{N_D(g),2\}.
+\]
+The one-percent lattice test asks for the same inequality with
+\(\sum_D N_D(g)\) on the right. Its first open case is a connected
+field with \(\lambda_3(H_p)\le g\), for which the required cost is
+\(12\pi/g\). A second eigenfunction supplies two disjoint sign supports;
+a third eigenfunction need not supply three.
+
+\begin{thebibliography}{9}
+\bibitem{p1-CL}
+E.~A. Carlen and M. Loss,
+\emph{Sharp constant in Nash's inequality},
+Internat. Math. Res. Notices (1993), no.~7, 213--215.
+\href{https://doi.org/10.1155/S1073792893000224}{doi:10.1155/S1073792893000224}.
+\bibitem{p1-BDS}
+E.~Bouin, J.~Dolbeault and C.~Schmeiser,
+\emph{A variational proof of Nash's inequality}, Theorem~1.1.
+\href{https://arxiv.org/abs/1811.12770}{arXiv:1811.12770};
+\href{https://doi.org/10.4171/RLM/886}{doi:10.4171/RLM/886}.
+\end{thebibliography}
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Question.} Finish the weighted Faber--Krahn bound on
+the \(23\,000\)-square. Theorem~\ref{p1-thm:main} and the two continuum
+calculations following \eqref{p1-eq:input} give it for all real cell weights.
+\par\textbf{Status.} Proved, with a finite arithmetic certificate.
+\par\textbf{Inputs.} The short-contact assignment uses the boundary Green-matrix reduction in the \hyperlink{part-2}{Part~2, raised-cutoff report}. The source and verifier hashes are in the file header. The two earlier radial arguments and their checkers are linked after \eqref{p1-eq:input}. The external analytic input in Lemma~\ref{p1-lem:gap} is the sharp Nash inequality of Carlen and Loss \cite{p1-CL} on \(\mathbb R^2\), applied to \(H^1\cap L^1\); finite weight mass gives the required \(L^1\) bound.
+\par\textbf{Limit.} Reflection alone gives only half or a quarter of the interior mass.
+The Schur complement retains adjacency along the boundary, and the
+quadrant comparison retains the negative same-side image.
+\par\textbf{Files.} This integrated TeX run and the adjacent
+\href{2026-11-28-short-boundary-contacts/short_boundary_contacts.py}{submitted verifier}
+and \href{2026-11-28-short-boundary-contacts/receipt.txt}{replay output}.
+\par\textbf{Computation.} The run used Python 3.12.14, NumPy 2.3.5 and SciPy 1.18.1. All 24
+one-side sizes and 36 two-side totals passed (9,227 nodes, 8,384
+certified leaves, maximum depth three). The \(10^{-4}\) margin applies
+to the boundary Schur complement. Floating-point solves propose vectors;
+integer inequalities certify them.
+\par\textbf{Checks.} Independent readings checked the localization, the Schur and walk
+comparisons, placement coverage and integer implementation. The earlier
+radial arguments were checked separately, including the identification
+of the minimizing profile and the first shooting minimum. Both radial
+certificates and the complete boundary verifier were rerun. For the
+sharp Nash theorem the literature check used Theorem~1.1 and the
+constant calculation in Section~2 of the independent proof \cite{p1-BDS}.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-11-28-weighted-faber-krahn-interior.tex ====
+% Integrated return: weighted-faber-krahn-interior.tex
+% Original SHA-256: 31d1e5d5a19a96be476368c43ec42396a0f1197e63a1a63bf45f00237248cecb
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cost}{\mathcal A}
+\newcommand{\diag}{\operatorname{diag}}
+\hypertarget{part-2}{}
+\section*{2\quad An interior weighted Faber--Krahn bound for the one-percent planar P\'olya test}
+{\small\textit{2026-11-28}\quad\href{2026-11-28-weighted-faber-krahn-interior/}{Scripts and evidence}}\par
+
+\section*{The weighted Faber--Krahn bound for the one-percent cell test}
+The \href{2026-11-24-cell-fractions-and-neumann-cuts.tex}
+{November 24 one-mode theorem} already pays for the first two interior
+levels at $g$ for real weights, by triangular interpolation and
+a finite exclusion of radial parameters. This return instead uses
+bilinear interpolation and proves its mass estimate at $g+10^{-7}$.
+That extra energy pays for a partition of unity on the host. The return
+thereby treats contact with two opposite sides at $B\ge25$, and all side
+patterns at $B\ge38$. It reduces the remaining corner-free problem
+to a boundary resolvent of order at most 37. The
+\hyperlink{part-3}{Part~3, original-cutoff estimate}
+gives the sharper mass bound $1261.025$ at $g$. The
+\hyperlink{part-1}{Part~1, subsequent free-host proof}
+covers all remaining contacts.
+The implication for the unrestricted one-percent inequality is that of
+the \href{2026-11-24-cell-fractions-and-neumann-cuts.tex}{cell-fraction
+test}, which still requires estimates at higher ranks.
+
+\paragraph{Checks on intake.}
+The appended rational interval program was extracted and all ten
+assertions were rerun. The Bessel and logarithm tail majorants, the IMS
+energy allowance, and the one- and two-reflection cost comparisons were
+checked separately. The \href{2026-11-28-weighted-faber-krahn-interior/check_interval.py}{replay script}
+also checks these scalar inequalities. The uniqueness argument in
+Section~\ref{p2-sec:unique} concerns the decreasing radial matching profile
+after rearrangement. The existence of such a minimizing profile suffices
+for the mass bound; classification of every unrearranged minimizer is a
+separate question. The theorem and proof statements below are as
+supplied. The interior argument was independently reviewed in the
+subsequent free-host proof, which also reran the certificate. The
+exploratory free-wall calculations are described qualitatively.
+
+\AddToHook{env/verbatim/begin}{\footnotesize}
+\begin{abstract}
+We prove a weighted interior mass bound with an energy allowance of
+\(10^{-7}\) above the one-percent cell-test cutoff. Bilinear interpolation
+reduces the lattice problem to a continuum
+variational problem whose exact minimizer is a disk with a saturated core
+and a graded annulus. A Wronskian argument proves uniqueness of the radial
+matching solution. The resulting lower bound retains sufficient margin for
+the lattice application. Reflection and localization also settle fields
+with sufficiently many occupied boundary vertices.
+\end{abstract}
+
+\section{Statement and main result}
+
+Let $S=\{1,\ldots,23\,000\}^2$, let $p_z\in\{0,1/4096,\ldots,1\}$,
+and put $J=\{z:p_z>0\}$. Extend vectors on $J$ by zero to $S$. Let
+$K^N_J$ be the operator whose form is the sum of $|u_z-u_w|^2$ over
+unoriented nearest-neighbor edges of $S$. Set
+\[
+ H_p=K^N_J+v\diag_{z\in J}(p_z^{-1}-1),\qquad
+ v=\frac9{799},\qquad g=\frac{7200}{718301}.
+\]
+Let $B$ count incidences of occupied vertices with the four outer sides
+(two at a corner), and let $C$ count occupied corners. The cost is
+\[
+ \cost(p)=\frac{10027}{10000}\sum_z p_z+25B+1300C.
+\]
+The conjecture under consideration is the following.
+
+\begin{partBconjecture}[Weighted Faber--Krahn bound]\label{p2-conj:weight}
+For every nonempty field on $S$,
+\[
+ \lambda_1(H_p)\le g\quad\Longrightarrow\quad
+ \cost(p)\ge\frac{4\pi}{g}.
+\]
+\end{partBconjecture}
+
+We establish the interior case with a strict margin, and in fact allow
+arbitrary real weights in $[0,1]$. Write $K_J=4I-A_J$ for the killed
+lattice Laplacian on a finite subset of $\Z^2$.
+
+\begin{partBtheorem}\label{p2-thm:interior}
+Let $p:\Z^2\to[0,1]$ be finitely supported and nonzero. Then
+\[
+ \lambda_1\bigl(K_J+v\diag_{z\in J}(p_z^{-1}-1)\bigr)
+ \le g+10^{-7}
+ \quad\Longrightarrow\quad \sum_z p_z>1257.
+\]
+In particular, Conjecture~\ref{p2-conj:weight} holds when $B=0$.
+\end{partBtheorem}
+
+Indeed, for $B=0$ the free-host and killed operators agree on $J$, and
+\[
+ \frac{10027}{10000}\,1257=1260.3939
+ >\frac{4\pi}{g}=1253.671747\ldots.
+\]
+The argument does not require radial optimality on the lattice.
+
+\section{Bilinear interpolation}\label{p2-sec:interpolation}
+
+Put
+\[
+ e=g+10^{-7},\qquad h=\frac{e+v}{1-e/6}-v.
+\]
+Choose a nonnegative lattice vector $u$, extended by zero to $\Z^2$,
+with
+\begin{equation}\label{p2-eq:discrete}
+ \langle K_Ju,u\rangle+v\sum_{z\in J}\frac{u_z^2}{p_z}
+ \le(e+v)\sum_z u_z^2.
+\end{equation}
+Let $U,P$ be the piecewise bilinear interpolants of $u,p$ on the unit
+lattice squares. In particular, $0\le P\le1$. We use the convention that
+$U^2/P$ is zero when both vanish and infinite when $P=0$ but $U\ne0$.
+
+\begin{partBlemma}\label{p2-lem:interp}
+The interpolants satisfy
+\begin{align}
+ \int_{\R^2}P&=\sum_z p_z,\label{p2-eq:mass}\\
+ \int_{\R^2}\frac{U^2}{P}&\le\sum_{z\in J}\frac{u_z^2}{p_z},\label{p2-eq:perspective}\\
+ \int_{\R^2}|\nabla U|^2&\le\langle K_Ju,u\rangle,\label{p2-eq:gradient}\\
+ \int_{\R^2}U^2&\ge\sum_z u_z^2-\frac16\langle K_Ju,u\rangle.\label{p2-eq:norm}
+\end{align}
+\end{partBlemma}
+
+\begin{proof}
+The integral of each bilinear nodal basis function is one, giving
+\eqref{p2-eq:mass}. The convexity of the perspective function $(s,t)\mapsto
+s^2/t$ gives \eqref{p2-eq:perspective} pointwise on each square and then
+by integration.
+
+Let $K_x,K_y$ be the one-dimensional lattice Laplacians acting in the
+respective coordinates on $\ell^2(\Z^2)$. The tensor-product mass and
+stiffness matrices give the exact identities
+\begin{align*}
+ \int U^2&=\left\langle
+ \left(I-\frac{K_x}{6}\right)\left(I-\frac{K_y}{6}\right)u,u
+ \right\rangle,\\
+ \int|\nabla U|^2&=\left\langle
+ \left(K_x+K_y-\frac13 K_xK_y\right)u,u\right\rangle.
+\end{align*}
+Since $K_x,K_y$ are commuting nonnegative operators and
+$\langle(K_x+K_y)u,u\rangle=\langle K_Ju,u\rangle$, the last two
+inequalities follow.
+\end{proof}
+
+The potential is nonnegative, so \eqref{p2-eq:discrete} implies
+$\langle K_Ju,u\rangle\le e\|u\|_{\ell^2}^2$. Consequently,
+\begin{equation}\label{p2-eq:continuum}
+ \int |\nabla U|^2+v\int(P^{-1}-1)U^2\le h\int U^2.
+\end{equation}
+Changing spatial coordinates to $\sqrt h\,x$ reduces the energy to one,
+with parameter
+\begin{equation}\label{p2-eq:nu}
+ \nu=\frac vh=1.1197592661\ldots.
+\end{equation}
+Thus it suffices to solve the continuum problem
+\begin{equation}\label{p2-eq:m}
+ m(\nu)=\inf\left\{\int_{\R^2}P:
+ \begin{array}{l}
+ 0\le P\le1,\quad U\in H^1(\R^2)\setminus\{0\},\\[2pt]
+ \displaystyle\int|\nabla U|^2+\nu\int\frac{U^2}{P}
+ \le(1+\nu)\int U^2
+ \end{array}\right\}.
+\end{equation}
+Every lattice field satisfying the hypotheses of
+Theorem~\ref{p2-thm:interior} then satisfies
+\begin{equation}\label{p2-eq:transfer}
+ \sum_zp_z\ge\frac{m(\nu)}h.
+\end{equation}
+The upper bound $P\le1$ is retained in this relaxation; dropping it would
+lose too much of the available margin.
+
+\section{The continuum minimizer}\label{p2-sec:continuum}
+
+Throughout this section $\nu$ has the value in \eqref{p2-eq:nu}.
+
+\subsection{Existence and rearrangement}
+
+We may take $U$ nonnegative. Schwarz rearrangement decreases the
+Dirichlet integral and preserves the $L^2$ norm. Simultaneously replacing
+$P$ by its Schwarz rearrangement does not increase $\int U^2/P$:
+indeed, for each $t\in(0,1)$, the integral of $U^2$ over $\{P>t\}$ is
+maximized when the two rearranged functions have concentric superlevel
+sets. Integration in $t$, using
+\[
+ \frac1P=1+\int_0^1 t^{-2}\mathbf 1_{\{P<t\}}\,dt,
+\]
+gives the assertion, including the case $P=0$ by monotone convergence.
+Thus both functions may be taken radial and nonincreasing.
+
+Normalize $\|U\|_2=1$. A minimizing sequence with bounded masses has
+uniform $H^1$ bounds and, by Cauchy--Schwarz,
+\[
+ \|U\|_1^2\le\left(\int P\right)\left(\int U^2/P\right)
+ \le\frac{1+\nu}{\nu}\int P.
+\]
+Radial monotonicity implies $U(r)\le\|U\|_1/(\pi r^2)$, so the
+$L^2$ mass outside a disk of radius $r$ tends to zero uniformly as
+$r\to\infty$. Rellich compactness gives strong $L^2$ convergence along
+a subsequence. Helly selection gives almost-everywhere convergence of
+the radial weights. Weak lower semicontinuity and Fatou's lemma give a
+minimizer of \eqref{p2-eq:m}.
+
+At a minimizer the energy constraint is saturated: if it were strict,
+a small spatial contraction would decrease the mass while preserving
+admissibility. In particular, at the minimizing mass, the difference
+between the two sides of the energy constraint is nonnegative for every
+pair of that mass with finite energy (whether or not it satisfies the
+energy constraint).
+
+\subsection{The optimal weight}
+
+Fixing $U$ and the weight mass, minimization of $\int U^2/P$ gives
+\begin{equation}\label{p2-eq:optimalweight}
+ P=\min\{1,aU\},\qquad a>0,
+\end{equation}
+provided that the mass is strictly less than the measure of the
+positivity set of $U$. To see this, choose $a$ so that the right-hand
+side has the prescribed mass and minimize $U^2/P+a^{-2}P$ pointwise.
+Strict convexity on the positivity set gives the asserted form. Any
+strict decrease in the reciprocal-weight term would permit a subsequent
+spatial contraction, so a minimizing pair must have this form.
+
+The exceptional case where the mass is at least the measure of the
+positivity set cannot occur. For an explicit trial take
+\[
+ U(r)=\frac94\left(1-\frac{r^2}{R^2}\right)_+^2,
+ \qquad P=\min\{1,U\}.
+\]
+Direct integration gives
+\[
+ \int P=\frac59\pi R^2,\quad \int U^2=\frac{81}{80}\pi R^2,
+ \quad \int(P^{-1}-1)U^2=\frac4{45}\pi R^2,
+ \quad \int|\nabla U|^2=\frac{27}4\pi.
+\]
+Choosing $R^2=(27/4)/(81/80-4\nu/45)$ yields $m(\nu)<13$.
+On the other hand, if the mass were at least the measure of the positivity
+set of $U$, the ordinary Faber--Krahn inequality and the nonnegativity
+of the potential would give $m(\nu)\ge\pi j_{0,1}^2>18$.
+Here the positivity set is a disk by radial monotonicity.
+
+Rescaling the amplitude of $U$ in \eqref{p2-eq:optimalweight}, we may
+therefore normalize the minimizing pair by
+\begin{equation}\label{p2-eq:p=min}
+ P=\min\{1,U\}.
+\end{equation}
+
+\subsection{The free-boundary equation}
+
+For fixed $P$, the nonnegative function $U$ minimizes the quadratic form
+at energy one. On its positivity set it satisfies
+\begin{equation}\label{p2-eq:ode}
+ U''+\frac1r U'+f(U)=0,\qquad
+ f(s)=\begin{cases}s,&s\ge1,\\(1+\nu)s-\nu,&0<s<1.\end{cases}
+\end{equation}
+Local regularity follows from the equation, since $P$ is bounded away
+from zero on compact subsets of this set. At the origin the radial
+solution is regular. The positivity set is a disk of finite radius $R$:
+otherwise $U(r)\to0$ by monotonicity and integrability, and eventually
+$(rU')'\ge\nu r/2$, contrary to monotonicity. In particular $U(R)=0$.
+
+\begin{partBlemma}\label{p2-lem:free}
+The minimizer satisfies $U'(R)=0$.
+\end{partBlemma}
+
+\begin{proof}
+The pointwise identity
+\begin{equation}\label{p2-eq:pointwise}
+ \min_{0\le P\le1}\left(\frac{s^2}{P}+P\right)
+ =\begin{cases}2s,&0\le s\le1,\\s^2+1,&s\ge1\end{cases}
+\end{equation}
+identifies the first variation across the free boundary. Let
+$\varphi\ge0$ be a smooth test function supported near $\partial B_R$.
+For $\epsilon>0$ put $U_\epsilon=U+\epsilon\varphi$ and initially set
+$P_\epsilon=\min\{1,U_\epsilon\}$. Its mass differs from $m(\nu)$ by
+$O(\epsilon)$. Restore the original mass by a smooth correction supported
+in an interior annulus where $0<U<1$ and bounded away from both endpoints.
+The existence of such an annulus follows from continuity and $U(R)=0$.
+The corrected weight is admissible for sufficiently small $\epsilon$.
+
+For the functional
+\[
+ \int|\nabla U|^2+\nu\int(U^2/P+P)-(1+\nu)\int U^2,
+\]
+the correction changes the value only by $O(\epsilon^2)$, because the
+pointwise derivative with respect to $P$ vanishes there before correction
+by \eqref{p2-eq:pointwise}. Minimality at fixed mass thus gives, after
+integration by parts using \eqref{p2-eq:ode},
+\[
+ 0\le\int_{\partial B_R}U'(R)\varphi
+       +\nu\int_{\R^2\setminus B_R}\varphi.
+\]
+The derivative at $R$ exists by the annular equation. Take test functions
+with fixed positive boundary trace and support shrinking to the boundary.
+It follows that $U'(R)\ge0$. Radial monotonicity gives $U'(R)\le0$.
+\end{proof}
+
+There is a nonempty saturated core. Otherwise, with
+\[
+ k^2=1+\nu,\qquad c=\frac{\nu}{1+\nu},\qquad q=U-c,
+\]
+the entire positive profile would satisfy $q''+r^{-1}q'+k^2q=0$.
+The oscillator energy $q'^2+k^2q^2$ is nonincreasing, since its derivative
+is $-2q'^2/r$. As $\nu>1$, $c>1/2$; hence $0<U(0)\le1$ implies
+$|U(0)-c|<c$. The initial oscillator energy is strictly smaller than the
+terminal value $k^2c^2$ required by Lemma~\ref{p2-lem:free}, a contradiction.
+
+Also $U'<0$ on $(0,R)$. An interior zero of $U'$ would, by monotonicity,
+be a local maximum of $U'$, giving $U''=0$ there. Equation~\eqref{p2-eq:ode}
+and uniqueness of the initial value problem would then force a constant
+solution.
+
+Let $\rho$ denote the radius at which $U=1$. The minimizer consequently
+has the form
+\begin{equation}\label{p2-eq:profile}
+ U(r)=\begin{cases}
+ \displaystyle\frac{J_0(r)}{J_0(\rho)},&0\le r\le\rho,\\[6pt]
+ \text{solution of } U''+r^{-1}U'+k^2U=\nu,&\rho<r<R,\\
+ 0,&r\ge R,
+ \end{cases}
+\end{equation}
+where $0<\rho<j_{0,1}$, and the matching conditions are
+\begin{equation}\label{p2-eq:matching}
+ U(\rho)=1,\quad U'(\rho)=-\frac{J_1(\rho)}{J_0(\rho)},\qquad
+ U(R)=U'(R)=0.
+\end{equation}
+Thus the graded-disk profile proposed in the original conjecture is the
+exact optimizer of the continuum relaxation, subject to identification
+of the matching solution.
+
+\section{Uniqueness of the matching solution}\label{p2-sec:unique}
+
+\begin{partBproposition}\label{p2-prop:unique}
+There is a unique strictly decreasing positive matching profile
+\eqref{p2-eq:profile}--\eqref{p2-eq:matching}.
+\end{partBproposition}
+
+\begin{proof}
+Write $d(\rho)=J_1(\rho)/J_0(\rho)$. For
+$\rho\in(0,j_{0,1})$, let $U_\rho$ solve
+\[
+ U_\rho''+r^{-1}U_\rho'+k^2U_\rho=\nu,
+ \qquad U_\rho(\rho)=1,\quad U_\rho'(\rho)=-d(\rho).
+\]
+Let $R(\rho)$ be its first subsequent critical point, a minimum, and put
+$F(\rho)=U_\rho(R(\rho))$. The first minimum exists by the oscillation
+of the shifted Bessel solution. It is nondegenerate, since a critical
+point with zero second derivative would force the solution to be constant.
+Thus $R$ and $F$ are continuously differentiable by the implicit function
+theorem. An admissible matching profile is exactly a zero of $F$.
+
+We show that $F'(\rho)<0$ at every zero. Fix a zero, suppress the subscript
+on $U_\rho$, and write $W=\partial_\rho U_\rho$. Differentiating the
+initial conditions and using
+\[
+ d'=1+d^2-\frac d\rho
+\]
+gives
+\[
+ W(\rho)=d,\quad W'(\rho)=-d^2,\qquad
+ W''+r^{-1}W'+k^2W=0.
+\]
+The Wronskian identity
+\[
+ \big[r(UW'-U'W)\big]'=-\nu rW
+\]
+and the matching conditions imply
+\begin{equation}\label{p2-eq:meanzero}
+ \int_\rho^R rW(r)\,dr=0.
+\end{equation}
+Now put $q=U-c$. Since $q,W$ satisfy the same homogeneous equation,
+\begin{equation}\label{p2-eq:wronskian}
+ r(qW'-q'W)=\rho c d^2>0.
+\end{equation}
+The function $q$ is strictly decreasing and has precisely one zero in
+$(\rho,R)$. Before that zero, \eqref{p2-eq:wronskian} implies that $W/q$
+is increasing, so $W>0$. At the zero, \eqref{p2-eq:wronskian} also gives
+$W>0$. Afterwards $W/q$ is again strictly increasing, and, since $q<0$,
+$W$ can change sign at most once. Equation~\eqref{p2-eq:meanzero} forces
+such a sign change, whence $W(R)<0$. Therefore
+\[
+ F'(\rho)=W(R)<0.
+\]
+A continuously differentiable function on an interval cannot have two
+zeros at each of which its derivative is strictly negative. Indeed,
+between two downward crossings it must have a zero that is not a downward
+crossing. Existence follows from the minimizer constructed in
+Section~\ref{p2-sec:continuum}.
+\end{proof}
+
+\section{Certification of the mass}\label{p2-sec:certification}
+
+By Proposition~\ref{p2-prop:unique}, it remains only to enclose the unique
+matching parameters. Integrating the annular equation yields the exact
+formula
+\begin{equation}\label{p2-eq:massformula}
+ \frac{m(\nu)}{\pi}
+ =\rho^2+\frac{\nu(R^2-\rho^2)-2\rho d(\rho)}{1+\nu}.
+\end{equation}
+No numerical quadrature of the minimizing profile is needed.
+
+\begin{partBlemma}\label{p2-lem:bounds}
+For the rational value of $\nu$ in \eqref{p2-eq:nu}, the matching parameters
+satisfy
+\[
+ 1.448<\rho<1.449,\qquad 2.897<R<2.903.
+\]
+\end{partBlemma}
+
+\begin{proof}
+The following convergent series give a convenient rational interval
+calculation:
+\begin{align*}
+ A(r)&=\sum_{j=0}^\infty\frac{(-1)^j(k^2r^2/4)^j}{(j!)^2},\\
+ S(r)&=\sum_{j=1}^\infty\frac{(-1)^{j+1}H_j(k^2r^2/4)^j}{(j!)^2},\\
+ D_\rho(r)&=A(r)\log(r/\rho)+S(r),
+\end{align*}
+where $H_j=\sum_{i=1}^j i^{-1}$. The functions $A,D_\rho$ solve the
+homogeneous annular equation and have Wronskian $1/r$. Consequently,
+\begin{align*}
+ U_\rho(r)&=c+\alpha A(r)+\beta D_\rho(r),\\
+ \alpha&=\rho\left(\frac{D_\rho'(\rho)}{k^2}+d(\rho)D_\rho(\rho)\right),\\
+ \beta&=-\rho\left(d(\rho)A(\rho)+\frac{A'(\rho)}{k^2}\right).
+\end{align*}
+The interval procedure in the appendix, using rational endpoints and
+outward rounding, gives the following bounds. All decimals in this table
+are rational endpoints rounded in the unfavorable direction.
+\[
+\begin{array}{lr}
+\hline
+ \text{Quantity}&\text{Certified bound}\\
+\hline
+ U'_{1.448}(2.899)&<-9.05\cdot10^{-4}\\
+ U'_{1.448}(2.900)&>2.13\cdot10^{-4}\\
+ \inf_{[2.899,2.900]}U_{1.448}&>1.28\cdot10^{-4}\\
+ U_{1.449}(2.900)&<-3.49\cdot10^{-4}\\
+ \sup_{\rho\in[1.448,1.449]}U'_\rho(2.897)&<-3.07\cdot10^{-3}\\
+ \inf_{\rho\in[1.448,1.449]}U'_\rho(2.903)&>2.98\cdot10^{-3}\\
+ d(1.449)&<1.018866\\
+\hline
+\end{array}
+\]
+Consecutive zeros of $U_\rho'$ are separated by at least $\pi/k$,
+by Sturm comparison applied to $w=\sqrt r\,U_\rho'$, which satisfies
+\[
+ w''+\left(k^2-\frac{3}{4r^2}\right)w=0.
+\]
+Since the length from the initial point to any of the displayed shooting
+intervals is smaller than $\pi/k$, the certified derivative signs enclose
+the first minimum, not a later one. The first three bounds show
+$F(1.448)>0$; the fourth and the final two derivative bounds show
+$F(1.449)<0$. The last two derivative bounds also enclose $R(\rho)$
+uniformly throughout $[1.448,1.449]$. Proposition~\ref{p2-prop:unique}
+now gives the claimed enclosures.
+\end{proof}
+
+The Riccati equation for $d$ gives $d'>0$ on $(0,j_{0,1})$: near zero
+$d'=1/2+O(\rho^2)$, while at any zero of $d'$ one has $d''=d/\rho^2>0$.
+Using Lemma~\ref{p2-lem:bounds} in \eqref{p2-eq:massformula} therefore yields
+\[
+ \frac{m(\nu)}\pi
+ >\frac{1.448^2+\nu\,2.897^2-2\cdot1.449\cdot1.018866}{1+\nu}
+ >4.02957.
+\]
+As $h=0.010059376547\ldots$, the rational bounds
+$h<0.010059377$ and $\pi>3.14159$ give
+\[
+ \frac{m(\nu)}h>\frac{4.02957\cdot3.14159}{0.010059377}>1258.4.
+\]
+Equation~\eqref{p2-eq:transfer} proves Theorem~\ref{p2-thm:interior} (with a
+slightly stronger numerical margin than stated).
+
+\section{Boundary configurations settled by reflection}\label{p2-sec:boundary}
+
+The interior theorem implies the following additional cases of the
+conjecture.
+
+\begin{partBproposition}\label{p2-prop:boundary}
+Conjecture~\ref{p2-conj:weight} holds in each of the following cases:
+\begin{enumerate}
+ \item $C\ge1$;
+ \item $B\ge25$ and the occupied boundary vertices lie on one side or
+ on two opposite sides;
+ \item $B\ge38$, with no restriction on the occupied sides.
+\end{enumerate}
+\end{partBproposition}
+
+\begin{proof}
+An occupied corner contributes $1300>4\pi/g$, proving (1).
+For contact with just one side, even reflection across the corresponding
+half-integer lattice line gives a finite interior field with twice the
+mass and the same Rayleigh quotient. The reflected edge across the line
+has zero energy; all other contributions to the Rayleigh quotient are
+simply doubled. Theorem~\ref{p2-thm:interior} gives $\sum p_z>1257/2$.
+Therefore, if $B\ge25$,
+\[
+ \cost(p)>\frac{10027}{10000}\frac{1257}2+625>\frac{4\pi}{g}.
+\]
+
+For arbitrary placements we first localize to a field avoiding two
+adjacent sides. Put $n=23000$ and define
+\[
+ \chi_0(x)=\cos\frac{\pi(x-1)}{2(n-1)},\qquad
+ \chi_1(x)=\sin\frac{\pi(x-1)}{2(n-1)}.
+\]
+The four tensor products $\chi_i(x)\chi_j(y)$ form a quadratic partition
+of unity. For a nonnegative ground-state vector $u$, the discrete IMS
+identity expresses the sum of the localized energies as the original
+energy plus
+\[
+ \sum_{\{z,w\}}u_zu_w\sum_{i,j}
+ \bigl(\chi_i(z_x)\chi_j(z_y)-\chi_i(w_x)\chi_j(w_y)\bigr)^2.
+\]
+The potential contributions add exactly. For each axial edge the sum
+of squared cutoff differences is
+$2(1-\cos(\pi/(2(n-1))))\le(\pi/(2(n-1)))^2$. Summing $u_zu_w$
+over edges in each coordinate direction gives at most $\|u\|_2^2$.
+At least one nonzero localized vector therefore has Rayleigh quotient
+at most
+\[
+ g+2\left(\frac{\pi}{2(n-1)}\right)^2<g+10^{-7}.
+\]
+Its support avoids one vertical and one horizontal outer side.
+Restrict the weight field to this support; this does not change the
+Rayleigh quotient of the localized vector. Reflecting across the other
+two sides gives an interior trial with mass at most $4\sum_zp_z$.
+Theorem~\ref{p2-thm:interior} now gives $\sum_zp_z>1257/4$. For $B\ge38$,
+\[
+ \cost(p)>\frac{10027}{10000}\frac{1257}4+950>\frac{4\pi}{g}.
+\]
+If the occupied vertices lie on two opposite sides, apply the same
+localization in just the direction perpendicular to those sides. One
+reflection then suffices, giving $\sum_zp_z>1257/2$ and proving the
+remaining case of (2).
+\end{proof}
+
+The cases treated by reflection and localization alone are:
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Configuration&Status\\
+\hline
+No occupied boundary vertices&Proved\\
+At least one occupied corner&Proved\\
+One side or two opposite sides, $B\ge25$&Proved\\
+Arbitrary placement, $B\ge38$&Proved\\
+Short contacts&Need a separate estimate\\
+\hline
+\end{tabular}
+\end{center}
+
+\section{A reduction of the remaining boundary problem}
+
+For a field on $S$ let $H_p^D$ denote the operator obtained by killing
+all outer edges as well. When no occupied corner is present,
+\[
+ H_p=H_p^D-\Pi_\partial,
+\]
+where $\Pi_\partial$ is the orthogonal projection onto the $B$ occupied
+boundary vertices. For a hypothetical counterexample,
+\begin{equation}\label{p2-eq:massrestriction}
+ \sum_zp_z<\frac{4\pi/g-25B}{10027/10000}.
+\end{equation}
+Theorem~\ref{p2-thm:interior} implies $H_p^D>g$. The Birman--Schwinger
+principle thus gives the exact equivalence
+\begin{equation}\label{p2-eq:BS}
+ \lambda_1(H_p)\le g\quad\Longleftrightarrow\quad
+ \left\|\Pi_\partial(H_p^D-g)^{-1}\Pi_\partial\right\|\ge1.
+\end{equation}
+The short-contact target is a uniform upper bound strictly below one for the
+norm in \eqref{p2-eq:BS}, under \eqref{p2-eq:massrestriction}. By
+Proposition~\ref{p2-prop:boundary}, this is an entrywise nonnegative matrix of
+dimension at most $37$ (and at most $24$ for contact confined to one side
+or two opposite sides).
+
+One possible way to combine the interior estimate with a boundary
+resolvent bound is the following elementary heat-kernel estimate.
+
+\begin{partBproposition}\label{p2-prop:heat}
+Suppose $H_p^D\ge\gamma I$ for some $\gamma>g$. For every nonnegative
+vector $w$ on $J$ and every $s>0$, extended by zero to the full host,
+\begin{align*}
+ \langle w,(H_p^D-g)^{-1}w\rangle
+ \le{}&\int_0^s e^{gt}\langle w,e^{-tK_S^D}w\rangle\,dt\\
+ &+\frac{e^{gs}}{\gamma-g}\langle w,e^{-sK_S^D}w\rangle,
+\end{align*}
+where $K_S^D=4I-A_S$ is the ordinary killed lattice Laplacian on $S$.
+\end{partBproposition}
+
+\begin{proof}
+Use the Laplace transform of the resolvent and split the integral at
+$s$. Entrywise heat-kernel domination by the killed operator on the full
+host gives the asserted bound on the first interval, since the potential
+is nonnegative and $w\ge0$. For $t\ge s$, the spectral theorem gives
+\[
+ \langle w,e^{-tH_p^D}w\rangle
+ \le e^{-(t-s)\gamma}\langle w,e^{-sH_p^D}w\rangle.
+\]
+Integrate the right-hand side against $e^{gt}$ and apply the same
+heat-kernel domination at time $s$.
+\end{proof}
+
+The continuum problem in \eqref{p2-eq:m} can, in principle, supply a
+mass-dependent gap $\gamma-g$ by varying the trial energy in the
+interpolation argument. The free killed heat kernel on the rectangular
+host is explicitly separable in the two coordinates. Since the matrix
+in \eqref{p2-eq:BS} has nonnegative entries, its norm may be tested on
+nonnegative boundary vectors.
+
+Preliminary floating-point explorations of this approach for short
+single-side contacts and of relative-isoperimetric relaxations using
+circular caps yielded no uniform certificate. The
+\hyperlink{part-1}{Part~1, free-host proof}
+later settled Conjecture~\ref{p2-conj:weight} using a Schur complement that
+retains tangential boundary adjacency.
+
+\appendix
+\section{Rational interval calculation}\label{p2-app:interval}
+
+For reproducibility, the numerical certification in
+Lemma~\ref{p2-lem:bounds} uses only rational interval arithmetic.
+Truncate the series defining $A$ and $S$ at $j=24$, differentiating
+termwise. Compute the logarithm by truncating
+\[
+ \log x=2\sum_{j=0}^\infty\frac1{2j+1}
+ \left(\frac{x-1}{x+1}\right)^{2j+1}
+\]
+at $j=39$. In all evaluations $k^2r^2/4<4.5$, $r>1.44$, and the
+logarithm argument lies in $[1,2.01]$. The absolute tails of the Bessel
+series and their first derivatives are bounded by $10^{-22}$: the first
+omitted term is bounded using $4.5^{25}/(25!)^2$, with factors at most
+$25$, $50/1.44$, or their product for the harmonic coefficients and
+derivatives. Ratios of successive absolute majorants are less than
+$1/50$ for $j\ge25$. The logarithm tail is also less than $10^{-22}$,
+by comparison with a geometric series of ratio $0.34^2$. For $d(\rho)$
+use the same Bessel series with $k^2=1$ and the identity $d=-A'/A$.
+
+The following self-contained Python code specifies the interval
+calculation. All arithmetic in the interval class uses integer endpoints
+in units of $10^{-24}$, with rounding outwards after each operation.
+The intervals in the table are obtained by taking the hull of evaluations
+on 100 equal subintervals whenever an argument ranges over an interval.
+No floating-point arithmetic is needed for the assertions.
+
+\begingroup\small
+\begin{verbatim}
+from fractions import Fraction as Q
+from math import factorial
+D=10**24
+class I:
+ def __init__(self,a,b=None):
+  if isinstance(a,I): self.l,self.u=a.l,a.u; return
+  a=Q(a); b=a if b is None else Q(b); self.l=(a*D).__floor__(); self.u=(b*D).__ceil__()
+ @classmethod
+ def raw(cls,l,u):
+  x=object.__new__(cls); x.l=l; x.u=u; return x
+ def __add__(a,b):
+  b=I(b); return I.raw(a.l+b.l,a.u+b.u)
+ __radd__=__add__
+ def __neg__(a): return I.raw(-a.u,-a.l)
+ def __sub__(a,b):return a+-I(b)
+ def __rsub__(a,b):return I(b)+-a
+ def __mul__(a,b):
+  b=I(b); t=[x*y for x in [a.l,a.u] for y in [b.l,b.u]]; return I.raw(min(t)//D,-((-max(t))//D))
+ __rmul__=__mul__
+ def __truediv__(a,b):
+  b=I(b); assert b.l*b.u>0; return a*I.raw(D*D//b.u,-((-D*D)//b.l))
+ def __rtruediv__(a,b):return I(b)/a
+ def __pow__(a,n):
+  z=I(1)
+  for _ in range(n):z=z*a
+  return z
+err=I('-1e-22','1e-22')
+v=Q(9,799);g=Q(7200,718301);e=g+Q(1,10**7);h=(e+v)/(1-e/6)-v;nu=v/h;k2=1+nu;c=nu/k2
+H=[Q(0)]
+for j in range(1,25):H.append(H[-1]+Q(1,j))
+def bs(r,a):
+ x=a*r*r/4
+ A=I(0);Ap=I(0);S=I(0);Sp=I(0)
+ for j in range(25):
+  t=Q((-1)**j,factorial(j)**2)*x**j
+  A+=t;S-=H[j]*t
+  if j: Ap+=2*j*t/r;Sp-=2*j*H[j]*t/r
+ return A+err,Ap+err,S+err,Sp+err
+
+def log(x):
+ y=(x-1)/(x+1)
+ return 2*sum((y**(2*j+1)/(2*j+1) for j in range(40)),I(0))+err
+
+def d(r):
+ a,ap,*_=bs(r,Q(1));return -ap/a
+
+def uv(rho,r):
+ a,ap,s,sp=bs(rho,k2); dp=a/rho+sp; b=d(rho)
+ al=rho*(dp/k2+b*s);be=-rho*(b*a+ap/k2)
+ a,ap,s,sp=bs(r,k2);l=log(r/rho);D0=a*l+s;D1=ap*l+a/r+sp
+ return c+al*a+be*D0, al*ap+be*D1
+
+def sub(a,b,n=100):
+ a,b=Q(a),Q(b)
+ return [I(a+(b-a)*i/n,a+(b-a)*(i+1)/n) for i in range(n)]
+def hull(xs):return I.raw(min(x.l for x in xs),max(x.u for x in xs))
+
+def below(a,b): return Q(a.u,D)<Q(b)
+def above(a,b): return Q(a.l,D)>Q(b)
+assert below(uv(I('1.448'),I('2.899'))[1],'-0.000905')
+assert above(uv(I('1.448'),I('2.900'))[1],'0.000213')
+assert above(hull([uv(I('1.448'),r)[0]
+                   for r in sub('2.899','2.900')]),'0.000128')
+assert below(uv(I('1.449'),I('2.900'))[0],'-0.000349')
+assert below(hull([uv(r,I('2.897'))[1]
+                   for r in sub('1.448','1.449')]),'-0.00307')
+assert above(hull([uv(r,I('2.903'))[1]
+                   for r in sub('1.448','1.449')]),'0.00298')
+assert below(d(I('1.449')),'1.018866')
+assert (Q('1.448')**2+nu*Q('2.897')**2
+        -2*Q('1.449')*Q('1.018866'))/k2>Q('4.02957')
+assert h<Q('0.010059377')
+assert Q('4.02957')*Q('3.14159')/Q('0.010059377')>Q('1258.4')
+\end{verbatim}
+\endgroup
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Question.} At the elevated cutoff $g+10^{-7}$,
+a nonzero killed-lattice field of finite support has $\sum p_z>1257$
+provided its first level lies at or below the cutoff. Proposition~\ref{p2-prop:boundary}
+uses this slack to prove the specified boundary cases at $g$.
+\par\textbf{Status.} The rational interval certificate was replayed and the interior argument independently reviewed. The subsequent free-host proof settles the one-mode boundary inequality. The universal one-percent computation remains open.
+\par\textbf{Inputs.} The complete supplied
+return, the original conjecture, the November 24 one-mode and cell-fraction
+runs, and the original-cutoff estimate. Mathematical
+inputs include Schwarz rearrangement, Faber--Krahn on disks, Bessel
+equations, Sturm comparison, discrete IMS and the Birman--Schwinger
+principle. The comparison here is confined to the supplied and local
+sources, without a new external literature review.
+\par\textbf{Gap.} The interval bounds used to obtain $m(\nu)/h>1258.4$ pass the exact
+checks. The reflected estimates settle $C\ge1$, one or two opposite sides
+with $B\ge25$, or arbitrary contacts with $B\ge38$. The free-host
+proof rules out the short-contact configurations under
+\eqref{p2-eq:massrestriction}.
+\par\textbf{Limit.} One or two
+reflections alone charge only one half or one quarter of the interior
+mass. For small $B$, these lower bounds plus $25B$ need not reach
+$4\pi/g$.
+\par\textbf{Files.} This standalone integrated run and the
+linked adjacent \texttt{check\_interval.py}.
+\par\textbf{Computation.} The embedded interval
+code is supplied. No numerical data or program accompanies the preliminary
+heat-kernel and circular-cap explorations on free sides.
+\par\textbf{Checks.} The submitted interval
+assertions, tail majorants and scalar boundary budgets were rerun. The
+integrated TeX compiled in scratch space. The later free-host proof
+reports the independent interior review and boundary certification.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-11-28-original-cutoff-interior-mass.tex ====
+% Integrated return: three-conjectures-partial-results.tex
+% SHA-256: 2feceac9e5c64112ea37e71e55042804fe99918f71c99e02a1e255ba3991d78f
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cost}{\mathcal A}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\,d}
+\hypertarget{part-3}{}
+\section*{3\quad Weighted interior mass at the original lattice cutoff}
+{\small\textit{2026-11-28}\quad\href{2026-11-28-original-cutoff-interior-mass/}{Scripts and evidence}}\par
+
+\begin{abstract}
+We prove that a killed lattice field with real weights in $[0,1]$ and a
+first eigenvalue at most $g=7200/718301$ has occupied mass greater than
+$1261.025$. Bilinear interpolation transfers the bound to a continuum
+optimization problem with a radial free boundary. The appendix gives
+an interval certificate for the matching calculation.
+\end{abstract}
+
+\paragraph{Source and scope.}
+This is the original-cutoff estimate from the supplied joint return
+\texttt{three-conjectures-partial-results.tex}. Its source digest is
+recorded in the header. The estimates for
+\href{2026-12-15-localization-and-mesh-errors.tex}{Part~2, square cuts} and the formula
+for \href{2026-12-15-signed-count-tests.tex}{Part~4, hole loss}
+are in their dedicated reports.
+The \hyperlink{part-2}{Part~2, raised-cutoff estimate}
+allows an extra $10^{-7}$ in energy. The
+\hyperlink{part-1}{Part~1, free-host proof}
+covers all boundary configurations and pays for two modes per component.
+
+At intake the interval assertions in Appendix~\ref{p3-app:cert} were
+replayed using \texttt{mpmath} 1.3.0. The
+\href{2026-11-28-original-cutoff-interior-mass/check_matching.py}{runnable appendix}
+enclosed the mass expression in $[12.6850286191,12.7045998371]$,
+with endpoints rounded outward. The continuum minimization and
+uniqueness arguments were independently reviewed during the
+free-host proof.
+
+\section{Weighted Faber--Krahn bound}\label{p3-sec:weight}
+On the host $S=\{1,\ldots,23000\}^2$, let $0\le p_z\le1$ and
+$J=\{z:p_z>0\}$. The operator and cost are
+\[
+ H_p=K_J^N+v\diag_{z\in J}(p_z^{-1}-1),\qquad
+ v=\frac9{799},\qquad g=\frac{7200}{718301},
+\]
+\[
+ \cost(p)=\frac{10027}{10000}\sum_zp_z+25B+1300C.
+\]
+Here the form of $K_J^N$ sums squared differences over the unoriented
+nearest-neighbor edges of $S$, with functions extended by zero on
+$S\setminus J$; $B$ counts side incidences and $C$ occupied corners.
+The single-mode cost target is $\cost(p)\ge4\pi/g$ if
+$\lambda_1(H_p)\le g$. The theorem below gives a larger interior cost.
+
+\begin{partCtheorem}[Interior weighted Faber--Krahn bound]\label{p3-thm:interior}
+If $B=0$ and $\lambda_1(H_p)\le g$, then
+\[
+ \sum_zp_z>1261.025,\qquad
+ \cost(p)>1264.40>\frac{4\pi}{g}=1253.671747\ldots.
+\]
+In particular, the conjecture holds for arbitrary interior graded fields,
+including weights not quantized in multiples of $1/4096$.
+\end{partCtheorem}
+
+\subsection{Bilinear interpolation}
+Extend $p$ and a nonnegative first eigenvector $u$ by zero to $\Z^2$.
+Write $\mathcal E(u)=\sum_{z\sim w}(u_z-u_w)^2$, summing each unoriented
+edge once. Since $B=0$, the eigenvalue hypothesis gives
+\begin{equation}\label{p3-eq:discrete}
+ \mathcal E(u)+v\sum_z\frac{u_z^2}{p_z}
+ \le(g+v)\sum_z u_z^2,
+ \qquad \mathcal E(u)\le g\sum_z u_z^2.
+\end{equation}
+We use the convention $0^2/0=0$, with the quotient infinite if its
+numerator is positive and its denominator zero. Let $\widetilde u$ and
+$\widetilde p$ denote the bilinear interpolants on the unit squares of
+the lattice. Then
+\begin{align}
+ \int_{\R^2}\widetilde p&=\sum_zp_z,\label{p3-eq:massinterp}\\
+ \int_{\R^2}|\nabla\widetilde u|^2&\le\mathcal E(u),\label{p3-eq:energyinterp}\\
+ \int_{\R^2}\widetilde u^2&\ge\sum_z u_z^2-\tfrac16\mathcal E(u).
+ \label{p3-eq:norminterp}
+\end{align}
+Indeed, if $K_x,K_y$ are the commuting nonnegative lattice Laplacians
+in the two coordinate directions, the one-dimensional linear
+interpolation mass matrix is $I-K_x/6$ (respectively $I-K_y/6$).
+The two-dimensional mass matrix is their product, giving
+\eqref{p3-eq:norminterp}; the stiffness matrix is
+$K_x(I-K_y/6)+K_y(I-K_x/6)$, giving \eqref{p3-eq:energyinterp}.
+The perspective function $(u,p)\mapsto u^2/p$ is jointly convex on
+$p\ge0$ with the preceding convention. On each square, apply Jensen's
+inequality to the four bilinear basis coefficients and integrate. This gives
+\begin{equation}\label{p3-eq:perspective}
+ \int_{\R^2}\frac{\widetilde u^2}{\widetilde p}
+ \le\sum_z\frac{u_z^2}{p_z}.
+\end{equation}
+Combining \eqref{p3-eq:discrete}--\eqref{p3-eq:perspective} yields
+\[
+ \int|\nabla\widetilde u|^2+v\int(\widetilde p^{-1}-1)\widetilde u^2
+ \le g_*\int\widetilde u^2,
+ \qquad g_*:=\frac{g+v}{1-g/6}-v=0.010059276024\ldots.
+\]
+The relative increase in the threshold is $g_*/g-1=0.003553\ldots$.
+
+\subsection{The continuum minimization problem}
+Put $\nu=v/g_*=1.119770455965\ldots$. After scaling coordinates by
+$\sqrt{g_*}$ and normalizing the eigenfunction in $L^2$, define
+\begin{equation}\label{p3-eq:variational}
+ m(\nu):=\inf\left\{\int_{\R^2}p:\quad
+ \begin{array}{l}
+ 0\le p\le1,\quad u\in H^1(\R^2),\quad \|u\|_2=1,\\[2pt]
+ \displaystyle\int|\nabla u|^2+\nu\int\frac{u^2}{p}\le1+\nu
+ \end{array}\right\}.
+\end{equation}
+The interpolation argument gives
+\begin{equation}\label{p3-eq:link}
+ g_*\sum_zp_z\ge m(\nu).
+\end{equation}
+To prove the desired cost bound, it suffices to show
+\[
+ m(\nu)>\frac{4\pi g_*}{(10027/10000)g}=12.5770720524\ldots.
+\]
+We will obtain $m(\nu)>12.685$.
+
+\paragraph{Existence and rearrangement.}
+At fixed $u\ge0$ and fixed mass of $p$, the minimum of $\int u^2/p$ is
+achieved by $p=\min\{1,u/\alpha\}$, with $\alpha>0$ chosen to give the
+prescribed mass, whenever that mass is smaller than $|\{u>0\}|$.
+Otherwise $p=1$ on $\{u>0\}$ is optimal; excess mass can be placed
+outside this set or discarded when minimizing \eqref{p3-eq:variational}.
+This follows by pointwise minimization of $u^2/p+\alpha^2p$.
+Schwarz rearrangement of $u$, together with the corresponding optimal
+weight, preserves the mass and weighted potential term and decreases the
+Dirichlet energy. Thus a minimizing sequence can be taken nonnegative
+and radially nonincreasing in both variables, with no excess weight.
+
+A finite-mass competitor is given by a sufficiently large disk with
+$p=1$ and its normalized first eigenfunction. Along a minimizing sequence,
+Cauchy--Schwarz gives the uniform bound
+\[
+ \left(\int u\right)^2\le\int p\int\frac{u^2}{p}.
+\]
+For a radial nonincreasing function, $u(r)\le\|u\|_1/(\pi r^2)$.
+Hence the $L^2$ tails are uniformly small. Rellich compactness, the
+uniform $H^1$ bound and a diagonal subsequence give strong $L^2$
+convergence and almost-everywhere convergence of the functions. Bounded
+radial monotone weights have an almost-everywhere convergent subsequence
+by Helly's theorem. Fatou's lemma applies to both the weight mass and
+the lower semicontinuous perspective integrand $u^2/p$. This proves
+attainment of \eqref{p3-eq:variational}.
+
+The energy constraint is saturated: a spatial contraction preserving
+$\|u\|_2$ leaves the potential term unchanged, increases the gradient
+term continuously, and strictly decreases the weight mass. This also
+shows that a minimizer of \eqref{p3-eq:variational} minimizes the energy
+among normalized functions and weights of its fixed mass.
+If the optimal weight is saturated on the entire positivity set, the
+ordinary Faber--Krahn inequality (in its support-measure formulation)
+gives $m(\nu)\ge\pi j_{0,1}^2>18$. In this case the desired bound is
+already true. We therefore consider a minimizer with a nonempty
+unsaturated positive region.
+
+\paragraph{Euler--Lagrange equation and free boundary.}
+For a fixed mass $m$ and $u\in H^1\cap L^1$, the optimal potential term
+has the dual representation
+\begin{equation}\label{p3-eq:dual}
+ \inf_{\substack{0\le p\le1\\\int p=m}}\int\frac{u^2}{p}
+ =\sup_{\alpha\ge0}\left\{\int\bigl(2\alpha|u|
+       +( |u|-\alpha)_+^2\bigr)-\alpha^2m\right\}.
+\end{equation}
+This is the preceding pointwise minimization, with the constraint imposed
+by $\alpha$. In the unsaturated case the maximizing $\alpha$ is unique
+and positive: it solves $\int\min\{1,|u|/\alpha\}=m$.
+For compactly supported variations $u+\epsilon\varphi$, the corresponding
+maximizer converges to $\alpha$ by this equation and $L^1$ convergence.
+The one-sided derivative of \eqref{p3-eq:dual} is therefore obtained by
+differentiating the integrand at the original maximizing $\alpha$
+(using the original and perturbed maximizers as lower and upper bounds
+for the difference quotient).
+
+The energy is homogeneous of degree two in $u$, so its constrained
+Euler multiplier is $1+\nu$. The one-sided derivatives for $\varphi$
+and $-\varphi$ imply that the distribution
+\[
+ -\Delta u+\nu\max\{u,\alpha\}\mathbf 1_{\{u>0\}}-(1+\nu)u
+\]
+has absolute action on $\varphi$ bounded by
+$\nu\alpha\int_{\{u=0\}}|\varphi|$. In particular, its residual on the
+zero set is represented by a bounded function, with no singular part
+on the free boundary. Local elliptic regularity (first in $W^{2,2}$,
+then in $W^{2,q}$ for every finite $q$) gives
+$u\in C^{1,\beta}_{\mathrm{loc}}$ for every $\beta<1$. The function and
+its gradient vanish at the free boundary.
+
+Set $U=u/\alpha$. The radial profile satisfies
+\begin{equation}\label{p3-eq:radial}
+ \begin{cases}
+ U''+r^{-1}U'+U=0,& U>1,\\
+ U''+r^{-1}U'+(1+\nu)U=\nu,&0<U<1.
+ \end{cases}
+\end{equation}
+The two expressions for the right-hand side of $\Delta U$ coincide at
+$U=1$, where the equation also holds. The support is compact: otherwise
+$U(r)\to0$, and for large $r$ the second equation gives
+$(rU')'\ge\nu r/2$, contradicting monotonicity.
+
+There is a nonempty saturated core. Otherwise $0<U\le1$ throughout the
+positivity set, and the mechanical energy
+\[
+ \frac12(U')^2+\frac{1+\nu}{2}U^2-\nu U
+\]
+is nonincreasing, since its derivative is $-(U')^2/r$. It is negative
+at $r=0$ (as $\nu>1$), but zero at the free boundary, a contradiction.
+The equation precludes an interval on which $U=1$. Thus, for some
+$0<a<R$, the weight equals one on the core $r\le a$, equals $U$ on
+$a<r<R$, and vanishes outside. The profile is
+\begin{equation}\label{p3-eq:match}
+ \begin{gathered}
+ U(r)=\frac{J_0(r)}{J_0(a)}\quad (0\le r\le a),\qquad
+ 0<a<j_{0,1},\\
+ U''+r^{-1}U'+(1+\nu)U=\nu\quad(a<r<R),\\
+ U(a)=1,\qquad U'(a)=-\frac{J_1(a)}{J_0(a)},\qquad
+ U(R)=U'(R)=0.
+ \end{gathered}
+\end{equation}
+This derives the graded-disk structure of the original trial from
+continuum optimality, without any lattice rearrangement assertion.
+
+\subsection{Uniqueness of the admissible matching solution}
+Write $k^2=1+\nu$ and $b(a)=J_1(a)/J_0(a)$. For each
+$a\in(0,j_{0,1})$, let $U_a$ solve the annular equation with initial data
+$U_a(a)=1$, $U_a'(a)=-b(a)$. Let $R(a)$ be the first subsequent zero of
+$U_a'$ and $F(a)=U_a(R(a))$. This zero exists by oscillation of the
+nonconstant Bessel solution $U_a-\nu/k^2$. It is a nondegenerate minimum:
+if $U_a'=U_a''=0$, uniqueness would make $U_a$ the constant equilibrium;
+and the derivative starts negative. Thus $R$ and $F$ are continuously
+differentiable. The admissible matches are precisely the zeros of $F$.
+
+At a zero of $F$, the mechanical-energy identity on the annulus gives
+$b(a)^2>\nu-1$. Since $b$ is strictly increasing before $j_{0,1}$ and
+$b(0.6)<\sqrt{\nu-1}$, we have $a>0.6$. Monotonicity of $b$ follows, for
+example, from the Bessel product for $J_0$, or its Riccati equation
+$b'=1-b/r+b^2$ (a first zero of $b'$ would have $b''=b/r^2>0$).
+The inequality at $0.6$ follows directly from the alternating series.
+
+We also claim that
+\begin{equation}\label{p3-eq:width}
+ R-a\le\frac{\arccos(-1/\nu)}{\sqrt{1+\nu}}<1.84.
+\end{equation}
+Indeed, put $W(x)=U_a(R-x)$. Then $W(0)=W'(0)=0$ and
+\[
+ W''+k^2W=\nu+\frac{W'}{R-x},\qquad W'\ge0.
+\]
+For $x\le\pi/k$ within the annulus, Duhamel's formula gives
+$W(x)\ge\nu(1-\cos(kx))/k^2$. The latter function reaches one at the
+right-hand side of \eqref{p3-eq:width}; $W<1$ before the core is reached.
+This proves the claim.
+
+Differentiate $U_a$ with respect to $a$ at fixed $r$, writing
+$V=\partial_aU_a$. The initial data and the Riccati equation give
+\[
+ V''+r^{-1}V'+k^2V=0,\qquad V(a)=b(a),\qquad V'(a)=-b(a)^2.
+\]
+The Wronskian identity
+\[
+ \bigl[r(U_aV'-U_a'V)\bigr]'=-\nu rV
+\]
+has zero boundary terms at an admissible match, and hence
+\begin{equation}\label{p3-eq:meanV}
+ \int_a^R rV(r)\dd r=0.
+\end{equation}
+But $Y=\sqrt r\,V$ solves
+$Y''+(k^2+1/(4r^2))Y=0$. Consecutive zeros on $[a,R]$ are separated by
+at least $\pi/\sqrt{k^2+1/(4(0.6)^2)}>1.87$, by Sturm comparison.
+In view of \eqref{p3-eq:width}, $V$ has at most one zero on the annulus.
+Since $V(a)>0$, \eqref{p3-eq:meanV} forces $V(R)<0$. Consequently
+\[
+ F'(a)=V(R(a))<0\qquad\text{at every zero of }F.
+\]
+Every zero is a strictly downward crossing, so there is at most one.
+
+\subsection{Numerical enclosure and the occupied mass}\label{p3-sec:cert}
+We enclose the unique matching solution by
+\begin{equation}\label{p3-eq:enclosure}
+ 1.44848<a<1.44849,\qquad 2.899<R<2.901.
+\end{equation}
+For completeness, the interval calculation is specified below and
+reproducible code is included in Appendix~\ref{p3-app:cert}. It uses only
+power series and rational parameters, with outward-rounded arithmetic.
+
+Writing $U_a(x+h)=\sum_{n\ge0}c_nh^n$ about a positive center $x$, the
+annular equation gives the recurrence
+\begin{equation}\label{p3-eq:recurrence}
+ \begin{aligned}
+ x(n+1)(n+2)c_{n+2}={}&-(n+1)^2c_{n+1}\\
+ &-k^2(xc_n+c_{n-1})+\nu(x\delta_{n0}+\delta_{n1}),
+ \end{aligned}
+\end{equation}
+where $c_{-1}=0$. Start from $c_0=1$, $c_1=-b(a)$, enclosing the Bessel
+ratio by its alternating series. Use Taylor polynomials through degree
+55 with two steps of length $1/2$ and a final step of length at most
+$1/2$. At each center the enclosures of $|U_a|$ and $|U_a'|$ are less
+than 3. On the complex disk of radius one about $x\ge1.44848$, the
+first-order system for $(U_a,U_a')$ has maximum-row-sum norm less than
+5 and inhomogeneity of norm less than 2. Integration along radial
+segments gives the bound $5e^5<750$ for the solution on that disk.
+Cauchy's estimate therefore bounds $|c_n|$ by 750. At $|h|\le1/2$,
+the omitted tails in the value and derivative are smaller than
+$10^{-11}$ and $10^{-9}$, respectively. These conservative errors
+are added after every step.
+
+Put $a_-=1.44848$, $a_+=1.44849$, $I=[a_-,a_+]$,
+$R_-=2.899$, $R_+=2.901$. The following table gives outward-rounded
+intervals (the indicated bounds for a range of arguments hold uniformly).
+\[
+\begin{array}{c|c|c}
+ \text{quantity}&\text{lower bound}&\text{upper bound}\\ \hline
+ U_a'(R_-),\ a\in I &-0.001437&-0.000867\\
+ U_a'(R_+),\ a\in I & 0.000801& 0.001374\\
+ U_{a_-}(2.900)&3.481\cdot10^{-6}&3.487\cdot10^{-6}\\
+ |U_{a_-}'(r)|,\ R_-\le r\le R_+&0&0.001295\\
+ U_{a_+}(2.900)&-3.239\cdot10^{-6}&-3.234\cdot10^{-6}
+\end{array}
+\]
+To verify that the critical point bracketed by the first two rows is
+indeed the first one, differentiate the annular equation in $r$:
+$\sqrt r\,U_a'$ solves the equation with coefficient
+$k^2-3/(4r^2)\le k^2$. Two consecutive zeros must be separated by at
+least $\pi/k>2.15$, whereas $R_+-a_-<1.46$. Hence $R(a)\in(R_-,R_+)$
+throughout $I$. The third and fourth rows imply
+$F(a_-)>3.481\cdot10^{-6}-0.001295\cdot0.001>0$. The last row gives
+$F(a_+)\le U_{a_+}(2.900)<0$, since the first minimum is the minimum
+on the bracket. Continuity and the uniqueness argument now establish
+\eqref{p3-eq:enclosure}.
+
+The weight mass is determined without quadrature. Integrating
+$(rU')'+k^2rU=\nu r$ over the annulus and using the matching conditions gives
+\begin{equation}\label{p3-eq:mass}
+ m(\nu)=\pi a^2+2\pi\int_a^R rU(r)\dd r
+ =\pi\left(a^2+\frac{\nu(R^2-a^2)-2ab(a)}{1+\nu}\right),
+\end{equation}
+provided the minimizer is in the unsaturated case; the saturated case
+was already settled. Substitution of the intervals in
+\eqref{p3-eq:enclosure} gives the conservative enclosure
+\[
+ 12.68502<m(\nu)<12.70461.
+\]
+For orientation, the floating-point matching solution is
+$a\simeq1.44848518$, $R\simeq2.90002875$, with
+$m(\nu)\simeq12.69508844$; these approximations are not needed.
+In either case, $m(\nu)>12.685$. Thus \eqref{p3-eq:link} yields
+\[
+ \sum_zp_z>\frac{12.685}{g_*}>1261.025,
+\]
+which proves Theorem~\ref{p3-thm:interior}. The occupied mass required by
+the conjecture for an interior field is only
+$4\pi/((10027/10000)g)=1250.295947\ldots$.
+The rigorous lower bound retains a relative margin of approximately
+$0.86\%$ after interpolation. A sampled graded-disk trial had occupied
+mass approximately $1266.24$ in a floating-point calculation.
+
+\appendix
+\section{Reproducible interval certificate}\label{p3-app:cert}
+The following Python code uses the outward-rounded interval arithmetic
+of \texttt{mpmath.iv}. It implements \eqref{p3-eq:recurrence}, with degree
+55, and the error bounds proved in Section~\ref{p3-sec:cert}. For the
+Bessel series, 25 terms suffice: the first omitted term of $J_0$ is
+less than $5\cdot10^{-58}$ for the arguments used, and that of $J_1$
+is smaller still. The added interval $[-10^{-55},10^{-55}]$ bounds
+both alternating remainders. The assertions check the numerical
+inequalities used in the proof. The interval mass calculation uses
+\eqref{p3-eq:mass}, not quadrature.
+
+\small
+\begin{verbatim}
+from mpmath import iv
+iv.dps = 40
+I = iv.mpf
+v = I(9)/799
+g = I(7200)/718301
+gs = (g+v)/(1-g/6)-v
+nu = v/gs
+k2 = 1+nu
+err = I(['-1e-11','1e-11'])
+derr = I(['-1e-9','1e-9'])
+
+def b(a):
+    z = a*a/4
+    def j(n):
+        s, term = I(0), (a/2)**n
+        for i in range(25):
+            s += term
+            term *= -z/((i+1)*(i+n+1))
+        return s+I(['-1e-55','1e-55'])
+    return j(1)/j(0)
+
+def step(x,u,d,h):
+    assert abs(u) < 3 and abs(d) < 3
+    assert abs(h) <= I('0.5')
+    c = [u,d]
+    for n in range(54):
+        prev = c[n-1] if n else 0
+        source = x if n == 0 else 1 if n == 1 else 0
+        c.append((-(n+1)**2*c[n+1]-k2*(x*c[n]+prev)
+                  +nu*source)/(x*(n+1)*(n+2)))
+    p, q = c[-1], 55*c[-1]
+    for n in range(54,-1,-1):
+        p = p*h+c[n]
+        if n:
+            q = q*h+n*c[n]
+    return p+err, q+derr
+
+def evaluate(a,R):
+    x,u,d = a,I(1),-b(a)
+    for i in range(2):
+        u,d = step(x,u,d,I('0.5'))
+        x += I('0.5')
+    return step(x,u,d,R-x)
+
+def enclosed(x,lo,hi):
+    assert x > I(lo) and x < I(hi)
+
+a0,a1 = I('1.44848'),I('1.44849')
+a = I(['1.44848','1.44849'])
+r0,r1,rc = I('2.899'),I('2.901'),I('2.900')
+r = I(['2.899','2.901'])
+enclosed(evaluate(a,r0)[1],'-0.001437','-0.000867')
+enclosed(evaluate(a,r1)[1],'0.000801','0.001374')
+enclosed(evaluate(a0,rc)[0],'3.481e-6','3.487e-6')
+assert abs(evaluate(a0,r)[1]) < I('0.001295')
+enclosed(evaluate(a1,rc)[0],'-3.239e-6','-3.234e-6')
+M = iv.pi*(a*a+(nu*(r*r-a*a)-2*a*b(a))/k2)
+enclosed(M,'12.68502','12.70461')
+assert I('12.685')/gs > I('1261.025')
+print(M)
+\end{verbatim}
+\normalsize
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Proved with an interval enclosure for the radial match.
+\par\textbf{Scope.} Real cell
+weights, killed lattice edges, finite nonempty support, and an inclusive
+cutoff. The proof of Theorem~\ref{p3-thm:interior} uses zero extension and
+applies to finite killed lattice fields independently of the host size.
+\par\textbf{Inputs.} The original joint return supplies the bilinear transfer, radial minimization and interval program. The \href{2026-11-24-cell-fractions-and-neumann-cuts.tex}{cell-fraction transfer} already gave the one- and two-mode interior costs.
+\par\textbf{Limit.} Reflection
+alone uses twice or four times the mass, leaving insufficient cost for
+short free-side contacts. The free-host proof uses a boundary Schur
+complement for those configurations.
+\par\textbf{Files.} This TeX source and its adjacent
+\texttt{check\_matching.py}, moved with its contents unchanged.
+\par\textbf{Computation.} The shooting values
+reported for orientation are floating-point approximations. The mass
+lower bound uses the interval assertions in the appendix.
+\par\textbf{Checks.} The interval
+certificate was replayed at intake and again during the free-host
+proof, which independently reviewed the continuum arguments.\par\endgroup
+
+\par\clearpage\endgroup
+\end{document}

@@ -1,0 +1,491 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\diag}{\operatorname{diag}}
+
+\title{A recurrent graph from spectral multiplication}
+\author{}
+\date{10 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multiplication by finitely many smooth coordinate functions defines a symmetric
+Markov chain on any chosen Laplace eigenbasis of a closed connected manifold.
+An isometric embedding makes its first two energy moments explicit. On a
+surface the chain is irreducible and recurrent, and every bounded harmonic
+sequence is constant. Exact commutator identities also give quantitative
+conductance bounds for arbitrary finite sets of eigenstates. We prove these
+statements and identify the term that prevents applying this rigidity directly
+to quantum unique ergodicity. None of the graph results requires negative
+curvature. The commutator identities are part of an established framework;
+no claim of novelty is made for the formulation or its consequences.
+\end{abstract}
+
+\section{Spectral multiplication and the construction}
+
+Let $(M,g)$ be a closed connected Riemannian manifold of dimension $d\geq1$.
+Use the nonnegative Laplace--Beltrami operator and fix an arbitrary orthonormal
+eigenbasis:
+\[
+ \Delta\phi_j=\lambda_j\phi_j,
+ \qquad 0=\lambda_0\leq\lambda_1\leq\cdots\longrightarrow\infty.
+\]
+The eigenfunctions may be complex-valued. Inner products are linear in the
+first entry and use normalized Riemannian measure
+$dA=\operatorname{vol}_g(M)^{-1}d\operatorname{vol}_g$.
+For a bounded function $a$, write $M_a$ for multiplication by $a$.
+Its matrix is
+\[
+ (M_a)_{jk}=\langle a\phi_k,\phi_j\rangle.
+\]
+These are trilinear spectral coefficients when $a$ is an eigenfunction.
+Multiplication gives the exact identities
+\begin{equation}\label{eq:associativity}
+ \sum_k(M_a)_{jk}(M_b)_{k\ell}=(M_{ab})_{j\ell},
+ \qquad M_aM_b=M_bM_a.
+\end{equation}
+For fixed $j,\ell$, the displayed sum converges absolutely by Cauchy--Schwarz.
+The construction below uses positive quadratic expressions in these matrix
+entries, together with the differential identity
+\begin{equation}\label{eq:locality}
+ [[\Delta,M_f],M_g]=-2M_{\langle df,dg\rangle}.
+\end{equation}
+Identities of this kind underlie the commutator trace methods of
+Levitin--Parnovski and Harrell--Stubbe
+\cite{LevitinParnovski2002,HarrellStubbe2011}.
+
+\begin{lemma}\label{lem:coordinates}
+There are finitely many real-valued functions $f_\alpha\in C^\infty(M)$
+which separate points and satisfy
+\begin{equation}\label{eq:coordinates}
+ \sum_\alpha f_\alpha^2=1,
+ \qquad
+ \sum_\alpha df_\alpha\otimes df_\alpha=g.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a smooth isometric embedding
+$F=(F^1,\ldots,F^N):M\hookrightarrow\mathbb R^N$, whose existence follows
+from Nash's theorem \cite{Nash1956}. Include the constant function $f_0=1/2$.
+For each $a=1,\ldots,N$, include the four functions
+\[
+ \frac{\cos(\sqrt N\,F^a)}{\sqrt{2N}},\quad
+ \frac{\sin(\sqrt N\,F^a)}{\sqrt{2N}},\quad
+ \frac{\cos(\sqrt{2N}\,F^a)}{2\sqrt N},\quad
+ \frac{\sin(\sqrt{2N}\,F^a)}{2\sqrt N}.
+\]
+Their squared values sum to $3/(4N)$ for each $a$, while their squared
+differentials sum to $dF^a\otimes dF^a$. Adding $f_0$ proves
+\eqref{eq:coordinates}.
+
+If the values of all these functions agree at two points, then for each $a$
+both $\sqrt N\,(F^a(x)-F^a(y))$ and
+$\sqrt{2N}\,(F^a(x)-F^a(y))$ belong to $2\pi\mathbb Z$.
+The irrational ratio $\sqrt2$ forces $F^a(x)=F^a(y)$. Since $F$ is an
+embedding, $x=y$. Thus the functions separate points.
+\end{proof}
+
+Fix such a family and define
+\begin{equation}\label{eq:kernel}
+ W_{jk}=\sum_\alpha
+ \bigl|\langle f_\alpha\phi_j,\phi_k\rangle\bigr|^2.
+\end{equation}
+Reality of $f_\alpha$ and Parseval give
+\begin{equation}\label{eq:markov}
+ W_{jk}=W_{kj}\geq0,
+ \qquad
+ \sum_kW_{jk}
+ =\sum_\alpha\|f_\alpha\phi_j\|_2^2=1.
+\end{equation}
+Thus $W$ is a symmetric Markov kernel. Its vertices are individual basis
+vectors, not just distinct eigenvalues. The constant coordinate also gives
+$W_{jj}\geq1/4$, although this extra holding probability will not be needed.
+
+\section{Exact energy moments and bounded frequency moments}
+
+Let $f=(f_\alpha):M\to\mathbb R^A$ be the isometric embedding constructed
+above, and put
+\[
+ C_f=\bigl\||\Delta f|^2\bigr\|_{L^\infty(M)}.
+\]
+Here $\Delta f$ denotes the vector of componentwise Laplacians; no convention
+about normalized mean curvature is needed.
+
+\begin{proposition}\label{prop:energy-moments}
+For every $j$,
+\begin{align}
+ \sum_k(\lambda_k-\lambda_j)W_{jk}&=d,
+ \label{eq:first-moment}\\
+ \sum_k(\lambda_k-\lambda_j)^2W_{jk}
+ &=4\lambda_j+\int_M|\Delta f|^2|\phi_j|^2\,dA.
+ \label{eq:second-moment}
+\end{align}
+In particular, the second moment is at most $4\lambda_j+C_f$.
+\end{proposition}
+
+\begin{proof}
+For a real smooth multiplier $u$, integration by parts and the eigenfunction
+equation imply
+\begin{align*}
+ \sum_k(\lambda_k-\lambda_j)
+ |\langle u\phi_j,\phi_k\rangle|^2
+ &=\langle(\Delta-\lambda_j)(u\phi_j),u\phi_j\rangle\\
+ &=\int_M|du|^2|\phi_j|^2\,dA.
+\end{align*}
+Summing over the coordinates gives \eqref{eq:first-moment}, since
+$\sum_\alpha|df_\alpha|^2=d$.
+
+Parseval also gives
+\[
+ \sum_k(\lambda_k-\lambda_j)^2W_{jk}
+ =\sum_\alpha\|[\Delta,f_\alpha]\phi_j\|_2^2.
+\]
+For the nonnegative Laplacian,
+\[
+ [\Delta,f_\alpha]\phi_j
+ =(\Delta f_\alpha)\phi_j
+       -2\langle df_\alpha,d\phi_j\rangle.
+\]
+The vector $\Delta f$ is normal to the image of an isometric immersion.
+Consequently,
+\[
+ \sum_\alpha(\Delta f_\alpha)\nabla f_\alpha=0.
+\]
+The mixed terms in the sum of squares therefore vanish. The metric identity
+in \eqref{eq:coordinates} gives, pointwise,
+\[
+ \sum_\alpha|[\Delta,f_\alpha]\phi_j|^2
+ =|\Delta f|^2|\phi_j|^2+4|d\phi_j|^2.
+\]
+Integration proves \eqref{eq:second-moment}. All spectral sums used here
+converge: $f_\alpha\phi_j$ is smooth, and the first absolute moment is also
+bounded by Cauchy--Schwarz using the second moment and \eqref{eq:markov}.
+\end{proof}
+
+Set
+\[
+ S=\sqrt{1+\Delta},\qquad s_j=\sqrt{1+\lambda_j}\geq1.
+\]
+The shift by $1$ avoids a singularity at the constant eigenfunction.
+
+\begin{lemma}\label{lem:frequency-moments}
+For every integer $m\geq1$, there is a constant $C_m$ such that
+\begin{equation}\label{eq:frequency-moments}
+ \sup_j\sum_k|s_k-s_j|^{2m}W_{jk}\leq C_m.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The matrix coefficients of an iterated commutator satisfy
+\[
+ \left\langle (\ad_S)^m(M_{f_\alpha})\phi_j,\phi_k\right\rangle
+ =(s_k-s_j)^m\langle f_\alpha\phi_j,\phi_k\rangle.
+\]
+The operator $S$ is classical pseudodifferential of order one. Each
+$(\ad_S)^m(M_{f_\alpha})$ is of order zero and is therefore bounded on
+$L^2(M)$. Parseval gives
+\[
+ \sum_k|s_k-s_j|^{2m}W_{jk}
+ =\sum_\alpha
+   \| (\ad_S)^m(M_{f_\alpha})\phi_j\|_2^2
+ \leq\sum_\alpha\| (\ad_S)^m(M_{f_\alpha})\|_{L^2\to L^2}^2.
+\]
+This proves the claim. Constants may depend on $m$, the metric, and the
+chosen coordinate family; no uniformity as $m\to\infty$ is asserted.
+\end{proof}
+
+\begin{corollary}[Frequency drift and variance]\label{cor:drift}
+As \(s_j\to\infty\),
+\[
+ \sum_k(s_k-s_j)^2W_{jk}=1+O(s_j^{-1}),\qquad
+ \sum_k(s_k-s_j)W_{jk}
+   =\frac{d-1}{2s_j}+O(s_j^{-2}).
+\]
+The constants are uniform in the eigenstate index.
+\end{corollary}
+\begin{proof}
+Write \(s=s_j\), \(\delta_k=s_k-s_j\), and let expectation mean
+summation with weights \(W_{jk}\). Since
+\(\lambda_k-\lambda_j=2s\delta_k+\delta_k^2\), the exact second
+energy moment gives
+\[
+ 4s^2\mathbb E(\delta^2)+4s\mathbb E(\delta^3)
+   +\mathbb E(\delta^4)=4s^2+O(1).
+\]
+The frequency-moment bounds make the last two terms \(O(s)\) and
+\(O(1)\), respectively, proving the variance assertion. The exact
+first energy moment is
+\(2s\mathbb E(\delta)+\mathbb E(\delta^2)=d\), which proves the drift.
+\end{proof}
+
+These moments have the form of a radial diffusion in dimension \(d\).
+This is a useful interpretation, not a proved diffusion limit. The
+recurrence argument below uses only the moment bound and Weyl's law.
+
+\section{Irreducibility and recurrence on a surface}
+
+\begin{proposition}\label{prop:irreducibility}
+The Markov chain \eqref{eq:kernel} is irreducible.
+\end{proposition}
+
+\begin{proof}
+Suppose $J$ is a nonempty component, and let $\Pi_J$ be the orthogonal
+projection onto the closed span of $\{\phi_j:j\in J\}$. There are no matrix
+entries of any $M_{f_\alpha}$ between this subspace and its orthogonal
+complement, so $\Pi_J$ commutes with every $M_{f_\alpha}$. The real functions
+$f_\alpha$ separate points. By Stone--Weierstrass, $\Pi_J$ therefore commutes
+with multiplication by every continuous function.
+Now use the constant eigenfunction.
+Since $M$ is connected, $\ker\Delta=\mathbb C1$, so $\Pi_J1$ is either $0$
+or $1$. Commutation with all continuous multipliers gives
+$\Pi_Ja=a\Pi_J1$ for every $a\in C(M)$. Their density in $L^2(M)$
+forces $\Pi_J=0$ or $I$. Since $J$ is nonempty, $\Pi_J=I$.
+This argument is unchanged by eigenvalue multiplicities.
+\end{proof}
+
+For a finitely supported real sequence $b$, define the Dirichlet form
+\begin{equation}\label{eq:dirichlet}
+ \E(b)=\frac12\sum_{j,k}W_{jk}(b_j-b_k)^2.
+\end{equation}
+
+\begin{theorem}\label{thm:recurrence}
+If $\dim M=2$, the chain $W$ is recurrent.
+\end{theorem}
+
+\begin{proof}
+For $R>1$, let
+\[
+ b_R(j)=\max\left\{0,1-\frac{\log s_j}{\log R}\right\}.
+\]
+It has finite support, $b_R(0)=1$, and $b_R(j)\to1$ for each fixed $j$.
+If $s_j<s_k$, then
+\[
+ |b_R(j)-b_R(k)|
+ \leq\frac{\log(s_k/s_j)}{\log R}
+ \leq\frac{s_k-s_j}{s_j\log R}.
+\]
+A nonzero difference requires $s_j<R$. By symmetry, each unordered pair
+with different frequencies contributes once to \eqref{eq:dirichlet}; pairs
+with equal frequencies contribute zero. Hence Lemma
+\ref{lem:frequency-moments}, with $m=1$, gives
+\begin{align*}
+ \E(b_R)
+ &=\sum_{s_j<s_k}W_{jk}(b_R(j)-b_R(k))^2\\
+ &\leq\frac1{(\log R)^2}
+       \sum_{s_j<R}s_j^{-2}\sum_k(s_k-s_j)^2W_{jk}\\
+ &\leq\frac{C_1}{(\log R)^2}\sum_{s_j<R}s_j^{-2}.
+\end{align*}
+The two-dimensional Weyl bound $\#\{j:s_j\leq t\}=O(t^2)$, followed by
+partial summation, yields
+\[
+ \sum_{s_j<R}s_j^{-2}=O(1+\log R).
+\]
+Therefore
+\begin{equation}\label{eq:cutoff-energy}
+ \E(b_R)=O((\log R)^{-1})\longrightarrow0.
+\end{equation}
+
+For completeness, the capacity criterion used here has a direct Markov-chain
+interpretation. For a finite set $J$ containing $0$, the minimum of $\E(b)$
+over sequences supported in $J$ with $b(0)=1$ equals the probability of
+exiting $J$ before the first positive return to $0$. The minimizer is the
+probability of hitting $0$ before exiting $J$: it is harmonic on
+$J\setminus\{0\}$, and its energy is $1-(Wb)(0)$. The minimizing property
+follows by expanding the Dirichlet form and using that harmonicity.
+Along an exhaustion of the state space, these exit probabilities decrease
+to the probability of never returning to $0$. Equation
+\eqref{eq:cutoff-energy} makes that probability zero. Irreducibility then
+gives recurrence of every state.
+\end{proof}
+
+\begin{theorem}[Bounded harmonic rigidity]\label{thm:liouville}
+On a closed connected surface,
+\[
+ Wb=b,\qquad b\in\ell^\infty
+ \quad\Longrightarrow\quad b\text{ is constant}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $(Z_n)$ be the chain started at $j$, and let $\tau_k$ be its first
+hitting time of $k$. Irreducibility and recurrence give
+$\tau_k<\infty$ almost surely. If $Wb=b$ and $b$ is bounded, then
+$b(Z_{n\wedge\tau_k})$ is a bounded martingale. Optional stopping at
+the bounded time $n\wedge\tau_k$, followed by bounded convergence,
+gives $b_j=\mathbb E_j b(Z_{n\wedge\tau_k})\to b_k$.
+Thus $b_j=b_k$ for every pair of states, for real or complex $b$.
+\end{proof}
+
+\section{Conductance bounds from differential locality}
+
+For a finite nonempty set $J$ of eigenstate indices, define its boundary
+conductance by
+\[
+ B(J)=\sum_{\substack{j\in J\\k\notin J}}W_{jk}.
+\]
+
+\begin{proposition}\label{prop:conductance}
+Every finite $J$ satisfies the exact flux identity
+\begin{equation}\label{eq:flux}
+ d|J|=\sum_{\substack{j\in J\\k\notin J}}
+                    (\lambda_k-\lambda_j)W_{jk}.
+\end{equation}
+If $\lambda_j\leq\Lambda$ for $j\in J$, then
+\begin{equation}\label{eq:conductance-basic}
+ B(J)\geq\frac{d^2}{4\Lambda+C_f}|J|.
+\end{equation}
+If $s_j\leq R$ for $j\in J$, then for every $\varepsilon>0$ there exists
+$c_\varepsilon>0$, independent of $R$ and $J$, such that
+\begin{equation}\label{eq:conductance-improved}
+ B(J)\geq c_\varepsilon |J|R^{-1-\varepsilon}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Sum \eqref{eq:first-moment} over $j\in J$. Internal edges cancel because
+$W_{jk}=W_{kj}$, proving \eqref{eq:flux}. Its sums are absolutely convergent
+by Proposition \ref{prop:energy-moments}. Cauchy--Schwarz then gives
+\[
+ d^2|J|^2
+ \leq B(J)
+       \sum_{\substack{j\in J\\k\notin J}}
+                      (\lambda_k-\lambda_j)^2W_{jk}
+ \leq B(J)(4\Lambda+C_f)|J|,
+\]
+which proves \eqref{eq:conductance-basic}.
+
+For the improvement, fix $p>1$. If $s_j\leq R$, then
+\[
+ |\lambda_k-\lambda_j|
+ =|s_k-s_j|(s_k+s_j)
+ \leq |s_k-s_j|(2R+|s_k-s_j|).
+\]
+Lemma \ref{lem:frequency-moments}, the row normalization, and H\"older's
+inequality control every fixed real moment of $|s_k-s_j|$. Thus
+\[
+ \sum_k|\lambda_k-\lambda_j|^pW_{jk}\leq C_pR^p.
+\]
+Applying H\"older to the boundary flux gives
+\[
+ d|J|\leq B(J)^{1-1/p}(C_pR^p|J|)^{1/p},
+\]
+and hence
+\[
+ B(J)\geq\left(\frac{d^p}{C_p}\right)^{1/(p-1)}
+               |J|R^{-p/(p-1)}.
+\]
+Choose $p$ so that $1/(p-1)\leq\varepsilon$ to obtain
+\eqref{eq:conductance-improved}.
+\end{proof}
+
+For the spectral projection $\Pi_J$ onto the selected basis vectors,
+\[
+ \sum_\alpha\|[M_{f_\alpha},\Pi_J]\|_{\HS}^2=2B(J).
+\]
+Thus the conductance estimates are also quantitative restrictions on how
+nearly a finite spectral subspace can reduce the coordinate multipliers.
+No uniform constants as $\varepsilon\downarrow0$ are asserted.
+
+\section{The exact obstruction to applying graph rigidity to QUE}
+
+Let $\mathcal D$ be the algebra of operators diagonal in the chosen
+eigenbasis. Its diagonal conditional expectation is
+\[
+ E(B)\phi_j=\langle B\phi_j,\phi_j\rangle\phi_j,
+ \qquad B\in\mathcal B(L^2(M)).
+\]
+Define the unital completely positive map
+\[
+ \Phi(B)=\sum_\alpha M_{f_\alpha}BM_{f_\alpha}.
+\]
+For every multiplication operator $A=M_a$,
+\begin{equation}\label{eq:fix-multiplier}
+ \Phi(A)=A.
+\end{equation}
+If $D\in\mathcal D$ has diagonal $d=(d_j)$, then
+\[
+ \diag(E\Phi(D))=Wd.
+\]
+In particular, for $D=E(M_a)$ and
+$d_j=\langle a\phi_j,\phi_j\rangle$, equation
+\eqref{eq:fix-multiplier} gives the exact identity
+\begin{equation}\label{eq:source}
+ \boxed{\quad
+ (I-W)d=\diag\bigl(E\Phi(I-E)(M_a)\bigr).
+ \quad}
+\end{equation}
+The right-hand side contains the off-diagonal matrix entries of the
+multiplier. It need not vanish. Thus the diagonal sequence associated with
+$M_a$ is not automatically $W$-harmonic, and Theorem \ref{thm:liouville}
+does not establish QUE.
+
+Equation \eqref{eq:source} identifies a definite missing estimate in a
+proposed amplification argument: one would need quantitative control of this
+source, together with a justified mechanism for turning that control into
+pointwise decay of individual diagonal discrepancies. Recurrence alone does
+not say that every bounded approximately harmonic sequence tends to a
+constant. The conductance estimates above do not, by themselves, supply the
+additional estimates required for such an inference.
+
+\begin{remark}[Multiplicity and scope]
+The kernel $W$ and the expectation $E$ depend on the chosen eigenbasis,
+including the basis selected inside repeated eigenspaces. Every theorem
+above holds for each such choice. When eigenvalues have multiplicity,
+$E$ is not the expectation obtained by averaging the wave group: time
+averaging retains entire eigenspace blocks, whereas $E$ retains only the
+chosen diagonal entries. No simple-spectrum assumption has been used.
+
+The construction, moment identities, and conductance estimates apply to any
+closed connected Riemannian manifold. The recurrence proof uses dimension
+two through the Weyl bound and the logarithmic cutoff. None of these graph
+results uses hyperbolicity or ergodicity of the geodesic flow. A successful
+application to hyperbolic-surface QUE must introduce additional information
+at the unresolved step \eqref{eq:source}.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{HarrellStubbe2011}
+E.~M. Harrell II and J. Stubbe,
+\emph{Trace identities for commutators, with applications to the distribution
+of eigenvalues},
+Transactions of the American Mathematical Society \textbf{363} (2011),
+6385--6405.
+\href{https://doi.org/10.1090/S0002-9947-2011-05252-9}
+{doi:10.1090/S0002-9947-2011-05252-9}.
+\href{https://arxiv.org/abs/0903.0563}{arXiv:0903.0563}.
+
+\bibitem{LevitinParnovski2002}
+M. Levitin and L. Parnovski,
+\emph{Commutators, spectral trace identities, and universal estimates for
+eigenvalues},
+Journal of Functional Analysis \textbf{192} (2002), 425--445.
+\href{https://doi.org/10.1006/jfan.2001.3913}
+{doi:10.1006/jfan.2001.3913}.
+
+\bibitem{Nash1956}
+J. Nash,
+\emph{The imbedding problem for Riemannian manifolds},
+Annals of Mathematics (2) \textbf{63} (1956), 20--63.
+\href{https://doi.org/10.2307/1969989}{doi:10.2307/1969989}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Computational Models: Benchmarks and Failure Modes},
+  pdfauthor={},
+  pdfsubject={Audit of finite computational diagnostics for the minimal filling conjecture},
+  pdfkeywords={minimal filling, finite model, visual inversion, wall system, modulus, numerical audit}
+}
+
+\title{Computational Models:\\
+Benchmarks and Failure Modes}
+\author{}
+\date{July 30, 2026}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We examine the finite visual, wall and weighted-complex modulus
+models.  Two rescaling examples explain why absolute stopping
+thresholds gave false convergence.  We give the corrected relative
+tests and separate the resulting graph estimates from the continuous
+problem.
+\end{abstract}
+
+\section{Scope and verification record}
+
+The three programs are
+\href{run:computations/finite_models/visual_inversion.py}{\texttt{visual\_inversion.py}},
+\href{run:computations/finite_models/wall_criterion.py}{\texttt{wall\_criterion.py}} and
+\href{run:computations/modulus/modulus_cli.py}{\texttt{modulus\_cli.py}}.
+The computation folder also contains two input examples, a JSON
+Schema for the modulus input, and unit tests.  All programs use only the
+Python standard library.
+
+The \href{run:computations/README.md}{computation guide} gives the commands for the eleven finite-model
+tests, twenty modulus tests and square-fan self-test.
+
+Passing these tests has a precise but limited meaning.  It verifies the
+implemented examples and parser cases exercised by the suite.  It does not
+give continuum error estimates, search all intrinsic paths in a triangle,
+verify that an input complex is a surface, prove antipodality or boundary
+distance domination, realize a wall record geometrically, or produce a
+boundary-fixed smoothing theorem.
+
+\section{Verified finite benchmark behavior}
+
+\subsection{Visual Fourier and inversion diagnostics}
+
+For sampled circle data, the visual program computes
+\[
+ W_{r,N}
+ =\sum_n n r^{2|n|}\lvert\widehat q_N(n)\rvert^2
+\]
+and reconstructs the Poisson-smoothed polygon as a normalization
+cross-check.  It also searches a bounded subsample for triples whose cyclic
+image order disagrees with their cyclic parameter order.
+
+The smooth normalizations are correct.  For
+\(q(\alpha)=e^{i\alpha}\), the code gives \(W_{r,N}=r^2\) and finds no
+sampled inversion.  For \(q(\alpha)=e^{3i\alpha}\), it gives
+\(W_{r,N}=3r^6\) and finds a sampled inversion.  At \(N=2048\) and
+\(r=0.999\), the interval-exchange example gives
+\[
+ W_{r,N}=1.3986231011455996>1,
+\]
+while the noninjective nine-block example gives
+\[
+ W_{r,N}=1.235897127451483>1.
+\]
+The interval exchange has a sampled small-gap inversion; the nine-block map
+has no comparably local sampled inversion with three distinct images.  These
+results are consistent with the exact formulas in the mathematical notes.
+They do not prove the exact Abel limits, provide an aliasing bound for the
+discontinuous maps, or show that either map is realizable as a Riemannian
+visual fan.
+
+The ``polygonal cross-check'' uses the same discrete Fourier data and a
+different area calculation.  It is a useful implementation check, but it is
+not independent evidence for the continuum Fourier coefficients.
+
+There is one minor reporting defect.  When the sample count is not divisible
+by the inversion-search count, the field
+\texttt{searched\_grid\_spacing\_radians} reports the average spacing
+\(2\pi/m\), although the selected grid gaps have two different sizes.  For
+\(N=2048\) and \(m=96\), they are \(21\) or \(22\) fine-grid steps.  The
+reported witness indices and the measured minimum gap remain finite-grid
+data, but the singular word ``spacing'' should not be read as an exact
+uniform mesh size.
+
+\subsection{Wall arithmetic}
+
+For a supplied summary with \(n\) walls, \(m\) pair crossings, and a proposed
+loop of wall length \(2k\), the wall program correctly evaluates
+\[
+ D=\binom n2-m,
+ \qquad
+ k(k-1)<D.
+\]
+The example file checks the three arithmetic outcomes:
+\[
+\begin{array}{c|c|c|c}
+(n,m,k)&D&k(k-1)&\text{comparison}\\ \hline
+(6,10,2)&5&2&\text{strict}\\
+(4,4,2)&2&2&\text{equality}\\
+(4,4,3)&2&6&\text{fails}.
+\end{array}
+\]
+This is exact integer arithmetic.  The records are nevertheless synthetic
+summaries, not enumerated wall systems.  The program does not verify even
+cellularity, orientability, genus, the number of boundary components,
+boundary distances, the existence or topology of the proposed loop, or
+smoothability.  It therefore checks the displayed cut-and-cap inequality
+only; it supplies none of the missing combinatorial existence theorem.
+
+\subsection{The unit-scale square fan}
+
+The square-fan modulus fixture consists of four equilateral triangles with
+unit baseline edges, boundary densities fixed at \(1\), and one free center
+density \(c\).  A path from one boundary vertex through the center to its
+opposite vertex has finite length \(1+c\).  The target length \(2\) therefore
+forces \(c\geq1\).  Minimization selects \(c=1\), and the four equilateral
+triangles have total lumped conformal area
+\[
+ \sqrt3.
+\]
+The program reproduces \(c=1\), area \(\sqrt3\), two generated path
+constraints, nonnegative final slacks, and a primal-dual residual at roundoff level.
+This is a transparent analytic benchmark for the unit-scale implementation.
+It is not evidence that the general stopping rules are reliable at arbitrary
+scales, nor is the graph-path, mass-lumped objective a continuous modulus.
+
+\section{Two counterexamples to the original stopping rules}
+
+\subsection{False convergence after uniform geometric rescaling}
+
+Let \(\varepsilon=10^{-12}\).  Starting from the square-fan JSON fixture,
+multiply every baseline edge length and every commodity minimum length by
+\(\varepsilon\), while leaving the density values unchanged.  Triangle
+weights and the objective scale by \(\varepsilon^2\), but the minimizing
+density is unchanged: the center route has length
+\(\varepsilon(1+c)\), so the target \(2\varepsilon\) still forces \(c\geq1\).
+The correct center density is therefore \(1\), and the normalized surrogate
+remains \(\sqrt3/4\).
+
+With default tolerances, the original program returned
+\begin{verbatim}
+status                         = converged
+center density                 = 0.0
+commodity slacks               = -1e-12, -1e-12
+generated path constraints     = 0
+valid_constrained_optimum      = true
+unit_path_modulus_surrogate    = 0.2886751345948128
+\end{verbatim}
+The absolute threshold \(10^{-9}\) suppressed a deficit equal to half
+of the required distance.  The final distances were recomputed, but
+the validity flag depended only on the earlier stopping decision.
+
+\subsection{Scale failure in the quadratic master problem}
+
+The original master stopping rule had an independent defect.  Again let
+\(\varepsilon=10^{-12}\), and consider
+\[
+ \min_{x,y}\frac{\varepsilon^2}{2}(x^2+y^2)
+ \quad\text{subject to}\quad
+ \varepsilon x\geq\varepsilon,
+ \qquad
+ \varepsilon(x+y)\geq2\varepsilon.
+\]
+The feasible constraints are simply \(x\geq1\) and \(x+y\geq2\).  Direct
+minimization gives the unique optimum \((x,y)=(1,1)\), with objective
+\(\varepsilon^2\).
+
+After one sweep the original solver reported convergence at
+\[
+ (x,y)=(1.5,0.5).
+\]
+The primal and dual values there are \(1.25\times10^{-24}\) and
+\(7.5\times10^{-25}\).  The old tests divided by scales bounded below
+by \(1\), so both a gap of \(5\times10^{-25}\) and a projected
+gradient of \(5\times10^{-13}\) passed.  In units of the primal
+objective the gap is \(40\%\).
+
+\section{Relative tests and regression checks}
+
+For each commodity with target \(L>0\) and shortest distance \(d\),
+the separation test uses \((L-d)_+/L\).  The solver repeats the search
+on the returned densities.  A deficit above tolerance for any commodity
+precludes convergence and suppresses the normalized modulus estimate.
+
+Write the master problem and its dual, omitting the same fixed trace
+area from both objectives, as
+\[
+ P=\tfrac12 x^T Hx,\quad Ax\ge b,\qquad
+ D=b^T\lambda-\tfrac12 v^T H^{-1}v,\quad
+ v=A^T\lambda,\quad \lambda\ge0.
+\]
+Here \(H\) is positive diagonal.  After each coordinate sweep the
+solver recomputes \(v\) and \(x=H^{-1}v\).  Put
+\[
+ r_i=b_i-(Ax)_i,\qquad
+ s_i=\max\bigl\{|b_i|,\textstyle\sum_j|A_{ij}x_j|\bigr\},\qquad
+ M=\max\{P,|D|\}.
+\]
+For each row the feasibility test uses \((r_i)_+/s_i\).  The projected
+gradient test uses the same quantity when \(\lambda_i=0\) and
+\(|r_i|/s_i\) otherwise.  The remaining tests use
+\[
+ \max_j\frac{|H_{jj}x_j-v_j|}{\max\{|H_{jj}x_j|,|v_j|\}},
+ \qquad
+ \frac{\max_i|\lambda_i r_i|}{M},
+ \qquad \frac{|P-D|}{M}.
+\]
+A zero numerator over a zero scale contributes zero.  Each ratio must
+be at most the master tolerance.  Including the trace constant in \(M\)
+could hide a large relative error in the free problem.
+
+In the two-variable example the first sweep now fails both the
+projected gradient test (ratio \(1/3\)) and the relative gap test
+(ratio \(2/5\)).  At the default master tolerance \(10^{-11}\) the
+coordinates converge to within \(10^{-10}\) of \(1\).  For the rescaled
+square fan the solver generates two constraints and returns \(c=1\)
+and \(\sqrt3/4\) for the normalized area, up to rounding.  The tests
+cover both trace modes at scales
+\(10^{-120},10^{-12},1,10^{12},10^{120}\).
+
+These are floating-point stopping tests.  A negative slack within the
+relative path tolerance (by default \(10^{-9}\)) remains visible.
+The program withholds the duality gap for any observed primal violation
+or negative signed residual.  A separate parser test excludes the Boolean
+value \texttt{true} for \texttt{schema\_version}, which previously
+passed a numerical equality test against \(1\).
+
+\section{What the computations do not establish}
+
+The visual runs support normalization and falsification examples only.  The
+exact Abel identities and limiting constants require the analytic
+calculations in the mathematical notes.  The wall program supports only the
+integer comparison \(k(k-1)<D\); it says nothing about whether a qualifying
+nonseparating loop exists in a least-genus wall system.  The modulus fixture
+checks five-vertex graph problems at several scales.  It does not verify
+continuous paths through triangle interiors, continuous boundary trace,
+surface topology, antipodality, intrinsic boundary-distance domination, or
+smoothing.
+
+In particular, no output from this tree proves the universal Fourier lower
+bound, the Riemannian visual identity, the local-order theorem, the missing
+wall-system combinatorics, a continuous modulus inequality, or Gromov's
+filling area conjecture.
+
+\section{Proposed radial-separation diagnostic}
+
+The current visual program samples a circle map, evaluates its Fourier--Abel
+area, and searches a finite collection of triples for order inversions.  It
+does not sample the paired radial data needed by the finite-rank
+convex-separation program.  A future diagnostic for that program would have
+to record, at the same angular nodes,
+\[
+ \bigl(u_{\alpha_j},q_{\alpha_j}\bigr),
+ \qquad
+ q_{\alpha_j}\in\mathbb S^1,
+\]
+evaluate the selected local radial-action matrices, and enforce at least the
+sampled profile inequalities
+\[
+ |u_{\alpha_i}-u_{\alpha_j}|
+ \leq d_C(\alpha_i,\alpha_j),
+ \qquad
+ u_{\alpha_i}+u_{\alpha_i+\pi}\geq\pi.
+\]
+At saturated inequalities it should also impose the exact gradient
+equalities recorded in the radial-separation note.
+
+Such a program would remain a discovery tool.  To produce a rigorous
+certificate, it would additionally need a proved outer relaxation containing
+every realizable Riemannian jet and a continuous-angular estimate enforcing
+the inversion-depth exclusion between mesh points.  A finite sample can
+suggest a separating matrix or a sparse obstructing mixture; numerical
+failure to find a separator establishes neither convex-hull membership nor
+failure of the geometric route.  No such radial-jet module has been
+implemented in the present computation tree.
+
+\end{document}

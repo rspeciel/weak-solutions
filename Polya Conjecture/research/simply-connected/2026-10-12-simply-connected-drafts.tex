@@ -1,0 +1,935 @@
+% Created: 2026-10-12
+% Edited: 2026-10-14, 2026-11-19, 2026-12-15
+% Merged from: polya.tex; polya_balls.tex; polya_disc.tex; polya_simply_connected.tex; polya_weekend.tex
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\pagestyle{plain}
+\linespread{1.06}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\newcommand{\D}{\mathbb D}
+\newcommand{\bu}{\mathbf u}
+\newcommand{\bw}{\mathbf w}
+\newcommand{\by}{\mathbf y}
+\newcommand{\bz}{\mathbf z}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\hypersetup{pdftitle={The strict Polya inequality on simply connected planar domains}}
+\newtheorem{lemmaZzb}{Lemma}
+\newtheorem{propositionZzb}[lemmaZzb]{Proposition}
+\newtheorem*{theoremZzb}{Theorem}
+\newcommand{\cE}{\mathcal E}
+\DeclareMathOperator{\re}{Re}
+\hypersetup{pdftitle={The strict Polya inequality for Euclidean balls}}
+\newcommand{\B}{\mathbb B}
+\hypersetup{pdftitle={The strict Polya inequality on the disc}}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+
+}\makeatother
+\begin{document}
+\title{2026-10-12-simply-connected-drafts}
+\author{}\date{}
+\maketitle
+% ==== Part 1: polya_weekend.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{The common argument}
+These are unaudited local derivations. The
+\href{2026-10-12-simply-connected-proof-audit.tex}{weak-proof audit}
+has a different scope. For the original theorem see Tang--Wang,
+\href{https://arxiv.org/abs/2610.13139v1}{v1, Theorem 1.2}.
+The weekend exposition pairs the disk's
+integer crossings (Part 5) with full turns of the holonomy (Part 2).
+In both cases a finite collection of orthogonal branches pays for all
+crossings with multiplicity while leaving a strictly positive unused
+part of the area integral. Part 4 gives the higher-dimensional argument.
+
+% ==== Part 2: polya.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{The strict P\'olya inequality on simply connected planar domains}\addcontentsline{toc}{section}{The strict P\'olya inequality on simply connected planar domains}
+Let $\Omega\subset\mathbb C$ be a bounded nonempty simply connected domain.
+We use the nonnegative Laplacian
+\[
+ \Delta=-(\partial_{x_1}^2+\partial_{x_2}^2),
+\]
+whose Dirichlet eigenvalues are $0<\lambda_1\le\lambda_2\le\cdots$,
+repeated with multiplicity. We work with the equation $\Delta u=u$;
+dilation will recover the inequality at every positive eigenvalue.
+Fix a conformal map $F:\D\to\Omega$, and set
+\[
+ \Omega_r=F(r\D),\qquad \gamma_r(t)=F(re^{it}),
+ \qquad 0<r<1,\quad 0\le t\le2\pi.
+\]
+These domains have analytic boundary and exhaust $\Omega$; the curves run
+counterclockwise. Inner products are linear in the first variable, and
+boundary norms use $dt$. We write
+$\partial=\tfrac12(\partial_{x_1}-i\partial_{x_2})$ and
+$\bar\partial=\tfrac12(\partial_{x_1}+i\partial_{x_2})$, so that
+$\Delta=-4\partial\bar\partial$.
+Primes on $\gamma_r$ denote differentiation in $t$.
+
+\section{The boundary equation}
+
+For $\omega\in S^1$, the plane wave $e^{ix\cdot\omega}$ solves
+$\Delta u=u$, and applying $(2/i)\partial$ multiplies it by
+$\overline\omega$. Superposing these waves gives a convenient way to
+record successive complex derivatives as Fourier coefficients.
+Differentiation along a curve couples adjacent coefficients, which we
+encode using the unilateral shift. On $\ell^2=\ell^2(\mathbb N)$, with
+basis $e_1,e_2,\ldots$, put
+\[
+ Se_n=e_{n+1},\qquad A(X)=\frac i2(XS^*+\overline X S),\qquad X\in\mathbb C.
+\]
+
+\begin{lemmaZzb}[Fourier-coefficient equation]\label{p2-lem:fourier}
+For $g\in L^2(S^1)$, define
+\begin{equation}\label{p2-eq:waves}
+ u_n(x)=\int_{S^1}\overline\omega^{\,n}g(\omega)e^{ix\cdot\omega}
+              \,d\sigma(\omega),\qquad n\ge0,
+\end{equation}
+where $d\sigma$ is normalized arclength and $x\cdot\omega$ is the Euclidean
+inner product. Then $u=u_0$ satisfies $\Delta u=u$, and
+$\bu=(u_1,u_2,\ldots)$ is a smooth $\ell^2$-valued function satisfying
+\begin{equation}\label{p2-eq:jet}
+ \partial_t(\bu\circ\gamma_r)
+ =A(\gamma_r')(\bu\circ\gamma_r)
+       +\frac i2\overline{\gamma_r'}(u\circ\gamma_r)e_1.
+\end{equation}
+\end{lemmaZzb}
+
+\begin{proof}
+The functions $u_n=(2/i)^n\partial^n u$ are normalized complex
+derivatives. At each $x$, they are Fourier coefficients of
+$\omega\mapsto g(\omega)e^{ix\cdot\omega}$. Parseval gives square
+summability, also after differentiation. Since
+$\partial u_n=(i/2)u_{n+1}$ and
+$\bar\partial u_{n+1}=(i/2)u_n$, the assertions follow by the chain rule.
+\end{proof}
+
+The zeroth coefficient $u_0=u$ is omitted from $\bu$, so its contribution
+appears as forcing in the first component of \eqref{p2-eq:jet}.
+The operator $A(\gamma_r')$ accounts for all the remaining couplings.
+Define the homogeneous boundary evolution and its holonomy by
+\begin{equation}\label{p2-eq:ode}
+ \partial_tU_r(t)=A(\gamma_r'(t))U_r(t),\qquad
+ U_r(0)=I,\qquad H_r=U_r(2\pi).
+\end{equation}
+The operators are unitary because $A(X)^*=-A(X)$. The Picard series, after complexifying $r$, gives real-analytic
+dependence on $r\in(0,1)$.
+Since $\gamma_r'=O(r)$ uniformly in $t$ near zero, $H_r\to I$ in norm;
+set $H_0=I$. For the maps $sF$, $s>0$, the evolutions depend continuously in
+operator norm on $(s,r,t)$ on compact parameter sets.
+
+\begin{lemmaZzb}[Compactness]\label{p2-lem:compact}
+For every $0\le r<1$, $H_r-I$ is compact. Every spectral point of $H_r$ other
+than $1$ is therefore an isolated eigenvalue of finite multiplicity.
+\end{lemmaZzb}
+
+\begin{proof}
+Fix $r>0$ and $v\in\ell^2$. Choose
+\[
+ g(\omega)=e^{-iF(r)\cdot\omega}\sum_{n\ge1}v_n\omega^n,
+\]
+so that $\bu(F(r))=v$, and put $h=u\circ\gamma_r$.
+Variation of constants in \eqref{p2-eq:jet}, followed by periodicity, gives
+\[
+ (H_r-I)v=-\frac i2H_r\int_0^{2\pi}
+ U_r(t)^*e_1\,\overline{\gamma_r'(t)}h(t)\,dt.
+\]
+The map $v\mapsto g$ is isometric; the map $g\mapsto h$ is compact,
+since its integral kernel $e^{i\gamma_r(t)\cdot\omega}$ is smooth.
+The displayed integral is bounded from $L^2(0,2\pi)$ to $\ell^2$.
+Thus $H_r-I$ is compact. The spectral assertion follows from normality.
+\end{proof}
+
+\section{Eigenphase motion and area}
+
+The commutator $[S^*,S]$ is the projection onto the first component.
+The commutator of $A(X)$ and $A(Y)$ is $i/2$ times this projection
+multiplied by the oriented area form $\operatorname{Im}(\overline X Y)$.
+This is the relation that
+will connect eigenphase motion to the area swept out by the boundary.
+
+\begin{lemmaZzb}[Positivity on finite-dimensional subspaces]\label{p2-lem:positive}
+Let $L\subset\ell^2$ be a nonzero finite-dimensional subspace and
+$0<a<b<1$. There exists $c>0$ such that
+\[
+ \frac r2\int_0^{2\pi}|F'(re^{it})|^2|(U_r(t)v)_1|^2\,dt
+ \ge c\|v\|^2
+ \qquad(r\in[a,b],\ v\in L).
+\]
+\end{lemmaZzb}
+
+\begin{proof}
+For any $r>0$ and $v\in\ell^2$, vanishing of the integral forces the
+first component of $\by(t)=U_r(t)v$ to vanish identically. The first
+component equation gives $\gamma_r'y_2=0$. Since $\gamma_r'\ne0$,
+successive component equations give $\by=0$, hence $v=0$.
+Continuity and compactness of $[a,b]\times\{v\in L:\|v\|=1\}$ give
+the uniform lower bound.
+\end{proof}
+
+Eigenvalues different from $1$ will be written $e^{-i\theta}$,
+$0<\theta<2\pi$, so increasing $\theta$ means clockwise motion.
+
+\begin{propositionZzb}[Eigenphase variation]\label{p2-prop:variation}
+Locally near any eigenvalue of $H_r$ different from $1$, the eigenvalues
+admit real-analytic labels
+\[
+ H_rv_\ell(r)=e^{-i\theta_\ell(r)}v_\ell(r)
+\]
+with orthonormal eigenvectors. These labels satisfy
+\begin{equation}\label{p2-eq:velocity}
+ \frac{d\theta_\ell}{dr}
+ =\frac r2\int_0^{2\pi}|F'(re^{it})|^2
+       |(U_r(t)v_\ell(r))_1|^2\,dt>0.
+\end{equation}
+The assertion includes multiple eigenvalues.
+\end{propositionZzb}
+
+\begin{proof}
+An analytic Riesz projection, an analytic orthonormal frame of its range,
+and a local branch of $i\log H_r$ reduce the labelling to Rellich's theorem
+for Hermitian matrices \cite{p2-Rellich}.
+For one such branch write $\by(r,t)=U_r(t)v(r)$. The identities
+\[
+ [S^*,S]v=v_1e_1,\qquad
+ [A(X),A(Y)]=\frac i2\operatorname{Im}(\overline X Y)[S^*,S]
+\]
+and $\gamma_r'=ir\partial_r\gamma_r$ give
+\[
+ \partial_t\langle\partial_r\by-A(\partial_r\gamma_r)\by,\by\rangle
+ =-\frac{ir}{2}|F'(re^{it})|^2|y_1|^2.
+\]
+The endpoint values of $\partial_r\gamma_r$ agree. Since
+$\by(r,0)=v(r)$ and $\by(r,2\pi)=e^{-i\theta(r)}v(r)$, the change in
+the scalar bracket is $-i\theta'(r)$. Integration proves
+\eqref{p2-eq:velocity}; positivity follows from the argument of
+Lemma~\ref{p2-lem:positive}.
+\end{proof}
+
+\begin{lemmaZzb}[Area bound]\label{p2-lem:area}
+For every $0<r<1$ and every finite orthonormal family
+$v_1,\ldots,v_m\in\ell^2$,
+\begin{equation}\label{p2-eq:area}
+ \frac r2\int_0^{2\pi}|F'(re^{it})|^2
+       \sum_{\ell=1}^m|(U_r(t)v_\ell)_1|^2\,dt
+ \le\frac12\frac{d}{dr}|\Omega_r|.
+\end{equation}
+\end{lemmaZzb}
+
+\begin{proof}
+Unitarity and Bessel's inequality give
+$\sum_\ell|(U_r(t)v_\ell)_1|^2\le1$.
+Now use the conformal area formula
+$\frac{d}{dr}|\Omega_r|=r\int_0^{2\pi}|F'(re^{it})|^2\,dt$.
+\end{proof}
+
+\section{Detecting Dirichlet eigenvalues}
+
+To relate the holonomy to Dirichlet eigenfunctions, we first express
+its quadratic form using only a solution and its first derivatives.
+This permits interior approximation by waves, without assuming that
+an eigenfunction has a square-summable derivative sequence.
+
+\begin{lemmaZzb}[Exact boundary identity]\label{p2-lem:boundary}
+Let $u$ be a wave \eqref{p2-eq:waves}, put
+$h_r=u\circ\gamma_r$ and $v=\bu(\gamma_r(0))$, and let $\bw_r$ solve
+\begin{equation}\label{p2-eq:forced}
+ \partial_t\bw_r=A(\gamma_r')\bw_r
+       +\frac i2\overline{\gamma_r'}h_r e_1,\qquad \bw_r(0)=0.
+\end{equation}
+Then
+\begin{equation}\label{p2-eq:boundary}
+ 2i\langle(H_r-I)v,v\rangle
+ =\int_0^{2\pi}\gamma_r'
+       (u_1\circ\gamma_r-w_{r,1})\overline{h_r}\,dt.
+\end{equation}
+The integral on the right is defined for every $C^1$ Helmholtz solution,
+with $u_1=(2/i)\partial u$, and depends continuously on $u$ in the $C^1$
+norm. For a fixed solution smooth up to $\partial\Omega_\rho$, it is
+smooth in $r\le\rho$ near $\rho$, with one-sided derivatives at $\rho$.
+\end{lemmaZzb}
+
+\begin{proof}
+Uniqueness in \eqref{p2-eq:jet} gives $\bu\circ\gamma_r=U_rv+\bw_r$.
+Skew-adjointness of $A$ gives
+\[
+ \partial_t\langle U_rv,\bu\circ\gamma_r\rangle
+ =-\frac i2\gamma_r'(U_rv)_1\overline{h_r}.
+\]
+Integrate over the period to obtain \eqref{p2-eq:boundary}. The continuity
+and smoothness assertions follow from \eqref{p2-eq:forced}.
+\end{proof}
+
+\begin{lemmaZzb}[Interior approximation]\label{p2-lem:runge}
+If $0<r<\rho<1$, every solution of $\Delta u=u$ in $\Omega_\rho$
+can be approximated in $C^1(\overline{\Omega_r})$ by waves
+\eqref{p2-eq:waves}. No nonresonance assumption is required.
+\end{lemmaZzb}
+
+\begin{proof}
+Choose $r<s<\rho$. The domain $\Omega_s$ is smooth with connected
+exterior, so \cite[Proposition~2.2]{p2-KSS} gives approximation in
+$H^1(\Omega_s)$. Interior elliptic estimates give convergence in
+$C^1(\overline{\Omega_r})$.
+\end{proof}
+
+\paragraph{Direct proof of interior approximation.}
+Put $G=\Omega_s$. For $f\in L^2(G)$ orthogonal to all waves,
+zero extension and Fubini give $\widehat f|_{S^1}=0$.
+The quotient $\widehat w=\widehat f/(|\xi|^2-1)$ is smooth across
+the circle by radial division, and $w\in H^2(\mathbb R^2)$ by
+Plancherel. Outside a large disk each Fourier mode is a combination
+of $J_{|m|}$ and $Y_{|m|}$. By
+\href{https://dlmf.nist.gov/10.17}{DLMF 10.17.3--4} no nonzero
+combination is square integrable with radial weight $r\,dr$.
+Analytic continuation through the connected exterior gives
+$\operatorname{supp}w\subset\overline G$. Test $(\Delta-1)w=f$
+against $u$ cut off inside $\Omega_\rho$ and unchanged near
+$\overline G$. This gives $\langle f,u\rangle_G=0$, proving density
+by duality. Interior estimates give the claimed norm.
+
+\begin{propositionZzb}[Dirichlet detection]\label{p2-prop:dirichlet}
+Suppose $1$ is a Dirichlet eigenvalue of $\Omega_\rho$, $0<\rho<1$,
+of multiplicity $m$. For every $0<\beta<2\pi$, the operator $H_r$
+has at least $m$ eigenvalues with clockwise angles in $(\beta,2\pi)$
+whenever $r<\rho$ is sufficiently close to $\rho$.
+\end{propositionZzb}
+
+\begin{proof}
+Let $\cE$ be the eigenspace, whose elements are smooth up to the
+boundary, and choose $0<\alpha<\pi/2$ with $2\pi-2\alpha>\beta$.
+For $\varphi\in\cE$, use the right side of \eqref{p2-eq:boundary} on
+$\Omega_r$, with $\varphi_1=(2/i)\partial\varphi$ and
+$h_r=\varphi\circ\gamma_r$.
+At $r=\rho$ we have $h_\rho=0$ and $\bw_\rho=0$. The Dirichlet
+condition and $\gamma_\rho'=i\rho\partial_r\gamma_\rho$ imply
+\[
+ \gamma_\rho'(\varphi_1\circ\gamma_\rho)
+       =\rho\,\partial_rh_r\big|_{r=\rho}.
+\]
+Thus
+\[
+ \left.\frac d{dr}\re\left\{
+ \frac{e^{-i\alpha}}{2i}\int_0^{2\pi}
+ \gamma_r'(\varphi_1\circ\gamma_r-w_{r,1})\overline{h_r}\,dt
+ \right\}\right|_{r=\rho}
+ =-\frac{\rho\sin\alpha}{2}
+       \left\|\partial_rh_r\big|_{r=\rho}\right\|_{L^2}^2.
+\]
+Only the derivative of $\overline{h_r}$ contributes. Radial motion is
+outward normal, with speed $|F'|>0$, so the right side is negative
+for $\varphi\ne0$: otherwise $\varphi$ has zero Dirichlet and Neumann
+data, and its zero extension is an $L^2(\mathbb R^2)$ Helmholtz
+solution, hence zero by Fourier transform.
+The expression differentiated above vanishes at $\rho$.
+Finite dimensionality therefore makes it positive for every
+nonzero $\varphi\in\cE$ when $r<\rho$ is sufficiently close.
+
+Fix such an $r$ and approximate a basis of $\cE$ using
+Lemma~\ref{p2-lem:runge}. Continuity preserves positivity for every
+nonzero combination of the approximating waves. By
+\eqref{p2-eq:boundary}, their vectors $v$ are linearly independent and
+span an $m$-dimensional space on which
+\[
+ \re\bigl(e^{-i\alpha}\langle(H_r-I)v,v\rangle\bigr)>0
+ \qquad(v\ne0).
+\]
+For $|z|=1$, $\re(e^{-i\alpha}(z-1))>0$ precisely when
+$0<\arg z<2\alpha$. The spectral theorem gives at least $m$
+eigenvalues in this arc, whose clockwise angles lie in
+$(2\pi-2\alpha,2\pi)\subset(\beta,2\pi)$.
+\end{proof}
+
+\section{Counting and strictness}
+
+Dirichlet eigenvalues force phases close to a full clockwise turn,
+while the area bound controls their total angular motion. Strictness
+comes from a direction perpendicular to the selected eigenvectors.
+Its uniformly positive contribution on a fixed radial interval leaves
+a positive remainder in the area bound.
+
+\begin{propositionZzb}[Nearly complete turns require area]\label{p2-prop:count}
+For every $j\ge1$, there exists $\delta_j>0$, depending on $F$ and $j$,
+with the following property. Suppose
+\[
+ 0<\rho_1<\cdots<\rho_q<1,\qquad m_\ell\ge1,\qquad
+ \sum_{\ell=1}^q m_\ell=j.
+\]
+Assume that, for every $\beta<2\pi$ sufficiently close to $2\pi$,
+$H_r$ has at least $m_\ell$ eigenvalues with clockwise angles in
+$(\beta,2\pi)$ whenever $r<\rho_\ell$ is sufficiently close to
+$\rho_\ell$. Then
+\[
+ |\Omega|\ge4\pi j+\delta_j.
+\]
+The same $\delta_j$ works for the construction associated with $sF$,
+with area $s^2|\Omega|$, for all positive $s$ sufficiently close to $1$.
+\end{propositionZzb}
+
+\begin{proof}
+On a compact radial interval, a closed arc avoiding $1$ contains
+uniformly finitely many eigenvalues. Proposition~\ref{p2-prop:variation}
+therefore continues the local branches through collisions while their
+angles remain in that arc. An increasing branch can be followed
+backwards to any smaller positive angle: it cannot disappear in the
+arc or reach $r=0$, since $H_0=I$. No continuation through $1$ is used.
+
+For any finite collection of branch portions
+$\theta_k:[a_k,b_k]\to(0,2\pi)$, occupying distinct eigenvalue slots
+whenever they overlap, Proposition~\ref{p2-prop:variation} and
+Lemma~\ref{p2-lem:area} give
+\begin{equation}\label{p2-eq:passages}
+ \sum_k\bigl(\theta_k(b_k)-\theta_k(a_k)\bigr)
+ \le\frac{|\Omega_R|}{2},\qquad b_k\le R<1.
+\end{equation}
+In particular, fix $r>0$, select any $M$ eigenvalues of $H_r$ with
+angles in $(\pi,2\pi)$, and follow them backwards to
+$0<\varepsilon<\pi$. Then
+$M(\pi-\varepsilon)\le|\Omega_r|/2$. Thus there are only finitely many
+such eigenvalues, and there is a spectral gap immediately below
+angle $2\pi$ at each fixed radius.
+
+Set $\rho_0=0$. Choose $\beta<2\pi$, arbitrarily close to $2\pi$,
+so that none of $H_{\rho_0},\ldots,H_{\rho_{q-1}}$ has spectrum with
+angles in $[\beta,2\pi)$. Just before $\rho_\ell$, the hypothesis gives
+$m_\ell$ eigenvalues in $(\beta,2\pi)$. Follow them backwards: each
+must have crossed $\beta$ after $\rho_{\ell-1}$. The disjoint radial
+intervals give $j$ distinct crossings, counted with multiplicity.
+Follow each of these backwards from $\beta$ to $0<\varepsilon<\beta$.
+Choose labels consistently at collisions. The resulting $j$ passages
+occupy distinct eigenvalue slots whenever they overlap, since an
+increasing branch crosses $\beta$ at most once before leaving the arc.
+
+Fix $0<a<b<1$ and put $L=\operatorname{span}\{e_1,\ldots,e_{j+1}\}$.
+At each $r\in[a,b]$, the active passages have at most $j$ orthonormal
+eigenvectors. Choose a unit vector in $L$ perpendicular to them.
+Adding this vector in Lemma~\ref{p2-lem:area} and applying
+Lemma~\ref{p2-lem:positive} shows that the sum of the active angular
+velocities is at most
+\[
+ \frac12\frac{d}{dr}|\Omega_r|-c
+ \qquad\text{for almost every }r\in[a,b],
+\]
+for some $c>0$, independent of the passages. Outside $[a,b]$, use
+Lemma~\ref{p2-lem:area} without the extra vector. Integrating over
+$(0,1)$, with the sum zero where no passage is active, gives
+\[
+ j(\beta-\varepsilon)\le\frac{|\Omega|}{2}-c(b-a).
+\]
+Let $\varepsilon\downarrow0$ and $\beta\uparrow2\pi$, and take
+$\delta_j=2c(b-a)$.
+
+By compactness of $[a,b]\times\{v\in L:\|v\|=1\}$ and continuous
+dependence of the evolution, the lower bound in
+Lemma~\ref{p2-lem:positive} holds also for $sF$ with $s$ near $1$,
+after decreasing $c$ and hence $\delta_j$ if necessary. This proves
+the uniform assertion.
+\end{proof}
+
+\begin{theoremZzb}
+The Dirichlet eigenvalues of every bounded, nonempty, simply connected
+domain $\Omega\subset\mathbb R^2$, repeated with multiplicity, satisfy
+\[
+ |\Omega|\lambda_j(\Omega)>4\pi j\qquad(j\ge1).
+\]
+\end{theoremZzb}
+
+\begin{proof}
+The Dirichlet Laplacian is defined by its form on $H^1_0(\Omega)$.
+First suppose $\lambda_j(\Omega)<1$.
+The functions $r\mapsto\lambda_n(\Omega_r)$ are nonincreasing and
+continuous. Indeed, conformal pullback gives the Rayleigh quotient
+\[
+ \frac{\int_\D|\nabla f|^2}
+      {\int_\D r^2|F'(rz)|^2|f|^2},\qquad 0\ne f\in H^1_0(\D),
+\]
+whose positive weight varies locally uniformly in $r$ and stays
+bounded below on compact radial intervals. The eigenvalues tend to
+$+\infty$ as $r\downarrow0$, since $\Omega_r\subset B(F(0),Cr)$ for
+small $r$, and decrease to $\lambda_n(\Omega)$ as $r\uparrow1$, by
+min--max and density of $C_c^\infty(\Omega)$ in $H^1_0(\Omega)$.
+
+Choose one level-one radius for each of the first $j$ eigenvalues.
+Group coincident choices as $\rho_1<\cdots<\rho_q$, with group sizes
+$m_\ell$ summing to $j$. The Dirichlet multiplicity at $\rho_\ell$
+is at least $m_\ell$. Propositions~\ref{p2-prop:dirichlet}
+and~\ref{p2-prop:count} give $|\Omega|\ge4\pi j+\delta_j$.
+
+If $\lambda_j(\Omega)\le1$, apply the preceding argument to $s\Omega$
+for $s>1$ close to $1$. Since
+$\lambda_j(s\Omega)=s^{-2}\lambda_j(\Omega)<1$, the uniform remainder
+in Proposition~\ref{p2-prop:count} gives
+$s^2|\Omega|\ge4\pi j+\delta_j$. Letting $s\downarrow1$ proves
+\[
+ \lambda_j(\Omega)\le1\quad\Longrightarrow\quad |\Omega|>4\pi j.
+\]
+Finally apply this implication to $\sqrt{\lambda_j(\Omega)}\,\Omega$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{p2-KSS}
+P.-Z.~Kow, M.~Salo and H.~Shahgholian,
+\emph{On positivity sets for Helmholtz solutions},
+Vietnam J. Math. \textbf{51} (2023), 985--994.
+\href{https://doi.org/10.1007/s10013-023-00646-y}{doi:10.1007/s10013-023-00646-y}.
+
+\bibitem{p2-Rellich}
+F.~Rellich,
+\emph{St\"orungstheorie der Spektralzerlegung.
+I. Mitteilung. Analytische St\"orung der isolierten Punkteigenwerte
+eines beschr\"ankten Operators},
+Math. Ann. \textbf{113} (1937), 600--619.
+\href{https://doi.org/10.1007/BF01571652}{doi:10.1007/BF01571652}.
+
+\end{thebibliography}
+
+% ==== Part 3: polya_simply_connected.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{Equivalent exposition}
+The shorter simply connected draft follows Part 2. Detection uses
+interior approximation before taking the boundary limit. A branch
+may end at the accumulation point $1$, so count its turn before
+that endpoint. See also \href{2026-10-12-note-32-simply-connected-boundary-transport.tex}{Note 32}
+for the different Neumann correction.
+
+% ==== Part 4: polya_balls.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{The strict P\'olya inequality for Euclidean balls}\addcontentsline{toc}{section}{The strict P\'olya inequality for Euclidean balls}
+Let $\B^d\subset\mathbb R^d$ be the unit ball, $d\ge2$, and let
+$0<\lambda_1\le\lambda_2\le\cdots$ be the Dirichlet eigenvalues of the
+nonnegative Laplacian $\Delta=-\sum_{j=1}^d\partial_{x_j}^2$, repeated
+with multiplicity. Write
+\[
+ N_d(R)=\#\{j:\lambda_j(\B^d)\le R^2\}.
+\]
+
+\begin{theorem}
+For every $d\ge2$ and $R>0$,
+\[
+ N_d(R)<\frac{R^d}{2^d\Gamma(\frac d2+1)^2}.
+\]
+Equivalently, for every $j\ge1$,
+\[
+ \lambda_j(\B^d)>
+ 4\,\Gamma\!\left(\frac d2+1\right)^{4/d}j^{2/d}.
+\]
+\end{theorem}
+
+This theorem was proved in \cite[Theorem~1.2]{p4-FLPS}.
+The proof below uses the same Jacobi operator in every dimension.
+A commutator identity with a rank-one boundary term controls both
+spectral motion and strictness. Its diagonal matrix elements make the
+eigenvalues decrease, while its off-diagonal matrix elements make a
+sharp moment estimate strict. Bessel recurrences encode the radial
+modes, and a bound on the cumulative multiplicities of spherical
+harmonics completes the argument.
+
+\section{The commutator and Bessel crossings}
+
+On $\ell^2=\ell^2(\{1,2,\ldots\})$, set
+\begin{equation}\label{p4-eq:operator}
+ T_r=D-\frac r2(S+S^*),\qquad
+ De_k=ke_k,\quad Se_k=e_{k+1},\qquad r\ge0,
+\end{equation}
+with fixed domain
+$\mathcal D(D)=\{v\in\ell^2:(kv_k)_{k\ge1}\in\ell^2\}$.
+It is self-adjoint with compact resolvent, being a bounded self-adjoint
+perturbation of $D$.
+For $r>0$, the eigenvector recurrence
+\[
+ kv_k-\frac r2(v_{k-1}+v_{k+1})=\mu v_k,\qquad v_0=0,
+\]
+determines all components from $v_1$. Thus the spectrum is simple and
+$v_1\ne0$ for every nonzero eigenvector. Analytic perturbation gives
+increasingly ordered eigenvalues $\mu_n(r)$ with $\mu_n(0)=n$, and
+locally analytic unit eigenvectors $v_n(r)$.
+
+Let $P_1v=v_1e_1$. Since $[D,S]=S$ and $[S^*,S]=P_1$,
+\begin{equation}\label{p4-eq:commutator}
+ [T_r,S]=S-\frac r2P_1.
+\end{equation}
+Both $S$ and $S^*$ preserve $\mathcal D(D)$.
+Taking the expectation of \eqref{p4-eq:commutator} in an eigenvector and
+using Feynman--Hellmann gives
+\begin{equation}\label{p4-eq:velocity}
+ -\mu_n'(r)
+ =\re\langle Sv_n(r),v_n(r)\rangle
+ =\frac r2|(v_n(r))_1|^2>0
+ \qquad(r>0).
+\end{equation}
+Here and below, inner products are linear in the first variable.
+Every eigenvalue branch therefore moves strictly downward.
+
+Let $j_{\nu,k}$ denote the positive zeros of $J_\nu$, for $\nu\ge0$.
+At a zero $J_\nu(r)=0$, the Bessel recurrence
+\[
+ \frac r2\bigl(J_{\eta-1}(r)+J_{\eta+1}(r)\bigr)=\eta J_\eta(r)
+\]
+gives
+\begin{equation}\label{p4-eq:crossing}
+ T_rw=-\nu w,\qquad w_k=J_{\nu+k}(r),\quad k\ge1.
+\end{equation}
+The missing entry is $w_0=J_\nu(r)=0$.
+The defining series gives rapid decay in $k$, so $w\in\mathcal D(D)$;
+moreover, $w_1=J_{\nu+1}(r)=-J_\nu'(r)\ne0$, since positive zeros
+are simple. These identities hold for arbitrary real $\nu\ge0$;
+see \cite[\S\S10.2, 10.6, 10.21]{p4-DLMF}.
+
+By \eqref{p4-eq:velocity}, distinct zeros of a fixed order lie on distinct
+branches. Consequently,
+\begin{equation}\label{p4-eq:zero-count}
+ \#\{k:j_{\nu,k}\le R\}
+ \le\#\{n:\mu_n(R)\le-\nu\},\qquad \nu\ge0,\quad R>0.
+\end{equation}
+
+\section{A sharp spectral moment bound}
+
+We identify $\ell^2$ with the strictly positive Fourier modes in
+$L^2(S^1,d\sigma)$, where $d\sigma=d\theta/(2\pi)$, by
+$e_k\leftrightarrow e^{ik\theta}$. Then $D=-i\partial_\theta$ and
+$S$ is multiplication by $e^{i\theta}$ on this subspace.
+Write $a_+=\max\{a,0\}$.
+
+\begin{lemma}\label{p4-lem:moments}
+For every $R>0$ and $p\ge1$,
+\begin{equation}\label{p4-eq:moments}
+ \sum_n\left(\frac12-\mu_n(R)\right)_+^p
+ <\frac1{p+1}\int_{S^1}(R\cos\theta)_+^{p+1}\,d\sigma.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $R>0$ and suppress it from the eigenvalue and eigenvector notation.
+For $M\ge1$, put $\rho=\sum_{i=1}^M|v_i|^2$.
+The eigenvectors lie in $\mathcal D(D)\subset H^1(S^1)$, so all
+products below belong to $L^2(S^1)$.
+Parseval applied to $v_i\overline{v_j}$, followed by Bessel's
+inequality, gives
+\begin{equation}\label{p4-eq:hardy}
+ \begin{aligned}
+ \frac12\int_{S^1}\rho^2\,d\sigma
+ &=\frac M2+\sum_{q\ge1}\sum_{i,j=1}^M
+     |\langle S^{*q}v_i,v_j\rangle|^2\\
+ &\le\frac M2+\sum_{q\ge1}\sum_{i=1}^M\|S^{*q}v_i\|^2\\
+ &=\sum_{i=1}^M\langle(D-\tfrac12)v_i,v_i\rangle.
+ \end{aligned}
+\end{equation}
+The last equality holds because a coefficient at frequency $k$
+survives exactly $k-1$ positive powers of the backward shift.
+
+The inequality in \eqref{p4-eq:hardy} is strict. Indeed, the adjoint
+commutator
+$[T_R,S^*]=-S^*+\frac R2P_1$ gives
+\begin{equation}\label{p4-eq:off-diagonal}
+ (\mu_j-\mu_i+1)\langle S^*v_i,v_j\rangle
+ =\frac R2(v_i)_1\overline{(v_j)_1}.
+\end{equation}
+For $i\le M<j$, the right side is nonzero and the coefficient on the
+left is positive. Thus $S^*v_i$ has a nonzero component outside
+$\operatorname{span}\{v_1,\ldots,v_M\}$, making the $q=1$ Bessel
+inequality strict.
+
+For $t\ge0$, set $M=\#\{i:\mu_i<\frac12-t\}$ and
+$\rho=\sum_{i=1}^M|v_i|^2$, with $\rho=0$ if $M=0$. Write
+\[
+ F_R(t)=\sum_n\left(\frac12-t-\mu_n\right)_+.
+\]
+Since $\frac R2(S+S^*)$ is the compression of multiplication by
+$R\cos\theta$, \eqref{p4-eq:hardy} and completion of the square yield
+\begin{equation}\label{p4-eq:first-moment}
+ \begin{aligned}
+ F_R(t)
+ &=\int_{S^1}(R\cos\theta-t)\rho\,d\sigma
+   -\sum_{i=1}^M\langle(D-\tfrac12)v_i,v_i\rangle\\
+ &\le\int_{S^1}\left((R\cos\theta-t)\rho-\frac12\rho^2\right)d\sigma\\
+ &\le\frac12\int_{S^1}(R\cos\theta-t)_+^2\,d\sigma.
+ \end{aligned}
+\end{equation}
+For $0\le t<R$, this bound is strict: if $M>0$, the first inequality
+is strict; if $M=0$, its left side is zero and its final right side is
+positive. Taking $t=0$ proves \eqref{p4-eq:moments} for $p=1$.
+
+For $p>1$, use
+\[
+ a_+^p=p(p-1)\int_0^\infty t^{p-2}(a-t)_+\,dt.
+\]
+Tonelli's theorem and the strict bound in \eqref{p4-eq:first-moment}
+for $0<t<R$ give
+\[
+ \begin{aligned}[b]
+ \sum_n\left(\frac12-\mu_n\right)_+^p
+ &=p(p-1)\int_0^\infty t^{p-2}F_R(t)\,dt\\
+ &<\frac{p(p-1)}2\int_{S^1}\int_0^\infty
+     t^{p-2}(R\cos\theta-t)_+^2\,dt\,d\sigma\\
+ &=\frac1{p+1}\int_{S^1}(R\cos\theta)_+^{p+1}\,d\sigma.
+ \end{aligned}\qedhere
+\]
+\end{proof}
+
+\section{Angular multiplicities}
+
+Set $\alpha=(d-2)/2$. Separation of variables gives the eigenvalues
+$j_{\ell+\alpha,k}^2$, with multiplicity
+\[
+ h_\ell(d)=\binom{\ell+d-1}{d-1}-\binom{\ell+d-3}{d-1},
+ \qquad \ell\ge0,
+\]
+where the second term is zero for $\ell<2$;
+see \cite[\S2]{p4-FLPS}. In particular, this convention includes
+$h_0(2)=1$ and $h_\ell(2)=2$ for $\ell\ge1$.
+
+\begin{proof}[Proof of the theorem]
+By \eqref{p4-eq:zero-count},
+\begin{equation}\label{p4-eq:counting}
+ N_d(R)
+ \le\sum_n\sum_{\substack{\ell\ge0\\\ell+\alpha\le-\mu_n(R)}}h_\ell(d).
+\end{equation}
+The cumulative multiplicity has the product formula
+\[
+ \begin{aligned}
+ \sum_{\ell=0}^{L}h_\ell(d)
+ &=\binom{L+d-1}{d-1}+\binom{L+d-2}{d-1}\\
+ &=\frac{2}{(d-1)!}
+   \left(L+\frac{d-1}{2}\right)\prod_{j=1}^{d-2}(L+j)\\
+ &\le\frac{2}{(d-1)!}
+   \left(L+\frac{d-1}{2}\right)^{d-1}.
+ \end{aligned}
+\]
+The inequality is AM--GM: the $d-1$ factors have arithmetic mean
+$L+(d-1)/2$. For $d=2$, the product is empty and the inequality is
+an equality. If $L+\alpha\le-\mu_n(R)$, then
+$L+(d-1)/2\le\frac12-\mu_n(R)$. Thus \eqref{p4-eq:counting} becomes
+\begin{equation}\label{p4-eq:weighted-count}
+ N_d(R)\le\frac{2}{(d-1)!}
+ \sum_n\left(\frac12-\mu_n(R)\right)_+^{d-1}.
+\end{equation}
+Apply Lemma~\ref{p4-lem:moments} with $p=d-1$:
+\[
+ \begin{aligned}
+ N_d(R)
+ &<\frac{2}{d!}\int_{S^1}(R\cos\theta)_+^d\,d\sigma\\
+ &=\frac{2R^d}{\pi d!}\int_0^{\pi/2}\cos^d\theta\,d\theta\\
+ &=\frac{R^d\Gamma(\frac{d+1}{2})}
+   {\sqrt\pi\,\Gamma(d+1)\Gamma(\frac d2+1)}
+  =\frac{R^d}{2^d\Gamma(\frac d2+1)^2}.
+ \end{aligned}
+\]
+The last line uses the beta integral and the gamma duplication formula.
+Taking $R=\sqrt{\lambda_j(\B^d)}$, so that $j\le N_d(R)$, proves the
+eigenvalue inequality.
+\end{proof}
+
+By scaling, every ball $B\subset\mathbb R^d$ satisfies
+\[
+ |B|^{2/d}\lambda_j(B)
+ >4\pi^2\left(\frac{j}{\omega_d}\right)^{2/d},
+ \qquad \omega_d=|\B^d|=\frac{\pi^{d/2}}{\Gamma(\frac d2+1)}.
+\]
+
+\begin{thebibliography}{9}
+
+\bibitem{p4-FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Euclidean balls},
+Invent. Math. \textbf{234} (2023), 129--169.
+\href{https://doi.org/10.1007/s00222-023-01198-1}{doi:10.1007/s00222-023-01198-1}.
+
+\bibitem{p4-DLMF}
+\emph{NIST Digital Library of Mathematical Functions},
+Chapter~10: Bessel functions, \S\S10.2, 10.6 and 10.21.
+\href{https://dlmf.nist.gov/10}{\texttt{dlmf.nist.gov/10}}.
+
+\end{thebibliography}
+
+% ==== Part 5: polya_disc.tex (original file) ====
+\clearpage
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+\section*{The strict P\'olya inequality on the disc}\addcontentsline{toc}{section}{The strict P\'olya inequality on the disc}
+Let $\D\subset\mathbb R^2$ be the unit disc, and let
+$0<\lambda_1\le\lambda_2\le\cdots$ be the Dirichlet eigenvalues of the
+nonnegative Laplacian $\Delta=-(\partial_{x_1}^2+\partial_{x_2}^2)$,
+repeated with multiplicity.
+
+\begin{theorem}
+For every $j\ge1$,
+\[
+ \lambda_j(\D)>4j.
+\]
+Equivalently, every disc $B$ satisfies $|B|\lambda_j(B)>4\pi j$.
+\end{theorem}
+
+P\'olya's conjecture for the disc was proved in \cite{p5-FLPS}.
+The argument below follows the spectrum of a Jacobi operator associated
+with concentric circles. Its eigenvalues start at the positive integers
+and move downward. Each Dirichlet mode forces an integer crossing, while
+a rank-one commutator bounds the total descent.
+
+\section{The boundary equation}\label{p5-sec:boundary}
+
+We work at energy one. For $g\in C^\infty(S^1)$, set
+\[
+ u_k(x)=\int_{S^1}\overline\omega^{\,k}g(\omega)e^{ix\cdot\omega}
+ \,d\sigma(\omega),\qquad k\ge0,
+\]
+where $d\sigma$ is normalized arclength. These are successive normalized
+complex derivatives of the Helmholtz solution $u=u_0$:
+\[
+ \Delta u=u,\qquad
+ \partial u_k=\frac i2u_{k+1},\qquad
+ \bar\partial u_{k+1}=\frac i2u_k,
+ \qquad \partial=\frac12(\partial_{x_1}-i\partial_{x_2}).
+\]
+They form rapidly decreasing sequences, being Fourier coefficients of a
+smooth function on $S^1$.
+
+On the circle $x=re^{it}$, put $y_k(t)=u_k(re^{it})$.
+If $u$ vanishes on this circle, then $y_0=0$ and the chain rule gives
+\begin{equation}\label{p5-eq:boundary}
+ y_k'=\frac r2\bigl(e^{-it}y_{k-1}-e^{it}y_{k+1}\bigr),
+ \qquad k\ge1.
+\end{equation}
+This is an ODE on $\ell^2=\ell^2(\{1,2,\ldots\})$: differentiation along
+the boundary couples only adjacent complex derivatives.
+
+A rotating frame makes the coefficients constant. Writing
+$y_k(t)=i^ke^{-ikt}z_k(t)$, equation~\eqref{p5-eq:boundary} becomes
+\begin{equation}\label{p5-eq:operator}
+ \bz'=iT_r\bz,\qquad
+ T_r=D-\frac r2(S+S^*),\qquad
+ De_k=ke_k,\quad Se_k=e_{k+1}.
+\end{equation}
+Here $D$ differentiates the rotating frame, while $S$ and $S^*$ couple
+adjacent derivatives. The shift is unilateral because the zeroth component
+has been removed. We give $T_r$ the fixed domain
+$\mathcal D(D)=\{v\in\ell^2:(kv_k)_{k\ge1}\in\ell^2\}$.
+The change of frame is $2\pi$-periodic, so the holonomy of the homogeneous
+boundary equation is unitarily conjugate to $e^{2\pi iT_r}$.
+This explains why integer eigenvalues of $T_r$ are relevant to the
+Dirichlet problem.
+
+\section{The commutator}
+
+For $r\ge0$, $T_r$ is self-adjoint with compact resolvent, being a bounded
+self-adjoint perturbation of $D$. For $r>0$, the eigenvector recurrence
+\[
+ kv_k-\frac r2(v_{k-1}+v_{k+1})=\mu v_k,\qquad v_0=0,
+\]
+determines all components from $v_1$. Hence the spectrum is simple and
+$v_1\ne0$ for every nonzero eigenvector. Analytic perturbation gives
+increasingly ordered eigenvalues $\mu_n(r)$ with $\mu_n(0)=n$, and locally
+analytic unit eigenvectors $v_n(r)$.
+
+Let $P_1v=v_1e_1$. The identities $[D,S]=S$ and $[S^*,S]=P_1$ give
+\[
+ [T_r,S]=S-\frac r2P_1.
+\]
+The shift preserves $\mathcal D(D)$, so this commutator has zero
+expectation in an eigenvector. With inner products linear in the first
+variable, Feynman--Hellmann therefore gives
+\begin{equation}\label{p5-eq:velocity}
+ -\mu_n'(r)
+ =\re\langle Sv_n(r),v_n(r)\rangle
+ =\frac r2|(v_n(r))_1|^2>0
+ \qquad(r>0).
+\end{equation}
+All eigenvalues move strictly downward. Their velocities are controlled
+by their first components: the only contribution comes from the endpoint
+of the sequence.
+
+For any finite set $I\subset\mathbb N$, orthonormality gives
+$\sum_{n\in I}|(v_n(r))_1|^2<1$ when $r>0$. The inequality is strict
+because any omitted eigenvector has a nonzero first component.
+
+\section{Counting integer crossings}
+
+In polar coordinates $(\rho,\theta)$, the separated Dirichlet modes at
+energy one on $r\D$, $r>0$, are
+\[
+ J_m(\rho)e^{-im\theta},\qquad m\in\mathbb Z,\quad J_m(r)=0.
+\]
+After scaling to $\D$, each pair $(m,r)$ contributes the eigenvalue $r^2$.
+Since $J_{-m}=(-1)^mJ_m$, the signed angular index counts the two modes
+when $m\ne0$.
+
+At a zero $J_m(r)=0$, the Bessel recurrence
+\[
+ \frac r2\bigl(J_{\nu-1}(r)+J_{\nu+1}(r)\bigr)=\nu J_\nu(r)
+\]
+gives
+\begin{equation}\label{p5-eq:crossing}
+ T_rw=-mw,\qquad w_k=J_{m+k}(r),\quad k\ge1.
+\end{equation}
+Indeed, the missing entry is precisely $w_0=J_m(r)=0$.
+In the rotating frame of Section~\ref{p5-sec:boundary}, this mode has derivative sequence
+$\bz(t)=e^{-imt}w$.
+The defining series for $J_\nu$ gives rapid decay as the integer order
+tends to infinity, so $w\in\mathcal D(D)$. Moreover,
+$w_1=J_{m+1}(r)=-J_m'(r)\ne0$: a positive zero of $J_m$ is simple by
+uniqueness for Bessel's equation. The Bessel identities are
+recorded in \cite[\S\S10.2, 10.4, 10.6]{p5-DLMF}.
+
+Thus each Dirichlet mode gives an integer crossing of one of the
+strictly decreasing curves $\mu_n$. Distinct pairs $(m,r)$ give distinct
+crossings: a crossing records both its radius $r$ and its integer
+level $-m$.
+
+\begin{proof}[Proof of the theorem]
+Fix $j\ge1$ and set $R=\sqrt{\lambda_j(\D)}$.
+The first $j$ separated modes give $j$ distinct integer crossings in
+$0<r\le R$. Let $I$ be the finite set of branches containing them.
+A decreasing curve starting at the integer $n$ must descend at least
+one unit for each lower integer it reaches. Thus~\eqref{p5-eq:velocity}
+and the strict orthogonality bound give
+\[
+ \begin{aligned}
+ j&\le\sum_{n\in I}\bigl(n-\mu_n(R)\bigr)
+   =\int_0^R\frac r2\sum_{n\in I}|(v_n(r))_1|^2\,dr\\
+  &<\int_0^R\frac r2\,dr
+   =\frac{R^2}{4}=\frac{\lambda_j(\D)}4.
+ \end{aligned}
+\]
+The assertion for an arbitrary disc follows by scaling.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{p5-FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Euclidean balls},
+Invent. Math. \textbf{234} (2023), 129--169.
+\href{https://doi.org/10.1007/s00222-023-01198-1}{doi:10.1007/s00222-023-01198-1}.
+
+\bibitem{p5-DLMF}
+\emph{NIST Digital Library of Mathematical Functions},
+Chapter~10: Bessel functions, \S\S10.2, 10.4 and 10.6.
+\href{https://dlmf.nist.gov/10}{\texttt{dlmf.nist.gov/10}}.
+
+\end{thebibliography}
+
+\end{document}

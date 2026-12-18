@@ -1,0 +1,1493 @@
+\documentclass[11pt]{article}
+\input{../../support/research_preamble.tex}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\Prob}{\mathcal P}
+\newcommand{\Ree}{\operatorname{Re}}
+
+\hypersetup{pdftitle={Scalar-to-phase rigidity and finite certificates},pdfauthor={}}
+\setcounter{tocdepth}{2}
+\title{Scalar-to-phase rigidity and finite certificates\\[0.6em]\large Triple products and quantum unique ergodicity}
+\author{}
+\date{October--November 2026}
+\begin{document}
+\nocite{AZ2007,Liverani2004,HurderKatok1990,PSU2014,
+  GS2026,DyatlovSurvey,BLP2024,HanProblems,
+  Han2026,Sogge2015,Zworski}
+\maketitle
+\researchnotice
+\tableofcontents
+\clearpage
+\section{The scalar-to-phase question}\label{rig:question}
+
+Let $M$ be a closed connected oriented Riemannian surface, $Z=SM$, and
+\[
+ dA=\frac{\dd V}{V},\qquad
+ L=dA\frac{\dd\theta}{2\pi},\qquad V=\operatorname{area}(M).
+\]
+Let $\pi:SM\to M$ be projection. Write $g_t$ for the geodesic flow
+and assume it is ergodic for $L$. The motivating question
+is whether a geodesic-invariant probability $\mu$ with
+$\pi_*\mu=\dd V/V$ must be $L$.
+The distinction matters: scalar diagonal triples directly test the base
+marginal, whereas general pseudodifferential observables test all of
+phase space. Earlier stages of the investigation kept these as separate
+problems. The positive-measure argument below supplies the missing
+implication for surfaces.
+
+\begin{theorem}[Uniform-projection rigidity]\label{rig:theorem}
+Assume that \(g_t\) is ergodic with respect to \(L\).  If
+\(\nu\in\Prob(SM)\) satisfies
+\[
+ (g_t)_*\nu=\nu\quad(t\in\mathbb R),
+ \qquad \pi_*\nu=dA,
+\]
+then \(\nu=L\).
+\end{theorem}
+
+The general projection question is recorded, for example, in
+Han's problem list \cite{HanProblems}. That reference is background for
+the question, not a certification of novelty of the surface argument.
+
+The \href{run:uniform-projection-rigidity.tex}{standalone article}
+proves uniform-projection rigidity by a finite $L^2$ identity for the
+coefficients of a formal reciprocal. The Cayley proof in
+Appendix~\ref{rig:main} is retained because
+the nonconstant-marginal extension in Appendix~\ref{rig:regular-marginals}
+uses its coefficient algebra and boundary construction.
+On a closed hyperbolic surface, the stronger endpoint criterion is now
+proved in
+\href{run:16-half-derivative-rigidity.tex}{Note~16}: an invariant
+probability with an $H^{1/2}(M)$ base density equals $L$.
+\href{run:../models-and-obstructions/17-subcritical-sobolev-marginals.tex}{Note~17}
+constructs non-Liouville examples with an $H^s(M)$ base density for every
+fixed $s<1/2$. \href{run:18-classical-regularity-and-pressure.tex}{Note~18}
+gives rigidity from membership in every $H^{1/2-\epsilon}$,
+$\epsilon>0$. The $C^{1,\alpha}$ proof retained here gives an alternative
+mechanism; its smooth variable-negative-curvature version has a
+different geometric scope.
+
+Read Sections~\ref{rig:scalar}, \ref{rig:defect}, and
+\ref{rig:certificate} for the scalar criteria and their finite
+certificates. The classical proof machinery is collected in the appendices.
+
+\section{Consequences for scalar triple products}\label{rig:scalar}
+\subsection{From configuration space to phase space}
+
+Let \(\Delta_g\geq0\) be the positive Laplacian and let
+\begin{equation}\label{rig:eigenstates}
+ \Delta_g\phi_j=\rho_j^2\phi_j,\qquad
+ \|\phi_j\|_{L^2(dA)}=1,\qquad \rho_j\longrightarrow\infty.
+\end{equation}
+No orthogonality of the sequence, eigenvalue simplicity, or
+real-valuedness is imposed.
+
+\begin{corollary}[Configuration-space equidistribution implies
+microlocal equidistribution]\label{rig:quantum}
+Suppose the geodesic flow is Liouville ergodic and
+\begin{equation}\label{rig:spatial-limit}
+ |\phi_j|^2\,dA\rightharpoonup dA.
+\end{equation}
+Then every semiclassical measure of the sequence \(\phi_j\) is \(L\),
+under the metric identification \(S^*M\simeq SM\).  Equivalently, for
+\(h_j=\rho_j^{-1}\) and every
+\(a\in C_c^\infty(T^*M)\),
+\begin{equation}\label{rig:phase-limit}
+ \big\langle\Op_{h_j}(a)\phi_j,\phi_j\big\rangle
+ \longrightarrow \int_{S^*M}a\dd L.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The standard semiclassical compactness theorem gives, from any
+subsequence, a further subsequence with a positive probability defect
+measure \(\mu\) supported on \(\{|\xi|_g=1\}\).
+The eigenvalue equation and the commutator identity give invariance
+under the Hamiltonian flow of \(|\xi|_g^2\), which on this energy surface
+is a constant reparametrization of the geodesic flow.
+For symbols depending only on \(x\), with a harmless energy cutoff,
+\eqref{rig:spatial-limit} gives \(\pi_*\mu=dA\).
+These semiclassical facts are recalled, for example, in
+\cite[Chapter~5]{Zworski}.
+
+Theorem~\ref{rig:theorem} yields \(\mu=L\).  Since the argument applies
+to every subsequence, all matrix elements in \eqref{rig:phase-limit} converge.
+\end{proof}
+
+For complex eigenfunctions, a semiclassical measure need not be
+reversal invariant.  The symmetrization and domination argument in
+Appendix~\ref{rig:main} is exactly what removes this issue.  In particular, the
+corollary does not silently restrict the choice of states inside
+multiple eigenspaces.
+
+\subsection{Eigenvalues, triple products, and the scalar criterion}
+
+Return to the $L^2(dV)$ normalization used in the remaining scalar
+formulas (rather than the $L^2(dA)$ normalization of the preceding
+corollary). The high eigenfunction being tested satisfies
+\[
+ \Delta u=Eu,\qquad \norm{u}_{L^2(dV)}=1.
+\]
+Here $E$ is its Laplace eigenvalue, and $E\to\infty$ through the
+spectrum of $\Delta$. Independently fix an orthonormal eigenbasis
+\[
+ \Delta\phi_m=E_m\phi_m,\qquad E_m=\mu_m^2,\qquad
+ 0=E_0<E_1\le E_2\le\cdots,\qquad \phi_0=V^{-1/2}.
+\]
+The numbers $\mu_m$ are the frequencies used in Greilhuber--Speciel
+\cite[Section~1]{GS2026}; $E_m$ are their squares. When testing a fixed
+mode $\phi_m$, the index $m$ stays fixed as $E$ tends to infinity.
+Eigenvalues are listed with multiplicity.
+
+The paper's triple-product convention is
+\begin{equation}\label{rig:triple-convention}
+ c_{ijk}=\inner{\phi_i\phi_j}{\phi_k}
+ =\int_M\phi_i\phi_j\overline{\phi_k}\dd V.
+\end{equation}
+Choose the basis real for the formulas below. This makes $c_{ijk}$ real
+and fully symmetric, with $c_{ij0}=V^{-1/2}\delta_{ij}$; it does not
+restrict the arbitrary complex eigenfunctions $u$ being tested.
+For any sequence of normalized exact eigenfunctions,
+spatial equidistribution is equivalent to
+\[
+ \int_M\phi_m|u_j|^2\dd V\longrightarrow0
+ \quad\text{for every fixed }m>0.
+\]
+Indeed finite eigenfunction sums are dense in $C(M)$ and the measures
+have mass one. Every semiclassical limit has this base marginal, so
+Theorem \ref{rig:theorem} gives full phase equidistribution.
+
+\status{Derived.}
+\begin{corollary}[Intrinsic scalar criterion]\label{rig:compression}
+On a compact hyperbolic surface, intrinsic QUE is equivalent to
+\[
+ \norm{\Pi_E M_{\phi_m}\Pi_E}_{2\to2}\longrightarrow0
+ \quad\text{for every fixed }m>0,
+\]
+where $\Pi_E$ is the exact $\Delta$-eigenspace projector.
+\end{corollary}
+
+For clarity, define
+\begin{equation}\label{rig:tensor-block}
+ I(E)=\{i:E_i=E\},\qquad
+ C_m(E)=(c_{ijm})_{i,j\in I(E)}.
+\end{equation}
+This real symmetric matrix represents the compression of $M_{\phi_m}$.
+For every normalized $u$ in that eigenspace, write
+\begin{equation}\label{rig:tensor-quadratic}
+ u=\sum_{i\in I(E)}z_i\phi_i,\qquad \sum_i|z_i|^2=1,
+ \qquad
+ A_m(u)=\int_M\phi_m|u|^2\dd V
+ =\sum_{i,j\in I(E)}z_i\overline{z_j}c_{ijm}
+ =z^*C_m(E)z.
+\end{equation}
+The last equality uses symmetry in $i,j$. It holds for complex $z$ as
+well as real $z$. Consequently the criterion is exactly
+\begin{equation}\label{rig:tensor-QUE}
+ \boxed{\quad
+ \norm{C_m(E)}_{\mathrm{op}}
+ =\sup_{\substack{\Delta u=Eu\\\norm{u}_2=1}}|A_m(u)|
+ \longrightarrow0\quad\text{for every fixed }m>0.
+ \quad}
+\end{equation}
+There is no uniformity over the test index $m$ in this assertion.
+If the spectrum is simple, $u$ in the eigenspace of $E_j$ is a scalar
+multiple of $\phi_j$, and \eqref{rig:tensor-QUE} reduces to
+\begin{equation}\label{rig:simple-diagonal}
+ c_{jjm}=\int_M\phi_m\phi_j^2\dd V\longrightarrow0
+ \quad(j\to\infty),\qquad\text{for every fixed }m>0.
+\end{equation}
+For a selected real eigenbasis with multiplicities, this diagonal
+condition gives equidistribution of that basis. The block norm is needed
+to include all superpositions inside repeated eigenspaces.
+
+The use of uniform-projection rigidity is precisely the implication
+\[
+ A_m(u_j)\to0\ \text{for every fixed }m>0
+ \ \Longrightarrow\ \pi_*\nu=dV/V
+ \ \Longrightarrow\ \nu=L
+\]
+for every semiclassical limit $\nu$. Semiclassical invariance supplies
+the hypothesis of Theorem~\ref{rig:theorem}; neither ergodicity nor
+absolute continuity of $\nu$ is assumed.
+
+\subsection{What quantum ergodicity already gives}
+\label{rig:density-one}
+
+\status{External quantum ergodicity, followed by its scalar consequences.}
+Liouville ergodicity already implies, for every fixed $m>0$,
+\begin{equation}\label{rig:mean-square-QE}
+ \frac1N\sum_{j=1}^N|c_{jjm}|^2\longrightarrow0;
+\end{equation}
+see \cite[Section~3]{DyatlovSurvey}. Equivalently, for each
+$\varepsilon>0$ the indices $j$ with $|c_{jjm}|\ge\varepsilon$ have
+density zero. The equivalence here also uses the uniform bound
+$|c_{jjm}|\le\norm{\phi_m}_\infty$.
+A diagonal selection gives a single density-one subset $S\subset\N$
+on which $c_{jjm}\to0$ for every fixed $m>0$. This is a common
+subsequence, not an unrestricted countable intersection of density-one
+sets. These conclusions hold for every chosen orthonormal eigenbasis;
+eigenvalue simplicity is not needed for quantum ergodicity.
+
+Under simple spectrum, the full-sequence assertion
+\eqref{rig:simple-diagonal} instead requires
+\begin{equation}\label{rig:finite-exceptions}
+ \#\{j:|c_{jjm}|\ge\varepsilon\}<\infty
+ \quad\text{for every fixed }m>0\text{ and every }\varepsilon>0.
+\end{equation}
+The unresolved step is elimination of the possible density-zero
+exceptional subsequence, rather than obtaining density-one decay anew.
+With multiplicities, intrinsic QUE additionally requires the
+basis-independent block estimate \eqref{rig:tensor-QUE}.
+
+Greilhuber--Speciel's exponential estimate
+\cite[Theorem~A]{GS2026}, with $m$ fixed, reads
+\[
+ |c_{mij}|\le C_m e^{-a_m|\mu_i-\mu_j|}.
+\]
+On the block $\mu_i=\mu_j$ it gives only $C_m$, hence no decay as the
+common frequency tends to infinity. Permuting the fixed and high indices
+does not create a uniform saving: the constants associated with a high
+first index are not controlled by the fixed-input statement.
+The spectral-support growth obtained by combining the multiplication
+argument with mixing and quantum ergodicity is discussed in Note~02.
+Counting increasingly many nonzero outputs does not, by itself, force
+the specified diagonal coefficient to decrease.
+
+\subsection{Finite witnesses}
+
+\status{Derived, nonquantitative.}
+\begin{corollary}[Finite scalar witnesses]\label{rig:witness}
+For every $a\in C(SM)$ and $\varepsilon>0$, there exist $N$ and
+$\delta>0$ such that every invariant probability $\mu$ satisfies
+\[
+ |\mu(a)-L(a)|\ge\varepsilon
+ \ \Longrightarrow\
+ \max_{1\le m\le N}|\mu(\phi_m\circ\pi)|\ge\delta.
+\]
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{rig:unique-fibre} with
+$U=\{\mu:|\mu(a)-L(a)|<\varepsilon\}$.
+Weak neighborhoods of $dA$ are generated by finitely many scalar
+coefficients, since finite eigenfunction sums are uniformly dense in $C(M)$.
+\end{proof}
+
+\section{The positive scalar resolvent defect}\label{rig:defect}
+
+For normalized $u$ define
+\begin{equation}
+ D(u)=
+ \sum_{m>0}\frac{|A_m(u)|^2}{E_m+2}
+ =
+ \inner{|u|^2-V^{-1}}{(\Delta+2)^{-1}(|u|^2-V^{-1})}.
+ \label{rig:D}
+\end{equation}
+This functional is nonnegative. The shift by $2$ matches the constant
+curvature stress identities; its positivity also makes it a convenient
+negative Sobolev norm. In the triple-product notation
+\eqref{rig:tensor-block}--\eqref{rig:tensor-quadratic}, it is
+\begin{equation}\label{rig:D-tensor}
+ D(u)=\sum_{m>0}\frac{|z^*C_m(E)z|^2}{\mu_m^2+2}.
+\end{equation}
+For a real basis eigenfunction $u=\phi_j$, this reduces to
+$D(\phi_j)=\sum_{m>0}|c_{jjm}|^2/(\mu_m^2+2)$.
+
+\status{Derived from a standard local mass bound.}
+\begin{proposition}[Uniform scalar tails]\label{rig:tails}
+There is a constant $C_M$ such that every normalized exact eigenfunction
+on $M$ satisfies
+\begin{align}
+ \sum_{E_m\le\Lambda}|A_m(u)|^2
+ &\le C_M(1+\sqrt{\Lambda}),\label{rig:count}\\
+ \sum_{E_m>\Lambda}\frac{|A_m(u)|^2}{E_m+2}
+ &\le \frac{C_M}{\sqrt{1+\Lambda}}.\label{rig:tail}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The local mass bound $\int_{B_s(x)}|u|^2\dd V\le C_Ms$ for
+$r^{-1}\le s\le s_0$ is recorded in \cite[(1.11)]{Sogge2015}.
+For $s<r^{-1}$, the surface bound $\norm{u}_\infty^2\le C_Mr$
+gives $\int_{B_s}|u|^2\le C_Mrs^2\le C_Ms$. Thus the probability
+$\nu_u=|u|^2\dd V$ has a uniform linear ball-mass bound at every small
+scale.
+
+The heat kernel upper bound and dyadic annuli imply, for $0<t\le1$,
+\[
+ \sup_x\int_M K_t(x,y)\dd\nu_u(y)\le C_Mt^{-1/2}.
+\]
+Integrating again against $\nu_u$ gives
+\[
+ \sum_m e^{-tE_m}|A_m(u)|^2\le C_Mt^{-1/2}.
+\]
+Take $t=\Lambda^{-1}$ for $\Lambda\ge1$ to get \eqref{rig:count}.
+Summing \eqref{rig:count} on the dyadic intervals
+$[2^k\Lambda,2^{k+1}\Lambda]$ gives \eqref{rig:tail}.
+\end{proof}
+
+\status{Derived, using Theorem \ref{rig:theorem}.}
+\begin{theorem}[One positive functional equivalent to QUE]
+\label{rig:D-QUE}
+For a compact hyperbolic surface, intrinsic QUE is equivalent to
+\[
+ \sup_{\substack{\Delta u=Eu\\
+ u\ {\rm real},\ \norm{u}_2=1}}D(u)\longrightarrow0.
+\]
+\end{theorem}
+\begin{proof}
+QUE makes every fixed scalar coefficient vanish. Uniform tails
+\eqref{rig:tail} then make the full sum tend to zero, uniformly over
+eigenspaces. Conversely $D(u)\to0$ gives all fixed scalar coefficients
+zero in every limit, and Theorem \ref{rig:theorem} gives phase QUE.
+For complex $u=v+iw$, its spatial density is a convex combination of
+the normalized densities of the nonzero real eigenfunctions $v,w$.
+The square root of $D$ is a norm of the centered density, so the real
+uniform criterion implies the complex one.
+\end{proof}
+
+The criterion remains an equivalence, not a proof of decay. The
+unconditional estimate is $D(u)=O_M(1)$. Its useful additional content
+is the uniform cutoff: a persistent defect must already appear in
+finitely many fixed scalar outputs. The tail estimate is needed to
+replace the individual fixed-mode conditions by the single full sum
+$D(u)$; it is not needed for the uniform-base-projection implication
+itself. In particular, the cutoff is fixed before the high-energy limit,
+and is then allowed to tend to infinity.
+
+\section{Pointwise scalar-plus-coboundary certificates}\label{rig:certificate}
+
+\status{Derived by separation of a convex cone.}
+\begin{proposition}[Finite scalar domination]\label{rig:hb}
+For real $a\in C^\infty(SM)$ and $\varepsilon>0$, there are finite real
+eigenfunction sums
+\[
+ f_\pm=\sum_{m=1}^N f_{\pm,m}\phi_m
+\]
+and real $g_\pm\in C^\infty(SM)$ such that
+\begin{equation}
+ \pm(a-L(a))\le\varepsilon+f_\pm\circ\pi+Xg_\pm
+ \quad\text{pointwise on }SM.
+ \label{rig:pointwise}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In the real Banach space $C(SM)$ consider
+\[
+ \mathcal E=
+ \{f\circ\pi+Xg:
+ f\in\operatorname{span}_{\rm finite}\{\phi_m:m>0\},\
+ g\in C^\infty(SM;\R)\}.
+\]
+If the affine space $\varepsilon-(a-L(a))+\mathcal E$ did not meet the
+open cone of strictly positive functions, a separating continuous
+linear functional would be positive and nonzero, vanish on
+$\mathcal E$, and be nonpositive on that affine space.
+Represent it by a positive measure and normalize its total mass to one.
+Annihilation of all $Xg$ implies invariance. Annihilation of all
+nonconstant scalar eigenfunctions implies uniform base projection.
+Theorem \ref{rig:theorem} identifies the measure as $L$. But its value
+on every element of the affine space is $\varepsilon>0$, a
+contradiction. The lower certificate follows by replacing $a$ by $-a$.
+\end{proof}
+
+No closedness of $\mathcal E$ is assumed. Separation from an open convex
+cone gives the continuous functional needed in the proof. The argument
+does not say that $\mathcal E$ is uniformly dense in all centered
+functions: the upper and lower certificates can be different.
+
+One can restrict $g$ to finite linear combinations of the short endpoint
+symbols
+\[
+ \overline{\phi_a(\pi z)}\phi_b(\pi G_{t_0}z),
+ \qquad 0<t_0<\operatorname{inj}(M).
+\]
+Their span is $C^\infty$-dense by the endpoint embedding and smooth
+extension to $M\times M$. Annihilation of their $X$-derivatives still
+implies invariance. Thus these certificates can be placed inside the
+same scalar-tensor framework as the endpoint construction.
+
+\subsection{Classical stability with finitely many coefficients}
+
+For an invariant probability, integrate \eqref{rig:pointwise} to get
+\begin{equation}
+ |\mu(a)-L(a)|
+ \le\varepsilon+
+ C_{a,\varepsilon}
+ \left(\sum_{m=1}^N
+ \frac{|\mu(\phi_m\circ\pi)|^2}{E_m+2}\right)^{1/2},
+ \label{rig:classical-bound}
+\end{equation}
+where one may take
+\[
+ C_{a,\varepsilon}=
+ \max_\pm\left(\sum_{m=1}^N(E_m+2)|f_{\pm,m}|^2\right)^{1/2}.
+\]
+The cutoff and constants exist but are not effectively bounded by the
+separation proof. This is a precise limitation, especially if one seeks
+a rate of QUE. In particular, the proof supplies no effective dependence
+of the number of modes, coefficients, or symbol seminorms on
+$\varepsilon$; choosing $\varepsilon=\varepsilon(E)$ without such
+control is not justified.
+
+\subsection{Quantum stability and exact commutators}
+
+Let $A=A^*\in\Psi^0(M)$ have principal symbol $a$, and choose
+selfadjoint $G_\pm\in\Psi^0(M)$ with symbols $g_\pm$. The principal
+symbol of $i[P,G_\pm]$ is $Xg_\pm$, with consistent Hamiltonian
+convention. The operators
+\[
+ \varepsilon I+M_{f_\pm}+i[P,G_\pm]\mp(A-L(a)I)
+\]
+have nonnegative principal symbol on $S^*M$. Sharp G{\aa}rding gives a
+lower bound by an operator of order $-1$. For $Pu=ru$, its expectation
+is $O(r^{-1})$, while
+\[
+ \inner{i[P,G_\pm]u}{u}=0
+\]
+exactly. Consequently
+\begin{equation}
+ \left|\inner{Au}{u}-L(a)\right|
+ \le\varepsilon+
+ C_{a,\varepsilon}
+ \left(\sum_{m=1}^N
+ \frac{|A_m(u)|^2}{E_m+2}\right)^{1/2}
++C'_{a,\varepsilon}r^{-1},
+ \label{rig:quantum-bound}
+\end{equation}
+uniformly over the whole exact eigenspace, where
+$A_m(u)=\int\phi_m|u|^2\dd V$.
+
+\begin{remark}[What exactness supplies]
+The commutator expectation vanishes because $u$ is an exact eigenfunction.
+For a quasimode it has an error involving its residual and $G_\pm$.
+This observation does not by itself produce a stronger scalar bound:
+the term involving $A_m(u)$ remains the unresolved part of QUE.
+\end{remark}
+
+\section{Finite-dimensional stress domination}\label{rig:TT}
+
+On a hyperbolic surface let
+\[
+ h_u=du\otimes du-\frac12|du|^2g
+ =E\Hess^0(\Delta+2)^{-1}(u^2)+q_u,\qquad q_u\in\TT(M).
+\]
+For a fixed real TT tensor $\tau$, define
+\[
+ D_\tau=-\operatorname{div}(\tau^\sharp\nabla),
+ \qquad A_\tau=P^{-1}D_\tau P^{-1},
+\]
+where the inverse of $P$ annihilates constants. This is a selfadjoint
+order-zero operator with mean-zero principal symbol
+$a_\tau(x,\xi)=\tau_x(\xi^\sharp,\xi^\sharp)/|\xi|^2$. For real $u$,
+\[
+ \inner{A_\tau u}{u}=\frac{\inner{q_u}{\tau}}E.
+\]
+The scalar Hessian part is orthogonal to $\tau$.
+
+Apply \eqref{rig:quantum-bound} to an orthonormal basis of the
+$6g-6$ dimensional TT space. For every $\varepsilon>0$, there are a
+finite $N$ and constants independent of $u,E$ such that
+\begin{equation}
+ \frac{\norm{q_u}_2}{E}
+ \le\varepsilon+
+ C_\varepsilon\left(\sum_{m=1}^N
+ \frac{A_m^2}{E_m+2}\right)^{1/2}
++C'_\varepsilon E^{-1/2}.
+ \label{rig:TT-control}
+\end{equation}
+Thus an angular TT bias cannot persist when every fixed scalar diagonal
+coefficient vanishes. The implicit constants in this inequality do not
+yield a contraction of $D(u)$; no such contraction has been proved.
+
+\section{Compactness stability}\label{rig:stability}
+
+The qualitative assertions use one elementary compactness fact.
+\begin{lemma}[Compactness at a unique fibre]\label{rig:unique-fibre}
+Let $K,Z$ be compact metrizable spaces, let $F:K\to Z$ be continuous,
+and suppose $F^{-1}(z_0)=\{x_0\}$. For every open neighborhood $U$ of $x_0$
+there is a neighborhood $V$ of $z_0$ such that $F^{-1}(V)\subset U$.
+\end{lemma}
+\begin{proof}
+The compact set $F(K\setminus U)$ does not contain $z_0$; take its complement.
+\end{proof}
+
+Here $K$ is the compact space of geodesic-invariant probabilities,
+$F=\pi_*$, and the unique fibre over $dA$ is $\{L\}$ by
+Theorem~\ref{rig:theorem}. This gives both finite scalar witnesses and
+qualitative projection stability. The next statement also allows
+invariance to hold only in the limit.
+
+
+\begin{proposition}[Asymptotic invariance]\label{rig:compactness}
+Under the hypotheses on \(M\) in Theorem~\ref{rig:theorem}, let
+\(\mu_j\in\Prob(SM)\).  Assume
+\begin{equation}\label{rig:asymptotic-invariance}
+ \pi_*\mu_j\rightharpoonup dA,\qquad
+ \int_{SM}Xa\dd\mu_j\longrightarrow0
+       \quad\text{for every }a\in C^\infty(SM).
+\end{equation}
+Then \(\mu_j\rightharpoonup L\).
+\end{proposition}
+
+\begin{proof}
+Compactness of \(SM\) makes its probability measures weakly compact.
+Any subsequential limit \(\mu\) satisfies \(\pi_*\mu=dA\) and
+\(\mu(Xa)=0\) for every smooth \(a\).  The latter condition implies
+geodesic invariance by differentiating \(\mu(a\circ g_t)\).
+Theorem~\ref{rig:theorem} therefore gives \(\mu=L\).
+Since every convergent subsequence has this limit, the whole sequence
+converges.
+\end{proof}
+
+There is also a qualitative modulus of stability on exactly invariant
+probabilities.  Fix metrics \(d_Z,d_M\) that induce weak convergence on
+\(\Prob(SM)\) and \(\Prob(M)\), respectively.
+
+\begin{corollary}\label{rig:modulus}
+For every \(\varepsilon>0\), there is \(\delta>0\) such that every
+geodesic-invariant \(\mu\in\Prob(SM)\) with
+\[
+ d_M(\pi_*\mu,dA)<\delta
+\]
+satisfies \(d_Z(\mu,L)<\varepsilon\).
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{rig:unique-fibre} to the weak neighborhoods defined by
+$d_Z$ and $d_M$.
+\end{proof}
+
+This corollary supplies no explicit rate.  It is a compactness
+consequence of uniqueness at the particular marginal \(dA\), not an
+assertion that projection is injective on all invariant measures.
+
+\subsection{The effective projection problem}
+\label{rig:effective-projection}
+
+On a fixed hyperbolic surface, the quantitative problem is to make the
+compactness modulus explicit:
+\begin{equation}\label{rig:effective-modulus}
+ |\nu(a)-L(a)|
+ \le\omega_{a,M}\!\left(
+     \norm{\pi_*\nu-dV/V}_{H^{-2}(M)}\right),
+ \qquad \omega_{a,M}(t)\longrightarrow0\quad(t\downarrow0).
+\end{equation}
+Section~\ref{rig:quantitative-Nov11} gives logarithmic moduli by a finite
+inverse argument, and Section~\ref{rig:finite-energy-Nov11} gives a
+finite-energy version with a controlled positivity defect. Effective
+costs for the separate pointwise certificates remain open. None of these
+conversion estimates proves decay of the scalar quantum defect.
+
+\section{Quantitative projection rigidity and a finite-energy reduction}
+\label{rig:quantitative-Nov11}
+
+\status{Derived and independently checked on 11 November 2026.
+These quantitative reductions leave open whether the scalar defect
+tends to zero. No priority claim is made.}
+
+In this section use probability area $dA=dV/V$, a real orthonormal scalar
+basis $\psi_0=1,\psi_m=\sqrt V\phi_m$, and Liouville probability $L$.
+For a probability $\sigma$ on the base set
+\[
+ \mathfrak D(\sigma)=\sum_{m>0}
+       \frac{|\sigma(\psi_m)|^2}{E_m+2}.
+\]
+For $\|u\|_{L^2(dA)}=1$, write $\mathfrak D(u)=\mathfrak D(|u|^2dA)$.
+If $v=u/\sqrt V$ is normalized in $L^2(dV)$, then
+$\mathfrak D(u)=V D(v)$, with $D$ as in \eqref{rig:D}.
+
+\subsection{A finite inverse estimate}
+
+We record the estimates used to quantify the finite inverse proof of
+Note~16. Sobolev norms on $Y=SM$ can be defined using
+$\mathcal E=1+\Omega-2\mathsf V^2$, with positive Casimir convention
+$\Omega|_{\Omega_0}=\Delta$ and $\mathsf V$ the vertical generator.
+Let $\eta$ be a real, reversal-even, invariant distribution of mass one.
+Remove its nonconstant spherical part $w$, so
+$d=\eta-L-w$ has zero base coefficient and only even nonspherical modes.
+The spherical response estimate of Note~18 gives
+\begin{equation}\label{rig:spherical-negative-bound}
+ \|w\|_{H^{-2}(Y)}
+ \le C\|\pi_*\eta-dA\|_{H^{-1}(M)}=:C\delta.
+\end{equation}
+This follows by summing the normalized spherical ladder coefficients,
+whose squared response factors are at most one, against the elliptic
+weights: $\sum_{k\ge0}(1+E_m+8k^2)^{-2}\le C(1+E_m)^{-1}$.
+The same summation defines the spherical extension in $H^{-2}$.
+It does not assert positivity of $w$ or $d$.
+
+Form the one-sided formal series
+$A=1+\sum_{k\ge1}d_{2k}$ and its formal inverse
+$B=1+\sum_{k\ge1}b_{2k}$. All its coefficients are smooth: the
+zero-base transport recurrence successively solves elliptic lowering
+equations. Both series are formally invariant. Put
+$B_N=1+\sum_{k=1}^Nb_{2k}$.
+The same finite Fourier multiplication as in Note~16 gives
+\begin{equation}\label{rig:perturbed-inverse-identity}
+ \|B_N\|_2^2+\eta(|B_N|^2)=2+w(|B_N|^2).
+\end{equation}
+Every term pairs a distribution with a smooth finite sum; no product of
+distributions occurs.
+
+The coefficients $b_{2k}$ lie in the sum of discrete-series copies whose
+lowest weights are at most $2k$. Consequently $B_N$ has elliptic spectral
+support in $[0,C(1+N)^2]$. Spectral Bernstein and product estimates give
+\[
+ \|B_N\|_{H^q}\le C_q(1+N)^q\|B_N\|_2,
+ \qquad
+ \||B_N|^2\|_{H^2}\le C(1+N)^4\|B_N\|_2^2.
+\]
+Suppose in addition that, for some fixed integer $s\ge2$ and $t\ge0$,
+\begin{equation}\label{rig:approx-positive}
+ \eta(|b|^2)\ge-Ct\|b\|_{H^{s+2}}^2
+ \qquad(b\in C^\infty(Y)).
+\end{equation}
+Then \eqref{rig:perturbed-inverse-identity} implies
+\begin{equation}\label{rig:inverse-absorb}
+ \bigl(1-C\delta(1+N)^4-Ct(1+N)^{2s+4}\bigr)\|B_N\|_2^2\le2.
+\end{equation}
+
+There is also a useful lower propagation estimate. Orthogonality of
+irreducible copies and their explicit lowering factors imply
+\[
+ \|b_{2(k+j)}\|_2^2\ge\frac{\|b_{2k}\|_2^2}{4(j+1)}
+ \quad(j\ge0).
+\]
+Indeed, in a copy starting at weight $2\ell$, the squared step factor
+from weight $2m$ to $2m+2$ is
+\[
+ \frac{(m-\ell+1/2)(m+\ell)}
+      {(m-\ell+1)(m+\ell+1/2)};
+\]
+Each factor increases with $m-\ell$ and with $\ell\ge1$, so the
+smallest product starts at $m=\ell=1$. That product is exactly
+\[
+ \frac{(1/2)_j}{j!}\frac{(2)_j}{(5/2)_j}
+ =\frac{3(j+1)}{(2j+1)(2j+3)}
+ \ge\frac{3}{4(j+1)}\ge\frac1{4(j+1)}.
+\]
+If \eqref{rig:inverse-absorb} yields $\|B_N\|_2^2\le4$, this gives
+\begin{equation}\label{rig:harmonic-mode-decay}
+ \|b_{2k}\|_2^2\le\frac{16}{H_{N-k+1}},
+ \qquad H_n=\sum_{j=1}^n\frac1j.
+\end{equation}
+Also $\mathcal E\ge1-\mathsf V^2$ as quadratic forms, so its eigenvalue
+on weight $2k$ is at least $1+4k^2$. This lower bound controls negative
+Sobolev norms of the angular sum. For
+$K=\lfloor(\log N)^{1/20}\rfloor$, elliptic Bernstein bounds and
+\eqref{rig:harmonic-mode-decay} give
+\[
+ \|B_K-1\|_{H^{-2}}\le C(\log N)^{-1/2},\qquad
+ \|B_K-1\|_{C^2}\le C K^{9/2}(\log N)^{-1/2}=o(1).
+\]
+For large $N$, the fibre polynomial $B_K$ has no zero in the closed
+unit disk, by Rouch\'e's theorem applied at each base point. Thus
+$q_K=B_K^{-1}$ has only nonnegative even fibre weights, its first $K$
+coefficients agree with those of $A$, and
+\begin{equation}\label{rig:inverse-low-test}
+ |\langle q_K-1,a\rangle|
+ \le C(\log N)^{-1/2}\|a\|_{H^2}.
+\end{equation}
+Here multiplication by $1/B_K$, uniformly bounded in $C^2$, is bounded
+on $H^{-2}$. The remaining angular tail is estimated using the actual
+distribution norm of $\eta$, not a fictitious positivity or total
+variation bound for it.
+
+\subsection{Classical logarithmic moduli}
+
+\begin{proposition}\label{rig:classical-log}
+Let $\nu$ be a reversal-even invariant probability and
+$\delta=\|\pi_*\nu-dA\|_{H^{-1}}$. For smooth $a$,
+\[
+ |\nu(a)-L(a)|\le
+ \frac{C_M(\|a\|_{H^2}+\|\mathsf V^{11}a\|_\infty)}
+ {\sqrt{\log(e+\delta^{-1})}}.
+\]
+At $\delta=0$ the right side is interpreted as zero.
+For arbitrary invariant probabilities, there is a fixed finite smooth
+seminorm $\mathcal N(a)$ such that
+\[
+ |\mu(a)-L(a)|\le
+ \frac{C_M\mathcal N(a)}
+ {\sqrt{\log\log(e^e+\delta^{-1})}},
+ \qquad \delta=\|\pi_*\mu-dA\|_{H^{-1}}.
+\]
+The same logarithmic types hold with $H^{-2}$ in place of $H^{-1}$.
+\end{proposition}
+
+\begin{proof}
+For the even measure take $t=0$ and
+$N=\lfloor c\delta^{-1/4}\rfloor$ in
+\eqref{rig:inverse-absorb}. The low modes follow from
+\eqref{rig:inverse-low-test} and \eqref{rig:spherical-negative-bound}.
+The high modes of the probability are bounded by their total variation
+and eleven integrations by parts in the fibre variable:
+$\sum_{|k|>K}\|a_k\|_\infty\le C K^{-10}\|\mathsf V^{11}a\|_\infty$.
+With the specified $K$ this is $O((\log N)^{-1/2})$.
+The spherical correction is controlled separately in $H^{-2}$.
+
+For general $\mu$, set $\nu=(\mu+\iota_*\mu)/2$, so $\mu\le2\nu$.
+Center $a$ and let $a_T=T^{-1}\int_0^Ta\circ G_t\,dt$.
+Invariance and Cauchy--Schwarz give
+$|\mu(a)|^2\le2\nu(|a_T|^2)$.
+Exponential mixing gives $L(|a_T|^2)\le C_a/T$; the finite seminorm
+in the even estimate grows at most exponentially in $T$.
+Take a sufficiently small multiple of $\log\log(e^e+\delta^{-1})$.
+The mixing input is \cite{Liverani2004}.
+
+Finally invariant probabilities have a uniform base ball bound
+$\pi_*\mu(B(x,\rho))\le C_M\rho$. One proof time-averages the indicator
+of the ball over a fixed interval shorter than the injectivity radius:
+each lifted geodesic spends at most $C\rho$ there. The heat-kernel
+argument of Proposition~\ref{rig:tails} gives a uniform $H^{-5/8}$ bound.
+Interpolation yields
+$\|\pi_*\mu-dA\|_{H^{-1}}
+\le C\|\pi_*\mu-dA\|_{H^{-2}}^{3/11}$,
+which changes only constants inside the logarithms.
+\end{proof}
+
+\subsection{Finite-energy quantum states}
+\label{rig:finite-energy-Nov11}
+
+\begin{theorem}\label{rig:quantum-log}
+There is a fixed integer $s\ge2$ such that the following holds uniformly
+over real unit vectors in every sufficiently high exact eigenspace.
+Put $h=(E-1/4)^{-1/2}$ and
+\[
+ \beta=\frac4{(s+1)(s+2)},\qquad
+ \epsilon_u=\sqrt{\mathfrak D(u)}+h^\beta.
+\]
+For a fixed selfadjoint semiclassical quantization $W_u$,
+\begin{equation}\label{rig:quantum-real-rate}
+ |W_u(a)-L(a)|\le
+ \frac{C_M\|a\|_{H^{s+10}}}
+ {\sqrt{\log(e+\epsilon_u^{-1})}}.
+\end{equation}
+The same bound holds for real positive density matrices supported in
+one exact eigenspace, with $\mathfrak D$ formed from their total spatial
+density. For complex unit eigenfunctions,
+\begin{equation}\label{rig:quantum-complex-rate}
+ |W_u(a)-L(a)|\le
+ \frac{C_a}{\sqrt{\log\log(e^e+\epsilon_u^{-1})}}.
+\end{equation}
+These estimates do not assert that $\epsilon_u\to0$.
+\end{theorem}
+
+\begin{proof}
+The normalized Patterson--Sullivan distribution $PS_u$ is exactly
+invariant, reversal-even, and of mass one. The comparison of
+\cite[revised author version, Theorem 1.1, Proposition 3.3 and Section 4.2]{AZ2007} gives,
+after increasing a fixed integer $s$,
+\begin{equation}\label{rig:PS-uniform}
+ \|PS_u\|_{H^{-s}}\le C,
+ \qquad\|PS_u-W_u\|_{H^{-s}}\le Ch.
+\end{equation}
+The uniformity is over all real vectors, not a preferred eigenbasis.
+If a fixed-test bound failed, an offending sequence of vectors at
+distinct energies could be completed to an orthonormal eigenbasis,
+contradicting the fixed-test comparison. Uniform boundedness on
+$C^\infty$ then supplies one finite Sobolev order. Polarization and
+convexity give the real density-matrix version.
+
+Define a bounded central heat multiplier $S_t(\Omega)$ by
+$S_t(\Lambda)=e^{-t\Lambda}$ for $\Lambda\ge0$ and $S_t(\Lambda)=1$
+for $\Lambda<0$, and put
+$\eta=\operatorname{Re}S_t(\Omega)^*PS_u$.
+It remains invariant, even, and normalized. It need not be positive.
+The elliptic joint calculus gives
+\[
+ \|\eta\|_{H^{-s}}\le C,
+ \|\eta-W_u\|_{H^{-s-2}}\le C(t+h),
+\]
+and, because the scalar restriction is the ordinary heat multiplier,
+\[
+ \|\pi_*\eta-dA\|_{H^{-1}}
+ \le C\sqrt{\mathfrak D(u)}+Ch\,t^{-(s-1)/2}.
+\]
+Semiclassical positivity and the second estimate give
+\eqref{rig:approx-positive} when $t\ge h$ (increase $s$ if needed
+to bound the symbol-product remainder).
+
+Choose $t=h^{2/(s+1)}$. Then the scalar error is at most
+$C(\sqrt{\mathfrak D(u)}+t)$, and
+$t\epsilon_u^{-(s+2)/2}\le1$.
+Taking $N=\lfloor c\epsilon_u^{-1/4}\rfloor$ with fixed small $c$
+absorbs both errors in \eqref{rig:inverse-absorb}.
+Use \eqref{rig:inverse-low-test} with
+$K=\lfloor(\log N)^{1/20}\rfloor$.
+For the high angular modes use the uniform $H^{-s}$ norm, obtaining
+$C K^{-10}\|a\|_{H^{s+10}}$, rather than a total variation bound.
+The $O(t)$ comparison back to $W_u$ and the spherical term are smaller
+than the displayed logarithmic bound. Bounded values of $N$ are
+absorbed by enlarging the constant. This proves
+\eqref{rig:quantum-real-rate}.
+
+For complex $u$, let
+$\tau=(|u\rangle\langle u|+|\overline u\rangle\langle\overline u|)/2$.
+It is a real positive density matrix with the same spatial density and
+$|u\rangle\langle u|\le2\tau$. Average a centered observable under the
+exact wave group for time $T$. Cauchy--Schwarz bounds its expectation
+by twice the $\tau$-expectation of the averaged operator's square.
+Egorov, the real estimate, and exponential mixing give a bound
+$C_a/T+C_a e^{CT}/\sqrt{\log(e+\epsilon_u^{-1})}+O(h e^{CT})$
+for the squared discrepancy. A sufficiently small multiple of
+$\log\log(e^e+\epsilon_u^{-1})$ gives
+\eqref{rig:quantum-complex-rate}. This time is below the ordinary
+logarithmic Egorov scale because $\epsilon_u\ge h^\beta$.
+\end{proof}
+
+The new conclusion is a rate for converting scalar control into phase
+control. The unsolved step is still uniform decay of $\mathfrak D(u)$.
+In particular, exact invariance of $PS_u$ was not used as a substitute
+for quantum positivity: the controlled inequality
+\eqref{rig:approx-positive} is essential.
+
+\section{Han's critical-time criterion and the scalar defect}
+\label{rig:Han}
+
+\status{External criterion from \cite{Han2026}; the scalar identities and
+comparison below are deductions from its fixed-symbol formulas. Added
+4 November 2026.}
+
+Here $M$ is a compact surface of curvature $-1$. To match
+\cite{Han2026}, write
+\[
+ \Delta u_j=E_j u_j,\qquad \norm{u_j}_2=1,\qquad
+ E_j=h_j^{-2}+\tfrac14,\qquad
+ T_{E,j}=\tfrac12|\log h_j|.
+\]
+Only sufficiently high eigenvalues are considered. Let $Q=X$ generate
+the unit-speed geodesic flow $a_t$, and let $U_+$ be Han's
+\emph{stable} horocycle generator, normalized by $[Q,U_+]=U_+$.
+This convention is separate from any notation for an expanding
+horocycle generator elsewhere in the collection. Put
+\[
+ W_j(b)=\inner{\Op^\Gamma_{h_j}(b)u_j}{u_j},
+ \qquad b\in C^\infty(SM),
+\]
+using Zelditch's quantization through the forward endpoint. Our $L^2$
+normalization uses $\dd V$; rescaling $u_j$ by $\sqrt V$ gives Han's
+normalization with $\dd V/V$ and leaves these expectations unchanged.
+For a base function $f$, $W_j(f\circ\pi)=\int_M f|u_j|^2\dd V$.
+
+For $F=f\circ\pi$, \cite[Theorem 2.5]{Han2026} gives
+\begin{equation}
+ (\Delta f)\circ\pi=-Q^2F-U_+^2F+QF.
+ \label{rig:Han-base}
+\end{equation}
+Consequently, every geodesic-invariant probability $\nu$ satisfies
+\begin{equation}
+ \nu(U_+^2F)=-(\pi_*\nu)(\Delta f).
+ \label{rig:Han-limit-base}
+\end{equation}
+The $QF$ and $Q^2F$ integrals vanish by invariance. In particular,
+$\nu(U_+^2(\phi_m\circ\pi))=-E_m\nu(\phi_m\circ\pi)$.
+Thus annihilation of $U_+^2F$ for every base function $f$ is exactly
+uniformity of the base projection. The passage from that conclusion
+to $\nu=L$ uses Theorem~\ref{rig:theorem}.
+
+\begin{proposition}[Fixed-base infinitesimal horocycle defect]
+\label{rig:Han-fixed-base}
+For each fixed $f\in C^\infty(M)$,
+\begin{equation}
+ W_j(U_+^2F)
+ =-\int_M(\Delta f)|u_j|^2\dd V+R_j(f),
+ \qquad |R_j(f)|\le h_j\mathcal N(f),
+ \label{rig:Han-quantum-base}
+\end{equation}
+uniformly over normalized vectors in exact eigenspaces, where the fixed
+seminorm $\mathcal N$ can be taken to be
+\[
+ \mathcal N(f)=\frac52\left(
+ \norm{(Q^2+U_+^2)F}_{C^2(SM)}
+ +\norm{(Q^2+U_+^2)QF}_{C^2(SM)}\right).
+\]
+The $C^2$ norm here is taken in Han's frame $\{Q,U_+,U_-\}$.
+\end{proposition}
+\begin{proof}
+The fixed-symbol commutator identity \cite[(3.3)]{Han2026} is
+\[
+ W_j(Qb)=\frac{ih_j}{2}W_j((Q^2+U_+^2)b).
+\]
+Apply it to $b=F$ and $b=QF$. Han's uniform bound
+$|W_j(b)|\le5\norm{b}_{C^2(SM)}$
+\cite[Lemma 4.3]{Han2026} then bounds
+$R_j(f)=W_j(QF)-W_j(Q^2F)$ by the stated seminorm.
+Equation~\eqref{rig:Han-base} gives the identity.
+\end{proof}
+
+Since $\int_M\Delta f\dd V=0$, Cauchy--Schwarz in the scalar spectral
+expansion gives the concrete comparison
+\begin{equation}
+ |W_j(U_+^2F)|
+ \le D(u_j)^{1/2}
+       \norm{(\Delta+2)^{1/2}\Delta f}_2
+       +h_j\mathcal N(f).
+ \label{rig:Han-D-bound}
+\end{equation}
+Indeed the two squared factors in that Cauchy--Schwarz inequality are
+$\sum_{m>0}|A_m(u_j)|^2/(E_m+2)$ and
+$\sum_{m>0}(E_m+2)E_m^2|\inner{f}{\phi_m}|^2$.
+Conversely, if $W_j(U_+^2(\phi_m\circ\pi))\to0$ for every fixed $m>0$,
+then \eqref{rig:Han-quantum-base} gives $A_m(u_j)\to0$.
+The uniform tail \eqref{rig:tail}, first with a fixed cutoff and then
+with the cutoff tending to infinity, gives $D(u_j)\to0$.
+Together with Theorem~\ref{rig:theorem}, these are equivalent
+qualitative criteria for phase equidistribution of the sequence.
+No polynomial rate for the full phase measure follows from this
+nonquantitative rigidity argument alone.
+
+Han's additional criterion \cite[Theorem 1.2]{Han2026} is
+\begin{equation}
+ W_j(b\circ a_{-T_{E,j}})-W_j(b)\longrightarrow0
+ \quad\text{for every fixed }b\in C^\infty(SM).
+ \label{rig:Han-critical}
+\end{equation}
+It is equivalent to phase equidistribution, and hence to the preceding
+scalar criteria. The formula is specific to the stated quantization and
+concerns diagonal expectations, rather than an operator-norm Egorov
+estimate. It supplies no new decay bound for $A_m(u_j)$ or $D(u_j)$.
+In particular, a fourth-moment bound deduced under a Liouville-limit
+hypothesis cannot be used to verify \eqref{rig:Han-critical} without an
+independent estimate. Nor does the criterion itself give a mixed-row
+positivity estimate or cancellation in the off-diagonal resonant loops
+of the spectral-spreading document.
+
+\section{A quantitative angular stationarity identity}
+\label{rig:angular-stationarity}
+
+Use the frame and Fourier conventions of Appendix~\ref{rig:main},
+and assume curvature $-1$. Every norm uses probability
+Liouville measure $L$; multiplying the reference measure by the constant
+$V$ gives the identical formula with $dY=dV\,d\theta/(2\pi)$.
+To distinguish the rotation generator from the area, write
+$\mathsf V=V_{\rm vert}$.
+
+For a smooth function $m$, define the fibre Hilbert transform by
+\begin{equation}\label{rig:fibre-hilbert}
+ \mathcal Hm=\sum_{k\in\mathbb Z}-\iu\operatorname{sgn}(k)m_k,
+ \qquad m_k=P_km,\qquad \operatorname{sgn}(0)=0.
+\end{equation}
+
+\begin{proposition}[Hilbert--Pestov defect identity]
+\label{rig:hilbert-pestov}
+Let $m\in C^\infty(SM;\R)$ satisfy $m\circ\iota=m$, and set
+\[
+ \rho=m_0,\qquad g=\mathcal Hm,\qquad r=\mathcal H(Xm).
+\]
+Then
+\begin{equation}\label{rig:hilbert-transport}
+ Xg=H\rho+r,
+\end{equation}
+and
+\begin{equation}\label{rig:angular-defect-identity}
+ \boxed{\quad
+ \|X\mathsf V\mathcal Hm\|_2^2+\|\mathsf Vm\|_2^2
+ =\sum_{|k|\ge3}(k^2-1)\|(Xm)_k\|_2^2.
+ \quad}
+\end{equation}
+Only odd $k$ occur on the right. Positivity and normalization of $m$ are
+not required for this exact identity.
+\end{proposition}
+
+\begin{proof}
+The weight-$k$ coefficient of $X\mathcal Hm-\mathcal HXm$ is
+\[
+ -\iu\bigl(\operatorname{sgn}(k-1)-\operatorname{sgn}(k)\bigr)
+       \eta_+m_{k-1}
+ -\iu\bigl(\operatorname{sgn}(k+1)-\operatorname{sgn}(k)\bigr)
+       \eta_-m_{k+1}.
+\]
+For $k=1,-1$ these give $\iu\eta_+\rho$ and
+$-\iu\eta_-\rho$, respectively. The possible weight-zero term is
+$\iu\eta_+m_{-1}-\iu\eta_-m_1$, which vanishes because $m$ is even.
+All other coefficients vanish. Since
+$H=\iu(\eta_+-\eta_-)$, this proves \eqref{rig:hilbert-transport} with
+the stated signs.
+
+Apply \eqref{rig:pestov} to $g$ with $K=-1$:
+\[
+ \|X\mathsf Vg\|_2^2+\|\mathsf Vg\|_2^2
+ =\|\mathsf VXg\|_2^2-\|Xg\|_2^2.
+\]
+Put $a=H\rho$. Its weights are $\pm1$, so
+$\mathsf V^2a=-a$ and $\|\mathsf Va\|_2=\|a\|_2$. Skew-adjointness of
+$\mathsf V$ also gives
+\[
+ (\mathsf Va,\mathsf Vr)=(a,r).
+\]
+Thus substituting $Xg=a+r$ cancels both the pure-$\rho$ terms and all
+cross terms. The right side becomes
+$\|\mathsf Vr\|_2^2-\|r\|_2^2$. Fourier orthogonality gives
+\[
+ \|\mathsf Vr\|_2^2-\|r\|_2^2
+ =\sum_k(k^2-1)\|r_k\|_2^2.
+\]
+The function $Xm$ is odd, so its zeroth mode is zero and its weights are
+odd. The Hilbert transform is isometric on those nonzero modes; the
+weights $\pm1$ have zero coefficient $k^2-1$. Finally
+$\|\mathsf Vg\|_2=\|\mathsf Vm\|_2$, proving
+\eqref{rig:angular-defect-identity}.
+\end{proof}
+
+\begin{corollary}[A sufficient strong stationarity estimate]
+\label{rig:strong-angular-criterion}
+Let $m_j\in C^\infty(SM;\R)$ be nonnegative even densities with
+$\int m_j\,dL=1$. Suppose
+\begin{align}
+ \int_{SM}(Xa)m_j\,dL&\longrightarrow0
+       &&\text{for every }a\in C^\infty(SM),
+       \label{rig:weak-stationarity-for-defect}\\
+ \sum_{|k|\ge3}(k^2-1)\|(Xm_j)_k\|_2^2&\longrightarrow0.
+       \label{rig:strong-stationarity-for-defect}
+\end{align}
+Then $m_j\,dL\rightharpoonup L$.
+\end{corollary}
+
+\begin{proof}
+Equation \eqref{rig:angular-defect-identity} and fibre Poincar\'e for
+even functions imply
+\[
+ \|m_j-(m_j)_0\|_2
+ \le\frac12\|\mathsf Vm_j\|_2\longrightarrow0.
+\]
+Every weak probability limit is therefore angularly uniform, of the form
+$d\tau(x)\,d\theta/(2\pi)$ for a base probability $\tau$. It is invariant
+by \eqref{rig:weak-stationarity-for-defect}. Testing this invariance
+against $X(f\circ\pi)$ gives
+\[
+ 0=\int_{SM}X^2(f\circ\pi)\,d\mu
+   =-\frac12\int_M\Delta f\,d\tau.
+\]
+Hence $\tau$ is a distributionally harmonic probability and equals $dA$.
+Every limit is $L$, as claimed.
+\end{proof}
+
+The weak stationarity assumption in this corollary is separate and
+necessary. A nonconstant base density $m=\rho\circ\pi$ has zero right
+side in \eqref{rig:angular-defect-identity}, but its $Xm$ has weights
+$\pm1$ and need not vanish. The identity suppresses angular anisotropy;
+the weak stationarity condition then suppresses the remaining base bias.
+
+\status{Unproved quantum input.}
+No construction of positive exact-eigenfunction lifts in the notes
+establishes \eqref{rig:strong-stationarity-for-defect}. Bounds on $Xm_j$
+against fixed smooth tests, or even small total-variation defect, do not
+control this vertically weighted $L^2$ norm. The smooth-marginal theorem
+requires exact invariance; finite-energy smoothness and weak stationarity
+cannot be substituted for it. The heat-regularized countermodels in
+Note~05 make that distinction explicit.
+
+\section{What this closes and what it leaves open}\label{rig:limits}
+
+The reduction removes the need for an independent proof of
+equidistribution in every angular representation after scalar QUE has
+been proved. It also gives finite pointwise certificates for a fixed
+phase observable, and hence finite scalar inequalities on exact
+eigenfunctions.
+
+Theorem~\ref{rig:regular-marginal} gives an alternative proof for a
+$C^{1,\alpha}$ base density in constant curvature; Note~16 reaches the
+sharp $H^{1/2}$ threshold, with subcritical examples in Note~17.
+None of these arguments supplies the required regularity for quantum
+limits. Proposition
+\ref{rig:hilbert-pestov} identifies an exact angular coercivity formula
+for smooth even positive approximations; its strong defect hypothesis
+\eqref{rig:strong-stationarity-for-defect} remains unproved for actual
+eigenfunction lifts. These particular statements are not explicit moduli;
+the separate finite inverse argument in Section~\ref{rig:quantitative-Nov11}
+now supplies logarithmic weak-projection and finite-energy moduli.
+
+It does not prove a bound $A_m(u)=o(1)$ for any prescribed nonconstant
+fixed $\phi_m$ uniformly over all high exact eigenspaces. This full-spectrum
+statement is stronger than the density-one decay already supplied by
+quantum ergodicity in Section~\ref{rig:density-one}. The unknown
+quantity $D(u)$ can still have a positive limsup under the scalar bounds
+currently available. Effective control of the certificate costs, or a
+new mixed-row positivity inequality that forces $D(u)$ to decrease,
+would be a further step rather than a consequence already established.
+
+\appendix
+
+\section{Herglotz--Cayley rigidity}\label{rig:main}
+\status{Proved below. The argument uses positivity, fixed-mode elliptic
+regularity, and Liouville ergodicity; no claim of literature priority is made.}
+\subsection{Fourier and transport conventions}
+
+Let \((M,g)\) be a closed, connected, oriented, smooth Riemannian surface.
+Write
+\[
+ dA=\frac{\dd V}{V},\qquad V=\operatorname{area}(M),\qquad Z=SM,\qquad \pi:Z\longrightarrow M,
+\]
+and let \(L\) be normalized Liouville measure.  Its disintegration is
+\[
+ \int_Z a\dd L
+ =\int_M\frac{1}{2\pi}\int_0^{2\pi}a(x,R_\theta v)\dd\theta\dd A(x),
+\]
+where \(v\in S_xM\) is arbitrary and \(R_\theta\) denotes positive rotation
+in the oriented tangent plane.
+
+Let \(g_t\) be the geodesic flow, \(X\) its generator, and \(V_{\rm vert}\) the
+generator of \(R_\theta\).  Set
+\begin{equation}\label{rig:operators}
+ H=[V_{\rm vert},X],\qquad
+ \eta_+=\frac12(X-\iu H),\qquad
+ \eta_-=\frac12(X+\iu H).
+\end{equation}
+Thus \(X=\eta_++\eta_-\).  With
+\[
+ \Omega_k=\{u:V_{\rm vert}u=\iu k u\},
+\]
+one has \(\eta_\pm:\Omega_k\to\Omega_{k\pm1}\).  The operators in
+\eqref{rig:operators} are complex vector fields on \(SM\), so they obey the usual
+product rule.  In particular, their action on products is not an
+additional assumption about tensor-valued coefficients.
+
+For a function \(u\), use the Fourier convention
+\begin{equation}\label{rig:fourier}
+ P_k u(x,v)=\frac1{2\pi}\int_0^{2\pi}
+       u(x,R_\theta v)e^{-\iu k\theta}\dd\theta.
+\end{equation}
+This convention extends to distributions.  We identify a finite measure
+with a scalar distribution using the smooth reference measure \(L\).
+Since \(X\) preserves \(L\), invariance of a measure \(\nu\) is equivalent
+to \(X\nu=0\) distributionally.  Writing \(u_k=P_k\nu\), the latter
+condition is
+\begin{equation}\label{rig:recurrence}
+ \eta_+u_{k-1}+\eta_-u_{k+1}=0,\qquad k\in\mathbb Z.
+\end{equation}
+These conventions agree with the surface Fourier calculus used in
+\cite[\S2.1 and equation (1.2)]{BLP2024}.
+
+The theorem applies in particular to every closed oriented negatively
+curved surface.  Its proof uses no constant-curvature representation
+theory.
+
+\subsection{One Cayley construction for regular marginals}
+
+We construct the bounded boundary function once, allowing a nonconstant
+marginal. The uniform-projection theorem will be its constant case; the
+next appendix uses its nonlinear transport equation.
+
+\begin{lemma}[Bounded Cayley boundary]\label{rig:cayley-boundary}
+Let $\nu$ be an even invariant positive probability with
+$\pi_*\nu=\rho\,dA$, where $\rho\in C^{1,\alpha}(M)$,
+$0<\alpha<1$. There is $B\in L^\infty(SM,L)$ with only nonnegative
+even fibre weights such that
+\begin{equation}\label{rig:nonuniform-zeroth}
+ |B|\le1,\qquad P_0B=\frac{\rho-1}{\rho+1},
+\end{equation}
+and
+\begin{equation}\label{rig:cayley-riccati}
+ XB=\frac{\iu}{2}H\rho\,(1-B)^2
+ \quad\text{distributionally}.
+\end{equation}
+For $\rho=1$, $B=0$ implies $\nu=L$.
+\end{lemma}
+
+\begin{proof}
+Write $u_k=P_k\nu$. Positivity gives
+$u_0=\rho$, $|u_k|\le\rho$, $u_{-k}=\overline{u_k}$, and
+$u_{2j+1}=0$. For example, these follow by disintegrating over $dA$;
+the fibre measure has mass $\rho(x)$, including zero-mass fibres.
+On each fixed-weight bundle the lowering operator is elliptic:
+\[
+ \eta_-(a(x)e^{\iu k\theta})
+ =e^{\iu(k-1)\theta}
+   \left(\tfrac12(e_1+\iu e_2)a+c_k a\right),
+ \qquad |\sigma_1(\eta_-)(x,\xi)|=|\xi|_g/2.
+\]
+Starting at $\eta_-u_2=-\eta_+\rho$, Schauder elliptic regularity
+and the recurrence make every fixed $u_k$ a $C^{1,\alpha}$ section.
+If $\rho$ is smooth, every coefficient is smooth. No uniform derivative
+bound in $k$ is asserted.
+
+For $|z|<1$ define
+\begin{equation}\label{rig:nonuniform-herglotz}
+ F_\rho(z)=\rho+2\sum_{k\ge1}z^ku_k,\qquad
+ G_\rho(z)=\frac{F_\rho(z)-1}{F_\rho(z)+1}
+          =\sum_{k\ge0}z^kb_k.
+\end{equation}
+The first series converges uniformly on compact subdisks. Locally,
+\[
+ F_\rho(z)(x,\theta)
+ =\int_{S_xM}\frac{1+ze^{\iu(\theta-\varphi)}}
+                       {1-ze^{\iu(\theta-\varphi)}}\,d\nu_x(\varphi).
+\]
+Thus $\operatorname{Re}F_\rho\ge0$, $|G_\rho|\le1$, and the
+denominator has real part at least one. Continuity extends these
+bounds from almost every base point to all points. The Taylor
+coefficients $b_k\in C^{1,\alpha}\cap\Omega_k$ are finite expressions
+in $u_0,\ldots,u_k$ and $(1+\rho)^{-1}$; odd ones vanish and
+$b_0=(\rho-1)/(\rho+1)$.
+
+The formal derivation
+\begin{equation}\label{rig:cayley-11}
+ D_z=z\eta_++z^{-1}\eta_-
+\end{equation}
+acts on Laurent series with powers bounded below. Every product
+coefficient is a finite sum. The recurrence, including the lowest powers,
+gives
+\begin{equation}\label{rig:nonuniform-formal}
+ D_zF_\rho=z^{-1}\eta_-\rho-z\eta_+\rho,\qquad
+ D_zG_\rho=\tfrac12(1-G_\rho)^2
+                  (z^{-1}\eta_-\rho-z\eta_+\rho).
+\end{equation}
+Indeed the coefficients of $D_zF_\rho$ at $-1$ and $1$ are
+$\eta_-\rho$ and $\eta_+\rho+2\eta_-u_2=-\eta_+\rho$;
+all others vanish. Differentiating
+$(F_\rho+1)G_\rho=F_\rho-1$ in this coefficient algebra proves
+the second identity. No nonlinear operation on a distribution is used.
+
+Fibre covariance shows that $G_\rho(r)$ has Fourier coefficients
+$r^kb_k$. Its Taylor series converges uniformly for each $r<1$ by
+Cauchy's estimate on any larger circle inside the disk. Parseval gives
+\begin{equation}\label{rig:cayley-13}
+ \sum_{k\ge0}r^{2k}\|b_k\|_2^2=\|G_\rho(r)\|_2^2\le1.
+\end{equation}
+Monotone convergence and Fourier orthogonality therefore give
+\[
+ \sum_{k\ge0}\|b_k\|_2^2\le1,\qquad
+ G_\rho(r)\longrightarrow B:=\sum_{k\ge0}b_k
+ \quad\text{strongly in }L^2(L),\qquad |B|\le1.
+\]
+The bound also gives $(1-G_\rho(r))^2\to(1-B)^2$ in $L^2$.
+For each fixed Fourier weight, the formal identities
+\eqref{rig:nonuniform-formal} consequently pass to the boundary and give
+\eqref{rig:cayley-riccati}, since
+$\eta_-\rho-\eta_+\rho=\iu H\rho$.
+Equivalently, partial Fourier sums converge to $B$ in $L^2$ and their
+$X$-derivatives converge distributionally, with each fixed coefficient
+determined by its two neighbors. This does not assert $XG_\rho(r)=0$
+or differentiate a radial limit.
+
+If $\rho=1$ and $B=0$, all coefficients of $G_\rho$ vanish.
+Then $F_\rho=1$, all nonzero coefficients of $\nu$ vanish, and
+Fourier uniqueness gives $\nu=L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rig:theorem}]
+Symmetrize under direction reversal:
+\begin{equation}\label{rig:cayley-1}
+ \nu^{\mathrm e}=\tfrac12(\nu+\iota_*\nu),\qquad
+ \iota(x,v)=(x,-v).
+\end{equation}
+It is invariant and has the same marginal, because
+$\iota g_t=g_{-t}\iota$. Apply Lemma~\ref{rig:cayley-boundary} with
+$\rho=1$. It gives $XB=0$ and $P_0B=0$. Distributional invariance is
+flow invariance: differentiate the pairing with $a\circ g_t$ for smooth
+$a$. Liouville ergodicity makes $B$ constant, hence zero. The lemma
+gives $\nu^{\mathrm e}=L$. Positivity now implies $\nu\le2L$;
+its bounded density is invariant and therefore constant. Normalization
+gives $\nu=L$.
+\end{proof}
+
+For comparison with the finite inverse coefficients of Note~16, put
+$A=1+\sum_{k\ge1}u_k$ when $\rho=1$. Formally,
+$G_1=1-A^{-1}$. In particular the first Cayley coefficients are
+$b_2=u_2$, $b_4=u_4-u_2^2$, and
+$b_6=u_6-2u_2u_4+u_2^3$. The Cayley and finite inverse proofs thus
+regularize the same one-sided algebra; they use different positivity
+estimates to obtain an invariant $L^2$ function.
+
+\subsection{Positivity, surface structure, and scope}
+
+The nonlinear step uses finite products of smooth Fourier coefficients.
+No product of arbitrary singular invariant distributions is taken. The
+fibrewise holomorphic invariant distribution
+\[
+ F_\partial=1+2\sum_{k\geq1}u_k
+\]
+also has a transport twistor interpretation:
+\cite[Theorem 1.1 and Proposition 4.4]{BLP2024} extends it to a
+holomorphic function in the interior of transport twistor space, with
+radial restrictions $F(r)$. Positivity places it in a half-plane, and
+the Cayley transform makes it bounded. The coefficient algebra and
+Parseval argument above supply the invariant boundary function directly.
+
+The circle of directions and its one-sided Fourier algebra are essential
+to this proof. The surface hypothesis cannot be discarded using Liouville
+ergodicity alone: \href{run:../models-and-obstructions/23-invariant-lifts-in-dimension-three.tex}{Note~23}
+records a three-dimensional example with ergodic Liouville flow and a
+singular invariant lift of the same base volume. That metric has flat
+regions; the example does not address negative curvature or quantum limits. Ergodicity is
+also essential: on a flat torus, normalized area times the probability
+on a pair of opposite directions is invariant with uniform base
+projection, and its Cayley transform gives a nonconstant bounded
+invariant function. The proof then fails exactly at the ergodicity step.
+
+The original probability need not be ergodic, absolutely continuous, or
+invariant under reversal. The statement is for closed oriented surfaces;
+compactness supplies finite normalization and the limiting arguments.
+For a closed nonorientable negatively curved surface, lift uniformly to
+the orientation double cover, apply the result there using its ergodic
+geodesic flow, and descend. No claim concerning escape of mass on
+noncompact surfaces is included.
+
+\section{Regular base marginals force Liouville measure}
+\label{rig:regular-marginals}
+
+\status{Derived in the 10 November 2026 continuation. The argument below
+uses measurable Liv\v{s}ic regularity as an external input. No claim of
+literature priority is made. Note~16 proves the stronger $H^{1/2}$
+criterion in constant curvature by a different argument. The proof here
+is retained for its Cayley--Liv\v{s}ic mechanism and the smooth
+variable-curvature extension below.}
+
+The prescribed marginal in Theorem~\ref{rig:theorem} can be replaced by a
+regularity hypothesis. Keep the probability-area convention $dA=dV/V$ in
+this section.
+
+\begin{theorem}[Regular-marginal rigidity]\label{rig:regular-marginal}
+Let $M$ be a closed connected oriented surface of curvature $-1$. If a
+geodesic-invariant probability $\nu$ satisfies
+\[
+ \pi_*\nu=\rho\,dA,\qquad \rho\in C^{1,\alpha}(M),\qquad 0<\alpha<1,
+\]
+then $\rho=1$ and $\nu=L$. No ergodicity or absolute continuity of
+$\nu$ on $SM$ is assumed.
+\end{theorem}
+
+The restriction $\alpha<1$ only fixes a conventional H\"older class;
+stronger regularity is covered by choosing any smaller positive exponent.
+In particular, a smooth base marginal is sufficient and need not initially
+be uniform. We first establish the nonlinear transport step with the
+stated finite regularity.
+
+\subsection{From the bounded boundary to a measurable transfer}
+
+Symmetrize $\nu$ as in \eqref{rig:cayley-1}. Its marginal remains
+$\rho\,dA$. Lemma~\ref{rig:cayley-boundary} supplies the bounded
+boundary function $B$ and its Riccati equation
+\eqref{rig:cayley-riccati}. Once the even measure is identified with
+$L$, domination and ergodicity recover the original measure.
+
+The right side of \eqref{rig:cayley-riccati} is bounded. Flowbox Fubini
+and the one-dimensional weak-derivative theorem give a representative
+of $B$ which is locally Lipschitz along almost every geodesic orbit and
+solves this ordinary differential equation there. Since its right side
+is locally Lipschitz in $B$, the set $\{B=1\}$ is invariant modulo
+$L$-null sets. It cannot have full measure: its zeroth Fourier
+coefficient would then be $1$, contrary to \eqref{rig:nonuniform-zeroth}.
+Liouville ergodicity consequently makes it null.
+
+On the resulting invariant full-measure set, the reciprocal
+\begin{equation}\label{rig:measurable-reciprocal}
+ Q=\frac{1+B}{1-B}
+\end{equation}
+is finite and satisfies, along each such orbit,
+\begin{equation}\label{rig:measurable-cohomology}
+ XQ=\iu H\rho,\qquad X\operatorname{Im}Q=H\rho.
+\end{equation}
+The reciprocal is being differentiated along ordinary flow lines where
+its denominator is nonzero, not by a distributional chain rule. Uniqueness
+of the Riccati equation prevents a trajectory with $B\ne1$ from reaching
+$1$ in finite time.
+
+\subsection{Measurable Liv\v{s}ic regularity and the finite H\"older case}
+
+The geodesic flow is a smooth, topologically transitive, volume-preserving
+Anosov flow, and $H\rho\in C^\alpha(SM)$. The measurable version of
+Liv\v{s}ic's theorem applied to \eqref{rig:measurable-cohomology}
+gives a H\"older function $q$, differentiable along the flow, with
+\begin{equation}\label{rig:holder-transfer}
+ Xq=H\rho.
+\end{equation}
+We use \cite[Theorem~2.1, printed p.~11]{HurderKatok1990}; the measurable
+transfer is taken with respect to Liouville volume. In particular
+$q\in L^2(L)$. Reversal changes the signs of both $X$ and $H$ on base
+functions, so $q\circ\iota$ solves the same equation. Their difference is
+an invariant $L^2$ function and hence a constant. Applying $\iota$ twice
+shows this constant is zero. Thus $q$ has only even fibre weights.
+
+For completeness, the remaining regularity argument uses only the
+standard unitary ladder calculus on the compact hyperbolic quotient.
+Decompose $L^2(SM,L)$ orthogonally into automorphic representation copies,
+treating multiplicities separately. The source $H\rho$ is generated from
+a base function by a Lie-algebra operator, so it lies entirely in the
+spherical copies and has only weights $\pm1$. The projection of $q$ to
+the nonspherical part has zero $X$-derivative. Ergodicity makes it zero.
+These orthogonal projections commute with the geodesic action, so this
+step is valid for the $L^2$ generator domain, not just for smooth vectors.
+
+In one nontrivial spherical copy with Casimir parameter $\lambda>0$,
+choose unit weight vectors $\psi_k$ with
+\[
+ X\psi_k=\frac12\bigl(\ell_k\psi_{k+1}
+                     -\ell_{k-1}\psi_{k-1}\bigr),
+ \qquad \ell_k=\sqrt{k(k+1)+\lambda}.
+\]
+Write $d_k$ for the coefficients of the projected $q$. Since the source
+has no weights $2j+1$ with $j\ge1$, equation \eqref{rig:holder-transfer}
+gives
+\begin{equation}\label{rig:holder-tail}
+ d_{2j+2}=\frac{\ell_{2j}}{\ell_{2j+1}}d_{2j},\qquad j\ge1.
+\end{equation}
+If $d_2\ne0$, expansion of the ratio gives
+\[
+ |d_{2j}|^2=\frac{c+o(1)}j,\qquad c>0.
+\]
+Indeed the squared successive ratio is
+$1-j^{-1}+O(j^{-2})$, and summing logarithms leaves a convergent
+correction after the harmonic term. This contradicts $q\in L^2$.
+Thus the positive even tail vanishes. The negative tail has the same
+argument. Odd coefficients vanish by reversal, so this copy contributes
+only weight zero. The trivial representation contributes only a constant.
+No uniformity over representation copies is needed: the argument is
+applied in each orthogonal copy separately.
+
+It follows that $q$ is a base function. Since $H\rho(x,v)=d\rho_x(Jv)$,
+\eqref{rig:holder-transfer} says distributionally
+\[
+ dq_x(v)=d\rho_x(Jv).
+\]
+Taking an exterior derivative gives $d*d\rho=0$, independently of the
+sign convention for the Hodge star. Thus $\rho$ is distributionally
+harmonic. Elliptic regularity and connectedness make it constant, and
+$\int_M\rho\,dA=1$ gives $\rho=1$. Theorem~\ref{rig:theorem} identifies
+the even measure with $L$; the initial domination argument removes the
+symmetrization. This proves Theorem~\ref{rig:regular-marginal}.
+
+\subsection{A shorter smooth proof on negatively curved surfaces}
+
+If $\rho$ is smooth, \cite[Theorem~2.2, printed p.~11]{HurderKatok1990}
+makes the transfer $q$ smooth. The argument then extends to any closed
+oriented surface with strictly negative curvature, without the
+constant-curvature representation decomposition. The Pestov identity
+\cite[Section~2, equation~(1)]{PSU2014} is
+\begin{equation}\label{rig:pestov}
+ \|XV_{\rm vert}q\|_2^2
+ -(K V_{\rm vert}q,V_{\rm vert}q)
+ +\|Xq\|_2^2-\|V_{\rm vert}Xq\|_2^2=0.
+\end{equation}
+The source $Xq=H\rho$ has only fibre weights $\pm1$, so the last two
+terms cancel. Since $K<0$, the remaining nonnegative terms force
+$V_{\rm vert}q=0$. The same base-function argument makes $\rho=1$,
+and uniform-projection rigidity finishes. The finite
+$C^{1,\alpha}$ statement above was proved only in constant curvature;
+this paragraph does not silently extend that lower-regularity statement
+to variable curvature.
+
+\begin{remark}[The unresolved quantum regularity input]
+To deduce QUE by the endpoint criterion in Note~16, it would suffice to
+show that every quantum limit has a base density in $H^{1/2}(M)$.
+Theorem~\ref{rig:regular-marginal} gives the stronger sufficient
+regularity $C^{1,\alpha}$. Neither quantum regularity estimate has been
+obtained here.
+The subsequent classical argument in Note~18 further weakens the
+sufficient hypothesis to membership in every $H^{1/2-\epsilon}$,
+$\epsilon>0$, including for nonergodic quantum limits. This quantum
+regularity estimate also remains unproved.
+Smoothness of each finite-energy density $|u_j|^2$ does not pass to its
+weak limit without uniform control. This regularity argument gives a
+rigidity criterion rather than scalar-period decay; the separate effective
+weak-norm moduli are recorded in Section~\ref{rig:quantitative-Nov11}.
+\end{remark}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

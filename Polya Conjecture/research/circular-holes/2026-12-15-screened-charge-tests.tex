@@ -1,0 +1,2028 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15
+% Merged from: 2026-11-20-one-charge-dirichlet-resolvents.tex, 2026-11-20-one-source-per-free-wave.tex, 2026-11-20-adaptive-charges-on-small-material.tex, 2026-11-20-modulated-charges-on-a-slab.tex, 2026-11-20-two-charges-on-parallel-strips.tex, 2026-11-20-adaptive-slab-overcount.tex, 2026-11-20-limits-of-obstacle-sampling.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{partAtheorem}{Theorem}
+\newtheorem{partAlemma}[partAtheorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{partBtheorem}{Theorem}
+\newtheorem{partBproposition}[partBtheorem]{Proposition}
+\theoremstyle{plain}
+\newtheorem{partCtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partDtheorem}{Theorem}
+\newtheorem{partDlemma}[partDtheorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{partEtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partFtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partGtheorem}{Theorem}
+\newtheorem{partGlemma}[partGtheorem]{Lemma}
+\begin{document}
+\section*{Screened charges and finite source lists}
+Exact recovery can depend on the obstacle and the twist. A fixed list can overcount even on a slab. The strip and sampling tests identify which restrictions matter.
+
+\textbf{Reading guide.} Each part uses its own notation and numbering. Checks refer to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{Recovering Dirichlet spectra by modulating one equilibrium charge}
+\item \hyperlink{part-2}{One obstacle-supported source per free wave at an inclusive threshold}
+\item \hyperlink{part-3}{The first Bragg energy and twist-adaptive charges on small material sets}
+\item \hyperlink{part-4}{The angular cutoff for modulated obstacle charges on a slab}
+\item \hyperlink{part-5}{Two equilibrium charges recover every hard count on parallel strips}
+\item \hyperlink{part-6}{Testing a periodic slab with precisely the occupied wave constraints}
+\item \hyperlink{part-7}{The capacities and the sharp constants of obstacle sampling}
+\end{enumerate}
+
+% ==== Part 1: 2026-11-20-one-charge-dirichlet-resolvents.tex ====
+% Merged from: 2026-11-20-one-charge-dirichlet-resolvents.tex, 2026-11-20-rate-for-modulated-capacity-constraints.tex
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\T}{\mathbb T^2}\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}\newcommand{\Ha}{\mathcal H}
+\hypertarget{part-1}{}
+\section*{1\quad Recovering Dirichlet spectra by modulating one equilibrium charge}
+{\small\textit{2026-11-20}}\par
+
+% ==== Part 1: 2026-12-15-screened-charge-tests.tex ====
+
+Let $K$ be any closed subset of the unit flat square torus $\T$,
+$\Omega=\T\setminus K$, $h=|K|$, and $a=1-h$. Work on the common
+complex space $L^2(\T)$ in the periodic gauge. Write
+$D_\theta=\nabla+i\theta$, $\theta\in[-\pi,\pi]^2$,
+$a_{\theta,b}(u,v)=\int D_\theta u\cdot\overline{D_\theta v}
++b\int u\bar v$ for $b>0$, and $V=\overline{C_c^\infty(\Omega)}^{H^1(\T)}$.
+Write $a_b=a_{0,b}$, $G\in2\pi\Z^2$, $e_G(x)=e^{iG\cdot x}$.
+Integrals without a measure are with respect to area.
+
+Minimize $a_b(e,e)$ over $1+V$ and call the minimizer $e=e_{K,b}$.
+Then $w=1-e\in V$ solves $a_b(v,w)=b\int v$ on $V$.
+The distribution $\mu=\mu_{K,b}=(b-\Delta)e$ is a positive
+finite measure supported on $K$. Here are details. Truncation at
+zero and one preserves $1+V$ for this minimization, so $0\le e\le1$.
+If $\psi\ge0$ is smooth, $\min(1,e+t\psi)\in1+V$:
+equivalently $(w-t\psi)_+\in V$, by approximation of $w$ by its
+compactly supported core and continuity of Sobolev truncation.
+Truncating at one lowers the energy of $e+t\psi$, hence
+$a_b(e,\psi)\ge0$. The Euler equation gives the support assertion.
+Also $a_b(e,e)=a_b(1,e)=b\int e\le b$ and
+$\|\mu\|_{(H^1,a_b)^*}\le\sqrt b$.
+We use the Sobolev dual pairing for every integral against $\mu$
+of a smooth multiplier times an $H^1$ function. This convention
+also treats polar $K$, for which $\mu=0$.
+
+Our outer approximations to the hard form space are
+\[
+ V_{K,b,R}=\{u\in H^1(\T):\ \mu(u\overline{e_G})=0,\ |G|\le R\}.
+\]
+They contain $V$, by the support assertion and continuity.
+For any closed form subspace $U\subset H^1(\T)$ let
+$R_{\theta,b}[U]f$ solve $a_{\theta,b}(R_{\theta,b}[U]f,v)=\int f\bar v$
+on $U$. This compact resolvent acts on the ambient $L^2$, with
+zero on the orthogonal complement of the $L^2$ closure of $U$.
+Counts $N_{\theta,U}(E)$ include multiplicity and equality.
+
+\section{Uniform recovery with varying obstacles}
+\begin{partAtheorem}\label{p1-unif}
+For each fixed $b>0$,
+\[
+ \lim_{R\to\infty}\ \sup_{K,\theta}
+ \|R_{\theta,b}[V_{K,b,R}]-R_{\theta,b}[V]\|_{L^2\to L^2}=0 .
+\]
+The supremum includes every closed subset of $\T$. In particular
+$V=\bigcap_R V_{K,b,R}$. The result compares the complete infinite
+dimensional form problems with finitely many charge constraints.
+Each constraint uses the full charge.
+\end{partAtheorem}
+\begin{proof}
+Suppose uniform convergence fails. Take $R_n\to\infty$, obstacles,
+twists, and unit right sides for which the difference of the two
+solutions, $d_n$, has $L^2$ norm bounded below. Then $d_n\in V_{K_n,b,R_n}$
+and $a_{\theta_n,b}(d_n,v)=0$ on $V_n=H^1_0(\T\setminus K_n)$.
+The $d_n$ and $w_n=w_{K_n,b}$ are uniformly bounded in $H^1$.
+Pass to weak $H^1$, strong $L^2$ limits $d,w$ and $\theta_n\to\theta$,
+where $\|d\|_2>0$ and $0\le w\le1$. The distribution
+$\mu_\infty=\Delta w+b(1-w)$ is positive by weak convergence.
+
+For smooth $\phi$ we have $a_{\theta_n,b}(d_n,w_n\phi)=0$ since
+$w_n\phi\in V_n$. Also
+$a_b(d_n\bar\phi,w_n)=b\int d_n\bar\phi+o(1)$:
+the error is minus $\mu_n(d_n\bar\phi)$, which vanishes for any
+fixed trigonometric polynomial in place of $\phi$ once $n$ is large.
+Approximate in $C^1$ using the uniform dual bound on the charges.
+Subtract the two identities. Weak--strong products give
+\begin{equation}\label{p1-weak}
+ B(d,\phi):=b\int d\bar\phi+
+ \int (wD_\theta d-d\nabla w)\cdot\overline{D_\theta\phi}=0.
+\end{equation}
+For smooth $F$, integration by parts gives
+\[
+ \Re B(F,F)=\int w|D_\theta F|^2+
+ \frac b2\int(1+w)|F|^2+\frac12\mu_\infty(|F|^2).
+\]
+To use the identity for the rough limit, let $F$ be the Fourier
+projection of $d$ to $|G|\le T$. Then $\|d-F\|_2=o(T^{-1})$,
+since $d\in H^1$. On the unit two-torus
+$\|D_\theta F\|_\infty+\|D_\theta\cdot D_\theta F\|_2=O_d(1+T)$
+by Cauchy--Schwarz in the $O((1+T)^2)$ Fourier modes. Moving the
+derivative on $d-F$ in $B(d-F,F)$ onto $w\overline{D_\theta F}$
+therefore bounds its absolute value by $C_{b,d,w}(1+T)\|d-F\|_2$.
+By \eqref{p1-weak} this gives $b\|F\|_2^2/2=o(1)$, a contradiction.
+For the intersection assertion, a vector in every $V_{K,b,R}$
+may be projected $a_{\theta,b}$-orthogonally off $V$. The
+remaining vector satisfies the two test identities just used
+with constant $d,w,\theta$. Equation \eqref{p1-weak} gives zero.
+\end{proof}
+
+Theorem~\ref{p1-rate} below gives a quantitative version. If the resolvent
+error is $\eta$ and $\eta(E+b)<1$, compact min--max yields
+\[
+ N_{\theta,V}(E)\le N_{\theta,V_{K,b,R}}(E)
+ \le N_{\theta,V}\big((E+b)/(1-\eta(E+b))-b\big).
+\]
+At fixed $K,\theta,E$ the inclusive upper counts decrease to the
+hard count, by the gap to the next hard eigenvalue (or the zero
+resolvent on an empty material space).
+
+In fact if $K$ has nonempty interior and $\Omega$ is nonempty,
+then every finite-$R$ eigenvalue is strictly below the corresponding
+hard eigenvalue, at every twist. If equality held at rank $j$,
+take a nonzero combination of the first $j$ hard eigenvectors
+orthogonal to all relaxed states strictly below this common level.
+Its quotient forces it to be a relaxed eigenfunction $u$.
+Its residual $(H_\theta-\lambda)u$ annihilates the relaxed
+form domain, hence is $f\mu$ for a trigonometric polynomial $f$.
+On the interior of $K$, $u=0$ and $\mu=b\,dx$, so $f$ vanishes on
+an open set and is identically zero. The free torus eigenfunction
+$u$ would itself be a trigonometric polynomial vanishing on that
+open set. This is impossible. Thus the fixed-threshold conclusion
+coexists with strict inequalities at every ordered level.
+
+% ==== Part 2: 2026-11-20-rate-for-modulated-capacity-constraints.tex ====
+\section{A uniform rate for finite frequency cutoffs}
+For the following estimate write \(V_M=V_{K,b,M}\) and
+\(R_X=R_{\theta,b}[X]\). The Sobolev pairing with \(\mu\) extends
+the integral of the test function against \(\mu\) linearly.
+
+\begin{partAtheorem}\label{p1-rate}
+With an absolute constant \(C\), uniformly in the closed obstacle
+\(K\), the twist \(\theta\), the mass \(b>0\) and \(M\ge1\),
+\[
+ 0\le R_{V_M}-R_V,\qquad
+ \|R_{V_M}-R_V\|_{L^2\to L^2}
+ \le \min\!\left\{\frac1b,\,
+        \frac{C(1+b^{-1})^2}{1+\log(2+M)}\right\}.
+\]
+\end{partAtheorem}
+
+\subsection{The torsion identity}
+By the definition of the equilibrium charge and the equation for \(w\)
+tested against \(w\),
+\[
+ \Delta w=\mu-b(1-w),\qquad
+ \|\nabla w\|_2^2=b\int w(1-w)\le b/4 .
+\]
+Here \(0\le w\le1\), \(\mu\ge0\) and \(V\subset V_M\) as shown above.
+
+Work in the Hilbert space \(H^1\) with the \(a_{\theta,b}\)
+inner product. Let \(d\in V_M\) be orthogonal to \(V\) therein.
+For every trigonometric polynomial \(F\) of frequencies at most
+\(M\) we claim
+\begin{equation}\label{p1-current}
+ b\int d\bar F+\int (wD_\theta d-d\nabla w)
+                    \cdot\overline{D_\theta F}=0 .
+\end{equation}
+Indeed \(wF\in V\), so \(a_{\theta,b}(d,wF)=0\).
+The constraint \(\langle\mu,d\bar F\rangle=0\) gives
+\(\int\nabla w\cdot\nabla(d\bar F)+bw\,d\bar F=b\int d\bar F\).
+Subtracting the latter left side from the expansion of the former
+gives \eqref{p1-current}. The two twist terms involving \(\nabla w\)
+combine to \(-d\nabla w\cdot\overline{D_\theta F}\).
+
+The real part of the left side of \eqref{p1-current} with \(d\)
+replaced by \(F\) is
+\begin{equation}\label{p1-positive}
+ Q(F)=\int w|D_\theta F|^2
+       +\frac b2\int (1+w)|F|^2+\frac12\int |F|^2\,d\mu .
+\end{equation}
+Indeed the real part of \(F\overline{D_\theta F}\) equals
+\(\nabla |F|^2/2\), and integration by parts uses the displayed
+identity for \(\Delta w\). All tests of \(\Delta w\) here are
+smooth. In particular \(Q(F)\ge b\|F\|_2^2/2\).
+
+\subsection{Summing the Fourier truncation errors}
+For \(l\ge0\) with \(2^l\le M\) take \(F_l\) to be the Fourier
+projection of \(d\) onto \(\{|G|\le2^l\}\) and \(z=d-F_l\).
+The term \(b\int z\overline{F_l}\) vanishes. In the remaining
+terms of \eqref{p1-current} involving \(z\), integrate by parts
+once to move \(D_\theta\) from \(z\) onto \(wD_\theta F_l\).
+With \(\Delta_\theta=\sum_j(\partial_j+i\theta_j)^2\), this gives
+\begin{equation}\label{p1-error}
+ 0\le Q(F_l)\le\|d-F_l\|_2
+       \left(\|\Delta_\theta F_l\|_2
+                    +2\|\nabla w\|_2\|D_\theta F_l\|_\infty\right).
+\end{equation}
+In deriving this bound \(w\) enters only through \(0\le w\le1\)
+and its first derivatives in \(L^2\).
+
+Use the block \(j=0\) for \(|G|\le1\) and, for \(j\ge1\), the
+blocks \(2^{j-1}<|G|\le2^j\). Let \(d_j\) be the corresponding
+Fourier projections, \(e_j=\|d_j\|_{H^1}\) and
+\(\|d\|_{H^1}^2=\|d\|_2^2+\|\nabla d\|_2^2\).
+The bounds
+\[
+ \|d-F_l\|_2\le C\sum_{s>l}2^{-s}e_s,\qquad
+ \|D_\theta F_l\|_\infty+\|\Delta_\theta F_l\|_2
+                  \le C\sum_{t\le l}2^t e_t
+\]
+are uniform in \(\theta\). For the first-derivative supremum,
+each block contains \(O(2^{2t})\) frequencies, so Fourier
+Cauchy--Schwarz costs only \(O(2^t)\) times the \(L^2\) norm
+of that derivative. The Laplacian estimate follows from
+\(|G+\theta|^2\le C2^t(1+|G|^2)^{1/2}\) on the block.
+Put \(J=\lfloor\log_2 M\rfloor\). Inserting these estimates in
+\eqref{p1-error} and summing gives
+\begin{align*}
+ \sum_{l=0}^J Q(F_l)
+ &\le C(1+\sqrt b)\sum_{0\le t<s}(s-t)2^{-(s-t)}e_t e_s\\
+ &\le C'(1+\sqrt b)\|d\|_{H^1}^2 .
+\end{align*}
+Each pair \(t<s\) occurs at most \(s-t\) times. The last step is
+Cauchy--Schwarz for each difference \(s-t\), then summability of
+\(j2^{-j}\). Also
+\(\sum_{l=0}^J\|d-F_l\|_2^2\le\sum_{l\ge0}2^{-2l}\|\nabla d\|_2^2\).
+By orthogonality at each scale and \eqref{p1-positive},
+\[
+  (J+1)\|d\|_2^2
+  \le C\left(1+\frac{1+\sqrt b}{b}\right)\|d\|_{H^1}^2
+  \le C'(1+b^{-1})^2a_{\theta,b}(d,d).
+\]
+The final norm comparison uses \(|\theta|\le\sqrt2\pi\).
+In particular the scale sum controls the positive weighted energy
+and the squared equilibrium-charge traces in \eqref{p1-positive}
+as well as the unweighted mass.
+
+Finally, for the inclusion \(I:(H^1,a_{\theta,b})\to L^2\)
+write \(P_X\) for form-orthogonal projection onto \(X\).
+Then \(R_X=IP_XI^*\), and \(P_{V_M}-P_V\) is the orthogonal
+projection onto \(V_M\cap V^{\perp_{a_{\theta,b}}}\).
+The norm of the positive resolvent difference is precisely the
+supremum of \(\|d\|_2^2/a_{\theta,b}(d,d)\) on this subspace,
+with value zero when it is trivial. The last displayed estimate
+and \(\|I\|^2\le1/b\) prove Theorem~\ref{p1-rate}.
+
+% ==== Part 1 (continued): 2026-12-15-screened-charge-tests.tex ====
+\section{The finite signed matrix}
+Take an independent basis $L_1,\ldots,L_s$ of the retained
+linear functionals. At energies off the free spectrum the
+Hermitian $s\times s$ matrix is
+\[
+ C_{ij}(\theta,E)=
+ \sum_{G\in2\pi\Z^2}
+ \frac{L_i(e_G)\overline{L_j(e_G)}}{|G+\theta|^2-E}.
+\]
+The sum converges absolutely by the $H^{-1}$ bound and
+Cauchy--Schwarz. For $H_\theta=D_\theta^*D_\theta$, the lifted
+constraints $(H_\theta-E)^{-1}L_j^*$ lie in $H^1$. Their form Gram
+for $a_{\theta,0}-E$ is $C$. When $C$ is invertible they are a
+form-orthogonal complement to $\bigcap\ker L_j$, so the negative
+index of the constrained form is the free index minus $n_-(C)$.
+At a zero of $C$ its derivative is positive definite, since it is
+the $L^2$ Gram of the independent lifted constraints. Passing
+from energies just above $E$ therefore gives the inclusive identity
+also at a constrained eigenvalue. On Haar averaging,
+\begin{equation}\label{p1-inertia}
+ \int N_{\theta,V}(E)\,d\theta=
+ \frac{E}{4\pi}-
+ \lim_{R\to\infty}\int n_-(C(\theta,E))\,d\theta .
+\end{equation}
+Haar measure here has mass one. The free poles at fixed $E>0$
+form a null set of twists, and the free counts dominate the
+decreasing sequence of relaxed counts. All higher Fourier
+coefficients of the measure may enter even a single matrix entry.
+
+The desired periodic sharp inequality would follow from the lower
+bound $hE/(4\pi)$ for the limiting mean negative index. This bound
+would imply the planar conjecture: scale a bounded open planar
+domain into the interior of the unit square and take its torus
+complement for $K$. Multiplication by $e^{-i\theta\cdot x}$ gauges
+away the twist on the embedded form domain. No regularity or
+connectedness enters this implication.
+
+At the specific energy $E=2\pi^2$, the adaptive choice
+$S_\theta=\{G:|G+\theta|^2\le E\}$ gives a matrix of size one
+or two at almost every twist. Indeed the central cell lies in
+the free disk; three distinct reciprocal points include two at
+distance at least $2\sqrt2\pi$, which fit in this disk only at
+antipodal points. The free mean is $\pi/2$, so the fraction of
+twists with two rows is $\pi/2-1$. For this adaptive relaxation
+the desired sign at this energy becomes the explicit joint test
+\[
+ \mathbb P\{n_-(C)\ge1\}+\mathbb P\{n_-(C)=2\}\ \ge\ h\pi/2 .
+\]
+Thus once $h>2/\pi$ marking at most one lost direction per twist
+cannot suffice: the two-negative event must have probability
+at least $h\pi/2-1$. Whether the physically screened choice
+$b=E$ supplies the required two-direction loss for all $K$ at
+this energy is open. The
+\href{2026-12-15-bragg-counts.tex}
+{Part~6, first-overlap estimate} establishes the sign up to
+$(1001/1000)\pi^2$ by pricing marked fibers and small material.
+
+\section{One wavelength of Fourier tests}
+A second conclusion concerns the number of constraints at high
+energy. We allow the screening parameter to depend on the tested
+energy. This gives a result for arbitrary fixed closed $K$,
+including those whose boundary has positive area.
+
+\begin{partAtheorem}\label{p1-band}
+Suppose $K$ is fixed, $\liminf_{E\to\infty} b(E)/E>0$ and
+$\liminf_{E\to\infty}R(E)/\sqrt E\ge1$. Let $U_E=V_{K,b(E),R(E)}$.
+Uniformly in $\theta$,
+\[
+ \frac{4\pi}{E}N_{\theta,U_E}(E)\longrightarrow a,\qquad
+ \frac{1}{E}\|P_{\theta,U_E}(E)-P_{\theta,V}(E)\|_{\rm HS}^2
+ \longrightarrow0 ,
+\]
+where $P$ is the ambient orthogonal projection on the indicated
+occupied eigenspace. A fixed screening parameter also suffices
+if $|\partial K|=0$.
+\end{partAtheorem}
+\begin{proof}
+Put $\delta_b=\int e_{K,b}-h$. Since $e=1$ a.e.\ on $K$,
+\begin{equation}\label{p1-excess}
+  \|e-\one_K\|_2^2+b^{-1}\|\nabla e\|_2^2=\delta_b .
+\end{equation}
+For every neighborhood $O$ of $K$ take a smooth cutoff equal to
+one near $K$, supported in $O$, with values in $[0,1]$. Its
+energy divided by $b$ is at most $|O|+o(1)$ as $b\to\infty$.
+Since $a_b(e,e)/b=\int e$, outer regularity proves $\delta_b\to0$.
+For any unit vector $u$ in the complete relaxed spectral space
+at energies $\le L$, we have $\|D_\theta u\|_2\le\sqrt L$.
+For a tested row $|G|\le R$ with $|G+\theta|\le\sqrt L$,
+$\mu(u\bar e_G)=0$ and \eqref{p1-excess} give
+\[
+  \big|\langle u,e_G\rangle\big|
+   \le \sqrt a+\sqrt{\delta_b}\sqrt{1+4L/b}.
+\]
+Indeed subtract $\int \one_K u\bar e_G$ from
+$b^{-1}\mu(u\bar e_G)$ and use
+$\|\nabla(u\bar e_G)\|_2\le\sqrt L+|G+\theta|$.
+Consequently $\|P_{\theta,U_E}(L)e_G\|_2^2\le a+o(1)$ on
+these rows for $L/E$ fixed. All other rows have the bound one.
+
+Write $\mathcal R_U(L)=\sum_j(L-\lambda_{\theta,U,j})_+$,
+suppressing the twist. Since $(L-H_\theta)_+\ge L-H_\theta$
+as forms, we obtain
+\[
+ \mathcal R_{U_E}(L)\le
+ \sum_G (L-|G+\theta|^2)_+\ \|P_{\theta,U_E}(L)e_G\|_2^2 .
+\]
+Fix $0<\gamma<1$. Every row with $|G+\theta|\le(1-\gamma)\sqrt E$
+is tested for large $E$. For $L=sE$, $s\ge1$ fixed, Riemann
+sums on the rescaled lattice, uniform under bounded shifts, give
+\begin{equation}\label{p1-riesz}
+ \limsup_{E\to\infty}\frac{8\pi}{E^2}\mathcal R_{U_E}(sE)
+ \le a s^2+h\big(s-(1-\gamma)^2\big)_+^2 .
+\end{equation}
+Here the integral of the positive multiplier over the outer
+annulus, divided by $(2\pi)^2$, is $(L-(1-\gamma)^2 E)_+^2/(8\pi)$.
+Finitely many disjoint interior Dirichlet squares fill all but
+an arbitrarily small amount of $a$. They give the lower Weyl
+bound $aL/(4\pi)+o(L)$ in the sense of a liminf for the hard
+count by the elementary square spectrum. Integrating gives the
+corresponding hard lower first mean $aL^2/(8\pi)+o(L^2)$, also
+uniform in twist. In particular at $s=1$ both hard and relaxed
+first means have the same leading coefficient. Now
+\[
+ tE N_{\theta,U_E}(E)\le
+     \mathcal R_{U_E}((1+t)E)-\mathcal R_{U_E}(E).
+\]
+Use \eqref{p1-riesz}, the hard lower first mean at $E$, then
+$\gamma\downarrow0$ and $t\downarrow0$. The resulting upper
+coefficient is $a/(4\pi)$. The square lower bound gives equality.
+Both first means in this difference use the same space $U_E$.
+
+For the fixed-$b$ assertion with $|\partial K|=0$, choose smooth
+real cutoffs $\chi_0^2+\chi_1^2=1$, with $\chi_1$ supported
+compactly in $\operatorname{int} K$ and $m=\int\chi_1^2$
+arbitrarily close to $h$. They can be chosen as cosine and sine
+of a smooth interior cutoff times $\pi/2$. On this interior
+$\mu=b\,dx$. Thus $\langle\chi_1u,e_G\rangle=
+b^{-1}\mu(\chi_1\bar e_Gu)$ for every $u\in H^1$. When
+$|G+\theta|\le(1-\gamma)\sqrt E$ discard the modes of the
+multiplier $\chi_1\bar e_G$ of norm at most $R$, whose pairings
+are zero on $U_E$. The remaining Fourier $C^1$ norm is
+$O_{\chi_1,\gamma,j}(E^{-j})$ for every $j$, by rapid Fourier
+decay and the gap to $R$. The $H^1$ norm of a unit occupied $u$
+at energy $sE$ is $O_s(1+\sqrt E)$. Hence on each such row
+$\|P_{\theta,U_E}(sE)\chi_1 e_G\|_2=o(1)$ uniformly. On the
+other rows it is at most $\sqrt m$, and
+$\|P_{\theta,U_E}(sE)\chi_0 e_G\|_2\le\sqrt{1-m}$ on every row.
+Localizing the kinetic form by these two cutoffs costs at most
+$\|\sum_i|\nabla\chi_i|^2\|_\infty N_{\theta,U_E}(sE)=O(sE)$,
+since the free count bounds the latter. Applying the preceding
+positive multiplier separately to $\chi_i u$ gives
+\eqref{p1-riesz} with $a,h$ replaced by $1-m,m$. Let $m\to h$.
+
+Finally let $P=P_{\theta,U_E}(E)$, $Q=P_{\theta,V}(E)$, and
+$H$ denote the operator of $U_E$ on its $L^2$ closure.
+The difference $\mathcal R_{U_E}(E)-\mathcal R_V(E)=o(E^2)$
+equals the sum
+\[
+ \tr[(I-Q)(E-H)_+]+\tr[Q(H-E)_+] .
+\]
+The second term is a form trace; use an orthonormal hard
+eigenbasis in $Q$ to evaluate it. Thus
+$\tr[(I-Q)P_{\theta,U_E}((1-t)E)]=o(E)/t$ for fixed $0<t<1$.
+The remaining band has at most
+$N_{\theta,U_E}(E)-N_{\theta,V}((1-t)E)$ vectors.
+The count estimates bound its upper density by $at/(4\pi)$.
+Let $t\downarrow0$ and use $\tr P-\tr Q=o(E)$ to conclude
+$\|P-Q\|_{\rm HS}^2=2\tr[(I-Q)P]+\tr Q-\tr P=o(E)$.
+\end{proof}
+
+The \hyperlink{part-4}
+{Part~4, separated slab calculation} shows that omitting a fixed fraction
+of the tangential free frequencies can cause order-$E$ excess on
+a single smooth periodic obstacle even if every normal frequency
+is retained. Thus a smaller universal coefficient than one in
+the radius of the isotropic frequency disk also fails (already
+for a fixed screened charge on a slab; the missing tangential
+channels persist for every positive screening).
+
+\section{Which individual frequencies are indispensable?}
+There is an elementary single-energy obstruction even at the
+critical radius. Write $B_G=G+[-\pi,\pi]^2$. At fixed $E,b>0$,
+replace the frequency disk by any finite set $S\subset2\pi\Z^2$.
+If some omitted $G_0$ satisfies
+$\min_{p\in B_{G_0}}|p|<\sqrt E$, then
+\[
+ \liminf_{a\downarrow0}\ \inf_{|\Omega|=a}
+       \int N_{\theta,V_{K,b,S}}(E)\,d\theta>0 .
+\]
+In particular, even when the material is just a small round disk
+the ratio of the relaxed mean count to its area budget diverges.
+Indeed $0\le w\le1$ and $w=0$ a.e.\ on $K$, so
+$|\widehat w(G)|\le a$. The identity
+\[
+  b^{-1}\widehat\mu(G)=\one_{\{G=0\}}
+                  -(1+|G|^2/b)\widehat w(G)
+\]
+implies that the constraint matrix on the waves $\{e_G:G\in S\}$,
+divided by $b$, is $I+O_{S,b}(a)$. Subtracting a combination
+of these waves with coefficients $O_{S,G_0,b}(a)$ from $e_{G_0}$
+therefore gives an exactly admissible trial vector. Its quotient
+is $|G_0+\theta|^2+o(1)$ uniformly in $\theta$. A set of twists of
+fixed positive measure has $|G_0+\theta|^2<E-\epsilon$ for some
+$\epsilon>0$. This proves the assertion. For instance take
+$\sqrt E=3\pi/2$ and $S=\{|G|\le\sqrt E\}=\{0\}$: the omitted
+$G_0=(2\pi,0)$ enters the free disk. The small round material disk
+has zero true count at this fixed energy by scaling.
+
+Conversely, if $S$ contains every $G$ whose closed $B_G$ meets
+the closed free disk, all omitted momenta have squared norm
+at least $E+\epsilon$, for some $\epsilon>0$ uniform in twist.
+For a unit vector of quotient at most $E$ this forces
+$\sum_{G\in S}|u_G|^2\ge\epsilon/(E+\epsilon)$.
+Yet every constrained row satisfies
+\[
+ |u_G|=b^{-1}|a_b(u\bar e_G,w)|
+ \le \sqrt a\sqrt{1+(\sqrt E+|G+\theta|)^2/b},
+\]
+since $a_b(w,w)=b\int w\le ba$. These two bounds are incompatible
+for sufficiently small $a$, uniformly in $K,\theta$. This gives a
+finite sufficient list in the nearly solid regime. The
+necessity statement uses strict entry into the free disk, and the
+sufficiency statement includes cells with tangential contact.
+
+\section{A test at the ordinary capacity threshold}
+Any probability $\nu\in H^{-1}$ carried by $K$ annihilates
+$u\bar e_G$ for $u\in V$, by core density. The zero Fourier
+coefficient of $\nu$ is one. For $T>E>0$ and $b>0$ put
+$t(p)=(T-|p|^2)_+$ and $\widehat\nu(G)=\nu(\bar e_G)$.
+Writing $\mathcal N_K(E)=\int N_{\theta,V}(E)d\theta$, we have
+\begin{equation}\label{p1-linear}
+ \frac{4\pi}{E}\mathcal N_K(E)
+ \le\frac{E+b}{\pi E(T-E)}
+ \sum_{G\ne0}|\widehat\nu(G)|^2
+ \int_{\R^2}\frac{t(p)}{b+|p-G|^2}\,dp .
+\end{equation}
+Indeed, write $u_p$ for the coefficient in the free twisted mode
+$p\in\theta+2\pi\Z^2$. Each charge constraint gives
+$u_p=-\sum_{q\ne p}\widehat\nu(p-q)u_q$ in the Sobolev pairing.
+For an orthonormal hard occupied basis $u_j$, the family
+$(H_\theta+b)^{1/2}u_j$ has synthesis operator norm at most
+$\sqrt{E+b}$ by the form ceiling on its whole span. Also
+$(T-E)\|u_j\|^2\le\sum_p t(p)|(u_j)_p|^2$. Apply the synthesis
+bound to each row of the constraint, square and sum, then unfold
+the twist integral using density $(2\pi)^{-2}$. This proves
+\eqref{p1-linear}. At $T=2E$ and $b=E$ the weight on each
+$|\widehat\nu(G)|^2$ is at most $20E/(E+|G|^2)$, since
+$E+|G|^2\le5(E+|p-G|^2)$ on the integration disk and
+$\int t=2\pi E^2$.
+
+For example repeat a fixed finite-energy probability $\sigma$
+in every $n^{-1}$-grid cell after scaling, with equal mass in
+each cell. Its Fourier coefficients vanish unless $G=2\pi n l$,
+where they equal $\widehat\sigma(2\pi l)$ up to phase. If these
+traps lie in $K_n$, the normalized count in \eqref{p1-linear} is
+bounded by
+\[
+ \frac{20E}{n^2}\sum_{l\ne0}
+       \frac{|\widehat\sigma(2\pi l)|^2}{|2\pi l|^2}.
+\]
+This tends to zero for $E=o(n^2)$, including the positive-capacity
+dust invisible to all the
+\hyperlink{part-7}{Part~7, squared-kernel
+samplers}. The estimate detects its extensive counting effect.
+It does not give the sign of the general index in \eqref{p1-inertia}.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorems~\ref{p1-unif} and \ref{p1-band}, the finite
+inertia formula, the uniform rate in Theorem~\ref{p1-rate} and
+\eqref{p1-linear} are proved. Optimality of the rate remains open.
+The full planar
+Dirichlet inequality is open.
+\par\textbf{Inputs.} Project strategy, failure register, signed free-resolvent tests, obstacle-measure diffraction and its limits. The present proofs use the free Fourier spectrum, variational Dirichlet core and compact Sobolev embedding. The \href{2026-11-17-signed-frequency-tests.tex}{massive capacity and signed frequency tests} give the underlying charge formulation. The slab transition has a separate proof linked above.
+\par\textbf{Limit.} A cutoff $R/\sqrt E$ bounded below one by a fixed margin leaves a
+positive fraction of free tangential modes on a slab. Even
+$R=\sqrt E$ can omit a reciprocal cell entering the free disk and
+give an unbounded relative overcount on shrinking round material.
+In the rate estimate, testing with the rough vector \(d\) requires
+untested charge moments and a product in the form domain.
+Fourier projections give admissible tests.
+\par\textbf{Checks.} Checked twists
+in the product cancellation, the sign of the limiting measure,
+rank loss at constrained poles, both Weyl difference quotients,
+and the Fourier tail weight. The rate investigation checked the
+charge term, the two-dimensional Fourier block factors and the
+dependence of the norm bound on the mass. No novelty claim for the literature.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-11-20-one-source-per-free-wave.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\T}{\mathbb T^2}\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}\newcommand{\rr}{\mathbb R}
+\hypertarget{part-2}{}
+\section*{2\quad One obstacle-supported source per free wave at an inclusive threshold}
+{\small\textit{2026-11-20}}\par
+
+Fix $E>0$, a closed obstacle $K$ in the unit square torus $\T$,
+and a twist $\theta\in[-\pi,\pi]^2$. In periodic gauge write
+$H_\theta=(\nabla+i\theta)^*(\nabla+i\theta)$,
+$V=\overline{C_c^\infty(\T\setminus K)}^{H^1(\T)}$.
+The free waves are $e_G(x)=e^{iG\cdot x}$ with
+$\ell_G=|G+\theta|^2$, $G\in2\pi\Z^2$. Let
+$S=\{G:\ell_G\le E\}$, $m=\#S$, and $P$ be their $L^2$ projection.
+For $G\in S$ put $d_G=1+E-\ell_G$.
+
+\begin{partBtheorem}\label{p2-main}
+There are at most $m$ obstacle-supported $H^{-1}$ sources whose
+annihilation gives the exact hard count at this energy and twist.
+They can be constructed by solving $m$ coercive problems with the
+same positive form on $V$, including when $E$ itself is a hard or
+free eigenvalue.
+
+Specifically, give $H^1$ the form inner product $a$ of the free
+Fourier multiplier $A$ with symbol one on $S$ and $\ell_G-E$ off
+$S$. For every $G\in S$ solve
+\[
+ s_G\in V,\qquad a(v,s_G)=\langle v,e_G\rangle_{L^2}
+            \quad(v\in V).
+\]
+Use inner products linear in the first argument. The required
+constraints are $L_G(u)=a(u,e_G-s_G)=0$. Define the Hermitian
+matrix $T$ of $P R_V P$ in the free waves, where
+$R_Vf$ solves $a(v,R_Vf)=\langle v,f\rangle$ on $V$.
+Then $0\le T\le I$ and, for $D=\operatorname{diag}(d_G)$,
+\[
+        N_{\theta,V}(E)=n_{[1,\infty)}(D^{1/2}T D^{1/2}).
+\]
+The uniform worst-case bound $m$ on the number of complex scalar
+constraints is sharp, even restricting the material to small
+nonempty round disks.
+\end{partBtheorem}
+\begin{proof}
+Discreteness of the free spectrum gives a strictly positive gap
+from $E$ to all modes outside $S$, so $a$ is an equivalent $H^1$
+inner product at this fixed $E,\theta$. Since $Ae_G=e_G$ on $S$,
+$s_G$ is exactly the $a$-orthogonal projection of $e_G$ on $V$.
+All $L_G$ annihilate $V$, so their representing distributions in
+$H^{-1}$ have support on $K$. Their common kernel $U$ contains
+$V$. Decompose $U=V\oplus_a W$. For $z\in W$ the two
+orthogonalities give $0=a(z,e_G)=\langle z,e_G\rangle$ for every
+$G\in S$. In particular $Pz=0$. The shifted physical form is
+\[
+ B_E(u,u)=a(u,u)-\sum_{G\in S} d_G|\langle u,e_G\rangle|^2 .
+\]
+Thus $B_E(v+z,v+z)=B_E(v,v)+a(z,z)$ for $v\in V$, $z\in W$.
+Projection to $V$ injects every nonpositive subspace of $U$
+into one of $V$. Inclusion gives the reverse count inequality.
+This also proves equality for inclusive thresholds.
+
+Let $J:(V,a)\to P L^2$ map $v\mapsto Pv$. Its adjoint sends
+$e_G$ to $s_G$, and $JJ^*=T$. Its norm is at most one by the
+definition of $a$. The form on $V$ is the form of $I-J^* D J$
+in this Hilbert space. The nonzero eigenvalues of $J^*DJ$ are
+those of $D^{1/2}JJ^*D^{1/2}$, giving the stated index. Empty
+$S$ gives zero on both sides. To see necessity of $m$ in the
+worst case take a round material disk so small that its hard
+first eigenvalue exceeds $E$; a local gauge removes the twist.
+Any fewer than $m$ linear constraints on the form space leave a
+nonzero vector in the $m$-dimensional free occupied space.
+\end{proof}
+
+The \hyperlink{part-6}{Part~6, strip certificate}
+shows that replacing these sources by the $m$ prescribed
+modulations of an area charge, or of one sufficiently strongly
+screened equilibrium charge, can give a strictly excessive mean
+count. The number of constraints suffices. Their profiles in the
+theorem depend on $K,E,\theta$ through a nonlocal positive
+Dirichlet form. Estimating its compressed inverse sharply remains
+necessary to obtain the planar area inequality this way.
+
+\section*{What two scalar screening parameters isolate}
+For $b>0$ let $R_b$ be the ordinary untwisted Dirichlet resolvent
+on $V$ at mass $b$, acting on the ambient $L^2$. Put $r_b=R_b1$ and
+$\nu_b=dx-(b-\Delta)r_b$, the equilibrium charge divided by $b$.
+\begin{partBproposition}\label{p2-boundary}
+For $0<s<t$, $\nu_s-\nu_t$ is a nonnegative $H^{-1}$ measure
+supported on $\partial(\T\setminus K)$. It has total mass
+$(t-s)\int r_t(1-sr_s)$. This holds for arbitrary closed $K$.
+\end{partBproposition}
+\begin{proof}
+The resolvent identity gives
+\[
+ \nu_s-\nu_t=(t-s)\big[r_t\,dx-(s-\Delta)R_s r_t\big].
+\]
+For any $f\in L^2$, $f\ge0$, the distribution
+$f\,dx-(s-\Delta)R_s f$ is positive. Indeed for a smooth
+$\psi\ge0$ let $P_V^s\psi$ be its form-orthogonal projection
+onto $V$ in $a_s=\int(|\nabla u|^2+s|u|^2)$. The remainder
+$h=\psi-P_V^s\psi$ is nonnegative: $h_-=(P_V^s\psi-\psi)_+\in V$
+by core approximation and Sobolev truncation, and
+$a_s(h,h_-)=-a_s(h_-,h_-)=0$. Pairing the distribution with
+$\psi$ therefore gives $\int f h\ge0$. The pairing with one is
+$\int f(1-sr_s)$ since $P_V^s1=sr_s$.
+The residual annihilates $V$. With $f=r_t\ge0$ it also vanishes
+on tests supported inside $K$, where $f$ and $R_s f$ vanish
+a.e. This proves the support and mass claims.
+\end{proof}
+
+In fact $\nu_b=\one_K dx+\omega_b$, where $\omega_b$ is a
+nonnegative boundary measure decreasing with $b$. To see this,
+$e_b=1-br_b$ minimizes the massive energy on $1+V$; it equals
+one a.e.\ on $K$ and has values in $[0,1]$. Its energy divided by
+$b$ is $\int e_b$. A fixed smooth cutoff equal to one near $K$,
+supported in an arbitrarily small neighborhood, gives
+$\int e_b\to |K|$ as $b\to\infty$. The identity
+$\|e_b-\one_K\|_2^2+\|\nabla e_b\|_2^2/b=\int e_b-|K|$
+then gives $\nu_b\rightharpoonup\one_K dx$ on smooth tests.
+Apply Proposition~\ref{p2-boundary} and take the monotone limit.
+
+\begin{partBtheorem}\label{p2-split}
+Fix any two masses $0<s<t$ and put $\sigma=\nu_s-\nu_t$.
+For an arbitrary closed $K$, annihilation of all Fourier
+modulations of this one boundary measure characterizes the
+following direct sum:
+\[
+ \{u\in H^1:\sigma(u\bar e_G)=0\ \text{for all }G\}
+   = V\ \oplus\ \{z\in H^1:z=0\ {\rm a.e.\ on}\ \T\setminus K\}.
+\]
+The sum is orthogonal in mass and in the twisted kinetic forms.
+If, in addition, just the $m$ rows $\nu_s(u\bar e_G)=0$,
+$G\in S$, are imposed, the inclusive count equals the hard count.
+Thus the bulk requires only the free occupied waves. All remaining
+constraints can be taken on the boundary, even if it has positive
+area or contains sets of zero area and positive capacity.
+\end{partBtheorem}
+\begin{proof}
+Write $\Omega=\T\setminus K$ and $T_s=I-P_V^s$. The proof of
+Proposition~\ref{p2-boundary} gives, on real or complex $H^1$ tests,
+\[
+  \sigma(\psi)=(t-s)\int r_t T_s\psi .
+\]
+The operator $T_s$ preserves positivity. For a nonnegative real
+$H^1$ input $\psi$, use $(P_V^s\psi-\psi)_+\in V$ as in the
+proposition. Indeed approximate $P_V^s\psi$ in $H^1$ by compact
+core functions; the resulting positive parts have compact support
+in $\Omega$ and converge in $H^1$. Complexification and taking a
+countable dense set of constant phases give
+$|T_s u|\le T_s|u|$ almost everywhere.
+
+We spell out the measure trace used here. For smooth $v$,
+$\int |v|\,d\sigma\le C\|v\|_{H^1}$: approximate $|v|$ by
+$\sqrt{|v|^2+\epsilon^2}$, use the $H^{-1}$ bound and the
+Sobolev chain rule. Thus smooth restriction extends to a
+continuous map $H^1\to L^1(\sigma)$, commuting with absolute
+value and smooth multiplication by approximation.
+Vanishing of all the moments means that the finite measure
+$(u|_\sigma)\sigma$ vanishes, by density of trigonometric
+polynomials in continuous functions. It follows that
+$\sigma(|u|)=0$. On the nonempty open material $r_t>0$ a.e.:
+at each interior ball it dominates the positive Dirichlet
+solution with source one on that ball by comparison. Hence
+$T_s|u|=0$ and $T_su=0$ a.e.\ in $\Omega$. The decomposition
+$u=P_V^su+T_su$ has the claimed supports.
+
+Conversely, every $v\in V$ and its smooth multiples are
+annihilated by $\sigma$. If $z\in H^1$ vanishes a.e.\ on
+$\Omega$, so does its gradient there, and $r_s,r_t$ and their
+gradients vanish a.e.\ on $K$. Here we use the Sobolev property
+that the gradient vanishes a.e.\ on a level set. Directly from
+the definition, $\nu_s(z\bar e_G)=\nu_t(z\bar e_G)=\int z\bar e_G$.
+This proves the converse and also the asserted form orthogonality.
+If the $m$ additional rows vanish, the component $z$ has $Pz=0$.
+The shifted kinetic form is strictly positive on such $z\ne0$.
+Projection onto $V$ and hard inclusion again give equality of
+inclusive counts. When $\Omega$ is empty the same conclusion
+follows directly from $\sigma=0$ and $\nu_s=dx$.
+\end{proof}
+
+For a finite union of parallel strips the difference $\sigma$, after
+Fourier expansion along the strips, is a finite sum of endpoint
+masses with coefficients of one sign. A finite Vandermonde
+system gives the exact
+\hyperlink{part-5}{Part~5, two-charge
+reconstruction}. For a general boundary the splitting theorem
+uses all tangential moments. Increasing finite lists of these
+moments recover the count at each fixed $K,E,\theta$, by form
+compactness and min--max. A budget for the boundary tests that
+suffices to certify the area bound on all domains remains open.
+
+\section*{A circular interface prevents finite exact spectral recovery}
+\begin{partBproposition}\label{p2-circle}
+Let the material be one open round disk of radius $r<1/2$ embedded
+in the torus. Fix a nontrivial twist $\theta$ and a finite
+frequency bound $M$. Even using \emph{all} positive screening
+parameters and all $|G|\le M$, every ordered relaxed eigenvalue
+lies strictly below its hard counterpart. At twists near any
+one nontrivial twist, this gives a strict relaxed overcount at
+energies immediately below each hard eigenvalue. As the energy
+increases to a hard eigenvalue from below, the lower limit of the
+mean overcount is at least its whole multiplicity. This concerns equality to
+the hard count; the sharp material-area bound has additional slack.
+\end{partBproposition}
+\begin{proof}
+The equilibrium potential equals one on the obstacle and solves
+the homogeneous massive equation with constant boundary value
+one inside the disk. Its disk profile is radial by uniqueness.
+The normal derivative jump is consequently constant and
+$\nu_b=\one_K dx+c_b\,ds_{\partial\Omega}$,
+where $ds$ is arclength. This also follows by integration by
+parts in the disk. Thus even infinitely many masses with these
+fixed labels span only finitely many bulk and circle functionals.
+
+If an ordered relaxed eigenvalue equalled the corresponding hard
+eigenvalue, a nonzero combination of the first hard vectors,
+orthogonal to the strictly lower relaxed eigenspaces, would
+have that Rayleigh quotient and would be an eigenfunction in both
+spaces. For such a $u$, its ambient shifted residual is in the
+span of these finitely many constraints. The bulk coefficient,
+a trigonometric polynomial, vanishes on the open exterior and
+is identically zero. On the circle the residual must therefore
+be a finite linear combination of free waves times $ds$.
+
+Gauge away the twist inside the disk. The normal derivative
+of a hard disk eigenfunction is a nonzero Laurent polynomial in
+$z=e^{i\phi}$, where $\phi$ is the polar angle. Indeed angular
+Fourier separation leaves only finitely many orders $j$ at a
+fixed eigenvalue $\lambda$, since the angular energy alone is at
+least $j^2/r^2$. In each surviving order the radial ordinary
+differential equation with both boundary value and derivative
+zero has only the zero solution. Green's formula for the zero
+extension identifies this derivative, up to sign and the
+gauge phase, with its circle residual. Translating the disk
+center merely changes constant coefficients. A common eigenfunction
+would therefore give an identity
+\[
+ p(z)=\sum_{|G|\le M} c_G\exp(\alpha_G z+\gamma_G/z),\qquad |z|=1,
+ \quad \alpha_G=\tfrac{ir}{2}
+       ((G+\theta)_1-i(G+\theta)_2)
+\]
+for a nonzero Laurent polynomial $p$ and corresponding constants
+$\gamma_G$. Analytic continuation gives the identity on
+$\mathbb C\setminus\{0\}$. The $\alpha_G$ are distinct and nonzero.
+Among nonzero coefficients pick one with maximal $|\alpha_G|$.
+On the ray $z=t\overline{\alpha_G}/|\alpha_G|$, its exponential
+grows strictly faster than all the others and than any Laurent
+polynomial. This is impossible.
+
+The full row span at cutoff $M$ is independent of twist, hence
+its ordered relaxed eigenvalues are continuous in twist by the
+min--max principle for $D_\theta$. The hard disk eigenvalues are
+twist independent. A strict inequality at a single nontrivial
+twist persists with a fixed gap on a neighborhood. Choose the
+first rank of the hard cluster. In a sufficiently short interval
+immediately below it, the count on that neighborhood exceeds the
+hard count by at least one; inclusion bounds it from below by
+the hard count everywhere else. This also applies to any adaptive
+choice of charges with frequency bounded by $M$ there.
+For the multiplicity assertion choose the last rank $j$ of the
+cluster. The indicator that the $j$th eigenvalue of the maximal
+relaxation is at most $E$ tends to one for every nontrivial twist
+as $E$ increases to the hard level. Integrate this indicator and
+use the fixed hard count just below the cluster.
+\end{proof}
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorems~\ref{p2-main}, \ref{p2-split} and
+Propositions~\ref{p2-boundary}, \ref{p2-circle} are proved. The unrestricted area
+bound is open.
+\par\textbf{Inputs.} signed frequency tests, earlier \href{../all-domains/2026-12-15-angular-crossings.tex} {Part~5, unweighted principal angles}, and the charge reconstruction, adaptive strip obstruction, and two-screening strip proof.
+\par\textbf{Gap.} The optimal worst-case number of obstacle sources is exactly
+the free count. Their positive variational construction removes
+any need to invert a hard operator at a possibly singular energy.
+A sharp geometry-uniform bound on the positive matrix index
+in Theorem~\ref{p2-main} remains open.
+\par\textbf{Limit.} Replacing the individually constructed sources by common
+modulations may lose the sign of the area comparison.
+On a material disk all masses give only a constant circle density
+plus the same obstacle area density. At nontrivial twist their
+finite wave modulations cannot realize a hard normal derivative.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-11-20-adaptive-charges-on-small-material.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T^2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\hypertarget{part-3}{}
+\section*{3\quad The first Bragg energy and twist-adaptive charges on small material sets}
+{\small\textit{2026-11-20}}\par
+
+On the unit square torus let \(K\) be any closed obstacle with
+open material \(\Omega=\T\setminus K\) of area \(a>0\). At twist
+\(\theta\in[-\pi,\pi]^2\), use periodic gauge and free energies
+\(\ell_G=|G+\theta|^2\) for \(G\in2\pi\Z^2\). Haar averaging
+\(\av{\cdot}\) divides \(d\theta\) by \((2\pi)^2\). Write
+\(e_G(x)=e^{iG\cdot x}\) and \(\widehat f(G)=\int f\overline{e_G}\).
+At testing energy \(E>0\) retain exactly the free occupied labels
+\[
+                  S_\theta=\{G:\ell_G\le E\}.
+\]
+For a charge \(\nu\) let \(N_\nu(E;\theta)\) be the inclusive
+variational count of the twisted free Dirichlet form on
+\(\{u\in H^1(\T):\nu(u\overline{e_G})=0,\ G\in S_\theta\}\).
+These are finite linear constraints, depending on the twist.
+Their space contains the Dirichlet form space of the material.
+The corresponding full hard count is therefore at most \(N_\nu\).
+
+We compare the area charge \(\nu_A=\one_K\,dx\) with the
+screened equilibrium charge \(\nu_b=(b-\Delta)(1-w)/b\), where
+\(b>0\) and \(w=b(H_\Omega+b)^{-1}\one_\Omega\) is extended
+by zero. Here \(H_\Omega\) is untwisted, on the closure
+\(V=\overline{C^\infty_c(\Omega)}^{H^1(\T)}\), so \(0\le w\le1\)
+and \(\int|\nabla w|^2+b\int w^2=b\int w\). The
+\hyperlink{part-1}{Part~1, equilibrium-charge
+construction} proves the positivity, support and \(H^{-1}\)
+bound of \(\nu_b\) for every closed \(K\). The normalization by
+\(b\) does not affect its kernel. In Fourier series,
+\begin{equation}\label{p3-identity}
+    \widehat\nu_b(Q)=\one_{\{Q=0\}}
+                 -(1+|Q|^2/b)\widehat w(Q).
+\end{equation}
+
+\begin{partCtheorem}\label{p3-main}
+Fix \(E>0\) and set \(d_b(a)=a^2+a\min(ba,1)\). Uniformly for all
+closed \(K\) of sufficiently small material area \(0<a<a_E\) and
+all \(b>0\),
+\[
+       \av{N_{\nu_b}(E;\theta)}\le C_E d_b(a)^2,\qquad
+       \av{N_{\nu_A}(E;\theta)}\le C_E a^2 .
+\]
+For \(E\le\pi^2\) both relaxed counts are identically zero at
+every twist for sufficiently small \(a\).
+
+If \(E>\pi^2\) and the material is one round disk of area \(a\),
+then for sufficiently small \(a\)
+\[
+       \av{N_{\nu_b}(E;\theta)}\ge c_E d_b(a)^2,\qquad
+       \av{N_{\nu_A}(E;\theta)}\ge c_E a^2 ,
+\]
+uniformly even when \(b\) varies with \(a\). The actual disk has
+no eigenvalue at or below \(E\) on this range. In particular at
+fixed screening the optimal order of the spurious mean count
+is \(a^4\), and for the area charge it is \(a^2\).
+\end{partCtheorem}
+
+Since \(d_b(a)\le2a\) for \(a\le1\), both adaptive tests certify
+the area budget \(aE/(4\pi)\) uniformly for small material at
+fixed energy. The fixed-label omission in the linked study can
+leave a positive limiting count on the same shrinking disks.
+
+\section*{Occupied Fourier mass of an admissible vector}
+
+Every form function \(v\) supported almost everywhere on
+\(\Omega\) satisfies \(\lambda\|v\|_2^2\le\|\nabla v\|_2^2\)
+with \(\lambda\ge c/a\) for all sufficiently small \(a\).
+Indeed \(|\widehat v(G)|\le\sqrt a\|v\|_2\), and there are at
+most \(C(1+R)^2\) reciprocal points in a disk of radius \(R\).
+Choosing \(R=c_0/\sqrt a\) with small fixed \(c_0\) absorbs at
+most half the mass at \(|G|\le R\). The rest costs at least
+\(R^2\) times its mass. In particular, by the resolvent norm
+and the energy identity for \(w\),
+\begin{equation}\label{p3-small}
+  \int w\le\min(a,Cba^2),\qquad
+  \|w\|_2\le\sqrt a,\qquad b^{-1}\|\nabla w\|_2\le C a .
+\end{equation}
+Here the resolvent bound is \(\int w\le ba/(\lambda+b)\)
+and the last estimate uses \(\|\nabla w\|_2^2\le b\int w\).
+It follows from \eqref{p3-identity} that on every fixed finite
+reciprocal region the coefficients of \(\nu_b-dx\) are
+\(O_E(d_b(a))\), when the region depends only on \(E\).
+Those of \(\nu_A-dx\) are \(O(a)\).
+
+Fix a normalized vector \(u\) of free Rayleigh quotient at most
+\(E\) satisfying the chosen constraints. Let \(x\) be the
+\(\ell^2\) norm of its Fourier coefficients on \(S_\theta\).
+Write \(u=f+g\), where \(f\) keeps all modes through \(E+1\).
+Then
+\[
+        \sum_{\ell_Q>E+1}(\ell_Q-E)|\widehat g(Q)|^2
+               \le\sum_{\ell_Q\le E}(E-\ell_Q)|\widehat u(Q)|^2
+               \le E x^2 .
+\]
+Consequently \(\|g\|_{H^1(\T)}\le C_E x\), uniformly in twist.
+All labels entering \(f\) or the constraints belong to a fixed
+finite set depending only on \(E\).
+
+For \(G\in S_\theta\), the constraint on \(u\) and the equality
+\(\widehat g(G)=0\) give
+\[
+ |\widehat u(G)|\le
+  |(\nu-dx)(f\overline{e_G})|+
+  |(\nu-dx)(g\overline{e_G})|.
+\]
+The first term is bounded by \(C_E d_b(a)\) for \(\nu_b\) and
+by \(C_E a\) for \(\nu_A\), using the finite coefficient bounds
+and \(\|f\|_2\le1\). For the second term, the definition of
+\(\nu_b\) bounds the modulus of its difference from the area
+integral by
+\[
+   \|w\|_2\|g\|_2+
+    b^{-1}\|\nabla w\|_2\|\nabla(g\overline{e_G})\|_2
+                   \le C_E(\sqrt a+a)x .
+\]
+For \(\nu_A\) the estimate \(\sqrt a\|g\|_2\) suffices.
+Summing the finitely many inequalities and absorbing the \(x\)
+term proves
+\begin{equation}\label{p3-row}
+              x\le C_E d_b(a)\quad\text{or}\quad
+              x\le C_E a,
+\end{equation}
+respectively. Transfer through the energy ceiling was necessary
+to obtain the sharper power for the equilibrium charge.
+
+If \(S_\theta\) is empty, no admissible nonzero vector reaches
+the threshold. Otherwise let \(E+d\) be the smallest strictly
+unoccupied energy at this twist. The ceiling implies
+\(E\ge(E+d)(1-x^2)\), hence \(d\le2E x^2\) once \(a\) is
+small. Thus a nonzero count forces a free squared momentum in
+\((E,E+C_E d_b(a)^2]\) for \(\nu_b\), or in
+\((E,E+C_Ea^2]\) for \(\nu_A\). By unfolding the twist cells
+the mean number in an interval \((E,E+\delta]\) is exactly
+\(\delta/(4\pi)\). This bounds the probability of a nonzero
+relaxed count, and the count itself is bounded by the maximum
+of the free count at fixed \(E\). The two upper estimates follow.
+
+\section*{The first Bragg energy}
+
+Any two distinct free momenta \(p,p'\) satisfy
+\[
+             |p|^2+|p'|^2
+     =\tfrac12|p-p'|^2+\tfrac12|p+p'|^2\ge2\pi^2 .
+\]
+For \(E\le\pi^2\) at a twist with just one occupied free mode
+of energy \(\lambda_1\), the next level \(\lambda_2\) lies
+strictly above \(E\) and satisfies
+\(\lambda_2-E\ge E-\lambda_1\). Every normalized trial with
+Rayleigh quotient at most \(E\) must therefore put at least
+half its mass on that one mode. This contradicts \eqref{p3-row}.
+If more than one free mode is occupied, all occupied energies
+equal \(E=\pi^2\). The full mass of such a trial would then lie
+in the constrained labels, also impossible. This includes the
+tangencies at the Brillouin-zone edges.
+
+\section*{A matching construction on shrinking disks}
+
+For small \(a\) put a round material disk of radius
+\(R=\sqrt{a/\pi}\) at the origin of an interior coordinate chart.
+The hard spectrum on this disk is independent of twist by gauge,
+and its first eigenvalue tends to infinity by scaling.
+In local centered coordinates let \(v(y)=(R^2-|y|^2)/4\).
+It satisfies \(-\Delta v=1\) with zero trace. Comparison in
+the equation \((-\Delta+b)w=b\) gives
+\[
+       \frac{bv}{1+bR^2/4}\le w\le\min(1,bv).
+\]
+Since \(\int v=a^2/(8\pi)\), it follows that
+\(\int w\asymp a\min(ba,1)\) uniformly in \(b\).
+For every bounded nonzero \(Q\in2\pi\Z^2\), the real part of
+the centered phase is at least \(1-C_QR^2\) throughout the
+disk. Thus \(|\widehat w(Q)|\asymp\int w\), and
+\begin{equation}\label{p3-offdiag}
+          |\widehat\nu_b(Q)|\asymp_Q d_b(a),\qquad
+          |\widehat\nu_A(Q)|\asymp_Q a.
+\end{equation}
+For the first comparison use \eqref{p3-identity} and split into
+\(ba\le1\) and \(ba\ge1\). For the second, the nonzero
+coefficient of \(\nu_A\) is the negative of the disk coefficient.
+All comparisons are simultaneous on any fixed finite list.
+
+For \(E>\pi^2\) choose a closed positive-length arc on
+\(|p|=\sqrt E\) on which \(p_1>\pi\) and
+\(|p-2\pi(1,0)|^2<E-\eta\) for some fixed \(\eta>0\).
+Take the arc shorter if necessary so it stays inside a single
+reciprocal twist square and avoids every other free crossing.
+There are only finitely many intersections with distinct equal
+energy circles relevant to this bounded region, and with the
+reciprocal square edges. In a sufficiently thin exterior radial
+neighborhood the mode \(G_0\) with \(p=G_0+\theta\) lies above
+\(E\), while \(G_1=G_0-2\pi(1,0)\) is in \(S_\theta=S\) a fixed
+distance below. All of \(S\) is constant on this neighborhood.
+
+Write \(d_*=d_b(a)\) or \(a\), respectively. The matrix
+\(\mathcal A_{ij}=\widehat\nu(i-j)\) on \(i,j\in S\) satisfies
+\(\mathcal A=I+O_E(d_*)\) in norm. The column
+\(v_i'=\widehat\nu(i-G_0)\) is \(O_E(d_*)\), and its \(G_1\)
+entry has magnitude at least \(c_E d_*\) by \eqref{p3-offdiag}.
+For small \(a\) put \(c=\mathcal A^{-1}v'\), so
+\(c=v'+O_E(d_*^2)\) and \(|c_{G_1}|\ge c'_E d_*\).
+The test \(e_{G_0}-\sum_{j\in S}c_j e_j\) satisfies every
+constraint. For its energy minus \(E\) times its squared norm
+the orthogonality of the free modes gives the upper bound
+\[
+         |p|^2-E+\sum_{j\in S}|c_j|^2(\ell_j-E)
+                     \le |p|^2-E-\eta(c'_E d_*)^2.
+\]
+For \(0<|p|^2-E<\eta(c'_E d_*)^2/2\) this bound is strictly
+negative. The arc and this radial interval correspond injectively
+to twists of Haar measure at least \(c''_E d_*^2\), by polar
+coordinates. The relaxed count is at least one there. This gives
+both lower bounds and completes the proof.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorem~\ref{p3-main} is proved. The sharp area
+bound for arbitrary material fractions remains open.
+\par\textbf{Inputs.} Project strategy, failure register, the linked equilibrium-charge study, the \hyperlink{part-4}{Part~4, slab comparison}, and the \href{2026-12-15-capacity-and-charge-localization.tex} {Part~3, dilute obstacle calculation}. The present estimates concern shrinking material.
+\par\textbf{Limit.} An exact hard-count identity for this adaptive finite list fails
+above \(\pi^2\) already on shrinking material disks. One occupied
+mode below the level can lower the cost of an exterior wave
+by the square of an off-diagonal charge coefficient.
+\par\textbf{Computation.} All constants
+and asymptotic orders come from analytic estimates. No numerical
+input is needed.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-11-20-modulated-charges-on-a-slab.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathcal N}
+\newcommand{\ii}{\mathrm i}
+\hypertarget{part-4}{}
+\section*{4\quad The angular cutoff for modulated obstacle charges on a slab}
+{\small\textit{2026-11-20}}\par
+
+Let $I=[0,h]\subset\T=\R/\Z$, $0<h<1$. The obstacle in the
+unit torus is $I\times\T$, and its material strip has width
+$a=1-h$. At twist $\theta\in[-\pi,\pi)^2$ use the periodic gauge,
+so the free form is $\|(\nabla+\ii\theta)w\|^2$ on $H^1(\T^2)$.
+The inclusive count through $E=k^2>0$ is averaged under Haar
+probability. Its material-area budget per cell is $ak^2/(4\pi)$.
+We study the relaxation by the finitely many charge constraints
+\begin{equation}\label{p4-constraint}
+ \int w(x,y)e^{-2\pi\ii(\ell x+jy)}\,d\nu(x)dy=0,
+      \qquad |\ell|\le M,\quad |j|\le m .
+\end{equation}
+Here $M,m$ are nonnegative integers, with $M=\infty$ also
+permitted, and $\nu$ is one of two fixed probabilities:
+\[
+ \nu_0=h^{-1}\mathbf1_I\,dx,\qquad
+ \nu_b=\frac{b\mathbf1_I\,dx+d_b(\delta_0+\delta_h)}
+                    {bh+2d_b},\quad
+ d_b=\sqrt b\tanh(a\sqrt b/2),\qquad b>0 .
+\]
+The second measure times $dy$ is the normalized shifted
+equilibrium charge. Indeed the minimizing potential for
+$\int(|\nabla v|^2+b|v|^2)$ with $v=1$ on the slab equals one
+there and $\cosh(\sqrt b(t-a/2))/\cosh(\sqrt b a/2)$ on its
+complementary interval, in the coordinate $0<t<a$.
+Its two normal-derivative jumps in $(-\Delta+b)v$ both give $d_b$.
+Strict convexity and the equation off the slab verify minimality.
+Line traces in \eqref{p4-constraint} are continuous in the form norm.
+Write $\N^\nu_{M,m}(k^2)$ for the relaxed mean count and set
+\[
+                T=2\pi m+\pi,\qquad
+                c_* =\left(\frac{3\pi}{4\sqrt2\,h}\right)^{2/3}.
+\]
+The half-bin shift in $T$ comes from unfolding the tangential twists.
+\begin{partDtheorem}\label{p4-main}
+For both measures, at every $k>0$ a finite stencil certifies
+$\N^\nu_{M,m}(k^2)<ak^2/(4\pi)$ whenever
+$T\ge k$ and $M\ge C_{h,\nu}(1+k)$. The smallest such $m$ and
+a corresponding $M$ use $O_{h,\nu}(1+k^2)$ charges.
+
+More precisely, suppose $k\to\infty$ and
+$T=k-c k^{1/3}+o(k^{1/3})$ with fixed $c\ge0$. For the
+equilibrium charge, uniformly for $M\ge C_{h,b}k$,
+\begin{equation}\label{p4-critical}
+ \N^{\nu_b}_{M,m}(k^2)-\frac{ak^2}{4\pi}
+  =\left(\frac{2\sqrt2\,h}{3\pi^2}c^{3/2}
+          -\frac1{2\pi}\right)k+o(k).
+\end{equation}
+The same expansion holds for $\nu_0$ if $M/k\to\infty$,
+and for $M=\infty$ for both measures. For $c<c_*$ the finite
+relaxation consequently certifies strict area payment. For $\nu_0$
+this strict inequality already holds if $M\ge C_{h,c}k$.
+For $c>c_*$ the area test fails even with all normal modulations.
+At $c=c_*$ the displayed order does not determine the sign.
+\end{partDtheorem}
+
+The negative side also applies to every weaker set of modulated
+charges on the slab which uses only the retained tangential modes
+and annihilates all hard states. Neither a larger normal cutoff nor
+a better normal sampling measure can remedy the omitted tangential
+channels within this separated class.
+
+\section{Exact cost of entirely omitted channels}
+Writing $w=\sum_j w_j(x)e^{2\pi\ii j y}$, the conditions split
+by $j$. A retained channel with $M=\infty$ obeys $w_j\nu=0$ by
+uniqueness of Fourier coefficients of measures. Since $w_j\in
+H^1(\T)$ is continuous and $\nu$ has positive density on $I$, this
+is precisely the hard interval condition. Its normal frequencies
+are $\pi l/a$, $l\ge1$, independent of the normal twist by a
+gauge on the material interval. Every omitted channel is a free
+circle with normal frequencies $\theta_x+2\pi l$, $l\in\Z$.
+Unfolding first $\theta_x$ there and then the tangential
+twist everywhere gives the exact formula, independent of $\nu$,
+\begin{equation}\label{p4-exact}
+ \N^\nu_{\infty,m}(k^2)
+ =\frac1{2\pi}\int_{|y|\le L}
+        \left\lfloor\frac{a s(y)}\pi\right\rfloor dy
+   +\frac1{2\pi^2}\int_{L<|y|<k}s(y)\,dy,
+ \quad L=\min(T,k),\quad s(y)=\sqrt{k^2-y^2}.
+\end{equation}
+In fact the retained unfolded bands tile $[-T,T)$.
+Equalities at an individual channel threshold are counted by the
+floor. They occur on a null set of tangential momenta. The same
+formula lower bounds every relaxation which leaves the omitted
+channels free and contains the hard interval vectors on the others.
+
+For $w$ in a fixed compact subinterval of $(0,\infty)$ and
+$0\le L\le k$, uniformly as $k\to\infty$,
+\begin{equation}\label{p4-fractional}
+ \int_{-L}^{L}\left\{\frac{w}{\pi}\sqrt{k^2-y^2}\right\}dy
+     =L+O_w(\sqrt k).
+\end{equation}
+On the positive half interval discard $0\le y\le\sqrt k$ at a
+cost $O(\sqrt k)$. The remaining phase $u=w s(y)/\pi$ decreases
+with $|u'|\ge c_w/\sqrt k$ and $|u'|$ increasing. The primitive
+of $\{u\}-1/2$ is bounded. After changing variable to $u$,
+integration by parts against the monotone weight $1/|u'|$ bounds
+the error by $O_w(\sqrt k)$, also at $L=k$ by a one-sided limit.
+Thus, writing $\N_\infty$ for the right side of \eqref{p4-exact},
+\[
+ \N_\infty-\frac{a k^2}{4\pi}
+ =\frac h{2\pi^2}\int_{L<|y|<k}s(y)\,dy
+       -\frac{L}{2\pi}+O_a(\sqrt k).
+\]
+If $k-L=c k^{1/3}+o(k^{1/3})$, the integral on the right
+is $(4\sqrt2/3)c^{3/2}k+o(k)$, including $c=0$.
+This proves \eqref{p4-critical} with complete normal constraints.
+More macroscopically, if $T/k\to\tau\in[0,1)$, every finite
+normal cutoff obeys
+\[
+ \liminf_{k\to\infty}\frac{4\pi\N^\nu_{M,m}(k^2)}{k^2}
+ \ge a+\frac{2h}{\pi}
+     \left(\arccos\tau-\tau\sqrt{1-\tau^2}\right)>a .
+\]
+
+\section{Finite normal constraints and the boundary atoms}
+\begin{partDlemma}\label{p4-normal}
+In a retained channel let $w\in H^1(I)$ satisfy
+$\int_I w(x)e^{-2\pi\ii\ell x}d\nu(x)=0$ for $|\ell|\le M$.
+Put $D_\theta=\partial_x+\ii\theta_x$, $|\theta_x|\le\pi$.
+For $M\ge C_{h,\nu}$,
+\[
+ M^2\|w\|_I^2+
+ M^\rho(|w(0)|^2+|w(h)|^2)
+ \le C_{h,\nu}\|D_\theta w\|_I^2,
+ \quad \rho=\begin{cases}1&\nu=\nu_0,\\2&\nu=\nu_b.\end{cases}
+\]
+\end{partDlemma}
+\begin{proof}
+Extend $w$ by a linear function joining its endpoint values across
+the complementary interval to obtain a periodic $W$ with
+$\|W'\|_\T^2\le (1+h/a)\|w'\|_I^2$. Its Fourier projection
+on $|\ell|\le M$ has $L^2$ error $O_h(M^{-1})\|w'\|_I$ and
+uniform error $O_h(M^{-1/2})\|w'\|_I$. The latter follows by
+Cauchy--Schwarz and summing $|\ell|^{-2}$ on the discarded tail.
+Correct the two endpoint values by translates of
+\[
+ d_M(x)=(2M+1)^{-1}\sum_{|\ell|\le M}e^{2\pi\ii\ell x}.
+\]
+Here $d_M(0)=1$, $|d_M(h)|\le ((2M+1)|\sin(\pi h)|)^{-1}$
+and $\|d_M\|_2=(2M+1)^{-1/2}$. The two-point interpolation
+matrix has uniformly bounded inverse for large $M$. The resulting
+trigonometric polynomial $P$ of degree $M$ agrees with $w$ at
+both endpoints and satisfies
+$\|w-P\|_I\le C_h M^{-1}\|w'\|_I$.
+
+Writing $d\nu=c_0 dx$ on the interior, orthogonality gives
+\[
+ \int |w|^2 d\nu
+ =\int \overline w (w-P)d\nu
+ =c_0\int_I \overline w(w-P)dx
+ \le c_0 C_h M^{-1}\|w\|_I\|w'\|_I.
+\]
+It follows for both measures that
+$\|w\|_I\le C_h M^{-1}\|w'\|_I$. For $\nu_b$, the two
+positive boundary masses give the same order for each endpoint
+value. For $\nu_0$, the fundamental theorem for $|w|^2$ on
+$I$ gives the squared endpoint bound
+$2h^{-1}\|w\|_I^2+4\|w\|_I\|w'\|_I$ for their sum.
+Finally $\|w'\|_I\le\|D_\theta w\|_I+\pi\|w\|_I$ allows
+absorption for $M$ large, uniformly in the twist.
+\end{proof}
+
+Take $M\ge C_{h,\nu}(1+k)$ so that, for $s^2\le k^2$,
+Lemma~\ref{p4-normal} pays both $s^2\|w\|_I^2$ and a boundary
+penalty $\alpha(|w(0)|^2+|w(h)|^2)$ from $\|D_\theta w\|_I^2$,
+with $\alpha=c_{h,\nu} M^\rho$. We may retain a strict positive
+multiple of $\|w\|_I^2$ in addition. Consequently restriction
+to the material interval injects the relaxed spectral space through
+normal energy $s^2$ into a nonpositive subspace of the shifted
+Robin form there. Indeed the total shifted form dominates
+the Robin form minus $s^2$ times the material mass; a vector
+vanishing on the material would have strictly positive shifted
+form unless zero. Gauge away the normal twist on that interval.
+Extending both ends linearly to zero over intervals of length
+$1/\alpha$ preserves the Robin kinetic form and increases mass.
+By min--max the normal count is therefore at most
+\[
+             \left\lfloor\frac{(a+2/\alpha)s}{\pi}\right\rfloor .
+\]
+Together with \eqref{p4-exact}, this bounds the finite-stencil
+mean between the complete-normal count and the same expression
+with $a$ replaced by $a+2/\alpha$ \emph{in its floor only}.
+By \eqref{p4-fractional}, the upper and lower bounds differ by at
+most $C_{h,\nu}k^2/M^\rho+O_a(\sqrt k)$.
+This proves \eqref{p4-critical} for the stated finite stencils.
+For $\nu_0$ and $c<c_*$, choosing $M/k$ a sufficiently large
+constant absorbs this extra term into the strict negative
+coefficient in \eqref{p4-critical}.
+
+For the all-energy assertion take $T\ge k$, so the cap integral
+vanishes. At large $k$ choose $M\ge C_{h,\nu}k$ to preserve
+the order-$k$ deficit by the same bound. For bounded $k$, the
+complete hard count with interval width $w$ is
+\[
+        \N_{\rm strip}(w,k^2)
+       =\frac1\pi\sum_{l\ge1}
+           \sqrt{\big(k^2-(\pi l/w)^2\big)_+}.
+\]
+This is continuous jointly for $w,k>0$ since locally only
+finitely many terms contribute. At $w=a$ it is strictly below
+$ak^2/(4\pi)$ for every $k>0$: the floor in \eqref{p4-exact}
+is strictly below its argument on a set of positive length.
+On any compact interval $k\in[1,k_0]$ this strict gap persists
+uniformly for $w=a+2/\alpha$ sufficiently close to $a$.
+For $0<k\le1$ the upper strip count is zero if $w<\pi$.
+Increasing the fixed constant in the lower bound on $M$ thus
+handles all energies. The constraints on a hard strip state
+hold identically, so the strict bound certified by this relaxation
+also bounds the physical strip count.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorem~\ref{p4-main} proved. The unrestricted
+periodic area-to-index estimate remains open.
+\par\textbf{Inputs.} the \href{2026-11-17-signed-frequency-tests.tex}{shifted capacity and signed-charge comparison}, and the \hyperlink{part-7}{Part~7, capacities of obstacle sampling}. The strip comparison and transition are derived here from separated channels.
+\par\textbf{Limit.} Increasing normal depth alone leaves omitted tangential modes
+exactly free. A fixed fractional tangential undershoot costs an
+order-$E$ excess even on this elementary obstacle.
+\par\textbf{Computation.} No numerical
+input or certificate. The finite normal constants are not optimized.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 5: 2026-11-20-two-charges-on-parallel-strips.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\hypertarget{part-5}{}
+\section*{5\quad Two equilibrium charges recover every hard count on parallel strips}
+{\small\textit{2026-11-20}}\par
+
+On the unit square torus, two distinct positive screening parameters
+suffice to recover the hard Dirichlet count at each twist and each
+energy for any finite union of parallel strips. The number of
+scalar Fourier constraints exceeds the free count by at most a
+boundary-order term. The assertion concerns equality of the counts
+at the tested level; the finite relaxation depends on that level.
+
+\section{The finite list and its counting consequence}
+Let $v=(p,q)\in\Z^2$ be a primitive tangent direction,
+$n=(-q,p)$ and $L=|v|$. Use $X=n\cdot x\bmod 1$.
+The material is $\{x:X\in J\}$, where $J\subset\T$ is the
+union of the disjoint components $J_i$ of lengths $a_i>0$.
+The obstacle is $K=\{X\in I\}$ for $I=\T\setminus J$.
+Assume for now that both sets are nonempty and that
+$d=\#\partial J$ is finite. This permits slits and two interval
+ends at the same point. Put $a=\sum_i a_i$.
+Every nonconstant closed square-periodic parallel strip pattern
+has a rational tangent direction, since an irrational line is
+dense on the torus. The axis-parallel case has $L=1$.
+
+Write $e_G(x)=e^{\ii G\cdot x}$ for $G\in2\pi\Z^2$ and use the
+periodic gauge with kinetic form $q_\theta(u)=
+\|(\nabla+\ii\theta)u\|_2^2$. For $b>0$, let $e_b$ minimize
+$\|\nabla e\|^2+b\|e\|^2$ on one plus the hard Dirichlet form
+space. The corresponding charge is $\mu_b=(b-\Delta)e_b$.
+A row with label $G$ means the single linear condition
+$\mu_b(u\overline{e_G})=0$; its normalization is immaterial.
+Choose any distinct $b_1,b_2>0$.
+
+\begin{partEtheorem}\label{p5-main}
+For every $E>0$ and twist $\theta$, group the occupied free
+labels $G=2\pi m$ with $|G+\theta|^2\le E$ by their tangential
+index $j=m\cdot v$. Choose $g\in\Z^2$ with $g\cdot v=1$ and
+write $m=jg+\ell n$. Let $F_j$ be the set of occupied $\ell$'s
+and let $n_j=\#F_j$. For each $n_j>0$ take a block $B_j$ of
+$d$ consecutive normal labels, inside $F_j$ if $n_j\ge d$, and
+containing $F_j$ otherwise. Impose the $b_1$ rows on
+$F_j\cup B_j$ and the $b_2$ rows on $B_j$. Omit all rows for
+$n_j=0$. The resulting relaxed count equals the inclusive hard
+count at $E$, including all multiplicities. The number of rows is
+\[
+ N_{0,\theta}(E)+\sum_{n_j>0}\big[d+(d-n_j)_+\big]
+ \ \le\ N_{0,\theta}(E)+2d(1+L\sqrt E/\pi).
+\]
+Its Haar mean, and hence the ordinary periodic Dirichlet mean, is
+\begin{equation}\label{p5-count}
+ \frac L\pi\sum_i\sum_{l\ge1}
+       \sqrt{\big(E-(\pi L l/a_i)^2\big)_+}
+     < \frac{a E}{4\pi}.
+\end{equation}
+\end{partEtheorem}
+
+\section{Separating the boundary values}
+Take $Y=g\cdot x\bmod1$. The change $(X,Y)=(n\cdot x,g\cdot x)$
+preserves Haar measure since its integer determinant is $-1$.
+The minimizer $e_b$ depends only on $X$, by uniqueness and
+tangential translation invariance. It is one on $I$, including
+the slit values; on each $J_i$, using its left endpoint as origin,
+it is
+\[
+ \frac{\cosh\big(\sqrt b(X-a_i/2)/L\big)}
+      {\cosh(a_i\sqrt b/(2L))}.
+\]
+Indeed its two endpoint values are one and it satisfies
+$-L^2 e_b''+be_b=0$ on each interval. The resulting continuous
+periodic function has the required trace and satisfies the
+variational equation. In these coordinates
+\[
+ \frac{d\mu_b}{b}
+ =\left[\mathbf1_I\,dX+
+    \sum_i \beta_b(a_i)(\delta_{\partial_-J_i}
+                         +\delta_{\partial_+J_i})\right]dY,
+ \qquad
+ \beta_b(s)=\frac{L}{\sqrt b}\tanh\!\left(\frac{s\sqrt b}{2L}\right).
+\]
+Both signs of the endpoint charges are positive from the jumps
+of $-L^2 e_b'$. Coincident endpoints contribute additively.
+For $s>0$, $\beta_b(s)$ strictly decreases in $b$: the derivative
+of $\tanh t/t$ has the sign of $t-\sinh t\cosh t<0$.
+Thus subtracting the two normalized charges leaves
+$\sum_{z\in\partial J}c_z\delta_z\,dY$ where every $c_z\ne0$,
+including when several interval ends have contributed to one $z$.
+
+Expand $u=\sum_j w_j(X)e^{2\pi\ii jY}$. At $G=2\pi(jg+\ell n)$
+the row tests just $w_j$ against the normal charge times
+$e^{-2\pi\ii\ell X}$. These rows are continuous on $H^1$ by
+one-dimensional trace in each channel. At the $d$ consecutive
+labels of $B_j$ their differences impose
+\[
+           \sum_{z\in\partial J} c_z w_j(z)e^{-2\pi\ii\ell z}=0 .
+\]
+The phases $e^{-2\pi\ii z}$ are distinct, so the Vandermonde
+matrix is invertible, including after multiplying by the diagonal
+phases from the first label. It follows that $w_j$ vanishes at
+every endpoint. The remaining $b_1$ rows on $F_j$ give
+\[
+          \int_I w_j(X)e^{-2\pi\ii\ell X}\,dX=0
+                  \qquad(\ell\in F_j).
+\]
+In particular the orbital labels beyond $F_j$, when needed,
+serve only to separate these finitely many traces.
+
+\section{Equality of the counts}
+The tangential momentum in channel $j$ is
+$y_j=(\theta\cdot v+2\pi j)/L$. Its normal kinetic form is
+$L^2\|w_j'+\ii\tau_jw_j\|^2$ with
+$\tau_j=(\theta+2\pi jg)\cdot n/L^2$. This follows by resolving
+the ordinary gradient along the orthogonal vectors $v,n$.
+Consequently $F_j$ consists of the consecutive integers with
+$L^2|2\pi\ell+\tau_j|^2+y_j^2\le E$, which also proves that
+the choices of $B_j$ in the theorem exist. At most
+$1+L\sqrt E/\pi$ integers $j$ can enter, since $|y_j|\le\sqrt E$.
+Counting the two lists gives the asserted row bound.
+
+In a channel with $n_j>0$ the zero endpoint values split each
+relaxed vector as an orthogonal sum, in mass and form, of its
+material part $w_j\mathbf1_J$ and obstacle part $w_j\mathbf1_I$.
+Both zero extensions are $H^1$ and the material part is a true
+Dirichlet vector. This splitting uses the recovered traces,
+including those on isolated obstacle points. The obstacle part
+has zero normal Fourier coefficients at every label in $F_j$.
+Unless zero, its full channel Rayleigh quotient is strictly
+larger than $E$, since the remaining free spectrum is discrete
+and strictly above the inclusive threshold.
+Restriction to the material therefore injects any nonpositive
+subspace of the relaxed form shifted by $E$ into a nonpositive
+subspace of the hard shifted form. The reverse comparison follows
+because every hard vector has zero obstacle part and zero endpoint
+values and so obeys the rows. If $n_j=0$, the entire free channel
+already has bottom above $E$, hence both counts vanish there.
+Summing the channels proves the equality also at a free or hard
+eigenvalue. If the obstacle is empty, the zero charge and empty
+list recover the free count. If the material is empty, the single
+charge $b\,dx$ on the occupied free labels suffices to give zero.
+The strict inequality in \eqref{p5-count} concerns nonempty material
+and a nonempty obstacle.
+
+On each material interval the normal twist gauges away and its
+normal frequencies are $\pi L l/a_i$, $l\ge1$. Since
+$\theta\cdot v\bmod2\pi$ is uniform and changing its representative
+only reindexes $j$, summing $j$ and integrating the twist unfolds
+the tangential line with measure $L\,dy/(2\pi)$.
+This gives \eqref{p5-count}; an isolated equality after unfolding
+has measure zero. Alternatively, at $|y|<\sqrt E$ the count
+integrand is
+$\sum_i\lfloor a_i\sqrt{E-y^2}/(\pi L)\rfloor$.
+Replacing all floors by their arguments gives $aE/(4\pi)$,
+and loses a strictly positive integral for every $E>0$.
+
+For an ordinary finite rectangular array of whole square periods
+with Dirichlet outer edges, its hard trials extend by zero into
+every twist of that enlarged cell. Finite Fourier transformation
+of the cell labels decomposes the enlarged twisted counts as
+the sum of the counts on the translated grid of small-cell
+twists. Averaging and multiplying \eqref{p5-count} by the number
+of periods gives a strict area bound for the bounded array as
+well. It is the physical hard count that is compared this way.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorem~\ref{p5-main} proved. Unrestricted
+planar Dirichlet P\'olya remains open.
+\par\textbf{Inputs.} the \hyperlink{part-1}{Part~1, single equilibrium charge relaxation}, and the \hyperlink{part-4}{Part~4, single-slab cutoff comparison}. The endpoint formula and finite-dimensional separation are derived here.
+\par\textbf{Limit.} The endpoint values enter each individual charge together with
+its interior average. Taking the difference of the two
+normalized charges isolates them. On a curved interface the
+resulting boundary measure still acts on an infinite-dimensional
+trace space within the low-frequency test.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 6: 2026-11-20-adaptive-slab-overcount.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\T}{\mathbb T}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\hypertarget{part-6}{}
+\section*{6\quad Testing a periodic slab with precisely the occupied wave constraints}
+{\small\textit{2026-11-20}\quad\href{2026-11-20-adaptive-slab-overcount/}{Scripts and evidence}}\par
+
+In the unit square torus, let
+\(\Omega=(-a/2,a/2)\times\T\) with \(a=1/10\), and
+\(K=\T^2\setminus\Omega\). For normalized twist
+\((t,s)\in[-1/2,1/2)^2\) the free mode \(e_{j,l}=e^{2\pi i(jx+ly)}\)
+has energy \((2\pi)^2((j+t)^2+(l+s)^2)\) in periodic gauge.
+At \(E=(2\pi R)^2\) retain exactly those \((j,l)\) with free
+energy at most \(E\). For a positive measure \(\nu\) on \(K\)
+consider the full kinetic form on the relaxed domain
+\[
+  \{u\in H^1(\T^2):\langle\nu,u\overline{e_{j,l}}\rangle=0
+           \text{ for all retained }(j,l)\}.
+\]
+Its inclusive count is \(N_{\rm rel}(E;t,s)\). We use either area
+measure \(\mathbf1_K\,dx\,dy\) or the massive equilibrium charge
+\(\mu_{K,b}\) of the
+\hyperlink{part-1}{Part~1, one-charge
+resolvent construction}. Normalizing a measure by a nonzero
+constant leaves these constraints unchanged.
+
+\begin{partFtheorem}\label{p6-main}
+Set \(E=81\pi^2\), so \(R=9/2\). For the area measure, and also
+for each \(b\ge10^{16}\) with the equilibrium charge,
+\[
+  \int_{[-1/2,1/2)^2} N_{\rm rel}(E;t,s)\,dt\,ds
+                > 6.43666 > \frac{aE}{4\pi}=\frac{81\pi}{40}.
+\]
+The true Dirichlet count on the slab is zero at every twist:
+the transverse Dirichlet energy is at least
+\((\pi/a)^2=100\pi^2\).
+\end{partFtheorem}
+
+This is a counterexample to the sharp area upper bound for the
+specified finite constraint system. It concerns one screening
+range. The ordinary Dirichlet inequality is strict in this example.
+
+\section{A common trial for all twists with a given block size}
+Both measures factor as a longitudinal measure \(\beta\) in \(x\)
+times Haar area in \(y\). For the equilibrium case use
+\(\nu=\mu_{K,b}/b\). Indeed the torsion function in the strip is
+\[
+ w(x)=1-\frac{\cosh(\sqrt b\,x)}{\cosh(\sqrt b\,a/2)},
+\]
+and is zero outside. Taking the two jumps in its normal derivative
+in \(\mu_{K,b}=b(1-w)+\Delta w\) gives
+\[
+ d\beta=\mathbf1_{\{|x|\ge a/2\}}\,dx+
+    \gamma(\delta_{-a/2}+\delta_{a/2}),\qquad
+ \gamma=\frac{\tanh(\sqrt b\,a/2)}{\sqrt b}.
+\]
+For the area measure put \(\gamma=0\). Thus in all cases covered
+by Theorem~\ref{p6-main}, \(0\le\gamma\le10^{-8}\).
+For integer \(d\) its real Fourier coefficient is
+\[
+ \beta_d=\mathbf1_{\{d=0\}}-a\,\operatorname{sinc}(\pi ad)
+                  +2\gamma\cos(\pi ad),\qquad
+ \operatorname{sinc}(x)=\sin(x)/x,\quad\operatorname{sinc}(0)=1.
+\]
+
+In one tangential channel write \(z=l+s\). Its longitudinal
+constraints have consecutive row indices
+\(S=\{j\in\Z:(j+t)^2\le R^2-z^2\}\).
+Other tangential channels have no cross terms in mass, energy
+or constraints. If \(S\) has \(m\in\{5,6,7,8,9\}\) entries,
+let \(c=(\min S+\max S)/2\) and use centered indices \(p=j-c\).
+These lie in \(\Z\) for odd \(m\), in \(\Z+1/2\) for even \(m\).
+The \(m\) row indices become \(|p|\le(m-1)/2\).
+
+For each such \(m\) we construct real coefficients \(v_p=v_{-p}\)
+of finite support, exactly satisfying
+\(\sum_p\beta_{j-p}v_p=0\) at every centered row \(j\).
+The associated \emph{periodic} trial uses Fourier indices \(p+c\),
+which are integers. Its dimensionless longitudinal energy is
+\[
+ \frac{\sum_p(p+t+c)^2 v_p^2}{\sum_p v_p^2}
+    =\frac{\sum_p p^2 v_p^2}{\sum_p v_p^2}+(t+c)^2
+     <e_m+(t+c)^2.
+\]
+Here are the rational ceilings \(e_m\) and the inputs to their
+verification. The last column lists \(10^5 f_p\) at consecutive
+nonnegative centered indices for a preliminary symmetric trial
+\(f_{-p}=f_p\), zero beyond the list.
+\begin{center}\small
+\begin{tabular}{ccl}
+\(m\)&\(e_m\)&\(10^5 f_p\)\\\hline
+5&7.37 &39518, 38936, 37222, 100000, 16800, 6957, 3423\\
+6&9.24 &46765, 45437, 42854, 100000, 23772, 10289, 5073\\
+7&10.97&55338, 54576, 52332, 48726, 100000, 30521, 13772, 6780\\
+8&12.49&64190, 62487, 59173, 54422, 100000, 36332, 16964, 8288\\
+9&13.82&73918, 72967, 70163, 65653, 59669, 100000, 40925, 19567, 9399
+\end{tabular}
+\end{center}
+
+On the \(m\) centered rows the matrix \(G=(\beta_{j-p})\) has
+\(G\ge(1-ma)I\ge I/10\). For any \(m\) coefficients the squared
+\(L^2(dx)\) norm of their exponential sum is the sum
+of their squared moduli, since frequencies differ by integers.
+Its material-interval mass is at most \(ma\) times that sum by
+pointwise Cauchy--Schwarz, and the boundary charge is positive.
+For the residual \(r_j=\sum_p\beta_{j-p}f_p\), the exact checks
+below give \(\max_j|r_j|<1/160000\). Change the \(m\) low
+coefficients by \(-G^{-1}r\). This enforces the rows exactly
+and preserves reality and reflection symmetry: the matrix commutes
+with reflection and the residual is fixed by it.
+The correction norm is below \(\eta=1/4000\), since
+\(10\sqrt m/160000<\eta\). Each of the five ceilings in the table
+is verified from the sufficient scalar inequality
+\[
+ \left(\sqrt{\sum_p p^2 f_p^2}+\tfrac{m-1}{2}\eta\right)^2
+       < e_m\left(\sqrt{\sum_p f_p^2}-\eta\right)^2,
+ \qquad \sqrt{\textstyle\sum_p f_p^2}>\eta .
+\]
+
+\section{Integrating the verified states}
+By reflection take \(0<t<1/2\), with density two. The occupied
+indices are added in order \(0,-1,1,-2,2,\ldots\).
+Thus \(\delta=|t+c|\) is \(t\) for odd \(m\) and \(1/2-t\)
+for even \(m\). The largest squared longitudinal momentum in
+an \(m\)-block and the smallest outside it are respectively
+\[
+ \left(\frac{m-1}{2}+\delta\right)^2,\qquad
+ U_m(\delta)=\left(\frac{m+1}{2}-\delta\right)^2 .
+\]
+Set \(L_m(\delta)=
+\max\{((m-1)/2+\delta)^2,e_m+\delta^2\}\).
+If \(L_m(\delta)\le R^2-z^2<U_m(\delta)\), that block is
+precisely the occupied set and its trial is strictly below the
+threshold. The intervals for different \(m\) at the same \(t\)
+are disjoint apart from endpoints. The set of equality in a
+free-mode condition has zero twist measure.
+
+For each twist, take the joint span of the verified trials in
+all eligible tangential channels. It has form ceiling \(E\)
+by their exact orthogonality in both forms. Summing over
+\(l\in\Z\) and integrating \(s\) unfolds \(z\) onto \(\R\).
+Write \(x_+=\max(x,0)\). The contribution of the \(m\)-block
+is at least the mean over \(\delta\) uniform on \([0,1/2]\) of
+\[
+ D_m(\delta)=2\left[
+       \sqrt{(R^2-L_m(\delta))_+}
+           -\sqrt{(R^2-U_m(\delta))_+}\right]_+ .
+\]
+This function is nonincreasing. Therefore
+\(\sum_{m=5}^9\frac1{64}\sum_{i=1}^{64}D_m(i/128)\) is a lower
+bound for the mean relaxed count. Its rational lower enclosure is
+\(10298658007/1600000000>643666/100000\).
+
+\paragraph{Reproducing the arithmetic.}
+Run \texttt{python3 verify.py} in the
+\href{2026-11-20-adaptive-slab-overcount/verify.py}{companion
+certificate directory}. It needs only the Python standard library.
+It bounds \(\pi\) by two alternating arctangent series in
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\). With
+\(\pi_*=3.14159265\), the discrepancy is less than \(10^{-8}\).
+All coefficient differences have \(|j-p|\le12\). For the area
+coefficient use the sinc Taylor polynomial through degree 32 at
+\(\pi_*(j-p)/10\). Its sinc error is at most \(|x|^{34}/35!\)
+by integrating the cosine remainder, and
+\(|\operatorname{sinc}'|\le1/2\) by the same integral representation.
+The resulting absolute coefficient error for the area measure is
+less than \(10^{-8}\); at most \(2\cdot10^{-8}\) more covers the
+boundary atoms. Checks on each rounded row and corrected quotient
+then use rational operations and integer square-root enclosures
+of width \(10^{-8}\). The same enclosures certify the displayed
+Darboux sum and \(643666/100000>81\pi/40\). The
+\href{2026-11-20-adaptive-slab-overcount/find_trials.py}{trial
+search} reproduces the preliminary table by finite inverse
+iteration. Only the rational checks enter the proof.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Refuted for pure area rows and for every fixed
+screening mass \(b\ge10^{16}\) by Theorem~\ref{p6-main}.
+\par\textbf{Inputs.} Strategy, failure register, the one-charge formulation linked above, and the \href{2026-11-17-signed-frequency-tests.tex}{signed Fourier constraint tests}. The lower certificate uses direct trials.
+\par\textbf{Limit.} The corrected exponential sums annihilate every occupied-wave
+row while retaining mass on the obstacle and energy below the
+first physical band. The construction charges their full mass
+and kinetic energy.
+\par\textbf{Files.} This note and its companion
+\texttt{verify.py} and \texttt{find\_trials.py}.
+\par\textbf{Computation.} The floating inverse iteration supplied five vectors. The rational
+certificate independently verifies all claims made from them.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 7: 2026-11-20-limits-of-obstacle-sampling.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Tr}{\operatorname{Tr}}
+\hypertarget{part-7}{}
+\section*{7\quad The capacities and the sharp constants of obstacle sampling}
+{\small\textit{2026-11-20}}\par
+
+Let $K$ be closed in the unit square torus $\T^2$ and let
+$M=\T^2\setminus K$, $h=|K|$, $a=|M|$. At twist $\theta$, write
+$H_0,H_K$ for the free and Dirichlet operators. The latter has
+form domain the closure of smooth twisted sections away from $K$,
+and its inclusive count has normalized Haar mean $\mathcal N_K(E)$.
+The \href{2026-12-15-capacity-and-charge-localization.tex}{Part~5, obstacle
+diffraction inequality} uses a probability $\mu$ supported on $K$,
+a shift $b>0$, and
+\[
+ \D_b(\mu)=\sum_{0\ne G\in2\pi\Z^2}|\widehat\mu(G)|^2
+             \Phi(|G|^2/b),\qquad
+ \Phi(t)=\int_0^1\frac{ds}{1+s(1-s)t}.
+\]
+It gives $4\pi\mathcal N_K(E)/E\le S_K(E)$, where
+\[
+ S_K(E)=\inf_{b>0,\,\mu(K)=1}\frac{(E+b)^2}{Eb}\D_b(\mu).
+\]
+All samplers below are Borel probabilities. First we construct a
+positive Dirichlet capacity obstacle which all finite samplers miss.
+Then we compute the optimal high-energy costs of the two-sided test
+and several one-sided replacements on a fixed material.
+
+\section{Which obstacles can carry a sampler?}
+Put $G_b(x)=\int_0^\infty(4\pi t)^{-1}
+e^{-bt-|x|^2/(4t)}\,dt$, the planar Green kernel of $-\Delta+b$.
+For all probabilities on the torus, including atoms,
+\begin{equation}\label{p7-kernel}
+ 1+\D_b(\mu)=4\pi b\iint\sum_{z\in\Z^2}G_b(x-y+z)^2
+                    \,d\mu(x)d\mu(y).
+\end{equation}
+Indeed the Fourier coefficient of the periodization of $G_b^2$ is
+\[
+ \int_{\R^2}\frac{dp/(2\pi)^2}
+ {(|p|^2+b)(|p+G|^2+b)}
+ =\frac{\Phi(|G|^2/b)}{4\pi b};
+\]
+combine denominators by the defining $s$ integral and integrate in
+polar coordinates. To justify \eqref{p7-kernel} for general $\mu$,
+write $G_b^2$ as the double integral of the product of its two
+positive Gaussian integrands. Each periodized Gaussian product has
+an absolutely convergent Fourier series with nonnegative coefficients.
+Its double integral against $\mu$ is therefore the sum of those
+coefficients times $|\widehat\mu(G)|^2$. Tonelli passes through both
+positive integrals and the nonnegative series, allowing infinity.
+Splitting the defining heat integral at $|x|^2$ and $1$ gives
+$G_b(x)=(2\pi)^{-1}\log(1/|x|)+O_b(1)$ at zero.
+Indeed on the middle interval replacing the exponential by one costs
+$O_b(1)$, as do the two other intervals. The remaining translates
+are locally bounded by the exponential spatial tail of the heat
+integral. Thus finiteness is independent of $b$ and is equivalent
+to finite energy for the kernel $\log_+^2(1/\operatorname{dist}(x,y))$.
+In particular a positive-mass restriction of a finite sampler,
+renormalized to mass one, is again finite.
+
+\begin{partGlemma}\label{p7-dust}
+There is a compact zero-area set $F$ strictly inside a unit square
+with positive Dirichlet form capacity and infinite $\D_b$ for
+every probability supported on it.
+\end{partGlemma}
+\begin{proof}
+On a horizontal interval construct two nested endpoint intervals
+in each parent, with stage-$j$ lengths
+$\ell_j=\exp(-8\,2^{3j/4})$, $j\ge0$. Shrinking and translating
+the whole construction puts its limit $F$ inside any given interior
+disk. Siblings are separated by at least half the parent length.
+For the fair Bernoulli probability $\nu$, two independent points
+first separated after sharing $j$ binary labels have distance at
+least a constant times $\ell_j$ and that event has probability
+$2^{-j-1}$. Consequently their mean $\log_+(1/|x-y|)$ is finite.
+By the same heat-kernel computation with $G_1$ in place of $G_1^2$,
+this is a finite $H^{-1}(\R^2)$ probability: its squared dual norm
+is $\iint G_1(x-y)\,d\nu(x)d\nu(y)$. Positivity of Dirichlet
+capacity follows also directly by testing any cutoff equal to one
+near $F$ against $\nu$. For any probability on $F$, its masses on the
+$2^j$ stage intervals have squared sum at least $2^{-j}$.
+The squared-log energy is therefore at least
+$2^{-j}(\log(1/\ell_j)-O(1))^2$, tending to infinity.
+Both conclusions persist under every fixed similarity.
+\end{proof}
+
+\begin{partGtheorem}\label{p7-pair}
+Let $K_0$ be a single closed round disk strictly inside the unit
+cell, with $0<h<1$. There are closed obstacles $K_n\supset K_0$
+with the same area and exactly the same finite samplers as $K_0$.
+In particular all finite diffraction data agree at every $b>0$,
+and $S_{K_n}(E)=S_{K_0}(E)$ at every $E>0$. Yet
+$\mathcal N_{K_n}(E)=0$ whenever $E<c n^2$, for a fixed $c>0$.
+At $E_n=n$, the normalized count of $K_0$ tends to $a$.
+
+There also exist finite unions $K'_n$ of pairwise disjoint closed
+round disks, containing $K_0$, with $|K'_n|\to h$ and hard count
+zero at $E_n$ for all sufficiently large $n$, such that
+$S_{K'_n}(E_n)-S_{K_0}(E_n)\to0$.
+\end{partGtheorem}
+\begin{proof}
+Divide the torus into $n^2$ grid squares $Q$ of side $1/n$.
+It suffices to take all sufficiently large $n$. If the center
+of $Q$ is in $K_0$, its interior contains a disk of radius
+$1/(8n)$ lying in $K_0$: move the center by at most $1/(4n)$
+toward the center of $K_0$, stopping there if necessary. If the
+center is outside $K_0$, move instead $1/(4n)$ along the outward
+radial ray to obtain the same size disk disjoint from $K_0$.
+Squares away from the disk use a local Euclidean lift; for $n$
+large the neighboring periodic copies of $K_0$ cannot meet
+the proposed disk. In every square of the second kind place a
+scaled copy of $F$ in the interior of this disk. Adjoin all these
+copies to $K_0$ to define $K_n$. By \eqref{p7-kernel} and Lemma
+\ref{p7-dust}, every finite sampler assigns mass zero to each copy.
+The union is finite at each $n$, so every finite sampler is already
+carried by $K_0$.
+
+In a unit rescaling of any square there is either a fixed-size
+disk or a fixed-size translate of $F$ on which the hard core
+functions vanish. In both cases there is a probability $\nu_Q$
+there of bounded $H^{-1}(\R^2)$ norm at a uniform distance from
+the square boundary. With a smooth interior cutoff $\eta$ equal
+to one there and $m$ the square average of $u$, we have
+\[
+ |m|=|\langle\nu_Q,\eta(m-u)\rangle|
+ \le C\|u-m\|_{H^1(Q)}\le C'\|\nabla u\|_{L^2(Q)}
+\]
+on the unit square, by Neumann Poincar\'e. Use local flat gauges
+for twisted sections. Scaling back and summing gives the ground
+gap $c n^2$, uniformly in twist; form closure preserves it.
+The fixed-obstacle counting limit is justified below.
+
+At fixed $n$ replace the copy of $F$ by the $2^j$ closed disks
+with the stage intervals as diameters. They contain $F$, are
+pairwise disjoint, and decrease as unions to $F$; they fit
+within the assigned disk. This gives decreasing finite
+unions $K_{n,j}\downarrow K_n$ and preserves the ground gap.
+For each fixed $E>0$,
+\begin{equation}\label{p7-descending}
+ S_{K_{n,j}}(E)\uparrow S_{K_n}(E).
+\end{equation}
+Here are compactness details for the infimum over shifts.
+A smooth nonnegative test supported in a free ball of
+$\T^2\setminus K_{n,0}$ has positive mean and zero integral
+against every candidate probability. Uniform trigonometric
+approximation supplies a finite cutoff $L$ and $c_1>0$ such that
+$\sum_{0<|G|\le L}|\widehat\mu(G)|^2\ge c_1$ for all candidates,
+by Cauchy--Schwarz. Thus the objective is bounded below by
+$c_1(E+b)^2\Phi(L^2/b)/(Eb)$.
+It diverges for $b\to\infty$ and $b\downarrow0$: in the latter
+case use $\Phi(t)\ge\log(1+t)/t$ from $s(1-s)\le s$.
+There is a finite upper bound from the normalized area of $K_0$.
+Hence near minimizers have shifts in a compact subset of $(0,\infty)$
+and a weakly converging subsequence of probabilities. The limit is
+carried on the decreasing intersection. Finite Fourier partial
+sums are continuous in this limit, proving lower semicontinuity
+and \eqref{p7-descending}. Take $j=j(n)$ so the discrepancy at
+$E_n$ and the excess area are each below $1/n$. The ground bound
+passes by obstacle inclusion.
+\end{proof}
+
+A singleton, or any finite set, is invisible to every finite
+sampler by \eqref{p7-kernel}, but also has zero Dirichlet capacity:
+the radial logarithmic transition from radius $r^2$ to $r$ has
+energy $2\pi/\log(1/r)$ and can be added around finitely many
+points. Lemma~\ref{p7-dust} produces the necessary distinction.
+At a fixed $n$ the obstacles are compact and leave open material;
+their grids become dense only as $n\to\infty$. The finite-disk
+approximation gives convergence of the optimized test at the
+specified energies; the equality of all data belongs to $K_n$.
+
+\section{Exact losses of the optimized trace bounds}
+\begin{partGtheorem}\label{p7-cost}
+For each fixed closed $K$ with $0<h<1$,
+\[
+ \lim_{E\to\infty}\frac{4\pi}{E}\mathcal N_K(E)=a,
+ \qquad \lim_{E\to\infty} S_K(E)=4a/h .
+\]
+The one-sided positive-spectrum trace tests defined below have
+optimal normalized high-energy costs $4a$ for the square power,
+$ea$ for all powers $p>1$, and $2a$ for all nondecreasing convex
+majorants. The one-sided lower bounds even allow independent
+parameters and samplers at each twist.
+\end{partGtheorem}
+\begin{proof}
+First note the uniform lower counting estimate, for every
+$0<\delta<a$ and a suitable fixed $M_\delta$,
+\[
+ N_{K,\theta}(x)\ge (a-\delta)(x-M_\delta)_+/(4\pi).
+\]
+Indeed finitely many disjoint interior Dirichlet squares have
+total area above $a-\delta/2$ and their elementary lattice count
+has this leading area coefficient. They embed at every twist.
+For the upper asymptotic, the first Riesz mean is at most
+$aE^2/(8\pi)$ after averaging: extend hard eigenvectors by zero,
+use $(E-H_0)_+\ge E-H_0$, and bound their projection by
+$\mathbf1_M$. Each free plane wave has constant mass density and
+the positive multiplier unfolds over twists. The lower estimate
+gives a matching first Riesz asymptotic by integration.
+Difference quotients at $(1\pm\epsilon)E$ and monotonicity of counts,
+followed by $\epsilon\downarrow0$, give the asserted inclusive
+count limit, including for irregular fixed $K$.
+
+For $S_K$, taking $\mu=h^{-1}\mathbf1_K dx$, $b=E$, gives the
+upper limit by Parseval and $\Phi\le1$. For the lower, any sequence
+with bounded objective has $b\to\infty$: the finite-frequency test
+from \eqref{p7-descending}, for the fixed obstacle and any $b\le B$,
+gives $\D_b(\mu)\ge c_B b$ since $\Phi(t)\ge1/(1+t/4)$.
+Take a weak limit of the samplers. On each finite set of nonzero
+frequencies the weights tend to one. The full limiting sum is
+at least $a/h$: it is infinite unless the limit is an $L^2$
+density (by Fourier uniqueness), and otherwise this is Parseval
+and Cauchy--Schwarz on $K$. The prefactor is at least four.
+
+For the one-sided tests put $R=(H_0+b)^{-1}$ and
+$B=R^{1/2}(dx-\mu)R^{1/2}$ at the given twist. The matrix
+definition and the \href{2026-12-15-capacity-and-charge-localization.tex}
+{Part~5, hard-core identity} define this compact self-adjoint operator
+almost everywhere for every fixed finite-diffraction sampler.
+Allow any choices for which the bounded compact operator and the
+same hard-core identity hold. Write $B_+$ for the positive part.
+For nondecreasing convex $F:[0,\infty)\to[0,\infty)$ with
+$F(0)=0$ and $F(1)\ge1$, the cost before twist averaging and
+normalization is
+\[
+                 \Tr F((E+b)B_+).
+\]
+To see the lower information intrinsic to this cost let $J$
+denote zero extension of hard states. The map
+$V=(H_0+b)^{1/2}J(H_K+b)^{-1/2}$ is an isometry by equality of
+hard and extended Dirichlet energies. On the hard core the sampler
+term vanishes, and continuity and polarization give
+\[
+                      V^*BV=(H_K+b)^{-1}.
+\]
+Thus the ordered positive eigenvalues of $B$ dominate the ordered
+entries $(\lambda_j(H_K)+b)^{-1}$. In particular the proposed
+cost bounds the actual hard count even for equality at $E$.
+
+Set $f(x)=F((E+b)/(x+b))$, convex nonincreasing on $x\ge0$.
+The cost is at least $\sum_j f(\lambda_j(H_K))$, hence at least
+$\frac{a-\delta}{4\pi}\int_{M_\delta}^\infty f(x)\,dx$ by the
+uniform lower count (integrate its nonnegative layer sets).
+Every such $f$ satisfies $f(E)\ge1$. For $E>M_\delta$ its
+integral from $M_\delta$ to $2E-M_\delta$ is at least
+$2(E-M_\delta)$ by Jensen. This yields lower cost $2a$ in
+the limit, uniformly over all choices.
+For $F(y)=y^p$, $p>1$, the same full integral divided by $E$ is
+\[
+ \frac{(E+b)^p(M_\delta+b)^{1-p}}{(p-1)E}
+ \ \ge\ (1-M_\delta/E)\left(\frac p{p-1}\right)^p .
+\]
+Minimize $(1+y)^py^{1-p}/(p-1)$ over $y>0$, with
+$y=(M_\delta+b)/(E-M_\delta)$. The last factor is four
+at $p=2$ and decreases to $e$.
+
+Matching upper costs use $\mu=h^{-1}\mathbf1_K dx$. Then
+$B\le R^{1/2}\mathbf1_MR^{1/2}$. Its positive eigenvalues are
+bounded by those of the latter operator, which are exactly those
+of $\mathbf1_M R\mathbf1_M$ on the material space. Scalar Jensen
+in each normalized eigenvector of this compression, summed over
+an eigenbasis, gives
+\[
+ \Tr F((E+b)B_+)\le
+          \Tr\big[\mathbf1_M F((E+b)R)\mathbf1_M\big].
+\]
+The mean of the right side is $a(4\pi)^{-1}\int_0^\infty f(x)dx$.
+For powers choose $b=(p-1)E$, obtaining the indicated factors.
+For general convex costs take $t=(b+E)/(b+2E)$ and
+$F(y)=(y-t)_+/(1-t)$. Then
+\[
+ f(x)=\frac{(b+E)(2E-x)_+}{E(b+x)}
+ \longrightarrow (2-x/E)_+\qquad(b\to\infty).
+\]
+Its limiting integral is $2E$. This proves all matching limits.
+\end{proof}
+
+For a null obstacle with nonempty material, the same compactness
+argument for the two-sided cost gives $S_K(E)\to\infty$, since
+no probability supported on $K$ can be an $L^2$ density. If no
+finite sampler exists, the infimum is $+\infty$ already at each
+energy. The matching one-sided upper costs above use $h>0$.
+The exact nonpositive index of the signed shifted operator is
+outside the convex trace class tested here.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorems~\ref{p7-pair} and~\ref{p7-cost} proved for the
+specified tests. The planar Dirichlet conjecture remains open.
+\par\textbf{Inputs.} the obstacle diffraction note linked above, the \href{2026-12-15-capacity-and-charge-localization.tex}{Part~2, local capacity estimate}, and the \href{2026-11-17-signed-frequency-tests.tex} {signed free resolvent method}. The proofs here give the local capacity computation and the sign-specific compression.
+\par\textbf{Limit.} The squared Green kernel requires a squared logarithm in its
+finite energy criterion. Ordinary Dirichlet capacity requires
+only a single logarithm. Even complete one-sided convex trace
+optimization retains the tangent-line lower cost on the actual
+hard bulk spectrum.
+\par\textbf{Computation.} No numerical
+input. The finite-disk approximation is existential in the
+number and radii of disks.
+\par\textbf{Checks.} Checked
+Fourier normalization, the two capacity energies, threshold
+and twist uniformity, compactness of shifts on nested obstacles,
+and all four variational limits. Exact equality of all sampler
+data is asserted only for the compact dust pair.\par\endgroup
+
+\par\clearpage\endgroup
+\end{document}

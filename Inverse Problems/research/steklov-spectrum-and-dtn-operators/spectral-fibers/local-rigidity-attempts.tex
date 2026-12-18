@@ -1,0 +1,872 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conditional}[theorem]{Conditional statement}
+\newtheorem{attempt}[theorem]{Attempt}
+\theoremstyle{remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\K}{\mathcal K}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Spec}{\operatorname{Spec}}
+
+\title{Local and infinitesimal rigidity for the weighted Steklov map:\\
+results, obstructions, and attempted routes}
+\author{}
+\date{3 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note tests the local-rigidity input needed for global finiteness of
+smooth simply connected planar Steklov isospectral classes.  It records every
+route tried in this investigation and keeps proved statements separate from
+conditional mechanisms and heuristics.
+
+There are two new positive results and one decisive negative result.  First,
+simple positive spectrum is residual in the space of positive smooth weights.
+Second, at the explicit half-turn-symmetric finite-Fourier weights from the
+companion note, every nonzero symmetry-breaking affine line is separated by
+\(Z_1\) or \(Z_2\).  On the other hand, at \emph{every} geometric weight
+satisfying \(a(\theta+\pi)=a(\theta)\), the quotient
+\(\K_a/\G_a\) is infinite-dimensional.  The proof combines the
+\(\mathbb Z/2\)-representation splitting with the equivariant
+\(|D|+\)smoothing normal form: the two parity-sector spectra are asymptotic
+to the alternating even and odd disk ladders, and hence have only finitely
+many common eigenvalues.  This applies in particular to all geometric
+large-constant full-rank points in
+\texttt{finite-fourier-models.tex}.  Thus their finite-dimensional zeta
+Jacobian cannot be upgraded to full infinitesimal rigidity at the same
+points.
+
+No proof of \(\K_a=\G_a\) at a nonsymmetric weight is obtained.  Even such an
+identity would not by itself imply local isolation in an infinite-dimensional
+space: a quantitative left-inverse or a higher-order coercivity statement is
+still required.  The exact next obstruction is formulated as a second-jet
+condition in the cokernel of the linearized cluster map.  Hu--Shi--Tang's
+subsequent counterexamples show that the spectral map is not pairwise
+injective on any full \(C^\infty\) neighborhood of the disk
+\cite{HuShiTang2026}.  This does not refute pointwise isolation of the disk's
+own fiber, or of the two members of a fixed counterexample pair; those are the
+local statements relevant to finiteness.
+\end{abstract}
+
+\section{Scope, coverage, and status}
+
+Let
+\[
+  D=-i\frac{d}{d\theta},\qquad \Lambda=|D|,\qquad
+  A_a=M_{a^{1/2}}\Lambda M_{a^{1/2}}
+\]
+on \(L^2(\T,d\theta/2\pi)\), where \(a\in C^\infty(\T;\mathbb R)\)
+is positive.  For a relative variation \(a_t=ae^{tq}\),
+\begin{equation}\label{eq:variation}
+  \dot A=\frac12(M_qA_a+A_aM_q).
+\end{equation}
+If \(P_\lambda\) is the projection onto a positive eigenspace, set
+\begin{align}
+ \K_a&=\{q\in C^\infty(\T;\mathbb R):
+              P_\lambda M_qP_\lambda=0
+              \text{ for every }\lambda>0\},\label{eq:Ka}\\
+ \G_a&=\{v(\log a)'-v':
+       v\in\operatorname{span}_{\mathbb R}\{1,\cos\theta,\sin\theta\}\}.
+       \label{eq:Ga}
+\end{align}
+The companion note \texttt{linearized-map.tex} proves
+\eqref{eq:variation}, the multiple-eigenvalue formula, the disk kernel, and
+the implication
+\[
+  \text{\(C^1\) isospectral curve through \(a\)}
+  \quad\Longrightarrow\quad q\in\K_a.
+\]
+The present file does not alter any of the three pre-existing files in this
+subfolder.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.18\textwidth}
+                >{\raggedright\arraybackslash}p{0.72\textwidth}}
+\toprule
+\textsc{Coverage} &
+\texttt{global-finiteness.tex},
+\texttt{finite-fourier-models.tex}, and
+\texttt{linearized-map.tex} were read in full before this note was written.\\
+\textsc{Proved here} &
+Residual simplicity; finite intersection of the two parity-sector spectra;
+the infinite-dimensional symmetry kernel; exact \(Z_1,Z_2\) separation of
+affine anti-periodic lines; constant-\(Z_1,\ldots,Z_4\) Lyapunov--Schmidt
+curves; and the logical insufficiency of algebraic infinitesimal rigidity.\\
+\textsc{Reference input} &
+The full-symbol/\(|D|+\)smoothing normal form and its equivariant spectral
+consequence, checked against
+\cite{Edward1993,GPPS2014,AriasMarcoEtAl2019}.\\
+\textsc{Exact computation} &
+The \(Z_2\) quadratic form in Proposition~\ref{prop:first-harmonic-Z2} and
+the single-mode table were evaluated with finite Gaussian-integer path sums,
+organized in two independent exhaustive enumerations.\\
+\textsc{Open} &
+\(\K_a=\G_a\) at one genuinely nonsymmetric geometric weight; a generic
+completeness theorem for squared eigenfunctions; tame inverse estimates; and
+local isolation away from the disk.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{warning}[Two meanings of local rigidity]
+The Hu--Shi--Tang pairs converge to the disk and are mutually isospectral, so
+there is no neighborhood of the disk on which the spectral map is injective
+modulo gauge and reflection \cite{HuShiTang2026}.  The theorem compares the
+two domains at a fixed parameter and makes no cross-parameter isospectrality
+assertion.  It therefore does not show that the disk has a nearby isospectral
+competitor, nor that either member of a fixed pair is nonisolated inside its
+own spectral fiber.
+\end{warning}
+
+\section{A positive generic result: simplicity}
+
+The first variation gives a direct generic-simplicity result within the
+weight family.  This is weaker than infinitesimal rigidity, but it removes
+the finite-multiplicity bookkeeping at a residual set of weights.
+
+\begin{theorem}[Residual simplicity]\label{thm:residual-simple}
+In the \(C^\infty\) space of positive real weights, the set of \(a\) for
+which every positive eigenvalue of \(A_a\) is simple is residual.  The same
+statement holds after restricting to any open patch of geometric weights.
+\end{theorem}
+
+\begin{proof}
+Fix a positive eigenvalue \(\lambda\) of multiplicity \(d>1\), and choose a
+real orthonormal basis \(u_1,\ldots,u_d\) of its eigenspace.  Along
+\(a_t=ae^{tq}\), the first-order splitting matrix, after removal of the
+positive scalar \(\lambda\), is
+\[
+  M(q)=\left(\int_{\T}q\,u_i u_j\,\frac{d\theta}{2\pi}\right)_{i,j=1}^d.
+\]
+It cannot be a scalar matrix for every real smooth \(q\).  Indeed, that
+assertion would imply pointwise
+\[
+  u_i u_j=0\quad(i\ne j),\qquad u_i^2=u_j^2\quad(i,j),
+\]
+because smooth test functions separate smooth functions.  The two relations
+together would force every \(u_i\) to vanish identically, a contradiction.
+Thus some \(q\) reduces the multiplicity to smaller subclusters at first
+order.
+
+The family \(A_{ae^{tq}}\) is an analytic form family with compact resolvent,
+so Rellich--Kato perturbation theory applies \cite{Kato1976}.  In any fixed
+finite spectral window, repeat the preceding splitting step, choosing each
+perturbation sufficiently small to preserve eigenvalues already made simple
+and avoiding the finitely many isolated parameter values at which distinct
+analytic branches meet.  Hence simplicity in that window is open and dense.
+Intersecting these open dense sets over an exhausting sequence of windows
+proves the residual statement.  The geometric locus is open near a smooth
+univalent conformal map, so the same argument works in any such patch.
+\end{proof}
+
+\begin{remark}[What simplicity does and does not reduce]
+At a simple-spectrum weight with real normalized eigenfunctions \(u_j\),
+\[
+  \K_a=\left\{q:\int_{\T}q|u_j|^2\,\frac{d\theta}{2\pi}=0
+                 \text{ for every }j\ge1\right\}.
+\]
+Thus \(\K_a=\G_a\) becomes a completeness statement for the squared
+eigenfunctions modulo the three gauge directions.  Residual simplicity does
+not prove this completeness.  Generic finite linear independence of squares,
+as in the Dirichlet-Laplacian result of Privat--Sigalotti
+\cite{PrivatSigalotti2010}, is also insufficient: an infinite independent
+family need not be dense.
+\end{remark}
+
+\section{A symmetry theorem that defeats the proposed explicit points}
+
+Let
+\[
+  (Rf)(\theta)=f(\theta+\pi),\qquad
+  \Hh_\pm=\ker(R\mp I).
+\]
+Call a function periodic or anti-periodic below according as it belongs to
+\(\Hh_+\) or \(\Hh_-\).
+
+\subsection{The exact equivariant asymptotic input}
+
+\begin{lemma}[Only finitely many cross-parity coincidences]
+\label{lem:finite-common}
+Let \(a\) be a positive smooth geometric weight satisfying
+\begin{equation}\label{eq:halfturn}
+  a(\theta+\pi)=a(\theta).
+\end{equation}
+Let \(\Sigma_\pm(a)\) denote the positive spectra of
+\(A_a|_{\Hh_\pm}\), with multiplicity.  Then the set
+\[
+  \Sigma_+(a)\cap\Sigma_-(a)
+\]
+of common eigenvalue values is finite.
+\end{lemma}
+
+\begin{proof}
+Because \(R\) commutes with \(A_a\), both restrictions are self-adjoint with
+compact resolvent.  Pass to normalized arclength \(s\in\mathbb R/2\pi\mathbb
+Z\).  Condition \eqref{eq:halfturn} makes the change of variables equivariant:
+\(s(\theta+\pi)=s(\theta)+\pi\).  In this coordinate the planar
+Dirichlet-to-Neumann operator has the full-symbol normal form
+\begin{equation}\label{eq:normal-form}
+  \mathcal D_a=\alpha|D_s|+S_a,\qquad
+  \alpha=\frac{2\pi}{L(a)},
+\end{equation}
+where \(S_a\) is smoothing.  This is the planar full-symbol result of Edward
+and the pseudodifferential input behind the
+\(O(n^{-\infty})\) Steklov asymptotics
+\cite{Edward1993,GPPS2014}.  Both terms commute with the half-turn.  The
+equivariant smoothing-perturbation argument is the same one proved for
+finite-group invariant subspaces in \cite[Lemma~3.4 and the proof of
+Theorem~5.2]{AriasMarcoEtAl2019}.
+
+On \(\Hh_+\), the positive reference spectrum of \(\alpha|D_s|\) is
+\[
+  2\alpha,2\alpha,4\alpha,4\alpha,6\alpha,6\alpha,\ldots,
+\]
+whereas on \(\Hh_-\) it is
+\[
+  \alpha,\alpha,3\alpha,3\alpha,5\alpha,5\alpha,\ldots.
+\]
+The smoothing perturbation changes the corresponding eigenvalues by
+\(O(n^{-\infty})\) in each sector.  Hence, for all sufficiently large
+indices, every \(+\) eigenvalue is within \(\alpha/4\) of an even multiple
+of \(\alpha\), and every \(-\) eigenvalue is within \(\alpha/4\) of an odd
+multiple.  The two sets are then disjoint.  Only finitely many low
+eigenvalues can coincide.
+\end{proof}
+
+\begin{warning}[Exact hypothesis used]
+The proof uses a \emph{geometric} smooth weight so that the planar
+full-symbol normal form \eqref{eq:normal-form} applies directly.  The same
+conclusion holds for an abstract positive weight once the analogous
+equivariant weighted-\(|D|\) normal form is supplied.  No assertion about
+rough weights is being made.
+\end{warning}
+
+\subsection{The infinite-dimensional kernel}
+
+\begin{theorem}[Half-turn symmetry forces infinite infinitesimal
+non-rigidity]\label{thm:symmetry-kernel}
+Under the hypotheses of Lemma~\ref{lem:finite-common},
+\[
+  \dim\bigl(\K_a/\G_a\bigr)=\infty.
+\]
+More precisely, a finite-codimensional subspace of
+\(C^\infty(\T;\mathbb R)\cap\Hh_-\) is contained in \(\K_a\).
+\end{theorem}
+
+\begin{proof}
+For anti-periodic \(q\), multiplication by \(q\) swaps the parity sectors:
+\[
+  M_q:\Hh_\pm\longrightarrow\Hh_\mp.
+\]
+If a positive eigenvalue \(\lambda\) occurs in only one sector, it follows
+immediately that \(P_\lambda M_qP_\lambda=0\).  Only a value
+\(\lambda\in\Sigma_+(a)\cap\Sigma_-(a)\) can impose a condition.  By
+Lemma~\ref{lem:finite-common} there are finitely many such values.  For each
+one, choose bases of its \(+\) and \(-\) eigenspaces.  The remaining
+conditions are the finitely many linear equations
+\[
+  \int_{\T}q(\theta)u_{+,\ell}(\theta)u_{-,r}(\theta)
+       \,\frac{d\theta}{2\pi}=0.
+\]
+Their common kernel inside the infinite-dimensional anti-periodic space is
+finite-codimensional and belongs to \(\K_a\).  Since \(\G_a\) has dimension
+at most three, the quotient remains infinite-dimensional.
+\end{proof}
+
+\begin{corollary}[Failure at every existing full-rank point]
+\label{cor:finite-slice-fails}
+Consider
+\[
+ a_c(\theta)=c+2\cos2\theta+2\cos4\theta-2\sin4\theta.
+\]
+For all sufficiently large \(c\), this is a noncircular geometric weight,
+and outside a finite set of \(c\)'s the Jacobian of
+\((Z_1,Z_2,Z_3,Z_4)\) on the four-parameter \(\{2,4\}\)-slice is
+nonsingular, as proved in \texttt{finite-fourier-models.tex}.  At every
+such geometric full-rank point,
+\[
+  \dim(\K_{a_c}/\G_{a_c})=\infty.
+\]
+\end{corollary}
+
+\begin{proof}
+The weight is half-turn-periodic, so
+Theorem~\ref{thm:symmetry-kernel} applies.  The finite-dimensional Jacobian
+statement does not see arbitrary anti-periodic perturbations, which lie
+outside the even-frequency slice.
+\end{proof}
+
+\section{Second order: what repairs the symmetry blindness and what does not}
+
+Theorem~\ref{thm:symmetry-kernel} is a first-order statement.  The disk
+already warns that an infinite first-order kernel need not integrate:
+\(Z_1\) detects every nongauge disk direction of frequency at least two at
+quadratic order.  The same warning can be made exact at the weights \(a_c\).
+
+\begin{proposition}[\(Z_1\) detects every higher anti-periodic affine
+direction]\label{prop:Z1-affine}
+Let \(a\) be half-turn-periodic and \(b\) real anti-periodic.  Then
+\[
+  Z_1(a+tb)=Z_1(a)+t^2Z_1(b).
+\]
+If \(b\) has a nonzero Fourier coefficient of odd order at least three, then
+\(Z_1(b)>0\).
+\end{proposition}
+
+\begin{proof}
+The Fourier supports of \(a\) and \(b\) have opposite parity, so the cross
+term in the quadratic formula
+\[
+  Z_1(h)=\frac23\sum_{n=2}^\infty(n^3-n)|\widehat h_n|^2
+\]
+vanishes.  The final assertion follows from the strict positivity of every
+coefficient \(n^3-n\) for \(n\ge2\).
+\end{proof}
+
+Only the first harmonics remain invisible to \(Z_1\).  At \(a_c\), \(Z_2\)
+detects them.
+
+\begin{proposition}[Exact first-harmonic \(Z_2\) calculation]
+\label{prop:first-harmonic-Z2}
+Put
+\[
+ b_z(\theta)=ze^{i\theta}+\overline z e^{-i\theta},
+ \qquad z=x+iy.
+\]
+For every real \(c\),
+\begin{equation}\label{eq:Z2-first}
+ Z_2(a_c+t b_z)-Z_2(a_c)
+ =t^2\bigl(3168x^2+384xy+2784y^2\bigr).
+\end{equation}
+The quadratic form is positive definite.
+\end{proposition}
+
+\begin{proof}[Exact-computation record]
+Use the ordered path formula from \texttt{finite-fourier-models.tex},
+\[
+ Z_2(h)=\sum_{j_1+\cdots+j_4=0}
+ N_2(j_1,j_2,j_3,j_4)\widehat h_{j_1}\cdots\widehat h_{j_4},
+\]
+where \(N_2\) is the displayed finite integer path sum in that file.
+Substitute
+\[
+ \widehat a_0=c,\quad \widehat a_{\pm2}=1,\quad
+ \widehat a_4=1+i,\quad\widehat a_{-4}=1-i,\quad
+ \widehat b_1=z,\quad\widehat b_{-1}=\overline z.
+\]
+Parity removes the odd powers of \(t\).  The \(t^4\) term vanishes because
+all zeta invariants vanish identically on Fourier support
+\(\{-1,0,1\}\).  Exhaustive Gaussian-integer summation of the terms with
+two odd slots gives \eqref{eq:Z2-first}.  The computation was checked a
+second way by enumerating all \(7^4\) ordered paths and extracting degree
+two in \(t\); the two enumerations agreed.  The coefficient is independent
+of \(c\) (a polynomial of degree at most two in \(c\), checked exactly at
+three distinct integer values).
+
+The symmetric matrix is
+\[
+ \begin{pmatrix}3168&192\\192&2784\end{pmatrix},
+\qquad
+ \det=8782848>0,
+\]
+so the form is positive definite.
+\end{proof}
+
+\begin{corollary}[No symmetry-breaking affine isospectral line]
+\label{cor:no-affine}
+For every nonzero real anti-periodic \(b\), the line \(a_c+tb\) has a
+different pair \((Z_1,Z_2)\) from \(a_c\) for every sufficiently small
+nonzero \(t\).  Hence it is not an isospectral line.
+\end{corollary}
+
+\begin{proof}
+If \(b\) has a frequency of order at least three, use
+Proposition~\ref{prop:Z1-affine}.  Otherwise \(b=b_z\) is a nonzero first
+harmonic and Proposition~\ref{prop:first-harmonic-Z2} applies.
+\end{proof}
+
+\subsection{The single-harmonic experiment}
+
+For auditability, the following table records every single-mode computation
+made.  At \(c=10\), let \(b_k=e^{ik\theta}+e^{-ik\theta}\) for odd \(k\).
+The entries are the exact coefficients of \(t^2\) in
+\(Z_m(a_{10}+tb_k)-Z_m(a_{10})\).
+\[
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{r|rrrr}
+\toprule
+\(k\)&\(Z_1\)&\(Z_2\)&\(Z_3\)&\(Z_4\)\\
+\midrule
+1&0&3168&34572096&328857690112\\
+3&16&26528&134639808&1161182118272\\
+5&80&268768&1148361792&8989159685120\\
+7&224&1417056&8937170976&85404708405120\\
+9&480&4968864&47385379104&612748193022592\\
+11&880&13563168&186215845632&3243051726120832\\
+13&1456&31304288&589536121152&13537041219009152\\
+15&2240&64087520&1590811457568&46967699240800936\\
+\bottomrule
+\end{tabular}}
+\]
+All entries are nonnegative in this finite test.  This is \emph{not} a proof
+that a higher-zeta Hessian is positive on arbitrary mixtures of modes:
+mixed Fourier terms can have either sign.
+
+\subsection{Why finitely many zeta invariants still cannot isolate the point}
+
+\begin{proposition}[Lyapunov--Schmidt correction]
+\label{prop:LS}
+Let \(a_*\) be any positive full-rank point of the four-dimensional
+\(\{2,4\}\)-slice, and let \(b\) be any fixed anti-periodic trigonometric
+polynomial.  There is a nontrivial real-analytic curve
+\[
+ a(t)=a_{p(t)}+tb,\qquad p(t)=p(0)+O(t^2),
+\]
+such that
+\[
+ (Z_1,Z_2,Z_3,Z_4)(a(t))
+ =(Z_1,Z_2,Z_3,Z_4)(a_*)
+\]
+for all sufficiently small \(t\).  Positivity, and geometricity when
+\(a_*\) is an interior geometric point, persist for small \(t\).
+\end{proposition}
+
+\begin{proof}
+Apply the finite-dimensional analytic implicit function theorem to the four
+even parameters \(p=(c,x,u,v)\), treating \(t\) as a free parameter.  The
+\(p\)-Jacobian is invertible by hypothesis.  Half-turn symmetry makes each
+\(Z_m(a_p+tb)\) even in \(t\), hence \(p'(0)=0\).
+\end{proof}
+
+For example, at \(p=(10,1,1,1)\) and \(b=2\cos3\theta\), the exact
+second-order correction \(p(t)=p+r t^2+O(t^4)\) obtained from the displayed
+Jacobian in \texttt{finite-fourier-models.tex} is
+\[
+\begin{split}
+r={}&\left(
+\frac{194249823490694921}{453926198292234584},
+-\frac{202855353185263809}{226963099146117292},\right.\\
+&\hspace{1.6cm}\left.
+-\frac{843441723233005699}{907852396584469168},
+\frac{743013385190217389}{907852396584469168}
+\right).
+\end{split}
+\]
+Thus the positive single-line result in Corollary~\ref{cor:no-affine} cannot
+be promoted by ignoring quadratic corrections in the even variables.
+Proposition~\ref{prop:LS} concerns only four necessary zeta invariants; it
+does not construct an isospectral curve, and the perimeter can also vary.
+
+\section{The formal Lax route and the parity-sector correction}
+
+If \(q\in\K_a\), the formal off-diagonal solution of
+\[
+ \dot A=[B,A_a]
+\]
+in an eigenbasis is
+\begin{equation}\label{eq:formal-B}
+ B_{jk}=
+ \frac{\lambda_j+\lambda_k}{2(\lambda_k-\lambda_j)}
+ \langle u_j,M_qu_k\rangle
+ \quad(\lambda_j\ne\lambda_k),
+\end{equation}
+with zero diagonal blocks.  It is skew-Hermitian.  Formula
+\eqref{eq:formal-B} alone does not define a suitable operator or integrate
+an isospectral weight deformation.
+
+\begin{proposition}[No parity small divisors, but \(B\) is generally
+unbounded]\label{prop:lax-parity}
+Let \(a\) satisfy the hypotheses of Theorem~\ref{thm:symmetry-kernel}, let
+\(q\) be anti-periodic, and suppose \(q\in\K_a\).  The nonzero matrix entries
+in \eqref{eq:formal-B} couple opposite parity sectors.  There is
+\(\delta_a>0\) such that every unequal pair of opposite-sector eigenvalues
+satisfies
+\[
+ |\lambda_+-\lambda_-|\ge\delta_a.
+\]
+Thus the paired-cluster \(O(n^{-\infty})\) small divisors do not occur.
+Nevertheless one should expect \(B\) to have order one, not to be bounded
+on \(L^2\).
+\end{proposition}
+
+\begin{proof}
+Anti-periodicity makes \(M_q\), and hence \(\dot A\), swap the two sectors.
+The proof of Lemma~\ref{lem:finite-common} gives separation by at least
+\(\alpha/2\) at high energy.  There are only finitely many remaining
+opposite-sector pairs within a bounded energy window.  Exact coincidences
+have zero blocks because \(q\in\K_a\); the minimum of the remaining finite
+set of nonzero differences and \(\alpha/2\) gives \(\delta_a\).
+
+The numerator in \eqref{eq:formal-B} grows like the energy.  At the disk,
+take a fixed odd Fourier mode of \(q\) and same-sign Fourier indices whose
+difference is that mode.  Their eigenvalue difference is \(O(1)\), while
+\(\lambda_j+\lambda_k=O(n)\), so the corresponding entries of \(B\) grow
+like \(n\).  Hence an \(L^2\)-bounded generator is not the correct target.
+\end{proof}
+
+\subsection{Exact disk calculation behind the order-one warning}
+
+Every perimeter-stationary relative direction at a general weight is an
+infinitesimal \emph{arbitrary} boundary reparametrization.  Indeed,
+\begin{equation}\label{eq:all-diffeo}
+ q=v(\log a)'-v'=-a(v/a)'
+\end{equation}
+has a periodic solution \(v\) if and only if
+\[
+ \int_0^{2\pi}\frac{q}{a}\,d\theta=0,
+\]
+which is exactly the first variation of
+\(\int a^{-1}\).  Only the three Möbius vector fields in
+\eqref{eq:Ga} are genuine conformal gauge directions.
+
+At \(a\equiv c\), write \(q=-v'\), and let
+\[
+ B_0=v\partial_\theta+\frac12v'
+\]
+be the skew generator of the unitary diffeomorphism action.  In the Fourier
+basis,
+\begin{align*}
+ (\dot A)_{jk}
+   &=-\frac{ic}{2}(|j|+|k|)(j-k)\widehat v_{j-k},\\
+ ([B_0,A_c])_{jk}
+   &=\frac{ic}{2}(|k|-|j|)(j+k)\widehat v_{j-k}.
+\end{align*}
+The two expressions agree when \(j,k\) have the same sign.  Their difference
+is a cross-Hardy (Hankel-type) operator.  For a fixed smooth \(v\) it is
+smoothing, but its smoothing seminorms use arbitrarily high derivatives of
+\(v\).  When \(q\) has only odd modes, its cross-Hardy entries never join
+equal disk eigenvalues, and the remaining part can be absorbed into the
+formal \(B\) without a small divisor.  The resulting \(B\) is a first-order
+skew operator plus a smoothing correction.
+
+\begin{warning}[First unproved implication in the Lax route]
+Even if one proves for a general half-turn-symmetric \(a\) that
+\eqref{eq:formal-B} is essentially skew-adjoint and tame
+\(H^s\to H^{s-1}\), its unitary flow stays in the full unitary orbit of
+\(A_a\), not automatically in the special nonlinear submanifold
+\(\{A_b:b>0\}\).  Second-order tangency of that submanifold is the first
+missing condition.  At the disk, the order-one \(B\) exists in every odd
+direction, yet \(Z_1\) proves that no nongauge direction integrates to an
+isospectral weight curve.  Therefore absence of small divisors is not an
+integration theorem.
+\end{warning}
+
+\section{Attempts at generic infinitesimal rigidity away from symmetry}
+
+\subsection{Squared-eigenfunction completeness}
+
+\begin{attempt}[Completeness/property \(C\)]
+At a simple weight, try to prove
+\begin{equation}\label{eq:completeness}
+ \overline{\operatorname{span}\{|u_j|^2:j\ge1\}}
+ =\G_a^\perp.
+\end{equation}
+The natural analogies are squared-eigenfunction expansions in integrable
+systems and completeness of products in Calder\'on-type inverse problems.
+\end{attempt}
+
+\noindent\textsc{Status: open.}
+The available Steklov data give only products of eigenfunctions in the same
+eigenspace.  Calder\'on property-\(C\) arguments use products of independently
+chosen solutions, while boundary spectral reconstruction uses eigenfunction
+traces or norming data in addition to eigenvalues.  There is no valid
+polarization step from ordinary eigenvalues to
+\(\overline{u_i}u_j\) with \(\lambda_i\ne\lambda_j\).
+This is the first obstruction.  No primary source located in the literature
+check proves \eqref{eq:completeness} for the weighted circle operator.
+
+\subsection{Generic transversality and control}
+
+\begin{attempt}[Genericity of squares]
+Adapt the analytic domain-perturbation method of
+Privat--Sigalotti \cite{PrivatSigalotti2010}, or the Steklov metric
+transversality framework of Wang \cite{Wang2022}, to boundary weights.
+\end{attempt}
+
+\noindent\textsc{Status: partial.}
+Theorem~\ref{thm:residual-simple} supplies the generic simplicity part
+directly.  A proof that every finite collection of squares is generically
+linearly independent would still not imply density of their span, just as
+the even Fourier modes are independent but miss the odd subspace.  Moreover,
+Wang varies the full metric; that theorem cannot simply be restricted to the
+one-function conformal-weight family.
+
+\subsection{Heat and wave observability}
+
+If \(q\in\K_a\) at a simple weight, then
+\[
+ \sum_j e^{-t\lambda_j}\int q|u_j|^2=0
+\]
+for every \(t>0\), equivalently the \(q\)-weighted diagonal heat trace
+vanishes.  One can write the analogous wave trace.
+
+\noindent\textsc{Status: gap.}
+In arclength coordinates the principal Hamilton flow is the single periodic
+flow of \(|\xi|\) around the circle.  Its leading trace invariants average
+\(q\) around the whole boundary rather than localize it.  All shape-dependent
+information lies in the smoothing remainder of \eqref{eq:normal-form}.
+Ordinary geometric-control or wave-trace arguments therefore do not yield
+pointwise observability.  A new theorem would have to show that the diagonal
+matrix elements of this smoothing remainder are nevertheless complete.
+
+\subsection{Analytic weights and small divisors}
+
+For real-analytic weights, the smoothing remainder and high cluster
+splittings are exponentially small rather than merely
+\(O(n^{-\infty})\).  This suggests analytic scales with a loss of strip
+width, as in KAM or analytic Nash--Moser schemes.
+
+\noindent\textsc{Status: conditional heuristic.}
+One would first need quantitative \emph{lower} bounds on the nonzero cluster
+splittings or the relevant Grunsky/Hankel coefficients.  Analyticity gives
+upper bounds only; coefficients may vanish on infinitely many indices or be
+arbitrarily smaller than the generic exponential scale.  No Diophantine-type
+nondegeneracy condition has been proved for a natural class of geometric
+weights.  Even success here would give rigidity only in an analytic class,
+not the \(C^\infty\) local isolation required by global finiteness.
+
+\subsection{Grunsky and Hankel coordinates}
+
+The cross-Hardy defect in the disk calculation and the full-symbol normal
+form suggest rewriting the smoothing remainder using conformal welding,
+Grunsky coefficients, or a Hankel operator.  The hope would be to identify
+the two eigenvalues in each high cluster with singular-value data of a
+structured operator and then prove that the structured singular values
+separate nearby weldings.
+
+\noindent\textsc{Status: heuristic only.}
+Singular values of a general compact operator do not determine its phases,
+and no checked identity shows that the ordinary Steklov spectrum recovers
+the complete Grunsky operator.  The first required theorem is an exact
+operator formula, including the unitary equivalences and residual Möbius
+action; without it, this analogy cannot support a rigidity claim.
+
+\section{Why infinitesimal rigidity would still not give local isolation}
+
+\subsection{It is not necessary}
+
+At the disk, \(\K_a/\G_a\) is infinite-dimensional, but \(Z_1\ge0\) and its
+equality case give global disk rigidity.  Thus \(\K_a=\G_a\) is not necessary
+for local isolation.
+
+\subsection{It is not sufficient without an estimate}
+
+\begin{proposition}[Abstract counterexample]\label{prop:abstract}
+There is a smooth map \(F:\ell^2\to\ell^2\) such that \(DF(0)\) is injective
+but \(0\) is not isolated in \(F^{-1}(0)\).
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+  F(x)_n=\frac{x_n}{n}-x_n^2.
+\]
+The coordinatewise quadratic map is smooth from \(\ell^2\) to \(\ell^2\).
+The derivative
+\[
+  DF(0)h=(h_n/n)_{n\ge1}
+\]
+is injective.  However, the vector \(x^{(N)}=N^{-1}e_N\) is a nonzero zero
+of \(F\), and \(\|x^{(N)}\|_{\ell^2}=N^{-1}\to0\).
+\end{proof}
+
+This is the exact infinite-dimensional logical gap in passing from
+\(\K_a=\G_a\) to local isolation.
+
+\begin{proposition}[A sufficient quantitative replacement]
+\label{prop:left-inverse}
+Let \(X\) be a Banach slice transverse to gauge, \(Y\) a Banach spectral-data
+space, and \(F:X\to Y\) a \(C^1\) map.  Suppose
+\[
+ \|DF(0)h\|_Y\ge c\|h\|_X
+\]
+and, in a neighborhood of \(0\),
+\[
+ \|DF(x)-DF(0)\|_{X\to Y}<c/2.
+\]
+Then \(F\) is one-to-one in a possibly smaller neighborhood of \(0\).
+\end{proposition}
+
+\begin{proof}
+For \(h=x-y\), integrate \(DF(y+th)h\) from \(0\) to \(1\) and compare with
+\(DF(0)h\).  The error has norm at most \(c\|h\|_X/2\), while the principal
+term has norm at least \(c\|h\|_X\).
+\end{proof}
+
+No estimate of this kind, nor a finite-loss tame analogue, is known for the
+weighted Steklov spectral map.
+
+\subsection{The near-double-cluster Nash--Moser obstruction}
+
+After perimeter normalization, write the high pair as
+\(\lambda_{n,+},\lambda_{n,-}\), with
+\[
+ |\lambda_{n,+}-\lambda_{n,-}|=O(n^{-\infty})
+ \qquad\text{\cite{GPPS2014}}.
+\]
+Smooth unordered cluster coordinates are, for example,
+\[
+ s_n=\lambda_{n,+}+\lambda_{n,-},\qquad
+ p_n=\lambda_{n,+}\lambda_{n,-}.
+\]
+Recovering the two branch variations from \(ds_n,dp_n\) requires division by
+\(\lambda_{n,+}-\lambda_{n,-}\).  At a simple-spectrum weight that reciprocal
+grows faster than every polynomial.  Equivalently, derivatives of the
+individual high-rank-one spectral projections contain the same small
+denominators.  Therefore the ordinary smooth cluster coordinates do not
+supply a finite-derivative-loss inverse.  This does not prove that every
+possible Nash--Moser formulation fails, but it identifies the first estimate
+that a successful formulation must replace.
+
+\subsection{The precise second-jet target}
+
+Let \(\Phi\) be any smooth map of cluster-symmetric spectral coordinates on a
+local slice, and put \(T=D\Phi(a)\).  If
+\[
+ a(t)=a+t b+\frac{t^2}{2}c+o(t^2)
+\]
+is isospectral, then necessarily
+\begin{equation}\label{eq:second-jet}
+ Tb=0,\qquad Tc+D^2\Phi(a)[b,b]=0.
+\end{equation}
+Consequently, for \(b\in\ker T\), the genuine second-order obstruction is
+the class
+\begin{equation}\label{eq:cokernel}
+ [D^2\Phi(a)[b,b]]\in\operatorname{coker}T.
+\end{equation}
+At the disk, \(dZ_1=0\) and the positive Hessian of \(Z_1\) supplies such a
+cokernel functional.  At a nonconstant full-rank \(a_c\), the first four
+zeta differentials have no nontrivial linear combination vanishing on the
+even four-dimensional slice, precisely because their Jacobian is
+nonsingular.  Hence those four invariants alone cannot supply a spectral
+covector detecting \eqref{eq:cokernel}; Proposition~\ref{prop:LS} realizes
+the corresponding quadratic corrections.
+
+\begin{conditional}[Sharp local-isolation target]
+\label{cond:second-order}
+At an exceptional weight where \(T\) has a nongauge kernel, prove that every
+nongauge \(b\in\ker T\) has nonzero class \eqref{eq:cokernel}, with a
+quantitative lower bound on the quotient.  At a weight where
+\(\ker T=\G_a\), prove instead a finite-loss left-inverse estimate of the
+form in Proposition~\ref{prop:left-inverse} on a tame scale.
+\end{conditional}
+
+Either statement would be genuine progress toward local isolation.  Neither
+is currently proved.
+
+\section{Attempt ledger and final conclusion}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.08\textwidth}
+                >{\raggedright\arraybackslash}p{0.27\textwidth}
+                >{\raggedright\arraybackslash}p{0.55\textwidth}}
+\toprule
+ID&Route&Conclusion\\
+\midrule
+R1&Analytic perturbation&Residual simplicity is proved; it does not imply
+completeness of squares.\\
+R2&Products/squared eigenfunctions&Exact target \eqref{eq:completeness};
+first gap is the absence of off-diagonal products or norming data.\\
+R3&Finite-dimensional full-rank point&Refuted as a candidate for
+\(\K_a=\G_a\): half-turn symmetry forces an infinite quotient kernel.\\
+R4&Representation theory plus microlocal asymptotics&Proves
+Theorem~\ref{thm:symmetry-kernel}; only finitely many cross-sector
+coincidences occur.\\
+R5&Formal Lax flow&Opposite-parity denominators avoid small divisors, but
+\(B\) is order one and nonlinear invariance of the weight manifold fails
+already at second order at the disk.\\
+R6&Control/observability&Leading wave dynamics see orbit averages; density
+must come from smoothing data and remains open.\\
+R7&Analytic/KAM scales&Possible only after quantitative lower bounds on
+splittings; none are known.\\
+R8&Second variation&Affine anti-periodic lines through \(a_c\) are separated
+by \(Z_1,Z_2\), but curved even corrections preserve any fixed four zeta
+invariants.\\
+R9&Inverse/Nash--Moser&Algebraic injectivity is logically insufficient;
+near-double clusters obstruct a finite-loss inverse in standard spectral
+coordinates.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Strongest valid conclusion.}
+The proposed explicit geometric full-rank weights cannot establish the
+local-rigidity hypothesis needed for global finiteness through
+\(\K_a=\G_a\); in fact that identity is false there by an
+infinite-dimensional margin.  A generic nonsymmetric identity remains
+plausible but unproved.  Even if proved, it would cover only generic weights,
+whereas compactness plus local rigidity requires isolation at every possible
+isospectral limit, including symmetric exceptional points.
+
+\paragraph{First exact gap.}
+At a nonsymmetric simple weight, prove the completeness identity
+\eqref{eq:completeness} with a quantitative estimate.  At symmetric weights,
+replace first-order injectivity by the cokernel-valued second-jet coercivity
+\eqref{eq:cokernel}.  Neither a formal commutator nor a finite Fourier
+Jacobian supplies these missing estimates.
+
+\begin{thebibliography}{99}
+
+\bibitem{AriasMarcoEtAl2019}
+T.~Arias-Marco, E.~B.~Dryden, C.~S.~Gordon, A.~Hassannezhad, A.~Ray,
+and E.~Stanhope,
+\emph{Spectral geometry of the Steklov problem on orbifolds},
+Int. Math. Res. Not. IMRN 2019, no.~1, 90--139.
+\href{https://doi.org/10.1093/imrn/rnx117}{doi:10.1093/imrn/rnx117}.
+
+\bibitem{Edward1993}
+J.~Edward,
+\emph{An inverse spectral result for the Neumann operator on planar domains},
+J. Funct. Anal. 111 (1993), 312--322.
+\href{https://doi.org/10.1006/jfan.1993.1015}{doi:10.1006/jfan.1993.1015}.
+
+\bibitem{GPPS2014}
+A.~Girouard, L.~Parnovski, I.~Polterovich, and D.~A.~Sher,
+\emph{The Steklov spectrum of surfaces: asymptotics and invariants},
+Math. Proc. Cambridge Philos. Soc. 157 (2014), 379--389.
+\href{https://doi.org/10.1017/S030500411400036X}
+{doi:10.1017/S030500411400036X}.
+
+\bibitem{HuShiTang2026}
+T.~Hu, J.~Shi, and Q.~Tang,
+\emph{Strictly convex Steklov-isospectral plane domains},
+arXiv:2608.10557v2 (2026).
+
+\bibitem{Kato1976}
+T.~Kato,
+\emph{Perturbation Theory for Linear Operators}, second edition,
+Springer, Berlin, 1976.
+
+\bibitem{PrivatSigalotti2010}
+Y.~Privat and M.~Sigalotti,
+\emph{The squares of the Laplacian--Dirichlet eigenfunctions are generically
+linearly independent},
+ESAIM Control Optim. Calc. Var. 16 (2010), 794--805.
+\href{https://doi.org/10.1051/cocv/2009014}{doi:10.1051/cocv/2009014}.
+
+\bibitem{Wang2022}
+L.~Wang,
+\emph{Generic properties of Steklov eigenfunctions},
+Trans. Amer. Math. Soc. \textbf{375} (2022), no.~11, 8241--8255.
+\href{https://doi.org/10.1090/tran/8769}{doi:10.1090/tran/8769}.
+
+\end{thebibliography}
+
+\end{document}

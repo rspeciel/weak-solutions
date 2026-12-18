@@ -1,0 +1,937 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15
+% Merged from: 2026-11-24-count-loss-around-hole-clusters.tex, 2026-11-24-pinned-block-certificates.tex, 2026-11-24-local-tests-on-the-full-square.tex, 2026-11-24-spectral-cutoff-in-the-moment-test.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{partAproposition}{Proposition}
+\theoremstyle{plain}
+\newtheorem{partBlemma}{Lemma}
+\theoremstyle{plain}
+\newtheorem{partCtheorem}{Theorem}
+\newtheorem{partCproposition}{Proposition}
+\theoremstyle{plain}
+\newtheorem{partDtheorem}{Theorem}
+\begin{document}
+\section*{Mask certificates and local moment tests}
+The first two parts certify restricted mask families. The moment tests show why compressing the spectral information can admit spurious excess on the full square.
+
+\textbf{Reading guide.} Each part uses its own notation and numbering. Checks refer to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{Counting the modes lost to clusters of small rectangular holes}
+\item \hyperlink{part-2}{Two block sizes for certifying families of lattice masks}
+\item \hyperlink{part-3}{How many moments can miss the count on the full Dirichlet square?}
+\item \hyperlink{part-4}{Detecting an enlarged spectral projection in the finite P\'olya moment test}
+\end{enumerate}
+
+% ==== Part 1: 2026-11-24-count-loss-around-hole-clusters.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\cnt}{\mathcal N}
+\hypertarget{part-1}{}
+\section*{1\quad Counting the modes lost to clusters of small rectangular holes}
+{\small\textit{2026-11-24}\quad\href{2026-11-24-count-loss-around-hole-clusters/}{Scripts and evidence}}\par
+
+The \href{2026-11-24-regular-witness-lattice-test.tex}{one-percent graph
+test} asks for $4\pi N_{4I-A_J}(t)\le t(|J|+7P(J)/4)$ at
+$t=5336/1469997999$ in a square of $m=5\,250\,000$ sites per side.
+Here the diagonal remains four, eigenvalues at the threshold are included,
+and $P(J)$ is the full axial edge perimeter. A concrete test takes
+the filled square and removes $p=5\cdot10^9$ separated interior
+rectangular blocks of $7$ by $8$ vertices. Their placement is arbitrary
+subject to a gap ensuring separate edge perimeters and missing triangle
+areas. A spacing-ten grid of candidate lower corners suffices.
+The full square has $7\,958\,533$ occupied graph modes. The perforated
+square passes if at least $1841$ modes disappear. This note certifies
+that loss for specified distributions of the holes.
+All coordinates below are in lattice units.
+
+\section{A count that uses only local hole populations}
+Write $\cnt(\ell,E)$ for the inclusive continuum Dirichlet count on a
+square of side $\ell$. Put $e=t/(1-t/4)$, $s=1/10000$ and $R=3150$.
+The affine interpolants of the graph modes through $t$ have continuum
+energy at most $e$, using the mass lower bound $M_J\ge I-K_J/4$.
+Their common open triangle support $U$ lies in a square $B$ of side
+$m+1$. A completely missing $7$-by-$8$ block removes all elementary
+triangles in its $6$-by-$7$ rectangular vertex hull from the support.
+It therefore pays 42 units of missing area in any square containing it.
+
+\begin{partAproposition}
+Let $C_j\subseteq B$ be finitely many open squares of sides $\ell_j>2R$.
+Suppose their square enlargements by margin $R$ are pairwise disjoint.
+Let $p_j$ be lower bounds on the numbers of separate missing rectangular
+hulls in their closures, each contained completely in that square up to
+its boundary. Let $K$ be any valid universal continuum counting factor,
+so that $4\pi N_D(E)\le K E|D|$. Then
+\begin{align*}
+ N_{4I-A_J}(t)&\le \cnt(m+1,(1+s)e)-\sum_j L_j,\\
+ L_j&=\cnt(\ell_j,(1+s)e)
+ -\left\lfloor\frac{K(1+s)e}{4\pi}(\ell_j^2-42 p_j)\right\rfloor\\
+ &\hspace{1.7em}-\cnt(\ell_j+2R,(2+s)e)+\cnt(\ell_j-2R,(2+s)e).
+\end{align*}
+The enlargements may extend outside $B$.
+\end{partAproposition}
+
+\begin{proof}
+Cut on the union of the square boundaries. For the normalized energy
+one the transition width of the
+\href{../all-domains/2026-12-15-cuts-and-localization.tex}
+{Part~1, paid-layer estimate} is $w=\int_0^{\pi/2}(s+\sin^2v)^{-1/2}\,dv$.
+The elementary bound
+$w\le\log(2/\sqrt{s}+\sqrt{4/s+16/\pi^2})<6$
+uses $\pi>3$ and $\exp(6)>401$. In physical coordinates the layer width is $w/\sqrt e<R$.
+
+For clarity let $d$ denote distance to the union of the boundaries.
+In the layer solve $\alpha'=-\sqrt{e(s+\sin^2\alpha)}$ with
+$\alpha(0)=\pi/2$ and extend by zero beyond its first zero. The
+two multipliers $\cos\alpha(d)$ and $\zeta=\sin\alpha(d)$ have
+squared gradients summing to at most $e(s+\zeta^2)$.
+The first multiplier vanishes on the cuts and splits over their
+two sides. The second is supported in the collar. Both form-domain
+statements follow by smooth approximation of the input and truncation
+of the Lipschitz multipliers at positive levels. The map to the direct
+sum is an $L^2$ isometry. The IMS identity applied on the occupied
+subspace gives a nonpositive subspace for the direct sum shifted by
+$(1+s)e$ on the separated pieces and $(2+s)e$ on the collar.
+This gives the sum of their inclusive counts as an upper bound.
+
+The exterior piece and all the full $C_j$ have disjoint interiors.
+Their Dirichlet trial spaces extend by zero into $B$, with orthogonal
+forms and masses. Consequently the exterior count is at most
+$\cnt(m+1,(1+s)e)-\sum_j\cnt(\ell_j,(1+s)e)$. Inside $C_j$ the area
+of $U$ is at most $\ell_j^2-42p_j$. Apply the universal factor and
+integrality. Finally, each collar is contained in the open square
+frame with sides $\ell_j+2R$ and $\ell_j-2R$, with the inner square
+removed. Min--max, adding the inner square's Dirichlet trial space,
+bounds its count by the difference of the two square counts. Disjointness
+of the enlarged squares allows these collar charges to be added.
+This proves the result without a distribution assumption inside the squares.
+\end{proof}
+
+\section{Certificates at the transfer parameters}
+The permitted graph count is $7\,956\,692$. Indeed the cost for the
+specified $p$ holes is $m^2+7m-(7/2)p$, independent of placement.
+The raised enclosing-square count in the proposition is $7\,959\,337$.
+The following single-square populations suffice. The counts permit all
+holes outside the displayed square to lie anywhere compatible with the
+original mask.
+\[
+\begin{array}{r r c r r}
+ \ell & \text{holes required inside} & K &\text{collar cost}&
+ \text{upper graph count}\\ \midrule
+ 720\,000 &4\,860\,000\,000&3/2&10\,452&7\,956\,645\\
+ 750\,000 &4\,220\,000\,000&4/3&10\,929&7\,956\,610\\
+ 800\,000 &4\,730\,000\,000&4/3&11\,631&7\,956\,555\\
+ 825\,000 &5\,000\,000\,000&4/3&11\,984&7\,956\,476
+\end{array}
+\]
+Two squares of side $530\,000$, with disjoint enlargements and
+$2\,500\,000\,000$ holes in each, give upper count $7\,948\,567$
+at $K=4/3$. These bounds use the previously established unrestricted
+Dirichlet factor, with no assumed one-percent inequality.
+
+There is also a certificate for dispersed holes. Partition the host
+into $4\,900\,000\,000$ squares of side $75$. If each contains even
+one vacant site, the one-pin Neumann estimate in the
+\hyperlink{part-2}{Part~2, block run} gives zero
+graph count after cutting all seams. In fact its exact constant
+$C_{75}=75^2(1/4+\sum_{r=1}^{74}(2r+1)/r^2)$ satisfies $tC_{75}<1/4$.
+The hypothesis only requires a vacancy somewhere in every block.
+
+\subsection*{Using the full rectangular hole in a larger cell}
+A $300$-by-$300$ block has no Neumann modes through $t$ if it contains
+all sites of a $7$-by-$8$ hole, irrespective of position or orientation.
+Here is the quantitative estimate. In an $n$-square write
+$x_k=\sin(\pi k/(2n))$, $0\le k<n$, and use the orthonormal Neumann
+product cosines with energies $\lambda_{kl}=4(x_k^2+x_l^2)$.
+For an interval of $a$ consecutive sites, the absolute value of the average of
+$\cos(\pi k(j+1/2)/n)$ is at most $\min(1,1/(a x_k))$ for $k>0$,
+by the finite geometric series. Set
+\[
+ u_a(0)=1,\qquad u_a(k)=2\min(1,(a x_k)^{-2})\quad(k>0).
+\]
+The squared average of the normalized product cosine over the
+rectangular hole is at most $u_7(k)u_8(l)/n^2$. If $v$ vanishes
+on the hole then its average there is zero. Its constant coefficient,
+whose basis function is $1/n$, is determined by the other coefficients.
+Energy Cauchy--Schwarz bounds its square by
+$q(v)\sum_{(k,l)\ne(0,0)}u_7(k)u_8(l)/\lambda_{kl}$.
+The other coefficients have squared norm at most $q(v)/\lambda_{10}$.
+Consequently $\|v\|^2\le C q(v)$ with
+\[
+ C=\lambda_{10}^{-1}+
+       \sum_{(k,l)\ne(0,0)}\frac{u_7(k)u_8(l)}{4(x_k^2+x_l^2)}.
+\]
+The checker bounds $tC<23/25$ at $n=300$ with rational lower
+bounds on sines and upward rounding of all terms. For a block without
+a prescribed hole, $t<4/n^2\le\lambda_{10}$ leaves at most its constant.
+The host has $306\,250\,000$ such blocks. Dropping interblock edges
+therefore certifies the desired count as soon as $298\,293\,308$
+blocks each contain a full hole. More than $4.7$ billion of the
+holes can have arbitrary positions once this occupancy condition is met,
+subject to the fixed total and separation. If every block contains
+a full hole the actual graph count is zero.
+
+\subsection*{A local mass estimate for intermediate dispersion}
+Partition the host into squares of side 150. Call a square pinned if
+it contains all sites of at least one hole. If at least $71$ percent of
+the squares are pinned, the graph count is at most $7\,936\,856$.
+
+Indeed the same cosine sum at $n=150$ gives $tC<1/5$. For any
+unit graph eigenvector through $t$, the sum of masses on pinned
+squares is bounded by $C$ times the sum of their internal edge energies.
+Those edges are disjoint, so this is bounded by $Ct<1/5$. Writing
+$F$ for the sites of the other squares and $\Pi$ for the occupied
+projector extended by zero, we have
+\[
+ (4/5)\operatorname{rank}\Pi\le \sum_{x\in F}\Pi(x,x).
+\]
+To bound the right hand side, the spectral theorem on the mask gives
+$\Pi\le \exp(1)\exp(-K_J/t)$. Each diagonal entry of this heat
+operator is at most the corresponding full-lattice entry, by expanding
+$\exp(A_J/t)$ into its nonnegative walk counts after extracting
+$\exp(-4/t)$. The free two-dimensional diagonal is the square of
+\[
+ H=(2\pi)^{-1}\int_{-\pi}^{\pi}\exp[-2(1-\cos u)/t]\,du.
+\]
+Put $c=1199/1200$. For $|u|\le1/10$, Taylor's inequality gives
+$2(1-\cos u)\ge c u^2$. On the rest of this interval of integration
+monotonicity in $|u|$ gives $2(1-\cos u)\ge9/1000$. Extending the
+Gaussian integral to the line and bounding the tail by
+$120(1000t/9)^5\le t^2$ gives $H\le\sqrt{t/(4\pi c)}+t^2$.
+Since $\sqrt{4\pi}<4$, $\sqrt t<1/500$, $c^{-1/2}<1001/1000$ and
+$\exp(1)<68/25$, we obtain
+\[
+ \frac{4\pi\exp(1)}{t} H^2
+ \le \frac{68}{25}\left(\frac{1001}{1000}+\frac{4t}{500}\right)^2
+ <\frac{11}{4}.
+\]
+Now $|F|\le29m^2/100$. The asserted count follows by flooring
+$(5/4)(29/100)(11/4)t m^2/(4\pi)$. This requires only
+$869\,750\,000$ pinned blocks out of $1\,225\,000\,000$.
+
+\paragraph{Literature and evidence.}
+The localization proof uses the November paid-layer argument. Taking
+a complementary Dirichlet rectangle count was already used in the
+\href{../finite-tests/2026-10-20-polya-099-program.tex}{October program}.
+Here it charges both the exterior of each concentration square and
+its transition collar, using exact counts at different energies.
+For $K=3/2$ we use the project's two-thirds Dirichlet eigenvalue
+bound, also stated in R.~Speciel,
+\href{https://arxiv.org/abs/2610.05636}{\emph{Planar Dirichlet eigenvalue bounds
+from a trace identity}}. For $K=4/3$ we use the stronger previously
+\href{../all-domains/2026-10-12-doppler-coefficient-improvement.tex}
+{computer-assisted all-domain coefficient} greater than $3\pi$.
+Its proof is an imported dependency. The new
+\href{2026-11-24-count-loss-around-hole-clusters/cluster_count.py}
+{checker} evaluates every square count by integer square roots using
+rational enclosures of $\pi$ at both endpoints. It verifies the width,
+mode budgets, population examples and the dispersed mass and bracketing bounds.
+The accompanying \href{2026-11-24-count-loss-around-hole-clusters/receipt.txt}
+{receipt} gives the complete numerical comparisons.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Proved for the concentrated and dispersed families specified above, using the stated imported bounds. Uniform loss for all placements is open.
+\par\textbf{Inputs.} Regular-witness graph test,
+Neumann pin lemma, paid-layer localization, rectangle subtraction and
+the unrestricted coefficients cited above.
+\par\textbf{Limit.} The enclosing-square
+count alone exceeds the budget by 1841. Charging an entire transition layer
+at a universal area factor loses the available margin in some examples.
+\par\textbf{Computation.} All displayed count
+inequalities were computed in rational arithmetic. No input mask of
+trillion-site size was materialized.
+\par\textbf{Checks.} The certificate replays
+each comparison. An independent audit checked the IMS inequality,
+exterior and collar subtractions, population bounds and
+use of the imported coefficients. A separate audit of the local mass
+argument checked the heat-kernel comparison and reproduced the integer bounds.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-11-24-pinned-block-certificates.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+
+\hypertarget{part-2}{}
+\section*{2\quad Two block sizes for certifying families of lattice masks}
+{\small\textit{2026-11-24}\quad\href{2026-11-24-pinned-block-certificates/}{Scripts and evidence}}\par
+
+The \href{2026-11-24-perimeter-bounded-polya-test.tex}{perimeter-bounded
+test} bounds the sharp planar counting ratio by $R_*+13/2048$, where
+$R_*$ is the largest conforming score at the prescribed one-percent
+parameters. Here one certificate disposes of more than
+$2^{2\cdot10^{18}}$ connected masks of vertex density just under $7/8$
+at those parameters. In the smaller regular-witness box it also
+certifies $2^{55\,000\,000\,000}$ distinct completed masks. We give a family for which optimizing
+the aligned dyadic block sizes in this certificate still costs a factor of two.
+
+\section{Neumann cuts and one pinned vertex}
+Let $K_J=4I-A_J$ on a finite set of square-lattice vertices $J$,
+with $A_J$ its axial adjacency matrix. Its energy after zero extension
+to $\mathbb Z^2$ is the sum of squared differences over all unoriented
+nearest-neighbour edges. Write $N_t(J)$ for its inclusive count at $t>0$.
+Partition the host (with zero padding allowed) into disjoint square
+blocks. Dropping edges across block boundaries decreases the form
+and leaves the direct sum of the internal-edge Neumann forms,
+restricted by all actual vacancies. Min--max bounds $N_t(J)$ by
+the sum of the restricted local counts.
+
+\begin{partBlemma}\label{p2-pin}
+On an $s$-by-$s$ Neumann block with $s\ge2$, a vector vanishing at one
+vertex satisfies $\|v\|^2\le C_s q(v)$, where
+\[
+ C_s=s^2\left(\frac14+
+             \sum_{r=1}^{s-1}\frac{2r+1}{r^2}\right).
+\]
+If a fraction $\theta$ of the block is known vacant, its lowest
+restricted eigenvalue is at least
+$\theta\,4\sin^2(\pi/(2s))$ whenever there are retained sites.
+\end{partBlemma}
+\begin{proof}
+The constant path mode is $s^{-1/2}$. Substitution gives the
+remaining normalized modes and their eigenvalues,
+\[
+ (2/s)^{1/2}\cos(\pi k(j+\tfrac12)/s),\qquad
+ 4\sin^2(\pi k/(2s)),\qquad 1\le k<s,\quad 0\le j<s .
+\] Their products $\phi_{km}$
+give a square basis with $\|\phi_{km}\|_\infty\le2/s$ and eigenvalues
+$\lambda_{km}\ge4(k^2+m^2)/s^2$. Write $v=\sum b_{km}\phi_{km}$.
+Cauchy--Schwarz at the pin $p$ gives
+\[
+ |b_{00}|^2
+ =s^2\Big|\sum_{(k,m)\ne(0,0)}b_{km}\phi_{km}(p)\Big|^2
+ \le 4q(v)\sum_{(k,m)\ne(0,0)}1/\lambda_{km}.
+\]
+The other coefficients have squared sum at most $s^2 q(v)/4$.
+There are $2r+1$ pairs with $\max(k,m)=r$. This proves the first
+bound. For the second, support size and Cauchy--Schwarz give
+$|b_{00}|^2\le(1-\theta)\|v\|^2$, and the first nonconstant cosine
+level bounds the energy of the remainder.
+\end{proof}
+
+Fix $0<t<1$ and two sides $s\mid S$ with $tC_s<1$.
+In a square $Q$ of side $S$, let $u_Q$ count the $s$-squares that
+contain no known vacancy. A pinned small square has zero levels
+through $t$. A free small square has only its constant at that
+threshold, since its first nonzero eigenvalue is at least $4/s^2>t$.
+Let $b_S(t)$ be the full $S$-square Neumann count and put
+$\kappa=(1-t/4)^{-1/2}$. Then
+\begin{align}
+ N_t(J)&\le\sum_Q \min\{u_Q,b_S(t)\},\label{p2-cap}\\
+ \frac{4\pi b_S(t)}{t S^2}
+ &\le\kappa^2+\frac{8\kappa}{S\sqrt t}+\frac{4\pi}{S^2t}.\label{p2-neucap}
+\end{align}
+For the first line, use either the small-square cuts in $Q$ or its
+full Neumann count. An entirely vacant $Q$, or one whose vacancy
+fraction lower bound in Lemma~\ref{p2-pin} puts it strictly above $t$,
+can be assigned zero. For the second line, if a product mode is
+counted, both one-dimensional arguments $x=\pi k/(2S)$ obey
+$x\le\kappa\sin x$, by integrating the derivative of $\arcsin$ up
+to $\sqrt t/2$. The pair therefore lies in the nonnegative quarter
+disk of radius $r=S\sqrt t\,\kappa/\pi$. Attach a unit square to
+the southwest of every strictly positive pair. Its area lies in
+that disk, so such pairs contribute at most $\pi r^2/4$. The axes
+contribute at most $2r+1$. This proves \eqref{p2-neucap}.
+
+For a family specified by $F\subseteq J\subseteq U$, every vertex outside
+$U$ is a known vacancy. Cardinality bounds, including ones stronger
+than $|F|$, can be carried separately. If the right side of
+\eqref{p2-cap} is $B$ and $|J|\ge m>0$, every completion has graph score
+at most $4\pi B/(t m)$. This also bounds its conforming score $R(J)$
+on the southwest--northeast unit triangulation. Indeed the consistent
+mass matrix $M_J\le I$ by convexity of the square and integration of
+the barycentric hats, each of integral one. The union of the full hat
+supports has area at least $|J|$ by integrating their sum, at most one
+pointwise. Min--max then gives $N_{\rm Ritz}(t)\le N_t(J)$.
+
+\section{At the one-percent parameters}
+The prescribed threshold is $t=1/D^2$ with $D=1\,048\,064$.
+The side is $M=240S+2$ with $S=2^{32}$. Take $s=2^{17}$.
+Grouping integers in dyadic shells gives
+$\sum_{r<s}1/r\le17$, and $\sum_{r\ge1}1/r^2\le2$. Hence
+$tC_s\le2375680/4190209<0.57$. Substituting in \eqref{p2-neucap}
+gives an upper bound $1.001955$ on its left side. In particular a
+large square with $|J\cap Q|\ge0.999 S^2$ has a contribution at most
+$1.00296\,t |J\cap Q|/(4\pi)$. A large square with a known vacancy
+in every small square costs zero. These two conditions can be used
+in any arrangement. If all large squares satisfy at least one,
+the resulting upper bound on $R(J)$ is strictly smaller than
+\[
+ \frac{100}{99}-\frac{13}{2048}=\frac{203513}{202752}.
+\]
+This upper threshold suffices when testing for a universal $0.99$
+coefficient. A mixture of the two classes can have low density in
+the whole host.
+
+\paragraph{A connected family with one eighth of its vertices vacant.}
+Take a $(240S)$-square inside the prescribed host, leaving the two
+extra rows and columns vacant. Color its large squares as a checkerboard.
+In each of the $28\,800$ squares of one color, remove the centered
+$(s/2)$-square from every small square. The other $28\,800$ large squares
+each contain $2^{46}$ disjoint pairs of candidate sites. Put each pair
+in a different interior $4$-by-$4$ tile, taking the two sites $(1,1)$
+and $(2,1)$ in coordinates from the tile's lower corner indexed by zero.
+Avoid exterior tile rows and columns, which leaves more than $2^{46}$
+tiles available. Remove exactly one site per pair. All remaining sites
+are connected. Each small square in the first color retains its connected
+outer frame, and every tile in the second retains its boundary and a
+path from every retained interior site to that boundary. Adjacent full
+frames share axial neighbours. The removed squares and isolated sites
+have disjoint boundary edges. Consequently the perimeter is exactly
+\[
+ 4(240 S)+28\,800\big((S/s)^2\,2s+4\cdot2^{46}\big)
+ =16\,212\,962\,781\,702\,389\,760,
+\]
+below the prescribed $291\,833\,255\,853\,608\,140\,800$. Its
+$28\,800\cdot2^{46}=2\,026\,619\,832\,316\,723\,200$ choices of
+binary coordinate are independent. For $n=240S$, the vertex fraction $|J|/n^2$ lies strictly
+between $0.87$ and $7/8$, so $n^2/|J|>8/7$. The consistent triangle
+support is larger. Writing $H=28\,800(S/s)^2$ for the number of square
+holes and $k=s/2$, its area is $n^2+2n-H(k-1)^2$. The full square
+mask has triangle support $n^2+2n$ by direct counting. Isolated pins
+remove no triangles, and each square hole removes two triangles for
+each of its $(k-1)^2$ internal grid squares. Thus the triangle support
+divided by $n^2$ slightly exceeds $7/8$. The joined count bound uses
+only the smaller denominator $|J|$.
+
+
+\section{Distinct completed supports in the smaller regular-witness box}
+Consider the first row of the
+\href{2026-11-24-regular-witness-lattice-test.tex}{regular-witness test},
+with $m=2\,880\,000$, $t=16008/1638393997$ and perimeter cap
+$829\,441\,152\,001$. Take $s=64$ and $S=14\,400$. Here $tC_s<0.58$
+and \eqref{p2-neucap} bounds the normalized full large-square count by
+$1.185$. Indeed $t>1/321^2$, and $C_s/s^2\le1/4+12+2$.
+A checkerboard of $200$ by $200$ large squares has $20\,000$ squares
+of each color. In the first color remove a centered $32$-by-$32$
+vertex square from each of the $225^2$ small squares. In every large
+square of the second color, choose $2\,750\,000$ distinct interior
+$8$-by-$8$ tiles and remove one $3$-by-$3$ vertex square from each.
+It may have its southwest corner at $(1,1)$ or $(4,4)$, coordinates
+again starting at zero. Either choice leaves the entire tile
+boundary occupied. All $55\,000\,000\,000$ binary choices are independent.
+All the masks are connected, by the frame argument above. All are
+completed under the operation of adding vertices with all incident
+triangles present. Indeed every missing vertex belongs to an
+all-missing triangle inside the same square hole, including at its
+four corners. Distinct choices therefore give distinct triangle supports.
+The perimeter is
+\[
+ 4m+20\,000(225^2\cdot128 + 2\,750\,000\cdot12)
+ =789\,611\,520\,000 .
+\]
+The first-color squares cost zero. The total material per pair of
+opposite colors, counted in vertices, is
+$(7/4)S^2-9\cdot2\,750\,000>1.63 S^2$. Consequently the common
+upper bound for $R_t(J)$ is $1.185/1.63<0.73$, below the required
+$9901/9900$. The inferences use the geometry shared by all choices.
+The certificate never forms an individual mask or stiffness matrix.
+
+\section{A limitation of changing the cut scale}
+Return to $t=1/1\,048\,064^2$, $s=2^{17}$ and $S=2^{32}$, and let $L=16s$. In the $(240S)$-square core retain
+vertical bands of width $L$ alternating with empty bands of width
+$L$, aligned to the dyadic grid. Then $N_t(J)=0$. Each occupied
+component is a Dirichlet rectangle. Its horizontal ground energy
+is $4\sin^2(\pi/(2(L+1)))\ge8/(L+1)^2>t$, using the chord bound for
+sine on $[0,\pi/4]$.
+
+Nevertheless, allow any recursive subdivision of the $S$-squares
+into aligned dyadic squares down to side $s$. In each resulting
+block use the better of its full Neumann count and its number of
+unpinned small squares, setting the count to zero also when the
+vacant-fraction test of Lemma~\ref{p2-pin} permits. Even for the exact
+mask $F=U=J$, the resulting upper bound is at least twice
+$t|J|/(4\pi)$. For a block of side $w\le L$, it is either empty
+or full. A full block costs at least one, and $t L^2<2\pi$. A block
+of side $w\ge2L$ is half full. Its vacant-fraction gap bound is
+at most $\pi^2/(8L^2)<t$. Its full Neumann count is at least
+$tw^2/(4\pi)$. Indeed, the symbol is bounded above by the squared
+frequency. Taking the coordinatewise floor of points in the nonnegative
+quarter disk of radius $w\sqrt t/\pi$ maps them to counted
+modes with at most unit area per pair. Its number of unpinned small
+squares $w^2/(2s^2)$ is at least the same amount. Summing proves
+the claim.
+
+The obstruction persists on a connected mask. Fill a single entire
+interior row of the $n$-by-$n$ core, $n=240S$, joining all the
+strips. Write $a=4\sin^2(\pi/(2(L+1)))$. Then $a>2t$, since
+$\sin v\ge(99/100)v$ for $0\le v\le1/5$ by the cubic Taylor bound
+and $9(99/100)^2D^2>2(L+1)^2$, with $\pi>3$ and $D=1\,048\,064$.
+For any trial vector, the horizontal energy off the joining row
+is at least $a$ times the squared norm $B$ off that row. For each
+entry $v_0$ on the joining row, average the two inequalities
+$|v_0|^2\le2|v_\pm|^2+2|v_0-v_\pm|^2$ for its immediate
+vertical neighbours $v_\pm$. Summing gives $\|v\|^2\le2B+q_y(v)$.
+Thus $q(v)\ge\min(a/2,1)\|v\|^2>t\|v\|^2$ for nonzero $v$.
+For each fixed dyadic partition, every local bound in the preceding
+paragraph is nondecreasing in $J$. The lower bound already obtained
+for the best sum persists. The area in vertices grew by the factor
+$1+1/n$, so this certified zero-count connected example still costs
+at least $2n/(n+1)$ times its Weyl budget under those block bounds.
+
+\paragraph{Literature and dependencies.}
+The \href{../finite-tests/2026-10-20-polya-099-reduction.tex}{October
+density screen} uses Neumann Poincar\'e inequalities with a vacancy
+area fraction and a heat trace with the resulting potential. The
+point-pin estimate above exploits discrete point capacity. The
+large-square leading coefficient follows directly from counting
+product modes. A complementary upper bound of order
+$\rho/\log(1/\rho)$ for the spectral gap after pinning a fraction
+$\rho$ of sites appears in the
+\href{2026-11-24-finite-masks-and-lattice-edge.tex}{finite-mask
+manuscript}, in its section on logarithmic capacity. That estimate
+requires a sufficiently small pin density, and its square version has
+an additional inverse-square side term. The
+\href{2026-11-24-fixed-threshold-mask-pruning.tex}{fixed-threshold
+branch bound} uses submask and supermask inertia. The present bounds can
+precede the inertia calculations. This
+comparison uses project sources and makes no novelty claim.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} The family bounds and the dyadic obstruction are proved. The unrestricted one-percent result is open.
+\par\textbf{Limit.} Even optimal
+aligned dyadic cuts with the stated bounds charge twice the Weyl budget
+on zero-count stripes and at least $2n/(n+1)$ times it after connecting them.
+\par\textbf{Files.} This run and the adjacent
+\href{2026-11-24-pinned-block-certificates/check_blocks.py}{arithmetic checker}.
+\par\textbf{Computation.} Constants and geometric
+counts use rational or integer arithmetic. No spectral search is an input.
+\par\textbf{Checks.} The checker reruns
+the numerical inequalities, including the connected-row bound, using $\pi<22/7$ and $\pi>3$. The family
+bounds and the lower bound for all dyadic partitions use the analytic
+arguments above. An independent proof audit checked both families,
+the corrected triangle-area formula and both stripe obstructions,
+and independently reran the expanded checker. It reported no gap.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-11-24-local-tests-on-the-full-square.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\tr}{\operatorname{tr}}
+\hypertarget{part-3}{}
+\section*{3\quad How many moments can miss the count on the full Dirichlet square?}
+{\small\textit{2026-11-24}\quad\href{2026-11-24-local-tests-on-the-full-square/}{Scripts and evidence}}\par
+
+At the one-percent graph-test threshold, the filled square passes by
+an exact sine count. Replacing that count by moment feasibility gives
+a different answer. Even on the known Dirichlet mode pairs, integer
+weights reproduce the first $23\,917$ horizontal and vertical moments
+and exceed the square's budget by more than one percent. With interval
+support, $730\,381$ moments in each coordinate still permit excess. A
+separate construction tests local substitutes for orthogonality.
+
+\section{Two positive measures with the square's mixed moments}
+Let $m=5\,250\,000$, $d=m+1$, and $t=5336/1469997999$. In the
+\href{2026-11-24-regular-witness-lattice-test.tex}{regular-witness
+run}, test (G) requires $4\pi N_{K_J}(t)\le t(|J|+7P(J)/4)$ for all
+masks in this box, with inclusive counts and $K_J=4I-A_J$.
+The full square has $P=4m$, hence count budget
+\[
+ B=\frac{t(m^2+7m)}{4\pi}\in(7\,961\,747.481,\,7\,961\,747.482).
+\]
+Its actual count is $7\,958\,533$. Write $a(x)=2-2\cos x$,
+$u_i=a(\pi i/d)$ and
+$\mu=\sum_{1\le i,j\le m}\delta_{(u_i,u_j)}$. The two coordinates
+are the horizontal and vertical Dirichlet path energies. Write
+$D_t=\{(u,v):u+v\le t\}$. Matching moments through bidegree $(b,b)$
+means equality against every polynomial of degree at most $b$ in
+each variable separately. This includes the constant, so total mass
+is always $m^2$.
+
+\begin{partCtheorem}\label{p3-th:moments}
+\begin{enumerate}
+\item There is a positive integer measure on the genuine ordered mode
+pairs, of weight at most four per pair and weight one for every
+$i,j\le19$, with the same moments as $\mu$ through bidegree
+$(23\,917,23\,917)$. Its mass in $D_t$ is at least
+$8\,044\,944>(100/99)B$.
+\item A positive measure on $[0,4]^2$ matches $\mu$ through bidegree
+$(730\,381,730\,381)$. Its mass in $D_t$ is at least
+\[
+ \frac{1061868969584265355}{133364466481}> B+410 .
+\]
+\end{enumerate}
+\end{partCtheorem}
+
+\begin{proof}
+For the first measure, $2d=439\cdot23\,918$. Write
+$s=\operatorname{dist}(j,439\mathbb Z)$ and set
+\[
+ w_j=\begin{cases}
+ 1&0\le s\le19,\\
+ 2&20\le s\le119,\\
+ 0&120\le s\le219.
+ \end{cases}
+\]
+The $439$-periodic weights sum to $439$ over a period, and
+$w_0=w_d=1$. For $0<|h|<23\,918$ the sum of
+$w_j\exp(\pi\mathrm{i}hj/d)$ over $0\le j<2d$ vanishes because
+for each residue modulo 439 the quotient sum is a complete nontrivial
+geometric progression. The unweighted sum also vanishes. At $h=0$
+the two sums agree by the period average.
+Every polynomial in $a(x)$ of degree less than $23\,918$ is a linear
+combination of these frequencies including the constant. Reflection
+$j\leftrightarrow 2d-j$ preserves $w_j$ and $u_j$.
+Taking half the cyclic sum and subtracting half the two endpoint
+terms gives the desired equality on $1\le j\le m$. The product
+weights $w_iw_j$ therefore have all the stated mixed moments.
+
+Since $a(x)\le x^2$, the positive integer pairs with
+$i^2+j^2\le M=10\,137\,202$ lie in $D_t$ by $\pi^2 M<td^2$.
+All are inside the box. For $W(q)=\sum_{j=1}^q w_j$ their total
+weight is the exact integer
+\[
+ \sum_{i=1}^{\lfloor\sqrt M\rfloor}
+ w_i W\!\left(\left\lfloor\sqrt{M-i^2}\right\rfloor\right)
+ =8\,044\,944 .
+\]
+
+For the second measure put $k=730\,382$, $\gamma=d/k$, and use the
+angular measure
+\[
+ \sigma=\gamma\sum_{r=0}^{k-1}\delta_{2\pi r/k}
+                 -\tfrac12(\delta_0+\delta_\pi).
+\]
+It is positive since $k$ is even and $\gamma>1/2$. On polynomials
+in $a$ of degree $<k$, the unweighted $k$-point circular average and
+the $2d$-point circular average both integrate only the constant
+Fourier coefficient. Multiplying by $d$ and subtracting the same half
+endpoint terms proves that the pushforward $a_\#\sigma$ agrees on these
+polynomials with $\sum_{j=1}^m\delta_{u_j}$. Take its tensor square.
+
+Let $C_2$ denote the number of ordered pairs on the $k$-point circular
+grid with $a(x)+a(y)\le t$, and $C_1$ the number of single angles
+with $a(x)\le t$. Since $a(\pi)=4>t$, expanding the product gives
+the exact mass $\gamma^2 C_2-\gamma C_1+1/4$. For $M'=49\,050$,
+the integer pairs $i^2+j^2\le M'$ represent distinct pairs modulo
+$k$ and satisfy $4\pi^2 M'<k^2t$. They contribute
+\[
+ C_2\ \ge\ \sum_{|i|\le\lfloor\sqrt{M'}\rfloor}
+  \left(2\left\lfloor\sqrt{M'-i^2}\right\rfloor+1\right)
+ =154\,165.
+\]
+For a counted axis frequency use its representative $|i|\le k/2$.
+Then $\sin(\pi |i|/k)\le\sqrt t/2$. Integrating the derivative of
+$\arcsin$ up to $\sqrt t/2$ gives
+$|i|\le k\sqrt{t}/(2\pi\sqrt{1-t/4})<222$. Thus $C_1\le443$.
+Substitution gives the second fraction.
+\end{proof}
+
+In the first model a polynomial majorant of the count indicator may
+use the exact set of allowed frequencies. The second model permits
+the interval in each coordinate. In either case its trace equals its
+integral against the constructed measure through the indicated degree,
+so even sign-changing polynomial filters with a valid majorization
+have the lower bounds of Theorem~\ref{p3-th:moments}. The exact sine
+count uses unit multiplicity for \emph{each ordered pair}.
+
+\section{Testing orthogonality on subsets}
+\begin{partCproposition}
+For the full-square matrix $K$ there exists a real matrix $Q\ge0$
+with $KQ=QK$, $(tI-K)Q\ge0$ and $\tr Q=7\,961\,748>B$ such that
+$Q_{SS}\le I_S$ simultaneously for all vertex sets
+$|S|\le3\,458\,791$.
+\end{partCproposition}
+\begin{proof}
+Take $H=2250$. With $\alpha_i=1-i/(H+1)$ for $1\le i\le H$,
+form the trace-one weighted average $\rho_1$ of the orthogonal
+projections onto the normalized path modes
+$(2/d)^{1/2}\sin(\pi i x/d)$ using weights
+$\alpha_i/\sum\alpha_i=2\alpha_i/H$. The identity
+\[
+ 1+2\sum_{i=1}^H\alpha_i\cos(2i\theta)
+  =\frac1{H+1}\left|\sum_{r=0}^H e^{2\mathrm{i}r\theta}\right|^2
+  \ge0
+\]
+and $2\sin^2v=1-\cos(2v)$ give
+$\rho_1(x,x)\le(1+1/H)/d$. For $R=7\,961\,748$, put
+$Q=R\,\rho_1\otimes\rho_1$. Every contributing true square mode
+has energy $\le 2(\pi H/d)^2<t$, giving the commutation and shifted
+positivity. For any subset $S$ the positive compression has operator
+norm at most its trace, which is bounded by $R|S|(1+1/H)^2/d^2$.
+The asserted cutoff is $\lfloor(dH/(H+1))^2/R\rfloor$.
+\end{proof}
+The proposition tests replacing the global contraction $Q\le I$
+by those principal compressions. Global projector identities can
+distinguish this matrix.
+
+\paragraph{Literature and verification.}
+The \hyperlink{part-4}{Part~4, shifted-trace
+square example} compares occupied resolvent moments and derivative
+localizers on a continuum square. The
+\href{2026-11-24-finite-masks-and-lattice-edge.tex}{lattice-edge
+manuscript}, in its closed-walk section, gives an abstract measure
+satisfying all free-lattice moment \emph{upper bounds}.
+Here the two directional operators commute and their finite Dirichlet
+mixed traces are prescribed exactly. The arguments above use only the
+sine basis, finite geometric sums and integer disk counts.
+The \href{2026-11-24-local-tests-on-the-full-square/check_local_tests.py}{checker}
+uses the existing \href{2026-11-24-regular-witness-lattice-test/rectangle_count.py}
+{rectangle checker} for Machin's rational bounds on $\pi$ and the
+independent enclosure of the genuine square count. The
+\href{2026-11-24-local-tests-on-the-full-square/receipt.txt}{receipt}
+records the exact comparisons.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} The two moment obstructions and the principal-compression obstruction are proved. The unrestricted one-percent inequality is open.
+\par\textbf{Limit.} The positive
+measures agree on all tested mixed traces. The matrix passes every
+principal contraction of the specified size.
+\par\textbf{Computation.} Integer square
+roots and rational inequalities establish all count comparisons. The
+constructed measures describe relaxations of the square data.
+\par\textbf{Checks.} The checker replayed
+the sine count, disk sums, budget enclosures and contraction cutoff.
+An independent proof audit checked the degree ranges, both reflection
+endpoints, the signed correction to the low mass of the product
+quadrature, and the normalized path-mode weights in the contraction
+bound. It found no gap in the three claims.
+\par\textbf{Test.} Supply a global bound
+on occupied multiplicity for masks that survives loss of the commuting
+coordinate decomposition, and test whether it excludes the integer
+weights in Theorem~\ref{p3-th:moments}.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-11-24-spectral-cutoff-in-the-moment-test.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Id}{I}
+\newcommand{\W}{\mathcal W}
+\hypertarget{part-4}{}
+\section*{4\quad Detecting an enlarged spectral projection in the finite P\'olya moment test}
+{\small\textit{2026-11-24}\quad\href{2026-11-24-spectral-cutoff-in-the-moment-test/}{Scripts and evidence}}\par
+
+\begin{abstract}
+The degree-four shifted-trace relaxation for a one-percent P\'olya bound
+admits an objective of $831/(256\pi)>1.0328$ in each of its two prescribed
+hosts. On a square with 770 true occupied modes, an enlarged spectral
+projection retains 831. Its localizing matrices satisfy every inequality
+of the strengthened model. The first nine scalar resolvent moments of this
+projection agree exactly with moments supported on the correct spectral
+interval. A degree-ten polynomial separates the actual augmented data.
+This identifies which spectral information a stronger certificate must retain.
+\end{abstract}
+
+\section{Claim and model}
+We use the complete degree-four model in Sections 3--8 of the
+\href{../finite-tests/2026-12-15-trace-and-filter-tests.tex}
+{Part~1, focused shifted-trace specification}. In its notation
+$H=-\Delta_U^D$, $R=(H+I)^{-1}$, $D_+=\partial_x+i\partial_y$,
+$T=R^{1/2}D_+R^{1/2}$ and $m$ is multiplication by $(x+iy)/L$
+transported from the form domain with its $H^1$ inner product.
+Put $B=R-TT^*$, $B'=R-T^*T$, $C=|U|/(4\pi)$. We use the
+established identities of this model including $0\le B,B'\le I$,
+$\|T\|\le 1/2$ and the shifted trace identity $\Tr B=C$.
+For a finite-rank real spectral projection $P$ of $H$ set
+\[
+ \phi(V)=\Tr(PV)/C,\qquad \psi(V)=\Tr(BV)/C .
+\]
+The model uses moments through word length four and the two spectral
+localizers with test columns
+$\W_1=\{I,R,P,m,m^*,T,T^*\}$. For example its occupied localizer is
+$[f(v^*P(R-\tfrac12)w)]_{v,w\in\W_1}$ for each $f=\phi,\psi$.
+The intended projector is $P=\mathbf1_{[0,1]}(H)$.
+
+\begin{partDtheorem}
+For $L=65536$ and $8192$, the original model and its strengthened version
+with the sixteen-column common Gram admit $p=\phi(I)=831/(256\pi)$.
+The separate higher-resolvent Grams, the stronger mass cap and the stated
+exact derivative factorization Grams and identities in Section 8 of that
+specification also hold when the same spectral localizers are used.
+In particular neither $775/768$ nor $257/256$ is an upper bound
+for the respective finite model.
+\end{partDtheorem}
+
+\section{A square with an enlarged projection}
+Take a square of side $a=32\pi$. Its real product sine basis has indices
+$i=(k,l)\in\mathbb N^2$, $\lambda_i=(k^2+l^2)/32^2$. Write
+$r_i=(1+\lambda_i)^{-1}$ and $d_i=r_i-1/2$. The projection $P$
+now retains $S=\{k^2+l^2\le1100\}$. Direct integer counting gives
+$|S|=831$ against $770$ for $k^2+l^2\le1024$. Thus
+\[
+  100/99<5817/5632 <831/(256\pi)<831/768
+               <4\cdot2150618428331/6596868440064 .
+\]
+We used $3<\pi<22/7$. These counts include all multiplicities.
+
+Center the square successively at the four points with complex coordinates
+$\pm L/4,\pm iL/4$. Take the mean of the four tables and average
+under the full rotation group and the real reflection symmetries of the model.
+These squares and all their rotations fit in the host since
+$L/4+a/\sqrt2<L/2$. Under the substitutions the centered coordinate
+and each derivative variable have their indicated rotation charges.
+Equivalently one can rotate the whole configuration before taking its
+trace table. The true square operator data satisfy the original
+operator identities independently of $P$. The cyclicities, bridges,
+support and Hilbert--Schmidt identities involving $P$ use only its
+finite rank, self-adjoint idempotence, reality and commutation with
+$R$. These properties still hold. In particular the common Gram of
+$uP,vB,R,B'$ is a Gram of actual Hilbert--Schmidt operators.
+The extra resolvent-power Grams use actual products and an allowed
+upward adjustment of their last diagonal. The optional derivative
+factors are actual square operators and $[P,R^{1/2}]=0$.
+The mass cap was checked above. Since every omitted mode has
+$r_i<1/2$, the complementary localizer comes from a positive operator.
+It remains to verify the occupied localizer.
+
+\section{The two occupied localizers}
+Calculate in unnormalized traces with $W=P$ or $B$.
+Set $Q=P(R-1/2)$ and $[v,w]_W=\Tr(Wv^*Qw)$.
+Rotation averaging removes entries between charges $0,1,-1$.
+The zero-charge columns are $I,R,P$. In this form $P$ is identical
+to $I$ on either side, so use the two columns $I,4(R-1/2)$.
+Their matrix is the sum of $d_i W_{ii} (1,4d_i)^t(1,4d_i)$ over $S$.
+A lower matrix in the positive-semidefinite order is obtained
+by replacing $W_{ii}$ by $1$ for $W=P$, and for $W=B$ by
+$r_i-1/4$ when $d_i\ge0$ and $1$ when $d_i<0$.
+Indeed $R-\tfrac14 I\le B\le I$. Write $A,D,E$ for the
+entries of this lower matrix in their natural order.
+
+The other blocks test $(m,T)$ and $(m^*,T^*)$. For the derivative
+diagonal in the first block, the $i$th term has the form
+$d_i\langle WT^*e_i,T^*e_i\rangle$.
+For the second block replace $T^*$ by $T$. If one sine index $k$
+changes to $b=k\pm1>0$ while the other remains fixed, the squared
+derivative matrix element for $D_+$ or $D_-$ is
+\[
+ \left(\frac{4kb}{32\pi(b^2-k^2)}\right)^2
+ \ \ge\ c_{ij}:=\frac{8(kb)^2}{5\cdot32^2(b^2-k^2)^2}.
+\]
+This follows by integrating the sine against the derivative of the
+other sine. The horizontal and vertical derivative transitions have
+disjoint supports. Denote the retained list of up to four neighbors
+by $j\sim i$, including neighbors outside $S$. For $d_i\ge0$ the
+quadratic factor multiplying $d_i$ has lower bounds
+\[
+ t_{i,P}=\sum_{j\sim i,\ j\in S} r_i r_j c_{ij},\qquad
+ t_{i,B}=\max\left(0,\sum_{j\sim i}r_i r_j^2 c_{ij}-1/16\right).
+\]
+For the second use $B\ge R-\tfrac14 I$ and
+$\|T^*e_i\|^2,\|Te_i\|^2\le1/4$. When $d_i<0$ the upper bound
+$1/4$ for either quadratic factor gives a lower bound for its signed
+contribution. This proves a lower bound $D_T$ for each derivative diagonal.
+
+The centered coordinate $m_0$ and its adjoint have norm at most
+$\beta=22\cdot32/(7L)$. In fact the form norm of multiplication by
+centered $z$ is at most $a/\sqrt2$. Use the isometry
+$u\mapsto(u,D_+u)$ in the form norm and $D_+(zu)=zD_+u$.
+Density extends the bound. Translations replace $m_0$ by $m_0+cI$
+with $\mathbb E c=0$, $|c|=1/4$. Therefore a lower bound for either
+coordinate diagonal is $A/16-\beta^2\sum_{d_i<0}|d_i|$.
+For either charged cross term the absolute value is at most
+$\tfrac12\beta\sum_{i\in S}|d_i|$. These estimates use $0\le W\le I$,
+the finite spectral expansion of $Q$ and cancellation of the translated
+cross terms. They apply also to the conjugate/reflected data, or one
+can first establish positivity and then take the real symmetry average
+with the corresponding exchanged defect. The estimates for $B'$ are
+identical since $R-\tfrac14 I\le B'\le I$.
+
+Here are conservative bounds obtained by the exact checker. In the
+last two columns we use the worse host $L=8192$. All entries are
+unnormalized.
+\[
+\begin{array}{c|rrrrrr}
+W&A>& |D|\le&E>& D_T>&[m,m]_W>&|[m,T]_W|<\\[-3pt]
+\midrule
+P&145&170&233&17&9&1\\
+B&78&101&146&4&4&1
+\end{array}
+\]
+In each row $AE>D^2$ and the two charged determinants are positive.
+The table uses the mean over translations for the last two columns.
+This proves the theorem. It gives a feasible table by a trace
+representation without fitting any of its 96 free entries.
+
+\section{The first scalar order that detects the extra modes}
+Let $\mu=\sum_{i\in S}\delta_{r_i}$.
+The checker proves positivity of the $5\times5$ matrix
+\[
+ \left[\int (r-1/2)T_k(4r-3)T_l(4r-3)\,d\mu(r)\right]_{k,l=0}^4
+\]
+by rational symmetric elimination. Here $T_k$ is the Chebyshev
+polynomial of the first kind. This gives a positive measure on
+$[1/2,1]$ with exactly the same integrals of all polynomials of degree
+through nine. To see this, compress multiplication by $r$ in
+$L^2(\mu)$ to the span $V$ of polynomials of degree at most four.
+For its orthogonal compression $X$ the displayed matrix gives
+$X\ge I/2$ and $r\le1$ gives $X\le I$. The spectral measure of $X$
+at the vector $1$ has the required support. Since $X^j1=r^j$ for
+$j\le4$, split powers through eight as two such factors. For the ninth
+moment use $\langle r^4,Xr^4\rangle=\int r^9\,d\mu$.
+
+Set $g(r)=6T_0(4r-3)-3T_1(4r-3)+11T_2(4r-3)-2T_3(4r-3)+7T_4(4r-3)$.
+The same checker obtains
+\[
+ \int(r-1/2)(1-r)g(r)^2\,d\mu(r)<-2.
+\]
+Every positive measure on $[1/2,1]$ satisfies the opposite weak sign.
+Thus ten is the first degree at which a scalar support test can
+distinguish these particular traces. There is a consequence for
+building the relaxation: adjoining arbitrarily many scalar occupied
+moments, coupled to the old table only by its first four scalar
+moments, still permits the positive measure just constructed as their
+extension. The degree-ten test rejects the values from the actual
+enlarged projection when the added moments are fixed to those values.
+To change the feasible set projected onto the original variables
+one needs further constraints coupling those moments to the common
+operator data, or a different inequality on those data.
+
+\paragraph{Evidence and literature.}
+The exact model compared here is the linked October specification.
+The \href{../finite-tests/2026-10-20-shifted-trace-certificate.tex}
+{original finite assembly} supplies its operator dictionary and
+the exact reduction to 96 coordinates. The consolidated
+\href{../finite-tests/2026-10-20-polya-099-program.tex}{geometric program}
+mentions an earlier feasible point above a shifted-trace target.
+The construction here explicitly covers the sixteen-column strengthening,
+both host sizes and the scalar moment obstruction. It uses the operator
+inputs as stated in the model. The external source for the unshifted
+area trace is R.~Speciel, \emph{Planar Dirichlet eigenvalue bounds from
+a trace identity}, \href{https://arxiv.org/abs/2610.05636}{arXiv:2610.05636}.
+The new calculations only use the separated square spectrum,
+finite-dimensional compression and positive trace forms.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Proved obstruction to the specified optimization. The universal $99\%$ inequality remains open.
+\par\textbf{Limit.} Additional
+resolvent Gram columns with physical entries preserve the table. New
+unmixed scalar occupied variables alone can select the alternative measure.
+\par\textbf{Files.} This run and its adjacent directory with
+\href{2026-11-24-spectral-cutoff-in-the-moment-test/verify_cutoff.py}{checker}
+and \href{2026-11-24-spectral-cutoff-in-the-moment-test/receipt.txt}{receipt}.
+\par\textbf{Computation.} Every acceptance test uses
+rational outward bounds. No floating-point optimum or actual domain
+counterexample is claimed.
+\par\textbf{Checks.} Rerun
+\texttt{python3 -B verify\_cutoff.py} inside the data folder. It checks
+the rank, diagonal and determinant bounds, compression and separating filter.
+An independent audit checked both weights, both charges, the neutral kernel,
+the optional Grams, the scalar compression and the arithmetic replay.
+The underlying shifted trace identities are inputs from the stated model.\par\endgroup
+
+\par\clearpage\endgroup
+\end{document}

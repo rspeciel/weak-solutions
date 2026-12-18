@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parskip}{1.5pt}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\width}{\operatorname{width}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{Bourgain's strip problem\\beyond three points}
+\author{}
+\date{Research notes \enspace$\cdot$\enspace 11 December 2026}
+\hypersetup{pdftitle={Bourgain's strip problem beyond three points}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare the quantifiers in the strip occupancy and minimum width
+problems, derive an exact second-moment formula for limits of random
+projections under a reciprocal-distance hypothesis, and identify the
+extra geometric information required at multiplicity three. Two
+stationary line processes with identical first and second moments and
+different triple collisions exhibit the obstruction explicitly.
+The general bounded occupancy question remains unresolved here.
+\end{abstract}
+
+\section{The two questions}
+
+For $P\subset[0,1]^2$, $\#P=N$, put
+\[
+ K_w(P)=\sup_{\theta\in S^1,\ b\in\R}
+       \#\{p\in P:|\theta\cdot p-b|\le w/2\},\qquad
+ B(N)=\min_{\#P=N}K_{1/N}(P).
+\]
+For $3\le k\le N$, let $\Phi_k(P)$ denote the least full width of
+a strip containing $k$ points of $P$, and write
+$\Phi_k(N)=\sup_{\#P=N}\Phi_k(P)$. The minimum defining $\Phi_k(P)$
+is attained, by compactness of the direction circle and finiteness of
+the family of $k$-subsets.
+
+Bourgain asked whether $\sup_N B(N)<\infty$
+\cite[p.~957]{Varju}, \cite[\S7, Question~3]{CPZ}.
+The distinction between a bound for all $N$ and a subsequential bound
+matters for the application to eigenfunctions. The following equivalence
+is recorded in \cite[\S6.2]{BG}.
+\begin{proposition}\label{prop:quant}
+\[
+ B(N)\longrightarrow\infty
+ \quad\Longleftrightarrow\quad
+ \Phi_k(N)=o(N^{-1})\quad\text{for every fixed }k\ge3 .
+\]
+\end{proposition}
+\begin{proof}
+If $B(N)\le K$ along an unbounded sequence with $K$ an integer, on that
+sequence $\Phi_{K+1}(N)>1/N$ once $N>K$. Conversely, if
+$\Phi_k(N)>a/N$ along a sequence, choose $P$ with $\Phi_k(P)>a/N$.
+Cover each strip of width $1/N$ by $\lceil1/a\rceil$ strips of width
+at most $a/N$. This gives $B(N)\le(k-1)\lceil1/a\rceil$ along the
+same sequence.
+\end{proof}
+
+The Motzkin--Schmidt question concerns $k=3$ only. The estimates
+$\limsup N\Phi_3(N)\le 3/4$ and $\limsup N\Phi_4(N)\le 5/3$
+are due to Bhowmick and Gottwald \cite[Theorem~1.2]{BG}. Even if the
+proposed \href{run:motzkin-schmidt.tex}{three-point argument} is correct,
+the first remaining case for the right side of
+Proposition~\ref{prop:quant} is $N\Phi_4(N)\to0$.
+One would need all fixed $k$ to exclude every bounded subsequence.
+Conversely, a single fixed $k$ with $\limsup N\Phi_k(N)>0$ would
+suffice for the \href{run:spherical-harmonics.tex}{Gaussian beam
+construction} along a sequence of degrees on the sphere.
+
+\paragraph{Scale of the elementary upper bound.}
+For completeness, $B(N)\lesssim\log N/\log\log N$ for large $N$.
+A mesh of size $1/N$ in the direction angle and the offset, the latter
+restricted to $[-3,3]$, gives $O(N^2)$ strips of width $C/N$ such that
+every relevant strip of width $1/N$ is covered inside the square by
+one of them. For $N$ independent uniform points each enlarged strip
+has area in the square at most $C'/N$, by integrating chord lengths.
+The probability that any contains at least $m$ points is at most
+$C''N^2\binom Nm(C'/N)^m\le C''N^2(e C'/m)^m$.
+Taking $m=\lceil4\log N/\log\log N\rceil$ proves the bound. For
+related occupancy problems see \cite{DZ} and \cite[\S6.2]{BG}.
+
+\section{What a bounded occupancy sequence would imply}
+
+Suppose $K_{c/N}(P_N)\le K$ along a sequence tending to infinity,
+where $c>0$ and $K\ge2$ are fixed. Put $\delta=c/N$. For any fixed
+$p\in P_N$, at most $K-1$ of the arcs
+$\{\theta:|\theta\cdot(p-q)|<\delta/2\}$ overlap at a given
+$\theta$. Integrating yields
+\begin{equation}\label{eq:trunc}
+ \sup_{p\in P_N}\sum_{q\ne p}\min\{1,\delta/|p-q|\}
+       \lesssim K.
+\end{equation}
+For $K>2$ close pairs may occur even at distances much smaller than
+$\delta$. The truncation is essential to this deduction.
+
+We consider separately the condition of uniform integrability
+of the reciprocal distances
+\begin{equation}\label{eq:UI}
+ \lim_{\rho\downarrow0}\limsup_{N\to\infty}
+   \frac1{N^2}
+    \sum_{\substack{p,q\in P_N\\0<|p-q|<\rho}}\frac1{|p-q|}=0 .
+\end{equation}
+For example, separation by $aN^{-1/2}$ with $a>0$ suffices. Indeed,
+in an annulus $r/2\le|p-q|<r$ with $r\ge aN^{-1/2}$, packing gives
+$O_a(Nr^2)$ possible $q$ for each $p$. The contribution to the normalized
+sum is $O_a(r)$, summable downwards on dyadic annuli.
+
+\subsection{The limiting law without velocity rescaling}
+
+Pass to a subsequence on which the empirical probability measures
+$\mu_N=N^{-1}\sum_{p\in P_N}\delta_p$ tend weakly to $\mu$. For
+$\theta$ uniform on $S^1$ and $b$ independently uniform on $[-3,3]$
+consider
+\begin{equation}\label{eq:xi}
+ \Xi_N=\{(X_p,Y_p):p\in P_N\},\qquad
+ X_p=p\cdot\theta^\perp,\quad Y_p=(p\cdot\theta-b)/\delta ,
+\end{equation}
+where $\theta^\perp$ is the positive quarter-turn. A line of parameters
+$(x,y)$ has position $y+tx$ at time $t$. Say a line configuration has
+\emph{depth at most $K$} when every open unit interval at every time
+contains at most $K$ positions, counted with multiplicity.
+Let $\Xi$ be any subsequential limit in law of the counting measures
+in \eqref{eq:xi}, using the vague topology. Such limits exist by the deterministic count bound in each
+offset window and $|X_p|\le\sqrt2$.
+
+\begin{proposition}\label{prop:process}
+The process $\Xi$ is invariant under the transformations
+$(x,y)\mapsto(x,y+s+tx)$, has depth at most $K$, and has intensity
+$c/6$ per unit offset. If \eqref{eq:UI} holds, $\Xi$ has almost surely
+no two lines of equal velocity. More precisely, for a nonnegative
+continuous compactly supported test $F$ on $(\R^2)^2$,
+\begin{align}
+ &\E\sum_{i\ne j}F(x_i,y_i,x_j,y_j)\notag\\
+ &\quad=\frac{c^2}{12\pi}\iint_{p\ne q}
+   \frac{\mu(\mathrm dp)\mu(\mathrm dq)}{|p-q|}
+   \sum_{\substack{\theta\in S^1\\\theta\cdot(p-q)=0}}
+       \int_{\R^2} F(p\cdot\theta^\perp,u,q\cdot\theta^\perp,v)
+                    \dd u\dd v .
+ \label{eq:exact}
+\end{align}
+\end{proposition}
+\begin{proof}
+Translation is a change of $b$ by a multiple of $\delta$. For shear
+replace $\theta$ by its rotation through $\gamma=\arctan(t\delta)$
+and $b$ by $b\cos\gamma$. On bounded observation windows the new
+offset is $\cos\gamma(Y_p+tX_p)$, the velocity changes by $O_t(\delta)$,
+and the Jacobian tends to one. The endpoints of the $b$ interval
+are outside the projected support for large $N$. This proves
+invariance in the limit. The depth condition follows from the finite
+strip condition since $|\theta+t\delta\theta^\perp|\ge1$ and any
+strict violation persists in a finite window. Integration in $b$
+gives the intensity.
+
+For a fixed ordered pair $p\ne q$ change variables from the angular
+parameter and $b$ to $u=Y_p$, $v=Y_q$. The absolute Jacobian is
+$|(p-q)\cdot\theta^\perp|/\delta^2$. With $|p-q|$ bounded below,
+for bounded $u,v$ there are two inverse branches tending to the two
+normals in \eqref{eq:exact}, and the inverse Jacobian divided by
+$\delta^2$ tends uniformly to $1/|p-q|$. Introduce a continuous cutoff
+away from $p=q$. Uniform continuity of the test, weak convergence of
+$\mu_N\otimes\mu_N$, and $N^2\delta^2=c^2$ give the asserted formula
+with this cutoff on the pair contributions.
+
+The contribution from a pair at distance $r$ is bounded by
+$C_F\delta\min(1,\delta/r)\le C_F\delta^2/r$ by direct angular
+integration. Thus \eqref{eq:UI} permits removal of the cutoff uniformly.
+For the limiting measure, integration of the bounded continuous kernels
+$\min(A,1/|p-q|)$, assigned value $A$ on the diagonal, shows that
+$\mu$ has finite reciprocal energy, by \eqref{eq:UI} and the vanishing
+diagonal term $A/N$ for each fixed $A$. It is therefore atomless.
+The limiting factorial count on the left follows by the local count
+bound and continuity of the second tensor power minus the diagonal
+term. Finally on both branches in \eqref{eq:exact} the velocity gap is
+$|p-q|>0$. The factorial measure assigns no mass to equal velocities,
+as required.
+\end{proof}
+
+Consequently, under \eqref{eq:UI}, it would suffice to rule out
+nonempty stationary processes of depth at most $K$ with no parallel
+lines. At $K=2$ this is the stationary assertion in Section~6 of
+the \href{run:motzkin-schmidt.tex}{Motzkin--Schmidt draft}. This route in the regular case avoids the
+integration over small velocity scales. Without \eqref{eq:UI}, it is
+the removal of the cutoff in \eqref{eq:exact} that fails in this
+argument.
+
+\section{Why the argument changes at depth three}
+
+\subsection{The location of a saturated configuration}
+
+The following elementary comparison applies when one has a hierarchy of
+velocity scales. Suppose the indices have nested clusters, with a
+smallest joining cluster for each pair. Each cluster has real velocities
+such that its children are the level sets of velocity and every strict
+subcluster lies in one child. Require two indices to have different
+velocities in their smallest joining cluster. Assume the lines of each cluster satisfy
+the depth-$K$ bound with the same initial offsets $Y_i$.
+For a set of $K$ distinct indices, its smallest containing cluster
+exists by taking the largest of the finitely many pairwise joining
+clusters relative to one index.
+
+\begin{lemma}\label{lem:saturated}
+If $K$ initial offsets fit in an open unit interval, their smallest
+containing cluster is the entire index set.
+\end{lemma}
+\begin{proof}
+If there is an outside index, join it to one of these $K$ indices.
+The resulting cluster contains their smallest containing cluster
+strictly. Thus the $K$ velocities agree at the larger scale and differ
+from the outside velocity. Move the outside line to intersect any of
+them. The $K$ offsets relative to one another have not changed, so the
+same translated interval contains $K+1$ positions.
+\end{proof}
+
+For $K=3$ the conclusion for two indices already fails in a simple
+three-line model. Use offsets $0,e,3$ with $0<e<1/4$, top velocities
+$0,0,1$ and velocities $0,1$ in the two-index child. These data arise
+as the two scales of velocities $(0,\eta,1)$ as $\eta\downarrow0$.
+Both limiting configurations have depth at most three. The close pair
+lies in a proper cluster. The example illustrates the local inference
+only and does not provide a sequence of planar point sets.
+
+In particular, an argument weighting a close pair by the reciprocal
+density of its joining cluster has no immediate bound in terms of the
+density of the entire configuration. One must also take care with
+successive shears. A shear that aligns lines at a velocity gap $d_1$
+can displace a third line at a much larger gap $d_2$ by order $d_2/d_1$.
+A repeated application of Lemma~\ref{lem:saturated} to a pair plus a
+sequence of outside lines is therefore unjustified.
+
+\subsection{The missing transverse exclusion}
+
+Two lines with initial offsets in $[-1/8,1/8]$ and velocity gap at
+most $1/T$ remain within $1/2$ of each other for $|t|\le T/8$.
+At depth two no third line may cross either during this interval.
+In particular a family separated from the two velocities by $d>0$
+has a void in its initial offsets of radius $dT/16$ for $T$ large.
+At depth three a single transverse crossing is allowed. The actual
+restriction, for instance, is that at each such time at most one
+additional line can lie within $1/8$ of the first line. Otherwise
+four positions lie in an interval of length less than one. A variance
+bound for the number of individual transverse lines does not by itself
+control the probability of this simultaneous exclusion over a long
+time interval.
+
+\section{The third offset is a genuine invariant}
+
+For fixed distinct velocities $x_1,x_2$, the transformations
+$y_i\mapsto y_i+s+t x_i$ act transitively on $(y_1,y_2)$. Thus a
+stationary locally finite two-line intensity away from parallel pairs
+has Lebesgue measure in the two offset variables, by uniqueness of
+Haar measure. For three velocities, with $x_1\ne x_2$, put
+\[
+ z=\frac{x_3-x_1}{x_2-x_1},\qquad
+ h=y_3-y_1-z(y_2-y_1).
+\]
+The quantity $h$ is the displacement of the third line relative to
+the crossing of the first two. It is unchanged by both translations
+and shears. For fixed velocities the orbits are exactly its level
+sets. A disintegration of the triple intensity can consequently
+have an arbitrary transverse measure in $h$ as far as invariance
+alone is concerned. Realizability by a common process imposes
+additional conditions.
+
+\begin{proposition}\label{prop:lattices}
+There are plane-ergodic stationary line processes with identical first
+and second factorial moment measures such that one has depth at most
+two and the other has depth three with exact triple crossings.
+\end{proposition}
+\begin{proof}
+Fix $L>4$ and take $U,V$ independent uniform on $\R/L\mathbb Z$.
+For a fixed phase $\alpha\in\R/L\mathbb Z$, give the three velocity
+families $0,1,2$ the respective initial offset sets
+\[
+ U+L\mathbb Z,\qquad V+L\mathbb Z,\qquad
+ 2V-U+\alpha+L\mathbb Z .
+\]
+Translation by $s$ and shear by $t$ act on $(U,V)$ by
+$(U+s,V+s+t)$, preserving Haar measure and acting transitively on the
+torus. The process is therefore stationary and ergodic.
+
+Each phase is uniform. Any two phases are independent uniform, because
+the corresponding integer linear map on the two-torus has nonzero
+determinant and is onto, hence preserves normalized Haar measure under
+pushforward. This includes the determinant-two map giving the first
+and third phases. The law of each single family and the joint law of
+any two are independent of $\alpha$. This proves the assertion about
+both moment measures, including the contributions within one family.
+
+At every time, positions $r_0,r_1,r_2$ selected one per velocity satisfy
+\[
+ r_2-2r_1+r_0\equiv\alpha\pmod L.
+\]
+For $\alpha=L/2$ they cannot lie in an interval of length one, since
+the left side would have absolute value less than two. A single
+family contributes at most one position to such an interval.
+For $\alpha=0$, choose $t$ with $V+t\equiv U\pmod L$. All three
+families then coincide as offset sets, so depth three is attained.
+\end{proof}
+
+The example has parallel lines within each family. It demonstrates
+exactly what second moments fail to determine in the class allowing
+parallel families. It leaves open the more restrictive problem in
+Proposition~\ref{prop:process}.
+
+\begin{question}
+Can a nonempty plane-stationary probability on line configurations
+have bounded velocities, no parallel lines and depth at most three?
+\end{question}
+
+A negative answer would yield $N\Phi_4(P_N)\to0$ for every sequence
+satisfying \eqref{eq:UI}, by applying Proposition~\ref{prop:process}
+on a contradictory subsequence. The unrestricted problem would still
+require control of the smaller velocity scales. A positive answer would
+require a further argument to realize such a process by planar sets.
+Neither implication gives a converse to the spectral construction
+by signed sums of Gaussian beams.
+
+\begin{thebibliography}{9}
+\bibitem{BG}
+K.~Bhowmick and K.~K.~Gottwald,
+\emph{On the Motzkin--Schmidt strip problem},
+\arx{2612.09811v1} (2026), Theorem~1.2 and \S6.2.
+\bibitem{CPZ}
+A.~Cohen, C.~Pohoata and D.~Zakharov,
+\emph{A new upper bound for the Heilbronn triangle problem},
+\arx{2305.18253}, \S7.
+\bibitem{DZ}
+C.~Demeter and R.~Zhang, \emph{On the $N$-set occupancy problem},
+\arx{2403.10678v2} (2024), Question~1.2.
+\bibitem{Varju}
+P.~Varj\'u, contribution to
+\href{https://www.ams.org/notices/202106/rnoti-p942.pdf}{\emph{Remembering
+Jean Bourgain (1954--2018)}},
+Notices Amer. Math. Soc. \textbf{68} (2021), no.~6, p.~957.
+\end{thebibliography}
+\end{document}
+

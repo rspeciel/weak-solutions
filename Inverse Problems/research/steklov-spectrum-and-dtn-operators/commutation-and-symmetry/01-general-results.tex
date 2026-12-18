@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\Xc}{\mathbb X}
+\newcommand{\DN}{\Lambda}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\contr}{\mathbin{\lrcorner}}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{exa}[thm]{Example}
+
+\title{Dimension-Independent Consequences of DNC}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Let $(N^n,g)$ be a smooth, compact, connected Riemannian manifold with
+nonempty boundary, in any dimension $n\geq2$.  Write
+\[
+    \partial N=M_1\sqcup\cdots\sqcup M_b
+\]
+for its connected boundary components.  We use the positive Laplacians
+\[
+    \Delta_N=-\operatorname{div}_g\nabla,
+    \qquad
+    \Delta_{\partial N}
+    =\Delta_{M_1}\oplus\cdots\oplus\Delta_{M_b}.
+\]
+For $f\in C^\infty(\partial N)$, let $u$ be its harmonic extension and
+define the Dirichlet-to-Neumann map using the outward unit normal $\nu$:
+\[
+    \Delta_Nu=0,\qquad
+    u|_{\partial N}=f,\qquad
+    \DN_Nf=\left.\partial_\nu u\right|_{\partial N}.
+\]
+The DNC condition is
+\[
+    [\Delta_{\partial N},\DN_N]=0
+    \qquad\text{on }C^\infty(\partial N).
+\]
+For a closed Riemannian manifold $M_i$ and $\lambda\in\mathbb R$, put
+\[
+    E_\lambda(M_i)
+    =\ker(\Delta_{M_i}-\lambda).
+\]
+This space is understood to be zero when $\lambda$ is not an eigenvalue.
+
+\begin{lem}[Boundary Cauchy uniqueness]\label{lem:boundary-ucp}
+Let $u\in C^\infty(N)$ satisfy $\Delta_Nu=0$.  If, on a nonempty relatively
+open subset $\Gamma\subset\partial N$,
+\[
+    u|_\Gamma=0,
+    \qquad
+    \partial_\nu u|_\Gamma=0,
+\]
+then $u\equiv0$ on $N$.
+\end{lem}
+
+\begin{proof}
+Choose a boundary collar meeting $\Gamma$ and extend the metric smoothly
+across the boundary in that collar.  Extend $u$ by zero to the exterior
+side.  The zero Dirichlet trace makes all tangential first derivatives
+vanish along $\Gamma$, while the zero normal derivative supplies the
+remaining first derivative.  Equivalently, integration by parts shows that
+the zero extension has no boundary delta term: it is a weak solution of the
+smooth extended Laplace equation across a smaller collar.
+
+Interior elliptic regularity makes the extension smooth there.  It vanishes
+on the exterior open half of the collar, so the interior
+unique-continuation principle for second-order elliptic operators with
+smooth coefficients \cite{Aronszajn} implies that it vanishes throughout
+the connected collar.  Thus $u$ vanishes on a nonempty interior open subset
+of $N$.  A second application of interior unique continuation, now in the
+connected manifold $N^\circ$, gives $u\equiv0$.
+\end{proof}
+
+\begin{thm}[Pairwise isospectral boundary components]
+\label{thm:boundary-isospectral}
+If $N$ is DNC, then $M_1,\ldots,M_b$ are pairwise Laplace-isospectral,
+including multiplicities.
+\end{thm}
+
+\begin{proof}
+Fix distinct indices $i,j$ and a real number $\lambda$.  Given
+$\phi\in E_\lambda(M_i)$, regard $\phi$ as boundary data supported on
+$M_i$ and define the off-diagonal block
+\[
+\begin{split}
+ T_{ji}^{\lambda}:E_\lambda(M_i)&\longrightarrow C^\infty(M_j),\\
+ \phi&\longmapsto
+ \left.\DN_N(0,\ldots,\phi,\ldots,0)\right|_{M_j}.
+\end{split}
+\]
+Let $f=(0,\ldots,\phi,\ldots,0)$.  Since
+$\Delta_{\partial N}f=\lambda f$, the DNC identity gives
+\[
+    \Delta_{\partial N}(\DN_N f)
+    =\DN_N(\Delta_{\partial N}f)
+    =\lambda\DN_N f.
+\]
+Restricting to $M_j$ shows
+\[
+    T_{ji}^{\lambda}\phi\in E_\lambda(M_j).
+\]
+
+The map $T_{ji}^{\lambda}$ is injective.  Indeed, suppose
+$T_{ji}^{\lambda}\phi=0$, and let $u$ be the harmonic extension of $f$.
+On the entire boundary component $M_j$,
+\[
+    u|_{M_j}=0
+    \qquad\text{and}\qquad
+    \partial_\nu u|_{M_j}=T_{ji}^{\lambda}\phi=0.
+\]
+Lemma~\ref{lem:boundary-ucp} gives $u\equiv0$ on $N$, and hence its boundary
+trace $\phi$ on $M_i$ is zero.  Therefore
+\[
+    \dim E_\lambda(M_i)\leq\dim E_\lambda(M_j).
+\]
+Interchanging $i$ and $j$ gives the reverse inequality.  Hence
+\[
+    \dim E_\lambda(M_i)=\dim E_\lambda(M_j)
+    \qquad\text{for every }\lambda\in\mathbb R.
+\]
+This equality simultaneously shows that the same numbers occur as
+eigenvalues and that their multiplicities agree.
+\end{proof}
+
+\begin{prop}[Descent under finite covers]\label{prop:cover-descent}
+Let
+\[
+    \pi:(\widetilde N,\widetilde g)\longrightarrow(N,g)
+\]
+be a finite Riemannian covering of smooth, compact, connected manifolds
+with boundary.  If $\widetilde N$ is DNC, then $N$ is DNC.
+\end{prop}
+
+\begin{proof}
+A Riemannian covering maps boundary to boundary and carries the outward
+unit normal upstairs to the outward unit normal downstairs.  Local
+isometries intertwine the boundary Laplacians:
+\[
+    \pi^*\Delta_{\partial N}
+    =\Delta_{\partial\widetilde N}\pi^*.
+\]
+They also intertwine the Dirichlet-to-Neumann maps:
+\[
+    \pi^*\DN_N=\DN_{\widetilde N}\pi^*.
+\]
+Indeed, if $u$ is the harmonic extension of $f$ on $N$, then $u\circ\pi$
+is harmonic with boundary value $\pi^*f$ on $\widetilde N$.  Uniqueness of
+the Dirichlet problem makes it the harmonic extension upstairs, and
+preservation of the outward unit normal gives the second identity.
+
+Combining the two intertwining identities,
+\[
+\begin{split}
+ \pi^*[\Delta_{\partial N},\DN_N]
+ &=[\Delta_{\partial\widetilde N},\DN_{\widetilde N}]\pi^*.
+\end{split}
+\]
+If $\widetilde N$ is DNC, the right-hand side vanishes.  The covering is
+surjective, so pullback of functions is injective; hence the commutator
+downstairs vanishes.
+\end{proof}
+\bibliographystyle{plain}
+\bibliography{bib}
+
+\end{document}

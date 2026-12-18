@@ -1,0 +1,1525 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15, 2026-12-17
+% Merged from: 2026-11-28-dyadic-localization-equivalence.tex, 2026-11-28-mean-loss-square-cuts.tex, 2026-11-28-quadratic-mesh-refinement-obstruction.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{partAtheorem}{Theorem}
+\newtheorem{partAlemma}[partAtheorem]{Lemma}
+\newtheorem{partAproposition}[partAtheorem]{Proposition}
+\theoremstyle{plain}
+\newtheorem{partBconjecture}{Conjecture}
+\newtheorem{partBproposition}{Proposition}
+\theoremstyle{plain}
+\newtheorem{partCtheorem}{Theorem}
+\newtheorem{partClemma}[partCtheorem]{Lemma}
+\newtheorem{partCproposition}[partCtheorem]{Proposition}
+\begin{document}
+\section*{Localization and mesh errors}
+Vanishing relative same-energy localization loss is already equivalent to the sharp conjecture. The mean-cut estimates and failure of quadratic mesh gains concern separate relaxations.
+
+\textbf{Reading guide.} Each part uses its own notation and numbering. Checks refer to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{Dyadic localization of positive excess is equivalent to the planar P\'olya conjecture}
+\item \hyperlink{part-2}{Mean spectral loss across translated square cuts}
+\item \hyperlink{part-3}{Failure of quadratic refinement for the optimal conforming counting score}
+\end{enumerate}
+
+% ==== Part 1: 2026-11-28-dyadic-localization-equivalence.tex ====
+% Integrated return: dyadic-localization-polya-equivalence.tex
+% Original SHA-256: 246158930b3d071663dda4cfbe77e97c62c6012c7e33e49e078e6409cb9d0cbf
+% Source: Three conjectures for a feasible planar 99 percent Polya calculation, 28 November 2026, Conjecture 2.
+% Assignment SHA-256: 9f440d61f38ce1439b2f3ffbb28f3831a8cd0ecbaf7409a0f1acdf0c489b6e75
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathcal N}
+\hypertarget{part-1}{}
+\section*{1\quad Dyadic localization of positive excess is equivalent to the planar P\'olya conjecture}
+{\small\textit{2026-11-28}}\par
+
+\begin{abstract}
+The dyadic localization conjecture proposed in \emph{Three conjectures
+for a feasible planar $99\%$ P\'olya calculation} is equivalent to the
+full planar Dirichlet P\'olya conjecture. In fact, the equivalence holds
+with any relative localization error tending to zero, along any
+unbounded sequence of periods. The obstruction is that a counterexample
+of minimal spectral index loses its positive excess under every genuine
+subdivision. By arranging staggered copies, one can force every
+translated grid to cut such a counterexample while preventing
+reconnection across the periodized child seams. Thin corridors make
+this construction possible at arbitrarily large periods with uniformly
+bounded material area.
+\end{abstract}
+
+\paragraph{Source and scope.}
+This argument addresses Conjecture~2 of \emph{Three conjectures for
+a feasible planar $99\%$ P\'olya calculation}. The equivalence below
+includes the form domains, seam conditions and spectral endpoint,
+as well as the extension to a modified area coefficient.
+Neither direction assumes the four-wave estimate or a mesh calculation.
+
+\section{Statement}
+
+For a nonempty bounded open set $D\subset\R^2$, let $N_D(E)$ count the
+eigenvalues through $E$ of the Friedrichs Dirichlet Laplacian on
+$H^1_0(D)$, with multiplicity. The planar Dirichlet P\'olya conjecture is
+\begin{equation}\label{p1-eq:polya}
+ 4\pi N_D(E)\le |D|E\qquad(E>0),
+\end{equation}
+or, equivalently, $|D|\lambda_k(D)\ge 4\pi k$ for every $k\ge1$.
+Dilation reduces \eqref{p1-eq:polya} to energy one.
+
+Write $\T_L^2=\R^2/L\Z^2$. For open $U\subseteq\T_L^2$ and twist
+$\theta\in[0,2\pi)^2$, impose the conditions
+$u(x+Le_j)=e^{i\theta_j}u(x)$ and impose Dirichlet conditions on the
+obstacle $\T_L^2\setminus U$ by closing smooth twisted sections
+supported in $U$ in the free form norm. Let $N_{U,\theta}(1)$ denote
+the resulting count through one, and put
+\[
+ \N_L(U)=\E_\theta N_{U,\theta}(1),\qquad
+ b_L(U)=\bigl[4\pi\N_L(U)-|U|\bigr]_+,
+\]
+where the expectation is with respect to normalized Haar measure.
+The empty count is zero. The compact embedding of the ambient form
+domain on the torus gives discrete spectrum on the hard subspace.
+In a periodic gauge its form domain is independent of $\theta$, and
+the form is $\int |(\nabla+i\theta/L)u|^2$. Min--max gives continuous
+fiber eigenvalues, hence measurable inclusive counts. A closed
+obstacle of zero area, for instance a slit, can affect the form domain.
+
+We use the following subdivision convention. For a translated square
+grid of spacing $L$ on $\T_{2L}^2$, let $Q_i$ be its four open child
+squares, represented by squares in $\R^2$. If $K$ is the closed
+$2L$-periodic lift of the parent obstacle, repeat
+$K\cap\overline Q_i$ with period $L$ in both directions, and let $U_i$
+be its open complement on $\T_L^2$. A point on a child seam can belong
+to the material only if both corresponding opposite faces belong to
+the parent material. The child areas sum to $|U|$.
+
+The second conjecture in the above-mentioned note asserts that for
+$L=4,8,16,\ldots$, every open $U\subseteq\T_{2L}^2$ admits a translated
+subdivision such that
+\begin{equation}\label{p1-eq:original}
+ b_{2L}(U)\le \sum_{i=1}^4 b_L(U_i)+\frac{|U|}{12L^2}.
+\end{equation}
+The following theorem shows that this is not a weaker intermediate
+problem than the sharp P\'olya inequality.
+
+\begin{partAtheorem}\label{p1-thm:main}
+Let $\mathcal L\subset(0,\infty)$ be unbounded, and let
+$\varepsilon_L\ge0$ for $L\in\mathcal L$, with
+$\varepsilon_L\to0$ as $L\to\infty$ in $\mathcal L$.
+The following statements are equivalent:
+\begin{enumerate}
+ \item The planar Dirichlet P\'olya conjecture holds for every bounded
+ open set.
+ \item For every $L>0$ and every open $U\subseteq\T_L^2$,
+ \[
+  4\pi\N_L(U)\le |U|.
+ \]
+ \item For every $L\in\mathcal L$ and every open
+ $U\subseteq\T_{2L}^2$, there exists a translated subdivision such that
+ \begin{equation}\label{p1-eq:localization}
+  b_{2L}(U)\le\sum_{i=1}^4 b_L(U_i)+\varepsilon_L|U|.
+ \end{equation}
+\end{enumerate}
+In particular, \eqref{p1-eq:original} is equivalent to the full planar
+Dirichlet P\'olya conjecture.
+\end{partAtheorem}
+
+\section{Minimal counterexamples and their fragments}
+
+\begin{partAlemma}\label{p1-lem:minimal}
+Suppose that the planar Dirichlet P\'olya conjecture fails, and let $k$
+be the smallest index at which it fails. There exists a connected
+bounded open set $D$ with
+\[
+ \lambda_k(D)=1,\qquad |D|<4\pi k.
+\]
+Moreover, for any such $D$ and any open $V\subset D$ for which
+$D\setminus V$ contains a nonempty open set,
+\begin{equation}\label{p1-eq:fragment}
+ N_V(1)<k,\qquad 4\pi N_V(1)\le |V|.
+\end{equation}
+\end{partAlemma}
+
+\begin{proof}
+For existence, take a counterexample at index $k$ and dilate it so
+that its $k$th eigenvalue is one. By the direct sum decomposition over
+connected components, the first $k$ eigenvalues can be distributed
+among finitely many components $D_j$, with $k_j\ge1$ assigned to $D_j$,
+$\sum_j k_j=k$, and $\lambda_{k_j}(D_j)\le1$. If all these components
+had area at least $4\pi k_j$, the original set would have area at
+least $4\pi k$. Thus some component has
+$|D_j|\lambda_{k_j}(D_j)<4\pi k_j$. Minimality forces $k_j=k$.
+Dilating this component gives the desired connected counterexample.
+
+Suppose now that $N_V(1)\ge k$. By extension by zero there is a
+$k$-dimensional subspace $F\subset H^1_0(D)$ such that every $u\in F$
+vanishes almost everywhere on $D\setminus V$ and satisfies
+\[
+ \int_D|\nabla u|^2\le\int_D|u|^2.
+\]
+Since $\lambda_k(D)=1$, the spectral subspace of $D$ strictly below
+one has dimension less than $k$. Choose a nonzero $u\in F$ orthogonal
+to this subspace. The spectral theorem gives the reverse inequality,
+with equality only on the eigenspace of eigenvalue one. Thus $u$ is
+an eigenfunction on $D$ vanishing on a nonempty open subset.
+For example, $e^t u(x)$ is weakly harmonic on $D\times\R$.
+Interior harmonic regularity and analyticity propagate its vanishing
+from that open subset throughout the connected cylinder. This yields
+a contradiction without a boundary hypothesis.
+Hence $N_V(1)<k$.
+
+If $N_V(1)=0$, the second assertion is immediate. Otherwise, setting
+$j=N_V(1)$, minimality of $k$ gives
+$4\pi j\le |V|\lambda_j(V)\le |V|$. This proves
+\eqref{p1-eq:fragment}.
+\end{proof}
+
+The argument does not assert strict domain monotonicity under removal
+of a slit, which can fail. Rather, it applies separately to the open
+fragments on either side of a cut. The inclusive counting convention
+at energy one is essential.
+
+\section{A configuration forcing loss at every subdivision}
+
+\begin{partAlemma}\label{p1-lem:configuration}
+Suppose that $D$ is a connected counterexample at the minimal index
+$k$, normalized by $\lambda_k(D)=1$. Let $w$ and $H$ be the lengths of
+its horizontal and vertical projections, and set
+\[
+ A=|D|,\qquad n=N_D(1),\qquad e=4\pi n-A>0.
+\]
+Let $L>0$ and let $M$ be a positive even integer such that
+\begin{equation}\label{p1-eq:spacing}
+ \frac w2<h:=\frac LM<w,\qquad 2H+1<L.
+\end{equation}
+Then there exists an open $U\subseteq\T_{2L}^2$ of area $MA$ such that
+for every translated subdivision,
+\begin{equation}\label{p1-eq:loss}
+ b_{2L}(U)-\sum_{i=1}^4 b_L(U_i)\ge e.
+\end{equation}
+\end{partAlemma}
+
+\begin{proof}
+Translate $D$ so that its coordinate projections are $(0,w)$ and
+$(0,H)$. They are intervals by connectedness. For $0\le j<M$, put
+\[
+ D_j=D+\bigl(jh,(j\bmod 2)(H+1)\bigr).
+\]
+The copies lie in two staggered rows. Those in the same row are
+separated horizontally, since $2h>w$, and the rows are separated
+vertically. Each row has horizontal extent
+$(M-2)h+w=L-2h+w<L$, while the entire configuration has horizontal
+extent $(M-1)h+w=L-h+w<2L$ and vertical extent $2H+1<L$.
+Thus a common translation places the configuration strictly inside
+one parent square, with a positive empty collar. Let $U$ be its union
+on the parent torus. The copies are disjoint, and the hard Dirichlet
+problem on each copy is independent of the twist. Consequently,
+\begin{equation}\label{p1-eq:parent}
+ |U|=MA,\qquad \N_{2L}(U)=Mn,\qquad b_{2L}(U)=Me.
+\end{equation}
+
+The horizontal projections of the copies, reduced modulo $L$, cover
+$\R/L\Z$: their starting points are spaced by $h$ and their lengths
+are $w>h$. Therefore, every translated grid has a vertical line
+intersecting the interior of at least one copy. Call a copy cut if
+its interior meets any grid line. Every nonempty fragment of a cut
+copy omits a nonempty open subset of that copy. Indeed, a ball about
+an intersection with a grid line contains open sets on both sides,
+which lie in distinct child squares (or strips). The horizontal
+extent satisfies $w<2h=2L/M\le L$, and $H<L$. Thus a copy meets at
+most one vertical and one horizontal grid line. In a chosen lift of
+that copy, the open child squares it meets have distinct labels
+modulo $2L$ in each differing coordinate. For any given child, take
+the entire intersection with the copy, whether or not this
+intersection is connected. It is an open subset to which
+Lemma~\ref{p1-lem:minimal} applies.
+
+The periodization of the child obstacles cannot reconnect the
+fragments. In fact, on the parent torus we have
+\begin{equation}\label{p1-eq:antipodal}
+ U\cap(U+Le_1)=U\cap(U+Le_2)=\varnothing.
+\end{equation}
+For the horizontal translation, each row has extent strictly less
+than $L$, and the distinct rows have disjoint vertical projections.
+For the vertical translation, the entire configuration lies in a
+strip of height less than $L$. This proves \eqref{p1-eq:antipodal}.
+Since opposite faces of each child differ by $Le_1$ or $Le_2$,
+\eqref{p1-eq:antipodal} implies that every point of every child seam
+belongs to the periodized obstacle. This includes the corners:
+if a seam point survived, all face representatives in the closed
+square, in particular an opposite pair, would belong to the
+parent material. Thus every child has a hard Dirichlet condition along
+its whole seam. Its material lies in the image of the open square,
+on which the twist has a parallel trivialization. In that chart the
+smooth compactly supported test sections identify in both directions
+with compactly supported planar test functions on the material in the
+open square. Taking form closures gives its ordinary planar
+Dirichlet spectrum, independently of the twist. In particular this conclusion
+uses the closed-obstacle convention, not merely an area comparison.
+
+Every uncut copy contributes excess $e$, while each nonempty fragment
+of a cut copy has nonpositive excess by Lemma~\ref{p1-lem:minimal}.
+The counts and areas are additive over the pieces. Since
+$[\sum_\alpha x_\alpha]_+\le\sum_\alpha[x_\alpha]_+$, and at least
+one copy is cut, it follows that
+\[
+ \sum_{i=1}^4 b_L(U_i)\le (M-1)e.
+\]
+Together with \eqref{p1-eq:parent}, this is \eqref{p1-eq:loss}.
+\end{proof}
+
+\paragraph{Fixed counterexample.}
+Already Lemma~\ref{p1-lem:configuration} rules out any error
+$\varepsilon_L=o(L^{-1})$ under the assumption that P\'olya fails.
+Indeed, fix $D$ and choose an even integer $M$ strictly between
+$L/w$ and $2L/w$, which is possible for all large $L$. Then
+$|U|=MA<2LA/w$, and the allowed error in \eqref{p1-eq:localization}
+tends to zero, whereas the loss in \eqref{p1-eq:loss} is bounded below
+by $e>0$. For the error in \eqref{p1-eq:original}, specifically,
+\[
+ \frac{|U|}{12L^2}<\frac{A}{6wL}\longrightarrow0.
+\]
+This proves that the original dyadic conjecture implies P\'olya.
+The next section removes the rate assumption altogether.
+
+\section{Thin corridors and a uniformly bounded material area}
+
+Suppose again that P\'olya fails and fix $D$ as in
+Lemma~\ref{p1-lem:minimal}, with area $A$ and vertical projection
+$(0,H)$. Choose $\delta>0$ so that $A+\delta<4\pi k$.
+For each sufficiently large $L$, attach to $D$ an open horizontal
+rectangular corridor of length $L/4$ and area $\delta$, extending
+rightward from a point in the interior of $D$. Its width is
+$4\delta/L$, so it can be taken inside $\R\times(0,H)$, with
+nonempty open intersection with $D$. The resulting bounded connected
+open set $\widetilde D_L$ satisfies
+\[
+ D\subset\widetilde D_L\subset\R\times(0,H),\qquad
+ |\widetilde D_L|\le A+\delta,
+\]
+and its horizontal extent is $L/4+O(1)$ and at least $L/4$.
+
+Domain monotonicity and the transverse Poincar\'e inequality give
+\[
+ \frac{\pi^2}{H^2}\le\lambda_k(\widetilde D_L)\le1.
+\]
+The lower bound follows first for
+compactly supported smooth functions by the one-dimensional Dirichlet
+inequality in the strip, and then by form closure.
+Put $s_L=\sqrt{\lambda_k(\widetilde D_L)}\in[\pi/H,1]$ and
+$D_L=s_L\widetilde D_L$. Dilation multiplies eigenvalues by
+$s_L^{-2}$ and area by $s_L^2$. Thus
+\[
+ \lambda_k(D_L)=1,\qquad |D_L|\le A+\delta<4\pi k,
+\]
+so $D_L$ is again a counterexample at the same minimal index. Its
+positive excess has a uniform lower bound:
+\begin{equation}\label{p1-eq:uniformexcess}
+ 4\pi N_{D_L}(1)-|D_L|\ge 4\pi k-A-\delta=:e_*>0.
+\end{equation}
+The vertical extent of $D_L$ is at most $H$, and its horizontal
+extent $w_L$ satisfies, for all sufficiently large $L$,
+\[
+ \frac{\pi L}{4H}\le w_L\le\frac L3.
+\]
+Choose an even integer $M_L$ strictly between $L/w_L$ and $2L/w_L$.
+Here $w_L\le L/3$ follows for large $L$ from its unscaled upper
+bound $L/4+O(1)$ and $s_L\le1$. The interval for $M_L$ has length at
+least three, so it contains an even integer strictly inside, and
+$M_L<8H/\pi$. Lemma~\ref{p1-lem:configuration} applies to $D_L$ and
+produces a parent set $U_L$ such that
+\[
+ |U_L|\le\frac{8H}{\pi}(A+\delta),\qquad
+ b_{2L}(U_L)-\sum_{i=1}^4 b_L((U_L)_i)\ge e_*
+\]
+for every translated subdivision. The allowed error
+$\varepsilon_L|U_L|$ in \eqref{p1-eq:localization} tends to zero as
+$L\to\infty$ along $\mathcal L$, contradicting the last inequality.
+This proves $(3)\Rightarrow(1)$ in Theorem~\ref{p1-thm:main}.
+
+\section{From planar P\'olya to the periodic bound}
+
+Assume the planar Dirichlet P\'olya conjecture. Fix $L>0$ and open
+$U\subseteq\T_L^2$. We prove $4\pi\N_L(U)\le |U|$ by a supercell
+argument and an IMS localization with arbitrarily small energy slack.
+
+For an integer $m\ge1$, set $R=mL$, and let $U^{(m)}$ denote the
+$L$-periodic repetition of $U$ on $\T_R^2$. The exact supercell
+identities are
+\begin{equation}\label{p1-eq:supercell}
+ \N_R(U^{(m)})=m^2\N_L(U),\qquad |U^{(m)}|=m^2|U|.
+\end{equation}
+Indeed, at a fixed supercell twist $\theta$, the translations by
+$Le_1$ and $Le_2$ are commuting unitary operators preserving the
+hard Dirichlet form. Their simultaneous eigenspaces correspond to
+small-cell twists $(\theta+2\pi r)/m$, with
+$r\in\{0,\ldots,m-1\}^2$. Restriction to one small cell, with the
+appropriate normalization, identifies the forms on these eigenspaces
+with the corresponding small-cell forms. This is valid on the hard
+form domains: the translation projections preserve the smooth
+sections supported in the material and extend continuously in the
+form norm. Consequently,
+\[
+ N_{U^{(m)},\theta}(1)=
+ \sum_{r\in\{0,\ldots,m-1\}^2}
+ N_{U,(\theta+2\pi r)/m}(1).
+\]
+Averaging over $\theta$ and changing variables proves the first
+identity in \eqref{p1-eq:supercell}.
+
+Fix $\eta>0$. For all sufficiently large $R$, take a smooth real
+quadratic partition of unity on $\T_R^2$ with four functions
+$\chi_\alpha$, each compactly supported in an open rectangular
+coordinate chart $V_\alpha$ lifting injectively to $\R^2$, such that
+\begin{equation}\label{p1-eq:ims}
+ \sum_\alpha\chi_\alpha^2=1,\qquad
+ \sum_\alpha|\nabla\chi_\alpha|^2\le\eta,\qquad
+ \sum_\alpha|V_\alpha|=R^2+O_\eta(R).
+\end{equation}
+To construct it, choose on each coordinate circle a smooth real
+function $f$ equal to $\pi/2$ within distance $t$ of a seam and zero
+beyond distance $2t$, with $|f'|\le C/t$. For $R$ large relative to
+$t$, the functions $\cos f$ and $\sin f$ are compactly supported
+in proper open arcs whose lengths sum to $R+O(t)$. Their four
+products in the two coordinates give the required functions, with
+$\sum_\alpha|\nabla\chi_\alpha|^2\le 2C^2/t^2$. Choose $t$ sufficiently
+large in terms of $\eta$.
+
+Let $D_\alpha$ be the planar lift of $U^{(m)}\cap V_\alpha$.
+Since the charts cover the torus, the last property in \eqref{p1-eq:ims}
+implies
+\begin{equation}\label{p1-eq:areas}
+ \sum_\alpha|D_\alpha|\le m^2|U|+O_\eta(R).
+\end{equation}
+Indeed the overlap surplus on the material is bounded by that on the
+whole torus: $\int_{U^{(m)}}(\sum_\alpha\mathbf 1_{V_\alpha}-1)
+\le\sum_\alpha |V_\alpha|-R^2$.
+At a fixed twist $\theta$, multiplication by the $\chi_\alpha$,
+followed by local trivialization of the twist, is an isometric map
+from the spectral subspace through energy one into
+$\bigoplus_\alpha H^1_0(D_\alpha)$ equipped with its $L^2$ norm.
+Membership in these form domains follows by approximation by smooth
+twisted sections supported in $U^{(m)}$ and the compact containment
+of each cutoff in its chart. In particular no boundary regularity
+is required. The IMS identity, using the local flat trivializations,
+gives on this subspace
+\[
+ \sum_\alpha\int_{D_\alpha}|\nabla(\chi_\alpha u)|^2
+ =\int_{\T_R^2}|\nabla u|^2+
+ \int_{\T_R^2}\sum_\alpha|\nabla\chi_\alpha|^2|u|^2
+ \le(1+\eta)\|u\|^2.
+\]
+Min--max and the planar P\'olya conjecture, applied to the direct
+sum of the planar domains, therefore yield
+\[
+ 4\pi N_{U^{(m)},\theta}(1)
+ \le 4\pi\sum_\alpha N_{D_\alpha}(1+\eta)
+ \le(1+\eta)\bigl(m^2|U|+O_\eta(mL)\bigr).
+\]
+Average over $\theta$, use \eqref{p1-eq:supercell}, divide by $m^2$,
+and let $m\to\infty$. It follows that
+\[
+ 4\pi\N_L(U)\le(1+\eta)|U|.
+\]
+Letting $\eta\downarrow0$ proves the periodic bound, hence
+$(1)\Rightarrow(2)$. Under (2), $b_L$ vanishes identically for every
+$L$, so $(2)\Rightarrow(3)$ holds with zero error and for every
+subdivision. This completes the proof of Theorem~\ref{p1-thm:main}.
+
+\section{Implications for the localization strategy}
+
+The proof isolates a threshold obstruction. A counterexample at
+minimal index has positive excess at energy one, but every fragment
+omitting an open part of it has nonpositive excess at that same
+energy. A thin corridor can be made arbitrarily long at arbitrarily
+small area cost, while cutting it still produces genuine fragments.
+The staggered arrangement makes this loss unavoidable for every grid
+origin, and the child seams are entirely Dirichlet. Thus neither
+averaging the twists nor optimizing the grid origin circumvents the
+obstruction.
+
+In particular, replacing $1/(12L^2)$ in \eqref{p1-eq:original} by
+$C/L$, or by any coefficient tending to zero, does not yield a
+logically weaker conjecture. The first (four-wave) conjecture of
+the original note is unnecessary for deriving the sharp P\'olya
+inequality from the second. The original deduction of the $99\%$ bound from the two conjectures
+is valid. The return proves that the second conjecture alone already
+implies the sharp bound. Its truth still turns on planar P\'olya.
+The four-wave and mesh questions have their own mathematical status.
+
+\paragraph{Changing only the baseline.}
+Fix $q\ge1$ and put $b_L^{(q)}(U)=[4\pi\N_L(U)-q|U|]_+$.
+For this excess, the same vanishing-error localization at energy one
+along unbounded periods is equivalent to
+\[
+ 4\pi N_D(E)\le qE|D|\qquad\text{for every bounded open $D$ and all $E>0$.}
+\]
+Indeed one may divide all inequalities by $q$ and replace $4\pi$
+throughout the proof of Theorem~\ref{p1-thm:main} by $4\pi/q$,
+and $\varepsilon_L$ by $\varepsilon_L/q$. In particular the
+minimality argument applies to the least violating index for this
+new coefficient. Taking $q=100/99$ merely restates the desired
+one-percent estimate as an unbounded-period localization problem.
+
+\paragraph{An alternative finite-scale question.}
+Use a localization with a paid transition region to reach a fixed
+terminal period. Ask about only finitely many halvings from there,
+and allow a positive energy increment in each child count. In the
+minimal-index proof the fact that $N_V(1)<k$ gives only
+$\lambda_k(V)>1$, with no uniform quantitative gap. It gives no
+upper bound on $N_V(1+\sigma)$ for a prescribed $\sigma>0$.
+The thin-corridor contradiction also sends the period to infinity.
+A finite list of positive increments changes these two hypotheses.
+The energy spent through all levels, the subdivision losses, the
+terminal localization cost and the leaf bound must share one error
+budget. The resulting subdivision estimate remains open.
+
+\paragraph{Comparison and checks.}
+The entire submitted argument and its source conjecture were read.
+The \href{../all-domains/2026-12-15-cuts-and-localization.tex}
+{Part~4, translated-grid defect} uses pairs of different energies and ordinary
+cuts. The \hyperlink{part-2}{Part~2, mean-loss run}
+specifies one grid size, a positive energy increment and a perimeter
+hypothesis. The new equivalence assumes the same energy on both
+sides, all sufficiently large members of an unbounded sequence for
+the contradiction, closed-obstacle periodization, and all parent
+open sets. The earlier runs do not establish that equivalence. The
+\href{../all-domains/2026-12-15-cuts-and-localization.tex}
+{Part~1, localization with a transition-layer count} supplies an independent
+means to reach a finite host. For the comparison with prior work we
+consulted the local runs and the \href{../overview/literature.tex}{project literature register}. No new
+external literature search or priority assessment was made.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} The equivalence and the extension to any fixed $q\ge1$ are proved. Sharp P\'olya and the original same-energy subdivision inequality remain open.
+\par\textbf{Limit.} Changing the rate of a vanishing relative error, averaging twists,
+or optimizing grid translations leaves the contradiction intact.
+Changing only the area coefficient gives the same equivalence for
+that coefficient.
+\par\textbf{Computation.} The equivalence is analytic. There are no numerical data or
+certificates to replay.
+\par\textbf{Checks.} The intake proof review checked minimality at a multiple endpoint,
+component additivity, non-reconnection at faces and corners,
+corridor scaling, the bounded number of copies, finite translation
+fibers, Dirichlet form domains after localization, and the order of
+the supercell and energy limits. A separate reviewer received only the
+submitted statement and proof, with no project materials or other
+context. That reviewer found no gap, including at multiple eigenvalues
+and child corners and for irregular open sets. This independent audit
+covers Theorem~\ref{p1-thm:main}.  The modified-$q$ observation was checked
+at intake. Two standalone TeX passes with shell escape disabled and
+local source-link checks completed successfully.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-11-28-mean-loss-square-cuts.tex ====
+% Supplied source: mean-loss-square-cuts.tex
+% SHA-256: 41f4bdc96de0f5b8988127d7dde255c57f450c50991d7728d4c1dde5d4f4fcf0
+% Compared: three-conjectures-partial-results.tex, section 2
+% SHA-256: 2feceac9e5c64112ea37e71e55042804fe99918f71c99e02a1e255ba3991d78f
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Per}{\operatorname{Per}}
+\hypertarget{part-2}{}
+\section*{2\quad Mean spectral loss across translated square cuts}
+{\small\textit{2026-11-28}}\par
+
+\paragraph{Source and status.}
+This report integrates the supplied \texttt{mean-loss-square-cuts.tex}
+and the overlapping estimates from the original joint return. The four
+propositions below have direct proofs. The reduction of the sufficient
+rank cutoff from $1\,250\,000$ to $96\,385$ is conditional on the
+general mean-cut estimate.
+
+
+For a bounded open set $D\subset\R^2$, write
+\[
+ N_D(E)=\#\{j:\lambda_j(D)\le E\}
+\]
+for the inclusive counting function of the Friedrichs Dirichlet Laplacian,
+with multiplicities, and set $N_\varnothing(E)=0$. Let
+$\mathcal Q_L(\tau)$ be the open squares of the axis-aligned tiling of
+side $L$ translated by $\tau$, uniform in $[0,L)^2$. Every new cut carries
+Dirichlet conditions.
+
+\begin{partBconjecture}[Mean loss across square cuts]\label{p2-conj:grid}
+For every bounded connected smooth domain $D\subset\R^2$ with finitely
+many boundary components and $\Per(D)\le A=|D|$,
+\[
+ N_D(1)\le \E_\tau\sum_{Q\in\mathcal Q_L(\tau)}
+ N_{D\cap Q}(1.001)+\frac{3A}{4L},\qquad L=1100.
+\]
+\end{partBconjecture}
+
+\paragraph{Conditional rank reduction.}
+Write \(\Gamma=\sup_{D,E>0}4\pi N_D(E)/(|D|E)\), with \(D\) ranging
+over all nonempty bounded planar open sets. The
+\href{2026-11-24-regular-witness-lattice-test.tex}{regular-witness reduction}
+gives domains satisfying the hypotheses of Conjecture~\ref{p2-conj:grid}
+whose score at energy one approaches \(\Gamma\). If
+\(\Gamma\ge100/99\), a witness can be chosen so that
+\[
+ \frac{4\pi N_D(1)}{A}-\frac{3\pi}{1100}>1.001.
+\]
+The conjecture then forces a translation and tile \(Q\) with
+\(4\pi N_{D\cap Q}(1.001)>1.001|D\cap Q|\), since the tile areas sum
+to \(A\). A connected component retains the strict excess. By inclusion
+in the tile, its count at \(1.001\) is bounded by the Dirichlet square
+count, which is at most \(\lfloor1.001(1100)^2/(4\pi)\rfloor=96\,385\).
+Thus it would suffice to exclude a strict P\'olya violation through
+rank \(96\,385\) on these pieces.
+
+We prove the conjecture for domains carrying at most one mode and a
+stronger estimate for axis-aligned rectangles, both without the energy
+shift. We also give an exact spectral-flow identity for a single cut and
+its relation to the square-grid problem. The general conjecture remains
+open.
+
+\section{Domains carrying at most one mode}
+
+\begin{partBproposition}\label{p2-prop:one}
+Let $D\subset\R^2$ be a bounded connected smooth domain with finitely
+many boundary components. If $N_D(1)\le1$, then for every $L>0$,
+\[
+ N_D(1)-\E_\tau\sum_{Q\in\mathcal Q_L(\tau)}N_{D\cap Q}(1)
+ \le \frac{\Per(D)}{\sqrt2 L}.
+\]
+In particular, if $\Per(D)\le A$, then Conjecture~\ref{p2-conj:grid} holds
+with $3/4$ replaced by $1/\sqrt2$, even at zero energy shift.
+\end{partBproposition}
+
+\begin{proof}
+Let $a,b$ be the horizontal and vertical widths of $D$. The total
+variations of the two coordinate functions along the outer boundary are
+at least $2a$ and $2b$, respectively. Consequently,
+\[
+ 2(a+b)\le\int_{\partial D}(|dx|+|dy|)
+ \le\sqrt2\,\Per(D).
+\]
+The probabilities that a vertical or horizontal grid line intersects
+$D$ are at most $a/L$ and $b/L$, respectively. Thus
+\[
+ \mathbb P_\tau(D\text{ is cut})\le\frac{a+b}{L}
+ \le\frac{\Per(D)}{\sqrt2 L}.
+\]
+If $D$ is not cut, its counting function is unchanged. If it is cut,
+Dirichlet bracketing and $N_D(1)\le1$ show that at most one mode is lost.
+Taking expectations proves the estimate. The last assertion follows from
+$1/\sqrt2<3/4$ and monotonicity in the energy.
+\end{proof}
+
+By additivity, the same estimate holds for a finite disjoint union of
+smooth connected domains each carrying at most one mode. Only the total
+perimeter (the sum of the component perimeters) need be bounded by the
+total area. In particular, a collection
+of disjoint one-mode rooms satisfying this global perimeter condition
+cannot give a counterexample. The argument does not, however, extend to
+an arbitrary connected collection of rooms joined by passages: the
+hypothesis is on the count of each connected component, not on the counts
+of individual rooms before coupling.
+
+\section{Axis-aligned rectangles}
+
+\begin{partBproposition}\label{p2-prop:rect}
+For every axis-aligned rectangle $R\subset\R^2$, every $E>0$ and every
+$L>0$,
+\[
+ N_R(E)\le\E_\tau\sum_{Q\in\mathcal Q_L(\tau)}N_{R\cap Q}(E)
+ +\frac{2|R|\sqrt E}{\pi L}.
+\]
+No perimeter hypothesis or energy shift is required.
+\end{partBproposition}
+
+\begin{proof}
+Write $R=(0,a)\times(0,b)$. Separation of variables gives
+\[
+ N_R(E)=\sum_{1\le n\le b\sqrt E/\pi}
+ \left\lfloor\frac{a}{\pi}
+ \sqrt{E-\frac{\pi^2n^2}{b^2}}\right\rfloor.
+\]
+Suppose the vertical grid lines divide $(0,a)$ into intervals of
+lengths $a_1,\ldots,a_{r+1}$. Since
+\[
+ \left\lfloor\sum_{i=1}^{r+1}x_i\right\rfloor
+ -\sum_{i=1}^{r+1}\lfloor x_i\rfloor\le r,
+\]
+these cuts lose at most $r\lfloor b\sqrt E/\pi\rfloor$ modes.
+The expected number of vertical cuts is $a/L$, so the expected loss is
+at most $ab\sqrt E/(\pi L)$.
+
+Apply the same argument to the horizontal cuts in each resulting
+rectangle. Conditional on the vertical translation, the horizontal
+translation is uniform, and the total expected additional loss is at
+most
+\[
+ \sum_i\frac{a_i b\sqrt E}{\pi L}
+ =\frac{ab\sqrt E}{\pi L}.
+\]
+Adding the two estimates proves the proposition.
+\end{proof}
+
+At energy one the coefficient of $A/L$ is $2/\pi\simeq0.636620$ for
+rectangles and $1/\sqrt2\simeq0.707107$ in Proposition~\ref{p2-prop:one}
+under the perimeter hypothesis. Both are below the conjectured
+coefficient $3/4$; the latter exceeds the rectangular coefficient by
+about $17.8\%$.
+
+\section{A spectral-flow identity for single cuts}
+
+Set $e=1.001$ and $m=N_D(e)$. For a vertical cut at $t$, define
+\[
+ F_-(t)=N_{D\cap\{x<t\}}(e),\qquad
+ F_+(t)=N_{D\cap\{x>t\}}(e).
+\]
+Domain monotonicity implies that $F_-$ is nondecreasing and $F_+$ is
+nonincreasing, while Dirichlet bracketing gives
+\[
+ F_-(t)+F_+(t)\le m.
+\]
+For $1\le j\le m$, let
+\[
+ \alpha_j=\inf\{t:F_-(t)\ge j\},\qquad
+ \beta_j=\sup\{t:F_+(t)\ge j\}.
+\]
+These numbers are finite because $D$ is bounded. The bracketing
+inequality implies $\alpha_j\ge\beta_{m+1-j}$.
+
+\begin{partBproposition}\label{p2-prop:flow}
+The integrated loss from a single vertical cut is
+\[
+ I_x:=\int_{\R}(m-F_-(t)-F_+(t))\,dt
+ =\sum_{j=1}^m(\alpha_j-\beta_{m+1-j}).
+\]
+The analogous identity holds for horizontal cuts, with integrated loss
+$I_y$.
+\end{partBproposition}
+
+\begin{proof}
+Except at the finitely many crossing positions, monotonicity gives
+\[
+ F_-(t)=\sum_{j=1}^m\mathbf 1_{\{t>\alpha_j\}},\qquad
+ F_+(t)=\sum_{j=1}^m\mathbf 1_{\{t<\beta_j\}}.
+\]
+Reindexing the second sum and using
+$\beta_{m+1-j}\le\alpha_j$ yields
+\[
+ m-F_-(t)-F_+(t)=
+ \sum_{j=1}^m\mathbf 1_{(\beta_{m+1-j},\alpha_j)}(t)
+ \quad\text{for almost every }t.
+\]
+Integrating proves the identity. Endpoint conventions do not affect the
+integral, including when an eigenvalue equals the threshold.
+\end{proof}
+
+Each interval $(\beta_{m+1-j},\alpha_j)$ measures the separation of a
+pair of oppositely directed eigenvalue crossings. The integrated loss
+is the sum of the lengths of these intervals, counted with multiplicity.
+
+
+\paragraph{A check at an inclusive threshold.}
+Take the rectangle $(0,2\pi)\times(0,2\pi)$ at $E=5/4$. Its three
+modes have indices $(1,1),(1,2),(2,1)$; the last two lie exactly at
+the threshold. For a vertical cut at $t\in(0,2\pi)$, the numbers of
+left-hand modes change at
+\(\pi/\sqrt{(5/4)-(1/2)^2}=\pi\) and $2\pi$.
+Indeed the first transverse channel counts
+$\lfloor t/\pi\rfloor$, the second counts $\lfloor t/(2\pi)\rfloor$.
+Thus $(\alpha_1,\alpha_2,\alpha_3)=(\pi,2\pi,2\pi)$ and, by reflection,
+$(\beta_1,\beta_2,\beta_3)=(\pi,0,0)$. The identity gives
+$I_x=4\pi$. Away from the midpoint a vertical cut leaves exactly one
+mode across the two pieces, giving loss $2$ on a set of length $2\pi$.
+At the midpoint each half contributes one mode. This checks the
+crossing multiplicity and the irrelevance of endpoint values in the
+integral. The proof of Proposition~\ref{p2-prop:flow} applies at any fixed
+energy.
+
+\section{Relation to translated square grids}
+
+When the coordinate widths $a,b$ of $D$ are smaller than $L$, the
+single-cut identity gives a reduction of the mean square-grid loss with
+an explicit remainder.
+
+\begin{partBproposition}\label{p2-prop:grid}
+Suppose $a,b<L$. Then
+\[
+ \begin{split}
+ N_D(1)-\E_\tau\sum_{Q\in\mathcal Q_L(\tau)}N_{D\cap Q}(e)
+ &=N_D(1)-m+\frac{I_x+I_y}{L}+\mathcal R,\\
+ |\mathcal R|&\le\frac{mab}{L^2}.
+ \end{split}
+\]
+\end{partBproposition}
+
+\begin{proof}
+There is at most one grid line in each coordinate projection of $D$,
+up to a null set of translations. Let $\ell_x$ and $\ell_y$ denote the
+losses at energy $e$ when only the vertical or only the horizontal grid
+lines are imposed, respectively. Let $\ell_{xy}$ denote the loss when
+both families of lines are imposed. Uniformity of the translation in
+each coordinate gives
+\[
+ \E_\tau\ell_x=\frac{I_x}{L},\qquad
+ \E_\tau\ell_y=\frac{I_y}{L}.
+\]
+By domain monotonicity and bracketing,
+\[
+ \max\{\ell_x,\ell_y\}\le\ell_{xy}\le m,
+ \qquad |\ell_{xy}-\ell_x-\ell_y|\le m.
+\]
+The difference $\ell_{xy}-\ell_x-\ell_y$ vanishes unless there are cuts
+in both directions, an event of probability $ab/L^2$ by independence
+of the two coordinate translations. Hence
+\[
+ \E_\tau\ell_{xy}=\frac{I_x+I_y}{L}+\mathcal R,
+ \qquad |\mathcal R|\le\frac{mab}{L^2}.
+\]
+Adding $N_D(1)-m$ proves the formula.
+\end{proof}
+
+In particular, for a fixed $D$ the leading term of the mean loss at
+energy $e$ as $L\to\infty$ is $(I_x+I_y)/L$, with an error bounded by
+$mab/L^2$. The identity also suggests a way to test candidate
+counterexamples with small coordinate widths: enclose the individual
+crossing positions instead of computing the spectra for a dense family
+of two-dimensional grid translations. The remainder must still be
+controlled at the prescribed value $L=1100$.
+
+\section{The unresolved estimate}
+
+The rectangular argument suggests looking for a one-directional
+estimate of the form
+\begin{equation}\label{p2-eq:strip}
+ N_D(E)\le\E_\theta\sum_{k\in\Z}
+ N_{D\cap\{\theta+kL<x<\theta+(k+1)L\}}(E+\delta)
+ +c\frac{|D|}{L},
+\end{equation}
+where $\theta$ is uniform in $[0,L)$ and $\delta=0.0005$. If this were
+proved for all bounded open sets at $E=1$ and $E=1.0005$, with $c=3/8$,
+it would imply Conjecture~\ref{p2-conj:grid}, even without the perimeter
+hypothesis. Indeed, first apply \eqref{p2-eq:strip} vertically, then apply
+its rotated version horizontally to each strip piece, and take the
+expectation over the vertical translation. The areas of the strip pieces
+sum to $A$, so the two error terms add to $3A/(4L)$ and the energy shifts
+add to $0.001$. This is a sufficient condition, stronger than the
+original conjecture, not an established inequality.
+
+The precise obstruction to extending the rectangular proof is that the
+number of propagating transverse modes on a cut does not in general
+bound the loss of the coupled Dirichlet spectrum. A cut across a thin
+passage can raise an eigenvalue of a nearby room even when the passage
+has no propagating transverse mode at energy one. Such effects arise
+from evanescent modes, whose contribution must be controlled using the
+fixed positive energy shift. A shift-independent estimate of order
+$A/L$ on unrestricted domains is, moreover, excluded by the
+room-and-passage examples cited below
+as the shift tends to zero.
+
+A second issue is that the perimeter condition cannot simply be reused
+after the first family of cuts: the artificial interfaces add to the
+perimeters of the resulting pieces. Thus a one-directional estimate
+requiring $\Per(D)\le |D|$ would not, by itself, justify the iteration
+above.
+
+Propositions~\ref{p2-prop:one} and~\ref{p2-prop:rect} settle the one-mode
+and rectangular cases, and Propositions~\ref{p2-prop:flow} and~\ref{p2-prop:grid}
+give exact reductions for single cuts and grids with at most one cut
+in each direction. Neither establishes the required multimode bound
+for arbitrary connected smooth domains at the prescribed shift. No
+certified numerical counterexample is provided here.
+
+
+\paragraph{Source comparison.}
+The joint return alternatively obtains the width bound by applying
+coarea on the smooth boundary: almost every line in either projection
+has at least two intersections. The
+\href{../all-domains/2026-12-15-cuts-and-localization.tex}{Part~4, room-and-passage theorem}
+constructs disjoint smooth one-mode rooms with a loss of order at least
+$(A/L)\sqrt{\log(1/s)}$ at energy one in the wide-grid regime for
+sufficiently small $s$. It supplies neither the constants at the
+prescribed $s=0.001$ nor the required perimeter bound. The
+\href{../all-domains/2026-12-15-cuts-and-localization.tex}{Part~1, finite-rank localization theorem}
+gives the existing $1\,250\,000$ cutoff via a separate Dirichlet
+count on the transition layer.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Proved for the stated one-mode and rectangular classes; the crossing identity and remainder estimate are proved. The general multimode estimate is open.
+\par\textbf{Limit.} Evanescent
+transverse modes change the room spectrum. A strip estimate assuming
+$\Per(D)\le A$ cannot automatically be iterated, since the first cuts
+create boundary. The small-shift obstruction has different hypotheses.
+\par\textbf{Computation.} The supplied
+proofs are analytic. No numerical certificate or multimode
+counterexample accompanies the return.
+\par\textbf{Checks.} Reviewed
+projection widths, rectangle floor counts, independent translations,
+paired crossing order and multiplicity, and the interaction remainder.
+The square example checks the threshold convention exactly. Compared
+the claim with the room-and-passage theorem and the established
+localization theorem. No new external literature search or
+fresh-context independent audit was performed for this integration.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-11-28-quadratic-mesh-refinement-obstruction.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\hypertarget{part-3}{}
+\section*{3\quad Failure of quadratic refinement for the optimal conforming counting score}
+{\small\textit{2026-11-28}\quad\href{2026-11-28-quadratic-mesh-refinement-obstruction/}{Scripts and evidence}}\par
+
+\begin{abstract}
+We disprove the quadratic refinement conjecture for the maximum of the
+conforming finite element counting ratio in a fixed square. The error
+relative to its continuum limit, divided by the square of the mesh size,
+tends to infinity. Replacing affine trials on separated mesh corners
+recovers area proportional to the corner count times the mesh area.
+Boundedly many corners would produce a polygon attaining the limiting
+score, contrary to the boundary variation at a free corner.
+\end{abstract}
+
+\section{Statement}
+
+Let $Q$ be the interior of the physical square of side $10{,}000$.
+On the square lattice of mesh $h$, split every square along its
+southwest--northeast diagonal. For a nonempty finite set $J$ of vertices,
+let $V_J$ be the span of the full continuous piecewise affine nodal hats
+at $J$, and let $D_J$ be the interior of the union of their incident
+closed triangles. Require this union to lie in $\overline Q$. Write
+$|D_J|=h^2a_J$, and let $K_J,M_J$ be the unit-mesh stiffness and
+consistent mass matrices, respectively. Thus the physical stiffness
+and mass matrices are $K_J$ and $h^2M_J$. Set
+\[
+ k_J=n_{\le0}(K_J-h^2M_J),\qquad
+ S(h)=\max_J\frac{4\pi k_J}{h^2a_J}.
+\]
+For an open set $D\subseteq Q$, let $N_D(1)$ and $N_D^-(1)$ count the
+Dirichlet eigenvalues, with multiplicity, through and strictly below
+one, respectively. Define
+\[
+ S_*:=\sup_{\substack{D\subseteq Q\\ D\text{ nonempty open}}}
+ \frac{4\pi N_D^-(1)}{|D|}.
+\]
+The strict threshold in this auxiliary definition avoids any need to
+dilate a domain beyond the host. The square has a mode below one.
+Any domain contributing a positive count has area at least
+$\pi j_{0,1}^2$ by Faber--Krahn and count at most $N_Q(1)$ by
+domain monotonicity. Thus $0<S_*<\infty$. The maximum defining
+$S(h)$ exists since the host contains finitely many lattice vertices.
+
+\begin{partCtheorem}\label{p3-thm:main}
+For $h_j=2^{-j}/5$, one has $S(h_j)\to S_*$ and
+\[
+ \lim_{j\to\infty}\frac{S_*-S(h_j)}{h_j^2}=+\infty.
+\]
+Consequently,
+\[
+ \limsup_{j\to\infty}
+ \frac{S(h_j/2)-S(h_j)}{h_j^2}=+\infty.
+\]
+In particular, the inequality $S(h/2)-S(h)\le 0.09h^2$ fails at
+infinitely many of the prescribed mesh sizes, and replacing $0.09$ by
+any finite constant does not repair it.
+\end{partCtheorem}
+
+The conjecture under examination was the third question in
+\emph{Three conjectures for a feasible planar $99\%$ P\'olya calculation}.
+The mesh,
+host, support area, inclusive matrix threshold and maximization at each
+level are exactly as there. The same proof applies if every closed
+triangle must lie strictly inside $Q$. The recovery sequence below uses
+compactly supported trials inside $Q$, while the upper bound permits
+stars touching $\partial Q$.
+
+\section{The continuum limit}
+
+Write
+\[
+ q_D(u)=\int_D (|\nabla u|^2-|u|^2)\,dx,
+ \qquad u\in H^1_0(D).
+\]
+By inertia, $k_J$ is the maximal dimension of a subspace of $V_J$ on
+which $q_{D_J}$ is nonpositive. We claim that
+\begin{equation}\label{p3-eq:strict}
+ N_{D_J}^-(1)\ge k_J.
+\end{equation}
+Indeed, otherwise a $k_J$-dimensional nonpositive subspace would
+contain a nonzero function orthogonal in $L^2(D_J)$ to the spectral
+subspace strictly below one. By the spectral theorem, this function
+would have $q_{D_J}(u)=0$ and would be an eigenfunction at one. But a
+piecewise affine function satisfying $-\Delta u=u$ must vanish on the
+interior of every triangle, and hence identically. This proves
+\eqref{p3-eq:strict}, and in particular $S(h)\le S_*$.
+
+Conversely, let $D\subseteq Q$ be open with $N_D^-(1)>0$. The form $q_D$
+is negative definite on the spectral subspace strictly below one.
+Approximate a basis of this subspace in $H^1_0(D)$ by compactly supported
+smooth functions, and then approximate these functions by their nodal
+interpolants. Negative definiteness is preserved for all sufficiently
+small $h$. The full incident triangles of the nonzero nodal coefficients
+lie in $D$ once $h$ is sufficiently small, by compactness of the supports.
+Taking $J$ to be the union of the active vertices of the interpolants
+therefore gives $k_J\ge N_D^-(1)$ and $|D_J|\le |D|$. It follows that
+\[
+ \liminf_{j\to\infty}S(h_j)\ge\frac{4\pi N_D^-(1)}{|D|}.
+\]
+Taking the supremum over $D$ proves $S(h_j)\to S_*$.
+
+\section{Removing area at mesh corners}
+
+At a mesh vertex on $\partial D_J$, a material sector is a maximal
+consecutive fan of incident triangles belonging to the mask. Call the
+vertex nonstraight if at least one such sector has opening angle
+different from $\pi$. Let $B_J$ be the number of nonstraight boundary
+vertices. This counts convex and reentrant corners, including vertices
+at which several material sectors meet.
+
+\begin{partClemma}[Local surgery]\label{p3-lem:surgery}
+There exist $c,h_0>0$, depending only on the reference triangulation,
+such that for every admissible mask with $h<h_0$ and $k_J>0$ there is an
+open set $D'\subseteq D_J$ satisfying
+\[
+ |D'|\le |D_J|-ch^2 B_J,
+ \qquad N_{D'}^-(1)\ge k_J.
+\]
+\end{partClemma}
+
+\begin{proof}
+First work at unit mesh size. Choose a material sector $P$ at a
+nonstraight boundary vertex $v$, of opening angle different from $\pi$;
+we take the interior of its fan of triangles. Let $W$ be the
+finite-dimensional space of continuous piecewise affine functions on the fan
+which vanish on its two radial boundary edges. Restrictions of the
+original trial functions, after rescaling, belong to $W$. In fact an
+active vertex brings its full star, so neither endpoint of an exposed
+edge is active. The affine trace therefore vanishes on each exposed edge.
+
+Let $Hu$ be the harmonic replacement of $u\in W$ in $P$, with the same
+boundary trace. By the Dirichlet principle,
+\[
+ \int_P|\nabla u|^2-\int_P|\nabla Hu|^2
+ =\int_P|\nabla(u-Hu)|^2.
+\]
+Equality forces $u$ to be harmonic and piecewise affine, hence affine
+throughout $P$ (for example, by interior smoothness and the vanishing
+of its Hessian on the triangle interiors). The two noncollinear radial
+edges on which $u$ vanishes then force $u=0$. By finite dimensionality,
+there exists $\eta_P>0$ such that
+\begin{equation}\label{p3-eq:harmonic}
+ \int_P|\nabla Hu|^2\le\int_P|\nabla u|^2
+ -\eta_P\|u\|_{H^1(P)}^2.
+\end{equation}
+If $W=\{0\}$, the following construction is trivial.
+
+Approximate the map $u\mapsto Hu-u$ from $W$ into $H^1_0(P)$ by a
+linear map into $C_c^\infty(P)$, by approximating its values on a basis.
+Uniform approximation on the unit sphere of $W$ and \eqref{p3-eq:harmonic}
+give a linear map $T_0$ with $T_0u-u\in C_c^\infty(P)$ and
+\[
+ \int_P|\nabla T_0u|^2\le\int_P|\nabla u|^2
+ -\tfrac12\eta_P\|u\|_{H^1(P)}^2.
+\]
+The supports of the corrections are contained in a common compact
+subset of $P$. In particular, $T_0u=u$ near $v$. Since $u(v)=0$, the
+piecewise affine functions in $W$ vanish at least linearly at $v$.
+
+Choose a smooth radial cutoff $\chi_\delta$ about $v$, zero for
+$r\le2\delta$, one for $r\ge3\delta$, with gradient bounded by
+$C/\delta$. Set $Tu=\chi_\delta T_0u$. For sufficiently small $\delta$,
+this map preserves the boundary trace: only the radial edges, on which
+the trace is zero, meet the support of $1-\chi_\delta$. Moreover,
+$T\to T_0$ in operator norm from $W$ to $H^1(P)$ as $\delta\to0$.
+Indeed, in the region of the cutoff the function is piecewise affine
+and bounded by $Cr\|u\|_{H^1(P)}$, and its gradient is bounded by
+$C\|u\|_{H^1(P)}$. Integration over a set of area $O(\delta^2)$ gives
+the assertion. Fix $\delta>0$ so small that
+\[
+ \int_P|\nabla Tu|^2\le\int_P|\nabla u|^2
+ -\tfrac14\eta_P\|u\|_{H^1(P)}^2.
+\]
+There are only finitely many reference sectors, up to translation, so
+$\delta$ and the positive energy improvement constant can be chosen
+uniformly over all of them.
+
+In dimension two the Dirichlet energy is invariant under rescaling,
+whereas the mass form acquires a factor $h^2$. Since the maps $T$ are
+bounded on the finitely many local spaces, for all sufficiently small
+$h$ the preceding inequality implies
+\begin{equation}\label{p3-eq:localq}
+ \int_P(|\nabla Tu|^2-h^2|Tu|^2)
+ \le \int_P(|\nabla u|^2-h^2|u|^2)-\eta\|u\|_{H^1(P)}^2
+\end{equation}
+with $\eta>0$ independent of the sector. In physical coordinates the
+modified function vanishes on the sector within distance $2\delta h$
+of its vertex, so that we can remove the closed sector neighborhood of
+radius $\delta h$, of area at least $c_0h^2$ for some $c_0>0$.
+
+Color the integer coordinates of the vertices by their two residues
+modulo four. Some color class contains at least $B_J/C_0$ nonstraight
+vertices with $C_0=16$. Their mutual distances are at least $4h$ and
+their closed incident stars lie in balls of radius $\sqrt 2h$, so the
+stars are disjoint. At each selected
+vertex perform the modification on one nonstraight sector, leaving
+the rest of the function unchanged. Preservation of the traces gives
+a linear map $u\mapsto\widetilde u$ on $V_J$. Remove the specified closed
+sector neighborhoods to obtain an open set $D'\subseteq D_J$ with
+\[
+ |D'|\le |D_J|-(c_0/C_0)h^2B_J.
+\]
+The modified functions belong to $H^1_0(D')$. In fact their zero
+extensions are Lipschitz: locally the construction consists of smooth
+corrections and cutoffs of continuous piecewise affine functions, and
+all traces match. A Lipschitz function vanishing outside a bounded open
+set belongs to its $H^1_0$ space, as is seen by cutting it off within
+distance $\varepsilon$ of the complement and then mollifying; its
+linear vanishing controls the gradient of the cutoff.
+
+By summing \eqref{p3-eq:localq},
+\begin{equation}\label{p3-eq:globalq}
+ q_{D'}(\widetilde u)\le q_{D_J}(u),
+\end{equation}
+with strict inequality unless $u$ vanishes on all modified sectors,
+in which case $\widetilde u=u$ (as zero-extended functions).
+
+Let $V\subseteq V_J$ be a $k_J$-dimensional nonpositive subspace. The
+modification is injective on $V$: if $\widetilde u=0$, both inequalities
+in $0=q_{D'}(\widetilde u)\le q_{D_J}(u)\le0$ are equalities, so
+$u=\widetilde u=0$. Its image is thus a $k_J$-dimensional nonpositive
+subspace. If $N_{D'}^-(1)<k_J$, this image contains a nonzero function
+$\widetilde u$ orthogonal to the strict spectral subspace below one.
+As before, $q_{D'}(\widetilde u)=0$ and $\widetilde u$ is an eigenfunction
+at one. Equality in \eqref{p3-eq:globalq} forces $\widetilde u=u$; in
+particular it is piecewise affine. The eigenfunction equation on the
+triangle interiors away from the removed neighborhoods forces it to
+vanish there, and it vanishes on the modified sectors as well. This is
+a contradiction, and proves the lemma.
+\end{proof}
+
+\section{Compactness under a quadratic error bound}
+
+Suppose that along an infinite subsequence of the prescribed meshes,
+$S_*-S(h)\le Ch^2$ for a fixed $C<\infty$. For each such mesh choose a
+maximizing mask $J_h$, and write $D_h=D_{J_h}$, $k_h=k_{J_h}$,
+$B_h=B_{J_h}$ and $A_h=|D_h|$. Since $S(h)\to S_*>0$, we may assume
+$k_h>0$.
+
+Lemma~\ref{p3-lem:surgery} gives
+\[
+ S_*\ge\frac{4\pi k_h}{A_h-ch^2B_h},
+\]
+where the denominator is positive by the lemma and the positive count.
+Using $S(h)=4\pi k_h/A_h$ and $A_h\le |Q|$, we obtain
+\begin{equation}\label{p3-eq:corners}
+ S_*-S(h)\ge S(h)\frac{ch^2B_h}{A_h-ch^2B_h}
+ \ge\frac{cS(h)}{|Q|}h^2B_h.
+\end{equation}
+Consequently $B_h$ is uniformly bounded along the subsequence.
+
+At every other boundary vertex there is exactly one material sector,
+of angle $\pi$, so the boundary continues along a straight line.
+Indeed, at least one of the six incident triangles is missing,
+and two angle-$\pi$ sectors would already occupy the full $2\pi$.
+Concatenating consecutive collinear boundary edges, we see that
+$\partial D_h$ consists of at most a fixed multiple of $B_h$ straight
+segments (the number of incident edges at a vertex is uniformly
+bounded). Every such chain terminates at a nonstraight vertex, since
+an entire straight boundary chain cannot close in a bounded set.
+
+After taking a subsequence, the number of segments is fixed and their
+endpoints converge in $\overline Q$. Let $\Sigma$ be the union of the
+limiting segments, including degenerate ones, together with $\partial Q$.
+On each of the finitely many components of $Q\setminus\Sigma$, the
+membership of a chosen point in $D_h$ is eventually constant after
+passing to a further subsequence. Every other point of that component
+can be joined to the chosen point by a path at positive distance from
+$\Sigma$. Since $\partial D_h$ eventually avoids this path, membership
+is eventually the same at both points.
+
+Let $D$ be the interior of the closure of the union of the components
+with eventual membership in $D_h$. This regular open set is contained
+in $Q$ and is polygonal; it may be disconnected or have components
+meeting at vertices. The regularization fills slits, changing the set
+only on $\Sigma$. Thus
+\begin{equation}\label{p3-eq:area-limit}
+ \mathbf 1_{D_h}\longrightarrow\mathbf 1_D\quad\text{a.e.},
+ \qquad |D_h|\longrightarrow |D|.
+\end{equation}
+
+Domain monotonicity gives $1\le k_h\le N_Q(1)$. Passing to a further
+subsequence, write $k_h=k$. Since $S(h)\to S_*$,
+\begin{equation}\label{p3-eq:area-exact}
+ |D|=\frac{4\pi k}{S_*}>0.
+\end{equation}
+Take an $L^2$-orthonormal basis of a $k$-dimensional nonpositive trial
+subspace on each $D_h$, and extend it by zero to $Q$. The basis
+functions are bounded in $H^1_0(Q)$ and hence, along a common
+subsequence, converge weakly in $H^1$ and strongly in $L^2$ to an
+orthonormal family of $k$ functions. By \eqref{p3-eq:area-limit}, the
+limiting functions vanish a.e. outside $D$. In detail, for any basis
+limit $u_i$ and extension $u_{i,h}$,
+$\|{\bf1}_{Q\setminus D_h}u_i\|_2\le\|u_i-u_{i,h}\|_2\to0$.
+Dominated convergence applied to $|u_i|^2$ gives the assertion.
+
+These functions belong to $H^1_0(D)$. To justify this even at
+non-Lipschitz vertices, extend them by zero to $\R^2$ and first truncate
+them to bounded functions, with convergence in $H^1$. Cut the truncated
+functions off near the finitely many polygonal vertices using
+logarithmic cutoffs of arbitrarily small Dirichlet energy. The resulting
+functions converge in $H^1$ as the cutoff neighborhoods shrink. Away
+from the vertices, $D$ is locally a half-plane at each boundary point:
+there are no slits because $D=\operatorname{int}\overline D$. The
+usual local zero-trace characterization of $H^1_0$ on Lipschitz domains,
+with a partition of unity, now gives the assertion.
+
+Weak lower semicontinuity of the Dirichlet energy, applied to each
+linear combination of the convergent basis functions, shows that their
+span is nonpositive for $q_D$. Hence $N_D(1)\ge k$, and by
+\eqref{p3-eq:area-exact},
+\begin{equation}\label{p3-eq:optimizer}
+ \frac{4\pi N_D(1)}{|D|}\ge S_*.
+\end{equation}
+Thus a bounded quadratic error along any subsequence would produce a
+polygonal domain with inclusive score at least $S_*$.
+
+\section{Polygonal domains cannot optimize the continuum score}
+
+\begin{partCproposition}\label{p3-prop:polygon}
+No nonempty polygonal open set $D\subseteq Q$ satisfying
+$D=\operatorname{int}\overline D$ has $4\pi N_D(1)/|D|\ge S_*$.
+\end{partCproposition}
+
+\begin{proof}
+The case $D=Q$ is excluded immediately. Indeed, the eigenvalues of $Q$
+are $\pi^2(m^2+n^2)/10^8$, $m,n\ge1$, and none equals one since
+$10\,132\,118<10^8/\pi^2<10\,132\,119$. This enclosure follows
+from Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$
+and the successive 12- and 13-term alternating sums for each arctangent.
+A sufficiently
+small homothetic contraction therefore retains the entire count
+strictly below one, while decreasing the area.
+
+Suppose henceforth that $D\ne Q$. Call a boundary edge free if its
+relative interior lies in $Q$. Each connected component of $D$ has
+a free edge. Otherwise its relative boundary in $Q$ would be contained
+in a finite set of vertices. Since deleting finitely many points does
+not disconnect $Q$, that component would be dense in $Q$ and regularity
+$D=\operatorname{int}\overline D$ would imply $D=Q$.
+
+Put $N=N_D(1)$ and $F=\ker(-\Delta_D-1)$. If $F\ne\{0\}$, choose a real
+orthonormal basis $u_1,\ldots,u_m$ of $F$. Consider smooth normal
+velocities $\rho$ compactly supported in the interiors of free edges,
+realized by smooth ambient vector fields supported in $Q$ and away
+from the vertices. The first variation of area and the first variation
+of the energy-minus-mass form restricted to $F$ are, respectively,
+\begin{equation}\label{p3-eq:variation}
+ A(\rho)=\int_{\partial D}\rho\,ds,
+ \qquad B(\rho)_{ij}=-\int_{\partial D}
+ \rho\,\partial_\nu u_i\,\partial_\nu u_j\,ds.
+\end{equation}
+Here and below all integrals involving $\rho$ are supported on the free
+edges. For clarity, if $X$ generates the deformation, differentiation
+of the pulled-back form at zero gives, on $F$,
+\[
+ \int_D\Big[(\operatorname{div}X)
+ (\nabla u_i\cdot\nabla u_j-u_i u_j)
+ -\nabla u_i\cdot(DX+DX^{\mathsf T})\nabla u_j\Big]dx.
+\]
+Using $\Delta u_i=-u_i$ and $\Delta u_j=-u_j$, the integrand is the
+divergence of
+\[
+ X(\nabla u_i\cdot\nabla u_j-u_i u_j)
+ -(X\cdot\nabla u_i)\nabla u_j
+ -(X\cdot\nabla u_j)\nabla u_i.
+\]
+Since $X$ vanishes near all vertices, integration by parts uses only
+the smooth portions of the boundary. There $u_i=u_j=0$ and their
+gradients are normal, giving \eqref{p3-eq:variation}.
+
+Choose a nonnegative velocity $\rho$ positive on an interval of at
+least one free edge in each connected component of $D$. Then
+$B(\rho)\prec0$. In fact, a nonzero $u\in F$ cannot have both Dirichlet
+and Neumann data zero on such an interval in a component on which it
+is nonzero. This follows by local extension by zero across the edge
+and unique continuation for $\Delta+1$. Consequently
+$\int_{\partial D}\rho|\partial_\nu u|^2\,ds>0$.
+
+For any velocity with $B(\rho)\prec0$, the perturbed domain $D_t$
+satisfies $N_{D_t}^-(1)\ge N$ for all sufficiently small $t>0$. Indeed,
+pull the form $q_{D_t}$ back to $H^1_0(D)$ by the deformation and
+restrict it to the spectral subspace through one. With respect to the
+orthogonal decomposition into the strict subspace below one and $F$,
+the first diagonal block is negative definite at $t=0$ and remains so,
+the off-diagonal block is $O(t)$, and the second diagonal block is
+$tB(\rho)+o(t)$. The Schur complement (or Young's inequality) gives
+negative definiteness on the whole subspace for small positive $t$.
+
+In particular, using the nonnegative velocity and letting $t\downarrow0$
+gives $4\pi N/|D|\le S_*$. If $F=\{0\}$ this inequality already follows
+from the definition of $S_*$. Thus the hypothesis of the proposition
+would imply
+\[
+ \frac{4\pi N}{|D|}=S_*.
+\]
+In this case $F$ must be nonzero: otherwise a sufficiently small
+homothetic contraction about the center of $Q$ would preserve the
+strict count while reducing the area.
+
+\medskip
+\noindent\emph{The optimality condition.}
+There cannot be a smooth signed velocity $\rho$, supported as above,
+with both $A(\rho)<0$ and $B(\rho)\prec0$. Such a deformation would
+produce a domain of smaller area with at least $N$ eigenvalues
+strictly below one, contradicting the definition of $S_*$. Accordingly,
+the linear subspace
+\[
+ \mathcal L=\{(A(\rho),B(\rho)):\rho\text{ admissible}\}
+ \subseteq \R\times\operatorname{Sym}_m
+\]
+is disjoint from the open convex cone
+$\{(a,B):a<0,\ B\prec0\}$. Finite-dimensional convex separation
+provides $\mu\ge0$ and a positive semidefinite matrix $P$, not both
+zero, such that
+\[
+ \mu A(\rho)+\operatorname{tr}(PB(\rho))=0
+ \qquad\text{for every admissible }\rho.
+\]
+Indeed the separating functional vanishes on the linear subspace
+and can be chosen nonpositive on the cone; these signs give
+$\mu\ge0$ and $P\succeq0$ by testing negative scalars and negative
+definite matrices. The nonnegative outward velocity for which
+$B(\rho)\prec0$ shows that $\mu>0$, since otherwise
+$\operatorname{tr}(PB(\rho))<0$ for $P\ne0$.
+
+Normalize $\mu=1$. By \eqref{p3-eq:variation} and the arbitrariness of
+$\rho$ on the free edges,
+\[
+ \sum_{i,j=1}^m P_{ij}\partial_\nu u_i\partial_\nu u_j=1
+ \qquad\text{on every free edge}.
+\]
+Factoring $P$ gives finitely many real eigenfunctions
+$w_1,\ldots,w_r\in F$ such that
+\begin{equation}\label{p3-eq:overdetermined}
+ \sum_{\ell=1}^r|\partial_\nu w_\ell|^2=1
+ \qquad\text{on the interiors of all free edges}.
+\end{equation}
+This condition handles arbitrary multiplicity at the threshold.
+
+\medskip
+\noindent\emph{The corner obstruction.}
+Choose a free edge and follow it towards an endpoint, continuing
+along the boundary of the same material sector whenever its opening
+angle is $\pi$. Since the polygon is bounded and has finitely many
+edges, this process must reach a sector of opening angle
+$\alpha\ne\pi$. The approaching edge is still free: its line contains
+an interior point of the convex host and so cannot coincide with a
+supporting line of the host. The vertex itself may lie on $\partial Q$.
+The regular-open condition excludes a sector of angle $2\pi$, since
+such a sector would have a slit as boundary. Thus $0<\alpha<2\pi$.
+
+In polar coordinates centered at this vertex the chosen material
+sector is, locally, $0<r<R$, $0<\theta<\alpha$. Each $w_\ell$ solves
+$(\Delta+1)w_\ell=0$ with Dirichlet data on the radial edges. Put
+$\beta_n=n\pi/\alpha$. Separation in the angular sine basis gives
+\begin{equation}\label{p3-eq:bessel}
+ w_\ell(r,\theta)=\sum_{n\ge1} a_{\ell,n}
+ \frac{J_{\beta_n}(r)}{J_{\beta_n}(R)}\sin(\beta_n\theta),
+\end{equation}
+where $J_\beta$ denotes the Bessel function of the first kind and the
+$a_{\ell,n}$ are the sine coefficients of $w_\ell(R,\cdot)$. Take $R$
+sufficiently small, with square-integrable circular traces. To see
+\eqref{p3-eq:bessel}, project the equation onto each angular mode; its
+radial coefficient solves the Bessel equation of order $\beta_n>0$.
+The singular solution is excluded by finite Dirichlet energy at the
+vertex. The regular solution is a multiple of $J_{\beta_n}$.
+
+For $0<r\le R/2$ the power series of $J_\beta$ gives the uniform estimate
+\[
+ \left|\frac{J_\beta(r)}{J_\beta(R)}\right|
+ \le C(r/R)^\beta,\qquad \beta\ge\pi/\alpha.
+\]
+Indeed, after factoring $(r/2)^\beta/\Gamma(\beta+1)$, the remaining
+series equals $1+O(R^2)$ uniformly in $\beta\ge\pi/\alpha$ and
+$0\le r\le R$, by bounding its $p$th term in absolute value by
+$(R^2/4)^p/p!$. In particular the denominator does not vanish for
+small $R$. Since $(a_{\ell,n})_n\in\ell^2$, the geometric decay in
+$n$ justifies termwise angular differentiation in \eqref{p3-eq:bessel}
+up to the radial edges. For any fixed $n_0\ge1$, the contribution
+of modes $n\ge n_0$ to the normal derivative on either edge is
+$O(r^{\beta_{n_0}-1})$ as $r\downarrow0$: by Cauchy--Schwarz it is
+bounded by a constant times
+\[
+ r^{-1}\left(\sum_{n\ge n_0}\beta_n^2(r/R)^{2\beta_n}\right)^{1/2}.
+\]
+
+If $\alpha<\pi$, then $\beta_1>1$, so every $\partial_\nu w_\ell$
+tends to zero along the approaching edge. This contradicts
+\eqref{p3-eq:overdetermined}.
+
+If $\pi<\alpha<2\pi$, then $\beta_1<1<\beta_2$. The first mode is the
+only one whose normal derivative can be unbounded. The preceding
+estimate and the Bessel power series give
+\[
+ \partial_\nu w_\ell=d_\ell r^{\beta_1-1}+o(1)
+ \qquad(r\downarrow0)
+\]
+for a real coefficient $d_\ell$. By \eqref{p3-eq:overdetermined}, every
+individual normal derivative is bounded, so all $d_\ell$ vanish.
+The remaining terms tend to zero, again contradicting
+\eqref{p3-eq:overdetermined}.
+
+This rules out the polygonal domain and proves the proposition.
+\end{proof}
+
+\section{Conclusion}
+
+If $(S_*-S(h_j))/h_j^2$ did not tend to infinity, it would be bounded
+along an infinite subsequence. The compactness argument would then
+yield a polygonal domain satisfying \eqref{p3-eq:optimizer}, contrary
+to Proposition~\ref{p3-prop:polygon}. Therefore
+\[
+ \lim_{j\to\infty}\frac{S_*-S(h_j)}{h_j^2}=+\infty.
+\]
+If, for some finite constant $C$, one had
+$S(h_{j+1})-S(h_j)\le Ch_j^2$ for all sufficiently large $j$, then
+convergence to $S_*$ and telescoping would give
+\[
+ S_*-S(h_j)
+ =\lim_{M\to\infty}\sum_{i=j}^{M-1}(S(h_{i+1})-S(h_i))
+ \le C\sum_{i=j}^{\infty}h_i^2=\frac{4C}{3}h_j^2,
+\]
+a contradiction. This proves Theorem~\ref{p3-thm:main}.
+
+\paragraph{Scope.}
+The proof is independent of the validity of P\'olya's conjecture and
+of the existence or regularity of a general continuum optimizer. In
+fact $B_{J_{h_j}}\to\infty$ for every choice of maximizing masks.
+A subsequence of bounded corner counts would give the same polygonal
+limit and contradiction directly, using convergence of $S(h_j)$.
+The filled infinite triangulation has the bulk dispersion calibration
+$5/64$ in the handoff. Maximizing over finite masks in a fixed square
+also incurs the area error in \eqref{p3-eq:corners}.
+
+\section{The remaining single-mesh route}
+
+Write $\Gamma=\sup_{D,E>0}4\pi N_D(E)/(|D|E)$ over nonempty bounded
+planar open sets. Let $S_R$ be the corresponding supremum of
+$4\pi N_V(1+s)/((1+s)|V|)$ over nonempty open subsets $V$ of a square
+of side $R$. The
+\href{../all-domains/2026-12-15-cuts-and-localization.tex}
+{Part~1, square localization estimate} gives
+\[
+ (1-d)\Gamma\le (1+s)S_R,\qquad
+ d=\frac{4(1+s+b)w}{R},\qquad
+ w=\int_0^{\pi/2}(s+b\sin^2 u)^{-1/2}\,du .
+\]
+At energy one, the square partition charges tile counts at $1+s$ and
+the count in a transition layer at $1+s+b$. Translation averaging
+bounds the layer area by $4w|D|/R$, and its count is bounded using
+$\Gamma$. Take $R=9{,}000$, $s=1/2000$ and $b=16/25$. The
+\href{2026-11-24-regular-witness-lattice-test.tex}{width estimate}
+$w<25/4$ gives $d<3281/720000$.
+
+Dilate a tile subset by $\rho\sqrt{1+s}$ with $\rho>1$ arbitrarily
+close to one. Its dilate fits inside $Q$, since
+$R\sqrt{1+s}<10{,}000$, and its eigenvalues through $1+s$ become
+strictly less than one. The definition of $S_*$ gives
+$4\pi N_V(1+s)/((1+s)|V|)\le\rho^2S_*$. Letting $\rho\downarrow1$
+and taking the supremum gives $S_R\le S_*$. Consequently the two
+open estimates
+\[
+ S_*-S(1/5)\le 3/625,\qquad S(1/5)\le 1
+\]
+would imply
+\[
+ \Gamma\le\frac{(1+s)(1+3/625)}{1-d}
+ <\frac{452386080}{447949375}<1.009905<\frac{100}{99}.
+\]
+The coarse calculation would use $50{,}000$ mesh intervals per side,
+compared with $2{,}880{,}000$ in the existing conforming test. The
+theorem rules out a uniform quadratic increment bound along the full
+dyadic sequence. The two single-mesh estimates above remain open.
+
+\section{Source and checks}
+
+The supplied report \emph{Failure of quadratic refinement for the
+optimal conforming counting score}, 28 November 2026, was received as
+\texttt{quadratic-mesh-refinement-counterexample.tex}, SHA-256
+\texttt{576791ec692dcd252fb60ef0cc1b28fe}\allowbreak
+\texttt{61eba25c7f2ad39e7c30ed099d825599}. The preceding sections
+preserve its complete mathematical argument. A separate reading
+checked it against the original conjecture, including the two threshold
+conventions, the selected sectors at a multiple-contact vertex,
+compactness across disappearing components or slits, the host-contact
+case and the separation argument for a multiple threshold eigenvalue.
+No gap was found.
+
+For comparison with the literature, the project
+\href{../overview/literature.tex}{primary-source register} records
+Mazzoleni--Pratelli, \emph{Existence of minimizers for spectral
+problems}, Theorem A, on bounded fixed-volume minimizers, and
+Kriventsov--Lin, \emph{Regularity for Shape Optimizers: The
+Nondegenerate Case}, Theorems 1.1 and 9.4, on the corresponding
+nondegenerate shape optimization problem. The return assumes neither
+fixed-volume existence in the plane nor smoothness of a maximizer.
+Its use of polygonal corners in a fixed host is proved above for every
+threshold multiplicity. The comparison used the existing source register.
+The intake included no new external literature search or priority check.
+
+The adjacent \href{2026-11-28-quadratic-mesh-refinement-obstruction/check_constants.py}
+{exact checker} verifies the integer enclosure used for $Q$, enumerates
+all $2^6-2=62$ proper nonempty stars (six straight stars), and checks
+the conjectured budget
+\[
+  \frac{9}{100}\sum_{j=0}^{\infty}\big(2^{-j}/5\big)^2
+  =\frac{9}{100}\frac4{75}=\frac3{625}=0.0048 .
+\]
+Its \href{2026-11-28-quadratic-mesh-refinement-obstruction/receipt.txt}
+{replay receipt} contains all three outputs. The counterexample theorem
+is analytic and supplies no explicit failing index.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Refuted. The limsup of the normalized increment is $+\infty$, and the normalized gap to the limit tends to $+\infty$.
+\par\textbf{Inputs.} The supplied report and the original third conjecture are identified
+above. The proof uses the Dirichlet form, compactness on the fixed host,
+elementary shape differentiation, and angular separation on a sector.
+\par\textbf{Limit.} Any fixed finite coefficient for all sufficiently fine dyadic increments
+fails. The number of nonstraight boundary vertices of maximizing masks
+diverges, and their removable area is at least $ch^2 B_J$.
+\par\textbf{Computation.} The arithmetic and star checks are exact. A violating mesh index, a
+quantitative slower rate, a coarse-mask upper certificate, and the
+one-percent global P\'olya bound remain undetermined here.
+\par\textbf{Checks.} The full analytic proof and its quantifiers were checked at intake.
+The three finite checks were run independently of the proof.
+They include no maximization over masks.\par\endgroup
+
+\par\clearpage\endgroup
+\end{document}

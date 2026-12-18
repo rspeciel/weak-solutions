@@ -1,0 +1,754 @@
+% Created: 2026-10-12
+% Edited: 2026-10-14, 2026-11-19, 2026-12-15
+% Merged from: RESULT.md; roadmap.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{target}[proposition]{Research target}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ind}{n_-}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\src}[1]{\par\smallskip\noindent{\footnotesize Source: \path{#1}.}\par\smallskip}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\title{A roadmap for planar Dirichlet P\'olya\\[3pt]
+\large Collective spectral loss from hard obstacles}
+\author{}
+\date{12 October 2026; circular-domain revision 14 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+}\makeatother
+\begin{document}
+\maketitle
+\section{Decision and mathematical scope}
+
+The target is
+\begin{equation}\label{eq:polya}
+ |\Omega|\lambda_j(\Omega)\geq4\pi j
+ \quad(j\geq1)
+\end{equation}
+for every nonempty bounded open $\Omega\subset\R^2$, with the Friedrichs
+Dirichlet Laplacian and multiplicities. Put
+\[
+ N_G(E)=\#\{j:\lambda_j(G)\leq E\},\qquad
+ d_G(E)=\frac{|G|E}{4\pi}-N_G(E).
+\]
+Thus \eqref{eq:polya} is equivalent to $d_G(E)\geq0$ at every $E>0$.
+Weak P\'olya is sufficient throughout this roadmap. Strictness on a restricted
+class must not be assumed to survive arbitrary-domain limits.
+
+
+Tang--Wang \cite[Theorem 1.2]{TW} handles simply connected components.
+For a disk with circular holes two distinct arguments remain open.
+One seeks a filling that preserves some strict violation, allowing
+rank and energy to change. The other bounds the continued interaction
+phase by the total one-obstacle credit, uniformly through resonances,
+closing gaps and unbounded hole counts.
+
+\section{Limits of prior estimates}
+The flat common-shift and joint-frame relaxations have different
+coefficient ceilings $4/B$ and $8/y$ in units of $\pi$, where
+$B=1.2927113915\ldots$ and $y$ is the positive root of $y=2\log(1+y)$.
+Signed full-spectrum kernels change the premises but must avoid the
+fixed-kernel cost gap. Critical perforations obstruct fixed positive
+Bergman multipliers. The weaker linear-tail hypothesis gives $3.5\pi$.
+For regularized optimizers the derivative ratio
+$(j+\varepsilon)/\varepsilon$ is unbounded. Fixed-width annuli show
+why local smoothness alone cannot bound relative outer-neighborhood area
+in the required regime.
+
+\section{A simple geometric reduction: a disk with circular holes}
+
+\begin{proposition}\label{prop:circles}
+To prove \eqref{eq:polya}, it suffices to prove it for every domain
+\[
+ D\setminus\bigcup_{\ell=1}^{s}\overline{B(c_\ell,r_\ell)},
+\]
+where $D$ is an open disk and the finitely many closed inner disks are
+pairwise disjoint and compactly contained in $D$. There is no uniform
+restriction on $s$, the radii, the gaps, or the distances to $\partial D$.
+By translation and scaling one may take $D=\D$.
+\end{proposition}
+\begin{proof}
+First let $U$ be smooth and bounded, with possibly several components,
+and choose a disk $D$ with $U\Subset D$. The open residual set
+$V=D\setminus\overline U$ can be filled in measure by an increasing sequence
+$K_n$ of finite unions of disjoint closed disks compactly contained in $V$.
+Here is an explicit construction. Choose finitely many grid squares with
+disjoint interiors and closures inside the residual open set, covering more
+than three quarters of its area. In each square put the disk of radius one
+third of its side. Their closures are disjoint, and they remove more than
+one quarter of the residual area, since $\pi>3$. Repeat in the remaining
+open set. Its area tends geometrically to zero.
+
+Set $U_n=D\setminus K_n$. Since $|\partial U|=0$,
+$|U_n|\to|U|$, and $U\subset U_n$. The assumed inequalities and domain
+monotonicity give, for every fixed $j$,
+\[
+ \lambda_j(U)\geq\lambda_j(U_n)
+ \geq\frac{4\pi j}{|U_n|}\longrightarrow\frac{4\pi j}{|U|}.
+\]
+No assertion about spectral convergence of this outer approximation is
+needed.
+
+For an arbitrary bounded open $\Omega$, choose a smooth inner exhaustion
+$U_m\Subset\Omega$ with $|U_m|\uparrow|\Omega|$, whose form domains have
+dense union in $H^1_0(\Omega)$. Such an exhaustion can be obtained from
+regular levels of smooth compactly supported exhaustion functions.
+Min--max and approximation of finite-dimensional smooth trial spaces give
+$\lambda_j(U_m)\downarrow\lambda_j(\Omega)$. Pass to the limit in
+$|U_m|\lambda_j(U_m)\geq4\pi j$. This also handles multiplicities and
+disconnected domains.
+\end{proof}
+
+This reduction puts every boundary component on a circle without introducing
+a conformal weight. It does not say that one hole suffices. The preliminary
+smooth reduction matters: directly filling the interior of the complement
+of an arbitrary open set can miss a positive-measure boundary.
+
+\subsection{Counterexamples and filling one hole}\label{sec:patching}
+
+\begin{proposition}[A finite circular counterexample suffices]
+\label{prop:circular-counterexample}
+If \eqref{eq:polya} fails for any nonempty bounded open set, then it fails
+for a disk minus finitely many pairwise disjoint closed interior disks.
+The transfer can preserve the violating eigenvalue index.
+\end{proposition}
+\begin{proof}
+Suppose $|\Omega|\lambda_j(\Omega)<4\pi j$. The smooth inner exhaustion
+in Proposition~\ref{prop:circles} supplies a smooth $U\Subset\Omega$
+with $|U|\lambda_j(U)<4\pi j$. For the finite disk packings there,
+$U\subset U_n$ and $|U_n|\to|U|$. Hence for all sufficiently large finite $n$,
+\[
+ |U_n|\lambda_j(U_n)\leq |U_n|\lambda_j(U)<4\pi j.
+\]
+Only domain monotonicity and area convergence are used at this second step.
+\end{proof}
+
+For $s\geq1$, write
+\[
+ \Omega=D\setminus\bigcup_{i=1}^s\overline{B_i},\qquad
+ \Omega^{(i)}=D\setminus\bigcup_{\ell\ne i}\overline{B_\ell}.
+\]
+Thus $\Omega^{(i)}$ fills the $i$th hole, including its boundary, and has
+exactly $s-1$ holes. The outer disk and all remaining disks are unchanged.
+
+\begin{target}[Counterexample-preserving filling]\label{target:patching}
+If $\Omega$ in this class violates P\'olya, then $\Omega^{(i)}$ violates
+P\'olya for at least one $i$. The violating rank and energy may change.
+\end{target}
+
+If this target holds, Proposition~\ref{prop:circular-counterexample} and
+finite descent give a counterexample on $D$, contradicting the disk theorem
+\cite[Theorem 1.2]{FLPSdisk}. Equivalently, choose a hypothetical circular
+counterexample with the smallest number of holes. Every single-hole filling
+then satisfies P\'olya at every energy, and the missing lemma must rule out
+this configuration. The minimum is over a nonempty subset of the integers;
+no compactness or geometric minimizer is asserted.
+Equivalently, it suffices to prove that a circular domain satisfies P\'olya
+whenever \emph{all} its single-hole fillings do. These simultaneous
+full-spectrum hypotheses are available in the minimal-counterexample
+argument and should be retained in a coupled estimate.
+
+The original universal deletion-preservation implication would, by
+contraposition, preserve a counterexample under \emph{every} single-hole
+filling. Target~\ref{target:patching} asks only for \emph{one} and still
+suffices. Even a construction of another circular counterexample with
+strictly fewer holes would suffice, without literally filling a hole.
+None of these descent statements has been proved here.
+
+\paragraph{The exact cost of a patch.}
+At an energy $E$ with surplus
+\[
+ S_\Omega(E):=N_\Omega(E)-\frac{|\Omega|E}{4\pi}>0,
+ \qquad a_i=|B_i|,
+\]
+define the count gain $L_i(E)=N_{\Omega^{(i)}}(E)-N_\Omega(E)\geq0$.
+Area accounting gives the endpoint-exact identity
+\begin{equation}\label{eq:patch-surplus}
+ S_{\Omega^{(i)}}(E)
+ =S_\Omega(E)+L_i(E)-\frac{a_iE}{4\pi}.
+\end{equation}
+Thus filling $B_i$ retains a violation at this same energy precisely when
+\begin{equation}\label{eq:patch-target}
+ L_i(E)>\frac{a_iE}{4\pi}-S_\Omega(E).
+\end{equation}
+Preserving a prescribed witnessing energy is an additional restriction;
+Target~\ref{target:patching} permits a different one.
+
+Bracketing gives the stronger elementary bound $L_i(E)\geq N_{B_i}(E)$.
+Consequently any hole with
+\begin{equation}\label{eq:patch-screen}
+ d_{B_i}(E)<S_\Omega(E)
+\end{equation}
+can already be filled while preserving the violation. In particular,
+$a_iE/(4\pi)<S_\Omega(E)$ suffices. For a counterexample with the minimum
+number of holes, every witnessing energy must instead satisfy, for all $i$,
+\begin{equation}\label{eq:minimal-hole-constraints}
+ N_{B_i}(E)\leq L_i(E)\leq\frac{a_iE}{4\pi}-S_\Omega(E),
+ \qquad d_{B_i}(E)\geq S_\Omega(E)>0.
+\end{equation}
+These are necessary constraints, not a contradiction. The elementary
+screen can spend the surplus and stop before all holes are filled.
+
+The obstacle formula below realizes $L_i(E)$ by compression of the
+resolvent of $\Omega^{(i)}$ to $B_i$, when $E$ avoids the filled-domain
+spectrum. The identity \eqref{eq:patch-surplus} itself needs no spectral
+exclusions. To prove the descent, one must exploit the full P\'olya
+hypothesis on every filled domain in a minimal configuration, or obtain a
+direct estimate forcing a suitable patch. The circle geometry alone does
+not make the current, multiply connected resolvent diagonal.
+
+\section{The bounded form of the missing estimate}
+
+Let $D$ be a connected Lipschitz container, $\Omega\subset D$ a Lipschitz
+open set, $H=D\setminus\overline\Omega$, and let
+$J:L^2(H)\to L^2(D)$ be extension by zero. At
+$E\notin\spec L_D$, define
+\[
+ C_H(E)=J^*(L_D-E)^{-1}J,\qquad m=N_D(E).
+\]
+The October 12 manuscript gives, with closed counts including a possible
+$\Omega$-eigenvalue at $E$,
+\begin{equation}\label{eq:index}
+ N_\Omega(E)=m-\ind(C_H(E)).
+\end{equation}
+Its endpoint proof uses the positive-potential limit and cannot be replaced
+by an unexplained limit of strict counts. Rearranging gives
+\begin{equation}\label{eq:boundedtarget}
+ \boxed{\quad
+ \ind(C_H(E))+d_D(E)\geq\frac{|H|E}{4\pi}.
+ \quad}
+\end{equation}
+This is \emph{exactly the unproved P\'olya inequality for $\Omega$}, expressed
+as an obstacle estimate. Its merit is that it identifies the compensation
+that must be retained. Below $\lambda_1(D)$ the negative index is zero;
+the container deficit supplies all the required payment. Thus
+$\ind(C_H)\geq |H|E/(4\pi)$ is already false there.
+
+There is a second elementary obstruction.
+\begin{proposition}[Two holes can remove the same mode]\label{prop:nonadd}
+The obstacle negative index is not superadditive over disjoint disk holes.
+\end{proposition}
+\begin{proof}
+Let $D$ be a disk and $K_1,K_2\Subset D$ two disjoint nonempty closed
+disks. Strict first-eigenvalue domain monotonicity gives
+$\lambda_1(D\setminus K_i)>\lambda_1(D)$: equality would extend a first
+eigenfunction by zero to a first eigenfunction on $D$, contradicting its
+strict positivity in the interior. Choose
+\[
+ \lambda_1(D)<E<
+ \min\{\lambda_2(D),\lambda_1(D\setminus K_1),
+                         \lambda_1(D\setminus K_2)\}.
+\]
+The containing count is one, and all three perforated counts, including
+that for $K_1\cup K_2$, are zero. Equation~\eqref{eq:index} therefore gives
+\[
+ \ind(C_{K_1}(E))=\ind(C_{K_2}(E))
+ =\ind(C_{K_1\cup K_2}(E))=1.
+\]
+Here $C_K$ means compression to the interior of $K$. The sum of the two
+individual indices is two, proving the assertion.
+\end{proof}
+
+The common low spectral space, not just the geometry of each hole, is
+essential. Uncompensated addition of the individual obstacle indices is
+therefore impossible; any per-hole accounting must retain shared modes
+and collective corrections.
+
+The same example also obstructs a naive filling argument. For
+$\Omega=D\setminus(K_1\cup K_2)$ at the displayed energy, filling either
+hole alone leaves the count zero, whereas filling both restores one mode.
+Thus the sum of the individual patch gains need not dominate the total
+gain from filling all holes. This example has no count surplus and does
+not refute the counterexample-conditional Target~\ref{target:patching}.
+
+\subsection*{A rigorous diagnostic already available}
+For an orthonormal containing eigenbasis $(\lambda_i,\phi_i)$, take
+$p\geq\max(1,m)$ and set
+\[
+ t_p=(\lambda_{p+1}-E)^{-1},\qquad
+ G_p=\left(\int_H\overline{\phi_i}\phi_j\right)_{i,j\leq p},
+\]
+\begin{equation}\label{eq:Bp}
+ B_p=t_pI+G_p^{1/2}
+ \operatorname{diag}_{i\leq p}\big((\lambda_i-E)^{-1}-t_p\big)G_p^{1/2}.
+\end{equation}
+The supplied theorem gives
+\[
+ N_\Omega(E)\leq m-\ind(B_p),\qquad
+ \ind(B_p)\uparrow\ind(C_H(E)),
+\]
+with eventual equality at each fixed admissible energy and configuration.
+A sufficient certificate is therefore
+\[
+ \ind(B_p)\geq
+ m-\left\lfloor\frac{|\Omega|E}{4\pi}\right\rfloor.
+\]
+If the right side is nonpositive, no obstacle estimate is needed. If it is
+positive, certified negative directions must include the full positive
+resolvent tail through $t_p$. An observed plateau in $\ind(B_p)$ is not a
+stopping certificate. The simpler negative-mode-only matrix can become
+vacuous near the next containing eigenvalue.
+
+I would use this method to check proposed geometric estimates, rather than
+make an unlimited collection of isolated matrix certificates the main proof
+project. No such matrix calculation was run for this roadmap.
+\par\smallskip\href{../circular-holes/2026-10-12-holonomy-extensions.tex}{Holonomy extensions, part~1.}
+
+\section{The analytic target: the full interaction phase}
+
+The older exterior reduction gives a more explicit analytic version of the
+same obstacle strategy. Let
+\[
+ K=\bigcup_{\ell=1}^{s}\overline{B(c_\ell,r_\ell)},
+ \qquad |c_i-c_j|>r_i+r_j,
+\]
+and let $S_K(k)$ be the exterior Dirichlet scattering matrix. Use the
+continuously lifted loss phase
+\[
+ \xi_K(E)=-\frac{1}{2\pi i}\log\det S_K(\sqrt E),
+ \qquad \xi_K(0)=0.
+\]
+The energy is $E=k^2$; $k$ is not a spectral rank. The sign agrees with a
+positive loss for a disk. A principal determinant argument is insufficient.
+The scattering normalization and trace formula are given in
+\cite[\S1, equations (1.1)--(1.2)]{GMWZ}.
+
+\subsection*{What is already reduced, and what is not}
+The detailed exterior report proves, using its stated scattering and heat
+inputs, the equivalence
+\begin{equation}\label{eq:extequiv}
+ \begin{gathered}
+ \eqref{eq:polya}\text{ for all bounded open sets}\\
+ \Updownarrow\\
+ \xi_K(E)\geq\frac E4\sum_\ell r_\ell^2
+ \quad\text{for every finite disk collection and every }E>0.
+ \end{gathered}
+\end{equation}
+Its argument was read for this assessment. It is an existing internal
+reduction, not a new theorem being claimed here. The analytic steps that
+must accompany its use are the following.
+
+Define the relative heat loss and its area-renormalized Laplace transform by
+\[
+ D_K(t)=t\int_0^\infty e^{-tE}\xi_K(E)\dd E,\qquad
+ F_K(t)=\frac{D_K(t)-|K|/(4\pi t)}{t}.
+\]
+If $\delta_K(E)=\xi_K(E)-|K|E/(4\pi)$ is negative at a continuity point
+$E_0>0$, a finite positive spectral test detects it. For $h>0$ put
+$a=h/(e^{hE_0}-1)$ and
+\[
+ \psi_m(E)=e^{-maE}(1-e^{-hE})^m\geq0.
+\]
+Normalized, these weights concentrate at $E_0$ as $m\to\infty$. Thus for
+some finite $m$,
+\[
+ \int\psi_m\delta_K
+ =\sum_{q=0}^m(-1)^q\binom mq F_K(ma+qh)<0.
+\]
+The report gives explicit dilution and outer-boundary errors transferring
+this \emph{finite} heat witness to a bounded perforated array. This proves
+the necessary direction of \eqref{eq:extequiv}; a single heat inequality
+would not do so.
+
+For the converse, increasing disk packings approximate a smooth compact
+obstacle in relative heat trace, including obstacles enclosing cavities.
+Finite witnesses transfer the disk inequality to those obstacles without
+assuming pointwise convergence of phases at cavity eigenvalues. Apply it
+to a large disk containing order $R^2$ disjoint copies of a fixed smooth
+domain as cavities. The outer disk's loss differs from its area term by
+$O_E(R)$, so division by the number of copies gives the sharp bounded-domain
+count. Smooth inner exhaustion then gives the arbitrary-open result.
+These limiting arguments explain why fixed separation or finitely many
+bounded parameter boxes cannot close the theorem.
+\par\smallskip\href{../all-domains/2026-09-11-proof-synthesis.tex}{Proof synthesis, part~3.}
+
+\subsection*{The explicit one-disk credit}
+Write
+\[
+ \Phi(x)=\xi_{\overline\D}(x),\qquad
+ \Delta(x)=\Phi(x)-x/4.
+\]
+For a continuous lift $\theta_n(t)=\arg(J_n(t)+iY_n(t))$ with limit
+$-\pi/2$ at zero, let $a_n(t)=\theta_n(t)/\pi+1/2$. Then
+\begin{equation}\label{eq:bessel}
+ \Phi(x)=a_0(\sqrt x)+2\sum_{n\geq1}a_n(\sqrt x).
+\end{equation}
+The factor two is angular multiplicity. The source's short proof gives
+$\Delta(x)>0$ for every $x>0$: the Wronskian and Nicholson integral imply
+\[
+ \theta_n'(t)=\frac{2}{\pi t(J_n(t)^2+Y_n(t)^2)}
+ >\frac{\sqrt{t^2-n^2}}{t}\quad(t>n).
+\]
+Consequently $a_n(t)>G_t(n)$, where
+\[
+ G_t(v)=\frac{\sqrt{t^2-v^2}-v\arccos(v/t)}{\pi}
+ \quad(0\leq v<t),\qquad G_t(v)=0\quad(v\geq t).
+\]
+Convexity in $v$ and the trapezoidal inequality give
+$G_t(0)+2\sum_{n\geq1}G_t(n)\geq2\int_0^\infty G_t(v)\dd v=t^2/4$.
+The Bessel identities are \cite[10.5.2, 10.9.30]{DLMF}; the required
+large-order convergence and the full derivation are retained in the exterior
+report. This is a quantitative starting point, although strict positivity
+alone gives no interaction bound.
+
+\subsection*{The missing inequality}
+On $\Gamma=\partial K$, let
+\[
+ (Q(k)f)(x)=\int_\Gamma\frac i4H_0^{(1)}(k|x-y|)f(y)\dd s_y,
+ \qquad \widetilde Q(k)=\bigoplus_\ell Q_\ell(k).
+\]
+These have the usual $H^{-1/2}\to H^{1/2}$ interpretation. For
+$\im k>0$, the normalized relative operator differs from the identity by
+a trace-class operator. Fix
+\[
+ \Xi_K(k)=\log\det(Q(k)\widetilde Q(k)^{-1})
+\]
+by its continuation from the positive imaginary axis at infinity, where
+it tends to zero. Hanisch--Strohmaier--Waters
+\cite[Theorems 1.6--1.7]{HSW} supplies this determinant formula.
+Their spectral-shift convention includes interior spectra; these cancel
+between the disjoint union and individual obstacles. Converting the
+remaining sign to the loss convention above gives
+\begin{equation}\label{eq:interaction}
+ \xi_K(k^2)=\sum_\ell\Phi(k^2r_\ell^2)
+                  +\frac1\pi\im\Xi_K(k+i0).
+\end{equation}
+Thus the main target is
+\begin{target}[Collective phase payment]\label{target:main}
+For every finite disjoint disk collection and every $k>0$,
+\begin{equation}\label{eq:main}
+ \boxed{\quad
+ \im\Xi_K(k+i0)\geq-\pi\sum_\ell\Delta(k^2r_\ell^2).
+ \quad}
+\end{equation}
+\end{target}
+This target is open and, through \eqref{eq:extequiv}, equivalent to full
+P\'olya. Writing it does not advance the proof. The research content must
+be an independently established estimate on the coupled kernel. Individual
+interior Dirichlet poles are handled by the upper-half-plane limit, not by
+inverting a singular real diagonal block.
+
+\section{Obstructions the next argument must survive}
+
+\paragraph{Independent obstacle estimates do not add.}
+For two disks, the Brownian sausages overlap with positive probability.
+The exterior report proves, with $r$ the smaller radius and $d$ the center
+distance,
+\[
+ D_{K_1}(t)+D_{K_2}(t)-D_{K_1\cup K_2}(t)
+ \geq\frac{r^4}{64t^2}e^{-(d+r/2)^2/t}>0.
+\]
+This refutes all-energy superadditivity of the loss phase. Proposition
+\ref{prop:nonadd} is its elementary bounded-count counterpart. The relevant
+claim is compensation by the total available excess, not nonnegative
+interaction.
+
+\paragraph{Neither monotone energy flow nor independent calibration works.}
+The proof synthesis supplies a three-unit-disk configuration with
+$\partial_k\xi_K(k^2)<-4$ at $k=13/5$. Its stored certificate is not rerun
+here. Cavity limits also rule out the proposed global monotonicities.
+Cycle 011 independently audits a two-circle counterexample to the proposed
+componentwise WKB dissipativity. For neutral constant charges, the real
+logarithmic energy is positive and the imaginary part is order $k^2$;
+the independent rotations introduce a negative order-$k$ imaginary term.
+This refutes that operator premise, not \eqref{eq:main}.
+
+\paragraph{Absolute small-norm determinant bounds are not a global plan.}
+Cycle 012 already tried splitting propagating and complementary blocks and
+paying both by $\norm T_1[-\log(1-\norm T)]/\norm T$.
+It supplied neither the necessary uniform bounds nor identification of the
+series logarithm with the canonical branch. Even at small frequency the
+two-circle constant-mode relative interaction approaches norm one.
+Near contact, fixed angular cutoffs lose control; summing absolute pair
+estimates incurs an unjustified quadratic cost in obstacle number.
+Revisiting that scheme requires changing these premises, not enlarging a
+table of sampled determinants.
+
+\paragraph{Positive finite potentials do not interpolate the desired bound.}
+The hard-obstacle area bound has a false analogue for finite positive
+barriers, including a certified barrier above the testing energy. A
+negative second Born correction explains the weak-coupling failure.
+Strong-resolvent convergence to the hard limit does not repair a bound that
+was false at intermediate couplings.
+
+\paragraph{Unchanged relative holonomy already misses a physical mode.}
+The October 12 small-hole annuli have physical count five, radial-cut count
+four, and relative completed-turn count four. Their positive trace-class
+generator nevertheless has the exact area trace. Regular finite-dimensional
+feedback preserves completed turns; the infinite internal identity defect
+is compact and has no bounded inverse. The full source family with
+multipoles is already known, and bounded positive-jet repairs are obstructed.
+Hence recovering positivity or another source representation is not the
+next missing lemma.
+
+\paragraph{A fixed topological correction is too small.}
+The square-frame gluing examples have one hole and fixed remaining
+area--energy product $\pi/16$, but a Dirichlet--Neumann continuation index
+$2q+1\to\infty$. The bounded Neumann norm remainder cannot pay it. Exact
+full phase sums retain the requisite information, but their comparison with
+the common trace form is still unproved. Isolated pair interface indices
+also fail to compose, even on three serial rectangles.
+
+These facts favor a collective phase or index estimate with all fractional
+information retained. They do not establish that any proposed collective
+estimate is correct.
+
+\section{Two-disk and cavity tests}
+The \href{../eccentric-annuli/2026-10-19-eccentric-verification.tex}{one-hole theorem}
+now covers the entire eccentric control family.
+For several holes the bounded target is still to exclude a minimal
+counterexample when every screen \eqref{eq:patch-screen} fails.
+
+\subsection{A two-disk interaction target}
+
+For two unit disks at center distance $2+\varepsilon$, $\varepsilon>0$,
+write the full boundary operator as
+\[
+ Q=\begin{pmatrix}Q_1&C_{12}\\ C_{21}&Q_2\end{pmatrix}.
+\]
+The Schur determinant gives the first substantive target
+\begin{equation}\label{eq:two}
+ \im\log\det\bigl(I-Q_1^{-1}C_{12}Q_2^{-1}C_{21}\bigr)
+ \geq-2\pi\Delta(k^2)
+ \quad(k>0,\ \varepsilon>0),
+\end{equation}
+with the same continued branch and limiting prescription. The compositions
+act on the corresponding Sobolev trace space; determinant cyclicity gives
+the equivalent ordering used in the exterior report.
+
+An all-frequency two-disk theorem would be a genuine intermediate result.
+It is not P\'olya for all doubly connected bounded domains, and it does not
+imply the many-disk target by pairwise summation. Even proving
+\eqref{eq:two} on a stated nontrivial parameter regime is worthwhile if the
+proof reveals an interaction estimate that could survive clustering.
+Circular annuli, already covered by \cite[Theorem 1.1]{FLPS}, are controls
+for normalizations rather than a new objective.
+
+\paragraph{A changed starting point: keep the collective logarithmic mode.}
+At fixed smooth separated geometry, the small-$k$ kernel expansion is
+\[
+ Q(k)=c(k)P+Q_0+O(k^2(1+|\log k|)),\qquad
+ c(k)=-\frac{\log(k/2)+\gamma}{2\pi}+\frac i4,
+\]
+where $Pf=\mathbf1\int_\Gamma f\dd s$ and
+\[
+ (Q_0f)(x)=-\frac1{2\pi}\int_\Gamma\log|x-y|f(y)\dd s_y.
+\]
+The expansion may first be read as a quadratic-form expansion on fixed
+smooth densities; stronger norm and uniformity claims require their own
+proof. The singular part has \emph{one total-charge direction}, not one
+independent direction per disk.
+
+There is a useful exact identity behind the neutral sector. For a smooth
+real density with $\int_\Gamma f\dd s=0$, its logarithmic single-layer
+potential $v$ decays at infinity and satisfies
+$-\Delta v=f\delta_\Gamma$. Integration by parts on all complementary
+pieces gives
+\begin{equation}\label{eq:neutral}
+ \langle f,Q_0f\rangle=\int_{\R^2}|\nabla v|^2\dd x>0
+ \qquad(f\ne0).
+\end{equation}
+Indeed neutrality gives $v=O(|x|^{-1})$ and
+$\nabla v=O(|x|^{-2})$, so there is no term at infinity; the jump of normal
+derivative accounts for $f$. If the energy vanished, $v$ would be constant,
+then zero by decay, forcing $f=0$. Complex densities follow by polarization.
+
+The first analytic calculation should use this \emph{collective} decomposition
+before taking any determinant estimate. Separate the total-charge mode,
+retain the full positive neutral logarithmic form, and compute the exact
+Schur correction from the nonconstant angular modes. Seek a bound on the
+\emph{argument} of the resulting operator; a large real logarithm caused by
+conditioning is not itself an adverse phase.
+
+This changes the failed independent-calibration and absolute-norm premises.
+It does not prove \eqref{eq:two}. Positivity in \eqref{eq:neutral} is at
+zero frequency, with geometry-dependent constants. Its missing quantitative
+continuation through positive energies and small gaps is the first real
+analytic difficulty.
+
+\paragraph{Required output of the first stage.}
+Produce an explicit one-sided phase inequality with a remainder that is
+bounded by $2\pi\Delta(k^2)$ on a stated regime. It must include the
+complementary angular contribution and the continuous logarithm. A sampled
+positive total defect, another determinant identity, or a condition merely
+restating \eqref{eq:two} is not that output. If the collective decomposition
+only reproduces the failed norm budget, reject that estimate before expanding
+the calculation.
+
+For a concrete first stress test, use
+\begin{equation}\label{eq:stress}
+             2\leq k\leq4,\qquad 0<\varepsilon\leq1.
+\end{equation}
+First remove any subregions covered by elementary one-disk or inclusion
+estimates, recording the exact inequalities used. Seek \eqref{eq:two} on
+the remaining regime with an error bound uniform as $\varepsilon\downarrow0$,
+and continue through the individual disk layer poles in this frequency
+range. This is a proposed bounded theorem, not an executed parameter study.
+Fixed-geometry $k\downarrow0$ asymptotics alone do not satisfy this milestone:
+the logarithmic phase already dominates the quadratic area cost there.
+Their purpose here is to identify the correct collective variables.
+
+\subsection{Uniformity regimes}
+
+After scaling, equal disks still have two independent parameters $k$ and
+$\varepsilon$. Unequal radii add a third. A uniform theorem must connect:
+\begin{enumerate}
+\item the fixed-geometry low-frequency logarithmic regime;
+\item a compact frequency range with all layer poles treated by continuation;
+\item near contact, where the angular cutoff must grow with the gap and the
+full tail must be controlled;
+\item large frequency, including glancing modes and trapped-ray effects;
+\item unequal-radius and large-separation limits.
+\end{enumerate}
+Do not combine asymptotics obtained with incompatible fixed parameters.
+For example, $k\downarrow0$ at fixed separation does not cover separation
+of order $1/k$ or a gap collapsing at a frequency-dependent rate.
+
+Use the existing multiple-scattering code only after checking its branch
+tracking and tail estimates. The retained six-ring data include winding
+errors of four and twelve phase units; small residuals did not detect them.
+A numerical proposal should record the full continued phase, an independently
+controlled angular tail, and its distance from the required budget.
+Numerics select or refute auxiliary estimates; they do not prove a uniform
+regime without validated errors.
+
+\subsection{Collective clusters and cavity resonances}
+
+This is the main many-obstacle problem, not a routine induction after two
+disks. Replace pairwise addition by a genuinely collective estimate that
+does not charge the same spectral direction repeatedly. The desired
+structure is a decomposition into cluster contributions with a total
+available credit no larger than $\pi\sum\Delta(k^2r_\ell^2)$, and with
+every intercluster correction retained. No such decomposition or estimate
+is presently proved.
+
+The simply connected theorem gives a concrete consistency condition for
+this stage. If a smooth compact obstacle $K$ encloses bounded complementary
+components $U_1,\ldots,U_q$, fill them to form $K^{\mathrm f}$. Define its
+extended loss to include these cavity spectra. Direct sum and area accounting
+give the exact identity
+\begin{equation}\label{eq:cavity}
+ \delta_K(E)=\delta_{K^{\mathrm f}}(E)+\sum_{a=1}^q d_{U_a}(E).
+\end{equation}
+If each actual cavity $U_a$ is simply connected, the new theorem makes
+every term in the sum nonnegative. It therefore explains how a full cavity
+resonance can be paid without demanding monotonicity of the phase itself.
+It does \emph{not} prove $\delta_{K^{\mathrm f}}\geq0$, and a cavity
+containing another obstacle island is multiply connected and remains part
+of the original problem.
+
+Finite disjoint disks have connected exterior. Their nearly closed clusters
+can nevertheless form long-lived resonant pockets. The first test beyond
+two obstacles should therefore be a three-disk configuration approaching
+a triangular pocket, with the resonance retained across the whole energy
+window. To use \eqref{eq:cavity} for positive gaps, one needs a quantitative
+one-sided comparison controlling leakage into the exterior, including the
+transition near each pocket eigenvalue. Pointwise convergence away from
+resonances is insufficient. This is a proposed lemma, not an available
+consequence of the simply connected theorem.
+The literal touching-disk limit is nonsmooth; use a justified smooth sealed
+comparison or prove the required extension of the relative heat and cavity
+identities before applying the smooth-obstacle formula at that limit.
+
+An estimate whose constant grows with a minimum-gap inverse or whose
+unpaid error is proportional to the number of pairs does not settle
+\eqref{eq:main}. It can still establish a restricted theorem, provided that
+restriction is explicit. The all-domain endpoint needs arbitrary finite
+configurations with no geometric lower cutoffs.
+
+
+\section*{Status and open questions}
+The \href{../circular-holes/2026-10-14-circular-counterexample-reduction.tex}{circular reduction}
+also treats perimeter-penalized extrema. The
+\href{2026-10-19-two-route-handoffs.tex}{collective synthesis}
+provides a full positive-tail response and index certificates. A rank
+bound or finite index recovery does not give the required lower bound.
+A useful test is the total-charge and neutral-mode Schur comparison
+on \eqref{eq:stress}, including all omitted angular modes and a uniform
+small-gap error. The historical two-circle calibration and absolute
+block-norm failures are recorded in the
+\href{../early-investigations/2026-09-19-unattended-campaign.tex}{September investigation}.
+For the continuation cost see
+\href{../circular-holes/2026-10-09-holes-boundary-transport.tex}{boundary transport}.
+
+\paragraph{Checks performed for this roadmap.}
+The geometric approximation and the two-hole nonadditivity argument are
+derived here. The 14 October revision checks strict counterexample transfer,
+the finite-descent quantifiers, and the patching identities and elementary
+screen. It also checks the primary disk theorem used as the base case.
+The neutral logarithmic energy identity was checked directly on 12 October.
+The exterior reduction, signs and normalization, full interaction target,
+bounded certificate formula and decisive corrective successors were read
+and compared. Current primary statements were checked for Tang--Wang,
+the annulus theorem, the relative scattering determinant, and the Bessel
+identities cited above. This is targeted source verification, not a general
+literature-completeness or novelty claim. The sources' long analytic proofs,
+old interval certificates, numerical spectra and Lean libraries were not
+independently rerun or fully reaudited.
+
+
+The two bounded reviews of the 14 October revision covered the
+counterexample-transfer and filling quantifiers. The older October 6
+computational companions were unavailable.
+\begin{thebibliography}{9}
+\bibitem{TW}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya inequality for simply connected planar domains},
+arXiv:2610.13139v1 (2026), Theorem 1.2.
+\url{https://arxiv.org/html/2610.13139v1}.
+\bibitem{FLPSdisk}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Euclidean balls},
+Invent. Math. \textbf{234} (2023), 129--169, Theorem 1.2.
+\url{https://arxiv.org/html/2203.07696v4}.
+\bibitem{FLPS}
+N.~Filonov, M.~Levitin, I.~Polterovich and D.~A.~Sher,
+\emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli},
+J. London Math. Soc. \textbf{113} (2026), e70425, Theorem 1.1.
+\url{https://doi.org/10.1112/jlms.70425}.
+\bibitem{GMWZ}
+J.~Galkowski, P.~Marchand, J.~Wang and M.~Zworski,
+\emph{The scattering phase: seen at last},
+SIAM J. Appl. Math. \textbf{84} (2024), 246--261,
+\S1, equations (1.1)--(1.2) and (1.5).
+\url{https://arxiv.org/html/2210.09908}.
+\bibitem{HSW}
+F.~Hanisch, A.~Strohmaier and A.~Waters,
+\emph{A relative trace formula for obstacle scattering},
+arXiv:2002.07291v4 (2022), Theorems 1.6--1.7.
+\url{https://arxiv.org/html/2002.07291v4}.
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+equations 10.5.2 and 10.9.30, and \S\S10.17, 10.19.
+\url{https://dlmf.nist.gov/10}.
+\end{thebibliography}
+
+\end{document}

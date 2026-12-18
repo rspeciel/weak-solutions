@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newcommand{\cref}[1]{\autoref{#1}}
+\newcommand{\Cref}[1]{\autoref{#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{proposal}[theorem]{Proposal}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sys}{\operatorname{sys}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\gradc}{\operatorname{grad}_{\!c}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\dd}{\,d}
+\newcommand{\e}{\mathrm e}
+
+\title{Plateau Spectral Functionals and Normalized Ricci Flow}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a smooth monotone cutoff that is constant near the origin, we compare a
+finite spectral functional with the zeta determinant on a compact family of
+area-one conformal metrics.  Conditional on an explicitly stated
+parameter-uniform spectral-action theorem, its conformal gradient converges
+to normalized Ricci flow with super-algebraic accuracy.
+\end{abstract}
+
+\section{The plateau specialization}
+\label{sec:plateau-setup}
+
+Let \(M\) be a closed connected oriented smooth surface.  Fix a conformal
+class \([g_0]\), restrict to
+\[
+  \mathcal M_1([g_0])
+  :=\{g\in[g_0]:\Area_g(M)=1\},
+\]
+and use the nonnegative Laplacian
+\[
+  \Delta_g=-\operatorname{div}_g\nabla_g,
+  \qquad
+  0=\lambda_0(g)<\lambda_1(g)\leq\lambda_2(g)\leq\cdots.
+\]
+Choose
+\[
+  w\in C_c^\infty(\mathbb R),\qquad
+  0\leq w\leq1,\qquad
+  w'\leq0\quad\text{on }[0,\infty),\qquad
+  w\equiv1\quad\text{on }[0,\varepsilon]
+\]
+for some \(\varepsilon>0\).  Choose \(R>\varepsilon\) with
+\(\supp w\cap[0,\infty)\subset[0,R]\), and define
+\[
+  \psi(s):=-\int_s^\infty\frac{w(r)}r\,\dd r,
+  \qquad
+  \cF_\Lambda(g):=\sum_{j\geq1}
+    \psi\!\left(\frac{\lambda_j(g)}\Lambda\right),
+\]
+and, for any real \(L^2(M,g)\)-orthonormal eigenbasis,
+\[
+  B_\Lambda^g(x):=\sum_{j\geq1}
+    w\!\left(\frac{\lambda_j(g)}\Lambda\right)\phi_j(x)^2.
+\]
+Both sums are finite and are independent of the choice of basis inside each
+eigenspace.  The plateau gives \(\psi(s)=\log s+C_w\) for
+\(0<s\leq\varepsilon\).
+
+Identify a conformal tangent vector \(2vg\), with
+\(\int_Mv\,\dd A_g=0\), with its speed \(v\).  The exact trace variation,
+applied to \(\psi'(s)=w(s)/s\), gives
+\begin{equation}
+\label{eq:exact-gradient}
+  \gradc\cF_\Lambda(g)
+  =-2\left(B_\Lambda^g-\overline B_\Lambda^g\right),
+  \qquad
+  \overline B_\Lambda^g:=\int_MB_\Lambda^g\,\dd A_g.
+\end{equation}
+
+\section{The analytic input}
+\label{sec:plateau-input}
+
+\begin{theorem}[Parameter-uniform plateau spectral action]
+\label{thm:plateau-input}
+Let \(\mathcal K\) be a \(C^\infty\)-compact family of smooth metrics on
+\(M\).  The Schwartz kernel below is taken relative to the moving measure
+\(\dd A_g\).  For every \(k,L\geq0\), there is
+\(C_{k,L,\mathcal K}>0\) such that
+\begin{equation}
+\label{eq:plateau-kernel}
+  \sup_{g\in\mathcal K}
+  \left\|
+    [w(\Delta_g/\Lambda)](x,x)
+    -c_w\Lambda
+    -\frac{K_g(x)}{12\pi}
+  \right\|_{C^k(M,g)}
+  \leq C_{k,L,\mathcal K}\Lambda^{-L},
+\end{equation}
+where
+\[
+  c_w:=\frac1{4\pi}\int_0^\infty w(s)\,\dd s.
+\]
+The same conclusion holds after finitely many derivatives in metric
+parameters on a compact parameter set, provided the parametrized family is
+smooth there.  Its constants may depend on that parameter set and on the
+number of derivatives.
+\end{theorem}
+
+\begin{remark}[Status of the input]
+\Cref{thm:plateau-input} is a standard consequence of the
+parameter-dependent semiclassical functional calculus for elliptic
+operators \cite{Seeley,Gilkey,Hormander}.  It is the essential external
+theorem in the plateau argument.
+A complete proof must track the moving \(L^2\) density, the diagonal
+Schwartz kernel, spatial derivatives, metric-parameter derivatives, and a
+uniform residual kernel.  Merely writing the formal heat coefficients does
+not establish all of those uniform statements.
+For purposes of the results below, \cref{thm:plateau-input} is
+therefore treated as an explicitly assumed analytic input.  The general
+references below describe the relevant calculus, but no pinpoint theorem is
+claimed here for this full moving-density and compact-parameter
+formulation.
+\end{remark}
+
+\begin{remark}[Why the plateau removes later coefficients]
+Put \(h=\Lambda^{-1/2}\).  The diagonal kernel of
+\(w(h^2\Delta_g)\) has a complete local expansion.  On a surface, its
+successive terms pair the heat invariants with
+\[
+  \int_0^\infty w(s)\,\dd s,\quad
+  w(0),\quad
+  w'(0),\quad
+  w''(0),\ldots.
+\]
+The first two terms are
+\[
+  \frac1{4\pi h^2}\int_0^\infty w(s)\,\dd s
+  +\frac{w(0)}{12\pi}K_g.
+\]
+Because \(w\equiv1\) near zero, \(w(0)=1\) and
+\(w^{(m)}(0)=0\) for \(m\geq1\).  Every later formal coefficient
+vanishes, and the full functional calculus supplies the
+\(O(h^\infty)=O(\Lambda^{-\infty})\) residual.
+\end{remark}
+
+\section{Curvature and the conformal gradient}
+\label{sec:plateau-curvature}
+
+The zero mode is \(\phi_0\equiv1\) because the area is one.  Subtracting its
+contribution from \cref{eq:plateau-kernel} gives
+\begin{equation}
+\label{eq:B-expansion}
+  B_\Lambda^g
+  =
+  c_w\Lambda-1+\frac{K_g}{12\pi}
+  +O_{C^\infty}(\Lambda^{-\infty}).
+\end{equation}
+Since
+\[
+  \overline K_g:=\int_MK_g\,\dd A_g=2\pi\chi(M),
+\]
+mean subtraction yields
+\begin{equation}
+\label{eq:defect-expansion}
+  B_\Lambda^g-\overline B_\Lambda^g
+  =
+  \frac{K_g-\overline K_g}{12\pi}
+  +O_{C^\infty}(\Lambda^{-\infty}).
+\end{equation}
+
+\begin{corollary}[Finite spectral Ricci identity]
+\label{cor:gradient}
+On every \(C^\infty\)-compact
+\(\mathcal K\subset\mathcal M_1([g_0])\), for all \(k,L\),
+\begin{equation}
+\label{eq:gradient-Ricci}
+  \sup_{g\in\mathcal K}
+  \left\|
+    6\pi\,\gradc\cF_\Lambda(g)
+    -(\overline K_g-K_g)
+  \right\|_{C^k}
+  \leq C_{k,L,\mathcal K}\Lambda^{-L}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Combine \cref{eq:exact-gradient} and \cref{eq:defect-expansion}:
+\[
+  6\pi\,\gradc\cF_\Lambda
+  =-12\pi(B_\Lambda-\overline B_\Lambda)
+  =\overline K-K+O_{C^\infty}(\Lambda^{-\infty}).
+\]
+\end{proof}
+
+\begin{corollary}[Balanced metrics have almost constant curvature]
+\label{cor:critical-curvature}
+For \(g\in\mathcal K\),
+\begin{equation}
+\label{eq:curvature-defect}
+  \|K_g-\overline K_g\|_{C^k}
+  \leq
+  C_{k,L,\mathcal K}
+  \left(
+    \Lambda^{-L}
+    +\inf_{c\in\mathbb R}\|B_\Lambda^g-c\|_{C^k}
+  \right).
+\end{equation}
+In particular, if \(g\) is conformally critical for \(\cF_\Lambda\), then
+\[
+  \|K_g-2\pi\chi(M)\|_{C^k}
+  \leq C_{k,L,\mathcal K}\Lambda^{-L}.
+\]
+\end{corollary}
+
+\begin{proof}
+Subtract spatial averages in \cref{eq:B-expansion}.  For the zero-order
+part of the \(C^k\) norm,
+\[
+  \|B-\overline B\|_\infty
+  \leq2\inf_{c\in\mathbb R}\|B-c\|_\infty;
+\]
+derivatives are unaffected by constants.  Exact criticality is equivalent
+to constancy of \(B_\Lambda^g\).
+\end{proof}
+
+\begin{corollary}[No high-energy false equilibria]
+\label{cor:no-false-equilibria}
+Let \(\mathcal K\subset\mathcal M_1([g_0])\) be \(C^\infty\)-compact,
+let \(\Lambda_\nu\to\infty\), and suppose
+\(g_\nu\in\mathcal K\) is conformally critical for
+\(\cF_{\Lambda_\nu}\).  Then, for every \(k,L\),
+\[
+  \|K_{g_\nu}-2\pi\chi(M)\|_{C^k}
+  =O_{k,L,\mathcal K}(\Lambda_\nu^{-L}).
+\]
+Every smooth limit is the constant-curvature metric in the conformal class,
+modulo conformal automorphisms on the sphere.  In particular, if one fixed
+metric is critical along an unbounded sequence of cutoffs, then it has
+constant curvature.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{cor:critical-curvature}.  The statement about limits follows
+from smooth convergence of curvature and uniqueness of uniformization with
+the stated spherical qualification.
+\end{proof}
+
+\section{Relative determinant values}
+\label{sec:plateau-relative-values}
+
+Let
+\[
+  \cD(g):=\log\det'\Delta_g.
+\]
+The equal-area Polyakov formula \cite{OPS} gives, for a mean-zero conformal
+speed \(v\),
+\begin{equation}
+\label{eq:det-gradient}
+  D\cD_g[2vg]
+  =-\frac1{6\pi}\int_MvK_g\,\dd A_g,
+  \qquad
+  6\pi\,\gradc\cD(g)=\overline K_g-K_g.
+\end{equation}
+
+\begin{theorem}[Super-algebraic relative-value approximation]
+\label{thm:relative-values}
+Let \(\mathcal K\subset\mathcal M_1([g_0])\) be \(C^\infty\)-compact.
+For every \(L\) there is \(C_{L,\mathcal K}\) such that
+\begin{equation}
+\label{eq:relative-values}
+  \sup_{g,h\in\mathcal K}
+  \left|
+    \cF_\Lambda(g)-\cF_\Lambda(h)
+    -\log\frac{\det'\Delta_g}{\det'\Delta_h}
+  \right|
+  \leq C_{L,\mathcal K}\Lambda^{-L}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix a reference metric \(g_0\) in the conformal class and represent
+metrics in \(\mathcal K\) by their normalized conformal factors.  For each
+pair \(g,h\), interpolate those factors linearly and renormalize area.
+The image of
+\(\mathcal K\times\mathcal K\times[0,1]\) under this construction is a
+\(C^\infty\)-compact family; in particular, the normalized conformal speeds
+of these paths are uniformly bounded there.  Along any resulting path
+\(g_s\), subtract
+\cref{eq:det-gradient} from the first variation of \(\cF_\Lambda\).
+\Cref{eq:B-expansion} makes the area and zero-mode terms disappear against
+the mean-zero speed, and its curvature term agrees exactly with
+\cref{eq:det-gradient}.  The remaining derivative is uniformly
+\(O_L(\Lambda^{-L})\).  Integration over \(0\leq s\leq1\) proves the
+claim.
+\end{proof}
+
+\section{Finite coordinates and family dependence}
+\label{sec:plateau-finite-coordinates}
+
+Uniform spectral counting on \(\mathcal K\), obtained for example from the
+ordinary heat-trace bound, gives a constant
+\(c_{\mathcal K}>0\) such that
+\[
+  \lambda_N(g)\geq c_{\mathcal K}N
+\]
+for all sufficiently large \(N\) and every \(g\in\mathcal K\).  Choose
+\[
+  0<a<\frac{c_{\mathcal K}}R,
+  \qquad
+  \Lambda_N:=aN.
+\]
+Then every eigenvalue carrying a nonzero term in \(\cF_{\Lambda_N}\) lies
+strictly below \(\lambda_N(g)\), uniformly on \(\mathcal K\).  Thus
+\(\cF_{\Lambda_N}\) is represented on a neighborhood of \(\mathcal K\) by
+the smooth symmetric coordinatewise nondecreasing function
+\[
+  F_N^{\mathrm{plat}}:(0,\infty)^N\longrightarrow\mathbb R,
+  \qquad
+  F_N^{\mathrm{plat}}(x_1,\ldots,x_N)
+  :=\sum_{j=1}^N\psi\!\left(\frac{x_j}{aN}\right).
+\]
+\Cref{eq:gradient-Ricci}, \cref{eq:curvature-defect}, and
+\cref{eq:relative-values} then hold
+with \(O(N^{-L})\) errors.
+
+\begin{remark}[The scale is not global without a global counting bound]
+The constant \(a\) depends on the compact family through
+\(c_{\mathcal K}\).  This construction therefore does \emph{not} by itself
+produce one fixed sequence \(F_N^{\mathrm{plat}}\) known to work on the
+entire unrestricted conformal class.  Any global optimization program must
+first specify a globally defined truncation/scale, or obtain the required
+uniform spectral counting bound independently.
+\end{remark}
+
+\begin{remark}[Heat cutoff versus plateau cutoff]
+The independent heat-cutoff construction in Document~4 has a canonical
+semigroup and loop interpretation and uses only ordinary heat estimates,
+but its first-\(N\) error is \(O((\log N)/N)\).  The plateau sacrifices that
+literal heat interpretation and relies on the stronger external input
+\cref{thm:plateau-input}, in exchange for super-algebraic accuracy on every
+fixed compact metric family.
+\end{remark}
+
+\section{The Ricci vector field and its exact Lyapunov identity}
+\label{sec:spectral-ricci-flow}
+
+Set
+\[
+  X_\Lambda(g):=6\pi\,\gradc\cF_\Lambda(g).
+\]
+The formal conformal evolution
+\begin{equation}
+\label{eq:spectral-flow}
+  \partial_\tau g=2X_\Lambda(g)g
+\end{equation}
+preserves area because \(X_\Lambda\) has mean zero.  Along every smooth
+solution for which the calculation is justified,
+\begin{equation}
+\label{eq:Lyapunov}
+  \frac{\dd}{\dd\tau}\cF_\Lambda(g(\tau))
+  =
+  6\pi\|\gradc\cF_\Lambda(g(\tau))\|_{L^2(g(\tau))}^2
+  \geq0.
+\end{equation}
+On a fixed compact metric family, \cref{eq:gradient-Ricci} gives
+\[
+  X_\Lambda(g)
+  =\overline K_g-K_g+O_{C^\infty}(\Lambda^{-\infty}),
+\]
+so \cref{eq:spectral-flow} has the normalized Ricci vector field
+\[
+  \partial_\tau g=2(\overline K_g-K_g)g
+\]
+as its super-algebraic \(C^\infty\)-compact-family limit.
+Along a smooth normalized Ricci flow, the determinant satisfies the exact
+parallel identity
+\begin{equation}
+\label{eq:det-Ricci-Lyapunov}
+  \frac{\dd}{\dd\tau}\log\det'\Delta_{g(\tau)}
+  =
+  \frac1{6\pi}
+  \int_M(K_g-\overline K_g)^2\,\dd A_g
+  \geq0,
+\end{equation}
+which follows immediately from \cref{eq:det-gradient}.
+
+\begin{remark}[No full infinite-dimensional flow theorem here]
+The vector-field identity and \cref{eq:Lyapunov} do not prove local
+well-posedness of \cref{eq:spectral-flow} in the full Fr\'echet manifold of
+smooth metrics, nor convergence of such full flows.  The rigorous
+compact-time dynamical statement is restricted to fixed finite-dimensional
+conformal models and is proved separately in Document~3.
+\end{remark}
+
+\section{Scope and limitations}
+
+Once \cref{thm:plateau-input} is accepted in its stated parameter-uniform
+form, every subsequent sign and constant is forced:
+\[
+  \frac{K}{12\pi}
+  \xrightarrow{\text{mean subtraction}}
+  \frac{K-\overline K}{12\pi}
+  \xrightarrow{\gradc=-2(\,\cdot\,)}
+  \frac{\overline K-K}{6\pi}.
+\]
+The term called the ``nonlocal correction'' on a homogeneous surface need
+not vanish as an unaveraged scalar; homogeneity makes it constant, so its
+\emph{mean-zero gradient contribution} vanishes exactly.
+
+\begin{thebibliography}{9}
+
+\bibitem{Gilkey}
+P.~B. Gilkey,
+\emph{Invariance Theory, the Heat Equation, and the Atiyah--Singer Index
+Theorem},
+2nd ed., Studies in Advanced Mathematics, CRC Press, Boca Raton, FL, 1995.
+
+\bibitem{Hormander}
+L.~H\"ormander,
+\emph{The Analysis of Linear Partial Differential Operators III},
+Grundlehren der mathematischen Wissenschaften, vol.~274,
+Springer-Verlag, Berlin, 1985.
+
+\bibitem{OPS}
+B.~Osgood, R.~Phillips, and P.~Sarnak,
+\emph{Extremals of determinants of Laplacians},
+J. Funct. Anal. \textbf{80} (1988), no.~1, 148--211.
+
+\bibitem{Seeley}
+R.~T. Seeley,
+\emph{Complex powers of an elliptic operator},
+in \emph{Singular Integrals},
+Proc. Sympos. Pure Math., vol.~10, Amer. Math. Soc., Providence, RI, 1967,
+pp.~288--307.
+
+\end{thebibliography}
+
+\end{document}

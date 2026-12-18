@@ -1,0 +1,280 @@
+% Compile with pdflatex, rerunning until references and bookmarks stabilize.
+% The bibliography is included below.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,hmargin=1.1in,vmargin=1.06in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Spectral independence of geodesic restrictions on hyperbolic surfaces}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H^2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\SL}{SL}
+
+\title[Geodesic restrictions on hyperbolic surfaces]
+{Spectral independence of geodesic restrictions\\
+on hyperbolic surfaces}
+
+\begin{document}
+\maketitle
+
+Let \(M\) be a closed connected hyperbolic surface of curvature \(-1\).
+Write \(\Delta\) for the nonnegative Laplace--Beltrami operator,
+\(E_\lambda=\ker(\Delta-\lambda)\) for its eigenspaces, and \(\A(M)\)
+for their algebraic direct sum.
+
+\begin{theorem}\label{thm:restriction}
+Let \(I\) be a geodesic segment of positive length in \(M\).
+If \(u_j\in E_{\lambda_j}\) for pairwise distinct eigenvalues
+\(\lambda_1,\ldots,\lambda_N\), then
+\[
+   \left.\sum_{j=1}^N u_j\right|_I=0
+   \quad\Longrightarrow\quad
+   u_j|_I=0 \quad\text{for every }j.
+\]
+\end{theorem}
+
+Equivalently, the kernel of restriction to \(I\) on \(\A(M)\) is
+invariant under \(\Delta\).
+
+\begin{corollary}\label{cor:finite}
+For all but finitely many complete geodesics in \(M\), restriction
+to any subarc of positive length is injective on \(\A(M)\).
+\end{corollary}
+
+\begin{proof}
+If a nonzero finite spectral sum vanishes on a subarc, then by
+Theorem~\ref{thm:restriction} some nonzero eigenfunction vanishes there.
+By real analyticity this eigenfunction vanishes along the entire geodesic.
+Thus the exceptional geodesics are precisely those contained in the
+nodal set of some nonzero eigenfunction. Judge and Mondal
+\cite[Theorem~1.1]{JM} proved that there are only finitely many such
+geodesics, counted as unparametrized images.
+\end{proof}
+
+\section*{Proof of Theorem~\ref{thm:restriction}}
+
+We transfer the relation on the geodesic to a family of expanding
+hypercycles. Rescaling the tangential variable gives a limiting
+identity along every horocycle. Spherical averaging then separates
+the eigenvalues.
+
+Passing to the orientation double cover if necessary, write
+\(M=\Gamma\backslash\HH\), where \(\Gamma<G=\PSL_2(\R)\).
+Lift the \(u_j\) to the upper half-plane and arrange that a lift of
+\(I\) lies on the imaginary axis. In the coordinates
+\[
+   z(t,\theta)=i e^{t-i\theta},\qquad
+   t\in\R,\quad |\theta|<\pi/2,
+\]
+the metric is \(\sec^2\theta\,(dt^2+d\theta^2)\).
+Let \(r(z)=-\overline z\) and set
+\(U_j=(u_j+u_j\circ r)/2\). We also write \(U_j(t,\theta)\)
+for \(U_j(z(t,\theta))\). By analyticity and reflection symmetry,
+\begin{equation}\label{eq:data}
+   \sum_j U_j(t,0)=0,\qquad
+   \partial_\theta U_j(t,0)=0 \quad (t\in\R).
+\end{equation}
+We will show that every \(U_j\) vanishes identically.
+
+\subsection*{Propagation of the trace relation}
+Each \(U_j\) satisfies
+\[
+   (\partial_t^2+\partial_\theta^2)U_j
+     =-\lambda_j\sec^2\theta\,U_j .
+\]
+Taking the Fourier transform in \(t\), with phase \(e^{-it\xi}\),
+and using the second condition in \eqref{eq:data} gives
+\begin{equation}\label{eq:propagation}
+   \widehat U_j(\xi,\theta)
+     = S_j(\theta,\xi)\widehat U_j(\xi,0),
+\end{equation}
+where, with primes denoting \(\theta\)-derivatives,
+\[
+   S_j''=(\xi^2-\lambda_j\sec^2\theta)S_j,\qquad
+   S_j(0,\xi)=1,\quad S_j'(0,\xi)=0.
+\]
+To justify \eqref{eq:propagation}, work in \(\mathcal D'(\R_\xi)\),
+where the growth of \(S_j\) at infinity is immaterial. On each closed
+substrip, compactness of \(M\) gives uniform bounds on the coordinate
+derivatives of \(U_j\), so
+\(F_j=(\widehat U_j,\partial_\theta\widehat U_j)^{\mathsf T}\)
+depends smoothly on \(\theta\) as a distribution. If \(B_j\) is the
+fundamental matrix of the ODE with \(B_j(0,\xi)=\mathrm{Id}\), then
+\(\partial_\theta(B_j^{-1}F_j)=0\). Evaluating at \(\theta=0\)
+gives \eqref{eq:propagation}.
+
+Set
+\[
+   T_\delta=\frac{\pi}{2}-\delta,\qquad
+   W_{j,\delta}(\eta)=
+      2e^{-\eta T_\delta/\delta}S_j(T_\delta,\eta/\delta).
+\]
+For some \(R>0\) and all sufficiently small \(\delta>0\), we claim that
+\begin{equation}\label{eq:bound}
+   |W_{j,\delta}(\eta)-1|\leq \tfrac12
+   \qquad (\operatorname{Re}\eta>R,\ 1\leq j\leq N).
+\end{equation}
+Indeed, put \(k=\eta/\delta\) and
+\(w(\theta)=2e^{-k\theta}S_j(\theta,k)\). Variation of constants gives
+\[
+   w(\theta)=1+e^{-2k\theta}
+     -\frac{\lambda_j}{2k}\int_0^\theta
+       (1-e^{-2k(\theta-v)})\sec^2v\,w(v)\dd v .
+\]
+On \(C([0,T_\delta])\) the integral operator has norm at most
+\(\lambda_j\delta\cot\delta/|\eta|\leq\lambda_j/R\).
+For \(R\) large this gives \(\|w\|_\infty\leq 3\), whence
+\[
+   |W_{j,\delta}(\eta)-1|
+   \leq e^{-2RT_\delta/\delta}+3\lambda_j/R .
+\]
+This proves \eqref{eq:bound} upon increasing \(R\).
+
+Fix \(m\) with \(\lambda_m>0\). By holomorphic dependence on the ODE
+parameter and \eqref{eq:bound}, the ratios \(W_{m,\delta}/W_{j,\delta}\)
+are holomorphic and uniformly bounded on \(\operatorname{Re}\eta>R\).
+By Montel's theorem, along a common sequence
+\(\delta\to0\) they converge smoothly on compact subsets of
+\((R,\infty)\). For arbitrary \(\psi\in C_c^\infty((R,\infty))\), set
+\[
+   q_{j,\delta}=\psi\,\frac{W_{m,\delta}}{W_{j,\delta}},
+   \qquad
+   q_{j,\delta}(\eta)=\int_\R k_{j,\delta}(s)e^{is\eta}\dd s ,
+\]
+extending the symbols by zero. Then \(k_{j,\delta}\to k_j\) in
+the Schwartz space, and \(q_{m,\delta}=\psi\) for every \(\delta\).
+
+The ratios cancel the dependence on \(j\) in the product
+\[
+   q_{j,\delta}(\delta\xi) S_j(T_\delta,\xi)
+     =\psi(\delta\xi) S_m(T_\delta,\xi).
+\]
+Multiplying \eqref{eq:propagation} at
+\(\theta=T_\delta\) by \(q_{j,\delta}(\delta\xi)\), summing over \(j\),
+and using \eqref{eq:data} gives, by Fourier inversion,
+\begin{equation}\label{eq:convolution}
+   \sum_j\int_\R k_{j,\delta}(s)
+     U_j(t+\delta s,T_\delta)\dd s=0
+   \qquad (t\in\R).
+\end{equation}
+
+\subsection*{Passage to horocycles}
+Write \(n_xz=z+x\) and \(a_yz=yz\). We claim that
+\begin{equation}\label{eq:horocycle}
+   \sum_j\int_\R k_j(s)U_j(gn_si)\dd s=0
+   \qquad (g\in G).
+\end{equation}
+Although \(U_j\) need not descend to \(M\), the functions
+\(u_j\) and \(u_j\circ r\) are invariant under
+\(\Gamma\) and \(\Gamma'=r\Gamma r\), respectively.
+
+Fix \(g\in G\). Along a further subsequence there exist
+\(x_\delta\to1\) such that, writing \(g_\delta=n_{x_\delta}a_\delta\),
+\begin{equation}\label{eq:frames}
+   \Gamma g_\delta\longrightarrow\Gamma g,\qquad
+   \Gamma'g_\delta\longrightarrow\Gamma'g .
+\end{equation}
+Indeed, let \(x\) be uniform on \([1/2,3/2]\). If \(\Gamma\) and
+\(\Gamma'\) are incommensurable, the equidistribution theorem of
+Marklof and Str\"ombergsson \cite[Theorem~5]{MS} gives convergence
+in law of
+\[
+   (x,\Gamma n_xa_\delta,\Gamma'n_xa_\delta)
+\]
+to the product of the uniform measure and the two Haar probability
+measures. If \(\Gamma\) and \(\Gamma'\) are commensurable, apply the
+same theorem to the single lattice \(\Gamma\cap\Gamma'\) and project
+to the two quotients. In both cases we use the full preimages in
+\(\SL_2(\R)\), where the diagonal matrix
+\(\operatorname{diag}(e^{-\tau},e^\tau)\) acts by \(a_{e^{-2\tau}}\).
+The point \((1,\Gamma g,\Gamma'g)\) belongs to the support of the
+limiting measure in either case. Taking successively smaller neighborhoods
+of this point gives \eqref{eq:frames}.
+
+Now take \(t=\log x_\delta\) in \eqref{eq:convolution}. We have the
+exact identity
+\[
+   z(\log x_\delta+\delta s,T_\delta)
+     =x_\delta e^{\delta(s+i)}
+     =g_\delta\left(x_\delta\frac{e^{\delta(s+i)}-1}{\delta}\right).
+\]
+The point inside the parentheses tends to \(s+i=n_si\). Thus
+\eqref{eq:frames}, applied separately to \(u_j\) and \(u_j\circ r\), gives
+\[
+   U_j(\log x_\delta+\delta s,T_\delta)\longrightarrow U_j(gn_si)
+\]
+for each \(s\). Boundedness of the \(U_j\) and Schwartz convergence of
+the kernels give \eqref{eq:horocycle} by dominated convergence.
+
+\subsection*{Separation of the eigenvalues}
+Let \(K<G\) be the stabilizer of \(i\), with Haar probability measure
+\(dk\). The spherical mean formula gives
+\[
+   \int_K U_j(gkn_si)\dd k
+      =p_{\lambda_j}(1+s^2/2)U_j(gi),
+\]
+since \(\cosh d(i,n_si)=1+s^2/2\). Here \(p_\lambda\) is the solution
+regular at \(v=1\) of
+\begin{equation}\label{eq:spherical}
+   \big((1-v^2)p_\lambda'(v)\big)'=\lambda p_\lambda(v),
+   \qquad p_\lambda(1)=1 .
+\end{equation}
+Indeed, averaging the eigenfunction equation in polar coordinates
+gives this ODE with \(v\) the hyperbolic cosine of the radius.
+For \(\lambda>0\), the radial function \(h(t)=p_\lambda(\cosh t)\)
+satisfies
+\[
+   \big(|h'|^2+\lambda|h|^2\big)'=-2\coth t\,|h'|^2
+   \qquad(t>0).
+\]
+Thus \(|h|\leq1\). For \(\lambda=0\) we have \(p_0=1\).
+
+Averaging \eqref{eq:horocycle} over \(g\mapsto gk\) gives
+\[
+   \sum_j b_jU_j=0 \quad\text{on }\HH,\qquad
+   b_j=\int_\R k_j(s)p_{\lambda_j}(1+s^2/2)\dd s .
+\]
+Applying \(\prod_{j\ne m}(\Delta-\lambda_j)\) yields \(b_mU_m=0\).
+
+Suppose \(U_m\not\equiv0\). Then \(b_m=0\) for every
+\(\psi\in C_c^\infty((R,\infty))\). Since \(k_m=\widehat\psi/(2\pi)\),
+the Fourier transform of \(s\mapsto p_{\lambda_m}(1+s^2/2)\) vanishes
+on \((R,\infty)\). By evenness it is supported in \([-R,R]\).
+The Paley--Wiener theorem therefore gives an entire even extension
+of this function of \(s\). Its Taylor series in \(s^2=2(v-1)\) gives
+an entire extension of \(p_{\lambda_m}(v)\).
+
+Equation \eqref{eq:spherical} now holds on \([-1,1]\). Multiplying by
+\(\overline{p_{\lambda_m}}\) and integrating by parts gives
+\[
+   -\int_{-1}^1(1-v^2)|p_{\lambda_m}'(v)|^2\dd v
+     =\lambda_m\int_{-1}^1|p_{\lambda_m}(v)|^2\dd v ,
+\]
+which contradicts \(\lambda_m>0\) and \(p_{\lambda_m}(1)=1\).
+Thus \(U_m\equiv0\) for every positive eigenvalue in the sum.
+On the imaginary axis \(u_m=U_m\), and the remaining constant term,
+if present, vanishes by \eqref{eq:data}. \hfill\(\square\)
+
+\begin{thebibliography}{2}
+\bibitem{JM}
+C. Judge and S. Mondal,
+\href{https://doi.org/10.1090/proc/13544}{\emph{Geodesics and nodal sets of
+Laplace eigenfunctions on hyperbolic manifolds}},
+Proc. Amer. Math. Soc. \textbf{145} (2017), 4543--4550.
+\href{https://arxiv.org/pdf/1601.05697\#page=1}{arXiv:1601.05697}.
+
+\bibitem{MS}
+J. Marklof and A. Str\"ombergsson,
+\href{https://doi.org/10.1007/s10955-014-0935-9}{\emph{Power-law distributions
+for the free path length in Lorentz gases}},
+J. Stat. Phys. \textbf{155} (2014), 1072--1086.
+\href{https://arxiv.org/pdf/1310.0328\#page=8}{arXiv:1310.0328}.
+\end{thebibliography}
+\end{document}

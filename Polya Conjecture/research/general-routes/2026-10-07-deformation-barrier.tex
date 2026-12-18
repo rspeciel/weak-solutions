@@ -1,0 +1,1157 @@
+% Created: 2026-10-07
+% Edited: 2026-11-19, 2026-12-15
+% Merged from: RESULT.md; adaptive/AUDIT.md; adaptive/RESULT.md; annulus/AUDIT.md; annulus/RESULT.md; conformal/AUDIT.md; conformal/RESULT.md; curvature/AUDIT.md; curvature/RESULT.md
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03BC}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{03BD}{\ensuremath{\nu}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{2191}{\ensuremath{\uparrow}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2193}{\ensuremath{\downarrow}}
+\DeclareUnicodeCharacter{2202}{\ensuremath{\partial}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+}\makeatother
+\begin{document}\setlength{\emergencystretch}{5em}
+\hypertarget{deformation-barriers-for-planar-dirichlet-puxf3lya}{%
+\section{Deformation barriers for planar Dirichlet Pólya}\label{deformation-barriers-for-planar-dirichlet-puxf3lya}}
+
+
+\paragraph{Which barriers fail?}
+Let $g_k=A\lambda_k/(4\pi k)-1$ on an area-preserving path with
+absolutely continuous ordered eigenvalues. From a disk, the inequality
+$g_k'\ge-C_k g_k$ almost everywhere on $0<g_k<\varepsilon_k$ with
+$C_k$ integrable across a proposed first zero excludes that zero.
+On a preceding interval $[s,t]$ in the strip,
+$g_k(t)\ge g_k(s)\exp(-\int_s^t C_k)$.
+Toward a disk, the corresponding condition $g_k'\le C_k g_k$ prevents
+a positive component from emerging at zero. At clusters the ordered
+one-sided rates require the entire Hadamard matrix.
+The annulus refutes a common coefficient finite almost everywhere,
+even on a regular interval of the flow. The ellipse and conformal
+examples refute bounded coefficients near a given time. The latter
+two leave open integrable singularities. All three allow
+\href{2026-10-08-rank-sensitive-deformation.tex}{rank-dependent barriers}.
+
+A strict violation on any bounded open set would survive restriction
+to a smooth relatively compact neighborhood of the supports of
+$k$ compactly supported smooth trial functions whose maximal Rayleigh
+quotient is below $4\pi k/A$. Such trials exist by form density.
+One can connect finitely many components by thin tubes and smooth
+outwards at arbitrarily small area cost, retaining the strict margin
+by domain monotonicity. This leaves holes. Small area does not
+control the capacity cost of a slit.
+
+\hypertarget{f-adaptive-result-md}{}
+\hypertarget{adaptive-perimeter-descent-with-spectral-barriers}{%
+\subsection{Adaptive perimeter descent with spectral barriers}\label{adaptive-perimeter-descent-with-spectral-barriers}}
+
+Prepared 8 October 2026 in the investigation directory assigned on 7 October. Status: \textbf{proved first-order alternative and actual obstructions; no Pólya proof}.
+
+\hypertarget{question-and-orientation}{%
+\subsubsection{Question and orientation}\label{question-and-orientation}}
+
+Can one adapt an area-preserving deformation so that it decreases perimeter while preventing a hypothetical Pólya violation from disappearing, and eventually reaches a disk?
+
+For a fixed rank, write
+
+\[
+R_k(\Omega)=\frac{|\Omega|\lambda_k(\Omega)}{4\pi k}.
+\]
+
+A particularly strong sufficient spectral requirement, on a path toward a disk, is \(\dot\lambda_k\le0\) at fixed area. A violation \(R_k<1\) then persists. The weaker no-crossing requirement only concerns the forbidden crossing of \(R_k=1\), with quantitative control near that level. The results below distinguish these requirements: they obstruct the strong requirement, including arbitrarily near the threshold, but do not refute a barrier restricted to the subthreshold region.
+
+\hypertarget{1-an-exact-first-order-alternative}{%
+\subsubsection{1. An exact first-order alternative}\label{1-an-exact-first-order-alternative}}
+
+Let \(\Omega\subset\mathbb R^2\) have compact smooth boundary. Write \(A=|\Omega|\), \(P=|\partial\Omega|\), and let \(\kappa\) be signed curvature with the convention that a circle of radius \(r\) has \(\kappa=1/r\). Choose finitely many \textbf{simple} eigenvalues \(\lambda_{k_1},\ldots,\lambda_{k_s}\), with real normalized eigenfunctions \(u_j\). Put
+
+\[
+q_j=(\partial_\nu u_j)^2,\qquad
+\overline h=P^{-1}\int_{\partial\Omega}h\,ds,\qquad
+p=\kappa-\overline\kappa,\qquad g_j=q_j-\overline q_j.
+\]
+
+Use the boundary \(L^2\) inner product, and let \(H\) be its mean-zero subspace. For an outward normal speed \(f\in H\), first variations give
+
+\[
+\dot A=0,\qquad \dot P=\langle p,f\rangle,
+\qquad \dot\lambda_{k_j}=-\langle g_j,f\rangle. \tag{1}
+\]
+
+Define the closed, finitely generated cone
+
+\[
+K=\left\{\sum_{j=1}^s a_jg_j:a_j\ge0\right\}\subset H.
+\]
+
+\textbf{Proposition.} There is a smooth normal speed satisfying
+
+\[
+\dot A=0,\qquad \dot P<0,\qquad
+\dot\lambda_{k_j}\le0\quad(1\le j\le s) \tag{2}
+\]
+
+if and only if \(p\notin K\). More explicitly, set
+
+\[
+c=\operatorname{proj}_Kp,\qquad r=p-c,\qquad f=-r.
+\]
+
+Then
+
+\[
+\dot P=-\|r\|_{L^2(\partial\Omega)}^2,
+\qquad \dot\lambda_{k_j}\le0. \tag{3}
+\]
+
+\textbf{Proof.} Projection onto a closed convex cone gives \(\langle r,c\rangle=0\) and \(\langle r,z\rangle\le0\) for every \(z\in K\). Hence \(\langle g_j,-r\rangle\ge0\) and \(\langle p,-r\rangle=-\|r\|^2\). All functions involved lie in the finite span of the smooth functions \(p,g_1,\ldots,g_s\), so \(f\) is a legitimate smooth normal speed. Conversely, if \(p=\sum a_jg_j\), every speed with \(\langle g_j,f\rangle\ge0\) has \(\langle p,f\rangle\ge0\). An initially area-preserving perturbation can be rescaled to preserve area exactly; the rescaling has zero first derivative and changes none of these first variations. ∎
+
+Consequently the precise obstruction is the boundary identity
+
+\[
+\boxed{\quad
+\kappa=b+\sum_{j=1}^s a_j(\partial_\nu u_j)^2,
+\qquad a_j\ge0.
+\quad} \tag{4}
+\]
+
+This is the Euler equation for perimeter plus a nonnegative linear combination of eigenvalues, subject to area. It is not the constant-flux identity from an area-constrained spectral minimizer. Reversing the desired spectral signs reverses the spectral sign in (4).
+
+Rellich and dilation determine only
+
+\[
+P=2Ab+2\sum_ja_j\lambda_{k_j}. \tag{5}
+\]
+
+There is no rank in this identity. Obtaining \(A\lambda_k\ge4\pi k\) from (4) requires an additional spectral argument; (5) does not provide it.
+
+\hypertarget{2-a-genuine-smooth-nondisk-obstruction}{%
+\subsubsection{2. A genuine smooth nondisk obstruction}\label{2-a-genuine-smooth-nondisk-obstruction}}
+
+Bucur--Buttazzo--Henrot, \emph{Minimization of \(\lambda_2(\Omega)\) with a perimeter constraint}, \href{https://arxiv.org/pdf/0904.2193}{arXiv:0904.2193v2}, Lemma 2.1, Theorem 2.2, Proposition 2.4 and Theorem 2.5, establish a convex smooth minimizer \(\Omega_*\), simplicity of its second eigenvalue, and
+
+\[
+(\partial_\nu u_2)^2=\frac{2\lambda_2(\Omega_*)}{P(\Omega_*)}\kappa.
+\tag{6}
+\]
+
+Its boundary has exactly two zero-curvature points, so it is not a disk. These portions of the primary paper were read directly; their existence and regularity proofs are imported.
+
+Equation (6) yields, for every smooth normal speed, even without imposing area preservation,
+
+\[
+\dot P=-\frac{P(\Omega_*)}{2\lambda_2(\Omega_*)}\dot\lambda_2.
+\tag{7}
+\]
+
+Thus \(\dot\lambda_2\le0\) forces \(\dot P\ge0\). This is an actual-domain instance of (4), with \(b=0\), and rules out any claim that a nondisk always admits simultaneous perimeter descent and spectral nonincrease.
+
+There is also an exact global obstruction. By scaling any competitor to the prescribed perimeter and using minimality,
+
+\[
+\lambda_2(D)P(D)^2
+\ge\lambda_2(\Omega_*)P(\Omega_*)^2. \tag{8}
+\]
+
+Every strict perimeter decrease from \(\Omega_*\) therefore forces a strict eigenvalue increase. This is not merely an infinitesimal stall. It does not by itself address the Pólya threshold: the second eigenvalue is separated from that threshold by the Krahn--Szegő inequality.
+
+\hypertarget{3-such-global-obstructions-occur-at-ratios-tending-to-one}{%
+\subsubsection{3. Such global obstructions occur at ratios tending to one}\label{3-such-global-obstructions-occur-at-ratios-tending-to-one}}
+
+The preceding rank-two example can be strengthened without asserting unproved smoothness for high-rank optimizers.
+
+Bucur--Freitas, \emph{Asymptotic behaviour of optimal spectral planar domains with fixed perimeter}, \href{https://bucur.perso.math.cnrs.fr/perimeter6.pdf}{author manuscript}, Theorem 1 and Remark 1.1, supply convex minimizers \(\Omega_k\) of \(\lambda_k\) at prescribed perimeter, converging after translations to the disk with that perimeter. The argument in Section 2 was read directly. Use perimeter \(2\pi\), so the limiting disk is the unit disk \(B\).
+
+\textbf{Proposition.} There are unbounded ranks \(k_n\) and convex nondisks \(\Omega_{k_n}\) for which
+
+\[
+\frac{|\Omega_{k_n}|\lambda_{k_n}(\Omega_{k_n})}{4\pi k_n}
+\longrightarrow1, \tag{9}
+\]
+
+and every finite-perimeter bounded open competitor satisfies
+
+\[
+\lambda_{k_n}(D)P(D)^2
+\ge\lambda_{k_n}(\Omega_{k_n})P(\Omega_{k_n})^2. \tag{10}
+\]
+
+In particular, any strict perimeter decrease forces an eigenvalue increase, at ratios arbitrarily close to one. No side of convergence in (9) is asserted.
+
+\textbf{Proof.} First, a disk is not a fixed-perimeter minimizer at infinitely many ranks. For each positive zero \(j_{1,n}\) of \(J_1\), put \(\Lambda_n=j_{1,n}^2\) and let \(k_n\) be the first rank of the full disk eigenvalue cluster at \(\Lambda_n\). Consider the boundary velocity \(f(\theta)=\cos2\theta\). Its first perimeter variation vanishes. For the eigenfunction
+
+\[
+u(r,\theta)=c_nJ_1(j_{1,n}r)\cos\theta,
+\]
+
+the Hadamard matrix has a strictly negative Rayleigh quotient:
+
+\[
+-\int_0^{2\pi}f(\theta)(\partial_ru(1,\theta))^2\,d\theta
+=-c_n^2j_{1,n}^2J_1'(j_{1,n})^2\frac\pi2<0.
+\tag{11}
+\]
+
+The right derivative of the first ordered eigenvalue in the cluster is the least eigenvalue of that matrix, hence is negative. A dilation restoring perimeter \(2\pi\) has derivative zero and leaves this conclusion unchanged. The small radial perturbation is smooth and convex. No assumption excluding additional coincident disk eigenvalues is needed: the displayed vector already gives a negative Rayleigh quotient in the full eigenspace. Consequently \(B\) cannot minimize at \(k_n\), and \(k_n\to\infty\).
+
+For the corresponding nondisk minimizers, convergence gives \(|\Omega_{k_n}|\to\pi\). For each fixed \(\varepsilon>0\), eventually \(\Omega_{k_n}\subset (1+\varepsilon)B\). Domain monotonicity and minimizing comparison with \(B\) give
+
+\[
+\lambda_{k_n}((1+\varepsilon)B)
+\le\lambda_{k_n}(\Omega_{k_n})
+\le\lambda_{k_n}(B).
+\]
+
+Divide by \(k_n\), apply the fixed-disk Weyl law, then let \(\varepsilon\downarrow0\). This proves \(\lambda_{k_n}(\Omega_{k_n})/k_n\to4\), hence (9). Scaling \(D\) to perimeter \(2\pi\) proves (10). ∎
+
+This is an obstruction to an adaptive strategy requiring spectral nonincrease throughout a relative neighborhood of the Pólya level. It does not establish that any \(\Omega_{k_n}\) violates Pólya, or that these minimizers are smooth. If all these minimizers satisfy Pólya, their obstructions approach the level from the permitted side. If one lies below, it would already be a counterexample, which the argument neither supplies nor excludes. The equal-area disk has strictly smaller perimeter than each nondisk \(\Omega_{k_n}\); (10) shows its selected eigenvalue is strictly larger.
+
+\hypertarget{4-multiplicity-and-infinitely-many-active-ranks}{%
+\subsubsection{4. Multiplicity and infinitely many active ranks}\label{4-multiplicity-and-infinitely-many-active-ranks}}
+
+For an eigenvalue cluster with orthonormal real basis \(u_1,\ldots,u_m\), set \(v=(\partial_\nu u_1,\ldots,\partial_\nu u_m)^T\). Ordered right derivatives are the ordered eigenvalues of
+
+\[
+M_f=-\int_{\partial\Omega}f\,vv^T\,ds.
+\]
+
+Requiring every branch in the cluster to be nonincreasing is exactly \(\int fvv^T\succeq0\). It agrees with requiring nonincrease of the cluster's last ordered eigenvalue. For an interior or first rank it is stronger; it must not be substituted silently for the actual ordered-eigenvalue condition.
+
+For finitely many full-cluster constraints, replace \(K\) by the closure of
+
+\[
+\left\{\sum_\ell\left(v_\ell^TC_\ell v_\ell-
+\overline{v_\ell^TC_\ell v_\ell}\right):C_\ell\succeq0\right\}.
+\tag{12}
+\]
+
+The same polar-cone proof gives the first-order alternative and projected velocity. The closure is necessary in the general linear-algebra formulation: a linear image of a positive-semidefinite cone need not be closed. An actual finite matrix boundary identity follows only when representation in the unclosed cone is established, for example by a suitable closedness argument. No such general property is assumed here.
+
+A fixed relative strip around \(R_k=1\) contains infinitely many ranks on every fixed smooth domain by Weyl's law. Thus a finite active list does not represent the original all-rank strip condition. Conversely, for a proof by contradiction one may track a single violating rank, so an all-rank flow is not logically necessary.
+
+\hypertarget{5-what-remains-for-an-actual-barrier-proof}{%
+\subsubsection{5. What remains for an actual barrier proof}\label{5-what-remains-for-an-actual-barrier-proof}}
+
+The first-order construction is not a globally defined deformation. Its coefficients can become singular or discontinuous when the flux functions become dependent; eigenvalue clusters change; and weak first-order feasibility at a degenerate constraint does not ensure a feasible short path. No well-posedness or compactness theorem for the projected evolution is proved here.
+
+A sufficient new result would exclude the appropriate dual obstruction \textbf{on the subthreshold region}, and supply a globally continuable evolution, allowing appropriate topology changes, that retains a violation and reaches a class where Pólya is known. Equivalently, a quantitative differential inequality may replace strict spectral monotonicity, but it must prevent threshold crossing and cannot permit convergence to an unknown stationary subthreshold domain.
+
+The actual examples above show why unrestricted disk-rigidity of (4) is false. They do not exclude a threshold-dependent spectral classification. The first missing implication in this adaptive route is precisely such a classification or a replacement descent mechanism. Neither Hadamard variation, cone separation, Rellich's identity nor the known regularized-optimizer reduction supplies the required rank-sensitive statement.
+
+The previously recorded regularized optimizer report supplies analytic optimizers of a different spectral objective with a controlled loss of a hypothetical deficit. Its positive boundary-flux system and still-open global geometric estimate do not establish the perimeter identity classification needed here. That report was read as context, not re-audited or used as an unproved shortcut.
+
+
+\hypertarget{f-adaptive-audit-md}{}
+\paragraph{Competitor scope from the independent review.}
+I read \href{https://bucur.perso.math.cnrs.fr/perimeter6.pdf}{Bucur--Freitas, \emph{Asymptotic behaviour of optimal spectral planar domains with fixed perimeter}}, especially the definition preceding problem (2), Theorem 1, Remark 1.1 and the complete Section 2 argument. The manuscript defines perimeter as Hausdorff measure of the \textbf{reduced} boundary. It supplies convex optimizers and their convergence, after translations, to the equal-perimeter disk; the convergence includes area and Hausdorff convergence.
+
+A source-chain nuance deserves recording. The manuscript cites van den Berg--Iversen for convexification/existence. The published \href{https://people.maths.bris.ac.uk/~mamvdb/pdfs/Publication95.pdf}{van den Berg--Iversen paper}, problem (11) and Theorem 4(i), uses Hausdorff measure of the \textbf{full topological} boundary. It explicitly distinguishes this from BV perimeter on its page 663. These constraints agree for the convex optimizers and smooth competitors, but not for arbitrary open sets with cracks. Thus one should not silently treat their competitor classes as identical. The following argument closes precisely the extension needed in the report.
+
+\hypertarget{lemma-smooth-competitors-suffice-for-the-bv-perimeter-lower-bound}{%
+\paragraph{Lemma: smooth competitors suffice for the BV-perimeter lower bound}\label{lemma-smooth-competitors-suffice-for-the-bv-perimeter-lower-bound}}
+
+Suppose \texttt{L\_k} is a lower bound for \texttt{λ\_k(E)P(E)²} on every nonempty bounded open set \texttt{E} with smooth boundary. Then
+
+\[
+ \lambda_k(D)P(D)^2\ge L_k
+\]
+
+for every nonempty bounded open finite-BV-perimeter set \texttt{D}, with its usual Friedrichs Dirichlet eigenvalues.
+
+\textbf{Proof.} Given \texttt{ε\textgreater{}0}, the min--max principle and density of \texttt{C\_c\^{}∞(D)} in \texttt{H\_0\^{}1(D)} give a \texttt{k}-dimensional space of compactly supported smooth functions whose maximal Rayleigh quotient is at most \texttt{λ\_k(D)+ε}. Let \texttt{K⊂D} be the compact union of their supports.
+
+Convolve \texttt{1\_D} with a nonnegative compactly supported smooth mollifier at scale \texttt{η}, obtaining \texttt{v\_η}. The BV convolution inequality gives
+
+\[
+ \int_{\mathbb R^2}|\nabla v_\eta|\le P(D).
+\]
+
+For any \texttt{0\textless{}δ\textless{}1/2}, coarea and regular-value selection supply \texttt{t∈(δ,1−δ)} for which the bounded smooth open set \texttt{E=\{v\_η\textgreater{}t\}} satisfies
+
+\[
+ P(E)\le\frac{P(D)}{1-2\delta}.
+\]
+
+Take \texttt{η\textless{}dist(K,D\^{}c)} after adjusting for the mollifier support radius. Then \texttt{v\_η=1} on \texttt{K}, so \texttt{K⊂E}. The same trial space gives \texttt{λ\_k(E)≤λ\_k(D)+ε}. Consequently
+
+\[
+ L_k\le\lambda_k(E)P(E)^2
+ \le (\lambda_k(D)+\varepsilon)
+       \frac{P(D)^2}{(1-2\delta)^2}.
+\]
+
+Let \texttt{ε↓0} and \texttt{δ↓0}. This proves the assertion. No convergence of the boundary or of the whole spectrum of the approximating sets is required. ∎
+
+Applying this lemma to the global smooth-competitor lower bound of a convex optimizer proves the report's (10) for all nonempty bounded open finite-BV-perimeter competitors. It also shows that the two infima relevant here agree despite their differently stated boundary constraints. The competitor can be disconnected or have holes; the approximation retains the Dirichlet trial functions and does not assume regularity of \texttt{D}.
+
+\hypertarget{f-annulus-result-md}{}
+\hypertarget{an-elementary-curvature-flow-obstruction-on-an-annulus}{%
+\subsection{An elementary curvature-flow obstruction on an annulus}\label{an-elementary-curvature-flow-obstruction-on-an-annulus}}
+
+Investigation begun 7 October 2026. Status: \textbf{proved obstruction to a rank-independent relative-gap barrier}, using the specified external two-term Weyl theorem. This is not a counterexample to Pólya and does not rule out a rank-dependent barrier in a narrower strip.
+
+\hypertarget{exact-statement}{%
+\subsubsection{Exact statement}\label{exact-statement}}
+
+Fix (0\textless a\textless b), and evolve the circular annulus by
+
+\[
+ \Omega_t=\{x:a-2t<|x|^2<b-2t\},\qquad 0\le t<a/2.
+\]
+
+Its area is the constant (A=\textbackslash pi(b-a)). This is the area-preserving curvature flow with outward normal velocity (V=\textbackslash bar\textbackslash kappa-\textbackslash kappa): the outer curvature is (1/\textbackslash sqrt\{b-2t\}), the inner signed curvature is (-1/\textbackslash sqrt\{a-2t\}), and the total signed curvature is zero, so (\textbackslash bar\textbackslash kappa=0). Both squared radii decrease at rate 2. The hole closes at the terminal time; only the smooth interval before closure is used below.
+
+There are ordered ranks (k\_n\textbackslash to\textbackslash infty) such that, for
+
+\[
+ g_k(t)=\frac{A\lambda_k(\Omega_t)}{4\pi k}-1,
+\]
+
+\[
+ g_{k_n}(0)\longrightarrow0^+,
+ \qquad
+ \liminf_{n\to\infty}\partial_{t,+}g_{k_n}(0)\ge\frac2b>0.
+ \tag{1}
+\]
+
+Consequently, at this one fixed smooth domain, no finite constant (C) and fixed strip width (\textbackslash varepsilon\textgreater0), both independent of rank, can give
+
+\[
+ \partial_{t,+}g_k(0)\le Cg_k(0)
+ \quad\text{for every }k\text{ with }0<g_k(0)<\varepsilon.
+ \tag{2}
+\]
+
+This is the sign required to propagate Pólya backwards from a disk along a flow toward that disk. The same example excludes an upper modulus (g\_k'\textbackslash le\textbackslash omega(g\_k)) with (\textbackslash omega(s)\textbackslash to0), uniformly in rank at this domain.
+
+The argument repeats at \textbf{every} time (t\textless a/2), replacing (a,b) by (a-2t,b-2t). It therefore also rules out a common locally integrable time coefficient (C(t)), independent of rank, giving the upper barrier almost everywhere for every (k) in a rank-independent positive strip. Indeed, each ordered eigenvalue is locally Lipschitz in time. Outside the countable union of their derivative/inequality exceptional sets, all derivatives and proposed bounds hold simultaneously and (C(t)) is finite. At that time (1), recentered there, contradicts the bound. The strip width may even depend on time, provided it is positive and independent of rank. This removes the endpoint-singularity loophole present in an obstruction proved only at a single initial domain.
+
+\hypertarget{1-fixed-interval-reduction}{%
+\subsubsection{1. Fixed-interval reduction}\label{1-fixed-interval-reduction}}
+
+In angular frequency (n\textbackslash ge1), write
+
+\[
+ u(r,\theta)=f(y)\cos(n\theta),\qquad y=r^2+2t\in(a,b).
+\]
+
+The radial mass and energy, after canceling their common angular and radial Jacobian factor, give the Rayleigh quotient
+
+\[
+ \mathcal R_{n,t}(f)=
+ \frac{\displaystyle\int_a^b
+ \left[4(y-2t)|f'|^2+\frac{n^2}{y-2t}|f|^2\right]dy}
+ {\displaystyle\int_a^b|f|^2dy},
+ \qquad f\in H^1_0(a,b).
+ \tag{3}
+\]
+
+The sine sector is identical. Let (E\_n(t)) be the lowest eigenvalue of this regular one-dimensional Sturm--Liouville problem. It is simple within the radial sector and differentiable in (t). With its positive radial eigenfunction normalized by (\textbackslash int f\_n\^{}2=1), differentiation of the quadratic form yields
+
+\[
+ E_n'(0)=
+ -8\int_a^b |f_n'|^2dy+
+ 2n^2\int_a^b\frac{|f_n|^2}{y^2}dy.
+ \tag{4}
+\]
+
+This calculation does not assume that (E\_n) is simple in the full planar spectrum.
+
+\hypertarget{2-a-localized-trial-function-controls-the-derivative}{%
+\subsubsection{2. A localized trial function controls the derivative}\label{2-a-localized-trial-function-controls-the-derivative}}
+
+The potential gives (E\_n(0)\textbackslash ge n\^{}2/b). Take
+
+\[
+ \delta=b n^{-2/3},\qquad
+ f_\delta(y)=\sqrt{2/\delta}\sin\frac{\pi(b-y)}\delta
+ \quad(b-\delta<y<b),
+\]
+
+and extend it by zero. For sufficiently large (n), (\textbackslash delta\textbackslash le\textbackslash min(b-a,b/2)), and (f\_\textbackslash delta\textbackslash in H\^{}1\_0(a,b)). Its norm is one and its derivative has squared norm (\textbackslash pi\textsuperscript{2/\textbackslash delta}2). Therefore
+
+\[
+ 0\le E_n(0)-\frac{n^2}b
+ \le \frac{4b\pi^2}{\delta^2}
+       +\frac{n^2\delta}{b(b-\delta)}
+ \le K n^{4/3},
+ \qquad K=\frac{4\pi^2+2}{b}.
+ \tag{5}
+\]
+
+For the actual eigenfunction,
+
+\[
+ 4a\int |f_n'|^2
+ \le E_n(0)-\frac{n^2}b\le K n^{4/3},
+ \qquad
+ \int\left(\frac1y-\frac1b\right)|f_n|^2
+ \le K n^{-2/3}.
+ \tag{6}
+\]
+
+Using
+
+\[
+ 0\le\frac1{y^2}-\frac1{b^2}
+ \le\left(\frac1a+\frac1b\right)
+       \left(\frac1y-\frac1b\right),
+\]
+
+equations (4)--(6) give the explicit bounds
+
+\[
+ \frac{2n^2}{b^2}-\frac{2K}{a}n^{4/3}
+ \le E_n'(0)
+ \le\frac{2n^2}{b^2}
+       +2\left(\frac1a+\frac1b\right)K n^{4/3}.
+ \tag{7}
+\]
+
+In particular,
+
+\[
+ E_n(0)=\frac{n^2}b+O(n^{4/3}),\qquad
+ E_n'(0)=\frac{2n^2}{b^2}+O(n^{4/3}),\qquad
+ \frac{E_n'(0)}{E_n(0)}\longrightarrow\frac2b.
+ \tag{8}
+\]
+
+All constants here depend only on the fixed annulus. No WKB approximation or assumption on boundary localization is needed.
+
+\hypertarget{3-ordered-ranks-multiplicities-and-the-positive-gap}{%
+\subsubsection{3. Ordered ranks, multiplicities, and the positive gap}\label{3-ordered-ranks-multiplicities-and-the-positive-gap}}
+
+Let (k\_n=N\_\{\textbackslash le,\textbackslash Omega\_0\}(E\_n(0))), the last index in the full eigenspace at (E\_n(0)). The family (3) supplies an actual differentiable planar eigenvalue branch through that eigenvalue. The right derivative of the last ordered eigenvalue of its cluster is the largest branch derivative. Hence
+
+\[
+ \partial_{t,+}\lambda_{k_n}(\Omega_t)|_{t=0}\ge E_n'(0).
+ \tag{9}
+\]
+
+This also covers accidental coincidences with other angular or radial modes. Eigenvalues separated from the cluster remain separated for sufficiently small (t), for each fixed (n).
+
+For this fixed annulus, the two-term Weyl theorem of Guo--Müller--Wang--Wang, Theorem 1.1, gives
+
+\[
+ N_{\le,\Omega_0}(E)
+ =\frac{A}{4\pi}E-\frac{P}{4\pi}\sqrt E+O(E^{1/3}),
+ \qquad P=2\pi(\sqrt a+\sqrt b).
+ \tag{10}
+\]
+
+Their spectral parameter is frequency (\textbackslash mu=\textbackslash sqrt E), and their count includes equality. Both points matter at a multiple eigenvalue. Applying (10) at (E\_n(0)) gives
+
+\[
+ g_{k_n}(0)\sim\frac{P}{A\sqrt{E_n(0)}}>0,
+ \qquad
+ \frac{A E_n(0)}{4\pi k_n}\longrightarrow1.
+ \tag{11}
+\]
+
+Combining (8), (9), and (11) proves (1). It also shows that any constants (C\_\{k\_n\}) satisfying the pointwise bound in (2) along this sequence must grow at least on the order of (\textbackslash sqrt\{k\_n\}). This does not obstruct constants depending on rank.
+
+\hypertarget{4-an-exact-numerical-size-check-not-a-spectral-computation}{%
+\subsubsection{4. An exact numerical-size check, not a spectral computation}\label{4-an-exact-numerical-size-check-not-a-spectral-computation}}
+
+For (a=1,b=4), let (n=M\^{}3) with integer (M\textbackslash ge16). Using only (\textbackslash pi\^{}2\textless10), (5) and (7) imply
+
+\[
+ E_n(0)<M^4\left(\frac{M^2}{4}+\frac{21}{2}\right),
+ \qquad
+ E_n'(0)>M^4\left(\frac{M^2}{8}-21\right)>0,
+\]
+
+and therefore
+
+\[
+ \frac{E_n'(0)}{E_n(0)}>
+ \frac{M^2-168}{2M^2+84}.
+ \tag{12}
+\]
+
+For (M=16,32,64), the respective rational lower bounds are
+
+\[
+ \frac{22}{149},\qquad\frac{214}{533},\qquad\frac{982}{2069}.
+\]
+
+These are consequences of analytic inequalities, not approximate eigenvalues or numerical evidence for Pólya. They are replayed by the adjacent standard-library checker.
+
+\hypertarget{external-inputs-and-scope}{%
+\subsubsection{External inputs and scope}\label{external-inputs-and-scope}}
+
+\begin{itemize}
+\tightlist
+\item
+  J. Guo, W. Müller, W. Wang and Z. Wang, \emph{The Weyl formula for planar annuli}, J. Funct. Anal. 281 (2021), 109063, \href{https://arxiv.org/html/1907.03669}{Theorem 1.1}, \href{https://doi.org/10.1016/j.jfa.2021.109063}{published DOI}. The displayed theorem and counting convention were checked directly. Its proof is imported, not independently reproved.
+\item
+  N. Filonov, M. Levitin, I. Polterovich and D. A. Sher, \emph{Pólya's conjecture for Dirichlet eigenvalues of annuli}, J. London Math. Soc. 113 (2026), e70425, \href{https://arxiv.org/html/2505.21737v2}{Theorem 1.1, v2}. This independently confirms that every domain in the example satisfies strict Pólya. It is contextual: (10) already supplies the eventual positive gaps needed for the obstruction. Its computer-assisted proof was not replayed.
+\end{itemize}
+
+The example uses multiply connected domains. The separate ellipse argument addresses the smooth strictly convex class. Neither argument refutes a barrier whose width shrinks sufficiently rapidly with rank, nor an estimate triggered by a small absolute gap. The calculations concern the specified physical time parameter of curvature flow; a fixed nonzero scalar reparametrization does not eliminate the obstruction.
+
+
+\hypertarget{f-annulus-audit-md}{}
+\paragraph{Quantifiers.}
+A coefficient finite almost everywhere and strip width positive
+independently of the rank would have to work at a common regular
+time. Indeed each fixed ordered eigenvalue is locally Lipschitz there
+by comparison of the smooth pulled-back forms. Remove the countable
+union of exceptional sets for differentiability and for the
+inequalities. At a remaining time the high-rank sequence contradicts
+the finite coefficient. The ranks may depend on that time.
+
+\hypertarget{f-conformal-result-md}{}
+\hypertarget{conformal-deformation-exact-barrier-and-a-smooth-high-rank-obstruction}{%
+\subsection{Conformal deformation: exact barrier and a smooth high-rank obstruction}\label{conformal-deformation-exact-barrier-and-a-smooth-high-rank-obstruction}}
+
+Prepared 8 October 2026, as a sub-investigation of the 7 October deformation task.
+
+\textbf{Result.} A canonical conformal path from the disk exists for every bounded simply connected domain. Its area-normalized eigenvalue derivative reduces the proposed barrier to a precise harmonic covariance inequality. That inequality is not established here. A separate explicit polynomial deformation proves that relative proximity to the Pólya bound does not force small eigenvalue velocity, even at the disk and within smooth strictly convex domains. This refutes a bounded, rank-uniform version of the proposed barrier, but not a rank-dependent barrier or one with an integrable endpoint singularity. No proof or counterexample to Pólya is obtained.
+
+\hypertarget{1-an-admissible-path-without-interpolating-arbitrary-weights}{%
+\subsubsection{1. An admissible path, without interpolating arbitrary weights}\label{1-an-admissible-path-without-interpolating-arbitrary-weights}}
+
+Let \texttt{f:D→Ω} be a Riemann map for a bounded simply connected domain, with \texttt{f(0)=0} and \texttt{f\textquotesingle{}(0)\textgreater{}0}; translations are immaterial. For \texttt{0\textless{}r\textless{}1}, put
+
+\[
+ F_r(z)=\frac{f(rz)}r,\qquad
+ w_r(z)=|f'(rz)|^2,\qquad
+ A_r=\int_{\mathbb D}w_r\,dA.
+\]
+
+Each \texttt{F\_r} is univalent on a neighborhood of the closed disk. The image is a smooth simply connected domain. The area-normalized map is
+
+\[
+ \widehat F_r=\sqrt{\frac\pi{A_r}}F_r.
+\]
+
+As \texttt{r↓0}, it converges smoothly to the identity on the closed disk. As \texttt{r↑1}, scale invariance identifies its normalized eigenvalue products with those on \texttt{f(rD)}, which increase to \texttt{Ω}. The variational characterization gives \texttt{λ\_k(f(rD))↓λ\_k(Ω)} and area convergence. Consequently, proving Pólya along this path for every \texttt{r\textless{}1} and every \texttt{k} would prove it for all bounded simply connected domains.
+
+This construction has no general multiply connected extension supplied here. Filling holes loses the desired area constant. Disconnected domains could be handled by adding counting functions once every connected component, including components with holes, were covered.
+
+Writing \texttt{f(z)=Σ\_\{n≥1\}a\_n\ z\^{}n} gives the exact area budget
+
+\[
+ A_r=\pi\sum_{n\ge1}n|a_n|^2r^{2n-2},\qquad
+ A_r'=2\pi\sum_{n\ge2}n(n-1)|a_n|^2r^{2n-3}.
+\]
+
+For fixed \texttt{r\textless{}1}, all differentiations are between smooth uniformly elliptic weighted problems. No boundary regularity of the final domain is used.
+
+\hypertarget{2-the-exact-threshold-inequality}{%
+\subsubsection{2. The exact threshold inequality}\label{2-the-exact-threshold-inequality}}
+
+Let \texttt{λ\_k(r)} denote the eigenvalue on \texttt{F\_r(D)} and set
+
+\[
+ g_k(r)=\frac{A_r\lambda_k(r)}{4\pi k}-1.
+\]
+
+For a simple eigenvalue let \texttt{v=v\_k(r)} be a real disk eigenfunction satisfying
+
+\[
+ -\Delta v=\lambda_k w_rv,\quad v|_{\partial\mathbb D}=0,
+ \qquad\int_{\mathbb D}w_rv^2=1.
+\]
+
+Define the harmonic logarithmic velocity
+
+\[
+ h_r=\partial_r\log w_r
+     =2\operatorname{Re}\left(\frac{z f''(rz)}{f'(rz)}\right),
+ \quad
+ m_r=\frac1{A_r}\int_{\mathbb D}h_rw_r=\frac{A_r'}{A_r}.
+\]
+
+Differentiating the weak eigenvalue equation and cancelling the derivative of the eigenfunction yields
+
+\[
+ \lambda_k'=-\lambda_k\int_{\mathbb D}h_rw_rv^2,
+ \qquad
+ \boxed{g_k'=(1+g_k)\left(m_r-\int_{\mathbb D}h_rw_rv^2\right).}
+ \tag{2.1}
+\]
+
+In probability notation, the parenthesis is the area average of \texttt{h\_r} minus its eigenfunction average. Thus the exact missing estimate for the disk-to-domain orientation is
+
+\[
+ \boxed{
+ \int_{\mathbb D}h_rw_rv_k^2-m_r
+ \le \frac{C_k(r)g_k(r)}{1+g_k(r)}
+ \quad\text{when }0<g_k(r)<\varepsilon_k,
+ }
+ \tag{2.2}
+\]
+
+where \texttt{C\_k≥0} must be integrable across any prospective contact point. This gives \texttt{g\_k\textquotesingle{}≥-C\_k\ g\_k}, hence prevents contact with zero by Grönwall. The constants may depend on \texttt{k}. Near \texttt{r=0}, the strictly positive disk gap for this fixed rank gives an initial interval by continuity. No uniform positive lower bound on all disk gaps exists.
+
+Harmonicity does give a second exact identity, but it supplies no rank term. Multiplication of the eigenvalue equation by \texttt{h\_r\ v}, followed by integration by parts, gives
+
+\[
+ \lambda_k\int_{\mathbb D}h_rw_rv^2
+ =\int_{\mathbb D}h_r|\nabla v|^2.
+ \tag{2.3}
+\]
+
+Indeed, the extra term is \texttt{∫v∇h\_r·∇v=−(1/2)∫(Δh\_r)v²=0}; both boundary terms vanish because \texttt{v=0}. Replacing the eigenfunction density by the energy density in (2.2) therefore does not establish a sign. The first unproved implication is exactly (2.2), not existence or regularity of the conformal path.
+
+\hypertarget{multiplicity-and-the-index-of-the-touching-branch}{%
+\paragraph{Multiplicity and the index of the touching branch}\label{multiplicity-and-the-index-of-the-touching-branch}}
+
+For an eigenspace with a \texttt{w\_r}-orthonormal basis \texttt{v\_a}, define
+
+\[
+ M_{ab}=\int_{\mathbb D}h_rw_rv_av_b.
+\]
+
+The eigenvalue derivatives are the eigenvalues of \texttt{−λM}, in increasing order for right derivatives of the ordered spectrum. The generalized-form derivative theorem applies directly because the stiffness form is fixed and the mass form is differentiable and uniformly positive. See Suzuki--Tsuchiya, Theorem 12, cited below. A scalar calculation for one chosen basis vector is insufficient.
+
+There is a useful qualification if a simultaneous first contact is actually attained while \emph{all} Pólya gaps remain nonnegative. If the touching eigenvalue has ranks \texttt{p,\ldots{},q}, only rank \texttt{q} can touch: a zero at a smaller rank would make the rank-\texttt{q} gap negative already. Its right derivative is \texttt{−λ\ μ\_min(M)}. The contact sign then asks only for \texttt{μ\_min(M)≤m\_r}, rather than a bound on every eigenfunction in the eigenspace. But an all-rank first-contact time need not be attained: disk gaps approach zero at high rank. This observation does not bypass a uniform high-rank argument or the fixed-rank barrier.
+
+\hypertarget{3-a-rigorous-obstruction-already-at-the-disk}{%
+\subsubsection{3. A rigorous obstruction already at the disk}\label{3-a-rigorous-obstruction-already-at-the-disk}}
+
+For real \texttt{a} with \texttt{\textbar{}a\textbar{}\textless{}1/3}, define
+
+\[
+ f_a(z)=z+\frac a3z^3,\qquad
+ \Phi_a(z)=\frac{f_a(z)}{\sqrt{1+a^2/3}},\qquad
+ \Omega_a=\Phi_a(\mathbb D).
+ \tag{3.1}
+\]
+
+These are area-\texttt{π} analytic strictly convex domains. Here are direct checks.
+
+\begin{itemize}
+\tightlist
+\item
+  The area is \texttt{π(1+a²/3)} before normalization, by orthogonality of the monomials in \texttt{f\_a\textquotesingle{}=1+az²}.
+\item
+  \texttt{Re\ f\_a\textquotesingle{}\textgreater{}0} on the disk for \texttt{\textbar{}a\textbar{}\textless{}1}. Integration along the segment joining any two disk points shows \texttt{(f\_a(z\_1)−f\_a(z\_2))/(z\_1−z\_2)} has positive real part, proving injectivity. The same argument works on a slightly larger disk.
+\item
+  On the boundary the derivative of the tangent angle is \texttt{Re(1+zf\_a\textquotesingle{}\textquotesingle{}/f\_a\textquotesingle{})}. It is bounded below by \texttt{1−2\textbar{}a\textbar{}/(1−\textbar{}a\textbar{})\textgreater{}0} for \texttt{\textbar{}a\textbar{}\textless{}1/3}. Since the boundary is already embedded, its curvature is strictly positive.
+\end{itemize}
+
+The outward normal velocity at \texttt{a=0} is
+
+\[
+ V(\theta)=\frac13\cos2\theta.
+ \tag{3.2}
+\]
+
+The area-normalizing factor has derivative zero there. Consider the disk eigenvalue \texttt{L\_n=j\_\{1,n\}²}, with the two usual angular-one eigenfunctions
+
+\[
+ u_c=c_nJ_1(j_{1,n}r)\cos\theta,\qquad
+ u_s=c_nJ_1(j_{1,n}r)\sin\theta.
+\]
+
+The identity
+
+\[
+ \int_0^1 rJ_1(j_{1,n}r)^2\,dr=\frac12J_2(j_{1,n})^2
+\]
+
+and \texttt{J\_1\textquotesingle{}(j\_\{1,n\})=−J\_2(j\_\{1,n\})} give
+
+\[
+ c_n=\frac{\sqrt2}{\sqrt\pi|J_2(j_{1,n})|},\qquad
+ (\partial_\nu u_c)^2=\frac{2L_n}{\pi}\cos^2\theta,
+ \quad
+ (\partial_\nu u_s)^2=\frac{2L_n}{\pi}\sin^2\theta.
+\]
+
+The matrix of the Hadamard form \texttt{−∫V\ ∂νu\_i\ ∂νu\_j} on this two-dimensional subspace is exactly
+
+\[
+ \begin{pmatrix}-L_n/3&0\\0&L_n/3\end{pmatrix}.
+ \tag{3.3}
+\]
+
+Thus, with the usual disk multiplicities, the lower ordered branch has right derivative \texttt{−L\_n/3} and the upper has \texttt{+L\_n/3}. The following weaker conclusion, sufficient for the obstruction, does not need any theorem excluding accidental Bessel coincidences: if the full eigenspace is larger, its Hadamard matrix has a smallest eigenvalue at most \texttt{−L\_n/3} and a largest one at least \texttt{L\_n/3}, by the Rayleigh principle applied to \texttt{u\_c,u\_s}.
+
+Let \texttt{p\_n,q\_n} be the smallest and largest ranks of the full \texttt{L\_n} eigenspace. Disk Weyl asymptotics give
+
+\[
+ \frac{L_n}{4p_n}\longrightarrow1,
+ \qquad \frac{L_n}{4q_n}\longrightarrow1.
+\]
+
+For completeness, the strict count at an eigenvalue has the same leading asymptotic as the non-strict count: bound it below by the count at \texttt{(1−δ)L\_n}, apply Weyl, then let \texttt{δ↓0}. Consequently no multiplicity bound is needed for this step.
+
+The strict disk Pólya theorem gives positive gaps, so
+
+\[
+ g_{p_n}(0)\to0^+,\quad g_{q_n}(0)\to0^+,
+ \quad
+ \limsup_n g'_{p_n}(0+)\le-\frac13,
+ \quad
+ \liminf_n g'_{q_n}(0+)\ge\frac13.
+ \tag{3.4}
+\]
+
+Therefore no bound
+
+\[
+ g_k'\ge-\omega(g_k),\qquad \omega(s)\to0\quad(s\downarrow0),
+\]
+
+can hold simultaneously for all ranks at the disk for this perfectly regular deformation. In particular, a common finite coefficient \texttt{C} in \texttt{g\_k\textquotesingle{}≥−Cg\_k} is impossible. Since the relevant one-sided derivatives persist for each fixed rank under a sufficiently small positive perturbation, a common coefficient that is bounded in a neighborhood of \texttt{a=0} is impossible even if the inequality is required only almost everywhere for \texttt{a\textgreater{}0}.
+
+\textbf{Precise limits of this obstruction.} It does not exclude \texttt{C\_k} depending on rank. It does not exclude a common coefficient with an integrable singularity at \texttt{a=0}. It does not imply a later crossing of the Pólya threshold: the remainder in each fixed-rank first-order expansion is not uniform in rank, and eigenvalues interact with nearby branches. It does not address closeness measured by the absolute, rather than relative, Pólya gap. In the canonical radial path associated with a fixed cubic polynomial, \texttt{a=a\_0r²}; the disk-endpoint velocity then vanishes. An endpoint derivative obstruction cannot simply be transported through this degenerate change of parameter.
+
+\hypertarget{4-two-other-conformal-interpolations-and-their-exact-scope}{%
+\subsubsection{4. Two other conformal interpolations and their exact scope}\label{4-two-other-conformal-interpolations-and-their-exact-scope}}
+
+\hypertarget{linear-interpolation-of-the-area-density-leaves-planar-flat-metrics}{%
+\paragraph{Linear interpolation of the area density leaves planar flat metrics}\label{linear-interpolation-of-the-area-density-leaves-planar-flat-metrics}}
+
+Let \texttt{g=f\textquotesingle{}} be nonconstant and zero-free, and consider
+
+\[
+ \rho_t=(1-t)+t|g|^2,\qquad 0<t<1.
+\]
+
+Direct differentiation gives
+
+\[
+ \Delta\log\rho_t
+ =\frac{4t(1-t)|g'|^2}{\rho_t^2}.
+ \tag{4.1}
+\]
+
+This is nonzero wherever \texttt{g\textquotesingle{}≠0}. A planar conformal Jacobian \texttt{\textbar{}F\textquotesingle{}\textbar{}²} with \texttt{F\textquotesingle{}≠0} has harmonic logarithm. Hence this interpolation is not generally the Jacobian of a conformal planar domain map. Area normalization multiplies \texttt{ρ\_t} by a spatial constant and does not fix the defect. It gives a negatively curved metric on the disk, with curvature \texttt{−(2ρ\_t)\^{}\{-1\}Δlogρ\_t}, rather than the required Euclidean domain family.
+
+The corresponding inverse-eigenvalue operator
+
+\[
+ K(\rho)=(-\Delta_{\mathbb D}^{D})^{-1/2}
+             M_\rho
+             (-\Delta_{\mathbb D}^{D})^{-1/2}
+\]
+
+is indeed linear in \texttt{ρ}. Its Ky Fan sums are convex, by their variational formula. But a bound on those sums does not supply the desired bound \texttt{μ\_k(K)≤A/(4πk)} on every individual eigenvalue, and the interpolation itself has already left the target domain class. No matrix-convexity closure theorem is claimed.
+
+\hypertarget{logarithmic-interpolation-stays-admissible-for-convex-domains}{%
+\paragraph{Logarithmic interpolation stays admissible for convex domains}\label{logarithmic-interpolation-stays-admissible-for-convex-domains}}
+
+For a conformal map onto a smooth convex domain, choose an analytic logarithm \texttt{L=log\ f\textquotesingle{}}, and set
+
+\[
+ f_t(z)=\int_0^z e^{tL(\zeta)}\,d\zeta,\qquad 0\le t\le1.
+ \tag{4.2}
+\]
+
+Then
+
+\[
+ 1+\frac{zf_t''}{f_t'}=(1-t)+t\left(1+\frac{zf''}{f'}\right).
+\]
+
+The real part is positive for \texttt{t\textless{}1} and nonnegative at the convex endpoint. The usual tangent-angle characterization of convex conformal maps therefore ensures that the path remains convex and univalent. Equivalently, its boundary curves have positive curvature and turning number one. Area-normalize afterward. For this path the logarithmic velocity before area normalization is the \emph{fixed harmonic function} \texttt{h=2\ Re\ L}.
+
+The exact missing barrier is again (2.2), with \texttt{h\_r} replaced by this fixed \texttt{h} and \texttt{r} by \texttt{t}. This is a cleaner restricted candidate than arbitrary density interpolation, because it preserves flatness and convexity and has no moving logarithmic velocity. The area and eigenfunction averages of \texttt{h} still need comparison at near-threshold eigenvalues. No such comparison is derived. For general simply connected domains, a primitive of \texttt{(f\textquotesingle{})\^{}t} need not be assumed univalent without a separate argument; the radial path in Section 1 avoids this issue entirely.
+
+A quantitative finite-rank conclusion does follow without the missing comparison. Since both averages lie between \texttt{min\ h} and \texttt{max\ h},
+
+\[
+ |g_k'(t)|\le(1+g_k(t))\operatorname{osc}_{\mathbb D}h,
+ \qquad
+ 1+g_k(t)\ge(1+g_k(0))e^{-t\operatorname{osc}h}.
+ \tag{4.3}
+\]
+
+The eigenvalue comparison behind (4.3) also holds through multiplicities by min--max: \texttt{e\^{}\{-\textbar{}t-s\textbar{}osc\ h\}} bounds the ratio of the normalized Rayleigh quotients. Thus rank \texttt{k} is proved safe for
+
+\[
+ 0\le t\le\frac{\log(1+g_k(0))}{\operatorname{osc}h},
+ \tag{4.4}
+\]
+
+when \texttt{osc\ h\textgreater{}0}. If \texttt{osc\ h=0}, the family consists of disks after area normalization and is safe for all \texttt{t}. For the first \texttt{K} ranks, take the minimum of the positive right sides in (4.4). Since disk relative gaps tend to zero, this elementary interval shrinks to zero as \texttt{K→∞}. The missing improvement is precisely replacing the factor \texttt{1+g\_k} in (4.3) by \texttt{g\_k} near the barrier, not proving mere continuity or finite-rank stability.
+
+\hypertarget{5-sources-and-verification}{%
+\subsubsection{5. Sources and verification}\label{5-sources-and-verification}}
+
+\begin{itemize}
+\tightlist
+\item
+  Local inputs: the exact target in the project \texttt{README.md}; the relevant strategy and failure-register entries; Note 11, Sections 1--4 and 7--8 (the exhaustion, generalized eigenvalue derivative, conformal gauges and coefficient obstruction), together with its polynomial reduction and multiply connected limitation. The new arguments above use the weighted Dirichlet form directly, not the unaudited Grunsky closing proposals.
+\item
+  N. Filonov, M. Levitin, I. Polterovich and D. A. Sher, \emph{Pólya's conjecture for Euclidean balls}, Invent. Math. 234 (2023), 129--169, \href{https://doi.org/10.1007/s00222-023-01198-1}{Theorem 1.2}. It gives a \textbf{strict non-strict-count} upper bound for every positive frequency. In dimension two this implies \texttt{λ\_k(D)\textgreater{}4k}, including multiplicities. The paper's Sections 1--2 also state the disk Weyl normalization and Bessel spectrum. These exact passages were consulted online on 8 October 2026.
+\item
+  T. Suzuki and T. Tsuchiya, \emph{Hadamard variation of eigenvalues with respect to general domain perturbations}, \href{https://arxiv.org/pdf/2309.00273}{arXiv:2309.00273v2}, Theorems 1 and 12. The right derivatives of an isolated ordered cluster are the ordered eigenvalues of the derivative form \texttt{A\textquotesingle{}−λB\textquotesingle{}} on its eigenspace. Here the domains/maps are analytic on the closed disk and the pulled-back mass is positive, so the stated differentiability and coercivity conditions hold. The full theorem statement was consulted; its proof was not independently audited.
+\end{itemize}
+
+The conformal Jacobians, area, normalization, velocity, harmonic identities, interpolation curvature and explicit Hadamard integrals were derived directly here. There are no numerical experiments or numerical certificates. A checked \texttt{scipy} import was unavailable in the default Python environment; no packages were installed, and no numerical result is needed for the analytic obstruction.
+
+
+\hypertarget{f-curvature-result-md}{}
+\hypertarget{curvature-flow-exact-identities-and-a-smooth-convex-obstruction}{%
+\subsection{Curvature flow: exact identities and a smooth convex obstruction}\label{curvature-flow-exact-identities-and-a-smooth-convex-obstruction}}
+
+Prepared 8 October 2026. Assigned investigation directory retains the initiating date.
+
+\textbf{Result:} At every fixed noncircular ellipse, area-preserving curvature flow has arbitrarily high ordered Dirichlet eigenvalues whose normalized Pólya gaps tend to zero from above but whose right derivatives remain bounded positively away from zero. There are also sequences with a negative derivative bounded away from zero. Consequently neither sign nor rank-independent slowing follows from relative proximity to the Pólya threshold, even on a fixed analytic strictly convex domain. A barrier with rank-dependent coefficients or rank-dependent shrinking strips is \textbf{not} refuted. No proof or counterexample to Pólya is obtained.
+
+The obstruction below is an analytic deduction from a published boundary quantum-limit theorem, Rellich's identity, standard first-order spectral perturbation, and two-term Weyl asymptotics. The source theorem itself has not been reproved here. The quadrature file is a diagnostic for the derived constants and is not needed for the proof.
+
+\hypertarget{1-conventions-and-the-actual-barrier}{%
+\subsubsection{1. Conventions and the actual barrier}\label{1-conventions-and-the-actual-barrier}}
+
+All Laplacian eigenvalues below are energies: \texttt{-Delta\ u=lambda\ u}. The normal is outward, and a convex boundary has positive curvature. Let the area be A, boundary length L, and
+
+\[
+G_k=\frac{A\lambda_k}{4\pi k}-1,
+\qquad V=\bar\kappa-\kappa,
+\qquad \bar\kappa=\frac1L\int_{\partial\Omega}\kappa\,ds.
+\]
+
+The normal velocity V preserves area. On a convex Jordan curve, \texttt{bar\ kappa=2\ pi/L}. The forward direction rounds a convex curve towards a circle.
+
+To infer positivity on an initial domain from positivity at the disk, a sufficient forward, diskward inequality is
+
+\[
+G_k'(t)\le C_k(t)G_k(t)\quad\text{whenever }0<G_k(t)<\varepsilon_k.
+\tag{1}
+\]
+
+Here C must be nonnegative and integrable near a putative finite upward crossing. A positive function cannot emerge from zero under (1), by backward Gronwall. Reversing the path gives \texttt{G\_k\textquotesingle{}\textgreater{}=-C\_k\ G\_k}. The coefficient must be controlled without dividing by the unknown gap. A sign only at equality is insufficient: \texttt{G(t)=t\^{}3} crosses with zero derivative.
+
+\hypertarget{2-rellich-and-reilly-give-exact-formulas-but-no-threshold-factor}{%
+\subsubsection{2. Rellich and Reilly give exact formulas, but no threshold factor}\label{2-rellich-and-reilly-give-exact-formulas-but-no-threshold-factor}}
+
+For an L2-normalized real simple eigenfunction put \texttt{q=(partial\_nu\ u)\^{}2}. Hadamard gives
+
+\[
+\lambda'=\int_{\partial\Omega}(\kappa-\bar\kappa)q\,ds,
+\qquad
+G_k'=\frac{A}{4\pi k}\int_{\partial\Omega}(\kappa-\bar\kappa)q\,ds.
+\tag{2}
+\]
+
+This is an unweighted boundary covariance. The eigenfunction density need not be nearly uniform when its eigenvalue is close, in relative terms, to the Weyl coefficient.
+
+For a smooth planar Dirichlet eigenfunction, the divergence identity
+
+\[
+\operatorname{div}\big((\Delta u)\nabla u-D^2u\nabla u\big)
+=(\Delta u)^2-|D^2u|^2
+\]
+
+and \texttt{D\^{}2u(tau,tau)=kappa\ partial\_nu\ u} on the boundary imply
+
+\[
+\int_{\partial\Omega}\kappa q\,ds
+=\lambda^2-\int_\Omega|D^2u|^2.
+\]
+
+Consequently
+
+\[
+\boxed{\lambda'=\lambda^2-\|D^2u\|_2^2
+-\bar\kappa\|\partial_\nu u\|_{L^2(\partial\Omega)}^2.}
+\tag{3}
+\]
+
+This is the real scalar Dirichlet Reilly identity; no chiral or complex-polarized variant is used. At a multiple eigenvalue, polarizing (3) yields the corresponding entire Hadamard matrix.
+
+Writing \texttt{p=x\ dot\ nu}, Rellich's dilation identity is
+
+\[
+\int_{\partial\Omega}p q\,ds=2\lambda.
+\tag{4}
+\]
+
+For a convex domain with origin in its interior, (4) gives the rigorous estimate
+
+\[
+2\min_{\partial\Omega}\frac{\kappa-\bar\kappa}{p}
+\le\frac{\lambda'}{\lambda}
+\le2\max_{\partial\Omega}\frac{\kappa-\bar\kappa}{p}.
+\tag{5}
+\]
+
+The upper bound is strictly positive on a noncircle and multiplies \texttt{1+G\_k}, not \texttt{G\_k}. The elementary Hessian estimate \texttt{\textbar{}\textbar{}D\^{}2u\textbar{}\textbar{}\^{}2\textgreater{}=lambda\^{}2/2} in (3) is even weaker at high energy. Neither contains the spectral rank except through normalization. The next section shows that the failure to obtain a vanishing factor is real, rather than just a defect of these estimates.
+
+\hypertarget{3-published-input-and-its-precise-translation}{%
+\subsubsection{3. Published input and its precise translation}\label{3-published-input-and-its-precise-translation}}
+
+Let E have semiaxes \texttt{a\textgreater{}b\textgreater{}0}, and parameterize its boundary by
+
+\[
+x(\theta)=(a\cos\theta,b\sin\theta),\quad
+h(\theta)=\sqrt{a^2\sin^2\theta+b^2\cos^2\theta},\quad
+ds=h(\theta)d\theta.
+\]
+
+Set \texttt{c\^{}2=a\^{}2-b\^{}2} and \texttt{M=a\^{}2/c\^{}2}. Hezari--Zelditch's \textbf{Theorem 1 and Corollary 2}, combined with their \textbf{equation (11)}, supply for each fixed regular action \texttt{alpha\ in\ (1,M)} a sequence of actual Dirichlet eigenfunctions with energies tending to infinity such that
+
+\[
+\frac{q_j\,ds}{\int_{\partial E}q_j\,ds}
+\rightharpoonup d\mu_\alpha,
+\qquad
+d\mu_\alpha=\frac1{Z_\alpha}
+\frac{d\theta}{h(\theta)\sqrt{\alpha-\cos^2\theta}}.
+\tag{6}
+\]
+
+Their eigenvalue is denoted \texttt{lambda\_j\^{}2}; their semiclassical Cauchy data is \texttt{lambda\_j\^{}\{-1\}\ partial\_nu\ phi\_j}, with inward normal. Squaring removes the normal convention, and normalization cancels the frequency factor. Thus (6) is exactly their statement in the present notation. The base weight comes from their Dirichlet factor \texttt{1/h} and Leray density proportional to \texttt{(alpha-cos\^{}2\ theta)\^{}(-1/2)\ dtheta}. Both orientations of the invariant curve give the same normalized base measure. Their source establishes actual eigenfunctions, not merely quasimodes.
+
+Source: H. Hezari and S. Zelditch, \emph{Eigenfunction asymptotics and spectral rigidity of the ellipse}, J. Spectr. Theory \textbf{12} (2022), 23--52, \href{https://doi.org/10.4171/JST/393}{DOI 10.4171/JST/393}, \href{https://ems.press/content/serial-article-files/33859}{publisher PDF}. Relevant locations: pp. 25--26 (Theorem 1/Corollary 2), p. 33 (equation (11)), pp. 43--44 (proof and boundary factor). Section 5 uses inward normal in its Hadamard convention.
+
+\hypertarget{4-a-positive-velocity-with-arbitrarily-small-positive-puxf3lya-gap}{%
+\subsubsection{4. A positive velocity with arbitrarily small positive Pólya gap}\label{4-a-positive-velocity-with-arbitrarily-small-positive-puxf3lya-gap}}
+
+The ellipse formulas are
+
+\[
+\kappa=\frac{ab}{h^3},\qquad p=\frac{ab}{h},\qquad b\le p\le a.
+\]
+
+As \texttt{alpha} tends to M from below, the probability measure in (6) tends to
+
+\[
+d\mu_M=\frac{h^{-2}d\theta}{\int_0^{2\pi}h^{-2}d\theta}
+=\frac{\kappa\,ds}{2\pi}.
+\tag{7}
+\]
+
+The last equality uses \texttt{integral\ kappa\ ds=2\ pi}. This limit is taken only in the explicit smooth probability densities; no endpoint version of the quantum-limit theorem is needed.
+
+Put \texttt{f=kappa-bar\ kappa} and
+
+\[
+D=\int_{\partial E}(\kappa-\bar\kappa)^2ds>0.
+\]
+
+Then
+
+\[
+\int f\,d\mu_M
+=\frac1{2\pi}\int f\kappa\,ds
+=\frac{D}{2\pi}>0.
+\tag{8}
+\]
+
+Fix a regular \texttt{alpha\textless{}M} sufficiently close to M that \texttt{I\_alpha=integral\ f\ dmu\_alpha\textgreater{}0}. For the eigenfunctions from (6), set \texttt{Q\_j=integral\ q\_j\ ds} and \texttt{B\_j=integral\ f\ q\_j\ ds}. Rellich and weak convergence yield
+
+\[
+\frac{B_j}{\lambda_j}
+=\frac{2\int f(q_j/Q_j)ds}{\int p(q_j/Q_j)ds}
+\longrightarrow
+r_\alpha:=\frac{2\int f\,d\mu_\alpha}{\int p\,d\mu_\alpha}>0.
+\tag{9}
+\]
+
+Here \texttt{lambda\_j} denotes the energy in our convention. In the limit \texttt{alpha} tends to M,
+
+\[
+r_\alpha\longrightarrow\frac{2D}{L}.
+\tag{10}
+\]
+
+Indeed \texttt{integral\ p\ kappa\ ds=L}, so (7) gives \texttt{integral\ p\ dmu\_M=L/(2\ pi)}. Also \texttt{L\textquotesingle{}=-D} under this flow, making (10) equal to \texttt{-2L\textquotesingle{}/L}. This is the expected leading perimeter sensitivity of a grazing family, now obtained from exact eigenfunction limits.
+
+\hypertarget{multiplicity-and-ordered-ranks}{%
+\paragraph{Multiplicity and ordered ranks}\label{multiplicity-and-ordered-ranks}}
+
+No simplicity statement about ellipse eigenvalues is assumed. At energy \texttt{lambda\_j}, choose any real orthonormal basis \texttt{u\_1,...,u\_m} of its eigenspace. Its first-order perturbation matrix is
+
+\[
+H_{rs}=\int_{\partial E}f\,\partial_\nu u_r\,\partial_\nu u_s\,ds.
+\]
+
+For a differentiable smooth shape path, the first-order energy shifts are the eigenvalues of H. One way to see this without choosing differentiable individual eigenfunctions is to pull back the Dirichlet forms, identify the finite-dimensional spectral projection of the isolated cluster, and expand its compressed operator as \texttt{lambda\_j\ I+tH+o(t)}. The eigenvalue min--max principle then gives the ordered right derivatives.
+
+The largest eigenvalue of H is at least the Rayleigh quotient B\_j of the specific normalized eigenfunction used in (6). Let \texttt{k\_j=N\_\textless{}=\^{}E(lambda\_j)} be the last ordered rank in that cluster. Then
+
+\[
+\lambda_{k_j}'(0+)\ge B_j,
+\qquad
+\liminf_j G_{k_j}'(0+)\ge r_\alpha>0,
+\tag{11}
+\]
+
+because \texttt{A\ lambda\_j/(4\ pi\ k\_j)-\textgreater{}1}. Formula (11) concerns actual ordered eigenvalues, not a freely chosen eigenfunction branch.
+
+\hypertarget{why-the-gaps-are-on-the-positive-side}{%
+\paragraph{Why the gaps are on the positive side}\label{why-the-gaps-are-on-the-positive-side}}
+
+The ellipse satisfies the nonperiodicity hypothesis for the two-term Weyl law: in its action-angle coordinates, periodic points lie on rational-rotation invariant curves, together with singular curves. The rotation number is analytic and nonconstant on each regular action interval; its rational level sets are countable, hence these curves have phase measure zero. The explicit rotation formulas appear in Hezari--Zelditch, Section 2.2.2. Ivrii's theorem therefore gives
+
+\[
+N_\le^E(\lambda)=\frac{A}{4\pi}\lambda
+-\frac{L}{4\pi}\sqrt\lambda+o(\sqrt\lambda).
+\tag{12}
+\]
+
+The same formula holds for strict counts. If one starts with the strict-count formulation, taking one-sided limits transfers it to the nonstrict count: the remainder is uniformly small for all sufficiently large arguments, and the displayed principal terms are continuous. No multiplicity bound is required.
+
+Source: V. Ivrii, \emph{Second term of the spectral asymptotic expansion of the Laplace--Beltrami operator on manifolds with boundary}, Funct. Anal. Appl. \textbf{14} (1980), 98--106, \href{https://doi.org/10.1007/BF01086550}{DOI}. The author's \href{https://arxiv.org/html/1608.03963}{\emph{100 years of Weyl's law}, arXiv:1608.03963v2}, Introduction, equations (1)--(2) and the following billiard nonperiodicity condition, state the formula and hypothesis used here.
+
+Inverting (12) at \texttt{k\_j=N\_\textless{}=\^{}E(lambda\_j)} gives
+
+\[
+G_{k_j}(0)
+=\frac{L}{A\sqrt{\lambda_j}}+o(\lambda_j^{-1/2})>0.
+\tag{13}
+\]
+
+Combining (11) and (13) proves the claimed obstruction. For every fixed \texttt{epsilon\textgreater{}0} and every finite \texttt{C(E)}, there is a rank with \texttt{0\textless{}G\_k\textless{}epsilon} but \texttt{G\_k\textquotesingle{}(0+)\textgreater{}C(E)G\_k(0)}. This directly rules out the pointwise estimate at E. It also rules out estimates with a common coefficient continuous and locally bounded through E: integrating such an estimate and taking a right difference quotient would imply the rejected pointwise bound. This argument alone does not rule out every common coefficient that is merely integrable in time and allowed an initial singularity; an isolated-time derivative obstruction must not be presented as that stronger assertion.
+
+More quantitatively, if a proposed coefficient C\_k(E) applies at these ranks, then
+
+\[
+\liminf_j\frac{C_{k_j}(E)}{\sqrt{k_j}}
+\ge\frac{2\sqrt{\pi A}}{L}\,r_\alpha>0.
+\tag{14}
+\]
+
+Thus coefficients must grow at least as the square root of rank along this subsequence. All rates have units \texttt{length\^{}(-2)} in curvature-flow time; (10) and (14) have that scaling.
+
+\hypertarget{5-negative-velocities-and-the-stationary-disk}{%
+\subsubsection{5. Negative velocities and the stationary disk}\label{5-negative-velocities-and-the-stationary-disk}}
+
+The same published theorem applies for each fixed regular \texttt{alpha\ in\ (0,1)}. Its density is (6) on \texttt{cos\^{}2\ theta\textless{}alpha}, with zero density outside. As \texttt{alpha} tends to zero, the base measure tends to equal atoms at the minor-axis endpoints. At either endpoint,
+
+\[
+p=b,\quad \kappa=b/a^2<\bar\kappa.
+\]
+
+The limiting relative Hadamard quotient is
+
+\[
+r_{\rm minor}=\frac{2}{b}\left(\frac{b}{a^2}-\bar\kappa\right)<0.
+\tag{15}
+\]
+
+Fixing a sufficiently small positive regular action and using the smallest eigenvalue of the Hadamard matrix gives a sequence of first ranks in clusters with \texttt{G\_k\textquotesingle{}(0+)\textless{}=-c\textless{}0}. Their positive gaps still satisfy (13). Hence neither direction of the curvature flow forces a common sign on all sufficiently near-threshold high modes. A rank-uniform estimate \texttt{\textbar{}G\_k\textquotesingle{}\textbar{}\textless{}=omega(G\_k)} with \texttt{omega(s)-\textgreater{}0} also fails.
+
+On the disk, \texttt{f=0} identically, so the flow velocity and the full Hadamard matrix vanish at every eigenvalue, including multiple ones. This exact stationarity is compatible with both signs on nearby noncircles and supplies no quantitative threshold factor.
+
+\hypertarget{6-scope-surviving-possibilities-and-diagnostic-computation}{%
+\subsubsection{6. Scope, surviving possibilities, and diagnostic computation}\label{6-scope-surviving-possibilities-and-diagnostic-computation}}
+
+This result refutes a \textbf{fixed relative strip with rank-independent slowing} for this particular natural flow. It does not refute (1) with coefficients depending on k, a strip \texttt{epsilon\_k=o(k\^{}(-1/2))} that omits the exhibited modes, or a spectral feedback flow. A coefficient of order \texttt{sqrt(k)} is harmless for Gronwall at each fixed k; the difficult unresolved requirement is controlling it near an actual proposed zero of the gap, without presupposing Pólya.
+
+The result is already on analytic strictly convex connected domains, so it cannot be blamed on corners, thin necks, topology changes, or poor boundary regularity. Conversely, even a successful convex curvature-flow barrier would not establish the full conjecture for arbitrary bounded open sets. A separate argument covering nonconvexity, holes, disconnected components and limiting domains would be needed.
+
+For semiaxes \texttt{(a,b)=(2,1)}, the standard-library script \texttt{computations/ellipse\_moments.py} gives \texttt{L=9.6884482205}, \texttt{D=2.5612371016}, and limiting relative rates \texttt{2D/L=0.5287197791} and \texttt{r\_minor=-0.7970467848}. For fixed regular actions \texttt{alpha=1.3} and \texttt{alpha=0.01}, its values of \texttt{r\_alpha} are respectively \texttt{0.5384159772} and \texttt{-0.7927122026}. Doubling Simpson panels from 4096 to 8192 changes the sampled rates by at most \texttt{2.3e-16} in floating-point arithmetic. These are unvalidated numerical diagnostics, not interval certificates or eigenvalue computations. The signs in the theorem follow analytically from (8) and (15).
+
+
+\hypertarget{f-curvature-audit-md}{}
+\paragraph{Independent check of the billiard hypothesis.}
+The billiard map \(\beta\) of an ellipse is real analytic on the connected open boundary phase cylinder \(B^*\partial E\). To see analyticity directly, write the ellipse as \(x^TQx=1\). For an inward unit velocity \(v\) at \(x\), the next intersection time is
+
+\[
+\tau=-\frac{2x^TQv}{v^TQv}>0.
+\]
+
+The intersection and reflection formulas are analytic away from tangency, as are all finite iterates. For each positive integer \(m\), the analytic function
+
+\[
+F_m(x,v)=|\pi\beta^m(x,v)-x|^2
+\]
+
+is not identically zero: sufficiently grazing trajectories make \(m\) small successive forward boundary displacements whose total is positive and less than one circumference. Therefore the zero set of \(F_m\) has phase measure zero. Every \(m\)-periodic point belongs to that zero set. The countable union over \(m\), together with the measure-zero tangency set, has measure zero. Suspending the boundary map to the billiard flow preserves this null-set conclusion. This verifies the hypothesis of Ivrii's theorem for the fixed ellipse.
+
+Thus both count conventions have
+
+\[
+N(\lambda)=\frac A{4\pi}\lambda-\frac L{4\pi}\sqrt\lambda
++o(\sqrt\lambda).
+\]
+
+For the endpoint transfer, fix a large eigenvalue \(\lambda\), apply the uniform large-argument remainder bound at \(\lambda+\varepsilon\), and let \(\varepsilon\downarrow0\). The principal terms are continuous, while the strict count becomes the inclusive count. This does not assume bounded multiplicity.
+
+At the two selected cluster endpoints,
+
+\[
+k^+=\frac A{4\pi}\lambda-\frac L{4\pi}\sqrt\lambda
++o(\sqrt\lambda),
+\qquad
+k^-=\frac A{4\pi}\lambda-\frac L{4\pi}\sqrt\lambda
++o(\sqrt\lambda)+1.
+\]
+
+The added one is negligible. Both therefore satisfy
+
+\[
+G_{k^\pm}=\frac L{A\sqrt\lambda}+o(\lambda^{-1/2})>0,
+\qquad \frac{A\lambda}{4\pi k^\pm}\to1.
+\]
+
+This verifies the positive side of approach for both derivative sequences. A first-order Weyl law alone would not have supplied that sign.
+
+\section*{Status and open questions}
+The 7--8 October reviews checked the adaptive cone signs, smooth
+realization, finite-perimeter scope, disk perturbation and high-rank
+squeeze. For a selected simple active rank the relation
+$\kappa=b+a|\partial_\nu u|^2$, $a\ge0$, can hold at a nondisk.
+Excluding or escaping such a stall specifically below threshold
+would require new information, with separate control at clusters.
+The closed polar cone is needed in the matrix case because a linear
+image of a positive semidefinite cone need not be closed.
+
+The annular review checked the kinetic derivative, localized trial
+bound, timewise quantifiers and Weyl endpoints. Its
+\href{2026-10-07-deformation-barrier/annulus/computations/check_annulus_bounds.py}{rational replay}
+matched the \href{2026-10-07-deformation-barrier/annulus/computations/exact_bounds.json}{saved fractions}
+$22/149,214/533,982/2069$ at $M=16,32,64$.
+The ellipse review checked the limiting boundary measure, signs,
+Rellich normalization and both ordered cluster endpoints against
+\href{https://ems.press/content/serial-article-files/33859}{Hezari--Zelditch}
+and \href{https://arxiv.org/html/1608.03963}{Ivrii}.
+The \href{2026-10-07-deformation-barrier/curvature/computations/ellipse_moments.py}{ellipse quadrature}
+and its \href{2026-10-07-deformation-barrier/curvature/computations/ellipse_moments.json}{receipt}
+give floating geometric diagnostics only. Neither computation evaluates
+a spectrum.
+\hypertarget{f-conformal-audit-md}{}
+The conformal review checked exhaustion, weighted differentiation,
+the cubic matrix, interpolation and finite-rank time bounds.
+The covariance estimate and global continuation are open.
+These mathematical reviews did not formally verify the proofs
+or independently reprove the external results.
+\end{document}

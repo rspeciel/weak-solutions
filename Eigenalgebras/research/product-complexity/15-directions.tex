@@ -1,0 +1,701 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{15}
+
+\title{15. Where the tools go next, and a basis-free formulation}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+The uniform product bound in Notes~1--10 has two useful relaxations.
+Section~\ref{sec:width} counts distinct eigenspaces in each product and
+deduces flatness from a uniform bound. Section~\ref{sec:geodesic-rank}
+asks what follows if functions of bounded geodesic rank span a dense
+subspace, without assuming an eigenbasis of such functions. For bounds
+depending on the first factor, see
+\href{run:16-row-finite-product-bases.tex}{Note~16}.
+
+\section{Uniform eigenfunction bounds and integrability}
+\label{sec:TZ}
+
+The uniform $L^\infty$ estimate of Note~3 suggests a second route
+to flatness through the following theorem.
+
+\begin{fact}[Toth--Zelditch \cite{TothZelditch}]
+A closed Riemannian manifold whose Laplacian is quantum completely integrable
+and which carries a uniformly bounded orthonormal basis of eigenfunctions is
+flat.
+\end{fact}
+
+Now compare what this project supplies.  Note~3, Theorem~3.1 gives exactly the
+uniform bound.  Note~5, Theorem~5.2 and Theorem~5.3 give a strong classical
+integrability statement: every geodesic orbit closure is a smooth torus of
+dimension at most $n$, carrying a linear flow, isotropic for $d\alpha$; and
+note~6, Proposition~6.7 upgrades this to a free analytic $\T^r$-action on an
+open subset of $S^*M$ containing the flow.
+
+\begin{question}[A second proof of the main theorem?]\label{q:TZ}
+Do notes 3, 5 and 6 verify the hypotheses of the Toth--Zelditch theorem, and
+therefore give a proof of flatness independent of notes 7 and 8?
+\end{question}
+
+The gap is identifiable and is worth stating precisely, because it is the same
+gap that appears elsewhere.  Toth--Zelditch assume \emph{quantum} complete
+integrability: a commuting family of pseudodifferential operators containing
+$\Delta$, with joint spectrum of the right size.  Notes 5 and 6 produce a
+\emph{classical} object --- a torus action on phase space --- and say nothing
+about quantising it.  Note~8 in effect closes the gap by hand, by turning the
+torus generators into commuting Killing fields, at which point the commuting
+family exists; but that already is the main theorem.  So the honest form of
+Question~\ref{q:TZ} is:
+
+\begin{question}\label{q:quantise}
+Does the free analytic $\T^r$-action of note~6 on $\calU\subset S^*M$ admit a
+quantisation --- a commuting family of pseudodifferential operators on $M$
+whose principal symbols are the generators --- without first knowing that $M$
+is flat?
+\end{question}
+
+Thus the comparison with Note~3 leaves a quantisation problem. The
+integrability hypothesis in the cited theorem is stronger than the
+classical input of Notes~5 and~6.
+
+\section{One stability lemma, two endpoints}
+\label{sec:stability}
+
+The natural quantitative form of the main theorem replaces exact zero patterns
+by effective ones.  Using the effective transition rank $K_\varepsilon$ of
+note~14, Definition~14.4:
+
+\begin{question}[Approximate sparse rigidity]\label{q:approx}
+Fix $0<\varepsilon<1$ and $N$.  Suppose $(M,g)$ has an orthonormal eigenbasis
+$\calB$ with $K_\varepsilon(\varphi_i,\varphi_j)\le N$ for all $i,j$.  Must the
+geodesic flow have zero entropy?  Must $(M,g)$ be close to flat in some
+effective sense?
+\end{question}
+
+The determinant argument of Note~2 requires exact sparsity. The
+transition measures of Note~14 still give a necessary condition.
+
+\begin{proposition}[Translation of the effective hypothesis]
+\label{prop:translation}
+Under the hypothesis of Question~\ref{q:approx}, every basis quantum limit
+$\mu$ satisfies: for each $i$, the scalar spectral measure
+$\sigma^\mu_{\varphi_i}$ differs from a measure supported on at most $N$
+points by a positive measure of mass at most
+$\varepsilon\,\sigma^\mu_{\varphi_i}(\R)$.
+\end{proposition}
+
+\begin{proof}
+This is Proposition~14.2 applied along the relevant subsequence, together with
+the argument in the proof of Proposition~14.20: the restrictions of
+$\nu^{\varphi_j}_{\varphi_i}$ to the $N$ gaps realising $K_\varepsilon$ are
+uniformly tight and have at most $N$ atoms, so their weak limit does too, and
+the remainder has mass at most $\varepsilon$ times the total.
+\end{proof}
+
+A stability version of Proposition~14.16 would be useful here. If
+approximate pure-pointness of a fixed separating family forced small
+Kolmogorov--Sinai entropy uniformly in the number of atoms, one could
+bound the entropy of these quantum limits and address the spreading
+conjecture in Note~14. The proposition above gives only a necessary
+condition on quantum limits. An entropy bound for them would still
+leave the question about the full geodesic flow.
+
+\section{Uniform eigenspace width}
+\label{sec:width}
+
+Proposition~2.2 is stated for an $N$-product basis, but its proof uses less.
+It needs only that $\varphi_iu$ splits into at most $N$ mutually orthogonal
+pieces lying in \emph{distinct eigenspaces} --- never that those pieces are
+single basis vectors.
+
+\begin{definition}[Eigenspace width]\label{def:width}
+Let $\calB$ be an orthonormal eigenbasis.  For $\varphi_i\in\calB$ set
+\[
+    \beta_i
+    =\sup_{j}\ \#\bigl\{\lambda\in\Spec\Delta:
+       \Pi_\lambda(\varphi_i\varphi_j)\ne0\bigr\},
+\]
+the number of eigenspaces the products $\varphi_i\varphi_j$ can meet.  Say
+$\calB$ has \emph{width $\le N$} if $\beta_i\le N$ for every $i$.
+\end{definition}
+
+Since distinct basis elements occurring in $\varphi_i\varphi_j$ may share an
+eigenvalue, $\beta_i\le\kappa_i$, so width is a \emph{weaker} hypothesis than
+the $N$-product property: every $N$-product basis has width $\le N$.
+
+\begin{proposition}[Notes 2, 3 and 5 need only width]\label{prop:width-transfer}
+Assume $\calB$ has width $\le N$.  Then Proposition~2.2, Proposition~2.5,
+Theorem~2.1, Theorem~3.1 and all of note~5 hold verbatim, with $\kappa_i$
+replaced by $\beta_i$ throughout.
+\end{proposition}
+
+\begin{proof}
+In the proof of Proposition~2.2, replace the decomposition of $\varphi_iu_k$
+into basis elements by
+\[
+    \varphi_iu_k=\sum_{\alpha=1}^{\beta_i}w_{\alpha,k},
+    \qquad
+    w_{\alpha,k}=\Pi_{\rho_{\alpha,k}}(\varphi_iu_k),
+\]
+the sum over those $P$-eigenvalues $\rho$ for which the projection is nonzero,
+padded with zeros. For the nonzero components set
+$a_{\alpha,k}=\norm{w_{\alpha,k}}$ and
+$v_{\alpha,k}=w_{\alpha,k}/a_{\alpha,k}$. They lie in distinct
+$P$-eigenspaces. Zero coefficients may be paired with arbitrary
+orthonormal eigenvectors orthogonal to this family. The rest of
+Note~2 uses only the conclusion of Proposition~2.2. Note~3 uses the
+restriction theorem and Note~5 also uses the smooth spectral embedding
+from Note~4, which requires no product hypothesis.
+\end{proof}
+
+The point of the definition is that it is stated by spectral projectors, which
+is precisely how note~14, Definition~14.1 groups its coefficients.  The sphere
+shows the resulting bound is sharp.
+
+\begin{example}[The round sphere is extremal]\label{ex:sphere-width}
+On $S^n$, $n\ge2$, the product of a degree-$L$ and a degree-$l$ harmonic, $l\ge L$, lies
+in the degrees
+\[
+    l-L,\ l-L+2,\ \ldots,\ l+L,
+\]
+so a degree-$L$ eigenfunction has $\beta=L+1$, for any eigenbasis.  Note~10,
+Theorem~10.1 shows that a degree-$L$ harmonic has translation rank exactly
+$L+1$ along a suitable great circle.  The two numbers agree exactly:
+Proposition~\ref{prop:width-transfer} is sharp on the sphere, and the sphere
+fails the hypothesis only because $\beta=L+1$ is unbounded as $L$ grows, not
+because of any basis-level phenomenon.
+\end{example}
+
+\begin{corollary}[Uniform width forces flatness]\label{cor:width-flat}
+If a Laplace eigenbasis has width $\le N$ for some finite $N$, then $g$
+is flat.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{prop:width-transfer}, each basis element restricts
+to every geodesic as a sum of at most $N$ exponentials. For $n\ge2$,
+apply the main theorem of
+\href{run:../flatness/finite-geodesic-spectra.tex}{\emph{From finite
+geodesic spectra to flatness}}. Its Section~2 derives analyticity from
+the geodesic restrictions themselves. In dimension one flatness is
+automatic.
+\end{proof}
+
+\section{Schr\"odinger operators and the potential}
+\label{sec:schrodinger}
+
+Replace $\Delta$ by $L=\Delta+V$ with $V\in C^\infty(M;\R)$ and ask for an
+orthonormal basis of $L$-eigenfunctions whose pairwise products use at most $N$
+of its members.
+
+\begin{proposition}[Transfer of geodesic restrictions]\label{prop:schrodinger}
+Set $P=\sqrt{L+c}$ for $c$ large enough that $L+c>0$.  Then $P$ is a first
+order pseudodifferential operator with principal symbol $\abs\xi_g$, and
+$[P,f]$ is of order zero for every $f\in C^\infty(M)$.  Consequently
+Proposition~2.2 and Theorem~2.1 hold verbatim for $L$, with the \emph{geodesic}
+flow of $g$, and notes 5--8 apply unchanged once the analyticity of note~4 is
+available.
+\end{proposition}
+
+\begin{proof}
+$L+c$ is a positive elliptic second-order operator with principal symbol
+$\abs\xi_g^2$, so its square root is first order with principal symbol
+$\abs\xi_g$ by the standard functional calculus, and $[P,f]$ has order zero.
+Egorov's theorem for $e^{-itP}$ therefore conjugates by the Hamiltonian flow of
+$\abs\xi_g$, which is the geodesic flow.  Every use of $P$ in note~2 is through
+these two facts.
+\end{proof}
+
+The order-zero potential leaves the principal symbol of $P$
+unchanged. The multiplication algebra and the full operator retain
+the potential.  With the nonnegative convention $\Delta=-\diver\nabla$,
+\[
+    \tfrac12\bigl(fLh+hLf-L(fh)\bigr)
+    =\ip{\nabla f}{\nabla h}_g+\tfrac12 Vfh,
+\]
+so taking $f=h=1$ recovers $V$ and then the identity recovers $g$; note~1,
+Proposition~1.5 extends to say that $(\mu_j,c_{ijk})$ determines $(M,g,V)$ up
+to isometry.
+
+\begin{conjecture}\label{conj:schrodinger}
+$\Delta_g+V$ on a closed connected $M$ admits an $N$-product basis for some
+finite $N$ if and only if $(M,g)$ is a compact flat manifold and $V$ is
+constant.
+\end{conjecture}
+
+Proposition~\ref{prop:schrodinger} gives the geodesic input.
+Applying the rest of the flatness argument requires the stated
+analyticity step for $L$. Rigidity of $V$ is a separate issue.  The one-dimensional case is
+self-contained and is a question about Hill's equation: for which periodic $V$
+does $-u''+Vu$ have an orthonormal eigenbasis with uniformly sparse products?
+
+\section{Bounded support and hypergroups}
+\label{sec:algebra}
+
+Open question (Q3) of note~0 asks for an algebraic proof, and note~1, \S5
+formulates the heuristic: the hyperoperation
+\[
+    i*j=\{k:c_{ijk}\ne0\},\qquad \#(i*j)\le N,
+\]
+should always be a finite quotient of an abelian group operation.  In that
+form it is recognisably a question about \emph{commutative hypergroups}, or
+equivalently \emph{table algebras} and \emph{reality-based algebras}, of
+bounded valency; the valency-one case is the classical statement that a thin
+hypergroup is a group.  See \cite{Zieschang,BlauZieschang} for the framework
+and its vocabulary.
+
+Note~9 computes $\nu_\C(M)=\abs H$ on compact flat manifolds. This
+is the optimum over bases. A particular basis can have larger product
+supports, even on a torus, as the example in
+\href{run:16-row-finite-product-bases.tex}{Note~16, Section~2} shows.
+
+\begin{question}\label{q:hypergroup}
+Classify the commutative discrete hypergroups of bounded valency arising as
+$(\Spec\Delta,*)$.  Is every such hypergroup a finite quotient of an abelian
+group?  If so, the main theorem follows by dualising, and note~9 becomes an
+explanation rather than a computation.
+\end{question}
+
+Two warnings.  First, the index set here is infinite, so the finite theory of
+association schemes does not apply directly.  Second, note~10, \S4 shows that
+the abelian group in question lives on a finite \emph{cover}: the orbifold
+$\T^2/\{\pm1\}$ has a perfect two-term product rule and is not a manifold, so
+any purely algebraic classification will see orbifolds too, and smoothness must
+enter separately.
+
+\section{Optimal real bounds and reconstruction}
+\label{sec:computations}
+
+\begin{enumarabic}
+\item \emph{$\nu_\R$ for the ten compact flat $3$-manifolds.}  Note~9 gives
+$2\abs H\le\nu_\R\le4\abs H$, and Corollary~9.4 settles every case in which the
+translation parts can be normalised into $\tfrac14\Lambda$.  The
+three-dimensional Bieberbach groups are an explicit finite list, and
+Lemma~9.2 is a mechanical separation criterion, so each case is a finite
+computation.  Either $\nu_\R=2\abs H$ throughout, which would be strong
+evidence for the general statement, or the first counterexample appears.  The
+Hantzsche--Wendt manifold, with holonomy $\Z/2\times\Z/2$ and first Betti
+number zero, is the natural place to look.
+\item \emph{Support versus values.} Proposition~1.5 uses the full data
+$(\lambda_j,c_{ijk})$. The support pattern $i*j$ alone cannot determine
+the metric. For the character basis on any flat $n$-torus it records
+addition in the abstract group $\Z^n$, which is unchanged by rescaling
+the metric. If the eigenvalue attached to each character is retained,
+$\lambda_\xi=4\pi^2\abs{\xi}^2$ recovers the dual quadratic form by
+polarisation. Does support together with the eigenvalue labels suffice
+more generally? The criteria in
+\href{run:../spectral-characterizations/17-local-go-triple-products.tex}{Note~17}
+use the values of the coefficients.
+\end{enumarabic}
+
+\section{A basis-free formulation: geodesic rank}
+\label{sec:geodesic-rank}
+
+The recurring awkwardness of the subject is that Definition~1.1 quantifies over
+bases while Definition~1.2 does not, and Remark~1.4 shows the difference is
+real.  Every statement in notes 2--8 therefore has to say ``the distinguished
+basis''.  There is a way out: the quantity the proofs actually consume is
+already basis-free, and it deserves a name.
+
+\begin{definition}[Geodesic rank]\label{def:georank}
+For $f\in C^\infty(M;\C)$ put
+\[
+    \georank(f)
+    =\sup_{z\in S^*M}
+      \trank\bigl(t\mapsto f(\pi G^tz)\bigr)
+    \ \in\ \{0,1,2,\ldots\}\cup\{\infty\},
+\]
+with $\trank$ as in note~2, Lemma~2.3.  Equivalently, by note~2, Lemma~2.6,
+$\georank(f)\le N$ means that the restriction of $f$ to \emph{every}
+geodesic is a sum of at most $N$ complex exponentials.  Set
+\[
+    \calF_N=\calF_N(M,g)=\{f\in C^\infty(M;\C):\georank(f)\le N\},
+    \qquad
+    \calF_\infty=\bigcup_{N\ge1}\calF_N,
+\]
+and define the \emph{geodesic-rank invariant}
+\[
+    \nu_{\mathrm{geo}}(M,g)
+    =\min\bigl\{N:\Span\calF_N\text{ is dense in }C(M)\bigr\}
+    \ \in\ \{1,2,\ldots\}\cup\{\infty\}.
+\]
+\end{definition}
+
+The definition of $\calF_N$ uses only $C^\infty(M)$ and the geodesic flow.
+
+\begin{lemma}[The filtration is multiplicative]\label{lem:filtration}
+$\calF_p\cdot\calF_q\subset\calF_{pq}$ and
+$\calF_p+\calF_q\subset\calF_{p+q}$.  Hence $\calF_\infty$ is a subalgebra of
+$C^\infty(M;\C)$, closed under complex conjugation and containing the
+constants.
+\end{lemma}
+
+\begin{proof}
+Along a fixed geodesic, a product of exponential sums with $p$ and $q$ terms
+has at most $pq$ terms after collecting equal frequencies, and a sum has at
+most $p+q$.  Conjugation replaces the frequencies by their negatives.
+\end{proof}
+
+\begin{proposition}[Rank one is a group of parallel characters]
+\label{prop:rank-one}
+Let $f\in\calF_1$, $f\ne0$.  Then $\abs f$ is constant, and
+$\alpha_f=-i\,f^{-1}df$ is a real \emph{parallel} $1$-form.  Conversely, if
+$\alpha$ is a parallel $1$-form all of whose periods lie in $2\pi\Z$, then
+$e^{i\int\alpha}$ lies in $\calF_1$.  Consequently
+\[
+    \calF_1\setminus\{0\}=\C^\times\cdot\Xi(M,g),
+    \qquad
+    \Xi(M,g):=\calF_1\cap\{\abs f=1\},
+    \qquad
+    \Xi(M,g)/S^1\ \cong\ \Lambda^*_{\mathrm{par}},
+\]
+where $\Xi(M,g)$ is a group under multiplication containing the unimodular
+constants $S^1$, and $\Lambda^*_{\mathrm{par}}$ is the lattice of parallel
+$1$-forms with periods in $2\pi\Z$.  In particular
+$\rank\Lambda^*_{\mathrm{par}}\le n$, and $\calF_1=\C$ whenever $M$ carries no
+nonzero parallel $1$-form.
+\end{proposition}
+
+\begin{proof}
+Let $\georank(f)\le1$ and $f\ne0$.  Along each unit-speed geodesic,
+$f(\gamma(t))=f(\gamma(0))e^{i\tau t}$ for some real $\tau=\tau(z)$,
+$z=(\gamma(0),\dot\gamma(0))$; in particular $\abs f$ is constant along every
+geodesic, and since $M$ is connected and complete any two points are joined by
+one, $\abs f$ is constant on $M$.  So $f$ never vanishes and
+$\alpha_f=-i\,f^{-1}df$ is a well-defined smooth $1$-form, closed because
+$f^{-1}df$ is, and real-valued because $\abs f$ is constant.
+Differentiating the displayed identity at $t=0$ gives
+$\alpha_f(v)=\tau(x,v)$, and applying the identity along the shifted geodesic
+shows $\tau$ is constant on geodesic orbits.  Hence
+$(\nabla_{\dot\gamma}\alpha_f)(\dot\gamma)=\frac{d}{dt}\alpha_f(\dot\gamma)=0$
+for every geodesic, so the symmetric part of $\nabla\alpha_f$ vanishes; but
+$\alpha_f$ is closed, so $\nabla\alpha_f$ is symmetric.  Therefore
+$\nabla\alpha_f=0$.
+
+Conversely, if $\alpha$ is parallel with periods in $2\pi\Z$ then
+$f=e^{i\int\alpha}$ is well defined and unimodular, and
+$\frac{d}{dt}f(\gamma(t))=i\alpha(\dot\gamma)f(\gamma(t))$ with
+$\alpha(\dot\gamma)$ constant, so $f\circ\gamma$ is a single exponential.
+The map $f\mapsto\alpha_f$ is a homomorphism from $\Xi(M,g)$ onto
+$\Lambda^*_{\mathrm{par}}$, with $\alpha_{\bar f}=-\alpha_f$, and its kernel is
+exactly the unimodular constants.
+Finally a parallel $1$-form is determined by its value at one point, so the
+space of parallel $1$-forms has dimension at most $n$.
+\end{proof}
+
+\begin{theorem}[Rank one characterises flat tori]\label{thm:rank-one-flat}
+For a closed connected Riemannian $(M^n,g)$,
+\[
+    \nu_{\mathrm{geo}}(M,g)=1
+    \iff
+    (M,g)\ \text{is a flat torus.}
+\]
+\end{theorem}
+
+\begin{proof}
+If $M=\R^n/\Lambda$ is a flat torus, the characters
+$e^{2\pi i\ip\xi x}$, $\xi\in\Lambda^*$, are unimodular with parallel
+differentials, so they lie in $\calF_1$ by
+Proposition~\ref{prop:rank-one}, and their span is dense by Stone--Weierstrass.
+
+Conversely suppose $\Span\calF_1$ is dense in $C(M)$.  By
+Proposition~\ref{prop:rank-one} the group $\Xi(M,g)$ then separates the points
+of $M$.  Let $k=\rank\Lambda^*_{\mathrm{par}}\le n$ and let
+\[
+    \Theta:M\longrightarrow\T^k=\mathrm{Hom}(\Lambda^*_{\mathrm{par}},S^1),
+    \qquad
+    \Theta(x)(\alpha)=e^{i\int_{x_0}^x\alpha},
+\]
+which is smooth and, by separation, injective.  A continuous injection of a
+compact $n$-manifold into a $k$-manifold forces $k\ge n$, so $k=n$.  Choose
+$\alpha_1,\ldots,\alpha_n\in\Lambda^*_{\mathrm{par}}$ that are linearly independent
+over $\R$.  A linear relation holding at one point is preserved by parallel
+transport, hence holds identically; so the $\alpha_i$ are pointwise
+independent and form a global parallel coframe.  A parallel coframe forces the
+holonomy of the Levi-Civita connection to be trivial, hence $g$ is flat and
+$M=\R^n/\Gamma$ with $\Gamma$ a lattice of translations.  So $M$ is a flat
+torus.
+\end{proof}
+
+On a flat torus one has $\nu_{\mathrm{geo}}=\nu_\C=1$ and $\nu_\R=2$.
+The converse for real $2$-product bases is Corollary~9.5. The rank-one
+argument above concerns the dense span of rank-one functions.
+
+\begin{proposition}[Sparsity is never wasted]\label{prop:geo-le-C}
+$\nu_{\mathrm{geo}}(M,g)\le\nu_\C(M,g)$.
+\end{proposition}
+
+\begin{proof}
+If $\calB$ is a complex $N$-product basis, note~2 (in the complex form, or
+Proposition~\ref{prop:width-transfer}) gives $\georank(\varphi_i)\le N$ for
+every $i$, so $\calB\subset\calF_N$ and $\Span\calF_N$ is dense.
+\end{proof}
+
+\begin{proposition}[Topological mixing kills all finite-rank functions]
+\label{prop:anosov-rank}
+Suppose the geodesic flow of $(M,g)$ is topologically mixing --- for instance,
+by Anosov's theorem, whenever $M$ has negative sectional curvature.  Then
+$\calF_\infty=\C$, and in particular $\nu_{\mathrm{geo}}(M,g)=\infty$.
+\end{proposition}
+
+\begin{proof}
+Topological mixing implies topological transitivity, so fix $z$ with dense
+orbit.  Let $f\in\calF_N$ and $F=f\circ\pi$.  The restriction map
+$R_z:C(S^*M)\to C_b(\R)$, $R_zu(t)=u(G^tz)$, is injective because the orbit of
+$z$ is dense, and it intertwines the Koopman action with translation; since
+$\trank(R_zF)\le N$, the space $\Span\{F\circ G^t:t\in\R\}$ has dimension at
+most $N$ in $C(S^*M)$.  It is translation-invariant and bounded, so by the
+argument of note~2, Lemma~2.6 the generator is diagonalisable with imaginary
+spectrum, and $F$ is a finite sum of \emph{continuous} eigenfunctions
+$u_\ell$, with $u_\ell\circ G^t=e^{i\tau_\ell t}u_\ell$.
+
+It remains to see that each $u_\ell$ is constant.  By transitivity
+$\abs{u_\ell}$, being continuous and invariant, is constant; normalise it to
+$1$.  Suppose $\tau_\ell\ne0$.  The image $u_\ell(S^*M)$ is a compact
+$e^{i\tau_\ell t}$-invariant subset of $S^1$, hence all of $S^1$; choose
+disjoint closed arcs $A,B\subset S^1$ and put
+$U=u_\ell^{-1}(\mathring A)$, $V=u_\ell^{-1}(\mathring B)$, both nonempty and
+open.  Then $G^tU\subset u_\ell^{-1}(e^{i\tau_\ell t}A)$, so
+$G^tU\cap V=\emptyset$ whenever $e^{i\tau_\ell t}A\cap B=\emptyset$, which
+happens for arbitrarily large $t$; this contradicts mixing.  So
+$\tau_\ell=0$, $u_\ell$ is invariant, and transitivity makes it constant.
+Therefore $F$, and hence $f$, is constant.
+\end{proof}
+
+In negative curvature, Proposition~\ref{prop:anosov-rank} gives
+an obstruction independent of the orbit-closure argument in Note~5.
+For the dynamical obstruction in greater generality see Theorem~10.3.
+
+\begin{proposition}[Compact symmetric spaces have a dense finite-rank algebra]
+\label{prop:symmetric}
+Let $M=G/K$ be a compact symmetric space with a $G$-invariant metric, $G$
+compact.  If a Laplace eigenfunction $f$ lies in the isotypic component of an
+irreducible unitary representation $\pi$ of $G$, then
+\[
+    \georank(f)\le\dim\pi .
+\]
+In particular $\calF_\infty$ is dense in $C(M)$.
+\end{proposition}
+
+\begin{proof}
+Write $f(gK)=\ip{\pi(g)v}{w}$ for suitable $v,w$.  Geodesics through the base
+point are $t\mapsto\exp(tX)\cdot o$ with $X$ in the $(-1)$-eigenspace
+$\mathfrak p$ of the symmetry, and every geodesic is a $G$-translate of one of
+these, while $f\circ g$ is again a matrix coefficient of $\pi$.  So it is
+enough to bound $t\mapsto\ip{e^{t\,d\pi(X)}v}{w}$.  As $\pi$ is unitary,
+$d\pi(X)$ is skew-Hermitian, hence diagonalisable with purely imaginary
+eigenvalues, and the matrix coefficient is a sum of at most $\dim\pi$
+exponentials.  Density follows from Peter--Weyl.
+\end{proof}
+
+The dense span of $\calF_\infty$ on compact symmetric spaces gives no
+uniform bound on the ranks needed for density. For instance the flat
+torus already has dense $\Span\calF_1$, whereas on a round $S^n$,
+$n\ge2$, the ranks of degree-$L$ harmonics grow as $L+1$ by Note~10.
+Density of the span of all functions of rank at most $N$ is a separate
+question.
+
+\begin{conjecture}[Basis-free form of the main theorem]\label{conj:basis-free}
+$\nu_{\mathrm{geo}}(M,g)<\infty$ if and only if $(M,g)$ is a compact flat
+manifold, and then $\nu_{\mathrm{geo}}(M,g)=\nu_\C(M,g)=\abs H$.
+\end{conjecture}
+
+\begin{caution}[A dense span and an eigenbasis]
+Corollary~\ref{cor:width-flat} uses a single Laplace eigenbasis whose
+members all have geodesic rank at most $N$. The hypothesis
+$\nu_{\mathrm{geo}}\le N$ gives only density of $\Span\calF_N$ in
+$C(M)$. Ranks can increase under addition. This density does not
+supply an eigenbasis in $\calF_N$ by the preceding argument.
+Theorem~\ref{thm:rank-one-flat} settles the case $N=1$.
+\end{caution}
+
+\begin{question}[Compute $\calF_N$ on the sphere]\label{q:sphere-FN}
+For $n\ge2$, is $\Span\calF_N(S^n)$ finite dimensional for every $N$?  Note~10, Theorem~10.1
+gives $\georank(Y_L)=L+1$, so $\calF_N$ contains no eigenfunction of degree
+$\ge N$; the remaining question is whether a function with high-degree
+components can nevertheless have low rank along \emph{every} great circle,
+which would require cancellation on all of them simultaneously.  The $L^2$
+closure of $\Span\calF_N$ is $\SO(n+1)$-invariant, hence a sum of full harmonic
+spaces, so the question is equivalent to deciding for which $L$ some element of
+$\calF_N$ has a nonzero degree-$L$ component.
+\end{question}
+
+\begin{thebibliography}{9}
+\bibitem{TothZelditch}
+J.~A.~Toth and S.~Zelditch, \emph{Riemannian manifolds with uniformly bounded
+eigenfunctions}, Duke Math. J. \textbf{111} (2002), no.~1, 97--132.
+
+\bibitem{Zieschang}
+P.-H.~Zieschang, \emph{Theory of Association Schemes}, Springer Monographs in
+Mathematics, Springer, 2005.
+
+\bibitem{BlauZieschang}
+H.~I.~Blau and P.-H.~Zieschang, \emph{Sylow theory for table algebras, fusion
+rule algebras, and hypergroups}, J. Algebra \textbf{273} (2004), no.~2,
+551--570.
+\end{thebibliography}
+
+\end{document}

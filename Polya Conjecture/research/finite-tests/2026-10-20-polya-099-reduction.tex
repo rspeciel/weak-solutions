@@ -1,0 +1,2119 @@
+% Created: 2026-10-20
+% Edited: 2026-11-19, 2026-12-15, 2026-12-16, 2026-12-17
+% Merged from: RESULT.md; CURRENT_REGULARIZATION.md; DENSITY_HEAT.md; ENTROPY.md; FEASIBILITY.md; FILTER.md; LOCALIZATION_BARRIER.md; PATCHES.md; SATELLITES.md; polya_099_feasibility_handoff.tex
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{target}[theorem]{Open target}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Id}{I}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Hil}{\mathfrak H}
+\newcommand{\Rot}{\mathsf J}
+\newcommand{\cR}{\mathcal R}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\esssup}{ess\,sup}
+\DeclareMathOperator{\intt}{int}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\Span}{span}
+\setlength{\emergencystretch}{2em}
+\title{Making a universal \(0.99\) P\'olya certificate smaller\\
+\large Reductions, usable estimates, and the remaining feasibility gap}
+\author{}
+\date{20 October 2026}
+\usepackage{longtable,booktabs,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\makeatletter\@ifundefined{DeclareUnicodeCharacter}{}{%
+\DeclareUnicodeCharacter{00A7}{\S{}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^{\mathrm{2}}}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^{\mathrm{3}}}}
+\DeclareUnicodeCharacter{00B9}{\ensuremath{^{\mathrm{1}}}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_{\mathrm{2}}}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2193}{\ensuremath{\downarrow}}
+\DeclareUnicodeCharacter{2207}{\ensuremath{\nabla}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{221A}{\ensuremath{\surd}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2229}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2272}{\ensuremath{\lesssim}}
+\DeclareUnicodeCharacter{2273}{\ensuremath{\gtrsim}}
+\DeclareUnicodeCharacter{2282}{\ensuremath{\subset}}
+\DeclareUnicodeCharacter{2297}{\ensuremath{\otimes}}
+}\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The objective is to prove
+\(\lambda_k(D)\ge (99/100)\,4\pi k/|D|\) for every nonempty bounded
+open planar set and every rank. The immediate task is to make a
+computer-assisted proof feasible, without launching a large enumeration.
+The strongest new reduction is to one explicitly stated, still open,
+order-\(4096\) compensation inequality, with normalized error allowance
+\(0.007\), on the scalar rectangle
+\([1/8192,2]\times[0,8192]\). All discarded negative contributions
+cost less than \(0.0005\). The implication to the target coefficient
+needs no harmonic reconstruction.
+
+Additional results give explicit weighted current tails, a geometric
+density screen requiring no eigenvalue computation, and a buffered
+mixed-to-Dirichlet comparison with squared-logarithmic rank loss
+in the energy tolerance. The original finite geometric reduction can also be
+simplified substantially: exact polygonal masks replace round-hole
+packing, and one spectral threshold replaces a separate test at every
+rank. A nine-dimensional exact certificate illustrates simultaneous
+certification of a continuum of domains.
+
+None of these results proves the universal \(0.99\) bound or establishes
+a practicable universal computation. The missing objects are stated
+explicitly: a finite common-data compensation certificate, or a
+geometric/interface reduction with an affordable total error.
+\end{abstract}
+
+\tableofcontents
+
+\section{Objective, conventions, and status}
+\label{sec:scope}
+
+For a nonempty bounded open set \(D\subset\R^2\), let \(A=|D|\) and
+let \(\HH_D\) be the Friedrichs Dirichlet Laplacian associated with
+\[
+ q_D[u]=\int_D|\nabla u|^2,\qquad u\in H_0^1(D).
+\]
+Eigenvalues are ordered with multiplicity. Counts are always inclusive:
+\[
+ N_D(E)=\#\{j:\lambda_j(D)\le E\},\qquad
+ p(D,k)=\frac{A\lambda_k(D)}{4\pi k}.
+\]
+The target is
+\begin{equation}\label{eq:goal}
+ p(D,k)\ge\beta,\qquad \beta=\frac{99}{100},
+ \quad\text{for every }D\text{ and every }k\ge1.
+\end{equation}
+Equivalently,
+\(N_D(E)\le AE/(4\pi\beta)\) for every \(E>0\).
+No connectedness, boundary regularity, convexity, or bound on topology
+is part of the target. A useful certificate must remain uniform under
+degenerating geometry.
+
+The following distinctions are essential.
+\begin{itemize}
+\item The reductions and estimates proved below do not include the
+  compensation sign in Target~\ref{tar:4096}.
+\item The finite geometric alternative is mathematically effective but
+  remains far too large for exhaustive use.
+\item The small exact computations described in
+  Sections~\ref{sec:prototype} and~\ref{sec:disk-supplement} have their
+  stated finite scope. They are not numerical evidence for a universal
+  all-rank theorem.
+\item Previously checked inputs are accepted for continuation. Their
+  proofs or large certificate bundles need not be regenerated merely
+  to continue this investigation. Imported computational evidence,
+  new analytic derivations, and genuinely open assertions retain their
+  different statuses.
+\end{itemize}
+
+The optional geometric screens use two accepted inputs:
+\begin{enumerate}
+\item Strict Dirichlet P\'olya on bounded simply connected planar
+  domains, from Tang--Wang~\cite{TangWang}. It also holds for disjoint
+  unions of such components, by additivity of counts.
+\item Strict Dirichlet P\'olya on a disk with one strictly contained
+  circular hole, including eccentric holes. This is a previously
+  checked computer-assisted input. It does not assert the result for
+  every doubly connected domain.
+\end{enumerate}
+Neither input is used in the Fourier reduction, the density screen, or
+the nine-mode prototype. A separate accepted qualitative reduction says
+that any strict all-domain counterexample can be transferred, at fixed
+rank, to a disk with finitely many pairwise disjoint strictly interior
+circular holes. It supplies no uniform hole bound.
+
+Smooth inner exhaustion transfers a uniform eigenvalue or filtered-trace
+bound proved on smooth bounded domains to arbitrary bounded open sets:
+areas increase to \(A\), and each Dirichlet eigenvalue decreases to its
+limit. Current identities below are used on smooth domains; the basic
+Fourier identities and their tail estimates already hold on arbitrary
+bounded open sets.
+
+\section{The main reduction: one compact compensation target}
+\label{sec:filter}\hypertarget{f-filter-md}{}
+
+\subsection{Fourier data and an exact identity}
+
+Choose a complete real orthonormal Dirichlet eigenbasis \(u_j\), and
+extend it by zero. Use the Fourier convention
+\[
+ b_j(p)=\int_D e^{ip\cdot x}u_j(x)\dd x,\qquad
+ d\nu(p)=\frac{dp}{(2\pi)^2}.
+\]
+Completeness and Plancherel give
+\begin{equation}\label{eq:frames}
+ \sum_j|b_j(p)|^2=A,\qquad
+ \int|b_j|^2d\nu=1,\qquad
+ \int|p|^2|b_j|^2d\nu=\lambda_j.
+\end{equation}
+The vector fields \(\nabla u_j/\sqrt{\lambda_j}\) are orthonormal.
+Their Bessel inequality yields
+\begin{equation}\label{eq:h}
+ h(p)=A-|p|^2\sum_j\frac{|b_j(p)|^2}{\lambda_j},
+ \qquad 0\le h(p)\le A.
+\end{equation}
+Fix a reference energy \(E>0\), and write
+\[
+ C=\frac{AE}{4\pi},\qquad a_j=\frac{\lambda_j}{E},\qquad
+ s=\frac{|p|^2}{E}.
+\]
+The Fourier bathtub argument applied to the first \(n\) functions gives
+\(\sum_{j\le n}\lambda_j\ge2\pi n^2/A\), hence
+\begin{equation}\label{eq:baseline}
+ N_D(aE)\le2Ca\qquad(a>0).
+\end{equation}
+Only this factor-two baseline is needed for the tails.
+
+For an integer \(m>2\), define
+\begin{align}
+ f_m(a)&=\frac1{1+a^m},&
+ w_m(s)&=\frac{s^m}{(1+s^m)^2},&
+ c_m&=\int_0^\infty f_m(s)\dd s
+       =\frac{\pi/m}{\sin(\pi/m)},\label{eq:filter-def}\\
+ F_m(a,s)&=\frac{1+s^{m+1}/a}{(1+s^m)^2},&
+ R_m^0(a,s)&=F_m(a,s)-f_m(a).\label{eq:remainder}
+\end{align}
+This remainder omits an earlier linear correction proportional to
+\(s-a\). That correction integrates to zero by
+\eqref{eq:frames}; removing it changes no integrated identity and gives
+the elementary bound
+\begin{equation}\label{eq:negative-bound}
+ 0\le(R_m^0)_-(a,s)\le f_m(a).
+\end{equation}
+Define
+\[
+ \mathcal H_m=\int w_m(s)h(p)d\nu,\qquad
+ \mathcal P_m^0=\sum_j\int(R_m^0)_+(a_j,s)|b_j(p)|^2d\nu,
+\]
+\[
+ \mathcal N_m^0=\sum_j\int(R_m^0)_-(a_j,s)|b_j(p)|^2d\nu.
+\]
+All three terms are finite and nonnegative, and
+\begin{equation}\label{eq:identity}
+ \boxed{\;
+ Cc_m-\Tr f_m(\HH_D/E)
+   =\mathcal H_m+\mathcal P_m^0-\mathcal N_m^0.
+ \;}
+\end{equation}
+Indeed, summing \(F_m|b_j|^2\) first gives
+\[
+ \sum_j F_m(a_j,s)|b_j(p)|^2=Af_m(s)-w_m(s)h(p).
+\]
+The left side lies between zero and \(Af_m(s)\); the trace is finite by
+\eqref{eq:baseline}. This proves absolute integrability of the positive
+and negative parts. No second Fourier moment or boundary smoothness is
+being assumed.
+
+The full harmonic reserve is small at high order:
+\begin{equation}\label{eq:H-small}
+ 0\le\mathcal H_m\le C\frac{c_m}{m}.
+\end{equation}
+This follows from \(w_m=-sf_m'/m\) and integration by parts.
+For \(m\ge4\),
+\begin{equation}\label{eq:cm}
+ c_m\le1+\frac2{m^2}.
+\end{equation}
+For example, use \(\sin z\ge z-z^3/6\) and \(\pi^2<10\).
+At \(m=4096\), \(\mathcal H_m<0.000244141\,C\).
+This size estimate does not prove compensation.
+
+\subsection{Uniform tails with no enormous momentum cutoff}
+
+For \(0<\eta<1<B\), \(S>0\), let
+\[
+ \cR=[\eta,B]\times[0,S],
+\]
+and let \(\mathcal N^0_{m,\cR}\) be the part of
+\(\mathcal N_m^0\) with \((a_j,s)\in\cR\).
+
+\begin{proposition}\label{prop:tails}
+For every bounded open \(D\) and every \(E>0\),
+\begin{equation}\label{eq:tails}
+ 0\le\mathcal N_m^0-\mathcal N^0_{m,\cR}
+ \le C\left(
+ 2\eta+\frac{2m}{m-1}B^{1-m}
+       +\frac{2(m-1)}{(m-2)S}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The low spectral rows cost at most \(N_D(\eta E)\le2C\eta\).
+For the high spectral rows, \(f_m(a)\le a^{-m}\) and layer cake give
+\[
+ \sum_{a_j>B}a_j^{-m}
+ \le m\int_B^\infty N_D(tE)t^{-m-1}\dd t
+ \le\frac{2Cm}{m-1}B^{1-m}.
+\]
+Dropping the lower-end subtraction only enlarges the bound.
+For the momentum tail, \eqref{eq:frames} gives
+\(\int_{s>S}|b_j|^2d\nu\le a_j/S\).
+The decreasing function equal to one below one and to \(a^{1-m}\)
+above one majorizes \(af_m(a)\). Thus
+\begin{equation}\label{eq:first-filter-moment}
+ \sum_j a_jf_m(a_j)
+ \le(m-1)\int_1^\infty t^{-m}N_D(tE)\dd t
+ \le2C\frac{m-1}{m-2}.
+\end{equation}
+Combine these estimates with \eqref{eq:negative-bound} and a union bound.
+\end{proof}
+
+Fix, from now on in the main filter target,
+\begin{equation}\label{eq:rectangle}
+ \eta=\frac1{8192},\qquad B=2,\qquad S=8192.
+\end{equation}
+For every integer \(m\ge1024\), the bracket in \eqref{eq:tails} is
+\begin{equation}\label{eq:tail-number}
+ T_m=\frac2{8192}+\frac{2m}{m-1}2^{1-m}
+       +\frac{2(m-1)}{8192(m-2)}
+ <\frac1{2000}.
+\end{equation}
+The retained scalar variables are moderate. The discarded momentum
+error does not grow like \(m^{2m}\), or linearly in \(m\).
+An exterior-sign assertion for the old linearly corrected remainder is
+not reused here: the new high-spectral error is paid explicitly.
+
+\subsection{The preferred sufficient inequality}
+
+\begin{target}[Main target; not proved]\label{tar:4096}
+For \(m=4096\), prove, uniformly over all bounded open \(D\subset\R^2\)
+and all \(E>0\),
+\begin{equation}\label{eq:main-target}
+ \boxed{\;
+ \mathcal N^0_{4096,\cR}(D,E)
+ \le\mathcal P^0_{4096}(D,E)+\frac7{1000}\frac{AE}{4\pi}.
+ \;}
+\end{equation}
+Every quantity must come from the same complete eigenfunction and
+Fourier data. The positive term is the full actual positive term.
+\end{target}
+
+\begin{theorem}[Conditional payoff]\label{thm:payoff}
+Target~\ref{tar:4096} implies \eqref{eq:goal}, in fact with a coefficient
+strictly greater than \(0.99\).
+\end{theorem}
+
+\begin{proof}
+Equations \eqref{eq:identity}, \eqref{eq:tail-number}, and
+\(\mathcal H_m\ge0\) give
+\[
+ \Tr f_{4096}(\HH_D/E)
+ \le\frac{AE}{4\pi}\left(c_{4096}+\frac3{400}\right).
+\]
+To count at energy \(T>0\), apply this at \(E=xT\), \(x=501/500\).
+Every eigenvalue at most \(T\), including an endpoint multiplicity,
+contributes at least \(1/(1+x^{-4096})\). Consequently
+\[
+ N_D(T)\le F_*\frac{AT}{4\pi},
+\]
+where
+\begin{equation}\label{eq:factor}
+ F_*=
+ \frac{501}{500}
+ \left(1+\left(\frac{500}{501}\right)^{4096}\right)
+ \left(1+\frac2{4096^2}+\frac3{400}\right)
+ <\frac{100}{99}.
+\end{equation}
+This strict rational comparison was checked exactly. Its decimal
+value is \(1.0097969093560712\ldots\); the rational expression is the
+certificate. Applying the count at \(\lambda_k(D)\) proves the claim.
+\end{proof}
+
+No reconstruction of \(\mathcal H_m\), inverse current Gram, or
+uniform anchored-frame estimate is needed in this implication. Common
+current constraints might nevertheless be needed to prove
+\eqref{eq:main-target}. This is a new sufficient open inequality, not a
+consequence of an earlier unproved order-\(1024\) inequality.
+
+Two other checked parameter choices help show the tradeoff:
+\begin{center}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+Order & Energy ratio \(x\) & Sufficient compensation & Count factor bound\\
+\midrule
+\(1024\)&\(1007/1000\)&
+\(\mathcal N_{\cR}\le\mathcal P+\mathcal H+0.0015C\)&\(1.0098134014\)\\
+\(4096\)&\(501/500\)&
+\(\mathcal N_{\cR}\le\mathcal P+0.007C\)&\(1.0097969094\)\\
+\(8192\)&\(1001/1000\)&
+\(\mathcal N_{\cR}\le\mathcal P+0.008C\)&\(1.0097891684\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row pays the same \(0.0005C\) negative-tail allowance.
+Every compensation statement in this table remains open.
+Increasing the order narrows the transition near \(a=s=1\); it is not
+free in a uniform approximation argument.
+
+The unclipped kernel has separation rank three:
+\[
+ R_m^0(a,s)=g_0(s)+a^{-1}g_1(s)-f_m(a),\qquad
+ g_0=(1+s^m)^{-2},\quad g_1=s^{m+1}(1+s^m)^{-2}.
+\]
+Order \(4096\) needs twelve repeated squarings for scalar evaluation.
+This avoids a necessary dense bivariate coefficient expansion.
+Positive/negative clipping destroys the exact separation, and low
+separation rank does not bound the size of the shared-data Grams.
+The rectangle \eqref{eq:rectangle} does not bound the number of
+eigenfunctions in it.
+
+\section{Common data that a nontrivial certificate can retain}
+\label{sec:common}
+
+This section specifies accepted structural inputs for continuation.
+It is included because independent scalar rows or unrelated positive
+blocks discard precisely the correlations a near-sharp certificate may
+need. A finite relaxation using these identities remains to be designed.
+For products and currents, initially take \(D\) smooth and bounded.
+
+\subsection{Multiplication, modulation, and crossing identities}
+
+Write
+\[
+ \alpha_r=\int_Du_r,\quad
+ c_{ijr}=\int_Du_i u_j u_r,\quad
+ D^\gamma_{ij}=\int_Du_i\partial_\gamma u_j,\quad
+ \Lambda=\operatorname{diag}(\lambda_j).
+\]
+Let \(M(p)\) be the matrix of multiplication by \(e^{ip\cdot x}\):
+\[
+ M_{ij}(p)=\int_D e^{ip\cdot x}u_i u_j,\qquad b(p)=M(p)\alpha.
+\]
+The actual complete data satisfy
+\begin{gather}
+ \sum_r\alpha_r^2=A,\qquad
+ \sum_r\alpha_r c_{ijr}=\delta_{ij},\label{eq:unit}\\
+ M(p+q)=M(p)M(q),\quad M(0)=\Id,\quad M(-p)=M(p)^*,\label{eq:group}\\
+ M_{ij}(p)=\sum_r c_{ijr}b_r(p)
+  =\frac1{(2\pi)^2}\int b_i(q)b_j(p-q)\dd q.\label{eq:product-Fourier}
+\end{gather}
+The derivative matrices are real skew-symmetric and obey, as forms,
+\begin{equation}\label{eq:gauge}
+ \sum_{\gamma=1}^2(D^\gamma)^*D^\gamma=\Lambda,\qquad
+ M(p)^*\Lambda M(p)
+ =\Lambda+|p|^2\Id-2i\sum_\gamma p_\gamma D^\gamma.
+\end{equation}
+In particular,
+\(D^\gamma_{ij}=-i\int p_\gamma\overline{b_i(p)}b_j(p)d\nu\).
+Derivatives need not preserve \(H_0^1(D)\), and the constant function
+must not be assigned a finite Dirichlet energy.
+
+Set
+\[
+ \mathsf Q_{ij,k\ell}=\sum_r c_{ijr}c_{k\ell r}
+                  =\int_Du_i u_j u_k u_\ell,\qquad
+ \mathsf L_{ij,k\ell}=\sum_r\lambda_r c_{ijr}c_{k\ell r}.
+\]
+Then
+\begin{align}
+ \mathsf Q_{ij,k\ell}&=\mathsf Q_{ik,j\ell}
+                    =\mathsf Q_{i\ell,jk},\label{eq:Q-cross}\\
+ \mathsf L_{ij,k\ell}+\mathsf L_{ik,j\ell}+\mathsf L_{i\ell,jk}
+  &=(\lambda_i+\lambda_j+\lambda_k+\lambda_\ell)
+       \mathsf Q_{ij,k\ell}.\label{eq:L-cross}
+\end{align}
+The zeroth and first momentum moments of
+\(M_{ij}\overline{M_{k\ell}}\) give \(\mathsf Q\) and \(\mathsf L\).
+These crossing identities use the same product coefficients in every
+slot.
+
+Use \(\Jac(f,g)=f_xg_y-f_yg_x\) and
+\(p\wedge q=p_xq_y-p_yq_x\). For the Jacobian coefficients, set
+\[
+ \beta_{ijr}=\int_D\Jac(u_i,u_j)u_r,\qquad
+ B_{ij}(p)=\int_D e^{ip\cdot x}\Jac(u_i,u_j).
+\]
+The tensor \(\beta\) is totally antisymmetric, and
+\begin{align}
+ \sum_r c_{ijr}\beta_{rk\ell}
+ &=\sum_r c_{i\ell r}\beta_{jkr}
+   +\sum_r c_{j\ell r}\beta_{ikr},\label{eq:Jac-cross}\\
+ B_{ij}(p)&=-i\{p_x(MD^y)_{ij}-p_y(MD^x)_{ij}\}\nonumber\\
+ &=-\frac1{(2\pi)^2}\int
+      [q\wedge(p-q)]\,b_i(q)b_j(p-q)\dd q,\label{eq:Jac-Fourier}\\
+ \beta_{ijr}&=\int B_{ij}(p)\overline{b_r(p)}d\nu.\label{eq:Jac-coeff}
+\end{align}
+On rough domains, negative-energy control alone does not justify
+unqualified pointwise expansions \(B=\sum_r\beta_r b_r\).
+
+An accepted compensated-Jacobian estimate is
+\begin{equation}\label{eq:Jac-bound}
+ \|\Jac(f,g)\|_{H^{-1}_D}^2
+ \le\frac{q_D[f]q_D[g]-q_D(f,g)^2}{2\pi}
+ \qquad(f,g\text{ real in }H_0^1(D)).
+\end{equation}
+Its whole-plane homogeneous version applies to zero extensions.
+For a fixed finite real spectral coefficient vector \(x\), put
+\(E_x=x^T\Lambda x\), \(v=\Lambda x\), and
+\(\beta^x_{jr}=\sum_i x_i\beta_{ijr}\). The valid matrix consequence is
+\[
+ 0\preceq
+ \left[\sum_r\frac{\beta^x_{jr}\beta^x_{\ell r}}{\lambda_r}\right]
+ \preceq\frac{E_x\Lambda-vv^T}{2\pi}.
+\]
+This is a fixed-anchor assertion, not an unproved inequality for
+arbitrary two-forms.
+
+\subsection{Currents and mixed momentum}
+
+Let \(\Rot(x,y)=(-y,x)\). Let \(Q\) be orthogonal projection in
+vector \(L^2(D)\) onto
+\[
+ \Hil=\bigl(\nabla H_0^1(D)\oplus\Rot\nabla H_0^1(D)\bigr)^\perp.
+\]
+Its fields have distributional divergence and curl zero.
+This space is infinite-dimensional even for a disk; it is not just a
+finite-dimensional space indexed by holes. It is invariant under
+\(\Rot\).
+
+For pair indices \(i<j\), put
+\[
+ F_{ij}=\tfrac12(u_i\nabla u_j-u_j\nabla u_i),\qquad
+ g_{ij}=\tfrac12(\lambda_i-\lambda_j).
+\]
+Zero extension has
+\(\operatorname{div}F_{ij}=g_{ij}u_i u_j\) and
+\(\operatorname{curl}F_{ij}=\Jac(u_i,u_j)\), with no boundary
+distribution. Their full Gram is
+\[
+ K_{ij,k\ell}
+ =\langle F_{ij},F_{k\ell}\rangle
+ =\tfrac14(\mathsf L_{i\ell,jk}-\mathsf L_{ik,j\ell}).
+\]
+Let \(g=\operatorname{diag}(g_{ij})\) on pair indices, and define
+pair-indexed matrices
+\[
+ T^D_{ij,k\ell}=\sum_r\frac{c_{ijr}c_{k\ell r}}{\lambda_r},
+ \qquad
+ W^D_{ij,k\ell}=\sum_r\frac{\beta_{ijr}\beta_{k\ell r}}{\lambda_r}.
+\]
+The same data give
+\begin{equation}\label{eq:current-Gram}
+ R=K-gT^Dg-W^D=\operatorname{Gram}(QF_{ij})\succeq0.
+\end{equation}
+Whole-plane Hodge decomposition also gives
+\begin{equation}\label{eq:wholeplane}
+ K=\Phi+W^{\R^2},\quad
+ \Phi_{ab}=g_ag_b\int\frac{M_a\overline{M_b}}{|p|^2}d\nu,\quad
+ W^{\R^2}_{ab}=\int\frac{B_a\overline{B_b}}{|p|^2}d\nu,
+\end{equation}
+and \(0\preceq W^D\preceq W^{\R^2}\preceq K\).
+Off-diagonal products have zero mean, making the relevant Coulomb
+integrals finite. Equal eigenvalues are allowed; do not divide by
+\(g_{ij}\).
+
+For \(p\ne0\), set \(e_1(p)=p/|p|\), \(e_2(p)=\Rot e_1(p)\),
+and \(X_{p,\alpha}=e^{-ip\cdot x}e_\alpha(p)\).
+Their projected Gram is \(h(p)\Id_2\).
+Use complex inner products linear in the first argument.
+The current--plane-wave cross block
+\(Z_{ij,\alpha}(p)=\langle QF_{ij},QX_{p,\alpha}\rangle\) has entries
+\begin{align}
+ Z_{ij,1}(p)&=\frac{i g_{ij}}{|p|}
+  \left(M_{ij}(p)-|p|^2\sum_r\frac{c_{ijr}b_r(p)}{\lambda_r}\right),
+ \label{eq:Z1}\\
+ Z_{ij,2}(p)&=\frac{i}{|p|}
+  \left(B_{ij}(p)-|p|^2\sum_r\frac{\beta_{ijr}b_r(p)}{\lambda_r}\right).
+ \label{eq:Z2}
+\end{align}
+It satisfies
+\[
+ \begin{pmatrix}h(p)\Id_2&Z(p)^*\\Z(p)&R\end{pmatrix}\succeq0,
+ \qquad \int Z(p)Z(p)^*d\nu=R.
+\]
+These pointwise blocks have additional common-momentum consistency.
+Writing \(O(p)=(e_1(p),e_2(p))\) and
+\(m_D(\xi)=\widehat{\mathbf1_D}(\xi)=\sum_r\alpha_r b_r(\xi)\), the
+cross-momentum Gram is
+\begin{equation}\label{eq:momentum-kernel}
+ \mathcal K(p,q)=m_D(q-p)O(p)^TO(q)
+ -|p||q|\sum_r\frac{\overline{b_r(p)}b_r(q)}{\lambda_r}\Id_2.
+\end{equation}
+For every finite momentum list, the corresponding matrix, augmented by
+the same current cross blocks and \(R\), is positive. Independently
+choosing positive blocks for each \(p\) discards this constraint.
+
+\subsection{A common output measure and a usable error norm}
+\label{sec:measure}
+
+For a complete spectral cut \(u_1,\ldots,u_n\), \(\lambda_i\le E_0\),
+put \(\rho=\sum_{i\le n}u_i^2\),
+\(\sigma=\sum_{i\le n}\lambda_i u_i^2\), and
+\(G=\int|\nabla\rho|^2\). Heat domination gives
+\(\rho\le\ee E_0/(4\pi)\). The accepted identities are
+\begin{align}
+ \sum_{i,j\le n}\int|\nabla(u_i u_j)|^2
+ &=2\int\rho\sigma-\tfrac12G
+ \le\frac{\ee E_0^2n}{2\pi},\label{eq:prod-budget}\\
+ \Tr K&=\tfrac14\int\rho\sigma-\tfrac3{16}G
+ \le\frac{\ee E_0^2n}{16\pi}.\label{eq:current-budget}
+\end{align}
+For every output index \(r\), form the single vector
+\[
+ z_r=\begin{pmatrix}
+ \sqrt{\lambda_r}(c_{ijr})_{i,j\le n}\\
+ (\beta_{ijr}/\sqrt{\lambda_r})_{i<j\le n}
+ \end{pmatrix},\qquad
+ d\mu(\lambda)=\sum_r z_rz_r^T\delta_{\lambda_r}(d\lambda).
+\]
+Then
+\begin{equation}\label{eq:mass-budget}
+ \Tr\mu((0,\infty))\le C_0E_0^2n,\qquad
+ C_0=\frac{9\ee}{16\pi}.
+\end{equation}
+For a bounded Hermitian matrix kernel \(F\),
+\[
+ \left|\int\Tr(F\,d\mu)\right|
+ \le\|F\|_\infty C_0E_0^2n.
+\]
+This controls approximation of a comparison kernel once its sign has
+been obtained; it does not establish that sign.
+At normalized energy one, an enlarged cut at \(E_0=b\le2\) in a
+prospective witness with \(A<4\pi k\) has \(n<2bk\), hence total
+mass at most \(16C_0k\).
+
+All output energies, including exterior ones, use this same measure.
+After truncation its exterior block obeys
+\[
+ \begin{pmatrix}\mathsf L_>&X_>\\X_>^T&W^D_>\end{pmatrix}\succeq0,
+ \qquad 0\preceq W^D_>\preceq K-W^D_{\rm retained}.
+\]
+A total mass bound is not a uniform rate of vanishing of first-energy
+mass at high output energy.
+For output \(\lambda\ge L_0>0\), compactify by
+\[
+ t=(1+\lambda)^{-1}\in[0,(1+L_0)^{-1}].
+\]
+The endpoint \(t=0\) must retain possible limiting mass at infinity.
+Valid localizers include, for every matrix polynomial \(V\),
+\[
+ \int V^*d\mu V\succeq0,\quad
+ \int tV^*d\mu V\succeq0,\quad
+ \int((1+L_0)^{-1}-t)V^*d\mu V\succeq0.
+\]
+The zeroth product moment uses weight \(1/\lambda=t/(1-t)\);
+first product, negative Jacobian, and mixed moments are unweighted
+blocks. Augmenting \(z_r\) by \(\alpha_r\) keeps the unit coupled to
+the products, with mass bound \(A+C_0E_0^2n\). Unit--product
+contractions use \(\lambda^{-1/2}=\sqrt{t/(1-t)}\).
+This construction does not assign finite Dirichlet energy to \(1\).
+
+\section{A paid current-partner truncation}
+\label{sec:weighted}\hypertarget{f-current-regularization-md}{}
+
+The output tail in Section~\ref{sec:measure} is different from a tail
+in the \emph{partner index} of a current \(F_{ij}\). The following
+estimate pays the latter for one useful positive covariance.
+Take \(D\) smooth and bounded, normalize the reference energy to one,
+and write \(C=A/(4\pi)\). Connectedness is needed only for the
+ground-state completeness and reconstruction-limit statements.
+Extend the current notation by \(F_{ji}=-F_{ij}\) and \(F_{ii}=0\)
+when summing over all ordered pairs.
+
+The factorization
+\begin{equation}\label{eq:anchor-factor}
+ Y_{ij}:=QF_{ij}=-Q(u_j\nabla u_i)
+\end{equation}
+implies, for a fixed anchor \(i\) and \(w\in\Hil\),
+\[
+ \sum_j\bigl(|\langle w,Y_{ij}\rangle|^2+
+            |\langle w,\Rot Y_{ij}\rangle|^2\bigr)
+ =\int_D|\nabla u_i|^2|w|^2.
+\]
+On a connected smooth domain, the positive ground state has gradient
+nonzero almost everywhere in the interior. Thus its full partner
+family is complete in \(\Hil\). This is qualitative completeness,
+not a uniform lower frame bound. The omitted mass for anchors
+\(\theta_i\ge0\) and retained partner projection \(P_J\) is exactly
+\[
+ \sum_i\theta_i\left(
+ \|(I-P_J)(w\cdot\nabla u_i)\|_2^2+
+ \|(I-P_J)(w\cdot\Rot\nabla u_i)\|_2^2\right).
+\]
+It cannot be bounded merely by saying that more anchors are used.
+
+\subsection{Weighted covariance}
+
+For \(p>1\), use
+\(\theta_i=f_m(\lambda_i)\), \(v_j=(1+\lambda_j)^{-p}\), and define
+the ordered-pair covariance
+\[
+ \mathcal B=\sum_{i,j}\theta_i v_j
+ \bigl(Y_{ij}\otimes Y_{ij}+\Rot Y_{ij}\otimes\Rot Y_{ij}\bigr).
+\]
+Repeated ordered pairs are intentional. There is no eigenvalue-gap
+denominator, and the construction respects repeated eigenspaces.
+The heat diagonal gives
+\[
+ n_x(t):=\sum_{\lambda_j\le t}|u_j(x)|^2
+ \le\ee K_D(1/t;x,x)\le\frac{\ee t}{4\pi}.
+\]
+Stieltjes integration yields
+\[
+ \sum_j(1+\lambda_j)^{-p}|u_j(x)|^2
+ \le\frac{\ee}{4\pi(p-1)},
+\]
+\[
+ \sum_{\lambda_j>L}(1+\lambda_j)^{-p}|u_j(x)|^2
+ \le\frac{\ee p}{4\pi(p-1)}(1+L)^{1-p}.
+\]
+For the second bound one may drop the favorable lower endpoint term in
+\(p\int_L^\infty n_x(t)(1+t)^{-p-1}dt\).
+Contraction of \(Q\) in \eqref{eq:anchor-factor} now gives
+\[
+ \Tr\mathcal B\le
+ \frac{\ee}{2\pi(p-1)}\sum_i\lambda_i f_m(\lambda_i),
+\]
+and the corresponding partner-tail bound with multiplier
+\(p(1+L)^{1-p}\). Equation~\eqref{eq:first-filter-moment} and the
+same layer-cake calculation above an anchor cutoff \(b\ge1\) give
+\[
+ \sum_{\lambda_i>b}\lambda_i f_m(\lambda_i)
+ \le 2C\frac{m-1}{m-2}b^{2-m}.
+\]
+Consequently, with \(p=3\), \(q_m=(m-1)/(m-2)\), and
+\(\mathcal B_{b,L}\) retaining anchors \(\lambda_i\le b\) and partners
+\(\lambda_j\le L\),
+\begin{equation}\label{eq:weighted-tail}
+ \boxed{\;
+ \Tr(\mathcal B-\mathcal B_{b,L})
+ \le\frac{\ee}{2\pi}q_m C
+       \left(b^{2-m}+\frac3{(1+L)^2}\right).
+ \;}
+\end{equation}
+Also \(\Tr\mathcal B\le\ee q_m C/(2\pi)\).
+For \(m\ge1024\), \(b=2\), and \(L=100\), the tail in
+\eqref{eq:weighted-tail} is less than \(0.000128C\).
+This is a uniform area-linear bound for this weighted covariance.
+
+\subsection{Regularized reserve and its limit}
+
+Let \(E_D\) denote extension by zero, and on vector fields set
+\[
+ \mathcal A_m=\tfrac12Q E_D^*w_m(-\Delta_{\R^2})E_DQ.
+\]
+The two-polarization plane-wave Gram gives
+\[
+ \Tr\mathcal A_m=\mathcal H_m,\qquad
+ 0\preceq\mathcal A_m\preceq\tfrac18\Id.
+\]
+For \(\tau>0\), define
+\[
+ \mathcal H_{m,\tau}(\mathcal B)
+ =\Tr\bigl[\mathcal A_m\mathcal B(\mathcal B+\tau\Id)^{-1}\bigr].
+\]
+If \(0\preceq\mathcal B_0\preceq\mathcal B\), then
+\begin{equation}\label{eq:regularized-error}
+ 0\le\mathcal H_{m,\tau}(\mathcal B)
+       -\mathcal H_{m,\tau}(\mathcal B_0)
+ \le\frac{\Tr(\mathcal B-\mathcal B_0)}{8\tau}.
+\end{equation}
+To prove it, differentiate along
+\(\mathcal B_t=\mathcal B_0+t(\mathcal B-\mathcal B_0)\).
+The derivative of \(\mathcal B_t(\mathcal B_t+\tau\Id)^{-1}\) is
+\[
+ \tau(\mathcal B_t+\tau\Id)^{-1}
+    (\mathcal B-\mathcal B_0)(\mathcal B_t+\tau\Id)^{-1},
+\]
+positive with trace at most
+\(\Tr(\mathcal B-\mathcal B_0)/\tau\). Integrate and use the norm
+bound on \(\mathcal A_m\).
+The choices \(b=2,L=100,\tau=1/10\) therefore cost less than
+\(0.00016C\) in the regularized reserve.
+
+Strictly positive weights preserve the complete current span.
+On each connected smooth domain,
+\(\mathcal H_{m,\tau}(\mathcal B)\uparrow\mathcal H_m\) as
+\(\tau\downarrow0\). No uniform rate for this limit is established.
+The abstract example \(\mathcal B=\varepsilon P\), \(\mathcal B_0=0\),
+with \(P\) rank one, has small trace tail \(\varepsilon\) but a
+range-projection difference \(P\). It explains why small covariance
+tails do not justify unregularized Gram inversion. It is not a domain
+counterexample. Independently,
+\(\mathcal H_m-\mathcal H_{m,\tau}(\mathcal B_{b,L})\le Cc_m/m\)
+pays the entire reserve if necessary.
+
+These cutoffs are finite on each fixed bounded domain, but
+\[
+ N_D(2)\le4C,\qquad N_D(100)\le200C
+\]
+do not bound a universal matrix dimension.
+Packaging \(\mathcal B\) as a positive operator-valued measure in
+two spectral variables, and compressing against finitely many common
+test fields, gives valid necessary positive matrices. It does not
+automatically preserve all multiplication, current, and
+cross-momentum consistency or prove Target~\ref{tar:4096}.
+The preferred target avoids needing the reserve altogether; these
+weighted estimates remain optional tools for establishing its sign.
+
+\section{A geometric density screen without spectral computation}
+\label{sec:density}\hypertarget{f-density-heat-md}{}
+
+This reduction applies directly to every bounded open domain. It
+removes the need for a transition collar in one explicit dense
+perforation regime. It does not show that every possible violation is
+in that regime.
+
+\subsection{Local and averaged coercivity}
+
+If \(u\in H^1(Q)\), where \(Q\) is a square of side \(\ell\), and
+\(u=0\) on a measurable set of area at least \(\theta|Q|\), then
+Cauchy--Schwarz on its support and the mean-zero Neumann Poincar\'e
+inequality give
+\[
+ |Q||\bar u|^2\le(1-\theta)\int_Q|u|^2,\qquad
+ \theta\int_Q|u|^2
+ \le\int_Q|u-\bar u|^2
+ \le\frac{\ell^2}{\pi^2}\int_Q|\nabla u|^2.
+\]
+Thus
+\begin{equation}\label{eq:zero-fraction}
+ \int_Q|u|^2\le\frac{\ell^2}{\pi^2\theta}
+                 \int_Q|\nabla u|^2\qquad(\theta>0).
+\end{equation}
+No claim of an optimal zero-set constant is made.
+For a fixed tiling, if every square meeting \(D\) has complement
+fraction at least \(\theta_0\), then
+\(\lambda_1(D)\ge\pi^2\theta_0/\ell^2\).
+In particular \(N_D(E)=0\) when
+\(\ell^2E<\pi^2\theta_0\). The inequality is strict because counts are
+inclusive.
+
+Average before choosing any grid origin. For the centered square
+\(Q_\ell=[-\ell/2,\ell/2]^2\), define
+\[
+ \kappa_\ell=\ell^{-2}\mathbf1_{Q_\ell},\quad
+ q_\ell=\kappa_\ell*\mathbf1_{D^c},\quad
+ V_\ell=\kappa_\ell*q_\ell.
+\]
+Then \(0\le V_\ell\le1\), and
+\begin{equation}\label{eq:averaged-coercivity}
+ \boxed{\;
+ \int_D V_\ell|u|^2\le
+ \frac{\ell^2}{\pi^2}\int_D|\nabla u|^2
+ \quad(u\in H_0^1(D)).
+ \;}
+\end{equation}
+Indeed, apply the undivided version of \eqref{eq:zero-fraction} on
+\(x+Q_\ell\) with fraction \(q_\ell(x)\), divide by \(\ell^2\),
+and integrate in \(x\). Fubini and symmetry of \(\kappa_\ell\)
+give \eqref{eq:averaged-coercivity}, including squares of zero
+complement fraction. Zero extensions belong to \(H^1(\R^2)\),
+so no boundary regularity is required.
+
+In form notation, with \(W_\ell=\pi^2V_\ell/\ell^2\),
+\[
+ \HH_D\ge W_\ell,\qquad
+ \HH_D\ge\tau\HH_D+(1-\tau)W_\ell\quad(0<\tau<1).
+\]
+The first comparison is to a multiplication form, not an assertion
+that this multiplication operator has discrete spectrum.
+
+\subsection{Heat trace retaining the density distribution}
+
+Write \(K_t^D(x,y)\) for the Dirichlet heat kernel.
+For a bounded nonnegative measurable \(W\), heat-kernel positivity
+gives
+\begin{equation}\label{eq:heat-potential}
+ \Tr e^{-t(\tau\HH_D+W)}
+ \le\int_D K^D_{\tau t}(x,x)e^{-tW(x)}\dd x
+ \le\frac1{4\pi\tau t}\int_D e^{-tW(x)}\dd x.
+\end{equation}
+One proof of the first inequality uses the bounded-potential Trotter
+formula. The trace of its \(n\)-fold product is a cyclic product of
+heat kernels multiplied by
+\(\exp[-(t/n)\sum_iW(x_i)]\).
+Convexity bounds this factor by
+\(n^{-1}\sum_i e^{-tW(x_i)}\).
+Cyclic symmetry and the semigroup identity evaluate each summand as
+the first expression on the right of \eqref{eq:heat-potential}.
+The trace-class heat semigroup and bounded potential allow passage
+to the limit. The second inequality is domination by the free planar
+heat kernel. This is the positive-kernel form of the
+Golden--Thompson comparison; see also~\cite{Thompson}.
+
+Define the dimensionless density
+\[
+ B_\ell(x;E)=\frac{\pi^2V_\ell(x)}{\ell^2E}.
+\]
+Eigenvalue monotonicity, \eqref{eq:heat-potential}, and
+\(N_D(E)\le e^{tE}\Tr e^{-t\HH_D}\), with \(s=tE\), prove
+\begin{equation}\label{eq:density-screen}
+ \boxed{\;
+ \frac{4\pi N_D(E)}{AE}
+ \le\frac{e^s}{\tau s}\frac1A
+       \int_D e^{-(1-\tau)sB_\ell(x;E)}\dd x,
+ \quad 0<\tau<1,\ s>0.
+ \;}
+\end{equation}
+This is an estimate on the original Dirichlet domain; it introduces
+no unmatched artificial boundary.
+
+If \(B_\ell\ge b_0\) on at least a fraction \(f\) of the
+\emph{material area} \(A\), it suffices to use
+\begin{equation}\label{eq:density-hist}
+ \frac{4\pi N_D(E)}{AE}
+ \le\frac{e^s}{\tau s}
+       \left(1-f+f e^{-(1-\tau)sb_0}\right).
+\end{equation}
+More generally, for disjoint material subsets with area fractions at
+least \(f_j\) and lower density bounds \(b_j\ge0\), the average
+exponential is at most
+\[
+ 1-\sum_j f_j+\sum_j f_j e^{-(1-\tau)sb_j}.
+\]
+The unused material is safely assigned density zero. The convolution
+kernel is explicit:
+\[
+ (\kappa_\ell*\kappa_\ell)(x)
+ =\ell^{-2}(1-|x_1|/\ell)_+(1-|x_2|/\ell)_+.
+\]
+Thus a supplied density histogram can be certified by elementary
+geometric integration and scalar exponential bounds, without an
+eigenvalue calculation. No uniform cost for constructing every
+possible domain's histogram is asserted.
+
+Two concrete consequences are:
+\begin{enumerate}
+\item If \(B_\ell\ge16\) on at least \(3A/4\), choose
+  \(\tau=3/4,s=1\). The right side is
+  \(e/3+e^{-3}<1\), proving the exact P\'olya count at this energy.
+  For instance \(8/3<e<11/4\) proves the strict comparison.
+\item If \(B_\ell\ge64\) on at least \(2A/3\), choose
+  \(\tau=15/16,s=1\). The right side is
+  \[
+  \frac{16e}{45}(1+2e^{-4})
+  <\frac{11755701}{11728890}<\frac{100}{99}.
+  \]
+  The first rational upper bound follows from
+  \(19/7<e<87/32\). This proves the \(0.99\) count at
+  the specified energy.
+\end{enumerate}
+The second condition can have content only if
+\(\ell\sqrt E\le\pi/8\), since \(V_\ell\le1\).
+It concerns a fraction of \(D\), not of its containing box.
+
+In particular, if \(p(D,k)<0.99\) and \(E=\lambda_k(D)\), then for
+every \(\ell>0\),
+\begin{align}
+ \left|\left\{x\in D:V_\ell(x)\ge
+       \frac{64\ell^2E}{\pi^2}\right\}\right|&<\frac{2A}{3},\label{eq:violation-density1}\\
+ \left|\left\{x\in D:V_\ell(x)\ge
+       \frac{16\ell^2E}{\pi^2}\right\}\right|&<\frac{3A}{4}.\label{eq:violation-density2}
+\end{align}
+These are actual necessary conditions for a strict violation at every
+scale, not merely a proposed criterion.
+
+For a periodic pattern of period square \(\ell\) and complement
+fraction \(\theta\), convolution gives \(q_\ell=V_\ell=\theta\).
+Truncation by an exterior Dirichlet boundary only increases the
+complement. In this uniform regime,
+\(\lambda_1(D)\ge\pi^2\theta/\ell^2\), so \(N_D(E)=0\) for
+\(E<\pi^2\theta/\ell^2\). The distributional screen is useful
+when only part of the material is strongly perforated.
+
+The remaining gap is geometric. A large total area of holes can be
+concentrated where little material remains, leaving most of \(D\)
+far away. Wavelength-scale arrays need not make \(B_\ell\) large
+enough. Neither the screen nor optimizing \(s,\tau\) proves that
+every remaining domain has few holes or a small description.
+
+\subsection{Why positive heat mixtures do not prove the filter target}
+
+The density screen retains extra geometry. Free heat domination plus
+a positive scalar representation of \(f_m\) cannot produce its
+near-sharp trace bound.
+Suppose
+\[
+ g(a)=\int_{(0,\infty)}e^{-ta}\dd\mu(t),\qquad\mu\ge0,\qquad
+ g(a)\ge f_m(a).
+\]
+Tonelli and \(t^{-1}\ge ea e^{-ta}\) imply
+\[
+ \int_0^\infty g(a)\dd a
+ \ge ea\,g(a)\ge ea f_m(a).
+\]
+Maximizing over \(a\) gives
+\begin{equation}\label{eq:heat-obstruction}
+ \int_0^\infty g\ge e\,\frac{(m-1)^{1-1/m}}m.
+\end{equation}
+Positive mixtures of resolvent powers with positive heat
+representations obey the same obstruction.
+It already applies if majorization is required only on an interval
+containing \(a_*=(m-1)^{-1/m}\), the maximizing point.
+For the larger class of integrable nonnegative convex majorants,
+Jensen on \([0,2a]\) gives
+\begin{equation}\label{eq:convex-obstruction}
+ \int_0^\infty g\ge2\,\frac{(m-1)^{1-1/m}}m.
+\end{equation}
+These costs approach \(e\) and \(2\), respectively, rather than one.
+They are far above the trace budget in Theorem~\ref{thm:payoff}.
+Signed mixtures introduce a new sign problem: an upper heat-trace
+bound cannot be multiplied by a negative coefficient in the needed
+direction. Reexpressing the filter as a heat integral does not pay
+the missing compensation.
+
+\section{A smaller, but still enormous, finite geometric alternative}
+\label{sec:masks}\hypertarget{f-entropy-md}{}
+
+\subsection{Localized witnesses}
+
+Let \(0<d<1/2\). The accepted ordinary-torsion localization input is
+the following effective statement. For positive parameters \(q,r,b<1\)
+and any witness \(p(D,k)\le1-d\), there are an open
+\(U\subset(0,1)^2\) and a rank \(j\) such that
+\begin{equation}\label{eq:localized}
+ \lambda_j(U)\le E,\qquad
+ \frac{|U|E}{4\pi j}\le\frac{1-d}{(1-q)^3},\qquad
+ j\le J(q),
+\end{equation}
+where
+\[
+ E=\frac{\pi^2}{2q^3},\qquad
+ J(q)=\#\{(m,n)\in\N^2:m^2+n^2\le(2q^3)^{-1}\}
+ \le\frac{\pi}{8q^3}.
+\]
+Its sine/cosine partition has area-overlap factor \((1+t)^2\)
+and energy factor \(1+t\), with \(t=q/(1-q)\). Selection by
+additivity of area and count, followed by rescaling the containing
+square, gives \eqref{eq:localized}. This input retains rough and
+disconnected domains.
+
+Let \(\kappa\in(0,\pi/2)\) be the unique positive solution of
+\(\tan\kappa=2\kappa\), and put
+\[
+ T=\frac rE,\qquad \gamma=\frac{48}{\kappa^2}.
+\]
+The radial estimate used in the torsion construction is:
+if \(f\in H^1(B(x,R))\) vanishes near \(x\) and has a zero on
+almost every concentric circle, then
+\begin{equation}\label{eq:radial}
+ \int_{B(x,R)}f^2\le\frac{R^2}{\kappa^2}
+                         \int_{B(x,R)}|\nabla f|^2.
+\end{equation}
+This previously checked input follows from angular Poincar\'e
+with a zero and the corresponding radial ground-state identity.
+Its hypotheses, rather than a generic point-value Poincar\'e
+inequality, are essential.
+
+\subsection{Use the exact polygon masks}
+
+Choose a regular hexagonal grid of side \(s\) with
+\begin{equation}\label{eq:hex-size}
+ s^2<\frac{rb}{E(\gamma+b)}.
+\end{equation}
+Fix a generic algebraic translation so that no hexagon vertex lies
+on a side of the unit square and no square corner lies on a
+hexagon edge. These finitely many exclusions can be resolved by
+exact algebraic comparisons.
+Let \(w=\HH_U^{-1}1\), extended by zero. Select each closed clipped
+cell \(Q_i\) with \(\esssup_{Q_i}w>T\), and put
+\[
+ K=\bigcup_{\text{selected }i}Q_i,\qquad P=\intt K.
+\]
+The torsion identities
+\[
+ \int|\nabla(w\wedge c)|^2=\int_U(w\wedge c)\le c|U|,
+ \qquad -\Delta w\le1
+\]
+give the circle-mean inequality
+\(\operatorname{av}_{\partial B(x,R)}w\ge w(x)-R^2/4\).
+Apply \eqref{eq:radial} to \(c-(w\wedge c)\) with
+\(c=T-s^2\) in balls of radius \(2s\) centered in selected cells.
+Their overlap is at most twelve. This proves
+\begin{equation}\label{eq:hex-area}
+ |K\setminus U|
+ \le\frac{48s^2}{\kappa^2(T-s^2)}|U|<b|U|.
+\end{equation}
+The estimate uses the energy of \emph{truncated} torsion.
+
+Exactly three hexagons meet at an interior grid vertex, so a selected
+union has angle \(120^\circ,240^\circ\), or \(360^\circ\) there,
+without a point pinch. Generic clipping prevents boundary pinches.
+Consequently \(P\) is a finite union of Lipschitz polygonal components,
+\(|P|=|K|\), and \(w\le T\) almost everywhere off \(P\).
+There is no need to convert \(P\) into a disk packing or add a collar.
+
+For completeness, let \(V=U\cap P\), \(w_V=\HH_V^{-1}1\), with
+zero extension. Comparison gives \(0\le w_V\le w\).
+The function \(\psi=(w-w_V-T)_+\) is in \(H_0^1(U)\) and vanishes
+almost everywhere off \(P\). The Lipschitz zero-extension
+characterization puts it in \(H_0^1(P)\), and hence in
+\(H_0^1(U\cap P)\). The last step can be seen by distance cutoffs
+inside \(P\), using its Hardy inequality, then approximation
+inside \(U\); it imposes no regularity on \(U\).
+Subtracting the torsion equations and testing by \(\psi\) gives
+\[
+ 0\le w-w_V\le T.
+\]
+The selfadjoint positivity-preserving inverse difference
+\(\mathcal T=\HH_U^{-1}-\HH_V^{-1}\) satisfies
+\(0\le\mathcal T1\le T\). Its Schur bound is
+\(\|\mathcal T\|_{2\to2}\le T\).
+One direct proof uses
+\(|\mathcal Tf|^2\le(\mathcal T1)\mathcal T(f^2)\), followed by
+integration and selfadjointness. Compact-operator min--max yields
+\[
+ \lambda_j(P)\le\lambda_j(V)\le\frac{E}{1-r}=:E_0.
+\]
+The positive lower bound on the inverse eigenvalue ensures \(V\ne
+\varnothing\). Therefore every original witness produces a mask with
+\begin{equation}\label{eq:detector}
+ \lambda_j(P)\le E_0,\qquad
+ \frac{|P|E_0}{4\pi j}<\beta_0,\qquad
+ \beta_0=\frac{(1-d)(1+b)}{(1-q)^3(1-r)}.
+\end{equation}
+Choose parameters so that \(\beta_0<1\).
+
+\subsection{The actual numerical scale}
+
+For \(d=1/100\) and \(q=r=b=1/498\),
+\[
+ \beta_0=\frac{1525329877698}{1525336152025}
+ =0.999995886593921\ldots,\qquad
+ 1-\beta_0=4.11340607883\ldots\times10^{-6}.
+\]
+Also
+\[
+ E=609477641.10205\ldots,\qquad
+ E_0=610703954.26322\ldots,\qquad J(q)=48\,492\,892.
+\]
+The last integer is an exact square-lattice count.
+With \(s=1/n\), it suffices that
+\(n>\sqrt{E(\gamma+q)/q^2}\).
+Parent hexagons meeting the square lie in
+\([-2s,1+2s]^2\), so their number satisfies
+\[
+ M\le\frac{2(n+4)^2}{3\sqrt3}.
+\]
+Conservative rational bounds
+\(\kappa>233/200\), \(\sqrt3>433/250\), and an enclosure of \(\pi\)
+certify
+\[
+ n=73\,116\,477,\qquad
+ M\le2\,057\,744\,339\,423\,927.
+\]
+The family bound is \(2^M\). This remains wholly impractical.
+It is an upper bound for this construction, not a lower bound on the
+size of the shortest possible certificate.
+
+Minimizing mask count alone also leaves an unnecessarily small spectral
+margin. Taking \(q=r=b=1/550\) instead gives diagnostic
+\(\beta_0\approx0.9990459973\) and exponent
+\(M\lesssim3.378\times10^{15}\).
+Taking \(q=1/1000\) gives
+\(\beta_0\approx0.9949638898\) and
+\(M\lesssim6.711\times10^{16}\).
+The decimals are scale diagnostics, not optimized complexity claims.
+
+\subsection{An entropy improvement that does not help at one percent}
+
+A square-grid variant selects a threshold
+\(t\in[\theta T,T]\), \(0<\theta<1\), instead of fixing it.
+For \(M=n^2\), \(h=1/n\), the area estimate is
+\[
+ |K_t\setminus U|
+ \le\frac{50h^2}{\kappa^2(\theta T-h^2/2)}|U|.
+\]
+Thus it suffices to take
+\[
+ h^2\le\frac{\theta Tb}{50/\kappa^2+b/2}.
+\]
+For truncated cell suprema
+\(v_C=\min(T,\esssup_Cw)\), adjacent cells obey
+\[
+ |v_C-v_D|\le\frac54h^2+
+ \frac{\sqrt5}{\kappa}
+ \left(\int_{B(x_e,\sqrt5h)}|\nabla(w\wedge T)|^2\right)^{1/2}.
+\]
+The edge balls overlap at most \(144\) times. Summation,
+Cauchy--Schwarz, and discrete coarea produce a threshold with at most
+\begin{equation}\label{eq:entropy-K}
+ K_*=
+ \left\lceil
+ \frac{5}{2(1-\theta)T}
+ +\frac{12\sqrt{10}}{\kappa(1-\theta)}
+       \sqrt{\frac{M}{T}}
+ \right\rceil
+\end{equation}
+changing adjacency edges, using \(|U|\le1\).
+There are at most \(L_*=2n(n-1)\) edges. A binary mask is
+determined by its root bit and changing edges, giving at most
+\[
+ \min\left\{2^M,\ 
+ 2\sum_{i=0}^{\min(K_*,L_*)}\binom{L_*}{i}\right\}
+\]
+possibilities. Cycle-inconsistent edge sets only enlarge the bound.
+
+Square masks can touch at isolated vertices. These finitely many points
+have zero \(H^1\) capacity in two dimensions; logarithmic cutoffs and
+the trace theorem on the remaining polygonal sectors justify the
+zero-extension characterization and the same torsion comparison.
+This is specific to finite square unions and does not justify
+discarding arbitrary positive-capacity cracks.
+
+With \(q,r,b\asymp d\) and fixed \(\theta\),
+\[
+ T\asymp d^4,\quad M=O(d^{-5}),\quad
+ K_*=O(d^{-9/2}),\quad
+ \log_2\#\mathcal G_d=O(d^{-9/2}\log(1/d)).
+\]
+At \(d=.01,\theta=1/3,q=r=b=1/498\), however, the diagnostic
+values are \(M\approx1.669\times10^{16}\),
+\(K_*\approx3.477\times10^{15}\), and an entropy exponent
+\(1.609\times10^{16}\). This is worse than the hexagonal bound.
+The asymptotic improvement should not be presented as a practical
+improvement at the requested tolerance.
+
+\section{One spectral query per mask, and certificates for whole families}
+\label{sec:one-query}
+
+\subsection{A terminating guarded test}
+
+Let \(a(P)=|P|/(4\pi)\). Choose rational \(t>E_0\),
+\(\theta<1\), and \(\varepsilon>0\) satisfying
+\[
+ (1+\varepsilon)\beta_0\,\frac{t}{E_0}<\theta.
+\]
+For each nonempty mask, obtain a positive rational upper area factor
+\(a(P)\le a_+(P)\le(1+\varepsilon)a(P)\), and set
+\[
+ m(P)=\left\lfloor\frac{a_+(P)t}{\theta}\right\rfloor+1,\qquad
+ H(P)=\frac{m(P)}{a_+(P)}.
+\]
+If \(m(P)>J(q)\), the mask cannot be a detector in
+\eqref{eq:detector}. Otherwise enclose only
+\(\lambda_{m(P)}(P)\) until either
+\begin{enumerate}
+\item its lower bound exceeds \(t\), passing the mask; or
+\item its upper bound is below \(H(P)\), proving
+  \(p(P,m(P))<1\).
+\end{enumerate}
+Convergent lower enclosures can be obtained from containing-domain
+barrier operators with controlled spectral tails; conforming Ritz
+values provide upper enclosures. The thresholds overlap:
+\(H(P)>t/\theta>t\). Consequently refinement terminates without an
+equality oracle.
+
+For a detector witness, \(a_+(P)t/\theta<j\), so \(m(P)\le j\)
+and \(\lambda_{m(P)}(P)\le E_0<t\). It cannot pass.
+All masks passing would therefore prove \eqref{eq:goal}, strictly.
+A counterexample returned by the other branch need only violate
+coefficient one; it need not violate \(0.99\).
+This is a finite alternative, not a decision procedure guaranteed to
+prove \(0.99\) whenever that statement is true.
+
+The saving replaces separate queries at roughly \(48.5\) million
+ranks by one threshold or indexed-eigenvalue query per mask.
+It does not divide the dimension of the required inertia matrix by
+that factor.
+
+\subsection{Inner--outer comparison}
+
+Suppose a node of a family description fixes
+\[
+ P_-\subset P\subset P_+
+\]
+for every descendant. If a rigorous count and area comparison give
+\begin{equation}\label{eq:family}
+ N_{P_+}(t)\le n,\qquad
+ 4\pi\theta n\le t|P_-|,
+\end{equation}
+then every descendant satisfies
+\[
+ N_P(t)\le n\le\frac{t|P|}{4\pi\theta}.
+\]
+Thus the whole node passes. Counts add on disconnected outer domains;
+simply connected components may use the accepted exact theorem.
+Rigid symmetries can identify equivalent nodes when all geometric
+comparisons are preserved.
+
+There is no proved small covering tree for the universal family.
+When \(N_{P_+}(t)\) is near its Weyl area budget,
+\eqref{eq:family} requires most of the outer area already forced into
+\(P_-\). Monotonicity alone then leaves few cells free.
+
+\subsection{An exact nine-mode continuum certificate}
+\label{sec:prototype}
+
+The following small computation was executed and independently replayed
+before consolidation. Let
+\[
+ P_+=(0,1)^2\setminus[1/5,4/5]^2,\qquad t=55.
+\]
+An exact rational certificate proves
+\begin{equation}\label{eq:prototype-count}
+ N_{P_+}(55)\le1.
+\end{equation}
+The complete mathematical specification is as follows.
+
+On the containing Dirichlet unit square use
+\[
+ \HH_M=-\Delta+50\,\mathbf1_{[1/5,4/5]^2}.
+\]
+Its eigenvalues are lower bounds for those on \(P_+\).
+Retain the nine normalized sine modes
+\(2\sin(m\pi x)\sin(n\pi y)\), \(1\le m,n\le3\).
+Every omitted Laplace mode has energy at least \(17\pi^2\);
+the retained \((3,3)\) mode being higher is harmless.
+Writing
+\[
+ I_{mp}=\int_{1/5}^{4/5}\sin(m\pi x)\sin(p\pi x)\dd x,
+\]
+the compressed matrix is
+\[
+ A_{(m,n),(p,q)}
+ =\pi^2(m^2+n^2)\delta_{mp}\delta_{nq}
+   +200I_{mp}I_{nq}.
+\]
+Since the barrier cross-block norm is at most \(50\), completion of
+the square at energy \(55\) charges
+\[
+ \delta=\frac{2500}{17\pi^2-55}.
+\]
+
+Use Machin's identity
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\), with alternating sums of
+40 and 12 terms respectively, rounded outward to denominator
+\(2^{192}\). For sine integrals, reduce rational multiples of
+\(\pi\) modulo \(2\pi\) to \([-\pi,\pi]\), use 32 Taylor terms,
+the alternating remainder, and the \(1\)-Lipschitz dependence of
+sine on its argument. Round intermediate sine enclosures outward
+to denominator \(2^{128}\).
+Round matrix entry midpoints to denominator \(2^{40}\), obtaining
+a symmetric matrix \(S\) with entry errors at most \(2^{-40}\)
+and operator error at most \(9\cdot2^{-40}\).
+An upward tail charge is
+\[
+ \delta_+=\frac{24372222511389}{1099511627776}.
+\]
+Exact integer fraction-free elimination of
+\[
+ 2^{40}\bigl(S-(55+\delta_++9\cdot2^{-40})\Id\bigr)
+\]
+gives LDL pivot signs
+\[
+ (-,+,+,+,+,+,+,+,+).
+\]
+All leading principal minors are nonzero. Thus the rational test
+matrix has exactly one negative eigenvalue and no zero eigenvalue.
+These formulas and rounding rules suffice to reconstruct the
+certificate without a Bessel root or floating-point sign decision.
+
+For the inclusive endpoint, project the \(\le55\) spectral subspace
+of \(\HH_M\) onto the retained modes. Projection is injective,
+since a nonzero pure-tail vector has energy strictly above \(55\).
+The completed-square inequality maps its image into a nonpositive
+subspace of the nonsingular rational test matrix. Its dimension is
+therefore at most one. An artificial comparison placing an infinite
+tail exactly at \(55\) would not justify this inclusive argument.
+
+Let \(P_-\) be the interior of the six closed \(1/5\)-grid cells
+consisting of the leftmost column and the second cell of the bottom
+row. Then
+\[
+ |P_-|=\frac6{25},\qquad
+ 4\pi\frac{99}{100}<55\frac6{25}.
+\]
+Hence \eqref{eq:prototype-count} and \eqref{eq:family} certify
+\[
+ N_D(55)\le\frac{55|D|}{4\pi(99/100)}
+ \quad\text{for every open }P_-\subset D\subset P_+.
+\]
+There are ten optional perimeter cells, giving \(2^{10}=1024\)
+distinct grid masks, as well as infinitely many nongrid intermediate
+domains. The containing square alone has count three at \(55\)
+and does not certify this family.
+This is one fixed-energy certificate, not an all-rank theorem for
+the family or a universal high-energy computation.
+
+\section{Further analytic pruning of geometric families}
+\label{sec:pruning}\hypertarget{f-satellites-md}{}\hypertarget{f-feasibility-md}{}
+
+\subsection{Circular satellites and geometry-dependent rank tails}
+
+Consider
+\[
+ \Omega=B(0,R)\setminus\bigcup_{i=1}^h\overline{B(c_i,r_i)},
+ \qquad A=|\Omega|>0,
+\]
+with finitely many pairwise disjoint closed holes strictly inside the
+outer disk. For \(h\ge2\), retain a largest hole, indexed \(i_*\), and let
+\[
+ G=B(0,R)\setminus\overline{B(c_{i_*},r_{i_*})},\qquad
+ L=\sum_{i\ne i_*}r_i,\quad Q_{\rm sat}=\sum_{i\ne i_*}r_i^2.
+\]
+The disk and one-hole cases are already covered by the accepted exact
+theorems. Choosing a largest hole minimizes both \(L\) and
+\(Q_{\rm sat}\), though not necessarily an oscillatory exact deficit sum.
+
+For the unit disk \(\mathbb D\), define
+\[
+ d(t)=t^2/4-N_{\mathbb D}(t^2).
+\]
+The usable bounds are
+\begin{equation}\label{eq:disk-deficit}
+ d(t)\le t^2/4,\qquad d(t)<t,
+ \qquad d(t)<3t/4\quad(t>0).
+\end{equation}
+The last bound combines the accepted computer-assisted envelope
+\(d(t)\le33t/50+1\) with the small exact supplement in
+Section~\ref{sec:disk-supplement}. That envelope is accepted for
+continuation; its large earlier finite verification was not rerun.
+The elementary radius payment uses only \(d(t)<t\). See
+\href{../circular-holes/2026-10-14-hole-count-reduction.tex}{Appendix A of the hole-count argument}
+for the low-frequency trial spaces and the inverse-action proof using
+\href{https://arxiv.org/html/2402.06956v3}{FLPS, Theorem 1.4 and Corollary 1.7}.
+
+There is one genuine orthogonal direct-sum inclusion
+\[
+ H_0^1(\Omega)\oplus\bigoplus_{i\ne i_*}H_0^1(B(c_i,r_i))
+ \subset H_0^1(G).
+\]
+The accepted strict one-hole theorem therefore gives, at every \(E>0\),
+\begin{equation}\label{eq:satellite}
+ N_\Omega(E)<\frac{AE}{4\pi}
+             +\sum_{i\ne i_*}d(r_i\sqrt E)
+ \le\frac{AE}{4\pi}+cL\sqrt E,
+\end{equation}
+where \(c=1\), or \(c=3/4\) with the stronger input. The intermediate
+inequality with the deficit sum is the useful exact payment; no
+independently computed single-hole gains are being added.
+At \(E=\lambda_k(\Omega)\), solving the quadratic yields
+\[
+ p(\Omega,k)>
+ \left(\sqrt{1+y}-\sqrt y\right)^2,\qquad
+ y=\frac{c^2\pi L^2}{Ak}.
+\]
+In particular all ranks
+\begin{equation}\label{eq:satellite-rank}
+ k\ge
+ \left\lceil\frac{39600\pi L^2}{A}\right\rceil
+ \quad(c=1),\qquad
+ k\ge
+ \left\lceil\frac{22275\pi L^2}{A}\right\rceil
+ \quad(c=3/4)
+\end{equation}
+satisfy the strict \(0.99\) bound. When \(L=0\), use the exact
+one-hole theorem for all positive ranks.
+These are explicit geometry-dependent tails, not uniform rank bounds.
+
+Using the smaller payment for each satellite gives the sharper screen
+\begin{equation}\label{eq:hybrid}
+ \sum_{i\ne i_*}\min\left\{
+       \frac{\pi\beta k r_i^2}{A},
+       c r_i\sqrt{\frac{4\pi\beta k}{A}}\right\}
+ \le(1-\beta)k.
+\end{equation}
+After division by \(k\), the left side is nonincreasing.
+One passing rank certifies every larger rank.
+Sorting radii makes this a piecewise quadratic scalar calculation in
+\(\sqrt k\), switching at \(r_i\sqrt{4\pi\beta k/A}=4c\).
+No coupled spectrum on \(\Omega\) is needed.
+
+There is also an all-rank area screen:
+\[
+ p(\Omega,k)>\frac{A}{A+\pi Q_{\rm sat}},\qquad
+ \pi Q_{\rm sat}\le A/99\ \Longrightarrow\ p(\Omega,k)>.99.
+\]
+Thus small holes can be filled solely by total area when this explicit
+budget is available.
+
+Direct-sum inclusion into the outer disk gives another screen,
+independent of hole centers:
+\begin{equation}\label{eq:outer-disk-screen}
+ N_\Omega(E)\le
+ N_{B(0,R)}(E)-\sum_iN_{B(0,r_i)}(E).
+\end{equation}
+On a finite energy interval starting at zero, comparison of the right
+side with \(AE/(4\pi\beta)\) needs checking only at outer-disk
+eigenvalues. Between such points the difference decreases linearly,
+with downward jumps at hole eigenvalues. Simultaneous jumps must use
+the inclusive convention. Failure of this sufficient Bessel-count
+screen is not evidence of an actual violation.
+
+\subsection{An inexpensive filling step and a conditional topology cut}
+
+For a square tiling of side \(\ell\), call a cell weak if
+\(|Q\setminus\Omega|\le\theta_0|Q|\), \(0<\theta_0<1\).
+Filling any collection of weak cells adds at most
+\[
+ |U\setminus\Omega|\le\eta|\Omega|,\qquad
+ \eta=\frac{\theta_0}{1-\theta_0}.
+\]
+Define \(U\) as the interior of the union with the selected closed
+cells, avoiding seams. For example \(\theta_0=1/1001\) costs
+\(\eta=1/1000\). Domain monotonicity lowers eigenvalues.
+This need not remove holes meeting strong cells.
+
+Here is a fully paid sufficient topology reduction. Suppose a union
+\(Z\) of disjoint side-\(\ell\) squares has complement fraction at
+least \(\theta_0\) in the \emph{filled} domain \(U\).
+Suppose a Lipschitz cutoff \(0\le\chi\le1\) satisfies:
+\begin{enumerate}
+\item all removed material and every transition point,
+  \(\supp(1-\chi)\cap U\), lie in \(Z\);
+\item \(|\nabla\chi|\le1/w\);
+\item multiplication by \(\chi\) maps \(H_0^1(U)\) to \(H_0^1(V)\),
+  where \(V\subset U\) has simply connected components.
+\end{enumerate}
+These are substantive geometric hypotheses.
+Set
+\[
+ \gamma=\frac{\ell^2}{\pi^2\theta_0},\qquad
+ t=\gamma(E+w^{-2}).
+\]
+For a unit vector \(v\) in the initial \(\le E\) spectral subspace,
+\eqref{eq:zero-fraction} gives
+\[
+ b:=\int(1-\chi^2)|v|^2\le\gamma E,\qquad
+ g:=E^{-1}\int|\nabla\chi|^2|v|^2\le\gamma w^{-2}.
+\]
+If \(t<1\), the map is injective, and the cutoff identity gives
+\[
+ \frac{q_U[\chi v]}{\|\chi v\|^2}
+ \le E\frac{1+g}{1-b}\le\frac E{1-t}.
+\]
+The numerator uses
+\(|\langle\HH_Uv,\chi^2v\rangle|\le E\), not a false
+commutation of the spectral projector with \(\chi\).
+The simply connected theorem applied componentwise to \(V\), together
+with \(|V|\le(1+\eta)|\Omega|\), proves
+\begin{equation}\label{eq:fill-cut}
+ p(\Omega,k)>\frac{1-t}{1+\eta}.
+\end{equation}
+For \(\beta=.99\), it suffices that
+\[
+ t\le .01-.99\eta.
+\]
+At \(\eta=.001\), this is \(t\le.00901\).
+Choosing \(w=E^{-1/2}\), \(\theta_0=1/1001\), one sufficient scale is
+\[
+ \ell\sqrt E\le\pi\sqrt{\frac{901}{200200000}}.
+\]
+
+The missing implication is the existence of the cutoff and topology
+reduction with a strong transition collar. An isolated strong square
+usually needs a transition through adjacent weak squares. Restricting
+the transition to one square makes \(w\asymp\ell\), losing the small
+factor through \(t\gtrsim1/(\pi^2\theta_0)\).
+The density screen in Section~\ref{sec:density} avoids that collar for
+its own regime, but does not construct the topology reduction above.
+
+\subsection{Precise limitations of filling and individual hole payments}
+
+For the approximate target, define
+\[
+ T_\beta(U,E)=N_U(E)-\frac{|U|E}{4\pi\beta},\qquad
+ d_\beta(t)=\frac{t^2}{4\beta}-N_{\mathbb D}(t^2).
+\]
+Filling a subset \(J\) of circular holes only guarantees
+\[
+ T_\beta(\Omega^J,E)\ge
+ T_\beta(\Omega,E)-\sum_{i\in J}d_\beta(r_i\sqrt E).
+\]
+At \(\beta=.99\), \(d_\beta(t)=d(t)+t^2/396\).
+A terminal configuration for this descent may have arbitrarily small
+remaining surplus. It is invalid to insert the original one-percent
+deficit into a terminal full-P\'olya hole-count estimate.
+
+A connected filler containing separated holes normally crosses
+\(\Omega\). Its modes overlap the original spectral subspace, so the
+direct-sum gain used in \eqref{eq:satellite} no longer follows.
+Deleting connecting corridors needs a separate spectral payment.
+Zero area does not mean zero Sobolev capacity.
+Likewise, area-normalized eigenvalues need not improve when holes are
+filled: for the angular-order-two branch on
+\(\{\rho<|z|<1\}\),
+\[
+ k_\rho=j_{2,1}+O(\rho^4),\qquad
+ \pi(1-\rho^2)k_\rho^2
+ =\pi j_{2,1}^2-\pi j_{2,1}^2\rho^2+O(\rho^4).
+\]
+Filling and rescaling area can increase this higher eigenvalue.
+
+The persistent geometric regime is a positive-density array of
+wavelength-scale holes:
+\[
+ A\asymp1,\quad r_i\asymp h^{-1/2},\quad
+ E\asymp h,\quad L\asymp\sqrt h.
+\]
+Then \(r_i\sqrt E\asymp1\), the total individual deficit payment is
+of the same order as the counting budget, and the tail threshold
+\eqref{eq:satellite-rank} is of order \(10^5h\).
+These are actual geometry scalings, not counterexamples.
+Small individual radii, or total hole area, do not supply the missing
+collective estimate.
+
+\section{Localization: an improved boundary comparison and its remaining gap}
+\label{sec:localization}\hypertarget{f-localization-barrier-md}{}
+
+\subsection{Why the original IMS accounting remains cubic}
+
+Normalize a selected energy to one. For overlap width \(w\) and
+grid spacing \(L\), put \(h=2w/L\). The original localization has
+\[
+ t=\frac{\pi^2}{8w^2},\qquad
+ K_{\rm amp}=(1+h)^2(1+t),
+\]
+and rescaled box energy
+\[
+ E_{\rm box}=(L+2w)^2(1+t)
+ =\frac{\pi^2}{2}\frac{K_{\rm amp}}{h^2t}.
+\]
+To retain a fixed fraction of a small deficit \(d\) using
+\((1-d)K_{\rm amp}\le1-cd\), \(0<c<1\), this estimate needs
+\(h,t=O(d)\), hence \(E_{\rm box}\gtrsim d^{-3}\).
+At fixed \(K_{\rm amp}\), \(h^2t\) is maximized at
+\(h=t=K_{\rm amp}^{1/3}-1\).
+Reallocating these same positive losses does not change the exponent.
+
+The usual trace/rank-loss variant does not automatically improve it.
+If the added form \(B\ge0\) on a \(k\)-dimensional occupied space
+has translated trace estimate
+\(\Tr B\le Ck/(Lw)\), discarding its directions above \(\delta\)
+gives only
+\[
+ r\le\frac{Ck}{Lw\delta}.
+\]
+Using this worst-case upper bound to ensure \(r=O(dk)\) with
+\(\delta=O(d)\) requires \(Lw\gtrsim d^{-2}\).
+Paying copied area by \(w/L\lesssim d\) then still requires
+\(L^2\gtrsim d^{-3}\).
+This is a limitation of those sufficient estimates, not a lower bound
+on the true rank loss or on every possible localization method.
+
+\subsection{An exact obstruction to independent Neumann patches}
+
+On \((0,L)\times(0,w)\), impose Dirichlet conditions on the vertical
+sides and upper side, Neumann on the lower side. The spectrum is
+\[
+ \lambda_{m,n}=\frac{\pi^2m^2}{L^2}
+             +\frac{\pi^2(n+1/2)^2}{w^2},
+ \qquad m\ge1,\ n\ge0.
+\]
+At \(w\sqrt E=\pi/\sqrt2\), the second transverse threshold is
+\(9E/2\), so only the first branch contributes and
+\[
+ \lim_{L\to\infty}\frac{4\pi N(E)}{LwE}
+ =\frac4\pi>\frac{100}{99}.
+\]
+Thus a multiplicative \(0.99\) area bound for such mixed patches is
+false, even for long patches.
+This occurs by cutting the genuine Dirichlet rectangle
+\((0,L)\times(-w,w)\) along its midline. Each Neumann half counts
+the same symmetric ground branch; the original rectangle satisfies
+P\'olya. The lost information is matching across the interface.
+An interface allowance or coupled boundary response is a different
+proposal and must be quantitatively paid.
+
+\subsection{A buffered change of one straight side}
+\label{sec:buffer}
+
+There is a new positive result for a single side.
+Let \(Q=(0,L)^2\), and let \(V\subset H^1(Q)\) be a closed form
+space, stable under Lipschitz multiplication, with compact
+inclusion in its closed \(L^2\) support space. Equip it with
+\[
+ h[u]=\int_Q|\nabla u|^2.
+\]
+The intended realization is a possibly rough domain inside \(Q\),
+extended by zero across its interior Dirichlet boundary, with
+specified conditions on the outer sides. Let \(H\) be the associated
+operator, and \(H_D\) the operator with the additional zero trace
+on the bottom side \(y=0\). Zero eigenvalues of \(H\) are allowed.
+
+Fix \(E>0\), \(2<K<\pi^2\), and define
+\[
+ a=E^{-1/2},\qquad \rho=\frac3{2K-1}\in(0,1).
+\]
+Choose an integer \(r\ge1\) with \((r+1)a<L\), and put
+\[
+ R=1+\left\lfloor\frac{L\sqrt{KE}}{\pi}\right\rfloor,\quad
+ D_r=2(r+1)^2R,\quad \eta=\rho^r.
+\]
+
+\begin{proposition}[Buffered side comparison]\label{prop:buffer}
+Under the stated form hypotheses,
+\begin{equation}\label{eq:buffer}
+ N_H(E)\le
+ N_{H_D}\left(E\frac{1+2\rho^r}{1-\rho^r}\right)
+ +2(r+1)^2
+   \left(1+\left\lfloor\frac{L\sqrt{KE}}{\pi}\right\rfloor\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let \(X\) be the \([0,E]\) spectral subspace of \(H\).
+For \(v\in X\), set \(v_j=E^{-j}H^jv\), \(0\le j\le r+1\).
+Then \(Hv_j=Ev_{j+1}\) for \(0\le j\le r\), and
+\(\|v_j\|_2\le\|v\|_2\).
+Partition the collar into full rectangles
+\[
+ J_\ell=(0,L)\times((\ell-1)a,\ell a),\qquad
+ 1\le\ell\le r+1,
+\]
+and on each use the taper \(b_\ell(y)=(\ell a-y)/a\).
+The Neumann rectangle modes below \(KE\) have eigenvalues
+\[
+ \pi^2(p^2/L^2+q^2/a^2),\qquad p,q\ge0.
+\]
+Since \(K<\pi^2\), only \(q=0\) occurs, and at most \(R\) modes
+are needed.
+
+Define \(Y\subset X\) by requiring both
+\(v_j|_{J_\ell}\) and \(b_\ell v_j|_{J_\ell}\) to be orthogonal
+to these low modes, for every \(0\le j\le r\) and
+\(1\le\ell\le r+1\). Then
+\(\codim_XY\le D_r\).
+No invariance of \(Y\) under \(H\) is asserted; the constraints
+are imposed on the powers directly.
+
+For \(1\le i\le r\), let \(\chi_i\) equal one up to height \(ia\),
+decrease linearly across the next strip, and vanish above it.
+The constraints and rectangle Poincar\'e give
+\[
+ KE\|\chi_i v_j\|^2\le h[\chi_i v_j].
+\]
+The exact cutoff identity is
+\[
+ h[\chi_i v_j]
+ =E\operatorname{Re}\langle v_{j+1},\chi_i^2v_j\rangle
+   +\int|\nabla\chi_i|^2|v_j|^2.
+\]
+Writing \(S_i=(0,L)\times(0,ia)\) and
+\(x_{i,j}=\|v_j\|_{L^2(S_i)}^2\), it follows that
+\begin{equation}\label{eq:buffer-recurrence}
+ x_{i,j}\le
+ \frac{x_{i+1,j}+\tfrac12x_{i+1,j+1}}{K-\tfrac12}.
+\end{equation}
+The sum of the coefficients is \(\rho\).
+Iterating through \(r\) strips, starting at \(j=0\) and at \(j=1\),
+and using the global norm bounds at the final stage, gives
+\[
+ \|v\|_{L^2(S_1)}^2\le\eta\|v\|^2,\qquad
+ \|E^{-1}Hv\|_{L^2(S_1)}^2\le\eta\|v\|^2.
+\]
+The second iteration uses constraints through \(j=r\) and the final
+vector \(v_{r+1}\), which is why the indicated powers are required.
+
+Finally let \(\psi(y)=\min(y/a,1)\). Then \(\psi v\) has the
+added Dirichlet trace, and
+\[
+ \|\psi v\|^2\ge(1-\eta)\|v\|^2,
+\]
+\[
+ h[\psi v]
+ =\operatorname{Re}\langle Hv,\psi^2v\rangle
+   +\int|\nabla\psi|^2|v|^2
+ \le E(1+2\eta)\|v\|^2.
+\]
+Multiplication is injective on \(Y\). Min--max proves
+\eqref{eq:buffer}, including endpoints; if \(Y=0\), the conclusion
+is immediate.
+\end{proof}
+
+Taking \(\rho^r\le\varepsilon/(3+\varepsilon)\) gives energy
+inflation at most \(1+\varepsilon\), at a side loss
+\[
+ O\bigl((1+L\sqrt E)\log^2(1/\varepsilon)\bigr).
+\]
+Four sides can be changed successively, reevaluating the formula at
+each current energy and allocating their multiplicative energy
+increases. For a single full straight-side strip there is no
+separate corner loss.
+If the collar would fill the square, use the elementary enclosing
+square Neumann count instead. The useful regime is
+\(L\sqrt E>r+1\).
+
+\subsection{The unresolved area normalization}
+
+Neumann bracketing on a grid does not copy area, and
+Proposition~\ref{prop:buffer} converts each mixed problem to a
+Dirichlet one with an explicit additive loss. Its enclosing-strip
+dimension bound cannot simply be summed and charged to \(|D|E\).
+A bounded open set may occupy arbitrarily little material in many
+squares; the low rectangle modes count the whole strip.
+
+The missing effective-dimension estimate has the form
+\begin{equation}\label{eq:effective-rank}
+ \sum_Q r_Q(E,\varepsilon)
+ \le C_{\rm bd}\frac{|D|\sqrt E}{L}
+           \operatorname{polylog}(1/\varepsilon)
+\end{equation}
+for a suitable translated grid, with explicit usable constants.
+Here \(r_Q\) is the rank actually needed for transfer, not the crude
+enclosing-strip bound \(D_r\).
+Such a result, or an equivalent signed-surplus estimate, could permit
+\(L\sqrt E\) of order
+\(d^{-1}\operatorname{polylog}(1/d)\), and a localized rank scale
+of order \(d^{-2}\operatorname{polylog}(1/d)\).
+Equation~\eqref{eq:effective-rank} is not proved.
+Small trace of a constraint map does not imply small rank;
+thresholding its singular values introduces a reciprocal-error cost
+unless a stronger estimate is established.
+The constants \(2(r+1)^2\) per side have not been optimized, and no
+numerical improvement of the one-percent universal cutoff is claimed.
+
+Generic smooth-resolvent localization is not a substitute for this
+missing estimate. The poles of \(f_m(\lambda/E)\) nearest the
+positive axis are at distance of order \(E/m\); a generic resolvent
+decay estimate then gives length of order \(m/\sqrt E\).
+This is only a method-specific diagnostic. It does not rule out
+cancellation between poles or more efficient localization of a
+weighted trace. Likewise a boundary heat estimate controls an
+energy integral; extracting a count across a window of width
+\(\varepsilon E\) may cost \(1/\varepsilon\).
+The buffered proof above uses additional power constraints.
+
+\section{What has been ruled out, and what would make the next computation useful}
+\label{sec:next}
+
+\subsection{Do not discard the correlations again}
+
+Several obstructions have precise, limited scopes.
+\begin{itemize}
+\item First-moment scalar Fourier rows, or independently chosen
+  positive current blocks, need not be realizable as a common planar
+  eigenfunction system. Earlier scalar relaxations admit excess-count
+  models. Their failure is not a domain counterexample, but it blocks
+  a certificate using only those constraints.
+\item The full derivative isometry
+  \eqref{eq:gauge} already excludes an isolated unequal-energy
+  two-level skew model: a \(2\times2\) complex skew matrix \(S\)
+  satisfies \(S^*S=|s|^2\Id\). This observation does not quantify
+  embedding such behavior in an infinite complete system.
+\item A finite current family cannot coerce the entire
+  infinite-dimensional harmonic space. Qualitative completeness
+  and small weighted tails do not control inverse Grams.
+  Fixed regularization has the paid error
+  \eqref{eq:regularized-error}; the preferred target needs no
+  harmonic reconstruction.
+\item Matrix or potential averaging cannot be passed through the
+  counting function by Jensen. The matrices
+  \(\operatorname{diag}(0,2)\) and \(\operatorname{diag}(2,0)\)
+  average to the identity; thresholds \(1/2\) and \(3/2\) refute
+  the two candidate Jensen directions.
+\item Independent mixed patches fail on the explicit strip example.
+  Unpaid cuts, arbitrary fillers, and approximate terminal filling
+  fail for the reasons in Section~\ref{sec:pruning}.
+\item A favorable conforming Ritz search provides upper
+  eigenvalue bounds. Absence of a Ritz surplus does not certify a
+  lower bound for every continuum domain.
+\end{itemize}
+
+An adaptive torsion-flux description was also considered:
+\(-\Delta w=\mathbf1_U-\mu\), with \(\mu\ge0\) of total mass
+\(|U|\). A suitable one-sided potential approximation might reduce
+description entropy. The needed approximation and area estimate
+are not proved. Even order \(|U|/T\) parameters permits roughly
+\(3\times10^{11}\) parameters at the present scale. A smaller
+description alone is not the required spectral certificate.
+
+\subsection{Priority one: an explicit common-data comparison}
+
+The preferable next task is to construct an actual finite relaxation
+or a rank-independent positive comparison kernel for
+Target~\ref{tar:4096}. There is not yet a fully specified small
+semidefinite program ready for a universal run.
+Before numerical optimization, a candidate must state:
+\begin{enumerate}
+\item its variables and how every domain induces feasible values;
+\item how the negative clipped kernel on \eqref{eq:rectangle}
+  and a valid lower portion of \(\mathcal P_m^0\) enter its objective;
+\item which multiplication, crossing, derivative, current, and
+  cross-momentum identities it retains;
+\item how output tails remain a common positive measure, including
+  \(t=0\) in the compactification;
+\item how approximation and all additional tails are bounded in
+  units of \(C=AE/(4\pi)\), within the \(0.007C\) allowance;
+\item why the number of matrix variables is uniform in the occupied
+  rank, or why a dimension-free dual interpretation suffices.
+\end{enumerate}
+The finite Gram variables of actual vectors
+\[
+ u_i,\quad e^{ip\cdot x}u_i,\quad u_i u_j,\quad
+ e^{ip\cdot x}u_i u_j,\quad
+ \HH_D^{-1}\Jac(u_i,u_j)
+\]
+and their common exterior measure are legitimate starting data.
+Positivity after lifting is only a necessary condition; it is not a
+realization theorem. The norm bound
+\eqref{eq:mass-budget} can certify approximation error after a
+comparison kernel is found.
+
+The informative first computation is a small primal/dual feasibility
+test of the \emph{specified valid relaxation}. A feasible primal
+countermodel with normalized objective above \(0.007\) rejects that
+relaxation before any geometry enumeration. A dual candidate below
+the budget must be converted into a uniform analytic statement with
+all its own tails and interval errors. Neither object has been
+produced. Merely discretizing the two scalar variables while
+forgetting common data is not this test.
+
+\subsection{Priority two: pay collective geometry or boundary transfer}
+
+Two concrete analytic alternatives remain.
+\begin{enumerate}
+\item Prove an occupied-area singular-value estimate for the
+  boundary constraint maps that implies
+  \eqref{eq:effective-rank}, with usable constants. Improving
+  a per-box bound alone does not normalize the summed loss.
+\item Combine the multiscale necessary conditions
+  \eqref{eq:violation-density1}--\eqref{eq:violation-density2}
+  with an affordable reduction of the remaining topology, or a
+  collective counting estimate for wavelength-scale hole arrays.
+  Total missing area and individual disk payments do not supply
+  this implication.
+\end{enumerate}
+For any concrete circular family, apply the area, hybrid, and
+outer-disk screens before coupled spectral computation.
+For any concrete polygonal family, use inner--outer nodes and
+disconnected/simple-component screens before one-threshold inertia.
+No result currently bounds the total number of surviving nodes by a
+practicable quantity.
+
+\subsection{Completion criteria}
+
+A completed universal proof requires either:
+\begin{itemize}
+\item a proof or rigorously certified finite certificate of
+  \eqref{eq:main-target}, valid uniformly over all admissible common
+  data coming from domains; or
+\item a fully certified cover of the detector family
+  \eqref{eq:detector}, possibly after new valid reductions, with
+  all surviving nodes passed; or
+\item a different all-domain analytic argument with a completely
+  paid one-percent budget.
+\end{itemize}
+No item has been completed.
+The exact gain of the present work is the removal of several
+unnecessary limits, conversions, repeated queries, and unspecified
+tails, together with new geometric and boundary estimates.
+Computational feasibility itself remains open.
+
+\appendix
+\section{Small exact arithmetic specifications}
+\label{app:arithmetic}
+
+\subsection{The fixed-filter scalar guard}
+
+The following standard-library calculation is a sufficient exact
+specification of the scalar comparisons used in
+Theorem~\ref{thm:payoff}. It was checked during the investigation;
+it need not be rerun merely to continue from the accepted result.
+\begin{verbatim}
+from fractions import Fraction as F
+m = 4096
+x = F(501, 500)
+tail = (F(2, 8192)
+        + F(2*m, m-1) * F(1, 2)**(m-1)
+        + F(2*(m-1), 8192*(m-2)))
+assert tail < F(1, 2000)
+factor = x * (1 + x**(-m)) * (1 + F(2, m*m) + F(3, 400))
+assert factor < F(100, 99)
+\end{verbatim}
+This certifies arithmetic in a conditional implication, not the
+unproved compensation inequality.
+The lattice count in Section~\ref{sec:masks} can be reconstructed by
+summing
+\(\lfloor\sqrt{(2q^3)^{-1}-m^2}\rfloor\) over positive \(m\),
+using integer comparisons to the rational threshold at endpoints.
+
+\subsection{Finite disk supplement}
+\label{sec:disk-supplement}
+
+Accepted for continuation: \(d(t)\le33t/50+1\) for all \(t\ge0\).
+It implies \(d(t)<3t/4\) for \(t>100/9\); the elementary area
+bound does so for \(0<t<3\).
+The remaining compact interval was certified by conforming
+polynomial trial spaces, with these exact counts strictly below
+the indicated squared frequencies:
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+\(t_i\)&\(3\)&\(4\)&\(21/4\)&\(31/5\)&\(33/5\)&\(73/10\)&\(8\)&\(171/20\)&\(91/10\)&\(197/20\)\\
+\(K_i\)&\(1\)&\(3\)&\(5\)&\(6\)&\(8\)&\(10\)&\(12\)&\(14\)&\(17\)&\(19\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final row is \(t_i=103/10,\ K_i=23\).
+For angular orders \(\nu=0,\ldots,6\), use
+\[
+ f_i(r)=r^{\nu+2i}(1-r^2),\qquad 0\le i\le4,
+\]
+times \(\cos(\nu\theta)\) and \(\sin(\nu\theta)\), with angular
+multiplicity one for \(\nu=0\) and two otherwise.
+Omitting the common positive angular integral, put
+\(a=\nu+i+j\), \(p=\nu+2i\), \(q=\nu+2j\). The exact mass and
+stiffness matrices are
+\[
+ M_{ij}=\frac1{(a+1)(a+2)(a+3)},
+\]
+\[
+ K_{ij}=\frac{pq+\nu^2}{p+q}
+ -\frac{p(q+2)+\nu^2}{p+q+2}
+ -\frac{(p+2)q+\nu^2}{p+q+2}
+ +\frac{(p+2)(q+2)+\nu^2}{p+q+4}.
+\]
+The first term is zero when \(p=q=\nu=0\).
+All matrices are rational; \(M\) is positive definite by independence
+of the trial functions. Exact symmetric elimination of
+\(K-t_i^2M\), allowing symmetric pivot permutations, gives the
+displayed negative indices and therefore the counts.
+
+On \([t_i,t_{i+1})\),
+\(d(t)\le t^2/4-K_i\).
+The slack \(3t/4-t^2/4+K_i\) decreases for \(t>3/2\) and is
+nonnegative at the right endpoint. A zero there is handled by the
+next row. On the final interval ending at \(100/9\), the endpoint
+slack is \(38/81>0\).
+This proves \(d(t)<3t/4\) at every \(t>0\).
+The finite work comprised 77 shifted-matrix inertias, seven mass
+checks, and eleven interval comparisons. It used no numerical Bessel
+roots. Its global conclusion still uses the accepted large-frequency
+envelope; that earlier certificate was not regenerated.
+
+
+\section{Scope and independent patches}
+Only the bounded scalar checks and small exact certificates above
+were executed. The nine-mode certificate was independently replayed.
+The large imported one-hole and envelope calculations were not rerun.
+The universal compensation estimate remains open.
+\protect\hypertarget{f-patches-md}{}{}
+
+\emph{Originally \texttt{PATCHES.md} in the run folder.}
+
+\hypertarget{obstruction-to-a-small-independent-neumann-patch-certificate}{%
+\subsection{Obstruction to a small independent Neumann-patch certificate}\label{obstruction-to-a-small-independent-neumann-patch-certificate}}
+
+Preparation date: 20 October 2026.
+
+The question was whether cutting into coarse patches, imposing Neumann conditions at the cuts, and certifying a nearly sharp count separately on each patch could replace enumeration of fine geometric masks. The following actual mixed-boundary example rules out a uniform multiplicative \texttt{0.99} estimate for those independent patches. It does not rule out certificates retaining interface coupling or a justified global compensation.
+
+\hypertarget{exact-strip-calculation}{%
+\subsubsection{Exact strip calculation}\label{exact-strip-calculation}}
+
+Let
+
+\[
+ R_{L,w}=(0,L)\times(0,w).
+\]
+
+Impose Dirichlet conditions on its vertical sides and upper horizontal side, and Neumann conditions on its lower horizontal side. Its eigenvalues are
+
+At energy \texttt{E\textgreater{}π²/(4w²)}, the first transverse branch alone contributes
+
+\[
+ \left\lfloor\frac L\pi
+       \sqrt{E-\frac{\pi^2}{4w^2}}\right\rfloor
+\]
+
+eigenvalues to the inclusive count. Consequently, writing \texttt{x=w√E},
+
+\[
+ \liminf_{L\to\infty}\frac{4\pi N_{R_{L,w}}(E)}{LwE}
+ \ge \frac4x\sqrt{1-\frac{\pi^2}{4x^2}}.
+\]
+
+The displayed function has its maximum at \texttt{x=π/√2}, where its value is \texttt{4/π}. At this width the second transverse threshold is \texttt{9E/2}, so only the first branch contributes and the limit is exactly
+
+\[
+ \frac4\pi=1.273239\ldots>\frac{100}{99}.
+\]
+
+Thus, for sufficiently long strips,
+
+\[
+ N_{R_{L,w}}(E)>
+ \frac{|R_{L,w}|E}{4\pi(99/100)}.
+\]
+
+Increasing the enclosing patch length does not remove this relative excess: the occupied region remains concentrated beside the artificial Neumann edge. In particular, its contribution cannot uniformly be charged by an error of order \texttt{1/(patch\ length\ ×\ √E)} times the occupied area.
+
+\hypertarget{this-is-an-actual-localization-configuration}{%
+\subsubsection{This is an actual localization configuration}\label{this-is-an-actual-localization-configuration}}
+
+Take the original Dirichlet domain
+
+\[
+ D=(0,L)\times(-w,w)
+\]
+
+and cut along \texttt{y=0}. A square patch containing the upper half, with its lower edge on \texttt{y=0} and its other three edges outside that half, produces exactly the mixed strip above under Neumann bracketing. The vertical ends and upper side are physical Dirichlet boundary; the lower side is the artificial Neumann boundary.
+
+The original domain is a rectangle and satisfies Dirichlet Pólya. At the width used above, its only transverse branch below \texttt{E} is its symmetric ground branch. Each Neumann half counts that branch separately. The loss is the discarded matching condition across the cut, not a violation for the original domain. A certificate retaining matching data, or paying this duplication from a justified global reserve, remains a different proposal.
+
+\hypertarget{consequence-for-the-proposed-computation}{%
+\subsubsection{Consequence for the proposed computation}\label{consequence-for-the-proposed-computation}}
+
+A finite collection of independent small-patch inequalities cannot simply be added if each uses only its occupied area and its Neumann count with coefficient \texttt{0.99}. The local inequality itself is false. Changing to a boundary-length allowance, retaining a matrix of boundary responses, or averaging cuts requires an additional proved estimate that pays the complete accumulated error. No such estimate was established here.
+
+The separate fixed-filter reduction can remove the need for an unbounded sequence of filter orders. It does not yet bound the dimension of the shared spectral/current data: the number of retained eigenfunctions and exterior current partners remains unbounded, and qualitative reconstruction supplies no uniform truncation error. A scalar two-variable parameter rectangle is therefore not by itself a finite-dimensional universal certificate.
+
+
+\begin{thebibliography}{9}
+\bibitem{TangWang}
+Q.~Tang and Z.~Wang,
+\emph{Strict Dirichlet P\'olya inequality for simply connected
+planar domains}, preprint, arXiv:2610.13139 (2026).
+\url{https://arxiv.org/abs/2610.13139}.
+The specific Dirichlet statement used here is given in
+Section~\ref{sec:scope}; following the link is supplementary.
+
+\bibitem{Thompson}
+C.~J.~Thompson,
+\emph{Inequality with Applications in Statistical Mechanics},
+Journal of Mathematical Physics \textbf{6} (1965), 1812--1813.
+\url{https://www.math.cmu.edu/~af1p/Teaching/ATIRS/Papers/LRA/Thompson.pdf}.
+The bounded-potential positive-kernel argument needed here is
+included in Section~\ref{sec:density}.
+\end{thebibliography}
+
+\end{document}

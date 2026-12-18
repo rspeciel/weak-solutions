@@ -1,0 +1,2048 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15
+% Merged from: 2026-11-19-optimal-nodal-drilling.tex, 2026-11-20-round-holes-at-a-dirichlet-boundary.tex, 2026-11-19-mixed-hole-response.tex, 2026-11-20-small-radius-spectral-repair.tex, 2026-11-20-state-loss-on-finite-nodal-grids.tex, 2026-11-20-arbitrary-occupancy-on-nodal-grids.tex, 2026-11-19-lattice-connectivity.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{partAtheorem}{Theorem}
+\newtheorem{partAlemma}[partAtheorem]{Lemma}
+\newtheorem{partAcorollary}[partAtheorem]{Corollary}
+\theoremstyle{plain}
+\newtheorem{partBtheorem}{Theorem}
+\newtheorem{partBlemma}[partBtheorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{partCtheorem}{Theorem}
+\newtheorem{partClemma}[partCtheorem]{Lemma}
+\newtheorem{partCcorollary}[partCtheorem]{Corollary}
+\theoremstyle{plain}
+\newtheorem{partDtheorem}{Theorem}
+\theoremstyle{plain}
+\newtheorem{partEtheorem}{Theorem}
+\newtheorem{partElemma}[partEtheorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{partFtheorem}{Theorem}
+\newtheorem{partFlemma}[partFtheorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{partGtheorem}{Theorem}
+\newtheorem{partGcorollary}[partGtheorem]{Corollary}
+\newtheorem{partGlemma}[partGtheorem]{Lemma}
+\begin{document}
+\section*{Hole variation and spectral repair}
+The interior and boundary costs involve different local data. At a nodal grid a surviving eigenmode can change rank. Keep track of that rank in any proposed drilling construction.
+
+\textbf{Reading guide.} Each part uses its own notation and numbering. Checks refer to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{The least spectral cost per unit area of drilling at a point}
+\item \hyperlink{part-2}{The least cost of a shrinking round hole, including boundary contact}
+\item \hyperlink{part-3}{A signed mixed response to two shrinking round Dirichlet holes}
+\item \hyperlink{part-4}{All-energy spectral repair with round holes of vanishing total radius}
+\item \hyperlink{part-5}{A surviving square eigenfunction and the loss of states on a finite nodal grid}
+\item \hyperlink{part-6}{State loss at arbitrary positive occupancy of a square grid}
+\item \hyperlink{part-7}{A counting bound for planar domains avoiding a lattice}
+\end{enumerate}
+
+% ==== Part 1: 2026-11-19-optimal-nodal-drilling.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\lammax}{\lambda_{\max}}
+\newcommand{\dd}{\,\mathrm d}
+\hypertarget{part-1}{}
+\section*{1\quad The least spectral cost per unit area of drilling at a point}
+{\small\textit{2026-11-19}}\par
+
+Let $\Omega\subset\R^2$ be nonempty, bounded and open, with area $A$.
+Use the real Friedrichs Dirichlet Laplacian and count eigenvalues with
+multiplicity. Fix a cluster
+\[
+  \lambda_{k-l+1}(\Omega)=\cdots=\lambda_k(\Omega)=\lambda
+              <\lambda_{k+1}(\Omega)
+\]
+of full multiplicity $l$. Choose a real orthonormal basis
+$u_1,\ldots,u_l$. Write $u_c=\sum_j c_j u_j$, $b_p=(u_j(p))_{j=1}^l$
+as a column, and $G_pc=\nabla u_c(p)$ for $p\in\Omega$.
+The interior values and gradients use the smooth representatives.
+The common zero set is $Z=\{p\in\Omega:b_p=0\}$.
+
+\begin{partAtheorem}\label{p1-th:cost}
+For any $p\in\Omega$,
+\[
+ \inf_{(K_n)}\liminf_{n\to\infty}
+ \frac{\lambda_k(\Omega\setminus K_n)-\lambda}{|K_n|}
+ =
+ \begin{cases}
+ +\infty,&p\notin Z,\\
+ \|G_p\|_{\rm HS}^2=\sum_{j=1}^l|\nabla u_j(p)|^2,&p\in Z.
+ \end{cases}                                                     \tag{1}
+\]
+The infimum allows any compact $K_n\subset B_{\epsilon_n}(p)$ of
+positive area, with $\epsilon_n\to0$. In the second case closed
+ellipses give the infimum. A limiting aspect ratio can be necessary.
+\end{partAtheorem}
+
+In particular, filling any such small obstacle strictly decreases the
+area-normalized eigenvalue if $p\notin Z$, or if
+$p\in Z$ and $A\|G_p\|_{\rm HS}^2>\lambda$. If $p\in Z$ and the
+last inequality is reversed, drilling a suitably oriented ellipse of
+fixed aspect ratio strictly decreases the product. Indeed, for
+$a=|K|$ and $d=\lambda_k(\Omega\setminus K)-\lambda$ the change on
+drilling is $(A-a)d-a\lambda$. The equality case is undecided at this
+order. All these statements compare with one fixed parent.
+
+\section{The capacitary Gram matrix and the full cluster}
+
+Let $\mathcal H=H_0^1(\Omega)$ with inner product
+$q(v,w)=\int_\Omega\nabla v\cdot\nabla w$ and denote the associated
+norm by $\|\cdot\|_q$. Poincar\'e's inequality in a containing square
+makes this an equivalent form norm. Identify
+$\mathcal H_n=H_0^1(\Omega\setminus K_n)$ with its zero extension
+in $\mathcal H$ and let $W_n$ be the $q$-orthogonal projection
+onto $\mathcal H_n^\perp$. Thus $W_nu$ has least energy among all
+$v$ with $v-u\in\mathcal H_n$. In particular $W_nu=u$ and
+$\nabla W_nu=\nabla u$ almost everywhere on $K_n$. Both assertions
+follow from approximation in $H^1$ by functions vanishing near $K_n$
+for the difference. We use the projection definition even if $K_n$
+is irregular. Set
+\[
+ C_n=(q(W_nu_i,W_nu_j))_{ij},\qquad \kappa_n=\lammax(C_n).
+\]
+
+\begin{partAlemma}\label{p1-lem:projection}
+Suppose $K_n$ lies in the union of shrinking balls around a fixed
+finite set $F\subset\Omega$. Then $\kappa_n\to0$. The $l$ ordered
+eigenvalues in the cluster of the perforated domain are
+\[
+ \lambda_{k-l+j}(\Omega\setminus K_n)
+       =\lambda+\lambda_j(C_n)+o(\kappa_n),\qquad 1\le j\le l,
+                                                               \tag{2}
+\]
+where finite matrix eigenvalues are ordered increasingly. For indices
+with $\kappa_n=0$ the shifts in (2) are exactly zero for all large $n$.
+\end{partAlemma}
+
+\begin{proof}
+One point has zero Dirichlet capacity in the following explicit
+sense. The radial cutoff equal to one for $r\le\eta^2$, zero for
+$r\ge\eta$, and affine in $\log r$ in between has energy
+$2\pi/|\log\eta|$. Applying these cutoffs on disjoint balls
+shows first that smooth compactly supported functions avoiding $F$
+are dense in $\mathcal H$ (with a final smoothing away from $F$).
+Every such function belongs to $\mathcal H_n$ for all large $n$.
+It follows that $W_n\to0$ strongly on $\mathcal H$, uniformly on
+the unit sphere of the fixed eigenspace. Approximating each finite
+ordinary spectral trial space in the same way, and using domain
+monotonicity, gives convergence of every fixed eigenvalue. A fixed
+open interval about $\lambda$ with endpoints strictly inside the
+neighboring spectral gaps consequently contains exactly $l$
+perforated eigenvalues for all large $n$.
+
+When $\kappa_n>0$, $\|W_nu_c\|_q\le\sqrt{\kappa_n}$ for $|c|\le1$.
+Every weak limit of such extensions divided by $\sqrt{\kappa_n}$
+is $q$-orthogonal to each smooth test compactly supported away from
+$F$, hence is zero by density. Compactness of $\mathcal H$ in
+$L^2(\Omega)$ gives $\sup_{|c|\le1}\|W_nu_c\|_2=o(\sqrt{\kappa_n})$.
+Put $t_c=u_c-W_nu_c$. For $v\in\mathcal H_n$,
+\[
+     q(t_c,v)-\lambda(t_c,v)_2=\lambda(W_nu_c,v)_2.
+\]
+Therefore the $L^2(\Omega\setminus K_n)$ operator residual of $t_c$
+is the restriction of $\lambda W_nu_c$. The shifted form on the
+trials has matrix $C_n-\lambda((W_nu_i,W_nu_j)_2)_{ij}$,
+by the eigenfunction equations on the parent.
+
+Let $\Pi_n$ project onto the perforated cluster. For eigenvalues
+$x$ outside its interval, $(1+x)/|x-\lambda|^2$ is bounded uniformly.
+The spectral expansion of the residual thus gives
+$\|(I-\Pi_n)t_c\|_{H^1}^2=o(\kappa_n)$ uniformly on the coefficient
+unit ball. Since $\Pi_n$ is orthogonal in both form and mass,
+the shifted matrix on $\Pi_n t_c$ is $C_n+o(\kappa_n)$ in operator
+norm. The mass matrix tends to the identity, so the projected trials
+span the $l$-dimensional cluster. Conjugating by the inverse square
+root of this mass matrix changes the shifted matrix by $o(\kappa_n)$.
+This proves (2). If $\kappa_n=0$ all parent cluster eigenfunctions
+lie in $\mathcal H_n$ and solve its same eigenvalue equation.
+\end{proof}
+
+\section{A lower bound using the planar Jacobian}
+
+For $w_1,w_2\in H_0^1(\Omega)$ the integral of
+$\det(\nabla w_1,\nabla w_2)$ over $\Omega$ vanishes. This follows
+for smooth compactly supported functions by integration by parts,
+then by strong $H^1$ approximation. For any measurable $K\subset\Omega$,
+\[
+ \int_{\Omega\setminus K}\bigl(|\nabla w_1|^2+|\nabla w_2|^2\bigr)
+ \ \ge\ 2\left|\int_K\det(\nabla w_1,\nabla w_2)\right|.       \tag{3}
+\]
+This compares the two extensions simultaneously.
+
+Let $Q$ be a real positive semidefinite $l$-by-$l$ matrix of trace
+one. For one shrinking site $p$, apply (3) to the capacitary
+extensions of the eigenfunctions with coefficients in the columns
+of $\sqrt Q$. An orthogonal change among those columns diagonalizes
+their gradient map at $p$ by a singular value decomposition.
+The first two gradients have perpendicular directions and lengths
+$s_1,s_2$, the singular values of $G_p\sqrt Q$. Pad with a zero
+function when $l=1$. The interior energies of these two extensions,
+divided by $|K_n|$, tend to $s_1^2+s_2^2$ by continuity and equality
+of gradients on $K_n$. The absolute interior Jacobian integral
+divided by $|K_n|$ tends to $s_1s_2$. The remaining energies are
+nonnegative. Thus
+\[
+ \liminf_n\frac{\tr(Q C_n)}{|K_n|}
+   \ge (s_1+s_2)^2
+   =\left(\tr\sqrt{G_p Q G_p^T}\right)^2.                     \tag{4}
+\]
+For a single site, let $\sigma_1,\sigma_2$ be the singular values
+of $G_p$. If $\sigma_1>0$, give its active right singular vectors
+weights $\sigma_i^2/(\sigma_1^2+\sigma_2^2)$ in $Q$. Then the right
+side of (4) equals $\sigma_1^2+\sigma_2^2$. If $G_p=0$,
+nonnegativity suffices. Since $\kappa_n\ge\tr(Q C_n)$, (2) gives
+the finite lower bound in (1), also along sequences where
+$\kappa_n/|K_n|$ diverges.
+
+If $p\notin Z$, choose $|c|=1$ with $|u_c|\ge d>0$ near $p$.
+Then $\|W_n u_c\|_4^2\ge d^2|K_n|^{1/2}$. The ordinary Sobolev
+bound $\|w\|_4^2\le C_\Omega\|w\|_q^2$ follows by zero extension
+into a containing square. Hence $\kappa_n/|K_n|\to\infty$,
+giving the first case of (1).
+
+\section{Ellipse calculation and attainment}
+
+Fix $p\in Z$ and the axis-aligned filled ellipse $K$ with semiaxes
+$a,b>0$. First prescribe the affine datum $g\cdot x$ on $K$.
+On its boundary this is $a g_1\cos\theta+b g_2\sin\theta$.
+The conformal map $z\mapsto ((a+b)z+(a-b)/z)/2$ maps the exterior
+unit disk onto the ellipse exterior with this boundary parameter.
+The decaying harmonic extension of the datum, pulled back to
+$z=\rho e^{i\theta}$, is
+$\rho^{-1}(a g_1\cos\theta+b g_2\sin\theta)$. Its energy is
+$\pi(a^2g_1^2+b^2g_2^2)$. This is the infimum of exterior energies
+over compactly supported $H^1$ extensions by the Dirichlet principle:
+orthogonality to zero-trace variations follows by integration by
+parts, with the outer boundary term tending to zero for comparison
+to a compactly supported extension. Cutting off the decaying
+solution between radii $T$ and $2T$ with derivative $O(T^{-1})$
+approaches this infimum as $T\to\infty$. Adding the interior energy
+$\pi ab|g|^2$ gives total energy per ellipse area
+\[
+            g^T M g,\qquad M=\operatorname{diag}(1+a/b,1+b/a).
+                                                                  \tag{5}
+\]
+
+For $K_r=p+rK$, the minimum energy extending the affine datum
+$g\cdot(x-p)$ into $H_0^1(\Omega)$ is
+$|K_r|g^TMg+o(r^2)$. The lower bound follows by scaling the zero
+extension to the whole plane. For the upper bound use the preceding
+compactly supported approximants at scale $r$; for each fixed $T$
+they fit inside $\Omega$ when $r$ is small, and then let $T\to\infty$.
+Such extensions, matched continuously across the ellipse, satisfy
+the projection constraint for any $H_0^1$ datum coinciding with
+the affine function there. Indeed the difference vanishes on the
+ellipse, and its exterior trace on the smooth ellipse is zero;
+localizing to a collar and applying the zero-trace characterization
+on a smooth annulus gives membership in $H_0^1(\Omega\setminus K_r)$.
+For the actual $u_c$, the error from its linear Taylor polynomial
+on a ball of radius $O(r)$ is $O(r^2)$ in value and $O(r)$ in
+gradient, uniformly for $|c|\le1$. Extending this error by a
+cutoff equal to one near the ellipse with gradient $O(r^{-1})$
+costs $O(r^4)$ energy. The triangle inequality for the minimum
+extension norm in both directions therefore leaves the same
+leading quadratic form. Rotating the ellipse rotates $M$.
+By polarization in our fixed finite-dimensional space, (2) implies
+\[
+      \frac{\lambda_k(\Omega\setminus K_r)-\lambda}{|K_r|}
+            \longrightarrow \lammax(G_p^T M G_p).               \tag{6}
+\]
+
+For $\sigma_2>0$ orient the short axis along the larger left
+singular direction of $G_p$ and set the long-to-short ratio to
+$\sigma_1^2/\sigma_2^2$. The two nonzero eigenvalues in (6) then
+both equal $\sigma_1^2+\sigma_2^2$. When $\sigma_1>0=\sigma_2$,
+let the aspect ratio tend to infinity after taking the small-scale
+limit; a diagonal sequence gives (1) with diameters tending to
+zero. If $G_p=0$ any fixed ellipse attains the zero limit.
+This completes the proof of Theorem~\ref{p1-th:cost}.
+
+\section{Several fixed sites and a common mixed state}
+
+Let $Z_0$ be any nonempty subset of $Z$. In the next infimum one
+first chooses finitely many distinct centers $p_i\in Z_0$. Then one
+drills a compact set $K_{i,n}$ of positive area tending in diameter
+and distance to $p_i$ to zero, and sets $K_n=\bigcup_i K_{i,n}$.
+The number of sites and their positions stay fixed along each
+sequence. Write $a_n=|K_n|$.
+
+\begin{partAtheorem}\label{p1-th:many}
+The infimum over these choices of
+$\liminf_n(\lambda_k(\Omega\setminus K_n)-\lambda)/a_n$ equals
+\[
+ \mathcal D(Z_0)=
+ \max_{Q\succeq0,\ \tr Q=1}\ 
+     \inf_{p\in Z_0}\left(\tr\sqrt{G_p Q G_p^T}\right)^2.       \tag{7}
+\]
+Finite collections of ellipses attain costs arbitrarily close to
+this infimum.
+\end{partAtheorem}
+
+\begin{proof}
+To prove the lower bound it suffices by (2) to consider a
+subsequence with $\kappa_n/a_n$ bounded. Choose smooth cutoffs
+$0\le\chi_i\le1$, equal to one near $p_i$, with pairwise disjoint
+compact supports in $\Omega$. Uniformly on the coefficient unit
+ball, for $w=W_nu_c$ one has
+\[
+  \sum_i\|\chi_i w\|_q^2\le\|w\|_q^2+o(\kappa_n).
+\]
+Indeed $\sum_i\chi_i^2\le1$, $\|\nabla w\|_2=O(\sqrt{\kappa_n})$,
+and $\|w\|_2=o(\sqrt{\kappa_n})$ by Lemma~\ref{p1-lem:projection}.
+When $\kappa_n=0$ the same localization has zero error. For fixed
+$Q$ apply (3) on each site to the localized extensions
+$\chi_i W_nu_c$ of the columns of $\sqrt Q$, changing the column
+basis separately at each site as in (4). Summing and using the
+localization estimate gives
+\[
+ \tr(Q C_n)\ge
+   \sum_i |K_{i,n}|\left(\tr\sqrt{G_{p_i}QG_{p_i}^T}\right)^2
+           -o(a_n).
+\]
+This yields the lower bound for every $Q$. The maximum in (7)
+exists because the feasible matrices form a compact set and the
+infimum of continuous functions of $Q$ is upper semicontinuous.
+
+For the upper bound let $\mathcal M$ be the positive definite real
+$2$-by-$2$ matrices satisfying $\tr(M^{-1})=1$. By (5) these are
+exactly the rotated ellipse matrices. Indeed their eigenvalues are
+$1+t$ and $1+1/t$ for some $t>0$. Choose finitely many distinct
+sites, matrices $M_i\in\mathcal M$ and positive weights $w_i$
+of sum one. Scale fixed ellipses to areas $a_n w_i$ about their
+sites. Their capacitary Gram satisfies
+\[
+        C_n/a_n \longrightarrow \sum_i w_i G_{p_i}^T M_i G_{p_i}.
+                                                                  \tag{8}
+\]
+For the upper quadratic-form bound use the disjointly supported
+upper extensions in the proof of (6) in fixed small neighborhoods
+of the sites, and add them. This in particular gives
+$\kappa_n=O(a_n)$. For the lower bound use the same disjoint
+cutoffs as above. Each localized extension matches the corresponding
+datum on its ellipse and costs at least the single-ellipse minimum
+there, by the smooth trace argument used for (6). Sum the resulting
+lower bounds with localization error $o(a_n)$. Applying to a fixed
+basis and its pairwise sums yields (8).
+
+Set $\mathcal T=\{G_p^T M G_p:p\in Z_0,\ M\in\mathcal M\}$.
+The infimum over finite convex combinations of $\mathcal T$ of
+their largest eigenvalue equals the infimum over combinations with
+distinct sites. In fact, if several terms share a site, replace the
+average $\bar M$ of their matrices at that site by
+$\tr(\bar M^{-1})\bar M\in\mathcal M$. The latter is at most
+$\bar M$ because $M\mapsto\tr(M^{-1})$ is convex on positive
+definite matrices. For example,
+$v^T M^{-1}v=\sup_z(2v^Tz-z^TMz)$ is convex for each $v$.
+Combining in this manner can only decrease the largest eigenvalue.
+
+For clarity, the finite-dimensional minimax identity here is
+\[
+ \inf_{H\in\operatorname{conv}\mathcal T}\lammax(H)
+   =\max_{Q\succeq0,\ \tr Q=1}\inf_{H\in\mathcal T}\tr(QH).
+                                                                  \tag{9}
+\]
+The inequality $\ge$ follows by testing $Q$. For any $s$ below
+the left side, the convex hull is disjoint from the open convex
+set of symmetric matrices $Y\prec s I$. A nonzero linear functional
+separates them, bounded above on the latter set by its infimum on
+the hull. In trace pairing its matrix is positive semidefinite,
+since the set extends arbitrarily far in every negative semidefinite
+direction. Normalize to trace one. The supremum on $Y\prec sI$
+is then $s$. Let $s$ increase to the infimum and use compactness
+of the trace-one matrices. This proves (9), whose left side is
+finite by using one site and the circle.
+
+For $B=G_p Q G_p^T\succeq0$ we have
+\[
+ \inf_{M\in\mathcal M}\tr(MB)=(\tr\sqrt B)^2 .
+\]
+Hilbert--Schmidt Cauchy--Schwarz gives the lower bound by pairing
+$M^{-1/2}$ with $M^{1/2}\sqrt B$. When $B$ is invertible use
+$M=(\tr\sqrt B)B^{-1/2}$, and when $B$ is singular use this
+choice for $B+\varepsilon I$ and let $\varepsilon\downarrow0$.
+Equations (8)--(9) prove the opposite inequality in (7).
+\end{proof}
+
+If the parent is stable to first order for $A\lambda_k$ under all
+such drillings, (7) gives a \emph{single} $Q$ satisfying
+\[
+ \left(\tr\sqrt{G_pQG_p^T}\right)^2\ge \lambda/A
+                      \qquad(p\in Z_0).
+\]
+Conversely the strict inequality $\mathcal D(Z_0)<\lambda/A$
+produces a finite separated collection of fixed-aspect-ratio
+ellipses, with fixed area fractions, strictly lowering the product
+at every sufficiently small scale. An empty common zero set
+supplies no such test.
+
+\section{A moving circular hole and a boundary consequence}
+
+For a circle of radius $r$ centered at $p_r$ in a fixed compact
+subset of $\Omega$, put $L=|\log r|$, $b=b_{p_r}$,
+$G=G_{p_r}$ and $\delta^2=r^2+|b|^2/L$. The full matrix expansion is
+\[
+ C_r=2\pi\bigl(bb^T/L+r^2G^TG\bigr)+o(\delta^2).
+                                                                  \tag{10}
+\]
+Indeed choose fixed radii $0<R_1<R_2$ with
+$B_{R_1}(p_r)\subset\Omega\subset B_{R_2}(p_r)$ for all centers.
+For each datum sandwich its minimum energy between those with
+outer zero conditions on the two concentric circles. In either
+condenser, the constant Fourier coefficient $a_0$ of the inner
+trace costs $2\pi a_0^2/\log(R/r)$ in exterior energy, and the cosine
+and sine coefficients $(a_j,b_j)$ of mode $j\ge1$ cost
+$\pi j\coth(j\log(R/r))(a_j^2+b_j^2)$, by solving the radial
+Laplace equation. The interior energy is
+$\pi r^2|\nabla u_c(p_r)|^2+O(r^3)$ for $|c|\le1$.
+The trace on the small circle is
+$u_c(p_r)+r\nabla u_c(p_r)\cdot(\cos\theta,\sin\theta)+O(r^2)$
+in $C^1$ of the angle, uniformly by interior smoothness. Its modes
+of order $\ge2$ therefore cost $O(r^4)$ in total by Parseval
+applied to the angular derivative. Substitution gives (10):
+replacing $\log(R/r)$ by $L$ incurs
+$O(|b|^2/L^2+r^4/L^2)$, and the $O(r^2)$ error in $a_0$
+contributes $O((|b|r^2+r^4)/L)=o(\delta^2)$.
+Lemma~\ref{p1-lem:projection} gives the corresponding ordered shifts
+up to $o(\delta^2)$. To see uniformity when the centers move in
+the compact set, pass on any subsequence to a convergent
+subsequence of centers and apply that lemma at its limit point.
+
+For instance, if $p_r=p+r\sqrt L\,v+o(r\sqrt L)$ with $p\in Z$,
+the coefficient of $\pi r^2$ in the drilled product minus $A\lambda$
+is
+\[
+             2A\,\lammax\!\left(G_p^T(I+vv^T)G_p\right)-\lambda .
+\]
+Displacements of this size can change the sign of the local
+comparison even when the limiting center is a common node.
+
+\begin{partAcorollary}
+Suppose $\Omega$ is smooth near a point of its boundary,
+$\lambda_k$ is simple with real normalized eigenfunction $u$, and
+an interior nodal arc ends at that point. Then drilling one small
+ellipse strictly decreases $|\Omega|\lambda_k(\Omega)$.
+\end{partAcorollary}
+
+\begin{proof}
+Local boundary regularity gives $u\in C^1$ up to the boundary arc.
+Its tangential derivative vanishes there. A nonzero normal
+derivative at the endpoint would have a constant strict sign on a
+smaller normal collar; integration along the inward normals from
+the zero boundary values would exclude interior zeros sufficiently
+nearby. Hence $\nabla u=0$ at the endpoint. Along the interior
+nodal arc choose one fixed $p\in\Omega$ with
+$A|\nabla u(p)|^2<\lambda$. Formula (6) then supplies a fixed
+ellipse shape with coefficient below $\lambda/A$ (a circle suffices
+if the gradient vanishes). All sufficiently small rescalings at
+this interior point give the strict product decrease.
+\end{proof}
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Question.} Compute the least cluster-end
+eigenvalue increase per removed area when a compact obstacle
+shrinks to a point, and the collective infimum for fixed
+separated common nodes. Theorems~\ref{p1-th:cost} and~\ref{p1-th:many}.
+\par\textbf{Status.} Proved local zero-field perturbation results.
+\par\textbf{Inputs.} The project \href{../overview/strategy.tex}{strategy} and \href{../overview/failed-approaches.tex}{failure register} identify the nodal circular examples and the fixed-parent limitation. The \href{2026-10-14-circular-counterexample-reduction.tex}{circular reduction and penalized radius optimizer} and \href{2026-10-19-uniform-hole-cap.tex}{minimum-hole problem} concern other admissible changes of topology. The spectral projections, capacitary bound, ellipse energies and mixture formula are derived here.
+\par\textbf{Limit.} A fixed circular coefficient can be too high for a tangent ellipse.
+Individual favorable or adverse branches of a split cluster do not
+determine its last rank. Equal first-order area and energy costs leave
+the sign of the product change unresolved.
+\par\textbf{Computation.} All constants
+and comparisons are analytic; no numerical data are required.
+\par\textbf{Checks.} The comparison
+uses the full spectral cluster, zero-extension spaces on arbitrary
+compact obstacles, the residual across a fixed spectral gap, both
+interior and exterior energies, and explicit area normalization.
+There is no uniform rate over varying parents, ranks, shrinking
+spectral gaps, or growing numbers of sites.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-11-20-round-holes-at-a-dirichlet-boundary.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\newcommand{\dd}{\,d}
+\hypertarget{part-2}{}
+\section*{2\quad The least cost of a shrinking round hole, including boundary contact}
+{\small\textit{2026-11-20}}\par
+
+Fix a nonempty bounded planar open set $\Om$ with compact $C^2$
+boundary. Write $\lambda=\lambda_k(\Om)<\lambda_{k+1}(\Om)$ for
+the last occurrence of a Dirichlet eigenvalue of multiplicity $m$.
+Choose real $L^2$-orthonormal eigenfunctions $u_1,\ldots,u_m$
+spanning this eigenspace. For $p\in\partial\Om$ use the inward
+unit normal $n$ and set $g_p=(\partial_n u_i(p))_{i=1}^m$.
+For interior $x$ put $b_x=(u_i(x))_{i=1}^m$ and
+$G_x c=\sum_i c_i\nabla u_i(x)$. All these fields are continuous
+up to the boundary by Dirichlet regularity. Let $Z$ be the common
+interior zero set of the cluster. Every removed disk
+$K_r=\overline B_r(x_r)$ lies strictly inside $\Om$.
+
+\begin{partBtheorem}\label{p2-law}
+Suppose $x_r\to p\in\partial\Om$ and
+$\operatorname{dist}(x_r,\partial\Om)/r\to a\in[1,\infty)$.
+As $r\downarrow0$ the $m$ ordered eigenvalue shifts in the cluster
+of $\Om\setminus K_r$ equal the ordered eigenvalues of
+\[
+             r^2 C(a)g_p g_p^T + o(r^2)
+\]
+with the error in matrix norm. For $a=\cosh s>1$ the coefficient is
+\begin{equation}\label{p2-coeff}
+ \frac{C(a)}{\pi}
+   =\frac{2\sinh^2 s}{s}
+       +8\sinh^2s\sum_{j=1}^\infty\frac{j}{e^{2js}-1}
+   >\frac{\pi^2}{3}\left(\frac{\sinh s}{s}\right)^2 .
+\end{equation}
+At tangency $C(1)=\lim_{a\downarrow1}C(a)=\pi^3/3$.
+\end{partBtheorem}
+
+\begin{partBtheorem}\label{p2-global}
+For every such fixed parent and last cluster rank,
+\[
+ \lim_{r\downarrow0}\ \inf_{\overline B_r(x)\subset\Om}
+   \frac{\lambda_k(\Om\setminus\overline B_r(x))-\lambda}{\pi r^2}
+ =\min\left\{
+     \inf_{x\in Z}2\|G_x\|_{\rm op}^2,\ 
+     \frac{\pi^2}{3}\min_{p\in\partial\Om}|g_p|^2\right\}.
+\]
+An empty interior infimum is $+\infty$. Both expressions are
+independent of the orthonormal basis. In particular, for a connected
+parent at its ground state only the boundary term occurs.
+\end{partBtheorem}
+
+\section{The capacitary matrix at a moving site}
+Use the Dirichlet energy $q$ as the squared norm on $H^1_0(\Om)$.
+Let $W_r$ be its orthogonal projection onto the orthogonal complement
+of the zero-extended $H^1_0(\Om\setminus K_r)$. Thus $W_r u$ has
+least energy among extensions equal to $u$ on $K_r$. For a strictly
+interior closed disk, equality almost everywhere there gives the
+required zero trace of the difference on its circle, by the Sobolev
+trace theorem on a surrounding annulus. Define
+\[
+       C_r=(q(W_ru_i,W_ru_j))_{ij},\qquad
+       \kappa_r=\lambda_{\max}(C_r).
+\]
+For centers converging to any point of $\overline\Om$, the ordered
+shifts are the eigenvalues of $C_r$ up to $o(\kappa_r)$, with zero
+shift if $\kappa_r=0$ for sufficiently small $r$.
+Here are the details adapting the
+\hyperlink{part-1}{Part~1, interior projection argument}.
+For boundary convergence every compactly supported smooth test of
+$\Om$ eventually avoids $K_r$. For interior convergence the same
+holds for tests avoiding the limit point, which are dense by a
+logarithmic cutoff of vanishing Dirichlet energy. Thus $W_r\to0$
+strongly in the form norm, and approximation of each fixed finite
+spectral trial space gives eigenvalue convergence by min--max and
+inclusion. Exactly $m$ drilled levels lie in a fixed isolating
+interval around $\lambda$ for small $r$.
+
+For $u_c=\sum c_i u_i$, $|c|\le1$, every weak form limit of
+$W_ru_c/\sqrt{\kappa_r}$ at positive $\kappa_r$ is orthogonal to
+the dense test family just described. Compact embedding gives
+$\|W_ru_c\|_2=o(\sqrt{\kappa_r})$ uniformly. The form and mass
+shift $q-\lambda\|\cdot\|_2^2$ on $t_c=u_c-W_ru_c$ has matrix
+$C_r-\lambda(\langle W_ru_i,W_ru_j\rangle)$. Its operator
+residual $(H_{\Om\setminus K_r}-\lambda)t_c$ is the restriction
+of $\lambda W_ru_c$, by the weak equation and orthogonality.
+Away from the isolating interval $(1+x)/|x-\lambda|^2$ is bounded
+on the nonnegative axis. Spectral expansion therefore shows that
+projection of $t_c$ onto the exact drilled cluster changes the shifted
+matrix by $o(\kappa_r)$. The projected mass matrix tends to the
+identity, proving the claim. At $\kappa_r=0$ the whole cluster already
+belongs to the drilled space and its dimension there is $m$.
+
+\section{The half-plane problem, including a vanishing gap}
+Write $H=\{(X,Y):Y>0\}$ and $B_a=B_1((0,a))$.
+Use functions locally in $H^1(\R^2)$ with finite Dirichlet energy,
+zero almost everywhere on the lower half-plane. Their restrictions
+to $H$ satisfy
+\[
+       \int_H |v/Y|^2\le4\int_H |\partial_Y v|^2
+\]
+by the one-dimensional Hardy inequality on vertical lines.
+They can be cut off at spatial infinity with vanishing energy
+error: a cutoff between radii $T$ and $2T$ costs at most a constant
+times the integral of $|\nabla v|^2+|v/Y|^2$ beyond radius $T$.
+Define $C(a)$ to be the infimum of their energies subject to
+$v=Y$ almost everywhere on $B_a$. A cutoff of $Y$ is admissible,
+including at $a=1$. Weak compactness on balls meeting the lower
+half-plane and lower semicontinuity give a minimizer.
+
+\begin{partBlemma}\label{p2-blow}
+Under the hypotheses of Theorem~\ref{p2-law},
+$C_r/r^2\to C(a)g_pg_p^T$. The half-plane energy $C(a)$ is
+continuous as $a\downarrow1$.
+\end{partBlemma}
+\begin{proof}
+Use tangent and inward normal coordinates at the nearest boundary
+point, which is unique in the fixed tubular neighborhood. After
+division of both coordinates by $r$, locally the boundary is the
+graph of $Y=h_r(X)$ with $h_r\to0$ in $C^1$ on every fixed compact
+interval. Subtract this graph to flatten it. On each fixed ball
+the change in the energy metric is $o(1)$ and the Jacobian is one.
+In the flattened coordinates the disks converge in Hausdorff
+distance to $\overline B_a$ and contain each compact subset of $B_a$
+eventually. By $C^1$ regularity and zero boundary values, the pulled
+back data $f_r=u_c/r$ converge to $gY$ in $C^1$ on compact subsets
+of $\overline H$, where $g=g_p^Tc$.
+
+For the lower bound consider rescaled minimizing extensions of
+$f_r$. If their energies stay bounded, their zero extensions are
+bounded in local $H^1$, by Poincar\'e on balls with a fixed
+proportion in the flattened exterior. Limits vanish below the
+line and equal $gY$ on $B_a$. Exhaustion by balls and lower
+semicontinuity give limiting inferior energy at least $g^2 C(a)$.
+
+For the upper bound we construct compactly supported half-plane
+profiles equal to $Y$ on the moving disks. For fixed $a>1$ use
+the profile for the concentric disk of radius $1+\epsilon<a$,
+of energy $(1+\epsilon)^2C(a/(1+\epsilon))$ by scaling.
+The explicit formula for $a>1$ derived below gives continuity
+there independently of this lemma. A distant cutoff preserves its
+values on the disk. Now send $\epsilon\downarrow0$.
+
+At $a=1$ enlarge the tangent disk by dilation by $1+\epsilon$
+about the origin. Its energy is $(1+\epsilon)^2 C(1)$.
+Its interior contains the closed limiting disk away from the
+point of tangency, in the sense that each compact subset of the
+latter avoiding the origin is contained in that interior.
+For fixed small $\sigma>0$ change the profile to $Y$ throughout
+$H\cap B_{2\sigma}(0)$, interpolating with a cutoff on
+$B_{4\sigma}\setminus B_{2\sigma}$. The energy cost tends to zero
+as $\sigma\downarrow0$ for fixed $\epsilon$, because there
+$\sigma^{-2}|v|^2\le16|v/Y|^2$ and $|\nabla v|^2+|v/Y|^2$ is
+integrable. The contribution of the function $Y$ in this patch
+is $O(\sigma^2)$. The modified profile still equals $Y$ on the
+enlarged disk. It therefore equals $Y$ on every moving disk
+eventually, by compact containment away from $B_\sigma(0)$.
+Take a distant cutoff as before.
+
+For either construction multiply the profile by $g$, then add a
+fixed compactly supported smooth cutoff times $f_r-gY$, with the
+cutoff equal to one near all the disks. The correction has
+energy $o(1)$ and vanishes on the flattened boundary. Pull back
+in the chart, rescale the values by $r$, and use zero elsewhere.
+This yields admissible extensions with the claimed upper energy
+after division by $r^2$. The successive limits are first $r\to0$,
+then removal of the distant cutoff, then $\sigma\downarrow0$
+when needed, and finally $\epsilon\downarrow0$. Applying the
+quadratic-form limit to basis vectors and their pairwise sums
+gives the matrix assertion. The same lower and tangent upper
+arguments apply with the half-plane fixed, straight boundary and
+datum exactly $Y$ on $B_{a_j}$ for any $a_j\to1$ from above.
+They prove $C(a_j)\to C(1)$.
+\end{proof}
+
+\section{Bipolar coordinates and the tangent constant}
+For $a=\cosh s>1$ set $b=\sinh s$. The bipolar coordinates
+\[
+  X=\frac{b\sin\theta}{\cosh v-\cos\theta},\qquad
+  Y=\frac{b\sinh v}{\cosh v-\cos\theta},
+  \qquad 0<v<s,\quad \theta\in\R/(2\pi\mathbb Z)
+\]
+map the cylinder conformally up to orientation onto the half-plane
+outside $\overline B_a$. The sides $v=0,s$ are the line and the
+circle, with infinity corresponding to $(0,0)$. At $v=s$ the
+boundary value is
+\[
+             Y=b\left(1+2\sum_{j\ge1}e^{-js}\cos(j\theta)\right).
+\]
+Exterior Dirichlet energy is invariant under the coordinates.
+The constant boundary mode costs $2\pi b^2/s$, and a cosine mode
+of amplitude $A_j$ costs $\pi j A_j^2\coth(js)$, by the linear
+and hyperbolic-sine solutions with zero value at $v=0$. These
+solutions minimize by one-dimensional integration and Fourier
+orthogonality. Removing the single boundary point representing
+infinity has no effect on traces or the energy: the cylinder
+solution is smooth there and vanishes on that side, and the
+half-plane lower bound may first use the distant cutoffs above.
+Add the interior disk energy $\pi$. Using
+$4b^2\sum_{j\ge1}j e^{-2js}=1$ gives the series in \eqref{p2-coeff}.
+
+The function $F(x)=x/(e^{2x}-1)$ is strictly convex on $(0,\infty)$
+with $F(0)=1/2$. For $t=2x$, the sign of its second derivative
+is the sign of $(t-2)e^t+t+2$, whose value and first derivative
+vanish at zero and whose second derivative is $te^t>0$.
+Also $\int_0^\infty F(x)\dd x=\pi^2/24$, by expansion in
+exponentials and $\sum_{j\ge1}j^{-2}=\pi^2/6$.
+The composite trapezoid inequality gives
+$\sum_{j\ge1}F(js)>\pi^2/(24s)-1/4$. Inserting it gives
+the strict inequality in \eqref{p2-coeff}. The Riemann sum
+$s\sum_{j\ge1}F(js)\to\pi^2/24$ gives $C(1)=\pi^3/3$
+by Lemma~\ref{p2-blow}. Together with the cluster reduction this
+proves Theorem~\ref{p2-law}, including the possible zero matrix.
+
+\section{Centers at greater depth and the global minimum}
+At interior limit points the
+\hyperlink{part-1}{Part~1, moving interior circle formula}
+gives, with $L=|\log r|$ and $x=x_r$ in a fixed compact interior set,
+\[
+ C_r=2\pi\left(\frac{b_xb_x^T}{L}+r^2G_x^T G_x\right)
+                +o\big(r^2+|b_x|^2/L\big).
+\]
+In particular the relative last-slot shift per unit area diverges
+at a nonzero evaluation vector. If $x_r\to x_*\in Z$, the limiting
+inferior is at least $2\|G_{x_*}\|_{\rm op}^2$. Indeed along
+subsequences with $|b_x|^2/(Lr^2)$ bounded divide by $\pi r^2$
+and discard the positive first term. If this quotient diverges
+the largest eigenvalue divided by area diverges too. Holding
+the center at $x_*$ attains the indicated coefficient.
+
+There remains $x_r\to p\in\partial\Om$ at depths
+$d=\operatorname{dist}(x_r,\partial\Om)$ with $d/r\to\infty$.
+If $g_p\ne0$, choose a unit $c$ with $g=g_p^Tc\ne0$ and put
+$w=W_ru_c$, extended by zero. On the removed disk $w=u_c$,
+whose disk average is $gd+o(d)$ by Taylor expansion along the
+nearest normal and $r=o(d)$. On $B_{5d}(x_r)$ a fixed positive
+area fraction lies in the exterior for small $d$, by the smooth
+boundary chart. Poincar\'e with this zero set, followed by
+Cauchy--Schwarz, bounds the absolute mean of $w$ on $B_{2d}(x_r)$
+by $C\|\nabla w\|_{L^2(B_{5d}(x_r))}$. The difference of the means
+on $B_{r}(x_r)$ and $B_{2d}(x_r)$ is bounded by
+\[
+   \sqrt{\log(2d/r)/(2\pi)}\,\|\nabla w\|_{L^2(B_{2d}(x_r))}.
+\]
+Indeed compare circular means at radii $tr$ and $2td$ by radial
+Cauchy--Schwarz and average with weight $2t\dd t$ for $0<t<1$.
+Approximation in $H^1$ gives the same inequality for the disk means.
+Consequently $\kappa_r/r^2\ge c_g(d/r)^2/(1+\log(2d/r))\to\infty$.
+If $g_p=0$, domain monotonicity supplies the boundary lower
+bound zero.
+
+Every sequence of nearly minimizing centers admits a subsequence in
+one of these regimes or in Theorem~\ref{p2-law}. They give the lower
+bound in Theorem~\ref{p2-global}. For the upper bound use fixed
+interior common nodes, or the points $p+(r+r^2)n(p)$ at a
+minimizing boundary point $p$. The tubular neighborhood gives depth
+$r+r^2$, so the disk is strictly interior and Theorem~\ref{p2-law}
+applies with $a=1$.
+
+Finally let $A=|\Om|$ and denote the minimum in Theorem~\ref{p2-global}
+by $M$. The least change of the product $|\Om|\lambda_k$, per
+unit of area removed by one shrinking disk, tends to $AM-\lambda$,
+since the drilled area is $A-\pi r^2$. In particular, at a
+smooth boundary point with $A|g_p|^2<3\lambda/\pi^2$ a nearly
+tangent round hole strictly lowers the product. For the ground
+state of a disk, rotational symmetry and the Rellich identity
+$\int_{\partial\Om}(x\cdot\nu)|\partial_\nu u|^2\dd s=2\lambda$
+(centered coordinates, outward $\nu$) give $A|g_p|^2=\lambda$.
+Thus for this parent the least product change per removed area
+tends to $(\pi^2/3-1)\lambda>0$, even allowing centers to vary.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorems~\ref{p2-law} and \ref{p2-global} are proved for
+the fixed smooth-parent problem. Unrestricted planar P\'olya is open.
+\par\textbf{Inputs.} the linked interior capacitary matrix and moving circle formula, and the \href{../all-domains/2026-12-15-drilling-and-lattice-counts.tex} {Part~5, distributed drilling comparison}.
+\par\textbf{Limit.} At any
+boundary point with nonzero cluster normal trace, centers tending
+to it at depth much greater than their radius have diverging
+cost per area. Translating a disk to an arbitrarily small boundary
+gap still pays the positive half-plane energy.
+\par\textbf{Computation.} All constants
+and comparisons are analytic.
+\par\textbf{Checks.} Checked the
+cluster ordering, simultaneous dependence on normal data, the
+tangent recovery sequence, Fourier energy, convexity and the
+intermediate-depth bound. The result has no uniform error claim
+for varying parents or ranks.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-11-19-mixed-hole-response.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\hypertarget{part-3}{}
+\section*{3\quad A signed mixed response to two shrinking round Dirichlet holes}
+{\small\textit{2026-11-19}}\par
+
+In the first spectral gap, the mixed first-Riesz-mean response to two
+small disks is determined by the reduced Green function at the ground
+state. Its logarithmic singularity and orthogonality to the ground state
+give both signs, even for two disjoint round holes in a fixed disk.
+The limit below takes one radius to zero before the other.
+
+\section{The mixed coefficient}
+Let $\Omega\subset\mathbb R^2$ be bounded, smooth and connected, let
+$H=-\Delta_\Omega^D$, and write $\lambda=\lambda_1<\lambda_2$ and
+$u>0$ for the real ground state normalized by $\|u\|_2=1$. Fix
+$\lambda<E<\lambda_2$ and distinct $p,q\in\Omega$. Remove the closed
+disks $P_\epsilon=\overline{B(p,\epsilon)}$,
+$Q_\delta=\overline{B(q,\delta)}$, taking both sufficiently small
+to lie disjointly in the interior. For a removed set $K$ put
+\[
+  R_K=\sum_{j\ge1}(E-\lambda_j(\Omega\setminus K))_+,\qquad
+  c_r=\frac{2\pi}{\log(1/r)}\quad(0<r<1).
+\]
+Any fixed choice of reference length in the logarithm gives the same
+leading coefficient. Let $P$ be orthogonal projection onto $u$ and
+$Q=I-P$. Denote the kernel of $(H|_{u^\perp}-\lambda)^{-1}Q$ by
+$G^\perp_\lambda(x,z)$, real and symmetric off the diagonal.
+
+\begin{partCtheorem}\label{p3-th:mixed}
+For the strict first-gap regime above,
+\begin{equation}
+ \lim_{\epsilon\downarrow0}\ \lim_{\delta\downarrow0}
+ \frac{R_{P_\epsilon\cup Q_\delta}-R_{P_\epsilon}-R_{Q_\delta}+R_\varnothing}
+      {c_\epsilon c_\delta}
+     =K(p,q):=2u(p)u(q)G^\perp_\lambda(q,p).                       \label{p3-eq:mixed}
+\end{equation}
+The opposite iterated limit has the same value. For each fixed $p$
+there are open sets of sites $q$ giving either sign, and
+$\int_\Omega K(p,q)\,dq=0$. Consequently neither sign of the mixed
+Riesz difference holds for all sufficiently small disjoint round
+holes. Formula~\eqref{p3-eq:mixed} makes no assertion about arbitrary
+joint choices of the two radii or coalescing sites.
+\end{partCtheorem}
+
+\section{Green columns and the charge of one disk}
+Write $R=(H+1)^{-1}$. For $z$ in a compact interior neighborhood of
+$p$, let $G_z$ be the Green column of $R$ at $z$. We record the
+estimates needed for a charge measure, which is not an $L^2$ source.
+Choose a smooth cutoff $\eta$, supported in a small disk about zero
+and equal to one near zero, with its translates supported in $\Omega$.
+Then
+\[
+ F_z(x)=\frac{1}{2\pi}\eta(x-z)\log\frac1{|x-z|},\qquad
+ g_z=(-\Delta+1)F_z-\delta_z,\qquad G_z=F_z-Rg_z .
+\]
+Here $g_z$ is an $L^2$ function: the delta cancels, the remaining
+singularity is logarithmic, and cutoff derivatives act away from $z$.
+Both $F_z$ and $g_z$ vary continuously in $L^2$ under translation.
+Dirichlet elliptic regularity on the smooth bounded domain maps $R$
+from $L^2$ to $H^2\cap H_0^1$, continuously into $C^{0,\beta}$ for
+$0<\beta<1$. These facts give the uniform expansion
+\begin{equation}
+             G_z(x)=\frac{1}{2\pi}\log\frac1{|x-z|}+O(1)            \label{p3-eq:log}
+\end{equation}
+near the interior diagonal, continuity of $z\mapsto G_z$ in $L^2$,
+and uniform continuity of the column as a function of $z$ on compact
+$x$-sets disjoint from the source neighborhood. The distributional
+identity and zero boundary data characterize this Green kernel;
+by self-adjointness $\ip{G_z}{f}=(Rf)(z)$ for real $f\in L^2$.
+
+Choose $\gamma>0$ with $\lambda+\gamma<\lambda_2$. Put
+$T_\mu=(H|_{u^\perp}-\mu)^{-1}Q$ for $\lambda\le\mu\le\lambda+\gamma$.
+The spectral gap bounds $\|T_\mu\|_{L^2\to L^2}$ uniformly. From
+$(H+1)T_\mu=Q+(\mu+1)T_\mu$ one gets a uniform $L^2$-to-$H^2$ bound,
+and the resolvent identity gives continuity in that operator norm.
+The corresponding reduced Green columns are
+\begin{equation}
+       G^\perp_\mu(\cdot,z)=QG_z+(\mu+1)T_\mu QG_z.                \label{p3-eq:green}
+\end{equation}
+This follows by multiplying the reduced resolvent identity by $H+1$
+on the spectral subspace $u^\perp$. In particular the columns are
+uniformly bounded and jointly continuous in $(\mu,z)$ as $L^2$ vectors,
+and in the uniform norm on compact $x$-sets separated from $z$.
+They have the same leading logarithm \eqref{p3-eq:log}, since the removed
+projection and the last term of \eqref{p3-eq:green} are bounded continuous
+functions uniformly for these sources. Each column belongs to $u^\perp$.
+
+\begin{partClemma}\label{p3-lem:single}
+Let $\lambda_\epsilon$ and $u_\epsilon>0$ be the ground eigenvalue and
+$L^2$-normalized ground state on $\Omega\setminus P_\epsilon$, with
+the eigenfunction extended by zero to the whole domain. Then
+\begin{align}
+ \lambda_\epsilon &= \lambda+c_\epsilon u(p)^2+o(c_\epsilon),       \label{p3-eq:eig}\\
+ u_\epsilon &= u-c_\epsilon u(p)G^\perp_\lambda(\cdot,p)
+                           +o(c_\epsilon).                         \label{p3-eq:eigfun}
+\end{align}
+The second formula holds in $L^2(\Omega)$ and locally uniformly off $p$.
+\end{partClemma}
+\begin{proof}
+For small radii the punctured domain stays connected: paths approaching
+the removed disk can be rerouted in a surrounding interior annulus. By
+domain monotonicity and a logarithmic cutoff of $u$ near $p$,
+$\lambda_\epsilon\to\lambda$. For example the radial cutoff that rises
+from zero at $\epsilon$ to one at $\sqrt\epsilon$ has squared Dirichlet
+energy $4\pi/\log(1/\epsilon)$ on the annulus and converges almost
+everywhere to one. Since $u$ and its gradient are bounded locally,
+its trial quotient tends to $\lambda$. The zero extensions $u_\epsilon$
+are bounded in $H_0^1(\Omega)$, and every $L^2$ subsequential limit
+is a nonnegative normalized minimizer of the ground quotient. By
+simplicity, $u_\epsilon\to u$ in $L^2$.
+
+On the circle let $n$ point outward from the punctured domain, into
+the disk. Put $d\rho_\epsilon=-\partial_n u_\epsilon\,d\sigma$ there.
+The inward strict positivity and the boundary point lemma give a
+positive finite measure. Integration by parts after zero extension gives
+\begin{equation}
+  (H-\lambda_\epsilon)u_\epsilon=-\rho_\epsilon,
+  \qquad
+  u_\epsilon=(1+\lambda_\epsilon)R u_\epsilon
+                      -\int G_z\,d\rho_\epsilon(z).                \label{p3-eq:charge}
+\end{equation}
+The first equality is weak with the outer Dirichlet condition. The
+second holds in $L^2$ by duality against $R f$ and the column bound.
+Inside the removed disk both sides of the second equality are
+continuous, so it can be evaluated at the center $p$ where
+$u_\epsilon(p)=0$. Every source point has $|p-z|=\epsilon$. With
+$m_\epsilon=\rho_\epsilon(\partial P_\epsilon)$, positivity and
+\eqref{p3-eq:log} imply
+\[
+ m_\epsilon(c_\epsilon^{-1}+O(1))
+   =(1+\lambda_\epsilon)(R u_\epsilon)(p)\longrightarrow u(p).
+\]
+The evaluation convergence follows from the $L^2$-to-$C^0$ bound for
+$R$, and $(1+\lambda)Ru=u$. Thus $m_\epsilon/c_\epsilon\to u(p)$
+and the normalized measures $\rho_\epsilon/c_\epsilon$ converge weakly
+to $u(p)\delta_p$. Testing \eqref{p3-eq:charge} against $u$ now yields
+\[
+ (\lambda_\epsilon-\lambda)\ip{u}{u_\epsilon}
+                         =\int u\,d\rho_\epsilon,
+\]
+which proves \eqref{p3-eq:eig}.
+
+On $u^\perp$ the weak equation in \eqref{p3-eq:charge} is invertible.
+For all sufficiently small $\epsilon$, application of
+\eqref{p3-eq:green} gives
+\[
+    Q u_\epsilon=-\int G^\perp_{\lambda_\epsilon}(\cdot,z)
+                                                   \,d\rho_\epsilon(z).
+\]
+Indeed one can first project the second equation of \eqref{p3-eq:charge}
+and then apply the bounded inverse of $I-(1+\lambda_\epsilon)R$ on
+$u^\perp$. Both the $L^2$ and local uniform convergence of the
+columns show that $Q u_\epsilon/c_\epsilon$ converges to
+$-u(p)G^\perp_\lambda(\cdot,p)$ in the claimed senses. In particular
+$\|Q u_\epsilon\|_2=O(c_\epsilon)$. The positive sign of the ground
+state and unit normalization give
+$\ip{u}{u_\epsilon}=\sqrt{1-\|Q u_\epsilon\|_2^2}=1+O(c_\epsilon^2)$.
+This fixes the component along the eigenfunction and proves
+\eqref{p3-eq:eigfun}.
+\end{proof}
+
+\section{Iterating the one-hole response}
+\begin{proof}[Proof of Theorem~\ref{p3-th:mixed}]
+Only the first eigenvalue can contribute to the Riesz mean, by ordinary
+domain monotonicity. For sufficiently small fixed $\epsilon$ one has
+$\lambda_\epsilon<E$. On the fixed smooth domain
+$\Omega\setminus P_\epsilon$ apply \eqref{p3-eq:eig} to the disk about
+$q$, with normalized ground state $u_\epsilon$. Then for all small enough
+$\delta$ the first level remains strictly below $E$. Subtracting the
+parallel computation with $P_\epsilon$ absent gives
+\[
+  \lim_{\delta\downarrow0}
+   \frac{R_{P_\epsilon\cup Q_\delta}-R_{P_\epsilon}-R_{Q_\delta}+R_\varnothing}
+        {c_\delta}
+       =u(q)^2-u_\epsilon(q)^2.
+\]
+Divide by $c_\epsilon$ and use \eqref{p3-eq:eigfun} at $q$ to obtain
+\eqref{p3-eq:mixed}. Symmetry of the reduced Green kernel gives the
+opposite iterated limit by interchanging the sites.
+
+For fixed $p$, the kernel $G^\perp_\lambda(q,p)$ tends to positive
+infinity as $q\to p$. Its inner product with $u$ is zero and $u>0$
+throughout the connected domain. It is thus negative somewhere away
+from $p$, and continuity gives open sets for both signs. The integral
+of $K(p,q)$ in $q$ is zero by the same orthogonality. For a pair with
+a strictly nonzero coefficient, the sign of the actual mixed difference
+agrees with it for all sufficiently small $\epsilon$ followed by all
+sufficiently small $\delta$, where the allowed $\delta$ may depend on
+$\epsilon$. This proves the statements about finite holes.
+\end{proof}
+
+The signed kernel nevertheless gives a nonnegative quadratic response.
+For real bounded $f$,
+\[
+ \iint_{\Omega^2}f(p)K(p,q)f(q)\,dp\,dq
+   =2\ip{Q(fu)}{T_\lambda Q(fu)}
+   =2\sum_{j\ge2}\frac{|\ip{u_j}{fu}|^2}{\lambda_j-\lambda}\ge0,
+\]
+where $u_j$ is any real ordinary orthonormal eigenbasis. The integral
+is justified, for example, by the Hilbert--Schmidt property of
+$T_\lambda$: an enclosing square and domain monotonicity give
+$\lambda_j\gtrsim j$ at large $j$. Identity \eqref{p3-eq:green} then
+identifies the displayed kernel locally and hence almost everywhere.
+The quadratic response vanishes exactly for $f$ constant almost
+everywhere, since $u>0$. These statements integrate the limiting
+coefficient; they do not interchange integration with the finite-radius
+mixed response near colliding sites.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Proved in the first spectral gap. The formula gives no sharp all-domain counting bound.
+\par\textbf{Scope.} Smooth bounded connected planar $\Omega$, ordinary Dirichlet boundary,
+positive normalized ground state, fixed distinct interior sites,
+$\lambda_1<E<\lambda_2$ and disjoint round holes. The order of limits
+is specified in \eqref{p3-eq:mixed} and may be reversed by symmetry.
+\par\textbf{Inputs.} particularly their Brownian overlap and signed spectral-shift obstructions; the \hyperlink{part-1}{Part~1, ordinary drilling note} for the related nodal regime. The ground-state charge calculation and Green-column bounds used here are proved in this manuscript.
+\par\textbf{Limit.} Either proposed universal sign of the mixed Riesz difference fails
+for arbitrarily small disjoint interior disks. Positivity of the
+quadratic response in one test function does not impose a pointwise sign.
+\par\textbf{Checks.} Flux orientation,
+capacity normalization, the off-ground $L^2$ resolvent bound,
+ground-state normalization, both sign regions and both iterated limits
+were checked analytically. No uniform joint-radius error is proved.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-11-20-small-radius-spectral-repair.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\hypertarget{part-4}{}
+\section*{4\quad All-energy spectral repair with round holes of vanishing total radius}
+{\small\textit{2026-11-20}}\par
+
+Write $N_X(E)$ for the inclusive ordinary Dirichlet count and
+$D_X(k)=|X|k^2/(4\pi)-N_X(k^2)$ for the deficit at frequency $k$.
+Strict P\'olya means $D_X(k)>0$ for every $k>0$. For a nonempty
+bounded open set put
+\[
+ A_*(X)=\sup_{j\ge1}\frac{4\pi j}{\lambda_j(X)}.
+\]
+The ordinary Weyl law gives $A_*(X)\ge |X|$. Set $A_*(\varnothing)=0$.
+
+\begin{partDtheorem}\label{p4-protected}
+Let $D$ be a bounded connected smooth planar domain, and let
+$U\Subset D$ be a smooth open set, possibly empty. There exist finite
+nonempty families of disjoint closed interior round holes outside
+$\overline U$, with arbitrarily small total radius, whose removal
+leaves a connected smooth strict P\'olya domain if and only if
+\[
+                             |D|>A_*(U).
+\]
+When this holds, along one such sequence all fixed ordered eigenvalues
+tend to those of $U$. For $U=\varnothing$ the first eigenvalue tends
+to infinity. In particular an arbitrary smooth host admits strict
+P\'olya subdomains converging to it in area and perimeter with
+unbounded ground energy.
+\end{partDtheorem}
+
+\begin{partDtheorem}\label{p4-shift}
+On the same smooth host there is an exact minimum $c$ for the
+following property. There are connected smooth strict P\'olya
+subdomains obtained by removing finitely many round disks of total
+radii tending to zero, with
+$\lambda_j(D_n)\to\lambda_j(D)+c$ for every fixed $j$. The minimum is
+\[
+             c_*(D)=\sup_{j\ge1}
+                \left(\frac{4\pi j}{|D|}-\lambda_j(D)\right)_+.
+\]
+It is finite and every $c\ge c_*(D)$ is realized.
+\end{partDtheorem}
+
+\section*{A common high-frequency estimate}
+Two fixed-domain inputs suffice. For any fixed bounded smooth planar
+$G$, the Filonov--Safarov estimate gives
+\[
+  \liminf_{k\to\infty}\frac{D_G(k)}{k}\ge\frac{|\partial G|}{8\pi}.
+\]
+The precise primary source is
+\href{https://nms.kcl.ac.uk/yuri.safarov/Publications/fil_saf.pdf}
+{Filonov and Safarov, Theorem 1.4, (1.2)--(1.3), and the bound
+following (2.3)}; the project
+\href{2026-11-17-signed-frequency-tests.tex}{fixed-domain argument}
+maps the strict-count convention to the inclusive one by evaluating
+at $k+k^{-2}$. For the unit disk, $D_{\D}(u)<u$ for $u>0$ by
+the two disk-deficit bounds in the
+\href{2026-10-14-circular-polya.tex}{circular-domain investigation}.
+For $G'$ obtained by removing disjoint closed interior disks of
+radii $r_i$, zero extension of the occupied modes of $G'$ and
+of the disk interiors into $G$ gives
+\begin{equation}\label{p4-transfer}
+ D_{G'}(k)\ge D_G(k)-\sum_i D_{\D}(r_i k).
+\end{equation}
+It follows that for some $K=K(D)<\infty$, uniformly over all
+finite hole lists with $\sum_i r_i<|\partial D|/(32\pi)$,
+\begin{equation}\label{p4-high}
+                D_{D'}(k)> |\partial D|k/(32\pi),\qquad k\ge K .
+\end{equation}
+Here one may use $D_D(k)\ge |\partial D|k/(16\pi)$.
+All subsequent constructions therefore need to control only the
+finitely many possible ranks $j\le N_D(K^2)$ at lower energies.
+This also proves finiteness of $c_*(D)$. No estimate uniform in the
+geometry of $D$ is assumed.
+
+\section*{Drilling around a retained region}
+If $D'$ in the first theorem exists then $N_U(E)\le N_{D'}(E)$, so
+$A_*(U)\le |D'|<|D|$. Conversely put one centered hole of radius
+$r=h\exp(-1/h)$ in every square of the side-$h$ grid with closure in
+$D\setminus\overline U$. The total radii are $O_D(r/h^2)\to0$.
+Each finite domain $D_h$ remains connected since a path meeting any
+of the finitely many disjoint interior disks can be detoured in its
+free exterior collar.
+
+On each drilled square a Sobolev function vanishing on the disk has
+\[
+ \int |v|^2\le C h^2\log(h/r)\int |\nabla v|^2.
+\]
+In polar coordinates about the center, integrate $\partial_s v$
+from the hole radius to $s$ on each ray. Cauchy--Schwarz with
+weights $s$ and $1/s$ bounds the square by the logarithm times
+the radial energy. The integral of $s\,ds$ to the square edge
+is at most $h^2/4$. Approximation gives the asserted inequality
+on the Dirichlet form space.
+
+Thus every bounded-energy family in $H^1_0(D_h)$ extended by
+zero into $D$ has, after taking a subsequence, a strong $L^2$
+limit and weak $H^1_0(D)$ limit vanishing on each compact subset of
+$D\setminus\overline U$. The smooth trace characterization places
+the limit in $H^1_0(U)$ after zero extension. In this argument the
+complement of the protected open region has an open side at every
+interior boundary point; no zero-area Dirichlet slit is ignored.
+Since the form spaces on $D_h$ contain $H^1_0(U)$, min--max and
+compactness give $\lambda_j(D_h)\to\lambda_j(U)$ for every fixed
+$j$. For empty $U$ a bounded ground energy would give a normalized
+limit supported on the empty set.
+
+For $|D|>A_*(U)$ the limiting inequalities at all the finitely
+many ranks below $K^2$ are strict, and $|D_h|\to|D|$.
+Together with \eqref{p4-high} this proves Theorem~\ref{p4-protected}.
+Besides area convergence the perimeter change equals $2\pi\sum r_i$,
+so the characteristic functions converge strictly in $BV$.
+
+\section*{A prescribed finite spectral translation}
+We include the critical grid limit used in Theorem~\ref{p4-shift}.
+Fix $v>0$. In every side-$h$ square with closure in $D$ put a
+centered disk of radius
+\[
+ r_h=R_h\exp\!\left(-\frac{2\pi}{v h^2}\right),\qquad R_h=h/4.
+\]
+Let $w_h$ be zero on each disk, logarithmically linear in the radius
+between $r_h$ and $R_h$, and one elsewhere. The Dirichlet energy
+in one annulus is $vh^2$. Consequently
+$|\nabla w_h|^2 dx\rightharpoonup v\,dx$ in $D$ against compactly
+supported continuous functions by Riemann summation. Also $w_h\to1$
+in $L^2(D)$ and $\nabla w_h\rightharpoonup0$ in $L^2(D)$: on each
+annulus the integral of $(1-w_h)^2$ is
+$O(R_h^2/\log^2(R_h/r_h))$ by radial integration, and the total
+energy stays bounded. For $\phi\in C_c^\infty(D)$ the test
+$w_h\phi$ is in the drilled form space and its energy tends to
+$\int_D(|\nabla\phi|^2+v|\phi|^2)$. The cross term tends to zero
+by integration against $\nabla(w_h^2)\rightharpoonup0$.
+Finite-dimensional approximation gives all the upper
+eigenvalue limits.
+
+For the reverse bound consider any subsequence of normalized
+drilled eigenfunctions $u_h$ with bounded convergent eigenvalue
+$\lambda_h\to\lambda$. Pass to strong $L^2$, weak $H^1_0(D)$
+convergence to $u$. In the weak equation tested against $w_h\phi$,
+the sole term needing identification is
+\[
+ \int \nabla w_h\cdot\nabla(u_h\phi)
+   =v h^2\sum_S\operatorname{avg}_{\partial B_{R_h}(x_S)}(u_h\phi).
+\]
+Here and below one may work with real eigenfunctions and tests.
+The identity is Green's formula in each concentric annulus, since
+the inner trace of $u_h$ vanishes, and $x_S$ is the square center.
+On each square the difference between the circle average and the
+square average is at most $C\|\nabla(u_h\phi)\|_{L^2(S)}$ by
+rescaling the trace inequality and Poincar\'e on a unit square.
+The total error multiplied by $vh^2$ is $O(h)$ by Cauchy--Schwarz.
+For small $h$ all cells meeting the test support are included.
+Thus the displayed term tends to $v\int u\phi$. The other terms
+pass directly to the limit: $w_h\nabla\phi\to\nabla\phi$ and
+$u_h\nabla\phi\to u\nabla\phi$ strongly in $L^2$, while
+$\nabla u_h,\nabla w_h$ converge weakly. We obtain
+$(-\Delta+v)u=\lambda u$. Orthogonality survives on every finite
+ordered span, so min--max gives the lower bound including
+multiplicities. We have proved simultaneous convergence at all
+fixed slots to $\lambda_j(D)+v$.
+
+For $v>c_*(D)$ all resulting fixed-rank limiting P\'olya inequalities
+are strict. The low-rank convergence and \eqref{p4-high} again give
+strict P\'olya at every energy for sufficiently fine meshes.
+For $c=c_*(D)$ choose $v_n\downarrow c$ with $v_n>c$ and choose
+the mesh of the $n$th configuration small enough to have the
+strict all-rank bound, total radii less than $1/n$, and spectral
+translation error less than $1/n$ through slot $n$. Conversely
+any claimed realization with total radii tending to zero has
+area tending to $|D|$. Passing to its inequalities at each rank
+forces $c\ge 4\pi j/|D|-\lambda_j(D)$. Domain monotonicity also
+requires $c\ge0$. This proves Theorem~\ref{p4-shift}.
+
+\section*{Exact area if detached disks are allowed}
+For every nonempty bounded open planar $X$, the smallest area of a
+bounded open P\'olya superset equals $A_*(X)$ and is attained.
+One may use $X$ together with a countable disjoint family of
+detached open disks. The lower bound is immediate by monotonicity.
+If $A_*(X)=|X|$, use $X$ itself. Otherwise put $b=A_*(X)-|X|>0$
+and $g(E)=(4\pi N_X(E)/E-|X|)_+$. Then $g\le b$ and $g(E)\to0$
+by the Dirichlet Weyl law. Choose increasing $T_i\to\infty$ so that
+$g(E)\le 2^{-i}b$ for $E\ge T_i$. For each $i\ge1$ take finitely
+many equal disks of total area $2^{-i}b$ with first eigenvalue
+strictly above $T_i$. All disks fit in a bounded rectangle disjoint
+from $X$: allocate thin rectangular strips of areas $4\cdot2^{-i}b$,
+with common width and summable heights. Sufficiently many sufficiently
+small equal disks of the prescribed total area fit on a square grid
+strictly inside each strip. Keep their closures disjoint.
+
+Below $T_1$ the disks contribute no eigenvalues. If
+$T_i\le E<T_{i+1}$ the cohorts numbered above $i$ still contribute
+none, and every earlier disk obeys the ordinary disk P\'olya inequality.
+The unoccupied tail contributes area $2^{-i}b$, at least $g(E)$.
+Adding the counts proves the asserted bound at every threshold.
+The count uses the ordinary direct sum for the disjoint open
+components. The extra material in this last construction may be
+disconnected; the protected-core theorem gives the separate connected
+conclusion with a strict reserve.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Proved using the stated fixed-domain estimates.
+\par\textbf{Scope.} Smooth
+bounded connected host, smooth compactly contained protected open
+set for Theorem~\ref{p4-protected}, ordinary inclusive counts. Only
+the detached-disk result permits arbitrary bounded open input.
+\par\textbf{Inputs.} the \href{2026-10-14-circular-polya.tex}{disk deficit bounds}, \href{2026-11-17-signed-frequency-tests.tex}{fixed-core estimate}, \href{2026-12-15-capacity-and-charge-localization.tex}{Part~2, cell capacity}, and the two primary estimates identified above. The critical corrector and passage to individual eigenvalues are proved here.
+\par\textbf{Limit.} Small
+total radius controls the cost at high frequencies on a fixed
+smooth host, while logarithmic capacity can change all fixed-rank
+limits. Area and perimeter convergence need not give Dirichlet
+spectral convergence.
+\par\textbf{Checks.} Verified radial
+Poincar\'e, the flux and circle-average errors, finite-rank
+compactness, the uniform high-energy transfer, and disk-tail
+accounting at all endpoints. There is no uniform onset across hosts.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 5: 2026-11-20-state-loss-on-finite-nodal-grids.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,d}
+\hypertarget{part-5}{}
+\section*{5\quad A surviving square eigenfunction and the loss of states on a finite nodal grid}
+{\small\textit{2026-11-20}}\par
+
+Let $Q_m=(0,m)^2$, $m\ge2$ an integer, with interior sites
+$z\in\{1,\dots,m-1\}^2$. Retain all but $h$ of these sites in a
+set $J$. Write
+\[
+ D=Q_m\setminus\bigcup_{z\in J}\overline B_\rho(z+v_z),
+ \qquad L=\log(1/\rho),\qquad \sigma=\max_{z\in J}|v_z|,
+\]
+using $\sigma=0$ for the empty family. All outer and obstacle
+conditions are Dirichlet and $N_D(E)$ counts through $E$ inclusively.
+The logarithm uses the lattice spacing as length unit.
+
+\begin{partEtheorem}\label{p5-main}
+For every compact interval $I\subset(0,\infty)$ there are $L_I,C_I$
+and an absolute $\sigma_0>0$ such that for $L\ge L_I$,
+$\sigma\le\sigma_0$, $m\ge2$, every omission and displacement
+pattern and every $E\in I$, one has, with
+$M=m^2E/(4\pi)-m^2/(2L)$,
+\[
+ -C_I(m^2L^{-4/3}+m+m^2\sigma)
+ \ \le\ N_D(E)-M\
+ \le\ C_I(m^2L^{-4/3}+m+m^2\sigma)+h .
+\]
+In particular if $L\to\infty$, $L=o(m)$, $\sigma=o(1/L)$ and
+$h=o(m^2/L)$, the count is $m^2E/(4\pi)-(1/2+o(1))m^2/L$
+uniformly on $I$. The exact-area budget $|D|E/(4\pi)$ exceeds
+this count by $(1/2+o(1))m^2/L$, since the removed area is
+at most $\pi m^2\rho^2$.
+\end{partEtheorem}
+
+The \href{2026-09-11-note-30-dilute-hole-ids-obstruction.tex}
+{periodic dilute-hole calculation} gives the coefficient $1/2$
+for one disk in the continuously averaged spectrum at fixed energy.
+Here a single scalar constraint gives the needed lower bound on
+state loss and charges each omitted site at most one state. The
+finite-volume error includes the absent boundary row, energies
+at tangencies of free dispersion circles, and a closed threshold.
+
+\section{One-cell comparisons}
+Work first with a centered disk in the unit cell, allowing an
+arbitrary twist $\theta\in[-\pi,\pi)^2$. In the quasiperiodic
+representation the orthonormal free waves are $e^{ip\cdot x}$,
+$p\in\theta+2\pi\Z^2$, with energy $y_p=|p|^2$.
+The hard count is bounded above by the count with the single
+condition $\int\varphi_\rho u=0$, where
+$\varphi_\rho=\rho^{-2}\varphi(\cdot/\rho)$ and $\varphi$ is a
+fixed radial smooth nonnegative probability density compactly
+supported in the open unit disk. Either restriction is dominated
+in count by the free cell, uniformly bounded on $I$.
+Use $\widehat\varphi(t)=\int e^{-it\cdot x}\varphi(x)\dd x$.
+
+Write $\eta=L^{-2/3}$. In a fixed bounded momentum disk containing
+all energy shells used below call $p$ bad if
+\begin{equation}\label{p5-bad}
+     \big||p+2\pi\ell|^2-|p|^2\big|\le\eta
+                       \quad\text{for some }\ell\in\Z^2\setminus\{0\}.
+\end{equation}
+Only a bounded number of vectors can contribute, depending on $I$.
+The exceptional sets are straight strips, independent of $E$.
+
+\paragraph{A loss detected by one smooth average.}
+Suppose $p$ is good and $0<E-y_p<t_-$, where
+\[
+      t_-=\frac{2\pi}{L}-C_I L^{-4/3}>0
+\]
+with constant chosen below. For $L$ sufficiently large this shell
+is thinner than $\eta/2$. There is just one free pole within
+$\eta/2$ of $E$ on this fiber and $E$ belongs to the free resolvent
+set. For $H_0$ the free fiber Laplacian,
+\begin{align*}
+ \langle\varphi_\rho,(H_0-E)^{-1}\varphi_\rho\rangle
+ &=\sum_{p'\in\theta+2\pi\Z^2}
+                \frac{|\widehat\varphi(\rho p')|^2}{|p'|^2-E}\\
+ &\le -\frac{1-O_I(\rho)}{E-y_p}+
+                     \frac{L}{2\pi}+O_I(1+\eta^{-1}).
+\end{align*}
+For the positive terms in a fixed momentum disk use the gap and
+the uniform number of points. Beyond a fixed large radius replace
+$(|p'|^2-E)^{-1}$ by $|p'|^{-2}$ with bounded total error.
+Through $1/\rho$, use $|\widehat\varphi|\le1$ and compare each
+$|p'|^{-2}$ with its integral average over the centered reciprocal
+square of area $4\pi^2$. The summable error is $O(|p'|^{-3})$
+per square and radial integration gives $L/(2\pi)+O_I(1)$.
+Past $1/\rho$ the rapid decrease of $\widehat\varphi$ gives
+$O(1)$ by dyadic annuli. All estimates are uniform in $\theta$.
+The displayed scalar is strictly negative throughout the indicated
+shell if $C_I$ is sufficiently large, since the error in the inverse
+of $L/(2\pi)+O_I(\eta^{-1})$ is $O_I(1/(\eta L^2))$.
+
+Indeed $w=(H_0-E)^{-1}\varphi_\rho$ is a strictly negative
+direction of the shifted form, orthogonal for that form to
+the charge kernel. Adjoining it to any nonpositive subspace
+of the kernel increases the dimension by one. Thus at least one
+state is lost from the inclusive count of the free fiber. Different
+good candidates in this shell never occur at the same twist.
+
+\paragraph{A conforming upper bound on eigenvalue shifts.}
+For the opposite counting inequality use the hard disk. With
+$R=L^{-1}$ let $\chi$ be zero on the disk, one outside $B_R$,
+and affine in $\log |x|$ between. On the span of all free waves
+below any fixed bound slightly above $I$, values and first
+derivatives are uniformly bounded by $C_I\|u\|_2$, as is the
+dimension. In cell coordinates centered at the site,
+\begin{align}
+ \|\chi u\|^2&=\|u\|^2+O_I(L^{-2})\|u\|^2,\notag\\
+ q(\chi u)&=q(u)+\frac{2\pi}{L}|u(0)|^2
+                  +O_I((1+\log L)L^{-2})\|u\|^2.       \label{p5-ritz}
+\end{align}
+In fact $\int|\nabla\chi|^2=2\pi/(L-\log L)$ and
+$\int|\nabla\chi|\le 2\pi R/(L-\log L)$. The gradient cross term
+costs $O_I(R/L)$, the main free gradient and mass changes cost
+$O_I(R^2)$, and $|u(x)|^2-|u(0)|^2$ costs $O_I(R/L)$ after
+integration against $|\nabla\chi|^2$. These bounds include
+superpositions and complex phases.
+
+Consequently every ordered free level $y\le\max I$ increases by
+at most $C_I/L$ under the hard condition, by min--max on its free
+initial span and the lower mass bound. At a good level $y_p$ that
+bound improves to
+\[
+             \lambda_{\mathrm{hard},j}\le y_p+t_+,\qquad
+             t_+=2\pi/L+C_I L^{-4/3},
+\]
+where $j$ is the free index of $p$. In the span through $y_p$,
+the other levels are at most $y_p-\eta$. In its orthonormal free
+basis the leading perturbation in \eqref{p5-ritz} is
+$(2\pi/L)\mathbf1\mathbf1^*$, with every diagonal entry $2\pi/L$.
+Conjugation by the inverse square root of the mass matrix adds an
+$O_I((1+\log L)L^{-2})$ error including the form error above.
+The lower block remains below $y_p-\eta/2$. Its off-diagonal
+coupling to $p$ has norm $O_I(1/L)$, so completing a square
+bounds the upper eigenvalue by $y_p+2\pi/L+
+O_I(1/(\eta L^2)+(1+\log L)L^{-2})$. This proves the estimate,
+with the empty lower block allowed. Thus every missing index
+of the free count comes either from the shell of thickness $t_+$
+or from a bad momentum in the shell of thickness $C_I/L$.
+The latter description uses ordered eigenvalues with multiplicity
+and applies at ties.
+
+\section{Finite meshes and the outer boundary}
+In an unfolded mesh $(\pi/n)\Z^2$, for $n\ge1$ the lattice count
+of the shell $E-t<|p|^2\le E$ equals
+\[
+             (n/\pi)^2\pi t+O_I(n)
+\]
+uniformly for $0\le t\le C_I/L$. Either choice of endpoint is
+allowed. Its intersection with the union of bad strips has count
+$O_I(n^2 t\sqrt\eta+n)$. Indeed on each radius in the shell,
+bounded above and away from zero, condition \eqref{p5-bad} confines
+the cosine of the angle to an interval of length $O_I(\eta)$.
+The inverse image has length $O_I(\sqrt\eta)$ including at a
+tangency, so polar integration gives the area bound. To compare
+area with the mesh count, attach centered mesh squares. Their
+error lies within $O(1/n)$ of a bounded number of circles and
+straight segments of bounded lengths in the relevant disk.
+This costs $O_I(n)$ in lattice units for all the regions, also
+for the full free disk with area $\pi E$.
+
+Put $n=m-1$ and cut on the four sides of
+$C_n=(1/2,m-1/2)^2$. It has exactly $n^2$ sites with full
+unit cells. Reflection across its sides gives a torus of periods
+$2n$ in both coordinates, with unit translations and twist mesh
+$\theta\in(\pi/n)\Z^2\bmod 2\pi\Z^2$. The Neumann central
+count is the even-even count under the two coordinate reflections,
+and Dirichlet is odd-odd. In both cases reflection and restriction
+identify the forms up to the common factor four in squared norm
+and energy. This works for hard disks and, by radial symmetry,
+for one charge row per site.
+
+Unit translations decompose the torus into its individual
+one-cell twist fibers by finite Fourier transformation. Each
+coordinate reflection reverses the corresponding twist.
+In every orbit of four distinct twists, projection onto either
+specified parity gives exactly one fiber's count: a vector on
+one fiber extends uniquely by the two prescribed signs over the
+orbit. The $O(n)$ exceptional twists having a coordinate $0$ or
+$\pi$ cost in total $O_I(n)$ since the free count per twist is
+bounded. Thus either central count for the full pattern is
+one quarter of the sum of its fiber counts, up to $O_I(n)$.
+In this sum each free wave is represented just once on the
+unfolded mesh. The one-charge test therefore gives the upper
+central count
+\[
+            \frac{n^2 E}{4\pi}-\frac{n^2}{2L}
+                            +O_I(n^2 L^{-4/3}+n),
+\]
+and the conforming test gives the same expression as a lower
+bound on the hard central count. The factor $1/2$ comes from
+the shell area $\pi(2\pi/L)$ divided by $4\pi^2$. The bad
+shell area is $O_I(L^{-1}\sqrt\eta)=O_I(L^{-4/3})$.
+
+For the upper bound on $Q_m$, impose Neumann seams on $C_n$
+and split its outer collar into four rectangles of width at most
+$1/2$ and length at most $m$. Their combined free Neumann count
+is $O_I(m)$ by separation. Relax the actual hard conditions in
+$C_n$ to the charge rows for the present sites. Imposing the
+$h$ missing rows on this relaxed space has codimension at most $h$,
+so deleting them from the full system increases its count by at
+most $h$. This finite-codimension assertion concerns the scalar
+rows, not the hard obstacles themselves. For a lower bound impose
+Dirichlet conditions on the central box with all its disks
+present and extend by zero to $Q_m$. The change from $n^2$
+to $m^2$ in the two main terms costs $O_I(m)$.
+
+For displaced disks use a smooth map
+$T(x)=x+\sum_{z\in J}v_z\,\xi(x-z)$, where the fixed smooth
+cutoff is one on $B_{1/8}$ and zero outside $B_{1/3}$.
+For small $\sigma_0$ this is a bi-Lipschitz diffeomorphism
+equal to the identity near $\partial Q_m$. Indeed
+$\|DT-I\|\le C\sigma<1/2$ and the fixed point theorem inverts
+$T$ globally. It maps each whole retained disk to its translate.
+Pullback changes each Rayleigh quotient by a factor between
+$1-C\sigma$ and $1+C\sigma$ by the Jacobian and derivative
+bounds. Apply the centered result at the two comparison
+energies in a slightly enlarged compact interval. This costs
+$O_I(m^2\sigma)$ in either bound and proves Theorem~\ref{p5-main}.
+
+\paragraph{Additional missing material.}
+For any open $U\subset Q_m$ whose complement contains the
+prescribed displaced disks, put $b=m^2-|U|$. Its count is
+bounded by the upper estimate for $D$. In particular it obeys
+$4\pi N_U(E)\le |U|E$ whenever
+\[
+ h+\frac{bE}{4\pi}+C_I(m^2 L^{-4/3}+m+m^2\sigma)
+                  \le\frac{m^2}{2L}.
+\]
+No periodicity or regularity of $U$ is necessary. For sequences
+with $L\to\infty$, $L=o(m)$ and $\sigma=o(1/L)$, it suffices
+that $\limsup (L/m^2)(h+b\max I/(4\pi))<1/2$ for a strict
+bound throughout $I$ for all large $m$.
+
+\section{The eigenfunction at the crossings}
+For exact centers the unit vector
+$\psi=(2/m)\sin(\pi x)\sin(\pi y)$ solves the free equation at
+$E_*=2\pi^2$. On each $B_{2\rho}(z)$ it satisfies
+$|\psi|\le C\rho^2/m$ and $|\nabla\psi|\le C\rho/m$.
+Multiply by a smooth cutoff zero on each retained disk and one
+off the concentric doubled disks, with first two derivatives
+bounded by $C/\rho$ and $C/\rho^2$. A fixed scaled radial
+profile flat at its inner endpoint gives a Dirichlet operator
+trial. On each transition annulus the residual
+$(H_D-E_*)(\chi\psi)$ has absolute value at most $C/m$ and is
+zero elsewhere in $D$. Thus
+\[
+      \|\chi\psi\|_2^2\ge1-C\rho^6,\qquad
+      \|(H_D-E_*)\chi\psi\|_2\le C\rho.
+\]
+By the spectral theorem some true eigenvalue $\widetilde E$ lies
+within $C'\rho$ of $E_*$. No simplicity or labeling of a
+perturbed branch is required.
+
+For $m=2^j$ the free energy $E_*$ is simple: writing the positive
+mode indices as $a,b$ gives $a^2+b^2=2m^2$. For even $m$,
+reduction modulo four makes both indices even. Repeated division
+ends at $a=b=1$ on the unit square of lattice indices. Now take
+$\rho\asymp m^{-1/2}$ and $h=o(m^2/\log m)$. Since
+$m^2\rho=o(m^2/\log m)$ and the free count is
+$m^2 E_*/(4\pi)+O(m)$, the theorem yields
+\[
+ N_{Q_m}(E_*)-N_D(\widetilde E)
+                  =(1+o(1))\,m^2/\log m .
+\]
+The same difference holds comparing the two inclusive counts
+at $\widetilde E$. Although one mode survives near its original
+energy, its inclusive rank has decreased by this amount.
+Under dilation back to the unit square the radius is
+$\rho/m\asymp m^{-3/2}$, the reference energy is $2\pi^2m^2$
+and the total area removed is $O(m^{-1})$. The formula concerns
+this joint scaling. A finite set of holes sent to zero at each
+fixed rank, as in the
+\href{../all-domains/2026-12-15-incomplete-geometric-data.tex}
+{Part~3, fixed-rank nodal comparison}, imposes different quantifiers.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorem~\ref{p5-main}, the nonperiodic upper criterion
+and the nodal quasimode bounds are proved. The unrestricted planar
+Dirichlet conjecture remains open.
+\par\textbf{Scope.} Inclusive
+counts with multiplicity, bounded positive energy interval in lattice
+units, arbitrary missing sites and small independent displacements.
+The matching leading correction needs the scale relations stated in
+Theorem~\ref{p5-main}. The explicit quasimode uses exact centers.
+\par\textbf{Inputs.} linked Note 30 on the fixed-energy periodic mean, the linked fixed-rank square example, and the \href{2026-12-15-capacity-and-charge-localization.tex}{Part~2, local capacity bound}. The finite-box comparisons and error estimates are derived here.
+\par\textbf{Limit.} Persistence
+of the eigenfunction's energy can accompany a loss of order
+$m^2/\log m$ in its rank. A single nodal trial gives no control on
+the other occupied directions.
+\par\textbf{Computation.} The estimates
+are analytic. No radius threshold in numerical units is asserted.
+\par\textbf{Checks.} Checked the inverse
+form sign, conforming mass and energy matrices, strip tangencies,
+two reflection parities, missing-row codimension, the actual area
+and nodal residual. There is no energy-uniform limit as $E\to\infty$.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 6: 2026-11-20-arbitrary-occupancy-on-nodal-grids.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\tr}{\operatorname{tr}}
+\hypertarget{part-6}{}
+\section*{6\quad State loss at arbitrary positive occupancy of a square grid}
+{\small\textit{2026-11-20}}\par
+
+Near a free energy circle a small Dirichlet disk imposes an effective
+negative direction in the free resolvent. Keeping an arbitrary fraction
+of a lattice of disks mixes those directions with positive poles. We
+choose the thickness of the negative shell after seeing the occupied
+sites. The angular overlap of two shifted shells is small unless the
+shift is comparable to their thickness. Parseval bounds the total
+Fourier mass of the pattern over disjoint annuli of such shifts.
+
+\begin{partFtheorem}\label{p6-main}
+Fix a compact interval $I\subset(0,\infty)$ and $0<p\le1$.
+There exist $c=c(p,I)>0$ and $L_0=L_0(p,I)$ with the following property.
+Let $m\ge2$ be an integer, $Q_m=(0,m)^2$ and
+$J\subset\{1,\ldots,m-1\}^2$ have at least $p(m-1)^2$ elements.
+Put $\rho=e^{-L}$ with $L\ge L_0$. For every open
+\[
+ U\subset Q_m\setminus\bigcup_{z\in J}\overline B_\rho(z)
+ \quad\text{and every }E\in I,\qquad
+ N_U(E)\le \frac{m^2 E}{4\pi}-c\,\frac{m^2}{L}.
+ \tag{1}\label{p6-count}
+\]
+The count includes equality and multiplicity. In particular P\'olya's
+inequality at $E$ holds if
+\[
+                 \frac{E}{4\pi}(m^2-|U|)\le c\,\frac{m^2}{L}.
+ \tag{2}\label{p6-area}
+\]
+For the square with just the specified disks removed, the count lies
+below its own area budget by at least $c m^2/(2L)$ for all sufficiently
+large $L=L(p,I)$ and every $m$.
+\end{partFtheorem}
+
+The selected disks can be arbitrarily clustered. Condition
+\eqref{p6-area} prices all other missing material against the same count
+deficit. There is no boundary regularity, connectivity, or
+finite-perimeter hypothesis on $U$. The lattice spacing is one.
+
+\section{A twisted torus majorant}
+We first work on a torus of integer side $n$ with a pattern of
+sites of density $d\ge p_* >0$ in $\Z_n^2=(\Z/n\Z)^2$.
+We will use $p_*=p/4$. Let $P$ be the diagonal projection onto those
+sites in $\ell^2(\Z_n^2)$. Impose phases $e^{i\beta_j}$ on the
+two period-$n$ translations. For each fixed $E$ choose $\beta$ outside
+the free spectrum at $E$, with free count at most $n^2 E/(4\pi)$.
+Indeed the Haar average of the free count is this number, by
+integrating the unfolded disk, and equality of a free level with $E$
+occurs on a null set. All estimates below are uniform in the chosen
+twist. Write
+\[
+ \Theta=\bigl(\beta/n+(2\pi/n)\Z^2\bigr)\bmod 2\pi\Z^2,\qquad
+ \Lambda=((2\pi/n)\Z^2)\bmod 2\pi\Z^2.
+\]
+The $n^2$ vectors $n^{-1} e^{i\theta\cdot z}$, $\theta\in\Theta$,
+form an orthonormal basis on any specified set of representatives
+$z\in\{0,\ldots,n-1\}^2$ of the site torus.
+
+Choose a fixed radial nonnegative smooth probability density $\varphi$
+compactly supported in the open unit disk, and let
+$\varphi_\rho=\rho^{-2}\varphi(\cdot/\rho)$. Let $J_0$ take the
+averages against its site translates, using the quasiperiodic extension
+at the seam. For the free Laplacian $H_\beta$ the site matrix
+$G=J_0(H_\beta-E)^{-1}J_0^*$ has the preceding Fourier basis and symbol
+\[
+ g(\theta)=\sum_{k\in\theta+2\pi\Z^2}
+       \frac{|\widehat{\varphi}(\rho k)|^2}{|k|^2-E},
+ \qquad \widehat\varphi(\xi)=\int_{\R^2}e^{-i\xi x}\varphi(x)\,dx .
+ \tag{3}\label{p6-symbol}
+\]
+This follows by averaging the $L^2$-normalized free waves
+$n^{-1}e^{ik\cdot x}$. A strictly negative subspace of dimension $r$
+for $G$ inside $\operatorname{ran}P$ gives $r$ lost states. Its
+image under $(H_\beta-E)^{-1}J_0^*$ is strictly negative and form
+orthogonal for $H_\beta-E$ to $\ker(PJ_0)$. Adjoin it to the
+nonpositive spectral subspace of the restricted form on that
+kernel. This proves the assertion for the inclusive count, also for
+every smaller trial form domain. In particular the zero extensions
+of Dirichlet functions on a square with the indicated disks excluded
+belong to the trial kernel on every twist, by compactly supported
+approximation.
+
+Fix a large momentum radius depending only on $I$, containing all
+unit neighborhoods of the circles $|k|^2=E$. Beyond this radius
+the sum in \eqref{p6-symbol} is at most $L/(2\pi)+O_I(1)$: through
+$1/\rho$ compare $|k|^{-2}$ with its integral average on a
+reciprocal $2\pi$-square (summable error $O(|k|^{-3})$); the
+denominator correction is $O_I(|k|^{-4})$ and the tail past $1/\rho$
+is bounded by rapid decay. The number of remaining poles per
+$\theta$ is bounded in terms of $I$. This is the scalar estimate
+from the \hyperlink{part-5}
+{Part~5, full finite-grid calculation}.
+
+\section{Choosing a thickness}
+For each $E\in I$ there is an arc of $|k|^2=E$ with length bounded
+below, at positive distance in energy from all the other poles
+$|k+2\pi j|^2$, $j\ne0$. Both bounds can be uniform over $I$.
+At a given $E$ only finitely many Bragg lines
+$2 k\cdot(2\pi j)+|2\pi j|^2=0$ meet a fixed bounded momentum disk.
+Choose a small closed nontrivial angular interval missing them,
+short enough for the arc and its thin neighborhood to project
+injectively to the reciprocal torus. Its properties persist for
+nearby $E$; take a finite cover of $I$.
+
+For a small thickness $\delta$, let $V=V_\delta\subset\Theta$
+consist of the labels of momenta in this angular interval with
+$\delta\le E-|k|^2\le 2\delta$. Write $\Pi_V$ for the corresponding
+orthogonal projection and $v=|V|$. Mesh-square comparison gives
+$c_I n^2\delta\le v\le C_I n^2\delta$ if $n\delta$ is large.
+Indeed the sector has area comparable to $\delta$ and its boundary
+has uniformly bounded length and consists of four circular or
+straight pieces, giving an $O_I(n)$ count error.
+All constants below may be enlarged or decreased in terms of $I$.
+On $V$, $g\le-a_0/\delta$ for an $a_0>0$ whenever $\delta L\le\kappa$
+for sufficiently small $\kappa$ and large $L$: the chosen term
+has numerator tending uniformly to one and denominator between
+$-2\delta$ and $-\delta$; the other positive terms total
+at most $C_I(1+L)$.
+
+For $0<t<1<T$ define $B$ and $S$ to consist of all labels with
+some positive pole distance $|k|^2-E$ in $(0,t\delta)$ and
+$(0,T\delta]$, respectively. They are sets of labels, counted once.
+The same mesh comparison for complete annuli gives
+$|B|\le C_I(t n^2\delta+n)$. If $\xi\perp\operatorname{ran}\Pi_B$,
+the bounds on individual poles give
+\begin{align}
+ \langle G\xi,\xi\rangle
+ &\le -\frac{a_0}{\delta}\|\Pi_V\xi\|^2
+ + C_I\left(L+\frac{1}{T\delta}\right)\|\xi\|^2
+ +\frac{C_I}{t\delta}\|\Pi_S\xi\|^2 .
+ \label{p6-signed}
+\end{align}
+On the chosen negative arc use its direct signed bound. Other labels
+outside $S$ have all positive distances greater than $T\delta$;
+on $S\setminus B$ they are at least $t\delta$.
+
+Let $\widehat P(\ell)=n^{-2}\sum_z P(z)e^{-i\ell\cdot z}$,
+$\ell\in\Lambda$. Parseval gives $\sum_\ell|\widehat P(\ell)|^2=d$.
+In particular the compression of $P$ to $\operatorname{ran}\Pi_V$
+has trace $dv$, and
+\[
+ \|\Pi_S P\Pi_V\|_{\rm HS}^2
+   =\sum_{\ell\in\Lambda}|\widehat P(\ell)|^2\,|(V+\ell)\cap S|.
+ \tag{4}\label{p6-exact}
+\]
+Use distance to $0$ on the reciprocal torus for $|\ell|_{\T}$.
+For a fixed $T$, a constant $a_I>0$ and any $M>T+1$, the following
+estimate holds for sufficiently small $\delta$ and sufficiently
+large $n\delta$ (depending on $M,T,I$):
+\[
+ \frac{\|\Pi_S P\Pi_V\|_{\rm HS}^2}{v}
+ \le C_I\left[
+ \sqrt{\frac{T+1}{M}}+
+ \sum_{a_I\delta<|\ell|_{\T}<M\delta}|\widehat P(\ell)|^2\right].
+ \tag{5}\label{p6-overlap}
+\]
+To see this, unfold an intersecting pair to $k,k+h$, where
+$h\in\ell+2\pi\Z^2$ has bounded length since both momenta lie
+near $|k|=\sqrt E$. There are $O_I(1)$ such lifts per shift.
+If $|h|\le a_I\delta$ the change in squared energy is less than
+$\delta$, so this lift contributes nothing. For $|h|\ge M\delta$
+attach a mesh square to each allowed $k$. On the enlarged region
+$|k|^2$ is within $O_I(\delta)$ of $E$, and
+$2k\cdot h+|h|^2$ belongs to an interval of length
+$C_I(T+1)\delta$; thickening costs only $O_I(1/n)$ in squared
+energy. At each radius the angle with $h$ is therefore confined
+by a cosine interval of length $C_I(T+1)\delta/|h|$. Its angular
+measure is at most $C_I\sqrt{(T+1)/M}$, including tangencies.
+Polar integration and the disjoint mesh squares give an intersection
+count at most $C_I n^2\delta\sqrt{(T+1)/M}$ per such lift.
+When $|\ell|_{\T}\le a_I\delta$, all the other lifts have length
+at least $\pi>M\delta$. When $|\ell|_{\T}\ge M\delta$, all lifts
+have length at least $M\delta$. In the remaining annulus just use
+$|(V+\ell)\cap S|\le v$. Equation \eqref{p6-exact} proves
+\eqref{p6-overlap}.
+
+\section{Compression and replication}
+Choose $T$ large and then $\kappa>0$ small enough that, in
+\eqref{p6-signed}, $C_I(\kappa+T^{-1})<a_0p_*^2/16$; also impose the
+earlier restriction on $\kappa$. Choose $t$ small and take $n\delta$
+large enough that $|B|<p_*v/16$. Choose $\zeta>0$ so that
+$C_I\zeta/t<a_0p_*^2/16$. Now choose $M$ and then an integer
+$K$ so large that the first term on the right of \eqref{p6-overlap}
+and $C_I/K$ are each less than $p_*\zeta/32$.
+Consider the $K$ thicknesses
+\[
+ \delta_j=\frac{\kappa}{L}\left(\frac{a_I}{2M}\right)^j,
+ \qquad 0\le j<K,
+\]
+taking $a_I<1$. The annuli in \eqref{p6-overlap} are disjoint.
+At one thickness their Fourier mass is at most $d/K\le1/K$.
+For this $V,B,S$, $\|\Pi_S P\Pi_V\|_{\rm HS}^2
+ \le p_* \zeta v/16$. All choices are uniform for $L$ sufficiently
+large and $n/L$ sufficiently large, as $K$ and all scale ratios
+are fixed in terms of $p_*,I$.
+
+The contraction $\Pi_VP\Pi_V$ on $\operatorname{ran}\Pi_V$ has
+trace at least $p_*v$, so its eigenspace for $[p_*/2,1]$ has
+dimension at least $p_*v/2$. Inside this space impose the
+conditions $\Pi_B P f=0$ and orthogonality to the right singular
+vectors of $\Pi_S P\Pi_V$ with squared singular values $>\zeta$.
+Each costs at most $p_*v/16$ dimensions. On the remaining space
+$\|\Pi_V P f\|\ge(p_*/2)\|f\|$, $\|P f\|\le\|f\|$ and
+$\|\Pi_S P f\|^2\le\zeta\|f\|^2$. Thus $P$ is injective there,
+and \eqref{p6-signed} is strictly negative at every nonzero
+$\xi=P f$. We have lost at least $p_*v/4\ge c(p_*,I)n^2/L$
+states by \eqref{p6-symbol} and the lower bound on $\delta_{K-1}L$.
+
+To return to $U$, take an integer $s$ and put $s^2$ disjoint
+open translates of $U$ into the square of side $n=sm$, with
+translations $m(i,j)$, $0\le i,j<s$. Repeat the chosen site pattern.
+Its density is $|J|/m^2\ge p(m-1)^2/m^2\ge p/4$; the omitted
+seam sites need no charge. The direct sum of the $s^2$ copies
+of the original spectral space through $E$ extends by zero into
+the charge kernel with the chosen twist. Norms and Dirichlet forms
+add, including for a rough $U$ by $H^1_0$ approximation. For any
+fixed admissible $L,m$, choose $s$ so large that $n/L$ exceeds
+the preceding bound. Divide the count inequality by $s^2$. This
+proves \eqref{p6-count} without a condition on $m/L$. For the pure
+disk domain $m^2-|U|\le \pi m^2 e^{-2L}$. This proves the two
+area assertions of Theorem~\ref{p6-main}.
+
+\section{Recovering the full coefficient at density tending to one}
+There is a sharper upper estimate when the missing-site fraction
+$q=1-|J|/m^2$ tends to zero. For any such sequence with $L\to\infty$,
+arbitrary additional missing material and any $E\in I$ varying with
+the sequence,
+\[
+ \limsup\frac{L}{m^2}
+ \left(N_U(E)-\frac{m^2E}{4\pi}\right)\le-\frac12.
+ \tag{6}\label{p6-nearfull}
+\]
+Here one may work at a single thickness. Fix $\epsilon\in(0,1/2)$.
+Take all folded momenta with
+$0<E-|k|^2<(1-\epsilon)2\pi/L$, omitting those within a fixed
+small Bragg tolerance $\eta$ in squared energy:
+$\big||k+2\pi j|^2-|k|^2\big|\le\eta$ for some $j\ne0$.
+For large $L$ folding is injective on the retained set. On each
+radius the deleted angular measure is $O_I(\sqrt\eta)$ by the
+cosine estimate for the finite list of Bragg lines. Mesh comparison
+costs $O_I(n)$ since all boundaries lie on finitely many line
+segments and circles of bounded lengths. Hence the resulting space
+$V$ has dimension
+\[
+ v\ge \frac{n^2}{L}\left(\frac{1-\epsilon}{2}
+                -C_I\sqrt\eta\right)-C_I n .
+\]
+On $V$, \eqref{p6-symbol} is bounded above by $-c\epsilon L$
+for sufficiently large $L$ depending on $I,\eta,\epsilon$,
+by the tail $L/(2\pi)+O_I(1)$, the gap $\eta/2$ at the other
+poles, and the chosen numerator $1-o_I(1)$. Off $V$ it is bounded
+above by $C_I L/t$ after deleting the positive-pole exception $B$
+of width $t/L$, with $|B|\le C_I(t n^2/L+n)$, $0<t<1$.
+
+Since $\tr(\Pi_V(1-P)\Pi_V)=qv$, discard at most $(q/a)v$
+dimensions to have the compression of $1-P$ bounded by $a$ on
+the retained spectral subspace, for any $0<a<1/4$. For its vectors
+$f$, $\|\Pi_V P f\|\ge(1-a)\|f\|$ and
+$\|(1-\Pi_V)P f\|\le\|(1-P)f\|\le\sqrt a\|f\|$.
+Impose $\Pi_B P f=0$ at cost at most $|B|$. Choosing
+$C_I a/t<c\epsilon(1-a)^2$ makes $G$ negative on the image
+under $P$. Replication as above makes the normalized $O_I(n)$
+errors arbitrarily small for fixed $m,L$. For fixed
+$\epsilon,\eta,t,a$ let $q\to0$, $L\to\infty$; the resulting
+loss coefficient is at least $(1-\epsilon)/2-C_I\sqrt\eta-C_I t$.
+Sending $\eta,t,\epsilon$ to zero proves \eqref{p6-nearfull}.
+The matching lower estimate for a full or nearly full disk pattern
+in the scale regime $L=o(m)$ follows from the conforming argument in
+the \hyperlink{part-5}{Part~5, companion
+paper} by comparison with the fully occupied pattern.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Question.} Obtain a count deficit of order
+$m^2/\log(1/\rho)$ for any fixed positive fraction of occupied
+square-lattice sites. The exact-area payoff is \eqref{p6-area}.
+\par\textbf{Status.} Theorem~\ref{p6-main} and \eqref{p6-nearfull} are proved.
+The unrestricted Dirichlet conjecture remains open.
+\par\textbf{Inputs.} The project strategy and failure register, the linked finite-grid calculation, and its periodic \href{2026-09-11-note-30-dilute-hole-ids-obstruction.tex} {dilute-hole predecessor}. The signed compression, shell overlap and replication estimates are given here.
+\par\textbf{Limit.} Charging
+one whole state per missing site costs order $m^2$ at fixed density.
+At one shell thickness the pattern can carry Fourier mass at matching
+shifts. Selecting among disjoint thickness ranges controls this cost.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 7: 2026-11-19-lattice-connectivity.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\hypertarget{part-7}{}
+\section*{7\quad A counting bound for planar domains avoiding a lattice}
+{\small\textit{2026-11-19}}\par
+
+For a nonempty bounded open set $U\subset\R^2$, let $N_U(E)$ count the
+Friedrichs Dirichlet eigenvalues at most $E$, with multiplicity. Let
+$h(U)$ count the bounded connected components of $\R^2\setminus U$.
+Define the constant
+\[
+ C_0=\frac{1+8/\pi}{\pi^2}+\frac8\pi<3.
+\]
+
+\begin{partGtheorem}\label{p7-thm:count}
+If $U$ avoids $\delta\Z^2$ for some $\delta>0$ and $h=h(U)<\infty$,
+then for every $E>0$,
+\begin{equation}\label{p7-eq:count}
+ (1-C_0\delta^2E)N_U(E)\leq \frac{\e}{4\pi}h\delta^2 E.
+\end{equation}
+In particular, $N_U(E)\leq |U|E/(4\pi)$ whenever
+\[
+ C_0\delta^2E+\e h\delta^2/|U|\leq 1
+ \qquad\text{and}\qquad C_0\delta^2E<1.
+\]
+The same statements hold for any rigid motion of the lattice.
+\end{partGtheorem}
+
+\begin{proof}
+Partition the plane into squares $Q_p$ of side $\delta$ centered at
+$p\in\delta\Z^2$, disregarding their edges in integrals. Call $p$ good
+if its complementary component contains a point at distance at least
+$\delta/2$ from $p$. Otherwise that component is bounded and contains no
+other lattice point. Thus there are at most $h$ centers that are not good.
+Write $B$ for the union of their squares, so $|B|\le h\delta^2$.
+
+Extend $u\in C_c^\infty(U)$ by zero. For a good $p$, every circle
+of radius $r<\delta/2$ centered at $p$ meets the same complementary
+component, by connectedness of its image under the distance function.
+Cutting the angle at one such point makes the restriction of $u$ an
+$H^1_0(0,2\pi)$ function. Its angular energy bounds one quarter of
+its squared norm. On $D_p=B(p,\delta/2)$, integration against $r\,dr$
+and $|\partial_\theta u|\le r|\nabla u|$ give
+\[
+ \int_{D_p}|u|^2\le \delta^2\int_{D_p}|\nabla u|^2.
+\]
+Let $u_Q$ denote the mean over $Q=Q_p$. On $D_p$ we have
+$|u_Q|^2\le 2|u-u_Q|^2+2|u|^2$. Using $|Q|/|D_p|=4/\pi$ and the
+Neumann Poincar\'e inequality on $Q$ gives
+\begin{align*}
+ \int_Q|u|^2
+ &\le (1+8/\pi)\int_Q|u-u_Q|^2+(8/\pi)\int_{D_p}|u|^2\\
+ &\le C_0\delta^2\int_Q|\nabla u|^2.
+\end{align*}
+Summing over all good squares and using density proves
+\begin{equation}\label{p7-eq:mass}
+ \int_{\R^2\setminus B}|u|^2\le C_0\delta^2\int_U|\nabla u|^2
+ \qquad(u\in H^1_0(U)).
+\end{equation}
+
+Consider first a smooth $V\Subset U$ and an orthonormal basis $u_j$ of
+Dirichlet eigenfunctions on $V$. By the parabolic maximum principle
+the Dirichlet heat kernel is dominated by the free heat kernel.
+Indeed, for smooth nonnegative initial data supported in $V$, the free
+solution dominates the Dirichlet solution on the parabolic boundary.
+Approximating a point mass and using interior continuity gives the
+kernel comparison. The spectral expansion on the diagonal then gives
+\[
+ \sum_{\lambda_j(V)\le F}|u_j(x)|^2
+ \le \e^{tF}p_V(t,x,x)\le \frac{\e^{tF}}{4\pi t}
+ \qquad(x\in V,\ F,t>0).
+\]
+For each eigenfunction in the sum, \eqref{p7-eq:mass} gives mass at least
+$1-C_0\delta^2F$ on $B$. Integrating the last display on $V\cap B$
+and putting $t=1/F$ proves
+\[
+ (1-C_0\delta^2F)N_V(F)\le \e h\delta^2F/(4\pi).
+\]
+Here $B$ and $h$ still refer to $U$. If $C_0\delta^2E\ge1$,
+\eqref{p7-eq:count} is immediate. Otherwise choose $F>E$ with
+$C_0\delta^2F<1$. Smooth inner exhaustion and min--max give
+$N_V(F)\ge N_U(E)$ for some $V\Subset U$
+(approximate the first $N_U(E)$ eigenfunctions in $H^1_0(U)$ by
+smooth functions supported in a common compact subset of $U$).
+Let $F\downarrow E$ to obtain the closed count in \eqref{p7-eq:count}.
+The remaining assertions follow by rearrangement and Euclidean invariance.
+\end{proof}
+
+There is a Fourier version of the estimate that improves the leading
+coefficient for $\delta^2E\to0$. Set $\eta=C_0\delta^2E<1$ and
+$J(\eta)=(1-\sqrt\eta)^3(3+\sqrt\eta)/6$. Then
+\begin{equation}\label{p7-eq:fourier}
+ N_U(E)\le \frac{h\delta^2 E}{4\pi J(\eta)}.
+\end{equation}
+To see this, let $n=N_U(E)>0$ and let $u_1,\ldots,u_n$ be an
+orthonormal low eigenbasis extended by zero. By \eqref{p7-eq:mass},
+$0<|B|<\infty$. For the free Fourier projection $P_s$ onto
+$|\xi|^2\le s$, Plancherel gives the Hilbert--Schmidt norm
+$\|P_s\mathbf1_B\|_{\mathrm{HS}}^2=|B|s/(4\pi)$, using the unitary
+Fourier convention $(2\pi)^{-1}\int e^{-ix\cdot\xi}u(x)\,dx$.
+Bessel's inequality, \eqref{p7-eq:mass}, and the triangle inequality in
+the orthogonal sum of $n$ copies of $L^2$ yield
+\[
+ \Big(\sum_{j=1}^n\|P_s u_j\|^2\Big)^{1/2}
+ \le \sqrt{|B|s/(4\pi)}+\sqrt{n\eta}.
+\]
+The layer-cake formula for the Fourier energy gives
+$nE\ge\int_0^\infty\sum_j\|(I-P_s)u_j\|^2\,ds$.
+Inserting the positive part of the resulting lower bound and setting
+$v=|B|s/(4\pi n)$ gives
+\[
+ nE\ge \frac{4\pi n^2}{|B|}
+ \int_0^{(1-\sqrt\eta)^2}\big[1-(\sqrt v+\sqrt\eta)^2\big]\,dv
+ =\frac{4\pi n^2}{|B|}J(\eta),
+\]
+which implies \eqref{p7-eq:fourier}.
+
+\section*{Subdomains of a perforated domain}
+
+\begin{partGlemma}\label{p7-lem:holes}
+Let $G$ be a nonempty bounded open set, $P\subset G$ finite and
+$G_a=G\setminus\bigcup_{p\in P}\overline{B(p,a)}$. For each fixed $k$,
+$\lambda_k(G_a)\to\lambda_k(G)$ as $a\downarrow0$.
+\end{partGlemma}
+\begin{proof}
+For $a$ sufficiently small the closed disks $\overline{B(p,\sqrt a)}$
+are disjoint and interior to $G$, with $2a<\sqrt a$. Choose a cutoff
+equal to zero for $|x-p|\le2a$, equal to one for $|x-p|\ge\sqrt a$,
+and affine in $\log|x-p|$ in between. Its Dirichlet energy is
+$2\pi/\log(\sqrt a/(2a))$. The product $\chi_a$ of the finitely many
+cutoffs tends to one in measure and $\|\nabla\chi_a\|_2\to0$.
+For fixed $f\in C_c^\infty(G)$, $\chi_a f\in H^1_0(G_a)$ and
+$\chi_a f\to f$ in $H^1$, by the product rule and boundedness of
+$f,\nabla f$. Apply this to a basis of a smooth $k$-dimensional trial
+space for $G$. Both Gram matrices converge, so the maximum Rayleigh
+quotient converges too. Min--max and domain monotonicity give the claim.
+\end{proof}
+
+\begin{partGcorollary}\label{p7-cor:conditional}
+Suppose a bounded open planar set violates Dirichlet P\'olya at rank
+$k$. For every integer $H\ge0$ and every real $M\ge1$, there exist a
+disk $\Omega$ with finitely many pairwise disjoint closed interior disks
+removed and an $E>0$ such that
+\[
+ \lambda_k(\Omega)<E<4\pi k/|\Omega|,\qquad
+ N_U(ME)=0
+\]
+for every nonempty connected open $U\subseteq\Omega$ with $h(U)\le H$.
+\end{partGcorollary}
+\begin{proof}
+By the circular reduction \cite{p7-circular}, take a disk with finitely
+many circular holes $G$ violating at the same rank, and fix
+$\lambda_k(G)<E<4\pi k/|G|$. Choose $\delta>0$ with
+\[
+       \big(C_0+\e H/(4\pi)\big)\delta^2 ME<1.
+\]
+The set $P=G\cap\delta\Z^2$ is finite. Apply Lemma~\ref{p7-lem:holes},
+choosing $a>0$ small enough that $\lambda_k(G_a)<E$ and the added
+closed disks are disjoint and interior to $G$. Put $\Omega=G_a$.
+Its area is at most $|G|$. Every such $U$ avoids the lattice, so
+Theorem~\ref{p7-thm:count} bounds the nonnegative integer $N_U(ME)$
+strictly below one. The proof also allows the total radius of the
+\emph{added} holes to be arbitrarily small.
+\end{proof}
+
+Cutting such an $\Omega$ into any number of components with at most
+$H$ holes each loses all its states below $E$: the Dirichlet form on
+their disjoint union is their orthogonal sum, and the component forms
+are uniformly bounded below by $ME$. For $M=1$, compactness of the
+Dirichlet resolvent on the bounded union also excludes an eigenvalue
+at $E$, since an eigenfunction would restrict nontrivially to a
+component at that eigenvalue. The corollary concerns representatives
+obtained by adding holes. Filling those holes or selecting a
+minimum-hole representative changes this comparison.
+
+There are unconditional examples with asymptotically full Weyl count.
+In the unit disk $D$, choose $E_n\to\infty$ off its spectrum and put
+$k_n=N_D(E_n)>0$. Given $H_n\ge0$ and $M_n\ge1$, choose $\delta_n$
+as in the proof with $(H_n,M_n,E_n)$. For fixed $n$, perforate the
+disk at $D\cap\delta_n\Z^2$, taking the common radius so small that
+$\lambda_{k_n}(\Omega_n)<E_n$ and the total radius of the added disks
+is below $1/n$. Inclusion gives $N_{\Omega_n}(E_n)=k_n$, while
+$|\Omega_n|\to|D|$. The disk Weyl law gives
+$4\pi N_{\Omega_n}(E_n)/(|\Omega_n|E_n)\to1$. The vanishing conclusion
+of Corollary~\ref{p7-cor:conditional} holds at $M_nE_n$ for every
+admissible subdomain of $\Omega_n$.
+
+\begin{thebibliography}{1}
+\bibitem{p7-circular} \emph{Finite reduction, hole filling, and a
+perimeter-penalized minimizer}, internal project note, 14 October 2026,
+Theorem ``Circular reduction and strict transfer''.
+\href{2026-10-14-circular-counterexample-reduction.tex}{Source}.
+\end{thebibliography}
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Question.} Equations \eqref{p7-eq:count} and
+\eqref{p7-eq:fourier} bound the closed count on a domain avoiding a lattice
+by the number of its bounded complementary components.
+\par\textbf{Status.} The estimates and the Weyl-scale examples are proved.
+Corollary~\ref{p7-cor:conditional} is conditional on a strict violation.
+Unrestricted Dirichlet P\'olya remains open.
+\par\textbf{Scope.} The domain is
+bounded and open with finite $h$ and misses every point of a square
+lattice. All Laplacians are Friedrichs Dirichlet. No boundary regularity
+or connectivity is required in Theorem~\ref{p7-thm:count}.
+\par\textbf{Inputs.} Project strategy, failure register, simply connected proof audit, and the circular reduction in \cite{p7-circular}. The estimates use one-dimensional and square Poincar\'e inequalities, the free heat kernel, and Plancherel. The examples use the disk Weyl law.
+\par\textbf{Limit.} Allowing cuts
+to depend on the entire domain and its spectrum cannot preserve a single
+low state in these examples when the resulting components have bounded
+connectivity. Selection or filling before cutting is outside the claim.\par\endgroup
+
+\par\clearpage\endgroup
+\end{document}

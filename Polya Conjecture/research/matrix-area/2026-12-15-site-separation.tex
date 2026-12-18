@@ -1,0 +1,866 @@
+% Created: 2026-12-15
+% Edited: 2026-12-15
+% Merged from: 2026-11-19-separated-momentum-sites.tex, 2026-11-27-separated-clusters-with-overlapping-disks.tex, 2026-11-27-uniform-stability-near-coordinate-subspaces.tex, 2026-11-27-shared-dither-dimension.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,calc,microtype}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\real}[1]{#1}
+\providecommand{\mathscr}{\mathcal}
+\providecommand{\bm}{\boldsymbol}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\_}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{plain}
+\newtheorem{partAtheorem}{Theorem}
+\newtheorem{partAlemma}[partAtheorem]{Lemma}
+\newtheorem{partAproposition}[partAtheorem]{Proposition}
+\theoremstyle{plain}
+\newtheorem{partBtheorem}{Theorem}
+\newtheorem{partBlemma}[partBtheorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{partCtheorem}{Theorem}
+\newtheorem{partClemma}[partCtheorem]{Lemma}
+\newtheorem{partCcorollary}[partCtheorem]{Corollary}
+\theoremstyle{plain}
+\newtheorem{partDtheorem}{Theorem}
+\begin{document}
+\section*{Site separation and stability}
+These estimates retain the original separation and template hypotheses. See the December cyclic-site draft for the stronger proposed separation factor and its per-site obstruction.
+
+\textbf{Reading guide.} Each part uses its own notation and numbering. Checks refer to the original investigation. See the \href{../overview/research-map.tex}{research map} for subsequent results.
+\begin{enumerate}
+\item \hyperlink{part-1}{Sharp integrated momentum counting for separated sites}
+\item \hyperlink{part-2}{Sharp matrix area for separated clusters with overlapping disks}
+\item \hyperlink{part-3}{A rank-independent neighborhood of coordinate subspaces}
+\item \hyperlink{part-4}{The dimension required by two shifted square grids}
+\end{enumerate}
+
+% ==== Part 1: 2026-11-19-separated-momentum-sites.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\tr}{\operatorname{tr}}
+\hypertarget{part-1}{}
+\section*{1\quad Sharp integrated momentum counting for separated sites}
+{\small\textit{2026-11-19}}\par
+
+For distinct sites $a_1,\ldots,a_s\in\mathbb C$ and positive
+semidefinite $n\times n$ matrices $M_j$ with $\sum_j M_j=I_n$, put
+\[
+ Q(p)=\sum_j |p-a_j|^2 M_j,\qquad
+ V(E)=\int_{\mathbb C} n_-(Q(p)-EI_n)\,dA(p).
+\]
+The unrestricted bound $V(E)\le\pi nE$ would imply planar Dirichlet
+P\'olya by the \href{../circular-holes/2026-11-17-signed-frequency-tests.tex}{finite
+momentum transfer theorem}.  That report proves the bound for sites
+separated by at least $(1+\sqrt2)\sqrt E$.
+
+\begin{partAtheorem}\label{p1-th:sep}
+For every $E>0$, each of the following hypotheses implies
+$V(E)\le\pi nE$.
+\begin{enumerate}
+\item All intersite distances are at least $\sqrt{2+\sqrt5}\,\sqrt E$.
+\item All intersite distances are at least $2\sqrt E$, and at every site
+there are at most four other sites at distance strictly less than
+$(1+\sqrt{5/2})\sqrt E$.
+\item All intersite distances are at least $2\sqrt E$, and every
+nonzero eigenvalue of every $M_j$ is at least $31/32$.
+\end{enumerate}
+In particular the second assertion includes all configurations on at
+most five sites at the stated minimum separation, and every finite
+subset of a square lattice of spacing $2\sqrt E$.
+\end{partAtheorem}
+
+\section{The inverse form in a single disk}
+Scale to $E=1$.  The isometry $v\mapsto (M_j^{1/2}v)_j$ realizes the
+pencil on an $n$-plane $F$ in an ambient space of dimension $d=ns$,
+with diagonal site projections $P_j$.  Set $U=F^\perp$ and
+$W_j=P_U P_j|_U$, so $\sum_jW_j=I_U$.  With
+$D(p)=\sum_j(|p-a_j|^2-1)P_j$, the lost index
+\[
+ J(p)=n_-(D(p))-n_-(D(p)|_F)=n_-(P_U D(p)^{-1}|_U)
+\]
+holds almost everywhere. Indeed $D(p)$ and its compression are
+invertible off polynomial zero sets of area zero, by their scalar
+leading terms. Their form-orthogonal splitting uses
+$D(p)^{-1}U$ as the complement of $F$.  The integrated ambient count is
+$\pi d$. Both separation hypotheses make the open unit disks about
+the sites disjoint. It suffices to prove
+\begin{equation}
+ \int_{B(a_i,1)} J(p)\,dA(p)\ \ge\ \pi\tr W_i \qquad(1\le i\le s).
+ \label{p1-eq:host}
+\end{equation}
+
+Write $p=a_i+\sqrt{1-t}\,e^{i\theta}$ with $0<t<1$.
+Normalized disk area is $dt\,d\theta/(2\pi)$.
+For $j\ne i$ put $a_j-a_i=d_j e^{i\phi_j}$ and
+$c_j=\cos(\theta-\phi_j)$. The denominator at site $j$ is
+\begin{equation}
+ D_j(t)=d_j^2-t-2d_j\sqrt{1-t}\,c_j
+       \ \ge\ (1-t)(d_j^2-2d_j c_j)+t .                     \label{p1-eq:denominator}
+\end{equation}
+In fact $\sqrt{1-t}-(1-t)\le t/2$, so subtracting the first term
+on the right leaves at least $t(d_j^2-1-d_j)\ge t$. Put
+$h_j=(d_j^2-2d_j c_j)^{-1}$, $H=\sum_{j\ne i}h_j W_j$, and
+$W=W_i$. Angles at which a denominator of $h_j$ vanishes form a
+finite set and can be dropped. Since $J$ is the positive index of
+$W-\sum_{j\ne i}(t/D_j(t))W_j$, \eqref{p1-eq:denominator} gives
+\[
+ J\ge n_+(W-\tau H),\qquad \tau=t/(1-t).
+\]
+On $\operatorname{ran}W$ conjugate by $W^{-1/2}$ and integrate in $t$.
+Each eigenvalue $b\ge0$ of the resulting second matrix contributes
+the interval $0<t<(1+b)^{-1}$ up to endpoints. Consequently
+\begin{equation}
+ \int_0^1J\,dt\ge\tr_{\operatorname{ran}W}
+ \bigl(I+W^{-1/2}(P_{\operatorname{ran}W}H|_{\operatorname{ran}W})W^{-1/2}\bigr)^{-1}.
+ \label{p1-eq:radial}
+\end{equation}
+For $d_j>2$, the angular mean of $h_j$ is
+$1/(d_j\sqrt{d_j^2-4})$, by integration of $(A-B\cos\theta)^{-1}$
+with $A>|B|$, for instance using $v=\tan(\theta/2)$. Under the first
+hypothesis of Theorem~\ref{p1-th:sep} the mean of $H$ is at most $I-W$.
+For positive definite $B$, the identity
+\[
+ \langle v,B^{-1}v\rangle=\sup_y
+ (2\operatorname{Re}\langle v,y\rangle-\langle y,By\rangle)
+\]
+shows that taking the inverse after averaging gives a lower bound for
+the average inverse. Thus the angular mean of the right side of
+\eqref{p1-eq:radial} is at least $\tr W$. This proves the first assertion.
+
+\section{A bound for angular poles}
+Write $\langle\cdot\rangle_\theta$ for normalized angular mean.
+\begin{partAlemma}\label{p1-lem:angular}
+Let nonnegative weights $b_l$ have sum $b$, and suppose their distinct
+angles $\phi_l$ number at most $m$. For $A>0$ and $k\ge0$,
+\[
+ \left\langle\left(A+k\sum_l\frac{b_l}{4(1-\cos(\theta-\phi_l))}
+ \right)^{-1}\right\rangle_\theta
+ \ \ge\ \frac1A\left(1-\sqrt{\frac{mkb}{mkb+8A}}\right).
+\]
+\end{partAlemma}
+\begin{proof}
+Zero total weight or $k=0$ is immediate. Combine equal angles and drop
+zero weights. With $q_l=b_l/b$, put
+$C(\theta)=\sum_lq_l\cot((\theta-\phi_l)/2)$. It is strictly decreasing
+from $+\infty$ to $-\infty$ on each gap between poles, and the sum
+in the lemma is $-(b/4)C'$. Under uniform $\theta$, $C$ has the
+standard Cauchy distribution. Indeed the rational function
+\[
+ L(z)=\sum_lq_l\frac{e^{i\phi_l}+z}{e^{i\phi_l}-z},\qquad
+ B(z)=\frac{L(z)-1}{L(z)+1}
+\]
+has $B(0)=0$, $|B|<1$ in the disk and $|B|=1$ on its boundary.
+The removable limits at the poles of $L$ equal one. Every positive
+power of $B$ has boundary mean zero by analyticity, so $B$ maps
+uniform boundary measure to uniform boundary measure. On the boundary
+$L=iC$, yielding the stated law by the Cayley transform.
+
+For real $y$ put $v_l=1/|C'(\theta_l)|$ at the preimages of $y$.
+The law just proved and change of variables give
+$\sum_l v_l=2/(1+y^2)$. The integrand of the mean in $y$ coordinates,
+apart from the constant $1/(2\pi)$, is
+\[
+ \sum_l\frac{v_l^2}{Av_l+kb/4}
+ \ \ge\ \frac{(\sum_l v_l)^2}{A\sum_l v_l+mkb/4},
+\]
+by Cauchy--Schwarz. For $v=2/(1+y^2)$ and $c=mkb/4$ the last
+expression is $v/A-(c/A)v/(Av+c)$. Integrating and dividing by
+$2\pi$ gives $A^{-1}(1-\sqrt{c/(2A+c)})$, as asserted.
+\end{proof}
+
+\section{Four neighbors near each site}
+To retain the last term in \eqref{p1-eq:denominator}, define $f_\tau(x)=\tau x/(1+\tau x)$.
+Then $t/D_j(t)\le f_\tau(h_j)$. The unit eigenspace of $W$ splits
+off and contributes its full dimension to $J$.  On its orthogonal
+complement write
+\[
+ R=I-W>0,\quad B_j=R^{-1/2}W_j R^{-1/2},\quad
+ T=\sum_{j\ne i}h_j B_j,\quad S=I-R^{-1/2}WR^{-1/2}.
+\]
+Here the $W_j$ preserve the complement since each annihilates the
+unit eigenspace. As $\sum B_j=I$, one has
+$\sum f_\tau(h_j)B_j\le f_\tau(T)$: apply the inverse variational
+identity above to the compression of the block matrix with entries
+$(1+\tau h_j)I$ by the isometry $v\mapsto(B_j^{1/2}v)_j$.
+It follows that the remaining positive index is at least
+$n_+((I+\tau T)^{-1}-S)$.
+
+Let $P$ be the spectral subspace of $W$ for $1/2\le w<1$ and let
+$P^\perp$ here denote its complement in the current space. Set
+$A=(I+\tau T)^{-1}$. Since $S|_P\le0$, the $P$ block of $A-S$ is
+positive. Its Schur complement on $P^\perp$ dominates
+\[
+ A_{P^\perp P^\perp}-A_{P^\perp P}A_{PP}^{-1}A_{P P^\perp}-S_{P^\perp}
+ =(I+\tau T_{P^\perp P^\perp})^{-1}-S_{P^\perp}.
+\]
+The equality follows by block inversion of $A$. Zero-dimensional
+blocks can be omitted. On $P^\perp$, $S>0$. For positive definite
+$A_0,S_0$, the positive index of $A_0^{-1}-S_0$ equals that of
+$S_0^{-1}-A_0$, by congruence and equality of the spectra of
+$A_0^{1/2}S_0A_0^{1/2}$ and $S_0^{1/2}A_0S_0^{1/2}$. We can therefore
+count all dimensions of $P$ plus the positive index of
+\[
+ (S_{P^\perp}^{-1}-I)-\tau T_{P^\perp P^\perp}.
+\]
+The first matrix is diagonal in a $W$ eigenbasis, with entries
+$w/(1-2w)$. Restrict to $0<w<1/2$ and integrate on the radial
+variable as for \eqref{p1-eq:radial}. The diagonal inequality
+$\langle e,B^{-1}e\rangle\ge1/\langle e,Be\rangle$ on unit vectors
+gives, for each such eigenvector $e$, an additive lower bound
+\[
+ \left\langle\left(1+\frac{1-2w}{w(1-w)}
+           \sum_{j\ne i}h_j\langle e,W_j e\rangle\right)^{-1}
+ \right\rangle_\theta                                                     \tag{4}
+\]
+for the integrated loss divided by $\pi$. The inverse was taken
+after a common subspace index bound. Thus (4) does not count separate
+negative vector tests as separate negative eigenvalues.
+
+Call $j$ near if $d_j<1+\sqrt{5/2}$. A far site's $h_j$ is at most
+$2/3$, since $d_j(d_j-2)\ge3/2$. For a near site,
+$h_j\le[4(1-\cos(\theta-\phi_j))]^{-1}$ by $d_j\ge2$.
+Normalize the $\langle e,W_j e\rangle$ by their sum $1-w$, and let
+$u\in[0,1]$ be the mass of the far sites in this normalization. Set
+$v=1-2w$, $\beta=v/w$, $A=1+2\beta u/3$, $y=wA=w+2vu/3$.
+Lemma~\ref{p1-lem:angular} with at most four near sites bounds (4) below by
+\[
+ \frac1A\left(1-\sqrt{\frac{4\beta(1-u)}{4\beta(1-u)+8A}}\right).
+\]
+This is at least $w$: since $0<y<1$, squaring is equivalent to
+$v(1-u)(2-y)\le2(1-y)^2$, and direct expansion gives
+\[
+ 2(1-y)^2-v(1-u)(2-y)
+ =\frac{1-v}{2}+\frac{v(1-v)u}{6}+\frac{2v^2u^2}{9}\ge0.
+\]
+Each $w\ge1/2$ was counted with weight one, and $w=0$ requires no
+contribution. Summing proves \eqref{p1-eq:host} in the second regime.
+
+\section{Small discarded effects}
+Suppose now that $\|W_j\|\le1/32$ for every $j$. In particular each
+positive $W_i$ eigenvalue $w$ is light. At most nine other sites can
+have $d_j<3$. Indeed, for two such sites at radii $r,s$ their angular
+separation has cosine at most $(r^2+s^2-4)/(2rs)$. This is separately
+convex on $[2,3]^2$, with maximum $7/9$ at a corner. Thus any two
+directions are separated by at least $2\arcsin(1/3)>2/3$ radians,
+and ten successive gaps would exceed $2\pi$.
+
+Declare these sites near. For a unit eigenvector $e$ in (4), the
+fraction $T$ of its other mass $1-w$ at near sites is at most
+$9/(32(1-w))\le9/31$. Far sites have $h_j\le1/3$. Apply
+Lemma~\ref{p1-lem:angular} as before, with nine near poles, and put
+$v=1-2w$ and $y=w+v(1-T)/3$. The same squaring reduces the desired
+lower bound $w$ to $9vT(2-y)\le8(1-y)^2$. For fixed $T$, the ratio
+$(1-y)^2/[v(2-y)]$ decreases in $v\in(0,1]$: write
+$y=1/2-v(1+2T)/6$ and differentiate its logarithm, whose derivative
+has the sign of $3v(1+2T)-27<0$. At $v=1$ the inequality becomes
+$19T^2+103T\le32$, valid throughout $[0,9/31]$. This proves
+\eqref{p1-eq:host} under the norm assumption.
+
+To obtain the third regime in the theorem from its stated hypotheses,
+use the same isometry with target $\bigoplus_j\operatorname{ran}M_j$.
+On its $j$th coordinate, $P_jP_FP_j$ is $M_j|_{\operatorname{ran}M_j}$,
+since the coordinate map of the isometry is $M_j^{1/2}$.
+Thus $P_jP_UP_j$ has norm at most $1/32$. Its nonzero eigenvalues
+agree with those of $W_j=P_UP_j|_U$. Zero effects may be omitted.
+This completes Theorem~\ref{p1-th:sep}.
+
+\section{Failure of payment disk by disk for five close neighbors}
+\begin{partAproposition}
+There are six sites with minimum separation $2$ for which the
+individual bound \eqref{p1-eq:host} fails for a codimension-one cut.
+\end{partAproposition}
+\begin{proof}
+Take one central site at zero and five at the vertices of a regular
+pentagon of circumradius $2$. Discard a unit vector whose squared
+modulus is $w$ at the center and $(1-w)/5$ at each vertex. In the
+central unit disk use the same $t,\theta$ as above. The lost index
+equals one precisely when
+\[
+ 1>x(1-w) H_{wx}(\theta),\qquad t=wx,\qquad
+ H_t(\theta)=\tfrac15\sum_{j=0}^4
+ \frac1{4-t-4\sqrt{1-t}\cos(\theta-2\pi j/5)}.
+\]
+Endpoint sets have zero area. Each denominator is at most $8$;
+for $w\le1/2$ the displayed event therefore implies $x<16$.
+At all angles outside the five tangencies, $H_{wx}\to H_0$ as
+$w\downarrow0$ at fixed $x$. Dominated convergence, disregarding the
+single limiting threshold in $x$ at each regular angle, gives
+\[
+ \lim_{w\downarrow0}\frac{1}{\pi w}\int_{B(0,1)} J(p)\,dA(p)
+ =\big\langle H_0^{-1}\big\rangle_\theta=\frac45.
+\]
+Indeed $H_0=(5/8)\csc^2(5\theta/2)$ by logarithmically
+differentiating the product of the five equally spaced sine factors
+twice. The outer mutual distances are at least $4\sin(\pi/5)>2$.
+This refutes the proposed individual payment in the central disk.
+The total loss also includes all five outer disks.
+\end{proof}
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Question.} The sharp integrated bound $V(E)\le\pi nE$
+in the separated-site regimes of Theorem~\ref{p1-th:sep}.
+\par\textbf{Status.} Proved in the stated regimes. Unrestricted finite matrix counting and full planar Dirichlet P\'olya remain open.
+\par\textbf{Inputs.} The project strategy, failure register, \href{../circular-holes/2026-11-17-signed-frequency-tests.tex}{momentum transfer and earlier separated bound}, and \href{2026-11-19-cyclic-momentum-inertia.tex}{cyclic inertia and its nonconcyclic examples}. The separated estimates are derived above.
+\par\textbf{Limit.} At the center
+of a regular pentagonal ring of tangent neighbors the leading loss as
+the central discarded weight tends to zero is only $4/5$ of that
+weight times disk area. Uniform host-by-host payment therefore fails.
+\par\textbf{Computation.} The proof uses no
+numerical, interval or formal certificate.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 2: 2026-11-27-separated-clusters-with-overlapping-disks.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ran}{\operatorname{ran}}
+\hypertarget{part-2}{}
+\section*{2\quad Sharp matrix area for separated clusters with overlapping disks}
+{\small\textit{2026-11-27}}\par
+
+Let $a_1,\ldots,a_N\in\C$ and $V\subset\C^N$ have dimension $m$.
+Write $D_E(z)=\operatorname{diag}(|z-a_i|^2-E)$ and $n_-$ for strict
+negative index with multiplicities. The desired bound is
+$\int_\C n_-(P_VD_E(z)|_V)\,dz\le\pi mE$. The
+\href{2026-11-27-unit-disk-compression.tex}{unit-disk reduction} shows
+that a strict excess at any finite dimension survives at the prescribed
+ranks $k=n$, $m=n^2$ with a fixed relative margin.
+
+\begin{partBtheorem}\label{p2-th:cluster}
+Fix $E>0$ and scale the sites by $E^{-1/2}$. Suppose they can be partitioned into
+clusters, each contained in a disk of radius $R<1$, and all distances
+between sites of different clusters are at least $d$, where
+\[
+ d\ge1+\sqrt{1+D_*},\qquad
+ D_*=\max\left\{1,\frac{R^2[1+4(1+2R)^2]}{1-R^2}\right\}.
+\]
+Then the sharp matrix-area bound holds at energy $E$ for every $V$.
+No restriction is imposed on the number of sites per cluster, their
+multiplicities or the rank of the retained space. For example,
+$R\le1/4$ and $d\ge1+\sqrt2$ suffice.
+\end{partBtheorem}
+
+This includes configurations with arbitrarily close sites, overlapping
+energy disks and noncommuting compressed weights. Arbitrary normalized
+positive matrix weights are covered by their finite diagonal dilation.
+
+\section{A constant perturbation inside one cluster}
+We work at unit energy and write $D=D_1$. Suppose for now that all
+sites satisfy $|a_i|\le R<1$. Put $K=1+4(1+2R)^2$ and define
+\[
+ f_R(t)=\begin{cases}
+    \min(t,1-R^2),&0\le t<K,\\
+    1,&t\ge K .
+ \end{cases}
+\]
+
+\begin{partBlemma}\label{p2-lem:shift}
+For every constant Hermitian $C\ge0$ on the site space,
+\[
+ \frac1\pi\int_\C \big[n_-(D(z))-n_-(D(z)+C)\big]\,dz
+ \ge\tr f_R(C).
+\]
+\end{partBlemma}
+\begin{proof}
+Let $A_1,A_2$ be the diagonal real and imaginary coordinates and
+$A_0=A_1^2+A_2^2$. Write $L=\mathbf1_{[K,\infty)}(C)$ and $P=I-L$.
+Replace the eigenvalues of $C$ on $P$ by their minimum with $1-R^2$,
+giving low block $C_0$. This decreases the perturbed pencil and therefore
+increases the upper bound needed on its occupation. Inside the union
+of the open unit disks about the sites, $r=|z|\le1+R=:b$.
+The $L$ block is at least $(K-1)I_L$ since $D(z)\ge-I$.
+Its Schur correction on $P$ is bounded by
+\[
+ \frac1{K-1}J(z)J(z)^*,\qquad
+ J(z)=J_0-2z_1J_1-2z_2J_2,\qquad J_j=P A_j L .
+\]
+The quantity $v=\tr(J_1J_1^*+J_2J_2^*)$ is the total variance
+lost by compressing the two real coordinates to $P$. More explicitly,
+for any real diagonal $A=\operatorname{diag}(t_i)$,
+\[
+ \|PAL\|_{\HS}^2=\tfrac12\|[P,A]\|_{\HS}^2
+    =\tfrac12\sum_{i,j}(t_i-t_j)^2|P_{ij}|^2 .
+\]
+Since $\big||a_i|^2-|a_j|^2\big|\le2R|a_i-a_j|$,
+$\|J_0\|_{\HS}^2\le4R^2v$. For $R>0$ introduce the fixed positive matrix
+\[
+ M=(1+b/R)J_0J_0^*
+      +4b(b+R)(J_1J_1^*+J_2J_2^*).
+\]
+For each vector $u$,
+$\|J(z)^*u\|\le\|J_0^*u\|+
+2b(\|J_1^*u\|^2+\|J_2^*u\|^2)^{1/2}$. Weighted Cauchy--Schwarz
+gives $J(z)J(z)^*\le M$. Its trace is at most
+$4(R+b)^2v=(K-1)v$. When $R=0$ all the $J_j$ vanish and one takes $M=0$.
+
+It follows that inside the disk union the perturbed count is bounded
+by the negative count of the following pencil on $\ran P$:
+\[
+       P D(z)P+C_0-M/(K-1).
+\]
+Outside the union the original and perturbed counts both vanish.
+At the origin this comparison pencil is nonpositive, since
+$A_0\le R^2 I$ and $C_0\le(1-R^2)I_P$. For clarity, the
+\href{2026-11-24-matrix-area-research-note.tex}{radial trace identity}
+for a pencil $|z|^2I-2z\cdot X-H$, $H\ge0$, gives its integrated
+negative index as $\pi\tr(H+X_1^2+X_2^2)$.
+Indeed the radial roots are counted by the eigenvalues above $r$ of
+$\left(\begin{smallmatrix}2\omega\cdot X&H^{1/2}\\H^{1/2}&0\end{smallmatrix}\right)$
+by Schur complementation. Integrating in $r\,dr$ and pairing $\omega$
+with $-\omega$ gives the identity, including singular $H$.
+
+In the present application
+$\tr(PA_0P-\sum_{j=1}^2(PA_jP)^2)=v$. Hence the integral of the
+comparison count over the entire plane is
+\[
+ \pi\big(\operatorname{rank}P-\tr C_0-v+\tr M/(K-1)\big)
+ \le\pi(\operatorname{rank}P-\tr C_0).
+\]
+The unperturbed diagonal count integrates to $\pi N$. Subtraction
+proves the lemma, also for an empty $P$ or $L$.
+\end{proof}
+
+\section{Loss summed over the clusters}
+\begin{proof}[Proof of Theorem~\ref{p2-th:cluster}]
+Rescale to $E=1$. Choose an isometry $T:\C^{N-m}\to\C^N$ with range
+$V^\perp$; the case $m=N$ is immediate. Off a set of area zero the
+lost count from the diagonal pencil is
+\[
+ n_-(D(z))-n_-(P_VD(z)|_V)=n_-(T^*D(z)^{-1}T).
+\]
+Indeed $D^{-1}V^\perp$ is the form-orthogonal complement of $V$,
+and the compression determinant has leading term $|z|^{2m}$;
+the diagonal threshold circles also have area zero.
+For each cluster $H$ let $T_H$ be the rows of $T$ at those sites,
+$S_H=T_H^*T_H$, $D_H$ the diagonal site pencil there, and
+$U_H=\bigcup_{i\in H}B(a_i,1)$. The $U_H$ are disjoint and
+$\sum_H S_H=I_{N-m}$. Write $D_*'\!= (d-1)^2-1\ge D_*$.
+Inside $U_H$ all exterior diagonal entries are at least $D_*'>0$.
+Thus for any $\epsilon>0$
+\[
+ T^*D(z)^{-1}T\le T_H^*D_H(z)^{-1}T_H+B_\epsilon,\qquad
+ B_\epsilon=(I-S_H+\epsilon I)/D_*' .
+\]
+For a single cluster one can use any finite admissible $d$ here.
+The last matrix sum is positive outside $U_H$ off threshold
+circles. Its integrated negative count over $U_H$ therefore equals
+its integral over $\C$. Two Schur complements of the Hermitian matrix
+$\left(\begin{smallmatrix}D_H&T_H\\T_H^*&-B_\epsilon\end{smallmatrix}\right)$
+give, almost everywhere,
+\[
+ n_-(B_\epsilon+T_H^*D_H^{-1}T_H)
+   =n_-(D_H)-n_-(D_H+T_HB_\epsilon^{-1}T_H^*).
+\]
+Possible zeros of the perturbed determinant lie in a null set by
+its scalar leading term. Translate the origin to the center of the
+cluster's enclosing disk and apply Lemma~\ref{p2-lem:shift}. The nonzero
+eigenvalues of $T_HB_\epsilon^{-1}T_H^*$ are
+$t_\epsilon(s)=D_*'s/(1-s+\epsilon)$ for eigenvalues $s>0$ of
+$S_H$, with multiplicity. For $0\le s\le1$ we have
+\[
+              \liminf_{\epsilon\downarrow0}f_R(t_\epsilon(s))\ge s.
+\]
+For $s\le1-R^2$ this follows from $D_*'\ge1$ and the definition of
+$f_R$. For $1-R^2<s<1$, the strict inequality gives
+$D_*'s/(1-s)>K$ by the definition of $D_*$. For $s=1$, the
+argument tends to infinity. This also treats the jump at $K$ without
+requiring continuity. Thus each cluster accounts for at least
+$\pi\tr S_H$ of lost area. Summing and subtracting from $\pi N$ gives
+$\pi m$, as claimed.
+\end{proof}
+
+\paragraph{Relation to earlier work.}
+The \hyperlink{part-1}{Part~1, separated-sites
+theorem} gives sharper distances when individual energy disks are
+disjoint. Here disks within a cluster may overlap at arbitrary
+multiplicity. The fixed positive Schur bound is paid for by the
+exact trace variance of the compression. The matrix inertia identity
+used above is the Schur-complement inertia formula of
+E.~V.~Haynsworth,
+\href{https://doi.org/10.1016/0024-3795(68)90050-5}{\emph{Determination
+of the inertia of a partitioned Hermitian matrix}}, Linear Algebra
+Appl.\ 1 (1968), 73--81.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorem~\ref{p2-th:cluster} and Lemma~\ref{p2-lem:shift}
+are proved. The unrestricted coefficient remains open.
+\par\textbf{Limit.} A uniform
+scalar cap on the total cluster perturbation loses contributions
+from eigenvectors whose mass belongs almost entirely to one cluster.
+The large eigenvalues are eliminated and their coupling is bounded
+in trace by the variance.
+\par\textbf{Computation.} The argument is
+analytic and uses no numerical certificate.
+\par\textbf{Checks.} The finite-dimensional
+inertia computations, constants, singular projections and the threshold
+jump were checked algebraically. A fresh independent source audit
+found no gap in the lemma or the theorem.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 3: 2026-11-27-uniform-stability-near-coordinate-subspaces.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\J}{\mathcal J}
+\hypertarget{part-3}{}
+\section*{3\quad A rank-independent neighborhood of coordinate subspaces}
+{\small\textit{2026-11-27}}\par
+
+Fix distinct planar sites $a_1,\ldots,a_q$ in units of $\sqrt E$,
+so the energy is one. Their multiplicities may be arbitrary.
+In $\mathcal H=\bigoplus_i\mathcal H_i$ let
+$D(z)=\bigoplus_i h_i(z)I_{\mathcal H_i}$, where
+$h_i(z)=|z-a_i|^2-1$, and write $\J(V)=\int_\C n_-(P_VD(z)|_V)\,dz$.
+Here $n_-$ counts strictly negative eigenvalues with multiplicities.
+A reducing subspace for all the site projections has the form
+$F=\bigoplus F_i$, with $F_i\subset\mathcal H_i$.
+
+\begin{partCtheorem}\label{p3-th:main}
+For the fixed sites there exists $\epsilon>0$, independent of all
+multiplicities and ranks, with the following property. If
+$\|P_V-P_F\|<\epsilon$ for some reducing $F$, then
+$\J(V)\le\pi\dim V$, with strict inequality unless $V$ itself reduces
+all the site projections.
+\end{partCtheorem}
+
+The \href{2026-11-19-cyclic-momentum-inertia.tex}{earlier graph
+expansion} treats fixed distinct coordinates. We allow an unbounded
+number of copies of each coordinate and perturbations with no lower
+bound on the ratio of their Hilbert--Schmidt norm to the square root
+of the dimension. The estimates below use unnormalized traces.
+All constants in $O(\cdot)$ may depend on the fixed distinct sites.
+One site is immediate; suppose $q\ge2$ throughout.
+
+\section{A dimension-uniform comparison of graph blocks}
+Write $G_i=\mathcal H_i\ominus F_i$ and $G=\bigoplus G_i$. Consider the
+graph of $T:F\longrightarrow G$, with $\kappa=\|T\|$ sufficiently
+small. Let $T_i=T|_{F_i}$, $T_{ji}=P_{G_j}T_i$, $M_i=T_i^*T_i$, and
+$D_F,D_G$ be the diagonal pencils on $F,G$. In graph coordinates the
+shifted form is congruent to
+\[
+       H(z)=D_F(z)+T^*D_G(z)T .
+\]
+Define $H_i(z)=h_i(z)I_{F_i}+T_i^*D_G(z)T_i$ and
+$J_i=\int n_-(H_i(z))\,dz$.
+
+\begin{partClemma}\label{p3-lem:error}
+Uniformly in the block sizes,
+\[
+  \J(\operatorname{graph}T)
+    \le \sum_i J_i + O(\kappa^{2/3})\sum_i\tr M_i .
+\]
+\end{partClemma}
+\begin{proof}
+It is enough to integrate over the union $U$ of the unit disks about
+the sites, outside which all counts vanish. On this bounded
+set fix $C\ge1$ with $\|D(z)\|\le C$. The pointwise forms satisfy
+\[
+ H\ \ge\ \bigoplus_i(h_i I-CqM_i),\qquad
+ H_i\ \le\ h_i I+CM_i .
+\]
+The first bound follows by applying Cauchy--Schwarz to
+$\|\sum_i T_i u_i\|^2$. Put $w=\kappa^{4/3}$, with $\kappa>0$
+small enough that $Cq\kappa^2<w/2$ and $w<1/4$.
+Call a query multiple if at least two $|h_i|\le w$.
+At such queries the excess of the count of $H$ over the sum of block
+counts is bounded by the sum over the eigenvalues $\mu$ of $M_i$ of
+the indicators of $-C\mu\le h_i\le Cq\mu$. Eigenvalues $\mu=0$
+contribute only on null circles. On this strip $|h_i|\le w/2$,
+so a second $|h_j|\le w$ is required. On a circle of fixed
+$h_i=u$ in the strip let $\rho=\sqrt{1+u}$. The cosine of the angle
+from $a_j-a_i$ is then confined to an interval of length
+$w/(|a_i-a_j|\rho)$. The fraction of angles whose cosine lies in an
+interval of length $l$ is at most $\sqrt{l/2}$ for $0\le l\le2$:
+the largest fraction occurs at an endpoint and equals
+$\arccos(1-l)/\pi\le\sqrt{l/2}$. For larger $l$ the same upper bound
+is automatic. Here $\rho\ge\sqrt{3/4}$ and the minimum distinct-site
+separation is positive. Summing over $j\ne i$, the angular fraction
+is $O(\sqrt w)$ uniformly in $u$. Polar area is $du\,d\theta/2$.
+Thus all multiple queries contribute at most
+$O(\sqrt w)\sum_i\tr M_i$ to the excess.
+
+When no $|h_i|\le w$, the full and block counts equal the diagonal
+count by $\|T^*D_GT\|\le C\kappa^2$. If $i$ is the unique index
+with $|h_i|\le w$, the complement block of $H$ has inverse norm
+at most $(w-C\kappa^2)^{-1}$ and the same inertia as the other
+diagonal blocks $H_j$ together. On $F_i$, Schur complementation
+therefore bounds the excess by
+\[
+ n_-(H_i-\alpha M_i)-n_-(H_i),\qquad
+ \alpha=\frac{C^2\kappa^2}{w-C\kappa^2}.
+\]
+Indeed the cross block applied to $u\in F_i$ has norm at most
+$C\kappa\|T_i u\|$. The displayed difference is nonnegative,
+so one can integrate it over the entire plane, separately for each $i$.
+Normalize both block pencils by the congruence $(I+M_i)^{-1/2}$ so
+the coefficient of $|z|^2$ is the identity. At $z=a_i$ their
+constant forms are strictly negative for all small $\kappa$, since
+$h_i(a_i)=-1$. The radial trace identity for a quadratic pencil
+nonpositive at one center (proved, for example, in the
+\hyperlink{part-2}{Part~2, cluster
+note}) gives their integrated difference exactly as
+$\pi\alpha\tr((I+M_i)^{-1}M_i)\le\pi\alpha\tr M_i$.
+Now $\sqrt w=\kappa^{2/3}$ and $\alpha=O(\kappa^{2/3})$.
+\end{proof}
+
+For $J_i$ the same identity subtracts from $\pi\dim F_i$ the trace
+variance of the normalized weights, multiplied by $\pi$. There is
+one effect $(I+M_i)^{-1}$ at $a_i$ from the original coordinate.
+There are also effects
+$(I+M_i)^{-1/2}T_{ji}^*T_{ji}(I+M_i)^{-1/2}$ at $a_j$ for all $j$.
+For effects $W_\ell$ of unit sum the trace variance is
+$\tfrac12\sum_{\ell,j}|a_\ell-a_j|^2\tr(W_\ell W_j)$ by expansion.
+Keep just pairs with the original effect, whose products have
+nonnegative trace. This gives
+\begin{equation}\label{p3-eq:gap}
+ \sum_i J_i\le\pi\dim F-\frac{\pi}{(1+\kappa^2)^2}
+              \sum_{i,j}|a_i-a_j|^2\|T_{ji}\|_{\HS}^2 .
+\end{equation}
+For $T_{ii}=0$ the rightmost sum is at least the square of the
+minimum distinct-site separation times $\|T\|_{\HS}^2$. This
+strictly dominates the error from Lemma~\ref{p3-lem:error} for small
+$\kappa$.
+
+\section{Changes within each site}
+\begin{proof}[Proof of Theorem~\ref{p3-th:main}]
+If $\|P_V-P_F\|=\nu<1$, projection from $V$ onto $F$ is an
+isomorphism (by injectivity in both directions in finite dimensions).
+Its inverse realizes $V$ as a graph with
+$\|T\|\le\nu/\sqrt{1-\nu^2}$, by the bound on the $G$ component of
+each unit vector in $V$. Put $S=\bigoplus_i T_{ii}$ and $A=T-S$.
+If $A=0$, $V$ is a direct sum of subspaces of the individual site
+spaces and its count integrates to $\pi\dim V$.
+
+Otherwise use the site-preserving unitary with block rows
+\[
+ \left[(I+S^*S)^{-1/2},\ (I+S^*S)^{-1/2}S^*\right],\qquad
+ \left[-(I+SS^*)^{-1/2}S,\ (I+SS^*)^{-1/2}\right]
+\]
+on $F\oplus G$. Direct multiplication verifies unitarity. It sends
+the graph of $T$ to the graph over the same $F$ of
+\[
+ T'=(I+SS^*)^{-1/2} A (I+S^*T)^{-1}(I+S^*S)^{1/2}.
+\]
+Since $\|S\|\le\kappa$, each factor multiplying $A$ differs from
+the identity by $O(\kappa^2)$ in operator norm. Hence
+$\|T'\|=O(\kappa)$ and
+$\|T'-A\|_{\HS}=O(\kappa^2)\|A\|_{\HS}$, independently of rank.
+As $A_{ii}=0$, the off-diagonal blocks of $T'$ together have
+Hilbert--Schmidt norm at least $(1-O(\kappa^2))\|A\|_{\HS}$,
+while $\|T'\|_{\HS}\le(1+O(\kappa^2))\|A\|_{\HS}$.
+The unitary commutes with $D(z)$ for all $z$. Apply
+Lemma~\ref{p3-lem:error} and~\eqref{p3-eq:gap} to $T'$. For sufficiently
+small $\nu$ the strict variance gain exceeds the error, proving the
+theorem.
+\end{proof}
+
+\begin{partCcorollary}\label{p3-cor:effects}
+For the fixed sites there exists $\eta>0$, independent of $m$,
+such that positive Hermitian weights of sum $I_m$ with
+$\max_i\|W_i-W_i^2\|<\eta$ obey sharp matrix area at unit energy.
+\end{partCcorollary}
+\begin{proof}
+Realize the weights by the isometry $u\mapsto(W_i^{1/2}u)_i$.
+Let $P$ project onto its range and $E_i$ denote the ambient site
+projections. The squared norm of $(I-P)E_iP$ is exactly
+$\|W_i-W_i^2\|$; the commutator has the same norm as that
+off-diagonal block. Thus
+$\|P-\sum_i E_iPE_i\|\le q\sqrt\eta$. The pinched self-adjoint
+operator has spectrum within $q\sqrt\eta$ of $\{0,1\}$. Its spectral
+projection at $1/2$ commutes with the sites and lies within
+$2q\sqrt\eta$ of $P$. Apply Theorem~\ref{p3-th:main}.
+\end{proof}
+
+\paragraph{Scope.}
+On the finite template supplied by the
+\href{2026-12-15-finite-matrix-templates.tex}{Part~2, uniform folding
+theorem}, this produces a uniform neighborhood of the projective
+measurements where no strict excess is possible. The neighborhood
+can shrink when the template changes. The angular estimate near a
+tangency accounts for the fractional power in Lemma~\ref{p3-lem:error}.
+The argument uses only the finite-dimensional Schur-complement
+inertia formula and the radial identity; the former is also stated in
+E.~V.~Haynsworth,
+\href{https://doi.org/10.1016/0024-3795(68)90050-5}{\emph{Determination
+of the inertia of a partitioned Hermitian matrix}}, Linear Algebra
+Appl.\ 1 (1968), 73--81.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Theorem~\ref{p3-th:main} and Corollary~\ref{p3-cor:effects}
+are proved for each fixed finite template at normalized energy one.
+\par\textbf{Limit.} Simply using
+a uniform spectral displacement would charge all dimensions even
+when only one direction mixes. Integration of shells against the
+actual eigenvalues of $T_i^*T_i$ gives an error proportional to total
+squared mixing.
+\par\textbf{Checks.} Variance,
+congruence, angular and norm estimates were checked directly. A fresh
+independent review found no gap in the multiplicity-uniform estimates,
+the change of graph coordinates or the effects corollary.\par\endgroup
+
+\par\clearpage\endgroup
+
+% ==== Part 4: 2026-11-27-shared-dither-dimension.tex ====
+\clearpage\begingroup
+\setcounter{section}{0}\setcounter{subsection}{0}\setcounter{equation}{0}
+\setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\hypertarget{part-4}{}
+\section*{4\quad The dimension required by two shifted square grids}
+{\small\textit{2026-11-27}}\par
+
+For a fixed shift, nearest-point rounding on a periodic $q$ by $q$ grid
+uses $q^2$ reconstruction points. If the encoder and decoder share a
+random shift, the reconstruction law averages over several grids while
+the message still takes only $q^2$ values. We compute the dimension
+needed to realize one such law by a single positive operator-valued
+measure, with the law prescribed on every vector in a $k$-dimensional
+subspace at each input.
+
+\section{The rounding law}
+
+Use normalized area and the product flat metric on
+$\T^2=(\mathbb R/\mathbb Z)^2$. Let $q\ge2$, $h=1/q$, and write
+$u_i=ih$, $w_i=(i+\tfrac12)h$ modulo one for $i\in\mathbb Z/q\mathbb Z$.
+In each coordinate independently, select either $U=\{u_i\}$ or $W=\{w_i\}$
+with probability $1/2$, then round to the nearest point in that grid.
+At a midpoint choose the next grid point in the increasing orientation,
+including across $0$. The two possible outputs on the half-open intervals
+are respectively
+\[
+ [u_i,w_i):\ \{u_i,w_i\},\qquad
+ [w_i,u_{i+1}):\ \{w_i,u_{i+1}\}.
+\]
+Indeed, shifted-grid rounding switches from $w_{i-1}$ to $w_i$ at $u_i$,
+and unshifted-grid rounding from $u_i$ to $u_{i+1}$ at $w_i$.
+These pairs are the distinct edges of the cycle on the $2q$ alternating
+vertices in $X=U\cup W$. For $q=2$ they give the four distinct edges of
+a square. Thus every ordered pair of edges $(e,f)$ occurs on a rectangle
+of area $h^2/4$. Its law $\nu_z$ gives mass $1/4$ to each point of
+$e\times f$. The output determines both shifts since $U$ and $W$ are
+disjoint.
+
+\begin{partDtheorem}\label{p4-th:dim}
+Let $k\ge1$. The minimum complex dimension of a Hilbert space $H$
+supporting a single normalized positive operator-valued measure $M$
+on $\T^2$ with the following property is
+\[
+                         \dim H=k(2q-1)^2.
+\]
+For each input $z$ there is a $k$-plane $S_z\subset H$ such that
+for every unit vector $v\in S_z$ and every Borel set $B\subset\T^2$,
+\[
+                       \langle v,M(B)v\rangle=\nu_z(B).
+\]
+The same minimum applies when the property is required for almost every
+input. It even suffices to require it at one input in each open rounding
+rectangle.
+\end{partDtheorem}
+
+\begin{proof}
+Write $M_{ab}=M(\{(a,b)\})$. In each open cell choose a subspace
+$S_{ef}$ witnessing the property at one of its inputs. By homogeneity
+and positivity, for $v\in S_{ef}$,
+\[
+ \|M_{ab}^{1/2}v\|^2=
+ \begin{cases}
+ \|v\|^2/4,&(a,b)\in e\times f,\\
+ 0,&(a,b)\in X^2\setminus(e\times f).
+ \end{cases}
+\]
+This formula uses the atoms of $M$ and permits arbitrary additional
+outcomes. Each open cell has positive area, so almost-everywhere
+realization supplies all the chosen subspaces.
+
+Delete one edge in each coordinate cycle, leaving spanning paths with
+vertices $a_0,\ldots,a_L$ and $b_0,\ldots,b_L$, where $L=2q-1$.
+Write $e_i=\{a_{i-1},a_i\}$ and $f_j=\{b_{j-1},b_j\}$.
+The $L^2$ spaces $S_{e_i f_j}$ are in direct sum.
+Indeed, in a nontrivial relation $\sum_{i,j}v_{ij}=0$, with
+$v_{ij}\in S_{e_i f_j}$, take the lexicographically first nonzero term.
+Apply $M_{a_{i-1},b_{j-1}}^{1/2}$. The only selected horizontal edges
+incident to $a_{i-1}$ have indices $i$ or $i-1$, omitting index zero;
+the same holds vertically for $j$ or $j-1$. All other terms vanish
+under this operator or have earlier indices and were already zero.
+The remaining image has norm $\|v_{ij}\|/2>0$, a contradiction.
+This proves $\dim H\ge kL^2$.
+
+For attainment let $\delta_a$, $a\in X$, be the standard basis of
+$\C^X$. For every cycle edge $e=\{a,b\}$ take
+$g_e=(\delta_a+\delta_b)/\sqrt2$ and let $V$ be their span.
+An element of $V^\perp$ has opposite values at the endpoints of
+every edge, so connectivity and alternation give $\dim V^\perp=1$.
+On $H=V\otimes V\otimes\C^k$ compress the coordinate projections
+of $\C^X\otimes\C^X\otimes\C^k$ onto the first two vertex labels.
+These effects sum to the identity on $H$ and define an atomic $M$.
+Every unit vector of
+$\operatorname{span}\{g_e\otimes g_f\}\otimes\C^k$
+gives precisely the four probabilities above. The half-open convention
+assigns one such space to every input, including ties.
+\end{proof}
+
+\section{Comparison at small rank fraction}
+
+On a half-cell, at distance $s\in[0,h/2]$ from its left endpoint,
+the expected squared one-coordinate error is
+$\big(s^2+(h/2-s)^2\big)/2$. Its maximum is $h^2/8$, attained at
+cell endpoints. Adding coordinates gives worst expected squared error
+$E=1/(4q^2)$. The disk conjecture scaled to a disk of unit area has
+benchmark $k/(\pi m)$ in dimension $m$. We use this number for a
+comparison on the unit-area torus. Counting only $m_0=kq^2$ dimensions
+would give $E/(k/(\pi m_0))=\pi/4$. Exact realization by one measure
+requires dimension $m_*=k(2q-1)^2$, for which
+\[
+ \frac{m_*}{m_0}=(2-1/q)^2,\qquad
+ \frac{E}{k/(\pi m_*)}=\frac{\pi}{4}(2-1/q)^2.
+\]
+These ratios tend to $4$ and $\pi$, uniformly in $k$. In particular the
+dimension cost persists along every choice $q,k\to\infty$, when both
+$k/m_0$ and $k/m_*$ tend to zero. This calculation concerns reproduction
+of the entire rounding law. The eigenvalue problem only requires control
+of squared error and permits other outcome distributions.
+
+\paragraph{Literature check.}
+R.~Zamir and M.~Feder study randomized lattice quantization with dither
+in \emph{On universal quantization by randomized uniform/lattice
+quantizers}, IEEE Trans.\ Inform.\ Theory \textbf{38} (1992), 428--436,
+\href{https://doi.org/10.1109/18.119699}{doi:10.1109/18.119699}.
+Their paper supplies the classical context. The finite-shift law and
+the common-measure dimension calculation here are derived above.
+
+\par\smallskip\begingroup\small\raggedright
+\par\textbf{Status.} Proved by the direct-sum bound and explicit compression.
+\par\textbf{Inputs.} The \href{2026-11-27-unit-disk-compression.tex}{unit-disk compression note} gives the scaled disk benchmark and the prescribed-rank reduction. Zamir--Feder provides the classical reference.
+\par\textbf{Limit.} Charging only $kq^2$ dimensions misses a family of $(2q-1)^2$
+independent $k$-planes forced by the exact point probabilities.
+\par\textbf{Computation.} The bounds are exact
+and require no numerical input.
+\par\textbf{Checks.} The interval
+transitions, wraparound, four-cycle case, square-root test, normalization
+and tensor dimensions were checked algebraically. A fresh independent
+audit verified both dimension bounds, including almost-everywhere
+realization, and the worst expected squared error.\par\endgroup
+
+\par\clearpage\endgroup
+\end{document}

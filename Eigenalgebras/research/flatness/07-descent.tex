@@ -1,0 +1,464 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{7}
+
+\title{07. The torus moves the base, not the fibre}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Depends on:} notes 1, 2, 4, 6.\qquad
+\textbf{Proves:} Proposition~\ref{prop:descend}.\qquad
+\textbf{Used in:} note~8.
+\end{center}
+
+\medskip
+
+This is the delicate step, and the one where sparsity is used a second time.
+Everything before it would remain true on the round sphere if the sphere had
+sparse products; this is the step that knows the difference.
+
+\section{The problem}
+
+A generator $Y_a$ of the phase torus is a vector field on $S^*M$.  Its base
+velocity at $(x,v)$,
+\begin{equation}\label{eq:Vtilde}
+    \widetilde V_a(x,v)=d\pi_{(x,v)}Y_a(x,v)\in T_xM,
+\end{equation}
+has no formal reason to be independent of $v$.  If it depends on $v$ then
+$Y_a$ is not the lift of any vector field on $M$, and the torus gives no
+coordinates downstairs.
+
+\begin{caution}[Why this cannot be soft]\label{caution:zoll}
+On the round sphere every geodesic is closed, $r=1$, and $Y_1$ is a multiple of
+the geodesic vector field $X$ itself; then
+$\widetilde V_1(x,v)=d\pi X(x,v)/\omega=v/\omega$ \emph{does} depend on $v$.  So
+any proof of descent must use a hypothesis that the round sphere fails.  It
+does: the round sphere admits no $N$-product basis, for any finite $N$
+(note~10).  Concretely, the
+argument below uses the bound of at most $N$ torus modes per eigenfunction,
+which is precisely where the sphere's product complexity blows up.
+\end{caution}
+
+\begin{proposition}[Descent]\label{prop:descend}
+Fix a product patch $\calP=\{(x,v):x\in B,\ v\in W_x\}\Subset\calU$, where
+$B\subset M$ is a coordinate ball and the $W_x$ correspond to a fixed connected
+open subset of the unit sphere in a trivialisation.  Then for each $a$ there is
+an analytic vector field $V_a$ on $B$ with
+\[
+    \widetilde V_a(x,v)=V_a(x)\qquad\text{for all }(x,v)\in\calP .
+\]
+\end{proposition}
+
+\begin{idea}
+The spine of the argument is short:
+\[
+    \begin{gathered}
+    \text{at most $N$ torus modes}\\
+    \Downarrow\\
+    \text{at most $N$ possible sampled velocity pairings}\\
+    \Downarrow\\
+    \text{a continuous map on a connected set of directions is constant}
+    \end{gathered}
+\]
+All the semiclassical machinery below exists only to justify the middle arrow.
+\end{idea}
+
+\section{Each lifted eigenfunction uses at most
+\texorpdfstring{$N$}{N} torus characters}
+
+For a basis eigenfunction $\varphi_j$ put $F_j=\varphi_j\circ\pi$ on $\calU$
+and expand in Fourier modes of the torus action:
+\begin{equation}\label{eq:torus-Fourier}
+    F_j=\sum_{k\in\Z^r}F_{j,k},
+    \qquad
+    F_{j,k}(z)=\frac1{(2\pi)^r}\int_{\T^r}e^{-ik\cdot\theta}
+        F_j(\Phi_\theta z)\dd\theta,
+\end{equation}
+so that $F_{j,k}(\Phi_\theta z)=e^{ik\cdot\theta}F_{j,k}(z)$.  Smoothness of
+$F_j\circ\Phi$ in $\theta$ gives rapid decay of the coefficients and locally
+uniform convergence with all derivatives.  Moreover
+$(\theta,z)\mapsto F_j(\Phi_\theta z)$ is jointly analytic; compactness of
+$\T^r$ gives locally uniform analytic derivative bounds in $z$, so integration
+over $\theta$ preserves analyticity.  Thus every $F_{j,k}$ is analytic on
+$\calU$.
+
+\begin{lemma}\label{lem:modes}
+There is $S_j\subset\Z^r$ with $\#S_j\le N$ such that $F_{j,k}\equiv0$ for
+$k\notin S_j$; that is, $F_j=\sum_{k\in S_j}F_{j,k}$ on $\calU$.
+\end{lemma}
+
+\begin{proof}
+Fix $z\in\Uirr$.  Along its geodesic, the identity $G^tz=\Phi_{t\omega(z)}(z)$
+of note~6 gives
+\[
+    F_j(G^tz)=\sum_kF_{j,k}(z)e^{i(k\cdot\omega(z))t},
+\]
+a uniformly convergent exponential series, since
+$\abs{F_{j,k}(G^tz)}=\abs{F_{j,k}(z)}$ and the coefficients are summable.
+Distinct $k$ give distinct exponents $k\cdot\omega(z)$, because $\omega(z)$ has
+rationally independent entries.  On the other hand Theorem~2.1 writes the same
+geodesic restriction as an exponential sum with at most $N$ terms.  Applying the Bohr mean
+value formula of note~6, \S1 --- in its version for uniformly convergent
+countable series --- to both representations matches coefficients frequency by
+frequency, so at most $N$ of the values $F_{j,k}(z)$ are nonzero.
+
+Now suppose $N+1$ of the analytic functions $F_{j,k}$ were not identically zero
+on the connected set $\calU$.  By \textup{(A1)} of note~4 each is nonzero on an
+open dense subset of $\calU$; the intersection of these $N+1$ open dense sets is
+open dense, hence meets the dense $G_\delta$ set $\Uirr$, producing a point of
+$\Uirr$ with $N+1$ nonzero mode values.  That contradicts the previous
+paragraph.
+\end{proof}
+
+\begin{checkpoint}
+The finite-frequency statement along the one-dimensional geodesic flow has been
+promoted to the full torus: every lifted basis eigenfunction is a combination
+of at most $N$ characters of $\T^r$, uniformly in $j$.
+\end{checkpoint}
+
+\section{What the torus derivatives look like from the base}
+
+Fix one generator $Y_a$ and set $D_a=-iY_a$.  Since
+$D_aF_{j,k}=k_aF_{j,k}$, for every $p\ge0$,
+\begin{equation}\label{eq:Da}
+    D_a^pF_j=\sum_{k\in S_j}k_a^pF_{j,k}
+    \in\Span\{F_{j,k}:k\in S_j\},
+\end{equation}
+a space of dimension at most $N$ \emph{independent of $p$}.  Treating the
+generators separately is enough for descent and reduces the moment argument
+to one variable.
+
+In local coordinates write
+$Y_a=\sum_iA^i_a(x,v)\partial_{x_i}+\sum_\rho B^\rho_a(x,v)\partial_{v_\rho}$.
+For a function $u$ on $M$ the lift $u\circ\pi$ is $v$-independent, so
+\[
+    D_a(u\circ\pi)=-i\sum_iA^i_a(x,v)\partial_{x_i}u .
+\]
+If $u$ oscillates at wavelength $h$ in the codirection $\xi$, the operator
+$hD_a$ acts at leading order by multiplication by
+$\sum_iA^i_a(x,v)\xi_i=\xi(\widetilde V_a(x,v))$: the semiclassical symbol of a
+torus derivative \emph{is} the base velocity paired with the wave direction.
+Write
+\begin{equation}\label{eq:ell}
+    \ell^a_{x,v}(\xi)=\xi(\widetilde V_a(x,v))\in\R .
+\end{equation}
+Iterating, the symbol of $h^pD_a^p$ on lifts is
+$\ell^a_{x,v}(\xi)^p$ at leading order: each derivative falling on a
+coefficient rather than on $u$ costs a factor of $h$.
+
+\begin{caution}[Two different ``directions'']
+The variable $v$ is the point of the sphere fibre at which the torus generator
+is evaluated.  The covector $\xi$ is the high-frequency direction sampled by a
+quantum limit.  They must not be conflated.  The construction below integrates
+over $v$ precisely in order to \emph{test} whether
+$\ell^a_{x,v}(\xi)$ depends on $v$; the $\xi$-dependence is not at issue.
+\end{caution}
+
+\section{A scalar moment measure}
+
+Fix the patch $\calP$, a cutoff $\chi\in C_c^\infty(\calU)$ with $\chi>0$ on
+$\calP$, and a smooth positive density $w(x,v)\dd V_g(x)\dd\sigma_x(v)$ on
+$S^*M$.  Given a basis quantum limit $\mu$ and the fixed generator $a$, put
+the measure
+$\chi(x,v)^2w(x,v)\dd\sigma_x(v)\dd\mu(x,\xi)$ on the fibre product
+\[
+    \{(x,v,\xi):(x,v)\in\calU,\ \xi\in S^*_xM\}.
+\]
+Define a finite positive measure $\sigma_{\mu,a}$ on $\R$ by
+\begin{equation}\label{eq:sigma-mu}
+    \sigma_{\mu,a}
+    =\text{the pushforward under }
+      (x,v,\xi)\longmapsto\ell^a_{x,v}(\xi).
+\end{equation}
+The measure is finite because its fibre mass is uniformly bounded, and it is
+compactly supported because $\chi$ has compact support in $\calU$.  No
+regularity of $\pi_*\mu$ is needed.
+
+\begin{lemma}[The scalar moment measure has finite support]
+\label{lem:moment-rank}
+For every basis quantum limit $\mu$ and every generator $a$,
+\[
+    \#\supp\sigma_{\mu,a}\le N .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Iu=u\circ\pi$ and, for each high-energy basis element
+$u=\varphi_j$ with $h=\lambda_j^{-1/2}$, define
+\[
+    T_{p,h}u=\chi\,h^pD_a^pIu,\qquad p=0,\ldots,N .
+\]
+By \eqref{eq:Da}, these $N+1$ functions lie in the fixed space
+$\chi\cdot\Span\{F_{j,k}:k\in S_j\}$ of dimension at most $N$.  Their Gram
+determinant in $L^2(S^*M,w\dd V\dd\sigma)$ therefore vanishes
+\emph{exactly}, for every $j$ with $\lambda_j>0$.
+
+Take adjoints relative to the displayed density on $S^*M$ and Riemannian
+volume on $M$, and put
+\[
+    B_{pq,h}=T_{p,h}^*T_{q,h}.
+\]
+In the Gram convention of Lemma~6.1, its $(p,q)$ entry is
+\[
+    \ip{B_{pq,h}\varphi_j}{\varphi_j}_{L^2(M)}
+\]
+(interchanging $p,q$ merely transposes the Gram matrix).  In local
+coordinates, $T_{p,h}$ is a base differential operator, with the fibre
+variable $v$ as a parameter, and has principal symbol
+\[
+    \chi(x,v)\ell^a_{x,v}(\xi)^p .
+\]
+Thus fibre integration in the adjoint composition makes $B_{pq,h}$ an
+$h$-differential operator with leading symbol obtained by multiplying these
+symbols and integrating over $v$.
+
+Choose
+$\vartheta\in C_c^\infty((1/2,2))$ with $\vartheta=1$ near $1$.
+Since $hP\varphi_j=\varphi_j$, replacing $B_{pq,h}$ by
+$B_{pq,h}\vartheta(hP)$ does not change the matrix entry.  The replacement is
+a uniformly bounded order-zero semiclassical operator.  Its principal symbol
+on $S^*M$ is
+\[
+    \int_{S^*_xM}\chi(x,v)^2w(x,v)\,
+       \ell^a_{x,v}(\xi)^{p+q}
+    \dd\sigma_x(v),
+\]
+because the leading symbol of $h^pD_a^p$ on lifted functions is
+$(\ell^a)^p$ and $\ell^a$ is real.  Along a subsequence generating $\mu$, the
+Gram entry thus converges, by \eqref{eq:sigma-mu}, to
+\[
+    \int_{\R}\eta^{p+q}\dd\sigma_{\mu,a}(\eta).
+\]
+Continuity of the determinant gives
+\begin{equation}\label{eq:moment-rank}
+    \det\left(
+       \int_{\R}\eta^{p+q}\dd\sigma_{\mu,a}(\eta)
+    \right)_{p,q=0}^{N}=0 .
+\end{equation}
+This is the Gram determinant of $1,\eta,\ldots,\eta^N$ in
+$L^2(\sigma_{\mu,a})$.  Hence some nonzero real polynomial $P$ of degree at
+most $N$ vanishes $\sigma_{\mu,a}$-almost everywhere.  By continuity it
+vanishes on $\supp\sigma_{\mu,a}$, which is therefore contained in the at
+most $N$ real roots of $P$.
+\end{proof}
+
+\section{Connectedness kills the fibre dependence}
+
+\begin{proof}[Proof of Proposition~\ref{prop:descend}]
+Let $\mu$ be any basis quantum limit and fix $(x,\xi)\in\supp\mu$ with $x\in B$.
+Fix a generator $a$.  For every $v\in W_x$ the point
+$\ell^a_{x,v}(\xi)$ lies in $\supp\sigma_{\mu,a}$: any neighbourhood of it
+receives positive mass in \eqref{eq:sigma-mu}, because $\ell^a$ is continuous,
+$\chi^2w>0$ near $(x,v)\in\calP$, nearby fibre directions carry positive
+$\sigma_x$-measure, and every neighbourhood of $(x,\xi)$ has positive
+$\mu$-measure.  Thus the continuous map
+\[
+    W_x\longrightarrow\R,\qquad v\longmapsto\ell^a_{x,v}(\xi)
+\]
+takes values in a set of at most $N$ points by
+Lemma~\ref{lem:moment-rank}.  Since $W_x$ is connected, the map is constant.
+This holds for every generator $a$.
+
+To upgrade from supports to everything, fix two smooth sections $v_1,v_2$ of
+the fibre patch over $B$ and consider the continuous functions
+\[
+    q_a(x,\xi)=\xi\bigl(\widetilde V_a(x,v_1(x))-\widetilde V_a(x,v_2(x))\bigr),
+    \qquad(x,\xi)\in S^*B .
+\]
+By the previous paragraph each $q_a$ vanishes on $\supp\mu\cap S^*B$ for every
+basis quantum limit $\mu$; the union of those supports is dense
+(Lemma~2.4); so $q_a\equiv0$ on $S^*B$, and by homogeneity for all
+$\xi\in T^*_xM$.  The sections may be chosen to pass through any prescribed
+pair of points of $W_x$, and covectors separate vectors, so
+$\widetilde V_a(x,v)$ is independent of $v\in W_x$.  The analytic submersion
+$S^*M\to M$ has local analytic sections through the fibre patch.  Evaluating
+$\widetilde V_a$ along any such section gives a local analytic vector field,
+and fibre independence makes these local definitions agree on overlaps.
+They therefore define an analytic vector field $V_a$ on $B$.
+\end{proof}
+
+\begin{checkpoint}
+The phase torus of note~6 now has a shadow on $M$ itself: $r$ analytic vector
+fields $V_1,\ldots,V_r$ on $B$, with $Y_a$ being $\pi$-related to $V_a$.
+Note~8 counts them, shows they commute, and shows they are Killing.
+\end{checkpoint}
+
+\begin{remark}[Where each hypothesis entered]
+Sparsity is used twice: once in note~2 to bound the number of frequencies along
+geodesics, and once here, through Lemma~\ref{lem:modes}, to bound the number of
+torus modes.  Analyticity is used here only through \textup{(A1)}.
+Uniform boundedness (note~3) is \emph{not} used: the moment measure
+$\sigma_{\mu,a}$ is well defined and the support argument runs for an arbitrary
+basis quantum limit, with no density bound on $\pi_*\mu$ --- see the paragraph
+after \eqref{eq:sigma-mu}.  This shortens the dependency graph: the main proof
+is notes 1, 2, 4, 6, 7, 8, and note~3 stands on its own.  The semiclassical
+inputs are the energy-localised symbol calculus and convergence of matrix
+elements of order-zero operators along a quantum-limit subsequence.
+\end{remark}
+
+\end{document}

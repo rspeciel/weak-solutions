@@ -1,0 +1,369 @@
+\documentclass[11pt]{amsart}
+% Self-contained preamble: notation and numbering are defined in this file.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,%
+                urlcolor=NavyBlue]{hyperref}
+
+%---------------------------------------------------------------------------
+% Number sets and script letters
+%---------------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Uirr}{\calU_{\mathrm{irr}}}
+
+%---------------------------------------------------------------------------
+% Operators
+%---------------------------------------------------------------------------
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\trank}{trank}
+\DeclareMathOperator{\georank}{rk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\OO}{O}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\inj}{inj}
+
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\Id}{\operatorname{Id}}
+
+%---------------------------------------------------------------------------
+% Theorem environments
+%---------------------------------------------------------------------------
+% Numbering is GLOBAL across the project.  Each document declares its note
+% number with \setnote{k} in its preamble, and every numbered item in it is
+% then labelled k.1, k.2, ...  So "Theorem 7.3" means item 3 of note 07, and
+% cross-document references by number are unambiguous and stable.
+\newcommand{\notenumber}{0}
+\newcommand{\setnote}[1]{\renewcommand{\notenumber}{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem*{theorem*}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem*{example*}{Example}
+
+\renewcommand{\thetheorem}{\notenumber.\arabic{theorem}}
+\renewcommand{\theequation}{\notenumber.\arabic{equation}}
+
+%---------------------------------------------------------------------------
+% Standard-LaTeX list variants used by the notes.  These replace the small
+% subset of enumitem functionality the corpus needs, so BasicTeX can build the
+% project without installing an additional package.
+%---------------------------------------------------------------------------
+\newcommand{\ealistsetup}[1]{%
+  \usecounter{enumi}%
+  \setlength{\leftmargin}{#1}%
+  \setlength{\labelsep}{0.5em}%
+  \setlength{\labelwidth}{#1}%
+  \addtolength{\labelwidth}{-0.5em}%
+  \setlength{\itemindent}{0pt}%
+  \setlength{\listparindent}{0pt}}
+
+\newenvironment{enumroman}
+  {\begin{list}{\textup{(\roman{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumalpha}
+  {\begin{list}{\textup{(\alph{enumi})}}{\ealistsetup{2.2em}}}
+  {\end{list}}
+\newenvironment{enumarabic}
+  {\begin{list}{\textup{(\arabic{enumi})}}{\ealistsetup{2.4em}}}
+  {\end{list}}
+\newenvironment{enumquestion}
+  {\begin{list}{\textup{(Q\arabic{enumi})}}{\ealistsetup{2.8em}}}
+  {\end{list}}
+\newenvironment{enumA}
+  {\begin{list}{\textup{(A\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+\newenvironment{enumB}
+  {\begin{list}{\textup{(B\arabic{enumi})}}{\ealistsetup{2.6em}}}
+  {\end{list}}
+
+%---------------------------------------------------------------------------
+% Expository callouts.  These carry no logical content: an "Idea" explains
+% why a step is natural, a "Checkpoint" summarises what has been proved so
+% far, and a "Caution" flags a trap.
+%
+% Each takes an OPTIONAL argument used as a subtitle, so that
+%   \begin{caution}[Fixed times only] ... \end{caution}
+% prints "Caution 14.C: Fixed times only" in the heading rather than dumping
+% the bracketed text into the body.
+%
+% The three callout types share ONE counter, so that within a note they run
+% k.A, k.B, k.C, ... in order of appearance, whatever their type.  Letters
+% keep them from ever being confused with the arabic numbering of theorems,
+% and no current note exceeds Z.  A \label placed inside a callout resolves
+% to that identifier instead of
+% silently picking up the last theorem or section number.
+%---------------------------------------------------------------------------
+\newcounter{eabox}
+\renewcommand{\theeabox}{\notenumber.\Alph{eabox}}
+\newcommand{\eaboxstart}[2]{%
+  \refstepcounter{eabox}%
+  \par\medskip\begingroup\small\noindent
+  \textbf{\itshape #1~\theeabox}%
+  \if\relax\detokenize{#2}\relax\else\textbf{\itshape: #2}\fi
+  \par\smallskip\noindent}
+\newcommand{\eaboxend}{\par\endgroup\medskip}
+
+\newenvironment{idea}[1][]
+  {\eaboxstart{Idea}{#1}}
+  {\eaboxend}
+\newenvironment{checkpoint}[1][]
+  {\eaboxstart{Checkpoint}{#1}}
+  {\eaboxend}
+\newenvironment{caution}[1][]
+  {\eaboxstart{Caution}{#1}}
+  {\eaboxend}
+\setnote{4}
+
+\title{04. Real analyticity, and eigenfunctions as coordinates}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Depends on:} note~1.\qquad
+\textbf{Used in:} notes 5, 6, 7, 8, 14 --- for analytic propagation in notes
+5--8, and for a finite eigenfunction sensor family in note~14.
+\end{center}
+
+\medskip
+
+Two structural facts, both cheap, both indispensable.  The first says that
+the hypothesis upgrades its own regularity: an assumption about how
+eigenfunctions
+multiply forces the \emph{metric} to be real analytic.  The second says that
+finitely many basis eigenfunctions suffice to locate a point of $M$, and their
+derivatives along the geodesic flow suffice to locate a direction.
+
+\section{Finitely many eigenfunctions record a point and a direction}
+
+\begin{lemma}[Eigenfunction embedding]\label{lem:embedding}
+There are finitely many \emph{basis} eigenfunctions
+$\psi_1,\ldots,\psi_m\in\calB$ such that
+\[
+    F=(\psi_1,\ldots,\psi_m):M\longrightarrow\R^m
+\]
+is a smooth embedding.
+\end{lemma}
+
+\begin{proof}[Sketch]
+Eigenfunction expansions of smooth functions converge in every Sobolev norm,
+hence in $C^1$.  So basis eigenfunctions separate points --- if all agreed at
+$x\ne y$ then all smooth functions would --- and separate tangent directions,
+by the same argument applied to differentials.  At each point some $n$ basis
+elements have independent differentials, giving a local immersion; a
+compactness argument, as in the heat-kernel embedding of
+B\'erard--Besson--Gallot \cite{BBG}, upgrades finitely many such local choices
+to a global injective immersion of the compact $M$, that is, an embedding.
+\end{proof}
+
+\begin{caution}[Which part of this needs the hypothesis]
+For notes 5--8 it matters that the $\psi_s$ are members of the
+\emph{distinguished} basis, not merely eigenfunctions: Theorem~2.1 applies
+only to basis elements, and every later argument feeds these particular
+functions into it.  Lemma~\ref{lem:embedding} itself, however, uses no
+sparsity at all --- only $C^1$ convergence of eigenfunction expansions --- so
+it holds on an arbitrary closed manifold for an arbitrary orthonormal
+eigenbasis.  Note~14 uses it in exactly that generality, on manifolds which by
+note~5 admit no $N$-product basis whatsoever.
+\end{caution}
+
+Lift them to phase space by $f_s=\psi_s\circ\pi$ and set
+\begin{equation}\label{eq:Psi}
+    \Psi=(f_1,\ldots,f_m,\;Xf_1,\ldots,Xf_m):S^*M\longrightarrow\R^{2m}.
+\end{equation}
+
+\begin{lemma}\label{lem:Psi-embedding}
+$\Psi$ is an embedding of $S^*M$, with compact --- hence closed --- image
+$\Psi(S^*M)\subset\R^{2m}$.
+\end{lemma}
+
+\begin{proof}
+The first block determines $x$ because $F$ is injective.  Since
+$Xf_s(x,v)=d\psi_s(x)v$ and the $d\psi_s(x)$ span $T_x^*M$, the second block
+then determines $v$; so $\Psi$ is injective.  Its differential is injective as
+well: the first block is an immersion in the $x$ variables, and on a vertical
+vector the first block vanishes while the second acts by the injective linear
+map $w\mapsto(d\psi_s(x)w)_s$.  An injective immersion of a compact manifold is
+an embedding with compact image.
+\end{proof}
+
+\begin{idea}
+$\Psi$ is what makes ``rotating phases'' meaningful in note~6.  A point of
+phase space will be manipulated by manipulating the finite list of numbers
+$\Psi(z)$, and closedness of $\Psi(S^*M)$ is what guarantees that the manipulated
+list is still the list of an honest point of $S^*M$.
+\end{idea}
+
+\section{Sparse products force the metric to be analytic}
+
+\begin{lemma}[Analytic bootstrap]\label{lem:analytic}
+Assume $(M,g)$ admits an $N$-product basis.  Then $M$ carries a real-analytic
+atlas in which $g$, every
+basis eigenfunction, the bundle $S^*M$ and the geodesic flow are all real
+analytic.
+\end{lemma}
+
+\begin{proof}
+Fix $p\in M$ and choose $\psi_1,\ldots,\psi_n$ from the family of
+Lemma~\ref{lem:embedding} with independent differentials at $p$; use
+$x=(\psi_1,\ldots,\psi_n)$ as local coordinates near $p$.  The Leibniz rule for
+$\Delta$, that is \textup{(1.3)}, reads
+\[
+    2\ip{\nabla f}{\nabla h}_g=f\Delta h+h\Delta f-\Delta(fh).
+\]
+Apply it with $f=\psi_k$, $h=\psi_l$.  By sparsity $\psi_k\psi_l=\sum_m
+a^{kl}_m\chi_m$ is a sum of at most $N$ basis elements, with
+$\Delta\chi_m=\mu_m\chi_m$, so
+\begin{equation}\label{eq:metric-from-eigen}
+    g^{kl}
+    =\ip{\nabla\psi_k}{\nabla\psi_l}_g
+    =\tfrac12\sum_ma^{kl}_m\bigl(\lambda_k+\lambda_l-\mu_m\bigr)\chi_m .
+\end{equation}
+Thus each inverse metric coefficient is a \emph{finite} linear combination of
+eigenfunctions with constant coefficients.
+
+Let $S=\{u^1,\ldots,u^s\}$ be the finite set consisting of
+$\psi_1,\ldots,\psi_n$ and every $\chi_m$ occurring in
+\eqref{eq:metric-from-eigen}.  The displayed identity says explicitly that
+\[
+    g^{kl}=G^{kl}(u^1,\ldots,u^s),
+\]
+where each $G^{kl}$ is linear.  The inverse matrix $g_{kl}=G_{kl}(u)$ and
+$\abs g^{1/2}$, where $\abs g=\det(g_{ij})$, are analytic functions of $u$ on
+the open cone where
+$(G^{kl}(u))$ is positive definite.  Writing
+\[
+    \Delta_g u^A
+    =-\abs g^{-1/2}\partial_i
+       \bigl(\abs g^{1/2}g^{ij}\partial_j u^A\bigr)
+    =\mu_Au^A
+\]
+and moving the first-order terms to the right therefore gives the closed
+system
+\begin{equation}\label{eq:analytic-system}
+    G^{ij}(u)\,\partial_i\partial_j u^A
+    =F^A(u,\partial u),
+    \qquad A=1,\ldots,s,
+\end{equation}
+with each $F^A$ real analytic.  Its principal symbol is
+$G^{ij}(u)\xi_i\xi_j$ times the identity in the $A$-index, so after shrinking
+the coordinate neighbourhood it is uniformly elliptic.  Morrey's analytic
+regularity theorem for analytic quasilinear elliptic systems \cite{Morrey}
+applied to \eqref{eq:analytic-system} makes every $u^A$, and hence every
+$g^{kl}$, real analytic in $x$.
+
+Once $g$ is analytic in these charts, analytic elliptic regularity for
+$\Delta_g-\mu$ makes \emph{every} eigenfunction analytic.  The transition map
+between two eigenfunction-coordinate charts has eigenfunctions as its
+components and an invertible Jacobian, so it and its inverse are analytic.
+Thus the charts form an analytic atlas.  Finally $S^*M$ and the geodesic
+vector field are analytic in this atlas, and the local flow of an analytic
+vector field is analytic.
+\end{proof}
+
+\begin{checkpoint}
+Finite spectral support is exactly what closes the system: if an individual
+product in \eqref{eq:metric-from-eigen} had an infinite expansion, no finite
+elliptic system would appear.  No uniform bound on the number of terms is used,
+so this lemma holds whenever $M$ admits a finite product basis --- it is one
+of the very few results in the project that does.
+\end{checkpoint}
+
+\section{How analyticity is actually used}
+
+For a separate quantitative characterization, see \emph{Exponential spectral
+multiplication and real-analytic metrics},
+\href{run:../spectral-characterizations/19-analytic-triple-products.tex}{Note~19 on analytic triple products}. It treats exponential
+triple-product decay and a converse via geodesic analyticity and finite
+eigenfunction jets. Its Section~8 relates the finite-product bootstrap above
+to those estimates; that companion is not used in this note's proof.
+
+Only two consequences are ever invoked, and it is worth stating them so that
+later notes can cite them without re-deriving:
+
+\begin{enumA}
+\item\label{item:A1} If $h$ is real analytic on a connected analytic manifold
+$Z$ and $h\not\equiv0$, then $\{h\ne0\}$ is open and \emph{dense}, and
+$\{h=0\}$ has empty interior.
+\item\label{item:A2} Two analytic functions agreeing on a dense subset of a
+connected analytic manifold agree everywhere.  (For this, continuity already
+suffices; the statement is recorded here because in every application the
+dense set on which agreement is known is produced by \ref{item:A1} or by
+Baire, and the two facts are used in tandem.)
+\end{enumA}
+
+\ref{item:A1} is what turns ``the maximum number of frequencies is attained
+somewhere'' into ``it is attained on a dense open set'' (note~6,
+regular set), and what turns ``at most $N$ Fourier modes are nonzero at each
+point'' into ``at most $N$ modes are nonzero as functions'' (note~7).
+\ref{item:A2} is what lets constructions defined at rationally independent
+points be extended to the whole regular set.
+
+\begin{caution}
+Analyticity is not used to make anything converge, and it is not used before
+note~5.  In particular Theorem~2.1 is proved without it.  This matters: if one
+day the analytic bootstrap were found to have a gap, notes 2 and 3 would
+survive intact.
+\end{caution}
+
+\begin{thebibliography}{9}
+\bibitem{BBG} P.~B\'erard, G.~Besson, S.~Gallot, \emph{Embedding Riemannian
+manifolds by their heat kernel}, Geom. Funct. Anal. \textbf{4} (1994),
+373--398.
+\bibitem{Morrey} C.~B.~Morrey, \emph{On the analyticity of the solutions of
+analytic non-linear elliptic systems of partial differential equations},
+Amer. J. Math. \textbf{80} (1958), 198--218.
+\end{thebibliography}
+
+\end{document}

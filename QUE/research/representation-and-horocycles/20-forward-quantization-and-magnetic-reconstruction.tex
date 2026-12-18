@@ -1,0 +1,1644 @@
+% Maintained standalone source.
+\documentclass[11pt]{article}
+\input{../../support/continuation_preamble.tex}
+\title{Note 20: Forward quantization and magnetic reconstruction\\[0.4em]\large Continuation of the QUE research handoff}
+\author{}
+\date{11 November 2026}
+\begin{document}
+% Preserve the numbering of the original bibliography.
+\nocite{Handoff2026,AZ2007,Han2026,CL2026,Furstenberg1973,
+BernsteinReznikov2002,TanisVishe2015,NISTDLMF,Ratner1987,PPS2015,
+PPSerratum2019}
+\maketitle
+
+\begin{abstract}
+Two constructions isolate the missing quantum estimates. A positive,
+frequency-tight boundary regularization represents every quantum limit
+and supplies a common Fourier register; the required boundary row bounds
+remain open. For forward propagation, the exact hyperbolic quantization
+identity gives a finite WKB approximation at every fixed logarithmic
+multiple. An automorphic square-sum bound yields sharp reconstruction
+with half an angular derivative and justifies the leading imaginary-coupling
+amplitude below twice logarithmic time. The resulting trace estimate
+still has a positive exponential loss. Magnetic ensemble and polarization
+bounds control different charge scales; the retained countermodels
+identify why they do not control coherent reconstruction of the actual
+fixed-observable cocycle.
+\end{abstract}
+\QUEContinuationContext
+\tableofcontents
+\clearpage
+
+\section{Scope, notation, and the exact boundary identity}\label{fw:scope}
+
+\status{This note proves forward approximation and magnetic-ensemble estimates, and records rigorous obstructions to several proposed reconstruction estimates. It does not prove quantum unique ergodicity. The marginal rigidity theorems in the supplied handoff are accepted prior inputs.}
+
+Let $M$ be a fixed closed oriented hyperbolic surface of curvature $-1$,
+$Y=SM$, and let $dA$ and $L$ be probability area and Liouville measure.
+An eigenfunction in this note is normalized in $L^2(dA)$:
+\[
+ \Delta u=Eu,\qquad \norm u_2=1,\qquad
+ r=\sqrt E,\quad \lambda=\sqrt{E-\tfrac14},\quad h=\lambda^{-1}.
+\]
+We only use the principal-series range $E>1/4$; this includes all sufficiently
+large energies. The distinction between $r$ and $\lambda$ is retained.
+For a vector normalized in the handoff's $L^2(dV)$ convention, multiply by
+$\sqrt{\operatorname{area}(M)}$ before applying probability-normalized formulas.
+All assertions are uniform over unit vectors in a whole eigenspace.
+
+Use the handoff's frame
+\[
+ [V_{\rm vert},X]=H_{\rm rig},\qquad
+ [V_{\rm vert},H_{\rm rig}]=-X,\qquad
+ [X,H_{\rm rig}]=-V_{\rm vert}.
+\]
+Define the stable and unstable horocyclic fields by
+\[
+ U=H_{\rm rig}-V_{\rm vert},\qquad
+ W=H_{\rm rig}+V_{\rm vert}.
+\]
+Then
+\begin{equation}\label{fw:brackets}
+ [X,U]=U,\quad [X,W]=-W,\quad [U,W]=2X,
+ \quad U(a\circ G_t)=e^{-t}(Ua)\circ G_t,
+ \quad W(a\circ G_t)=e^t(Wa)\circ G_t.
+\end{equation}
+These signs matter. A frame in which $(U-W)/2$ is called the vertical field
+uses the opposite fibre orientation to the handoff.
+
+Write $Q_u(a)=\Op_h^\Gamma(a)u$ for the hyperbolic quantization acting on
+the fixed eigenfunction. We use the exact boundary formula and the
+normalized raising/lowering realization of its angular components
+\cite[\S3]{AZ2007}, and the frame calculus in \cite[\S\S4--5]{Han2026}:
+\begin{equation}\label{fw:exact-delta}
+ (\Delta-r^2)Q_u(a)
+ =Q_u\bigl((-X^2-U^2-2\iu\lambda X)a\bigr),
+ \qquad fQ_u(a)=Q_u(fa)
+\end{equation}
+for scalar multiplication by a base function $f$.
+If $V_{\rm vert}a_m=\iu m a_m$ and $v_{u,m}$ is the normalized weight-$m$
+vector obtained from $u$, then
+\begin{equation}\label{fw:synthesis}
+ Q_u(a)=\sum_{m\in\Z}a_{-m}v_{u,m},\qquad \norm{v_{u,m}}_2=1.
+\end{equation}
+Smoothness makes this series converge. In particular,
+\begin{equation}\label{fw:angular-bound}
+ \norm{Q_u(a)}_2\le\sum_m\norm{a_m}_\infty
+ \le C\bigl(\norm a_\infty+\norm{V_{\rm vert}^2a}_\infty\bigr).
+\end{equation}
+The last inequality follows by twice integrating by parts in the circle
+variable and summing $m^{-2}$. It is not an $L^2(Y)\to L^2(M)$ estimate.
+
+\part{Quantum targets and the positive boundary state}
+
+\section{The fixed-generator constraint and the unresolved trace estimate}\label{fw:remaining}
+
+Fix $f\in C^\infty(M;\R)$, put
+\[
+ J_t=\int_0^t f\circ G_s\,ds,
+\]
+and consider $e^{zJ_t}$ for $z\in\C$. The common generator gives the exact identities
+\begin{equation}\label{fw:cocycle}
+ XJ_t=f\circ G_t-f,
+ \qquad J_{t+s}=J_t+J_s\circ G_t,
+ \qquad J_0=0,\qquad\partial_tJ_t=f\circ G_t.
+\end{equation}
+For fixed $f,t$, the first identity determines a smooth $J_t$ up to a
+constant: the difference of two solutions is $X$-invariant and hence
+constant by ergodicity. Centering fixes the constant. The local
+counterexamples in Section~\ref{fw:obstructions} do not have this common
+generator, independent of $u,r,t$.
+
+The exact spectral note defines
+\[
+ \Phi_R(s,t)=\int_{\R}\frac{\pi}{2(\cosh\pi v+1)}
+ \log\left[N_R^{-1}
+ \norm{e^{t(\iu P+\frac s2(1+\iu v)f)}Q_R}_{\HS}^2\right]dv,
+\]
+where $P=\sqrt\Delta$, $Q_R=\one_{[R,2R]}(P)$, and
+$N_R=\rank Q_R\asymp R^2$.
+Define
+\[
+ F_f(c,s)=\limsup_{R\to\infty}\frac{\Phi_R(s,c\log R)}{c\log R}.
+\]
+The sufficient estimate is
+\begin{equation}\label{fw:trace-target}
+ \limsup_{s\downarrow0}\limsup_{c\to\infty}F_f(c,s)/s\le0
+\end{equation}
+for every real centered $f$, and therefore also for $-f$.
+The exact amplifier then gives uniform scalar equidistribution and,
+using the accepted handoff rigidity theorem, QUE.
+
+\section{A positive boundary regularization of the exact state}
+\label{fw:positive-boundary-regularization}
+
+This section retains the principal parameter $\lambda=\sqrt{E-1/4}$.
+Put $\mathcal V=\operatorname{area}(M)$, identify the boundary with
+$\mathbb T$, and use $dm(\theta)=d\theta/(2\pi)$ for its Fourier
+convention. Let $T=T_{\lambda,u}$ be the Poisson boundary distribution
+of the probability-normalized eigenvector $u$, and let
+$T^c=T_{\lambda,\overline u}$. The superscript does not mean
+pointwise conjugation of the boundary distribution: both Poisson
+transforms here have exponent $s=1/2+\iu\lambda$.
+Write $t_k=\widehat T(k)$ and $D_\theta=-\iu\partial_\theta$.
+The compact-picture realization identifies $|t_k|$ with the absolute
+value at the disk origin of the corresponding normalized raised
+vector. The Bernstein--Reznikov bounds
+\cite[Corollary~2.3 and equation~(2.4)]{BernsteinReznikov2002} give
+\begin{equation}\label{fw:boundary-BR}
+ \sum_{|k|\le K}|t_k|^2\le C_M(K+\lambda),\qquad
+ \sum_{|k|\le K}|t_k|^2\ge c_MK
+       \quad(K\ge C_M\lambda),
+\end{equation}
+for $\lambda\ge1$, uniformly over unit vectors in every eigenspace.
+In particular $T\in H^{-1/2-\delta}(\mathbb T)$ for each $\delta>0$.
+
+\subsection{Exact multipliers and the zeroth row}
+
+Let $K_s(\theta)=|2\sin(\theta/2)|^{-2s}$, initially in its integrable
+range and subsequently continued as a distribution. Its Fourier
+coefficients satisfy
+\begin{equation}\label{fw:KS-multipliers}
+ k_0=\frac{\Gamma(1-2s)}{\Gamma(1-s)^2},\qquad
+ \widehat K_s(k)=k_0a_k,\qquad
+ a_0=1,\quad a_{k+1}/a_k=\frac{k+s}{k+1-s}.
+\end{equation}
+These formulas follow by the beta integral for $k=0$ and integration
+by parts for the recurrence, followed by continuation. Here
+$a_{-k}=a_k$ and $|a_k|=1$. Let $A_s$ denote the unitary Fourier
+multiplier $a_k$. Comparing the leading radial Taylor coefficients
+$(s)_k/k!$ and $(1-s)_k/k!$ in the Poisson transforms gives
+\begin{equation}\label{fw:KS-reality}
+ A_sT^c=\overline T,
+ \qquad a_k\widehat{T^c}(k)=\overline{t_{-k}}.
+\end{equation}
+This identity holds for complex eigenvectors as well as real ones.
+
+Put $w(\alpha,\beta)=|e^{\iu\alpha}-e^{\iu\beta}|^2$.
+Multiplication of $K_s$ by $w=2-2\cos(\alpha-\beta)$ takes a second
+finite difference of its multipliers. Formula~\eqref{fw:KS-multipliers}
+gives the exact result
+\begin{equation}\label{fw:weighted-KS}
+ \widehat{wK_s}(k)
+ =k_0\frac{(4\lambda^2+2\iu\lambda)a_k}
+                 {k^2+\lambda^2+\iu\lambda-1/4}.
+\end{equation}
+The function $wK_s=|2\sin(\theta/2)|^{1-2\iu\lambda}$ is integrable;
+the identity also follows directly from its beta integral.
+
+Use the revised normalization of \cite[equation (1.5) and Theorem 1.2]{AZ2007},
+as given in the
+\href{https://irma.math.unistra.fr/~anantharaman/zelditchZAA.pdf}{author's
+revised version}:
+\begin{equation}\label{fw:PS-normalizer}
+ N_\lambda=2^{1+2\iu\lambda}\sqrt\pi\,
+          \frac{\Gamma(\iu\lambda)}{\Gamma(1/2+\iu\lambda)},
+ \qquad N_\lambda k_0=\frac{\coth(\pi\lambda)}{\lambda}.
+\end{equation}
+The second equality is the duplication and reflection calculation.
+For the present normalization of $u$, the normalized PS current is
+$\mathcal V^{-1}N_\lambda K_s(\alpha-\beta)T(d\alpha)T^c(d\beta)$
+off the diagonal. The factor $\mathcal V^{-1}$ converts the source's
+area-$L^2$ convention to probability area. For complex vectors the
+first endpoint is the Poisson direction used by $\Op^\Gamma$.
+
+\paragraph{The ordered bilinear comparison.}
+This requires more than polarization of real diagonal identities.
+If $u,v$ have the same eigenvalue, substitute their Poisson formulas
+directly to obtain, for a smooth fundamental-domain cutoff $\chi$,
+\[
+ \inner{\Op^\Gamma(a)u}v_{L^2(dA)}
+ =\frac1{\mathcal V}\int_{\mathbb D}\chi(z)
+   \iint a(z,\alpha)e^{s(B(z,\alpha)+B(z,\beta))}
+       T_{\lambda,u}(d\alpha)T_{\lambda,\overline v}(d\beta)
+                         \,dV(z).
+\]
+If $d_{\alpha,\beta}(z)$ denotes distance to the geodesic joining
+the two endpoints, the geometric identity in
+\cite[Lemmas 4.1--4.4]{AZ2007} is
+\[
+ e^{B(z,\alpha)+B(z,\beta)}
+   =\frac4{|e^{\iu\alpha}-e^{\iu\beta}|^2
+                   \cosh^2 d_{\alpha,\beta}(z)}.
+\]
+The same change to geodesic and horocycle coordinates therefore gives
+the exact ordered formula
+\[
+ \inner{\Op^\Gamma(a)u}v_{L^2(dA)}
+ =\frac{2^{2s}}{\mathcal V}
+       \inner{\mathrm{PS}_{u,\overline v}}{\mathcal L_\lambda(\chi a)},
+ \qquad
+ \mathcal L_\lambda f(g)=\int_\R(1+x^2)^{-s}f(gn_x)\,dx,
+\]
+where $\mathrm{PS}_{u,\overline v}$ is the unnormalized ordered
+current. No endpoints have been interchanged or averaged. The
+stationary-phase expansion and finite inverse in the proof of
+\cite[Theorem 1.1, \S4.2]{AZ2007} act on $\mathcal L_\lambda$, not
+on equality of its two boundary factors. They thus give the same
+fixed-test $O_a(\lambda^{-1})$ comparison for this ordered pair.
+The bounds are uniform for $\norm u_2,\norm v_2\le1$: the boundary
+distribution estimates are polynomial in $\lambda$ with these norm
+factors, and the Wigner pairing is bounded by the operator norm of
+the fixed quantization. Setting $v=u$ proves the asserted complex
+version, including its reversal-odd part. The normalization follows
+by setting $a=1$, or by the same ordered calculation of Theorem 1.2.
+
+Define the weighted current on the whole torus by symmetric Fourier
+cutoffs of $T$ and $T^c$, and denote the resulting distribution by
+$\mathcal J_{\lambda,u}$. This extension is justified below; no
+unjustified multiplication of distributions on the diagonal is used.
+Its zeroth second-coordinate Fourier row is exactly
+\begin{equation}\label{fw:PS-zero-row}
+ \mathcal J_{\lambda,u;0}
+ =\frac{\coth(\pi\lambda)(4\lambda+2\iu)}{\mathcal V}
+          T\mathcal R_\lambda\overline T,
+ \qquad
+ \mathcal R_\lambda
+   =(D_\theta^2+\lambda^2+\iu\lambda-1/4)^{-1}.
+\end{equation}
+For $0<\delta<1/2$, the second factor belongs to
+$H^{3/2-\delta}$ and multiplication by it is continuous on
+$H^{-1/2-\delta}$. Thus this row has a canonical Sobolev-product
+meaning, agreeing with the Fourier-cutoff definition.
+
+There is a positive leading expression. If
+$v=\mathcal R_\lambda\overline T$, then
+\begin{equation}\label{fw:boundary-energy-identity}
+ Tv=|v'|^2+(\lambda^2-1/4)|v|^2
+       -\iu\lambda|v|^2-\partial_\theta(v\overline{v'}).
+\end{equation}
+The identity follows first for finite cutoffs and then in distributions.
+Dyadic summation of \eqref{fw:boundary-BR} gives
+\[
+ \norm v_2^2\le C_M\lambda^{-3},\qquad
+ \norm{v'}_2^2\le C_M\lambda^{-1}.
+\]
+Consequently $\lambda Tv$ differs from the positive density
+$\lambda(|v'|^2+(\lambda^2-1/4)|v|^2)$ by
+$O_M(\lambda^{-1})$ against fixed $C^1$ tests. This positivity does
+not supply a positive-order Sobolev bound for the density.
+
+\subsection{A global positive limit and absence of diagonal mass}
+
+The useful regularized boundary vector is
+\begin{equation}\label{fw:regularized-boundary-vector}
+ b_{\lambda,u}
+   =\sqrt\lambda(D_\theta^2+\lambda^2)^{-1/2}T,
+ \qquad
+ b_k=\frac{\sqrt\lambda\,t_k}{\sqrt{k^2+\lambda^2}}.
+\end{equation}
+It is an $L^2(dm)$ vector. The two bounds in
+\eqref{fw:boundary-BR} give
+\begin{equation}\label{fw:boundary-tightness}
+ c_M\le\norm{b_{\lambda,u}}_2^2\le C_M,
+ \qquad
+ \sum_{|k|>A\lambda}|b_k|^2\le C_M/A
+ \quad(A\ge C_M).
+\end{equation}
+For the lower bound take $K=C\lambda$ in
+\eqref{fw:boundary-BR}; for the upper and tail bounds sum dyadic
+frequency intervals. The vector has not been normalized to mass one.
+
+\begin{proposition}[Boundary realization of every quantum limit]
+\label{fw:boundary-limit-realization}
+Let normalized exact eigenvectors $u_j$ have quantum limit $\mu$ and
+$\lambda_j\to\infty$. After a further subsequence, the vectors
+$b_{\lambda_j,u_j}$ have a positive semiclassical measure $\nu$ on
+$T^*\mathbb T=\mathbb T\times\R$, with parameter $\lambda_j^{-1}$,
+and
+\begin{equation}\label{fw:boundary-limit-map}
+ \mathcal B\mu=\frac4{\mathcal V}F_*\nu,
+ \qquad
+ F(\theta,\xi)=(\theta,\theta-2\operatorname{arccot}\xi).
+\end{equation}
+Here $\operatorname{arccot}\xi\in(0,\pi)$, and $\mathcal B\mu$ is
+the global weighted current from Note~18. In particular,
+\begin{equation}\label{fw:boundary-zero-limit}
+ \operatorname{pr}_{1*}\mathcal B\mu
+   =\frac4{\mathcal V}\lim_{j\to\infty}
+                         |b_{\lambda_j,u_j}|^2dm.
+\end{equation}
+The limits in this proposition are against fixed tests.
+\end{proposition}
+
+\begin{proof}
+For fixed integers $m,n$, put $d=m+n$. Expanding the kernel and
+using \eqref{fw:KS-reality} and \eqref{fw:weighted-KS} gives
+\begin{align}
+ \widehat{\mathcal J_{\lambda,u}}(m,n)
+ &=\frac{\coth(\pi\lambda)(4+2\iu/\lambda)}{\mathcal V}
+    \sum_{k\in\Z}b_{k+d}\overline{b_k}
+           R_{k,m,n}\frac{a_{k+n}}{a_k},
+       \label{fw:PS-Fourier-coefficient}\\
+ R_{k,m,n}
+ &=\frac{\sqrt{((k+d)^2+\lambda^2)(k^2+\lambda^2)}}
+               {(k+n)^2+\lambda^2+\iu\lambda-1/4}.
+       \label{fw:PS-multiplier-ratio}
+\end{align}
+For $\lambda\ge1$, the ratio is bounded by
+$C\langle m\rangle\langle n\rangle$, independently of $k$.
+Cauchy--Schwarz makes the series absolutely convergent and bounds
+the Fourier coefficients polynomially in $m,n$, uniformly in
+$\lambda$ and $u$. These bounds also hold for the cutoff products.
+They prove convergence in $\mathcal D'(\mathbb T^2)$ and hence
+justify the definition of $\mathcal J_{\lambda,u}$. On each compact
+subset off the diagonal the kernel is smooth, so this extension
+agrees with the original weighted PS distribution there.
+
+For each fixed $m,n$, elementary estimates give, uniformly for all $k$,
+\[
+ R_{k,m,n}=1+O_{m,n}(\lambda^{-1}),\qquad
+ \frac{a_{k+n}}{a_k}
+   =p_n(k/\lambda)+O_n(\lambda^{-1}),\qquad
+ p_n(\xi)=\left(\frac{\xi+\iu}{\xi-\iu}\right)^n.
+\]
+For the second formula use the finite product in
+\eqref{fw:KS-multipliers}, also when $n<0$.
+The first formula follows by comparing each quadratic expression
+with $k^2+\lambda^2$. Thus
+\begin{equation}\label{fw:boundary-Fourier-asymptotic}
+ \widehat{\mathcal J_{\lambda,u}}(m,n)
+ =\frac4{\mathcal V}\sum_k b_{k+d}\overline{b_k}\,p_n(k/\lambda)
+       +O_{M,m,n}(\lambda^{-1}).
+\end{equation}
+In particular the $n=0$ coefficients differ from those of
+$4|b_{\lambda,u}|^2/\mathcal V$ by $O_{M,m}(\lambda^{-1})$.
+
+The $L^2$ bound gives a subsequential positive semiclassical measure
+$\nu$. The tail bound in \eqref{fw:boundary-tightness} prevents
+loss of mass at $|\xi|=\infty$. It also permits bounded symbols
+$e^{-\iu d\theta}p_n(\xi)$ in the limiting pairing, by cutting off
+$|\xi|\le A$ first and then letting $A\to\infty$.
+The sum in \eqref{fw:boundary-Fourier-asymptotic} is this
+pseudodifferential pairing up to $O_{m,n}(\lambda^{-1})$, since
+changing the multiplier argument from $k/\lambda$ to
+$(k+d)/\lambda$ costs that amount. Finally,
+\[
+ e^{-\iu mF_1(\theta,\xi)-\iu nF_2(\theta,\xi)}
+    =e^{-\iu(m+n)\theta}p_n(\xi).
+\]
+The polynomial Fourier bound proves that
+$\mathcal J_{\lambda_j,u_j}\to4F_*\nu/\mathcal V$ in
+distributions on the full torus. This limit is a finite positive
+measure. It has zero mass on the diagonal, because $F$ maps finite
+$\xi$ into its complement and there was no escape of frequency mass.
+
+For a fixed compact endpoint test away from the diagonal, insertion
+of a fixed compactly supported flow-time factor turns it into a test
+on the lifted unit tangent bundle. It descends by a finite deck sum
+to a fixed smooth test on $Y$. The normalized PS--Wigner comparison
+\cite[Theorem 1.1]{AZ2007}, in its ordered bilinear form, then identifies
+the limit with $\mathcal B\mu$ on this open set. That comparison is
+uniform over unit vectors in an eigenspace, and its bilinear proof
+applies to $u,\overline u$. The geometric current $\mathcal B\mu$
+is a finite measure with zero diagonal mass by its positive geometric
+construction. The two measures therefore agree globally. Projection
+to the first coordinate proves \eqref{fw:boundary-zero-limit}.
+\end{proof}
+
+\begin{corollary}[An actual common Fourier register]
+\label{fw:boundary-finite-register}
+Choose $A_\lambda\to\infty$ with
+$\log A_\lambda=o(\log\lambda)$, and let
+$P_\lambda=\one_{\{|D_\theta|\le A_\lambda\lambda\}}$.
+For all sufficiently large eigenfrequencies, the unit vectors
+\[
+ \psi_{\lambda,u}
+   =\frac{P_\lambda b_{\lambda,u}}
+                {\norm{P_\lambda b_{\lambda,u}}_2}
+ \quad\hbox{belong to the same space }\operatorname{Ran}P_\lambda,
+ \qquad
+ \dim\operatorname{Ran}P_\lambda=\lambda^{1+o(1)}.
+\]
+Uniformly over the eigenspace, their pure density matrices differ
+from those of $b_{\lambda,u}/\norm{b_{\lambda,u}}_2$ in trace norm
+by $O_M(A_\lambda^{-1/2})$.
+\end{corollary}
+\begin{proof}
+The lost squared norm is at most $C_M/A_\lambda$ by
+\eqref{fw:boundary-tightness}, while the total squared norm is
+bounded below. The pure-state trace-distance formula therefore gives
+the asserted error. The rank is $2\lfloor A_\lambda\lambda\rfloor+1$.
+\end{proof}
+
+Consequently any positive contractions already acting on this boundary
+state can be compressed to one common register. If their average
+satisfies an operator inequality $\int E(t)\,d\sigma(t)\le\varepsilon I$,
+compression preserves it, and the expectation of every contraction
+changes by $O_M(A_\lambda^{-1/2})$. This supplies the ambient state and
+dimension exponent $1$ for the information theorem in Note~21.
+It does not supply the effects required there: their actual averaged
+contraction, simultaneous success probabilities, and parameter total
+correlation still require separate estimates. In particular, a single
+state independent of a parameter satisfies
+$\int\Tr(E(t)\rho)\,d\sigma(t)\le\varepsilon$ under the displayed
+average bound. A nonvanishing adaptive success cannot be inferred by
+merely placing that fixed state in a finite-dimensional space.
+
+Nor does the Hausdorff dimension of a limiting endpoint carrying set
+give the smaller register of rank $\lambda^d$ discussed in Note~21.
+Weak convergence controls the mass in each fixed neighborhood of that
+set. It supplies no concentration rate in neighborhoods of width
+$\lambda^{-1}$. Choosing neighborhoods that shrink arbitrarily slowly
+preserves the dimension exponent $1$, unless an additional quantitative
+estimate relates their scale to $\lambda$.
+
+\begin{proposition}[The lattice and intertwiner preserve two endpoint foliations]
+\label{fw:two-endpoint-foliations}
+At the level of canonical transformations, words in the boundary
+lattice action and the Knapp--Stein reality involution preserve or
+exchange the two endpoint foliations. Conjugating first-endpoint
+observables by these words supplies only reparametrizations of
+first- or second-endpoint observables.
+\end{proposition}
+\begin{proof}
+For a boundary M\"obius map $\gamma$, write
+$J_\gamma(\theta)=\gamma'(\theta)>0$ in angular coordinates.
+The boundary-density action for the Poisson exponent $s$ uses
+$1-s=1/2-\iu\lambda$. Its canonical transformation is
+\[
+ C_\gamma(\theta,\xi)
+ =\left(\gamma\theta,
+        \frac{\xi+\partial_\theta\log J_\gamma(\theta)}
+             {J_\gamma(\theta)}\right).
+\]
+Differentiating
+$|\gamma a-\gamma b|^2=J_\gamma(a)J_\gamma(b)|a-b|^2$
+in the first endpoint verifies
+$F\circ C_\gamma=(\gamma,\gamma)\circ F$.
+The phase increments in \eqref{fw:KS-multipliers} give the
+Knapp--Stein canonical transformation
+$(\theta,\xi)\mapsto(\theta-2\operatorname{arccot}\xi,\xi)$.
+Complex conjugation reverses $\xi$, so the reality involution becomes
+endpoint exchange after applying $F$.
+
+Simultaneous lattice action on the endpoints commutes with their
+exchange. Every resulting endpoint transformation is therefore
+$(a,b)\mapsto(\gamma a,\gamma b)$ or
+$(a,b)\mapsto(\gamma b,\gamma a)$. Its pullback sends $f(a)$ to
+$f(\gamma a)$ or $f(\gamma b)$, proving the assertion.
+\end{proof}
+
+The boundary regularizer changes amplitudes under these operations;
+it does not change their canonical transformations on compact momentum
+sets. Consequently counting many lattice conjugations does not by
+itself provide many independent transverse measurement foliations
+for the information argument. This is a limitation of that proposed
+many-basis step, not of all operators generated from the boundary
+data. Superpositions, products involving additional variables, or
+crossratio-dependent operators may have other effects, but their
+averaged contraction and simultaneous success estimates remain to be
+proved on the actual common state.
+
+\paragraph{The remaining quantum estimate.}
+The zeroth-row criterion in Note~18 makes it sufficient to prove,
+for every $\epsilon>0$, bounds independent of the fixed cutoff $K$ for
+\[
+ \limsup_{\lambda\to\infty}
+ \sup_{\substack{\Delta u=(\lambda^2+1/4)u\\\norm u_{L^2(dA)}=1}}
+ \sum_{|m|\le K}(1+m^2)^{-\epsilon}
+       \left|\int_{\mathbb T}e^{-\iu m\theta}
+                              |b_{\lambda,u}(\theta)|^2dm(\theta)
+       \right|^2.
+\]
+The limsup runs over eigenfrequencies, and $K$ is held fixed before
+that limit. This is a sufficient estimate, not a consequence of
+\eqref{fw:boundary-tightness}. Those bounds give only bounded total
+mass and tightness in the rescaled cotangent variable. The exact
+reality condition and both square-sum bounds still permit atomic
+limits in the nonautomorphic model recorded in Note~22. Any gain
+must use additional consequences of the actual lattice covariance.
+
+\part{Forward propagation and angular reconstruction}
+
+\section{A finite square-root expansion}\label{fw:sqrt}
+
+Let $D_\lambda=-X^2-U^2-2\iu\lambda X$. Repeated use of
+\eqref{fw:exact-delta} gives
+\[
+ (\Delta-r^2)^kQ_u(a)=Q_u(D_\lambda^ka).
+\]
+For integers $p,q\ge0$, write $\norm a_{p,q}$ for a fixed finite sum of
+supremum norms of frame derivatives containing at most $p$ occurrences
+of $X,U$ and at most $q$ occurrences of $W$. We include all orderings;
+changing the precise finite collection only changes constants.
+
+\begin{lemma}[Global scalar remainder]\label{fw:scalar-taylor}
+For every integer $K\ge0$ there is $C_K$ such that, for $x\ge0$ and $r>0$,
+\[
+ \left|\sqrt x-r\sum_{k=0}^{K}
+ \binom{1/2}{k}\left(\frac{x-r^2}{r^2}\right)^k\right|
+ \le C_Kr^{-2K-1}|x-r^2|^{K+1}.
+\]
+\end{lemma}
+\begin{proof}
+Scale to $r=1$. The quotient by $|x-1|^{K+1}$ has a finite limit at $x=1$,
+is bounded at $x=0$, and is bounded as $x\to\infty$. Thus no spectral
+localization near $r^2$ is required.
+\end{proof}
+
+\begin{proposition}[Finite expansion on exact eigenfunctions]\label{fw:finite-expansion}
+For each $N\ge0$ there are differential operators $L_0,\ldots,L_N$,
+polynomials in $X,U$ with constant coefficients, such that, for
+$0<h\le h_0$ with any fixed sufficiently small $h_0$,
+\begin{equation}\label{fw:finite-expansion-eq}
+ \norm{\iu(P-r)Q_u(a)-Q_u\left(\sum_{j=0}^{N}h^jL_ja\right)}_2
+ \le C_Nh^{N+1}\norm a_{2N+6,2},
+ \qquad P=\sqrt\Delta.
+\end{equation}
+The first three operators are
+\begin{equation}\label{fw:first-L}
+ L_0=X,\qquad L_1=-\frac{\iu}{2}U^2,\qquad
+ L_2=\frac{XU^2+U^2X}{4}-\frac X8.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{fw:scalar-taylor} with $K=N+1$ through the spectral
+calculus of the nonnegative operator $\Delta$. Its remainder on $Q_u(a)$
+is bounded by
+\[
+ C_Nr^{-2N-3}\norm{Q_u(D_\lambda^{N+2}a)}_2.
+\]
+The power $D_\lambda^{N+2}$ has coefficients of size $O(\lambda^{N+2})$
+and at most $2N+4$ weak-stable derivatives. Equation~\eqref{fw:angular-bound}
+adds at most two unstable derivatives, so this is bounded by the right
+side of \eqref{fw:finite-expansion-eq}. Expand the remaining finite
+polynomial in $h$, using $r=h^{-1}(1+h^2/4)^{1/2}$, and retain powers
+through $h^N$. Terms of larger order satisfy the same kind of bound.
+
+For a check on the first coefficients, write formally $L=X+hL_1+h^2L_2+
+\cdots$. Since $P-r=-\iu L$, the identity to solve is
+\[
+ -2\iu rL-L^2=-2\iu\lambda X-X^2-U^2.
+\]
+Matching constant and linear powers of $h$ gives \eqref{fw:first-L}.
+This coefficient calculation does not assert convergence of an infinite
+operator series.
+\end{proof}
+
+\section{Forward WKB at every fixed logarithmic time}\label{fw:wkb}
+
+For the fixed $f$ and $J_t$ of Section~\ref{fw:remaining}, let $z\in\C$
+and put $a_0(t)=e^{zJ_t}$.
+The transport identity
+\begin{equation}\label{fw:transport-leading}
+ (\partial_t-X-zf)a_0=0,\qquad a_0(0)=1
+\end{equation}
+is exact, since $XJ_t=f\circ G_t-f$.
+
+Define $a_n(0)=0$ for $n\ge1$ by the finite recursive system
+\begin{equation}\label{fw:transport-recursion}
+ (\partial_t-X-zf)a_n=\sum_{j=1}^{n}L_j a_{n-j}.
+\end{equation}
+The transport propagator is explicit:
+\[
+ E_z(t)b=e^{zJ_t}\,b\circ G_t,
+ \qquad a_n(t)=\int_0^t E_z(t-s)
+ \sum_{j=1}^{n}L_ja_{n-j}(s)\,ds.
+\]
+Only finitely many coefficients are constructed for each prescribed $N$.
+
+\begin{lemma}[Anisotropic coefficient bounds]\label{fw:coefficient-bounds}
+Write $a_n=a_0b_n$. For fixed $n,p,q$ and $z$ in a compact subset of $\C$,
+\begin{equation}\label{fw:bn}
+ \norm{b_n(t)}_{p,q}\le C_{n,p,q,z}(1+t)^ne^{qt},
+ \quad
+ \norm{a_n(t)}_{p,q}
+ \le C_{n,p,q,z}(1+t)^n
+ e^{(q+|\Re z|\norm f_\infty)t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+All positive-order derivatives of $J_t$ using only $X,U$ are bounded
+uniformly in $t$. An $X$ derivative produces endpoint terms; a positive
+number of $U$ derivatives introduces integrable exponential contraction.
+An additional $q$ unstable derivatives cost at most $e^{qt}$.
+Commuting frame derivatives uses \eqref{fw:brackets} and does not increase
+the number of unstable factors beyond the stated allowance.
+
+Divide \eqref{fw:transport-recursion} by $a_0$. The coefficients of
+$a_0^{-1}L_j(a_0\,\cdot)$ involve only positive-order weak-stable
+derivatives of $J_t$, so their weak-stable seminorms are uniformly bounded.
+Induction and the integral formula give one power of $1+t$ per recursion.
+When unstable derivatives are distributed between coefficients and
+transport, their exponential factors multiply to at most $e^{qt}$.
+Multiplying back by $a_0$ proves the second estimate.
+\end{proof}
+
+\begin{theorem}[Finite forward approximation]\label{fw:forward-theorem}
+Let $A_{N,h}(t)=\sum_{n=0}^{N}h^na_n(t)$. For $h\le h_0$ and $t\ge0$,
+\begin{equation}\label{fw:forward-error}
+ \begin{split}
+ &\norm{e^{t(\iu(P-r)+zf)}u-Q_u(A_{N,h}(t))}_2\\
+ &\qquad\le C_{N,z,f}h^{N+1}(1+t)^{N+1}
+ e^{(2+|\Re z|\norm f_\infty)t}.
+ \end{split}
+\end{equation}
+In particular, for each fixed $c>0$ and compact set of couplings $z$,
+choosing $N$ sufficiently large makes the error tend to zero uniformly
+for $0\le t\le c\log(1/h)$.
+\end{theorem}
+\begin{proof}
+Insert $A_{N,h}$ into Proposition~\ref{fw:finite-expansion}. The recursive
+transport equations cancel every term of order $h^0,\ldots,h^N$.
+The residual is bounded in physical $L^2$ by
+\[
+ C_{N,z,f}h^{N+1}(1+t)^N
+ e^{(2+|\Re z|\norm f_\infty)t},
+\]
+using Lemma~\ref{fw:coefficient-bounds}. The perturbed physical propagator
+has norm at most $e^{|\Re z|\norm f_\infty t}$ by the energy inequality.
+Duhamel's formula, and $Q_u(A_{N,h}(0))=u$, give
+\eqref{fw:forward-error}. For $t\le c\log(1/h)$ it suffices to take
+$N+1>c(2+|\Re z|\norm f_\infty)$, with any desired additional margin.
+\end{proof}
+
+\begin{remark}[What this construction does not assert]\label{fw:wkb-limitations}
+No semigroup on a space of smooth symbols is constructed. We use a finite
+symbol expansion and the actual bounded-perturbation propagator on
+$L^2(M)$. Moreover, small pointwise coefficients $h^na_n$ do not justify
+discarding them after applying $Q_u$. Estimate~\eqref{fw:angular-bound}
+charges two unstable derivatives, whose cost is $e^{2t}$. At large fixed
+multiples of logarithmic time this can overwhelm the factor $h^n$.
+The theorem is an approximation of the vector by the full finite sum,
+not an identification of its squared norm with a classical integral of
+$|a_0|^2$.
+\end{remark}
+
+The result is consistent with the forward all-logarithmic-time phenomenon
+in \cite{Han2026}. It gives no two-sided all-logarithmic Egorov theorem;
+the critical backward remainder in that paper is equivalent to QUE.
+
+\section{A sharp angular reconstruction estimate}\label{fw:br-reconstruction}
+
+\status{The automorphic square-sum bound is an external input. The mixed
+symbol estimate, its sharp bandwidth dependence, and the leading-amplitude
+consequence below are deductions checked on 11 November 2026. They do not
+give the trace estimate needed for QUE.}
+
+Bernstein--Reznikov \cite[Corollary 2.3]{BernsteinReznikov2002} prove a
+uniform bound for the Fourier coefficients of a normalized automorphic
+functional. In the present geometric $K$-weight convention, it implies
+\begin{equation}\label{fw:br-square-sum}
+ \sup_{x\in M}\sum_{|m|\le K}|v_{u,m}(x)|^2\le C_M K,
+ \qquad K\ge C_0(1+r).
+\end{equation}
+The change from their even circle indices to the geometric indices only
+changes $C_0,C_M$. The constants are uniform in the automorphic embedding
+and in the evaluation point on the compact quotient. Rephasing the ladder
+does not change the left side. The absolute value of a weight-$m$ section
+is independent of the choice of unit tangent vector over $x$.
+For $K<C_0(1+r)$, inclusion gives only $C_M(1+r)$ from this argument;
+we do not assert a uniform $C_MK$ bound in that range.
+
+\begin{proposition}[Mixed symbol estimate]\label{fw:mixed-synthesis}
+For every smooth $a$ on $Y$ and every $K\ge C_0(1+r)$,
+\begin{equation}\label{fw:cutoff-synthesis}
+ \norm{Q_u(a)}_{L^2(M)}
+ \le C_M\left(K^{1/2}\norm a_{L^2(Y)}
+          +K^{-1/2}\norm{V_{\rm vert}a}_{L^2(Y)}\right).
+\end{equation}
+Consequently,
+\begin{equation}\label{fw:mixed-synthesis-eq}
+ \norm{Q_u(a)}_2\le C_M\left(
+ (1+r)^{1/2}\norm a_2+
+ \norm a_2^{1/2}\norm{V_{\rm vert}a}_2^{1/2}\right).
+\end{equation}
+No base derivatives of $a$ occur in these estimates.
+\end{proposition}
+\begin{proof}
+Decompose $a=a^{(0)}+\sum_{j\ge1}a^{(j)}$ into the angular cutoff
+$|m|\le K$ and the annuli $2^{j-1}K<|m|\le2^jK$.
+At each base point apply Cauchy--Schwarz to the corresponding sum in
+\eqref{fw:synthesis}, and then use \eqref{fw:br-square-sum}.
+Fibrewise Parseval and integration over the base give
+\[
+ \norm{Q_u(a^{(0)})}_2\le C_MK^{1/2}\norm{a^{(0)}}_2,
+ \qquad
+ \norm{Q_u(a^{(j)})}_2\le C_M(2^jK)^{1/2}\norm{a^{(j)}}_2.
+\]
+These inequalities also give the more precise dyadic endpoint estimate
+obtained by summing their right sides. Since
+\[
+ \sum_{j\ge1}(2^jK)^2\norm{a^{(j)}}_2^2
+ \le4\norm{V_{\rm vert}a}_2^2,
+\]
+Cauchy--Schwarz in $j$ bounds the sum of the annular terms by
+$C_MK^{-1/2}\norm{V_{\rm vert}a}_2$.
+This proves \eqref{fw:cutoff-synthesis}.
+If $A=\norm a_2>0$ and $B=\norm{V_{\rm vert}a}_2$, choose an integer
+$K$ comparable to $\max\{C_0(1+r),B/A\}$.
+The two possibilities give \eqref{fw:mixed-synthesis-eq}; $A=0$ is trivial.
+\end{proof}
+
+\begin{proposition}[Sharpness for unrestricted symbols]\label{fw:synthesis-sharp}
+On the space of $L^2(Y)$ symbols supported in $|m|\le K$, the bounded
+extension of $Q_u$ has exactly the norm
+\begin{equation}\label{fw:synthesis-row-norm}
+ \norm{Q_u}^2
+ =\operatorname*{ess\,sup}_{x\in M}
+       \sum_{|m|\le K}|v_{u,m}(x)|^2.
+\end{equation}
+In particular this norm squared is at least $2K+1$, and is comparable
+to $K$ when $K\ge C_0(1+r)$.
+\end{proposition}
+\begin{proof}
+In a local unitary frame, $Q_u$ is pointwise the row operator with entries
+$v_{u,m}(x)$. Its squared row norm is the displayed square sum. The
+upper bound follows from pointwise Cauchy--Schwarz. For the reverse
+inequality, localize near a point where that continuous square sum is
+near its maximum and choose the coefficients proportional to
+$\overline{v_{u,m}(x)}$. Smooth localizations approximate the same norm.
+The integral of the square sum against probability area is $2K+1$,
+because each ladder vector has norm one. Equation~\eqref{fw:br-square-sum}
+supplies the matching upper bound in the stated range.
+\end{proof}
+
+Thus the half-derivative bandwidth cost cannot be removed from a theorem
+for arbitrary symbols. An improvement for $e^{zJ_t}$ must use more than
+its angular bandwidth alone.
+
+\subsection{The leading unitary amplitude below twice logarithmic time}
+
+The coefficient bounds used in Lemma~\ref{fw:coefficient-bounds} also imply
+the relative estimates
+\[
+ \norm{a_n(t)}_2\le C_n(1+t)^n\norm{a_0(t)}_2,
+ \qquad
+ \norm{V_{\rm vert}a_n(t)}_2
+ \le C_n(1+t)^ne^t\norm{a_0(t)}_2.
+\]
+Indeed, write $a_n=a_0b_n$, use the bounds for $b_n,V_{\rm vert}b_n$,
+and use $|V_{\rm vert}a_0|\le C_ze^t|a_0|$.
+The constants are uniform on compact sets of $z$. Therefore
+\begin{equation}\label{fw:relative-synthesis}
+ \norm{Q_u(a_n(t))}_2
+ \le C_n(1+t)^n\bigl((1+r)^{1/2}+e^{t/2}\bigr)
+                  \norm{a_0(t)}_2.
+\end{equation}
+
+\begin{corollary}[Leading imaginary-coupling reconstruction]
+\label{fw:leading-unitary}
+Fix $f\in C^\infty(M;\R)$, a compact set of real $\tau$, and $0<c<2$.
+For arbitrary normalized exact eigenfunctions with $r\to\infty$,
+\begin{equation}\label{fw:leading-unitary-eq}
+ \sup_{0\le t\le c\log r}
+ \norm{e^{t(\iu(P-r)+\iu\tau f)}u-Q_u(e^{\iu\tau J_t})}_2
+ \longrightarrow0
+\end{equation}
+uniformly in $\tau$. In particular the norm of the second vector tends
+to one uniformly on these intervals.
+\end{corollary}
+\begin{proof}
+For $z=\iu\tau$, $\norm{a_0(t)}_2=1$.
+Choose a fixed expansion order $N$ large enough that
+Theorem~\ref{fw:forward-theorem} has vanishing error on this time
+interval. Since $h\asymp r^{-1}$ and $h(1+t)\to0$, the sum of
+\eqref{fw:relative-synthesis} for $1\le n\le N$, with factors $h^n$,
+is bounded by
+\[
+ C_N h(1+t)\bigl((1+r)^{1/2}+e^{t/2}\bigr).
+\]
+This tends uniformly to zero for $t\le c\log r$ and $c<2$.
+The physical propagator is unitary because $P-r+\tau f$ is selfadjoint.
+The final assertion follows from the reverse triangle inequality.
+\end{proof}
+
+The endpoint $c=2$ is excluded by this estimate: the factor
+$he^{t/2}$ is then of order one before logarithmic factors are counted.
+This is a limitation of the estimate, not a counterexample to leading
+reconstruction at that endpoint.
+
+\subsection{Nonclosability and the exact positive symbol operator}
+\label{fw:nonclosability}
+
+The same paper gives the complementary uniform lower bound
+\cite[equation (2.4)]{BernsteinReznikov2002}:
+\begin{equation}\label{fw:br-square-sum-lower}
+ S_K(x):=\sum_{|m|\le K}|v_{u,m}(x)|^2\ge c_MK
+ \qquad(K\ge C_1(1+r),\ x\in M).
+\end{equation}
+It has a strong consequence for interpreting the exact differential
+identity \eqref{fw:exact-delta}.
+
+\begin{proposition}[The unrestricted synthesis map is not closable]
+\label{fw:not-closable}
+For fixed $u$, regard $Q_u$ as a densely defined operator
+$C^\infty(Y)\subset L^2(Y)\to L^2(M)$.
+For every $g\in C^\infty(M)$ there are smooth symbols $a^{[K]}$ with
+\[
+ Q_u(a^{[K]})=g,\qquad
+ \norm{a^{[K]}}_{L^2(Y)}\le C_MK^{-1/2}\norm g_{L^2(M)}.
+\]
+In particular $Q_u$ is not closable, and its Hilbert-space adjoint has
+domain $\{0\}$.
+\end{proposition}
+\begin{proof}
+For $K\ge C_1(1+r)$ take
+\[
+ a^{[K]}_{-m}=\frac{g\,\overline{v_{u,m}}}{S_K}
+ \quad(|m|\le K),\qquad a^{[K]}_{-m}=0\quad(|m|>K).
+\]
+These are globally defined smooth sections of the required weights, and
+$S_K$ is a strictly positive smooth base function. Direct substitution
+gives $Q_u(a^{[K]})=g$, while Parseval gives
+\[
+ \norm{a^{[K]}}_2^2=\int_M\frac{|g|^2}{S_K}\,dA
+ \le\frac{C_M}{K}\norm g_2^2.
+\]
+If $w$ belongs to the adjoint domain, pairing with this sequence gives
+$\inner g w=0$ for every smooth $g$, so $w=0$.
+\end{proof}
+
+There nevertheless is a natural positive selfadjoint operator on the
+symbol Hilbert space. Let $\mathcal A_\lambda$ be the operator associated
+to the closed nonnegative quadratic form
+\[
+ \norm{(\lambda-\iu X)a}_2^2+\norm{Ua}_2^2+\tfrac14\norm a_2^2.
+\]
+On smooth symbols its differential expression is
+\begin{equation}\label{fw:positive-symbol-operator}
+ \mathcal A_\lambda
+ =(\lambda-\iu X)^2-U^2+\tfrac14
+ =r^2-X^2-U^2-2\iu\lambda X.
+\end{equation}
+The exact identity reads
+$\Delta Q_u(a)=Q_u(\mathcal A_\lambda a)$ on smooth symbols.
+Proposition~\ref{fw:not-closable} prevents treating this as a bounded
+Hilbert-space intertwining relation or automatically applying spectral
+calculus through $Q_u$.
+
+\begin{proposition}[Spectral windows do not produce a bounded intertwiner]
+\label{fw:no-bounded-intertwiner}
+The operator $\mathcal A_\lambda$ has no point spectrum on
+$L^2_0(Y)=\{a:L(a)=0\}$. Its constant vector satisfies
+$\mathcal A_\lambda1=r^2$.
+Let $I\subset\R$ be Borel and set
+$\mathcal K_I=\one_I(\mathcal A_\lambda)L^2_0(Y)$.
+If a bounded operator $B:\mathcal K_I\to L^2(M)$ satisfies
+\[
+ B e^{\iu t\mathcal A_\lambda}
+   =e^{\iu t\Delta}B\qquad(t\in\R),
+\]
+then $B=0$.
+\end{proposition}
+\begin{proof}
+Decompose $L^2_0(Y)$ into its nontrivial irreducible automorphic
+representations. Their Kirillov models are described in
+\cite[\S2.2, equations (2.4)--(2.5)]{TanisVishe2015}, including the
+one-sided models for the two discrete series. On each nonzero-frequency
+half-line, put $x=\pm e^s$; the Hilbert measure $dx/|x|$ becomes $ds$.
+With the present normalization, the two relevant generators are
+\[
+ X=\partial_s,\qquad U=\pm\iu e^s.
+\]
+A fixed rescaling of the nonzero horocycle coordinate is absorbed in
+a translation of $s$. Thus the quadratic-form realization of
+\eqref{fw:positive-symbol-operator} is unitarily equivalent, after
+multiplication by $e^{-\iu\lambda s}$, to
+\[
+ -\partial_s^2+e^{2s}+\tfrac14
+ \quad\hbox{on }L^2(\R,ds).
+\]
+The one-dimensional operator $-\partial_s^2+e^{2s}$ has no eigenvalues.
+Negative eigenvalues are excluded by its nonnegative quadratic form;
+an eigenvector at zero would have both its derivative and $e^s$ times
+itself equal to zero. At energy $k^2>0$, the integrability of $e^{2s}$
+at $-\infty$ gives a basis of solutions
+$e^{\iu ks}(1+o(1))$ and $e^{-\iu ks}(1+o(1))$ there, with the
+corresponding derivative asymptotics. This follows directly by the
+Volterra equation with kernel $\sin(k(s-t))/k$ on $(-\infty,s]$.
+No nonzero linear combination belongs to $L^2$ near $-\infty$.
+The same conclusion holds in every summand and hence in their Hilbert
+direct sum. The constant vector is checked directly.
+
+Finally, if $\phi$ is a physical Laplace eigenfunction of eigenvalue
+$E'$, the asserted unitary intertwining makes $B^*\phi$ an eigenvector
+of $\mathcal A_\lambda$ of eigenvalue $E'$ inside $\mathcal K_I$.
+It must vanish. Completeness of the physical Laplace eigenbasis gives
+$B^*=0$.
+\end{proof}
+
+Consequently every bounded spectral intertwiner from the full $L^2(Y)$
+to $L^2(M)$ has the form $a\mapsto L(a)w$ with
+$\Delta w=r^2w$. Such an operator cannot agree with $Q_u$ on all
+base symbols, since $Q_u(f)=fu$.
+
+This last proposition is a statement about bounded spectral
+intertwiners. It does not assume that a sharp symbol spectral projector
+preserves the smooth domain of $Q_u$, nor assert that the formal
+composition $Q_u\one_I(\mathcal A_\lambda)$ is defined on all of
+$L^2(Y)$. Establishing such domains is itself necessary before using
+that composition. A nonzero reconstruction on the nonconstant symbol
+space must retain distributional spectral evaluation rather than a
+bounded intertwiner between the two displayed Hilbert spaces.
+
+\subsection{An exact normal form for the first symbol correction}
+\label{fw:first-normal-form}
+
+Let $S_h=\exp(\iu hU^2/4)$ on $L^2(Y)$. This is unitary, and its
+action on smooth symbols is the horocycle Schr\"odinger group used in
+\cite[Lemma 6.1]{Han2026}, with the corresponding sign of the parameter.
+The relation $[X,U^2]=2U^2$ gives the exact identity
+\begin{equation}\label{fw:first-normal-form-eq}
+ S_hXS_h^{-1}=X-\frac{\iu h}{2}U^2.
+\end{equation}
+One can verify it without a formal infinite commutator expansion:
+$e^{tX}S_he^{-tX}=S_{he^{2t}}$, and differentiation of
+$S_he^{tX}S_h^{-1}$ at zero gives the right side. The conjugated
+generator supplies its skew-adjoint realization.
+Consequently the first corrected symbol generator has the unitary
+conjugation
+\[
+ S_h^{-1}\left(X-\frac{\iu h}{2}U^2+zM_f\right)S_h
+ =X+zS_h^{-1}M_fS_h.
+\]
+For imaginary $z$ both sides generate unitary groups on $L^2(Y)$.
+This identity moves the correction into the observable; it does not
+turn that observable into classical multiplication by $f$.
+Indeed,
+\[
+ [U^2,M_f]=2M_{Uf}U+M_{U^2f}
+\]
+contains an unbounded derivative on the state. The formal first-order
+expansion of $S_h^{-1}M_fS_h$ therefore gives no $O(h)$ operator-norm
+approximation to $M_f$. Nor can symbol-space unitarity be transported
+through the nonclosable map $Q_u$. This normal form by itself proves
+neither a pressure estimate nor coherent reconstruction at longer times.
+
+\subsection{Model spectral evaluation and the automorphic coefficient map}
+\label{fw:model-evaluation}
+
+The affine model admits a uniform spectral-evaluation estimate with no
+test-Casimir loss. Its transfer to automorphic reconstruction is a
+separate issue. For $k>0$ set
+\begin{equation}\label{fw:kl-kernel}
+ \psi_k(s)=\frac{\sqrt{2k\sinh(\pi k)}}{\pi}K_{\iu k}(e^s),
+ \qquad
+ \mathcal E_{\lambda,k}(g)
+   =\int_\R g(s)e^{\iu\lambda s}\psi_k(s)\,ds.
+\end{equation}
+Here $K_{\iu k}$ is the modified Bessel function. Its equation gives
+$(-\partial_s^2+e^{2s})\psi_k=k^2\psi_k$.
+The normalization agrees with the Kontorovich--Lebedev transform
+\cite[\S10.43(v), equations (10.43.30)--(10.43.31)]{NISTDLMF};
+the corresponding spectral parameter is $k$, with measure $dk$.
+Integration by parts for compactly supported $g$ gives
+\begin{equation}\label{fw:kl-functional-eigen}
+ \mathcal E_{\lambda,k}(\mathcal A_\lambda g)
+    =(k^2+\tfrac14)\mathcal E_{\lambda,k}(g).
+\end{equation}
+The gauge in the functional is $e^{\iu\lambda s}$, whereas the
+generalized eigenvector has gauge $e^{-\iu\lambda s}$.
+
+\begin{lemma}[Uniform model evaluation]\label{fw:kl-evaluation-bound}
+For every $p>1/2$,
+\[
+ |\mathcal E_{\lambda,k}(g)|
+ \le C_p(1+k)\norm{\langle s\rangle^p g}_{L^2(ds)}
+ \qquad(k>0,\ \lambda\in\R).
+\]
+The constant is independent of the test representation and its Casimir.
+\end{lemma}
+\begin{proof}
+We prove the sufficient, nonoptimal bound
+$\norm{\psi_k}_\infty\le C(1+k)$.
+The small-argument expansion of $K_{\iu k}$ and its derivative
+\cite[\S10.45, equation (10.45.7)]{NISTDLMF} give
+\[
+ \psi_k(s)=\sqrt{2/\pi}\sin(ks+\theta_k)+o(1),
+ \qquad
+ \psi_k'(s)=k\sqrt{2/\pi}\cos(ks+\theta_k)+o(1)
+ \quad(s\to-\infty)
+\]
+for a suitable phase $\theta_k$. Put
+$F(s)=\psi_k'(s)^2+(k^2-e^{2s})\psi_k(s)^2$.
+Then $F'(s)=-2e^{2s}\psi_k(s)^2\le0$ and
+$F(-\infty)=2k^2/\pi$. Consequently $|\psi_k|\le C$ on
+$s\le\log(k/2)$ and $|\psi_k'|\le Ck$ on $s\le\log k$.
+The intervening interval has length $\log2$, so
+$|\psi_k|\le C(1+k)$ up to $s=\log k$.
+On $s\ge\log k$, the solution decaying at $+\infty$ has no zero:
+integrating $-\psi_k''+(e^{2s}-k^2)\psi_k=0$ from a hypothetical
+zero to infinity would force both nonnegative energy terms to vanish.
+Its positive large-$s$ asymptotic and $\psi_k''\ge0$ therefore make
+it positive and decreasing on that interval. Finally, Cauchy--Schwarz
+with $\langle s\rangle^{-p}\in L^2(\R)$ proves the assertion.
+\end{proof}
+
+Let $D_U=-\iu U$ and $\Pi_0a=L(a)1$. On $L^2_0(Y)$ the spectral
+measure of $D_U$ has no atom at zero, by horocycle ergodicity. Define
+the possibly unbounded logarithmic weight
+\[
+ \Lambda_U^p=\bigl(1+|\log|D_U||\bigr)^p
+ \quad\hbox{on }L^2_0(Y).
+\]
+In every Kirillov half-line this is multiplication by $(1+|s|)^p$.
+Write $\alpha$ for an orthogonal automorphic copy together with its
+available half-line, and $g_\alpha$ for the corresponding
+Kirillov component of $a\in L^2_0(Y)$. Summing the squared estimate
+of Lemma~\ref{fw:kl-evaluation-bound} gives
+\begin{equation}\label{fw:vector-model-bound}
+ \left(\sum_\alpha
+       |\mathcal E_{\lambda,k}(g_\alpha)|^2\right)^{1/2}
+ \le C_p(1+k)\norm{\Lambda_U^p a}_2.
+\end{equation}
+Thus multiplicity does not itself cost a test Casimir in this model
+inequality.
+
+\begin{lemma}[Logarithmic spectral regularity from mixing]
+\label{fw:log-horocycle}
+There is an integer $S\ge1$, depending only on $M$, such that for
+every $p>0$ and smooth $a\in L^2_0(Y)$, with
+$A=\norm a_2$ and $B=\norm a_{H^S}\ge A$,
+\begin{equation}\label{fw:log-horocycle-bound}
+ \norm{\Lambda_U^p a}_2
+ \le C_{p,M} A\bigl(1+\log(B/A)\bigr)^p.
+\end{equation}
+The right side is defined as zero when $A=0$.
+\end{lemma}
+\begin{proof}
+Polynomial horocycle mixing on the fixed compact quotient
+\cite[Theorem 2 and its proof]{Ratner1987}, weakening its exponent
+if necessary, gives some $0<\beta<1$ and a fixed Sobolev order $S$
+such that
+\[
+ |\inner{e^{tU}a}{a}|
+ \le C_M(1+|t|)^{-\beta}B^2.
+\]
+Choose the Sobolev norm also to control $\norm{Ua}_2$.
+Let $\sigma_a$ be the positive spectral measure of $D_U$ in $a$.
+For $T\ge1$, the nonnegative Fej\'er multiplier gives
+\[
+ \int_\R\left|\frac1T\int_0^T e^{\iu t\xi}\,dt\right|^2
+          d\sigma_a(\xi)
+ =\frac1{T^2}\int_0^T\int_0^T
+       \inner{e^{(t-s)U}a}{a}\,dt\,ds
+ \le C_M B^2T^{-\beta}.
+\]
+The multiplier is bounded below by a positive absolute constant when
+$|\xi|\le1/T$. Together with the total spectral mass $A^2$, this gives
+\[
+ \sigma_a\{0<|\xi|\le\delta\}
+ \le\min\{A^2,C_MB^2\delta^\beta\},\qquad 0<\delta\le1.
+\]
+The high-frequency tail satisfies
+$\sigma_a\{|\xi|\ge e^q\}\le B^2e^{-2q}$ for $q\ge0$.
+Consequently
+\[
+ \sigma_a\{|\log|\xi||>q\}
+ \le\min\{A^2,C_MB^2e^{-\beta q}\}.
+\]
+Integrating this tail against $2p(1+q)^{2p-1}\,dq$, with the
+split at a constant multiple of $1+\log(B/A)$, proves
+\eqref{fw:log-horocycle-bound} after taking square roots.
+\end{proof}
+
+This applies to the actual imaginary-coupling amplitudes, including
+every fixed correction. For $z=\iu\tau$, the derivative estimates in
+the forward construction give, for each fixed $n,S$,
+\[
+ \norm{(1-\Pi_0)a_n(t)}_2\le C_{n,\tau}(1+t)^n,
+ \qquad
+ \norm{(1-\Pi_0)a_n(t)}_{H^S}
+       \le C_{n,S,\tau}(1+t)^n e^{C_St}.
+\]
+If $A$ is smaller than the displayed upper bound $A_t$, write
+$A=A_t x$, $0<x\le1$, and use
+$\sup_{0<x\le1}x(1+|\log x|)^p<\infty$.
+Lemma~\ref{fw:log-horocycle} therefore proves, for $p>1/2$,
+\begin{align}
+ \norm{\Lambda_U^p(1-\Pi_0)a_n(t)}_2
+ &\le C_{n,p,\tau}(1+t)^{n+p},\label{fw:cocycle-log-bound}\\
+ \left\|\bigl(\mathcal E_{\lambda,k}(g_{n,\alpha}(t))\bigr)_\alpha
+       \right\|_{\ell^2}
+ &\le C_{n,p,\tau}(1+k)(1+t)^{n+p}.
+ \label{fw:cocycle-model-evaluation}
+\end{align}
+The constant component has been separated explicitly; its
+reconstruction is $L(a_n(t))u$.
+
+\paragraph{The exact remaining automorphic dependence.}
+Fix a physical eigenfunction $v$ of eigenvalue $k^2+1/4>1/4$.
+For one test copy and one half-line, the distribution
+$g\mapsto\inner{Q_u(g)}v$ satisfies the transpose of the eigenvalue
+equation \eqref{fw:kl-functional-eigen}. On compactly supported
+Kirillov test functions its solutions are the two Bessel branches,
+with gauge $e^{\iu\lambda s}$. Continuity on smooth representation
+vectors excludes the branch growing like $e^{e^s}$ at $+\infty$:
+translating a fixed compactly supported test function to $s=R$ has
+every fixed representation Sobolev norm bounded by $C e^{C'R}$,
+whereas that branch grows faster than every such bound. Thus there
+are coefficients $C_{\alpha,u,v}$ such that, on a finite sum of
+compactly supported Kirillov components,
+\begin{equation}\label{fw:automorphic-coefficient-map}
+ \inner{Q_u(a)}v
+   =\sum_\alpha C_{\alpha,u,v}
+                   \mathcal E_{\lambda,k}(g_\alpha).
+\end{equation}
+The coefficients depend on the automorphic embeddings as well as on
+the test representations and $u,v$. Formula
+\eqref{fw:cocycle-model-evaluation} controls the vector of model inputs,
+not the automorphic coefficient map or its continuation to the whole
+cocycle. In particular, it does not bound $\norm{Q_u(a_n(t))}_2$.
+
+\begin{proposition}[Logarithmic weights do not repair general reconstruction]
+\label{fw:log-not-closable}
+For every fixed $p>0$, the map $Q_u$ is not closable even when the
+symbol space is given the norm
+\[
+ |L(a)|+\norm{\Lambda_U^p(1-\Pi_0)a}_2.
+\]
+For every nonzero smooth physical vector $v$, the functional
+$a\mapsto\inner{Q_u(a)}v$ is unbounded for this norm.
+\end{proposition}
+\begin{proof}
+Use the symbols $a^{[K]}$ from Proposition~\ref{fw:not-closable}, with
+any fixed smooth $g$. They satisfy $Q_u(a^{[K]})=g$ and
+$\norm{a^{[K]}}_2=O(K^{-1/2})$. Every fixed full Sobolev norm of
+$a^{[K]}$ is at most polynomial in $K$. Indeed,
+\[
+ \Omega-2V_{\rm vert}^2=-X^2-H_{\rm rig}^2-V_{\rm vert}^2
+\]
+is elliptic and has eigenvalue $r^2+2m^2$ on $v_{u,m}$.
+Elliptic estimates give polynomial bounds for each fixed smooth norm
+of these vectors. Differentiating the finite sum $S_K$ and its inverse,
+using $S_K\ge c_MK$, retains polynomial bounds.
+Put $b_K=(1-\Pi_0)a^{[K]}$. Lemma~\ref{fw:log-horocycle}, including
+the same small-$A$ optimization as above, gives
+\[
+ \norm{\Lambda_U^p b_K}_2
+       =O\bigl(K^{-1/2}(1+\log K)^p\bigr)\longrightarrow0,
+ \qquad
+ Q_u(b_K)=g-L(a^{[K]})u\longrightarrow g.
+\]
+Choosing $g\ne0$ proves nonclosability, and choosing $g=v$ proves
+the functional assertion.
+\end{proof}
+
+A uniformly bounded $\ell^2$ coefficient row in
+\eqref{fw:automorphic-coefficient-map}, valid through reconstruction
+of all smooth symbols, is therefore impossible: together with
+\eqref{fw:vector-model-bound} it would contradict
+Proposition~\ref{fw:log-not-closable}. A positive estimate must use
+the correlated model inputs produced by the same fixed $f$ and the
+same cocycle, rather than an arbitrary $\ell^2$ input vector.
+A fixed positive test-Casimir loss, estimated by the available
+derivative bounds, would restore a positive exponential cost: the
+cocycle's Casimir norm grows like $e^t$ by
+Proposition~\ref{fw:casimir-growth}. No asymptotic estimate
+for Bessel overlaps, or uniform bound for the actual automorphic
+coefficient map on these correlated inputs, is asserted here.
+
+\part{Magnetic comparison and coherent obstructions}
+
+\section{Small coupling and critical magnetic ensembles}\label{fw:magnetic}
+
+The Casimir in the handoff's orientation is
+\begin{equation}\label{fw:casimir}
+ \Omega=-X^2-H_{\rm rig}^2+V_{\rm vert}^2
+ =-X^2-\frac{UW+WU}{2}
+ =-2V_{\rm vert}U-D,
+ \qquad D=X^2+U^2+X.
+\end{equation}
+This is the sign-adjusted form of the identity using the opposite
+vertical generator. On weight $m$, the magnetic Bochner Laplacian with
+the convention $\Delta_m=\frac12\nabla_m^*\nabla_m$ satisfies
+\begin{equation}\label{fw:magnetic-casimir}
+ 2\Delta_m=\Omega+m^2.
+\end{equation}
+The normalized Hamiltonian $H_m=m^{-2}\Delta_m$ has critical energy
+$E_c=1/2$ and semiclassical parameter $h_m=|m|^{-1}$.
+These spectral and dynamical correspondences are recorded in
+\cite[Proposition~2.8 and Theorems~1.1--1.2]{CL2026}.
+
+\begin{proposition}[Uniform small-coupling estimate]\label{fw:small-coupling}
+For $a_t(z)=e^{zJ_t}$ and $M\ge1$,
+\begin{equation}\label{fw:small-coupling-eq}
+ \left(\sum_{|m|\ge M}
+ \frac{\norm{\Omega a_{t,m}(z)}_2^2}{m^2}\right)^{1/2}
+ \le C_f\left(|z|+\frac{|z|+|z|^2}{M}\right)\norm{a_t(z)}_2,
+\end{equation}
+uniformly in $t\ge0$.
+\end{proposition}
+\begin{proof}
+The weak-stable bounds for $J_t$ give
+\[
+ \norm{Ua_t}_2\le C_f|z|\norm{a_t}_2,
+ \qquad \norm{Da_t}_2\le C_f(|z|+|z|^2)\norm{a_t}_2.
+\]
+Take weight-$m$ components in \eqref{fw:casimir}, divide by $m$, and use
+Parseval and the triangle inequality in the Hilbert direct sum.
+\end{proof}
+
+Since
+\[
+ \frac{(H_m-E_c)a_m}{h_m}=\frac{\Omega a_m}{2|m|},
+\]
+the normalized high-charge ensemble has critical defect $O(|z|)$.
+This is an absolute ensemble statement; a component or block of vanishing
+mass cannot be renormalized without rechecking its relative error.
+
+\begin{corollary}[Diagonal ensemble equidistribution]\label{fw:ensemble-que}
+Let $w_m$ range over charges $|m|\ge M$, with
+$\sum_m\norm{w_m}^2\le1$. If $M\to\infty$ and
+\[
+ \sum_m\norm{(H_m-E_c)w_m/h_m}^2\longrightarrow0,
+\]
+then, against every fixed smooth magnetic observable $b$, the diagonal
+ensemble converges to Liouville measure multiplied by its total mass.
+For the two signs of $m$, use the corresponding critical energy shells;
+both carry the same normalized Liouville distribution after the usual
+identification with $SM$.
+\end{corollary}
+\begin{proof}
+The residual gives energy localization and, for each fixed propagation
+time, invariance of the ensemble in the limit. The critical magnetic flow
+is a horocycle flow. Alternatively, time-average $b$ first: the error is
+bounded by a constant times the averaging time times the square root of
+the displayed residual sum. The average of $b$ converges uniformly to its
+Liouville mean by unique ergodicity \cite{Furstenberg1973}. Take $M\to\infty$
+and the residual to zero at fixed averaging time, then let that time tend
+to infinity. No quantitative rate is needed.
+\end{proof}
+
+\section{The fixed-coupling magnetic threshold is attained}\label{fw:growth}
+
+For real nonconstant scalar $f$, define the uniformly convergent integrals
+\[
+ A=\int_0^\infty e^{-t}(Uf)\circ G_t\,dt,
+ \qquad B=\int_0^\infty e^{-t}(Wf)\circ G_{-t}\,dt.
+\]
+Distributionally, and along the flow,
+\begin{equation}\label{fw:resolvent-AB}
+ (1-X)A=Uf,\qquad (1+X)B=Wf.
+\end{equation}
+Neither is zero: $Uf=0$ or $Wf=0$ for a base function implies that all
+normal directional derivatives of $f$ vanish, hence $f$ is constant.
+Moreover,
+\[
+ UJ_t\to A,\qquad e^{-t}WJ_t-B\circ G_t\to0
+ \quad\text{uniformly}.
+\]
+Mixing of the geodesic flow gives
+\begin{equation}\label{fw:AB-mixing}
+ e^{-2t}\norm{UJ_t\,WJ_t}_2^2\longrightarrow
+ \norm A_2^2\norm B_2^2.
+\end{equation}
+
+\begin{proposition}[Exact asymptotic size]\label{fw:casimir-growth}
+For every fixed real $\tau\ne0$,
+\begin{align}
+ e^{-t}\norm{\Omega e^{\iu\tau J_t}}_2
+ &\longrightarrow \tau^2\norm A_2\norm B_2,\label{fw:omega-growth}\\
+ e^{-t}\norm{V_{\rm vert}e^{\iu\tau J_t}}_2
+ &\longrightarrow \frac{|\tau|}{2}\norm B_2.\label{fw:V-growth}
+\end{align}
+Thus the ratio of these norms tends to $2|\tau|\norm A_2>0$.
+\end{proposition}
+\begin{proof}
+The exact chain rule is
+\[
+ \Omega e^{zJ_t}=e^{zJ_t}
+ \left[z\Omega J_t-z^2\bigl((XJ_t)^2+UJ_t\,WJ_t\bigr)\right].
+\]
+The Casimir commutes with flow, so $\Omega J_t=\int_0^t(\Delta f)\circ
+G_s\,ds=O(t)$ in $L^\infty$, while $XJ_t$ is bounded. For imaginary $z$,
+the prefactor has modulus one. Equation~\eqref{fw:AB-mixing} proves
+\eqref{fw:omega-growth}; $V_{\rm vert}=(W-U)/2$ proves
+\eqref{fw:V-growth}.
+\end{proof}
+
+There is also a pointwise check. Let $f$ be an odd cutoff of signed normal
+distance in a collar of a simple closed geodesic. It is centered because
+the collar area density is even. On one oriented lift of the geodesic,
+choose the normal sign so that $Uf=Wf=1$. Then
+\[
+ J_t=XJ_t=\Omega J_t=0,\quad UJ_t=1-e^{-t},\quad WJ_t=e^t-1,
+\]
+and hence $\Omega e^{zJ_t}=-z^2(e^t+e^{-t}-2)$ there.
+The nonlinear Casimir loss cannot be removed by a change of gauge.
+
+\section{Uniform polarization on very high charges}\label{fw:polarization}
+
+Let $\mathcal U_m$ be normalized raising from scalar nonconstant eigenmodes
+to charge $m$, and set
+\[
+ \mathcal H_{m,R}=\mathcal U_m\one_{(0,R^2]}(\Delta)L^2(M),
+ \qquad \Pi_{m,R}=\text{orthogonal projection onto }\mathcal H_{m,R}.
+\]
+The constant scalar representation is omitted, since it cannot be raised
+isometrically to every charge. Multiplicity causes no issue: raising is
+performed on each entire scalar representation.
+
+\begin{proposition}\label{fw:uniform-polarization}
+If $m/R^2\to\infty$, then for every fixed compactly supported smooth
+magnetic observable $b$ (or a fixed order-zero symbol),
+\[
+ \norm{\Pi_{m,R}\bigl(\Op_m(b)-L_c(b)\bigr)\Pi_{m,R}}\longrightarrow0.
+\]
+\end{proposition}
+\begin{proof}
+Every unit vector $w$ in this whole subspace satisfies
+\[
+ \norm{(H_m-E_c)w}\le R^2/(2m^2)=o(h_m).
+\]
+Every limiting measure is therefore critical-horocycle invariant and
+hence Liouville. If the claimed norm convergence failed for a selfadjoint
+$b$, a sequence of unit vectors realizing a nonvanishing quadratic form
+would contradict this conclusion. Decompose a general observable into
+real and imaginary parts and use polarization.
+\end{proof}
+
+This qualitative assertion avoids a fixed-observable derivative loss.
+For comparison, the explicitly verified arXiv version of
+\cite[Theorem~1.2]{CL2026} gives the error
+$C_\ell m^{-\theta\min(\ell,1/15)/4100}\norm b_{C^{17}}$ for an exact
+eigenstate whose energy deviation is $O(m^{-\ell})$.
+It does not directly apply to moving charged coefficients or to the
+neutral products appearing in the next section.
+
+\subsection{The two magnetic scales and the intermediate coupling problem}
+\label{fw:two-scales}
+
+Individual exact raised vectors require less than the entire subspace in
+Proposition~\ref{fw:uniform-polarization}. If $m/r\to\infty$, then
+$v_{u,m}$ has exact magnetic energy
+$1/2+r^2/(2m^2)\to1/2$. Its own eigenvalue equation gives invariance
+under the limiting critical horocycle flow, so its magnetic measure is
+Liouville. This argument does not require $m/r^2\to\infty$.
+By contrast, a superposition of all raised scalar energies below $R^2$
+has a spread of energies; the residual relative to $E_c$, divided by
+$h_m$, is at most $R^2/(2m)$. This is the reason for the stronger
+condition $m/R^2\to\infty$ in the uniform polarization theorem.
+
+The controlled leading-amplitude regime lies on the other side of this
+second scale. For $a_0=e^{zJ_t}$ and compact sets of $z$, Parseval gives
+\begin{equation}\label{fw:high-charge-tail}
+ \sum_{|m|\ge\delta r^2}\norm{a_{0,m}(t)}_2^2
+ \le\frac{\norm{V_{\rm vert}a_0(t)}_2^2}{\delta^2r^4}
+ \le C_z\delta^{-2}\frac{e^{2t}}{r^4}\norm{a_0(t)}_2^2.
+\end{equation}
+Thus, for fixed $\delta>0$ and $t\le c\log r$ with $c<2$, the
+normalized amplitude has vanishing mass even in $|m|\ge\delta r^2$.
+The leading unitary reconstruction does not place positive amplitude
+mass in the range where whole-subspace polarization is available.
+
+There is no elliptic exclusion in the intermediate range
+$r\ll m\ll r^2$. To see the exact product constraint, let
+$V_{\rm vert}a=-\iu ma$, $V_{\rm vert}v=\iu mv$, and
+$\Omega v=r^2v$. The scalar product $av$ satisfies
+\begin{equation}\label{fw:bilinear-casimir}
+ (\Delta-r^2)(av)
+ =v\Omega a-2\left((Xa)(Xv)+(H_{\rm rig}a)(H_{\rm rig}v)-m^2av\right).
+\end{equation}
+This is the Casimir product rule, and its cross-gradient term has no
+sign that could force smallness. At one point in a unitary local gauge,
+choose charged kinetic covectors
+\[
+ p=(m,r),\qquad q=(-m,0).
+\]
+Then
+\[
+ |p|^2-m^2=r^2,\qquad |q|^2-m^2=0,
+ \qquad |p+q|^2=r^2.
+\]
+The opposite connection terms cancel in the neutral product. Hence a
+factor of Casimir $r^2$ and a factor of Casimir zero can contribute
+exactly to scalar frequency $r$, even when $r\ll m\ll r^2$.
+This is only a principal-symbol compatibility test, not a construction
+of global exact states or quasimodes with a specified residual. It rules
+out deducing spectral separation from the Casimir sizes alone. A
+successful bilinear estimate must additionally control these allowed
+nearly opposite covectors and the actual automorphic coupling.
+
+\section{Coherent reconstruction: precise obstructions}\label{fw:obstructions}
+
+\subsection{Accurate magnetic ensembles can reconstruct with large norm}
+
+On $N$ positive charges $m\ge M$, put
+\[
+ a_{-m}=N^{-1/2}\overline{v_{u,m}},\qquad a_{-m}=0\text{ on other charges}.
+\]
+Then $\sum_m\norm{a_{-m}}_2^2=1$, and, since $\Omega v_{u,m}=Ev_{u,m}$,
+\[
+ \sum_m\norm{(H_{-m}-E_c)a_{-m}/h_m}^2\le\frac{E^2}{4M^2}.
+\]
+Nevertheless
+\begin{equation}\label{fw:large-synthesis}
+ Q_u(a)=N^{-1/2}\sum_m|v_{u,m}|^2,
+ \qquad \norm{Q_u(a)}_2\ge\int_MQ_u(a)\,dA=\sqrt N.
+\end{equation}
+Thus the quadratic form of the synthesis map is not a fixed bounded
+magnetic observable. Its terms are
+\[
+ \int_M a_{-m}\overline{a_{-n}}v_{u,m}\overline{v_{u,n}}\,dA,
+\]
+where opposite charges cancel. This example does not belong to the
+special forward class generated by one fixed $f$.
+
+\subsection{Product weak limits do not control diagonal restriction}
+\label{fw:tensor-diagonal}
+
+Independent horocycle invariance in two variables could identify a
+tensor weak limit with product Liouville measure. That statement alone
+does not control the diagonal restriction needed in a neutral product.
+Even uniformly bounded positive smooth densities illustrate the gap.
+On the circle with probability measure $dx/(2\pi)$, fix $0<\varepsilon<1$
+and set $\rho_j(x)=1+\varepsilon\cos(jx)$.
+Then $\rho_j\rightharpoonup1$ and
+$\rho_j\otimes\rho_j\rightharpoonup1\otimes1$ against fixed smooth
+tests, with $1-\varepsilon\le\rho_j\le1+\varepsilon$. Nevertheless
+\[
+ \int_{\mathbb S^1}\rho_j(x)^2\,\frac{dx}{2\pi}
+       =1+\varepsilon^2/2.
+\]
+This is a counterexample to commuting tensor weak convergence with
+diagonal restriction, not a family of magnetic quasimodes. Even a
+uniform $L^\infty$ bound on the separate densities does not suffice.
+The Bernstein--Reznikov square-sum estimate cannot supply such a
+missing diagonal-continuity statement by itself. One would need
+additional control, for example strong $L^2$ convergence of one
+factor, a quantitative transverse modulus at the shrinking diagonal
+scale, or a direct estimate for the correlated two-factor expression.
+No such estimate for the actual reconstructed cocycle has been
+established here.
+
+\subsection{Weak-stable bounds and an entire coupling family still do not suffice}
+
+\begin{proposition}[Local obstruction with all weak-stable seminorms]\label{fw:entire-nogo}
+Fix a nonzero principal-series eigenfunction $u$. Given
+$0<\varepsilon_j\le1/2$ with $\varepsilon_j\downarrow0$ and
+$L_j\uparrow\infty$, there are real
+$J_j\in C^\infty(Y)$ such that $a_j(z)=e^{zJ_j}$ is entire in $z$ and:
+\begin{enumerate}
+\item $\norm{J_j}_\infty\le2$ and every fixed word in $X,U$ applied to
+$J_j$ is bounded uniformly in $j$;
+\item $a_j(0)=1$, $a_j(s)>0$ for real $s$, and $|a_j(\iu t)|=1$;
+\item every weak-stable seminorm of $a_j(\varepsilon_j)-1$ is
+$O(\varepsilon_j)$, and
+\[
+ \left(\sum_{m\ne0}\frac{\norm{\Omega a_{j,m}(\varepsilon_j)}_2^2}{m^2}
+ \right)^{1/2}=O(\varepsilon_j);
+\]
+\item $\norm{Q_u(a_j(\varepsilon_j))}_2\ge L_j$.
+\end{enumerate}
+No bound on the boundary frequencies of $J_j$ is asserted.
+\end{proposition}
+\begin{proof}
+Write $\sigma=1/2+\iu\lambda$. The exact Poisson boundary representation is
+\begin{equation}\label{fw:poisson}
+ Q_u(a)(x)=\inner{T_u(b)}{a(x,b)e^{\sigma B(x,b)}},
+\end{equation}
+where the pairing is distributional (the notation here denotes evaluation,
+not a second Hilbert-space convention). Boundary covariance reads
+$T_u(d\gamma b)=e^{-\sigma B(\gamma0,\gamma b)}T_u(db)$; see
+\cite[(3.4), (3.15)]{AZ2007}.
+
+If $T_u$ were a finite complex measure, $\nu=|T_u|$ would transform with
+exponent $1/2$. Its Poisson transform
+\[
+ w(x)=\int e^{B(x,b)/2}\,d\nu(b)
+\]
+would be smooth, positive, $\Gamma$-invariant, and satisfy
+$\Delta w=w/4$. Integrating on $M$ is impossible. Hence $T_u$ is not
+bounded on the unit ball of real smooth boundary functions with the
+uniform norm. Real functions suffice, since boundedness on them would
+give boundedness on complex functions by decomposition.
+
+Choose a small embedded base ball with lift centered at $0$, and a
+$0\le\chi\le1$ supported in it and equal to one on a smaller ball.
+For real $\norm g_\infty\le1$ define
+$k_g(x,v)=\chi(x)g(b_+(x,v))$, extended by zero. Since $Xb_+=Ub_+=0$,
+every weak-stable derivative differentiates only $\chi$. Formula
+\eqref{fw:poisson} gives $Q_u(k_g)=\chi w_g$, where
+\[
+ (\Delta-E)w_g=0,\qquad w_g(0)=\inner{T_u}{g}.
+\]
+An interior elliptic estimate gives
+$\norm{Q_u(k_g)}_2\ge C_u^{-1}|\inner{T_u}{g}|$, with $C_u$ independent
+of $g$. This quantity can be arbitrarily large.
+
+For $\varepsilon_j\le1/2$, set
+\[
+ J_j=\varepsilon_j^{-1}\log(1+\varepsilon_jk_{g_j}).
+\]
+The scalar functions $t\mapsto\varepsilon^{-1}\log(1+\varepsilon t)$ have
+uniformly bounded derivatives of every fixed order on $|t|\le1$.
+Thus all stated weak-stable bounds hold, and
+$a_j(\varepsilon_j)=1+\varepsilon_jk_{g_j}$ exactly.
+Choose $g_j$ so that $\varepsilon_j\norm{Q_u(k_{g_j})}>L_j+1$.
+The reverse triangle inequality proves the large-norm conclusion.
+The magnetic defect follows from \eqref{fw:casimir} and the already
+proved weak-stable bounds.
+\end{proof}
+
+\begin{remark}[Scope of the counterexamples]
+Proposition~\ref{fw:entire-nogo} already holds for one fixed exact
+eigenfunction, but it permits uncontrolled angular frequencies. It does
+not refute a reconstruction bound restricted to $|m|\lesssim r^C$ with
+fixed $C$, or a bound for $e^{zJ_t}$ generated by one fixed base function.
+The finite array in \eqref{fw:large-synthesis} retains frequency control
+but does not retain the special weak-stable or cocycle structure.
+Neither example is a non-Liouville quantum limit on a hyperbolic surface.
+\end{remark}
+
+\section{The trace upper bound furnished by angular reconstruction}
+\label{fw:br-trace}
+
+For centered real $f$, let $\mathcal P(sf)$ be topological pressure for
+the geodesic flow, normalized by $\mathcal P(0)=1$.
+The Gibbs property of $L$, the equilibrium state of the zero potential,
+gives the classical exponential-moment formula
+\cite{PPS2015,PPSerratum2019}
+\begin{equation}\label{fw:classical-moment}
+ \lim_{t\to\infty}\frac1t\log\int_Ye^{sJ_t}\,dL
+ =\mathcal P(sf)-1.
+\end{equation}
+For completeness, a fixed small Bowen partition has $L$-mass comparable
+to $e^{-t}$ per orbit cylinder, while $J_t$ has bounded distortion
+there; the corresponding weighted partition sums have exponential
+rate $\mathcal P(sf)$. Fixed multiplicative constants do not affect
+the displayed limit.
+
+\begin{proposition}[An explicit remaining growth loss]
+\label{fw:br-trace-bound}
+For every fixed $c>0$ and $s\ge0$,
+\begin{equation}\label{fw:br-trace-bound-eq}
+ F_f(c,s)\le
+ \min\left\{s\norm f_\infty,
+       \max\{c^{-1},1\}+\mathcal P(sf)-1\right\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix first a compact interval of strip parameters $v$ and put
+$z=s(1+\iu v)/2$. For each normalized eigenvector with $P$-frequency
+in $[R,2R]$, use Theorem~\ref{fw:forward-theorem} with an order $N$
+large enough for $t=c\log R$ and this compact set of $z$.
+All its constants are uniform in the chosen exact eigenvector.
+Since $h(1+t)\to0$, equation~\eqref{fw:relative-synthesis} bounds the
+full finite sum by
+\[
+ \norm{Q_u(A_{N,h}(t))}_2
+ \le C_{N,s,v,f}(\sqrt R+e^{t/2})
+           \left(\int_Y e^{sJ_t}\,dL\right)^{1/2}.
+\]
+The discarded physical residual tends uniformly to zero after $N$ is
+chosen. Jensen's inequality gives $\int e^{sJ_t}\,dL\ge1$, because
+$L(J_t)=0$, so that residual is harmless in the following upper bound.
+Squaring and summing over an orthonormal basis of $\Ran Q_R$ gives
+\[
+ N_R^{-1}\norm{e^{t(\iu P+zf)}Q_R}_{\HS}^2
+ \le C_{N,s,v,f}(R+e^t)\int_Y e^{sJ_t}\,dL+o(1).
+\]
+The constants may be taken uniform on the chosen compact strip interval.
+Taking logarithms, dividing by $t=c\log R$, and using
+\eqref{fw:classical-moment} gives the second upper bound there.
+The physical energy inequality gives the first upper bound and the
+uniform strip estimate
+\[
+ \left|\log\left[N_R^{-1}
+ \norm{e^{t(\iu P+\frac s2(1+\iu v)f)}Q_R}_{\HS}^2\right]\right|
+ \le st\norm f_\infty.
+\]
+Truncate the probability weight
+$\pi/[2(\cosh\pi v+1)]$, apply the compact-interval estimate, and
+then let the truncation grow. This proves the same second bound for
+$F_f(c,s)$ and completes the proof.
+\end{proof}
+
+The pressure term is $O_f(s^2)$ near zero for centered $f$, but
+$\max\{c^{-1},1\}$ tends to $1$, not to zero, as $c\to\infty$.
+Thus \eqref{fw:br-trace-bound-eq} improves the angular reconstruction
+loss without proving \eqref{fw:trace-target}. Constants proportional
+to small powers of $s$ do not change this positive exponential rate
+when $s$ is fixed before the limit in $R$.
+
+\subsection{Why unitarity and a perturbative anchor do not remove the loss}
+\label{fw:analytic-anchor}
+
+The commuting rare-state model in
+\href{run:../spectral-methods/19-exact-spectral-amplification.tex}{Note~19,
+``All fixed response orders can miss one exact state''} supplies the obstruction.
+Its propagator is exactly unitary on the imaginary coupling axis, its
+centered first response is zero, and all fixed normalized response orders
+vanish. Nevertheless its limiting pressure at $t=c\log R$ is
+$\max\{0,sb-2/c\}$, whose subsequent $c\to\infty$ limit has
+positive right slope $b$ at zero. The full construction and proof have
+one home in Note~19. Thus neither imaginary-axis unitarity nor all
+fixed-order perturbative data imply \eqref{fw:trace-target}.
+Control on a coupling neighborhood surviving the long-time limit is a
+separate missing estimate. This is a matrix obstruction to that
+inference, not an automorphic counterexample.
+
+\status{Equation~\eqref{fw:trace-target} remains unproved. The finite
+forward construction, the uniform $O(|z|)$ magnetic defect, and the
+sharp angular reconstruction bound do not control coherent neutral
+synthesis with a vanishing trace-growth loss. A valid next estimate must use the common-generator
+identities \eqref{fw:cocycle}, retain the finite correction terms when
+needed, and control the normalization of boundary reconstruction.}
+
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,826 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Conformal Compactness, Extremal Webs, and Wall Intersection Forms},
+  pdfauthor={},
+  pdfsubject={Further rigorous reductions for Gromov's filling area conjecture},
+  pdfkeywords={filling area, extremal length, conformal compactness, modulus, wall systems, intersection form}
+}
+
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{conditional}[theorem]{Conditional statement}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Length}{\operatorname{Length}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\dd}{\,d}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\wideM}{\widehat M}
+
+\title{Conformal Compactness, Regularized Extremal Webs,\\
+and Wall Intersection Forms\\[4pt]
+\large Further Attempts at the Arbitrary-Genus Filling Area Conjecture}
+\author{}
+\date{August 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note records two further attacks on the remaining arbitrary-genus case
+of Gromov's filling area conjecture.  The first attack is variational.  For a
+least-genus counterexample of deficit $\delta$, the existing one-loop and
+topology-replacement inequalities imply lower length bounds for every
+noncontractible simple closed curve and every essential proper arc.  A
+folding argument then bounds the systole of the conformal double from below
+by $\frac12\sqrt{\pi\delta}$.  Consequently the conformal doubles lie in a
+compact part of moduli space whenever the deficit is bounded away from zero.
+This is a genuine compactness reduction: conformal degeneration cannot occur
+in a minimizing sequence with a fixed positive area gap.  It does not give a
+minimizing metric.  The remaining obstruction is compactness of conformal
+densities together with preservation of every path constraint.  We prove
+existence of Sobolev-regularized fixed-branch minimizers and explain exactly
+what Fuglede modulus and its Beurling dual do and do not provide.  Although
+an individual path has zero modulus, we prove that a continuous weakly
+admissible density is exactly admissible: a strict shortcut generates a
+positive-modulus two-parameter family.  The sharpened missing step is
+recovery of continuity, strict positivity, and the boundary trace for the
+relaxed extremal density.
+
+The second attack concerns Cossarini wall systems.  Capping the distinguished
+boundary turns every wall into a closed curve.  We prove that the matrix
+``interior crossing plus endpoint alternation'' is exactly the mod-$2$
+intersection Gram matrix of these capped curves.  This proves the anticipated
+rank bound, gives a rigorous nonseparating-cycle criterion, and extracts a
+symplectic handle packet.  We also prove an algebraic obstruction: every
+alternating matrix already occurs as such a Gram matrix in a symplectic vector
+space of the minimal possible dimension.  Hence rank and parity alone cannot
+yield the required genus-independent crossing estimate; cellularity,
+boundary distances, and quantitative control of a regular neighborhood must
+enter.  The filling area conjecture remains open, and the first unsupported
+step in each route is stated explicitly.
+\end{abstract}
+
+\tableofcontents
+
+\section{Standing least-genus input and status}
+
+Let $(M,g)$ be an exactly normalized compact connected oriented smooth
+surface with one boundary component identified with
+$C=\mathbb R/2\pi\mathbb Z$.  Assume that it is a counterexample of least
+genus and write
+\begin{equation}\label{eq:deficit}
+ \Area(M,g)=2\pi-\delta,
+ \qquad \delta>0.
+\end{equation}
+The disk theorem implies that the genus is positive.  We use the following
+two proved inputs from the preceding notes.
+
+First, every nonseparating smooth simple closed curve $\gamma$ satisfies
+\begin{equation}\label{eq:nonsep-input}
+ \Length_g(\gamma)^2\geq\pi\delta.
+\end{equation}
+Second, if $H\Subset\operatorname{int}M$ is a finite union of smooth compact
+subsurfaces, $M\setminus H$ is connected, and $H$ carries positive topology,
+then
+\begin{equation}\label{eq:domain-input}
+ \sum_{\eta\subset\partial H}\Length_g(\eta)^2
+ \geq 2\pi\bigl(\Area_g(H)+\delta\bigr).
+\end{equation}
+Both facts are consequences of lowering genus by a distance-dominating
+replacement.  No variational existence statement is imported.
+
+Statements called theorems or lemmas below are proved from these inputs.
+The Sobolev regularization is a genuine minimization theorem for a modified
+problem.  The passage from those regularized minimizers to an unregularized
+smooth extremal metric is open.  The wall calculations are exact mod-$2$
+topology; the proposed quantitative localization of the resulting handles is
+open.
+
+\section{All topologically relevant curves and arcs are long}
+
+The one-loop estimate \eqref{eq:nonsep-input} has a useful extension which is
+not limited to nonseparating curves.
+
+\begin{proposition}[Every noncontractible simple loop is long]
+\label{prop:all-loops}
+Every noncontractible smooth simple closed curve $\gamma\subset
+\operatorname{int}M$ satisfies
+\begin{equation}\label{eq:all-loop-bound}
+ \Length_g(\gamma)^2\geq\pi\delta.
+\end{equation}
+If $\gamma$ separates, the stronger estimate
+\begin{equation}\label{eq:separating-loop-bound}
+ \Length_g(\gamma)^2\geq2\pi\delta
+\end{equation}
+holds.
+\end{proposition}
+
+\begin{proof}
+If $\gamma$ is nonseparating, this is \eqref{eq:nonsep-input}.  Suppose that
+$\gamma$ separates.  Exactly one component of $M\setminus\gamma$ is disjoint
+from the distinguished boundary.  Let $H$ be its closure.  The surface $H$
+has the single boundary component $\gamma$.  If it had genus zero, it would
+be a disk and $\gamma$ would be contractible.  Hence $H$ has positive genus,
+and its complement is connected.  Applying \eqref{eq:domain-input} gives
+\[
+ \Length_g(\gamma)^2
+ \geq2\pi\bigl(\Area_g(H)+\delta\bigr)
+ \geq2\pi\delta.
+\]
+This includes curves parallel to the distinguished boundary: the component
+on the side away from that boundary contains all the genus.
+\end{proof}
+
+\begin{definition}[Essential proper arc]
+A simple proper arc $a\subset M$ is called \emph{essential} if its interior
+lies in $\operatorname{int}M$ and it is not homotopic, relative to its two
+endpoints, into $\partial M$.
+\end{definition}
+
+\begin{proposition}[Essential-arc lower bound]
+\label{prop:arc-bound}
+Every rectifiable essential simple proper arc $a$ satisfies
+\begin{equation}\label{eq:arc-bound}
+ \Length_g(a)^2\geq\frac{\pi\delta}{4}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $x,y\in\partial M$ be the endpoints and put
+$b=d_C(x,y)\leq\pi$.  Exact normalization gives
+\begin{equation}\label{eq:arc-boundary-distance}
+ \Length_g(a)\geq b.
+\end{equation}
+Adjoin to $a$ the boundary interval of length $b$.  After pushing that
+interval and the two corners into an arbitrarily thin product collar, one
+obtains a smooth simple closed curve $\gamma_\varepsilon$ with
+\begin{equation}\label{eq:arc-closure-length}
+ \Length_g(\gamma_\varepsilon)
+ \leq\Length_g(a)+b+\varepsilon.
+\end{equation}
+The curve $\gamma_\varepsilon$ is noncontractible.  Indeed, if the unpushed
+Jordan curve bounded a disk, that disk would give a homotopy of $a$, relative
+to its endpoints, into the chosen boundary interval.  This would make $a$
+inessential.  Proposition~\ref{prop:all-loops},
+\eqref{eq:arc-boundary-distance}, and \eqref{eq:arc-closure-length} give
+\[
+ \sqrt{\pi\delta}
+ \leq\Length_g(a)+b
+ \leq2\Length_g(a)
+\]
+after $\varepsilon\downarrow0$.  Squaring proves the claim.
+\end{proof}
+
+\begin{remark}[Why exact boundary parametrization matters]
+The estimate $b\leq\Length_g(a)$ uses the exact distance on the
+\emph{specified} boundary circle.  A trace-free modulus relaxation does not
+retain this comparison and therefore does not imply
+Proposition~\ref{prop:arc-bound}.
+\end{remark}
+
+\section{The conformal double stays in the thick part}
+
+Let $\wideM$ be the double of $M$ across its boundary, equipped with the
+doubled metric $\widehat g$.  A product collar makes $\widehat g$ smooth.
+The surface $\wideM$ is closed, oriented, and has genus twice the genus of
+$M$.  Let
+\[
+ r:\wideM\longrightarrow M
+\]
+be the folding map, equal to the identity on either copy after identifying
+that copy with $M$.  It is length preserving on each half and $1$-Lipschitz
+globally.
+
+\begin{lemma}[Folding dichotomy]
+\label{lem:folding-dichotomy}
+Let $\Gamma\subset\wideM$ be an essential smooth simple closed curve,
+transverse to the seam.  Then at least one of the following holds.
+\begin{enumerate}
+\item The folded loop $r\circ\Gamma$ is noncontractible in $M$.
+\item Some component of $\Gamma$ cut at the seam is an essential proper arc
+in one copy of $M$.
+\end{enumerate}
+In the first case, for every $\varepsilon>0$, $M$ contains a
+noncontractible smooth simple closed curve of length at most
+$\Length_{\widehat g}(\Gamma)+\varepsilon$.  In the second case the
+essential arc has length at most $\Length_{\widehat g}(\Gamma)$.
+\end{lemma}
+
+\begin{proof}
+First suppose that $\Gamma$ is disjoint from the seam.  It then lies in one
+copy of $M$.  The inclusion of either half into the double is
+$\pi_1$-injective: by van Kampen, the double is the amalgam of two copies of
+$\pi_1(M)$ over the injective boundary subgroup.  Thus essentiality of
+$\Gamma$ implies that $r\circ\Gamma$ is noncontractible in $M$, and the
+first alternative holds.
+
+We use the following standard surface lemma.  Every noncontractible
+rectifiable loop $\lambda$ on a compact Riemannian surface gives, for every
+$\varepsilon>0$, a noncontractible smooth embedded loop of length at most
+$\Length(\lambda)+\varepsilon$.  Indeed, approximate $\lambda$ by a generic
+piecewise smooth immersion.  At a transverse self-intersection, split it
+into two based loops; at least one is noncontractible, since their product is
+the original based loop.  Iteration produces a noncontractible simple cycle
+of no greater length.  Round the corners and, if a segment lies on the
+boundary, push it an arbitrarily small distance into the product collar.
+
+If the folded loop is noncontractible, apply this lemma to
+$r\circ\Gamma$.  Since $r$ is $1$-Lipschitz, this proves the stated
+$\varepsilon$-version of the last assertion in the first case.
+
+Suppose instead that the folded loop is contractible and that every component
+of $\Gamma$ cut at the seam is boundary-parallel.  Homotope each such arc,
+relative to its endpoints, into the seam.  Concatenating these relative
+homotopies puts $\Gamma$ into a loop in the seam.  The same concatenation
+after folding puts $r\circ\Gamma$ into the corresponding loop in
+$\partial M$.  Since the boundary inclusion
+\[
+ \pi_1(\partial M)\longrightarrow\pi_1(M)
+\]
+is injective for a positive-genus orientable surface with one boundary
+component, contractibility of $r\circ\Gamma$ forces the resulting boundary
+loop to have degree zero.  It is therefore null-homotopic in the seam, so
+$\Gamma$ is contractible in $\wideM$, contrary to its essentiality.  Hence
+some cut component is an essential proper arc.  Its length is no greater
+than the total length of $\Gamma$.
+\end{proof}
+
+\begin{theorem}[Metric and extremal-length thickness]
+\label{thm:double-thick}
+Every essential smooth simple closed curve $\Gamma\subset\wideM$ satisfies
+\begin{equation}\label{eq:double-systole}
+ \Length_{\widehat g}(\Gamma)
+ \geq\frac12\sqrt{\pi\delta}.
+\end{equation}
+If $[\widehat g]$ denotes the conformal class of the double, then
+\begin{equation}\label{eq:ext-thickness}
+ \inf_{[\Gamma]}\Ext_{[\widehat g]}([\Gamma])
+ \geq
+ \frac{\pi\delta/4}{4\pi-2\delta}
+ >\frac{\delta}{16},
+\end{equation}
+where the infimum is over essential simple closed-curve classes.
+\end{theorem}
+
+\begin{proof}
+After an arbitrarily small perturbation, any essential curve is transverse
+to the seam.  Apply Lemma~\ref{lem:folding-dichotomy}.  In the first case,
+Proposition~\ref{prop:all-loops} gives
+$\sqrt{\pi\delta}\leq\Length(\Gamma)+\varepsilon$ for every
+$\varepsilon>0$, hence the stronger lower bound
+$\Length(\Gamma)\geq\sqrt{\pi\delta}$.  In the second case,
+Proposition~\ref{prop:arc-bound} gives
+$\frac12\sqrt{\pi\delta}$.  Letting the perturbation tend to zero proves
+\eqref{eq:double-systole}.
+
+By the defining supremum for extremal length, any particular conformal metric
+is an admissible test metric.  Therefore
+\[
+ \Ext_{[\widehat g]}([\Gamma])
+ \geq
+ \frac{\Length_{\widehat g}([\Gamma])^2}
+      {\Area(\wideM,\widehat g)}.
+\]
+Here $\Area(\wideM,\widehat g)=2(2\pi-\delta)=4\pi-2\delta$.
+Substitution of \eqref{eq:double-systole} proves
+\eqref{eq:ext-thickness}.
+\end{proof}
+
+\begin{corollary}[Conformal compactness at fixed deficit]
+\label{cor:moduli-compactness}
+Fix a genus $g\geq1$ and $\delta_0>0$.  The conformal doubles of exactly
+normalized least-genus counterexamples of genus $g$ and deficit at least
+$\delta_0$ lie in a compact subset of the moduli space of closed genus-$2g$
+Riemann surfaces.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:double-thick} gives a uniform positive lower bound for the
+extremal-length systole.  Maskit's upper comparison bounds the extremal
+length of a simple curve by a function of its hyperbolic length which tends
+to zero with that length.  Hence the hyperbolic systole also has a uniform
+positive lower bound, and Mumford compactness applies
+\cite{Maskit,Mumford}.
+\end{proof}
+
+\begin{remark}[Exact gain and exact limitation]
+If the area infimum in a least counterexample genus were
+$A_*<2\pi$, then every sufficiently good minimizing sequence would have
+deficit at least $(2\pi-A_*)/2$.  Corollary~\ref{cor:moduli-compactness}
+would put its conformal doubles in one compact part of moduli space.  This
+removes Deligne--Mumford degeneration from that existence problem.
+
+It does not control the conformal factors inside a convergent conformal
+class.  An $L^2$-bounded sequence can concentrate on thinner sets, and line
+integrals along individual curves are not weakly continuous in $L^2$.  This
+is the next obstruction, treated below.
+\end{remark}
+
+\section{A rigorous Sobolev-regularized extremal problem}
+
+Fix one smooth exactly normalized metric $g_0$ with product collar and use
+its boundary arclength parametrization.  For each $s\in C$, let $s+\pi$ be
+its fixed antipode and let $\cG$ be the family of all rectifiable paths from
+$s$ to $s+\pi$, for all $s$.  If $\rho$ has boundary trace one, the
+antipodal constraints
+\begin{equation}\label{eq:antipodal-density-constraints}
+ \int_\gamma\rho\dd s_{g_0}\geq\pi
+ \qquad(\gamma\in\cG)
+\end{equation}
+imply all the boundary-distance inequalities: append the complementary
+boundary interval to any hypothetical shorter path.
+
+Let $\sigma>1$, $0<\kappa<1$, and $\eta>0$.  Define
+\begin{equation}\label{eq:regularized-class}
+ \cA_{\sigma,\kappa}
+ =\left\{\rho\in H^\sigma(M):
+ \operatorname{Tr}\rho=1,\quad
+ \rho\geq\kappa,\quad
+ \eqref{eq:antipodal-density-constraints}\text{ holds}\right\}
+\end{equation}
+and
+\begin{equation}\label{eq:regularized-functional}
+ J_\eta(\rho)
+ =\int_M\rho^2\dd A_{g_0}
+  +\eta\|\rho\|_{H^\sigma(M)}^2.
+\end{equation}
+
+\begin{theorem}[Existence and uniqueness of a regularized extremal]
+\label{thm:regularized-existence}
+The class $\cA_{\sigma,\kappa}$ is nonempty, closed, and convex in
+$H^\sigma(M)$.  The functional $J_\eta$ has a unique minimizer
+$\rho_{\eta,\kappa}\in\cA_{\sigma,\kappa}$.  Its continuous conformal length
+metric is an exactly normalized filling.
+\end{theorem}
+
+\begin{proof}
+The constant density $1$ belongs to the class because $g_0$ is exactly
+normalized.  The trace equation, the pointwise lower bound, and every path
+inequality are convex.
+
+Suppose that $\rho_j\rightharpoonup\rho$ weakly in $H^\sigma(M)$.  Since
+$\sigma>1$ in dimension two, the embedding
+$H^\sigma(M)\hookrightarrow C^0(M)$ is compact.  After passage to a
+subsequence, $\rho_j\to\rho$ uniformly.  The trace and lower-bound
+conditions pass to the limit, and for each fixed rectifiable path $\gamma$,
+\[
+ \int_\gamma\rho_j\dd s_{g_0}
+ \longrightarrow
+ \int_\gamma\rho\dd s_{g_0}.
+\]
+Thus all path constraints pass to the limit.  This proves weak closedness.
+
+The functional $J_\eta$ is coercive, weakly lower semicontinuous, and
+strictly convex on the Hilbert space $H^\sigma(M)$.  The direct method gives
+existence, and strict convexity gives uniqueness.  Finally, trace one fixes
+the boundary metric, and \eqref{eq:antipodal-density-constraints} plus the
+antipodal reduction gives exact boundary distances.
+\end{proof}
+
+\begin{remark}[Why this is not an existence theorem for an extremal filling]
+The constants $\eta$ and $\kappa$ provide precisely the compactness absent
+from the original problem.  As $\eta\downarrow0$ and $\kappa\downarrow0$,
+the $H^\sigma$ norms can diverge and uniform convergence can fail.  Theorem
+\ref{thm:regularized-existence} supplies canonical regularized competitors,
+but no argument here produces a limit satisfying every path inequality.
+The first missing step is a uniform estimate stronger than area control,
+or a compensated-compactness theorem tailored to the entire family
+\eqref{eq:antipodal-density-constraints}.
+\end{remark}
+
+\section{Why Fuglede modulus does not restore exact paths}
+
+For a rectifiable path $\gamma$, let $\mu_\gamma$ be its arclength measure
+divided by $\pi$.  Then \eqref{eq:antipodal-density-constraints} says that
+$\rho$ is admissible for the measure system
+$\{\mu_\gamma:\gamma\in\cG\}$.  Fuglede's extremal-metric theorem gives an extremal $L^2$
+density after deleting a subfamily of $2$-modulus zero; Badger's theorem
+then gives a necessary and sufficient generalized Beurling criterion
+\cite{Fuglede,Badger}.  This is a rigorous relaxed extremal problem.  The deletion
+can hide individual paths at the raw $L^2$ level.  The next proposition
+shows that continuity of the extremal density would remove this ambiguity.
+
+\begin{lemma}[An individual path is modulus-exceptional]
+\label{lem:single-path-zero-modulus}
+On a smooth surface, a singleton family consisting of one nonconstant
+rectifiable path has $2$-modulus zero.
+\end{lemma}
+
+\begin{proof}
+It is enough to treat a finite-length path of length $L>0$.  Let $U_j$ be
+open neighborhoods of its image with area tending to zero; such
+neighborhoods exist because the image of a rectifiable curve has zero
+two-dimensional Riemannian area.  Put
+$\rho_j=L^{-1}\mathbf 1_{U_j}$.  Then
+\[
+ \int_\gamma\rho_j\dd s=1,
+ \qquad
+ \int_M\rho_j^2\dd A=L^{-2}\Area(U_j)\longrightarrow0.
+\]
+Hence the modulus is zero.  Reparametrization and approximation handle the
+standard rectifiable-path definition.
+\end{proof}
+
+\begin{proposition}[Continuous weak admissibility is exact]
+\label{prop:continuous-weak-exact}
+Let $\rho:M\to(0,\infty)$ be continuous, with boundary trace one.  Suppose
+there is a subfamily $\cN\subset\cG$ of $2$-modulus zero such that
+\begin{equation}\label{eq:weak-admissibility}
+ \int_\gamma\rho\dd s_{g_0}\geq\pi
+ \qquad(\gamma\in\cG\setminus\cN).
+\end{equation}
+Then \eqref{eq:antipodal-density-constraints} holds for every
+$\gamma\in\cG$.  Hence the continuous conformal length metric
+$\rho^2g_0$ is exactly normalized.
+\end{proposition}
+
+\begin{proof}
+Assume that an antipodal rectifiable path has $\rho$-length below $\pi$.
+We first record the needed neat-arc approximation.  Deleting loops from a
+rectifiable path gives an injective rectifiable arc with no greater weighted
+length.  Approximation in finitely many coordinate charts makes it smooth
+and embedded with arbitrarily small increase in $\rho$-length.  Any
+intermediate segment or contact on $\partial M$ can be pushed into the
+interior of the product collar, keeping the two endpoints fixed.  Because
+$\rho$ is positive and continuous and has trace one, the weighted-length
+change tends to zero with the push.  A final local adjustment makes the arc
+transverse to the boundary at its endpoints.  The original inequality is
+strict, so these operations give a smooth embedded proper arc $\gamma_0$,
+with the same antipodal endpoints and interior disjoint from $\partial M$,
+such that
+\begin{equation}\label{eq:strict-shortcut}
+ \int_{\gamma_0}\rho\dd s_{g_0}<\pi.
+\end{equation}
+The smooth proper arc has a tubular neighborhood.
+
+Construct a smooth two-parameter family $\gamma_{r,q}$ near $\gamma_0$ as
+follows.  Choose a variation field $V_r$ which, at the two endpoints,
+equals the positive boundary tangent and whose flow translates the two
+boundary endpoints simultaneously,
+\[
+ s\mapsto s+r,
+ \qquad
+ s+\pi\mapsto s+\pi+r,
+\]
+and is transverse to $\dot\gamma_0$ near the endpoints.  Choose a second
+field $V_q$ which vanishes near the endpoints and is a nonzero normal field
+on the middle of the arc.  Choose their overlapping supports so that at
+every parameter value $t$ at least one of $V_r(t),V_q(t)$ is transverse to
+$\dot\gamma_0(t)$.  Their local flows produce a family with the required
+antipodal endpoints.  At $(r,q)=(0,0)$ the evaluation map
+\[
+ E:(r,q,t)\longmapsto\gamma_{r,q}(t)
+\]
+has rank two by construction.  Openness of the rank and embedding
+conditions lets us shrink to a closed parameter rectangle
+$P=[-r_0,r_0]\times[-q_0,q_0]$ on a neighborhood of which $E$ remains a
+submersion and every $\gamma_{r,q}$ remains an embedded proper arc.
+Continuity of $\rho$-length, together with the strict margin in
+\eqref{eq:strict-shortcut}, also gives
+\begin{equation}\label{eq:strip-shortcuts}
+ \int_{\gamma_{r,q}}\rho\dd s_{g_0}<\pi
+ \qquad((r,q)\in P).
+\end{equation}
+
+Average the normalized path measures $\pi^{-1}ds_{g_0}$ over $P$.  The
+coarea formula identifies the density of this occupation measure as
+\begin{equation}\label{eq:occupation-density-formula}
+ h(x)=\frac1{\pi|P|}
+ \int_{E^{-1}(x)}
+ \frac{|\partial_tE|}{J_2E}\dd\mathcal H^1
+ \quad\text{for almost every }x.
+\end{equation}
+Here $J_2E$ is the two-dimensional Jacobian of the map from the
+three-dimensional parameter box.  It has a positive lower bound because
+$E$ extends as a submersion to a neighborhood of the compact box, while
+$|\partial_tE|$ has a finite upper bound.  The lengths of the fibers
+$E^{-1}(x)$ are uniformly bounded: finitely many constant-rank charts cover
+the compact box, and in each such chart a fiber is a coordinate segment
+with uniformly controlled metric length.  Formula
+\eqref{eq:occupation-density-formula} therefore gives
+$h\in L^\infty(M)\subset L^2(M)$.
+
+If $\vartheta$ is admissible for the normalized measure family
+$\{\pi^{-1}ds|_{\gamma_{r,q}}\}$, averaging its line integrals and applying
+Cauchy--Schwarz gives
+\[
+ 1
+ \leq\int_M\vartheta h\dd A_{g_0}
+ \leq\|h\|_2\|\vartheta\|_2.
+\]
+Thus the modulus is at least $\|h\|_2^{-2}>0$.  Equations
+\eqref{eq:weak-admissibility} and \eqref{eq:strip-shortcuts} force every
+member of this positive-modulus family to lie in the zero-modulus family
+$\cN$.  Monotonicity of modulus gives a contradiction.  Therefore no strict
+shortcut exists.
+\end{proof}
+
+\begin{remark}[The regularity target]
+Proposition~\ref{prop:continuous-weak-exact} shows that the Fuglede
+exceptional family is not, by itself, the decisive obstruction.  The actual
+question is whether the relaxed extremal density has a strictly positive
+continuous, or suitably quasi-continuous with transverse stability,
+representative whose boundary trace is one.  The modulus problem is blind to
+boundary values, and its $L^2$ construction supplies neither the trace nor
+strict positivity.
+\end{remark}
+
+\begin{proposition}[Precise status of the relaxed geodesic current]
+\label{prop:relaxed-current-status}
+After removal of a modulus-zero subfamily, the antipodal path system has a
+unique extremal $L^2$ density up to area-null sets.  Badger's generalized
+Beurling criterion supplies an auxiliary system of scaled active measures
+testing first-order extremality.  Neither result supplies a finite Radon
+measure on all active geodesics whose barycenter is the Riemannian area
+tensor.  The relaxed modulus problem also imposes neither boundary trace one
+nor strict positivity, and it does not imply the original exact
+boundary-distance constraints.
+\end{proposition}
+
+\begin{proof}
+The existence and uniqueness assertion is Fuglede's extremal-metric theorem
+for $p=2$ and
+strict convexity of $L^2$; the generalized Beurling characterization is
+Theorem~1 and Remark~2 of \cite{Badger}.  By
+Lemma~\ref{lem:single-path-zero-modulus}, the exceptional system is allowed
+at the $L^2$ level to contain any prescribed individual path.
+Proposition~\ref{prop:continuous-weak-exact} would restore every path
+constraint if continuity, strict positivity, and boundary trace one were
+known, but the modulus theorem supplies none of these conclusions.  Badger's
+auxiliary object is a system of measures
+satisfying a separation condition, not a measure \emph{on} the space of
+paths.  Passing from it to a tensor-valued barycenter requires an additional
+compactness and representation theorem.
+\end{proof}
+
+\begin{problem}[The actual variational breakthrough]
+\label{prob:variational-breakthrough}
+Prove one of the following without discarding any path:
+\begin{enumerate}
+\item a compactness theorem for exactly admissible conformal densities in a
+conformally compact family;
+\item a uniform estimate on the regularized minimizers of
+Theorem~\ref{thm:regularized-existence} which survives
+$\eta,\kappa\downarrow0$;
+\item strict positivity, boundary trace one, and continuity or
+transverse-stability regularity of the Fuglede extremal density, so that
+Proposition~\ref{prop:continuous-weak-exact} applies;
+\item a positive Radon measure on active antipodal geodesics whose scalar
+and angular barycenters recover the extremal density and its full stress
+tensor.
+\end{enumerate}
+Theorem~\ref{thm:double-thick} handles conformal-structure degeneration but
+does not address any of these density-level statements.
+\end{problem}
+
+\section{The exact \texorpdfstring{mod-$2$}{mod-2} matrix of a wall system}
+
+We now turn to a finite wall system in the sense motivated by
+Cossarini's discrete formulation \cite{Cossarini}.  Let $M$ be a compact oriented surface
+with one boundary component.  Let
+$W_1,\ldots,W_n$ be simple proper arcs whose $2n$ boundary endpoints are
+pairwise distinct,
+transverse interiors, and no triple intersections.  Put
+\begin{align}
+ X_{ij}&=\#(W_i\cap W_j)\pmod2,\label{eq:Xij}\\
+ A_{ij}&=
+ \begin{cases}
+ 1,&\text{if the endpoints of $W_i$ and $W_j$ alternate on $\partial M$},\\
+ 0,&\text{otherwise},
+ \end{cases}\label{eq:Aij}\\
+ B_{ij}&=X_{ij}+A_{ij}\pmod2,\qquad B_{ii}=0.
+ \label{eq:Bij}
+\end{align}
+
+Cap $\partial M$ by a disk $D$ and write $\overline M=M\cup D$.  Join the
+two endpoints of each $W_i$ by a generic simple chord $a_i\subset D$.
+Set $c_i=W_i\cup a_i$ and smooth its two corners.
+
+\begin{theorem}[Capped-wall intersection identity]
+\label{thm:capped-wall-matrix}
+The curves $c_i$ may be chosen so that
+\begin{equation}\label{eq:gram-identity}
+ [c_i]\cdot[c_j]=B_{ij}
+ \qquad\text{in }\Ftwo.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:rank-bound}
+ \rank_{\Ftwo}B\leq2g(M),
+\end{equation}
+and $\rank B$ is even.
+\end{theorem}
+
+\begin{proof}
+Choose the chords in the cap in general position, and smooth all corners in
+pairwise disjoint endpoint neighborhoods.  Two such chords have
+mod-$2$ intersection one exactly when their four endpoints alternate on the
+boundary circle.  The intersections of $c_i$ and $c_j$ split between $M$
+and the cap.  Their parity is therefore
+\[
+ \#(W_i\cap W_j)+\#(a_i\cap a_j)
+ =X_{ij}+A_{ij}=B_{ij}.
+\]
+This proves \eqref{eq:gram-identity}.  The intersection pairing on
+$H_1(\overline M;\Ftwo)$ is a nondegenerate alternating form on a vector
+space of dimension $2g(M)$.  The Gram matrix of any list of vectors has rank
+at most that dimension and, being alternating, has even rank.
+\end{proof}
+
+\begin{corollary}[A rigorous nonseparating-wall criterion]
+\label{cor:wall-nonseparating}
+If the $i$th row of $B$ is nonzero, close $W_i$ by either boundary interval
+between its endpoints and push that interval slightly into $M$.  The
+resulting simple closed curve is nonseparating in $M$.
+\end{corollary}
+
+\begin{proof}
+A nonzero row gives a $j$ with
+$[c_i]\cdot[c_j]=1$, so $[c_i]\ne0$.  Replacing the cap chord $a_i$ by a
+boundary interval does not change its homology class in $\overline M$,
+because the chord and interval cobound a subdisk of the cap.  The pushed
+closure in $M$ therefore has nonzero mod-$2$ homology class in
+$\overline M$.  Since $M$ has one boundary component, capping induces an
+isomorphism
+$H_1(M;\Ftwo)\cong H_1(\overline M;\Ftwo)$.  Thus the pushed closure also
+has nonzero class in $M$.  A separating simple closed curve on an oriented surface has
+zero mod-$2$ intersection with every closed curve.  Hence the pushed closure
+is nonseparating.
+\end{proof}
+
+\begin{corollary}[Symplectic handle packet]
+\label{cor:handle-packet}
+If $\rank B=2r$, there are $2r$ walls whose capped homology classes span a
+nondegenerate symplectic subspace.  Choose their pushed closures
+simultaneously and put them in general position.  If
+$N=\bigsqcup_\alpha N_\alpha$ is any regular neighborhood of their union,
+then
+\begin{equation}\label{eq:packet-genus}
+ \sum_\alpha g(N_\alpha)\geq r.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Symmetric Gaussian elimination for an alternating matrix selects a
+nonsingular principal submatrix of order $2r$.  The corresponding capped
+classes span a nondegenerate subspace.  Replacing cap chords by boundary
+intervals preserves the classes, and simultaneous generic pushes realize
+them by curves in $M$.  Their restricted intersection form is the selected
+nonsingular principal block.  The rank of the intersection form supported
+on $N=\bigsqcup_\alpha N_\alpha$ is at most
+$2\sum_\alpha g(N_\alpha)$, which proves \eqref{eq:packet-genus}.
+\end{proof}
+
+\begin{remark}[What has been proved from the earlier conditional wall step]
+The matrix $B=X+A$ is not merely expected to encode the relevant homology:
+Theorem~\ref{thm:capped-wall-matrix} identifies it exactly as an intersection
+Gram matrix, with no cellularity hypothesis.  Corollary
+\ref{cor:wall-nonseparating} proves the topological implication needed to
+turn a nonzero row into a nonseparating closure.  What remains unproved is
+the numerical length estimate for a useful closure and the global
+no-shortcut statement forcing that estimate to beat the discrete surgery
+cost.
+\end{remark}
+
+\section{Why the intersection form alone cannot close the wall route}
+
+\begin{proposition}[Algebraic universality of alternating matrices]
+\label{prop:alternating-universality}
+Let $B$ be any symmetric zero-diagonal $n\times n$ matrix over $\Ftwo$.
+There is a symplectic vector space $(V,\omega)$ of dimension $\rank B$ and
+vectors $v_1,\ldots,v_n\in V$ such that
+\begin{equation}\label{eq:universal-gram}
+ \omega(v_i,v_j)=B_{ij}.
+\end{equation}
+The dimension is minimal among nondegenerate ambient symplectic spaces with
+this property.
+\end{proposition}
+
+\begin{proof}
+Regard $B$ as an alternating bilinear form $\beta$ on $\Ftwo^n$.  Pass to
+\[
+ V=\Ftwo^n/\rad\beta.
+\]
+The induced form $\omega$ is nondegenerate and alternating, hence symplectic,
+and $\dim V=\rank B$.  Taking $v_i$ to be the image of the $i$th standard
+basis vector gives \eqref{eq:universal-gram}.  Any other realization has
+Gram rank at most the dimension of its ambient space, proving minimality.
+\end{proof}
+
+\begin{example}[Large deficit can have rank two]
+Let $B$ be the adjacency matrix over $\Ftwo$ of a complete bipartite graph
+$K_{a,b}$ with $a,b>0$.  Then $B$ has $ab$ nonzero entries above the diagonal
+but rank two.  Thus an arbitrarily large number of missing pairwise crossings
+is compatible, at the homological level, with routing all defects through one
+symplectic handle.
+\end{example}
+
+\begin{remark}[Exact obstruction]
+Proposition~\ref{prop:alternating-universality} does not assert that every
+matrix is realized by an even cellular no-shortcut wall system with prescribed
+boundary pairing.  It says that mod-$2$ homology, rank, and parity impose no
+additional algebraic restriction.  Any genus-free crossing lower bound must
+therefore use the geometry suppressed by the Gram matrix: endpoint spacing,
+cellularity, wall length, or the full family of boundary distances.
+\end{remark}
+
+\begin{problem}[Quantitative symplectic localization]
+\label{prob:symplectic-localization}
+For a cellular no-shortcut wall system, use the symplectic elimination in
+Corollary~\ref{cor:handle-packet} to construct a topology-carrying regular
+neighborhood $H$ whose boundary wall length is quantitatively controlled by
+the missing-crossing deficit.  The target must be strong enough that replacing
+$H$ by distance-dominating planar pieces costs strictly less than the
+crossing deficit.  A rank estimate without such boundary control cannot
+yield the discrete cut-and-cap contradiction.
+\end{problem}
+
+One possible mechanism is an elimination ordered simultaneously by
+symplectic pivots and by wall degree.  Each pivot chooses two walls with
+$B_{ij}=1$, adjoins a regular neighborhood of their closures, and projects
+the remaining rows to the symplectic orthogonal complement.  The topological
+genus bookkeeping is exact.  The unresolved point is whether the pivot can
+always be chosen so that the new boundary created by the neighborhood is
+paid for by the missing crossings eliminated at that step.  Complete
+bipartite Gram matrices show that a proof cannot charge a fixed positive
+amount per missing pair independently; it must exploit cellular order or
+reuse a single boundary cut across many pairs.
+
+\section{Assessment and next exact targets}
+
+The work above yields three proved advances.
+\begin{enumerate}
+\item A positive deficit controls all noncontractible loops, all essential
+proper arcs, and therefore the extremal-length systole of the conformal
+double.  Fixed-deficit minimizing sequences cannot escape through moduli
+space.
+\item The fixed-branch problem has unique Sobolev-regularized extremals which
+retain every path constraint.  The loss occurs only when removing the
+regularization and lower density bound.
+\item The wall defect matrix $X+A$ is exactly a capped intersection Gram
+matrix.  It detects a symplectic packet of handles, but its abstract algebra
+cannot supply the sharp crossing estimate.
+\end{enumerate}
+
+None closes the filling area conjecture.  The first unjustified step in the
+variational route is compactness of the conformal factors with all individual
+path inequalities intact.  The first unjustified step in the wall route is a
+quantitative regular-neighborhood or no-shortcut theorem coupling symplectic
+elimination to boundary cost.  These two missing steps are independent of
+the pointwise calibration and projective-Crofton problems treated in the
+other focused notes.
+
+\begin{thebibliography}{9}
+
+\bibitem{Badger}
+M.~Badger,
+``Beurling's criterion and extremal metrics for Fuglede modulus,''
+\emph{Ann. Acad. Sci. Fenn. Math.} \textbf{38} (2013), 677--689;
+arXiv:1207.5277.
+
+\bibitem{Cossarini}
+M.~Cossarini,
+``Discrete surfaces with length and area and minimal fillings of the
+circle,'' Ph.D. thesis, arXiv:2009.02415 (2020).
+
+\bibitem{Fuglede}
+B.~Fuglede,
+``Extremal length and functional completion,''
+\emph{Acta Math.} \textbf{98} (1957), 171--219.
+
+\bibitem{Maskit}
+B.~Maskit,
+``Comparison of hyperbolic and extremal lengths,''
+\emph{Ann. Acad. Sci. Fenn. Ser. A I Math.} \textbf{10} (1985), 381--386.
+
+\bibitem{Mumford}
+D.~Mumford,
+``A remark on Mahler's compactness theorem,''
+\emph{Proc. Amer. Math. Soc.} \textbf{28} (1971), 289--294.
+
+\end{thebibliography}
+
+\end{document}

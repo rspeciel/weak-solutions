@@ -1,0 +1,881 @@
+% Standalone source: no external macros, bibliography, or figures are required.
+% Compile twice with pdfLaTeX, or once with latexmk -pdf.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=0.2em,topsep=0.35em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{standardtheorem}[theorem]{Standard input}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\inner}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Id}{\mathrm{Id}}
+\setcounter{tocdepth}{2}
+\hypersetup{pdftitle={Subcritical Sobolev marginals of invariant measures on hyperbolic surfaces},pdfauthor={},pdfsubject={Sharpness below the half-derivative projection threshold}}
+\title{Subcritical Sobolev marginals of invariant measures\\
+on hyperbolic surfaces}
+\author{}
+\date{10 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every closed hyperbolic surface, every fixed $s<1/2$, and every
+$\eta>0$, we construct an ergodic, reversible, full-support invariant
+probability $\mu\ne L$ whose base projection has a nonconstant $H^s$
+density and whose entropy lies in $(1-\eta,1)$. The construction uses
+equilibrium states of small smooth potentials pulled back from the
+base. We prove the required small-ball estimate, the energy-to-Sobolev
+implication, and the half-derivative gain for projection of invariant
+distributions. The last estimate is proved by a local $TT^*$ argument,
+without invoking a Fourier integral operator mapping theorem.
+Nonconstancy of the marginal follows directly from the variational
+principle. The compact Gibbs theorem is stated explicitly as the
+standard dynamical input. No result from another research note is used
+in the construction. The endpoint rigidity theorem in Note~16 then
+shows that these marginals do not belong to $H^{1/2}$.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Statement and conventions}\label{sec:statement}
+
+Let $(M,g)$ be a closed connected surface of constant curvature
+$-1$. Put
+\[
+ V=\operatorname{area}(M),\qquad dA=V^{-1}dV_g,\qquad
+ Y=SM,\qquad \pi:Y\longrightarrow M.
+\]
+Write $G_t$ for the unit-speed geodesic flow, $X$ for its generator, and
+$L$ for Liouville probability. Thus $\pi_*L=dA$. The reversal map is
+$\iota(x,v)=(x,-v)$, and $\iota G_t=G_{-t}\iota$. For an invariant
+probability $\nu$, write $h_\nu(G)=h_\nu(G_1)$. In this normalization,
+the topological entropy is $1$, and $L$ is the unique invariant
+probability of entropy $1$.
+
+All Sobolev spaces are isotropic $L^2$ Sobolev spaces. On $M$ one may use
+the nonnegative Laplacian $\Delta=-\operatorname{div}\nabla$ and define
+\[
+ \norm{f}_{H^s(M)}=\norm{(1+\Delta)^{s/2}f}_{L^2(dA)}.
+\]
+On $Y$ we use any smooth auxiliary metric and density; the resulting
+Sobolev norms are equivalent. We treat distributions as distributional
+densities when taking pushforwards. An invariant distribution satisfies
+\[
+ \inner{w}{Xb}=0\qquad(b\in C^\infty(Y));
+\]
+we abbreviate this condition to $Xw=0$. For functions and distributions
+identified using the invariant density $L$, this is the usual
+distributional transport equation.
+
+\begin{theorem}[Subcritical counterexamples]\label{thm:main}
+For every real $s<1/2$ and every $\eta>0$, there is a probability
+$\mu$ on $Y$ such that
+\begin{enumerate}
+\item $(G_t)_*\mu=\mu$ for every $t\in\R$, and $\mu\ne L$;
+\item $\mu$ is ergodic for the flow, $\supp\mu=Y$, and
+      $\iota_*\mu=\mu$;
+\item $1-\eta<h_\mu(G)<1$;
+\item $\pi_*\mu=f\,dA$, where $f\ge0$, $\int_M f\,dA=1$, and
+      $f\in H^s(M)$ is nonconstant.
+\end{enumerate}
+One may fix a nonnegative nonconstant $a\in C^\infty(M)$ once and for
+all and take $\mu$ to be the equilibrium state of
+$F_\varepsilon=\varepsilon a\circ\pi$ for every sufficiently small
+$\varepsilon>0$. In particular, the potential can be arbitrarily small
+in $C^\infty(Y)$.
+\end{theorem}
+
+This disproves, for every fixed $s<1/2$, the implication
+\begin{equation}\label{eq:false-implication}
+ (G_t)_*\mu=\mu,\qquad \pi_*\mu=f\,dA,\qquad f\in H^s(M)
+ \quad\Longrightarrow\quad \mu=L,
+\end{equation}
+even after imposing the symmetry, support, ergodicity, and entropy
+properties in the theorem. The exponent $s$ is fixed before the
+potential is chosen. We do not obtain a single non-Liouville measure
+whose marginal belongs to every $H^s$, $s<1/2$.
+
+\paragraph{Dependencies.}
+The dynamical input is the compact Gibbs theorem stated in
+Section~\ref{sec:gibbs}. The small-ball bound, finite-energy argument, and nonconstancy of
+the marginal are proved in the main text. The full local
+oscillatory-integral proof of the projection estimate is in
+Appendix~\ref{app:projection-proof}.
+The proof uses the usual Fourier and Littlewood--Paley descriptions of
+Sobolev spaces. No projection-rigidity theorem is used to prove
+Theorem~\ref{thm:main}. The stronger conclusion
+$f\notin H^{1/2}(M)$ also uses the endpoint rigidity theorem proved in
+\href{../scalar-methods/16-half-derivative-rigidity.tex}{Note~16};
+Section~\ref{sec:endpoint} records this consequence separately.
+
+\section{The standard dynamical input}\label{sec:gibbs}
+
+Let $\mathcal P_G(Y)$ be the set of $G_t$-invariant probabilities.
+For a real H\"older potential $F:Y\to\R$, define its pressure by
+\begin{equation}\label{eq:pressure}
+ P(F)=\sup_{\nu\in\mathcal P_G(Y)}
+ \left(h_\nu(G)+\int_Y F\,d\nu\right).
+\end{equation}
+An equilibrium state is a probability attaining this supremum.
+For a fixed smooth metric on $Y$ and a sufficiently small $\rho>0$, set
+\[
+ B_T(z,\rho)=
+ \{w\in Y:d_Y(G_tw,G_tz)<\rho\text{ for all }|t|\le T\}.
+\]
+
+\begin{standardtheorem}[Compact Gibbs theorem]\label{input:gibbs}
+For every real H\"older $F$, there is a unique equilibrium probability
+$\mu_F$. It is ergodic and has full support. For each sufficiently
+small fixed $\rho>0$, some $C_{F,\rho}\ge1$ satisfies
+\begin{equation}\label{eq:gibbs}
+ C_{F,\rho}^{-1}
+ \le \frac{\mu_F(B_T(z,\rho))}
+ {\exp\!\left(\int_{-T}^{T}F(G_tz)\,dt-2TP(F)\right)}
+ \le C_{F,\rho}
+\end{equation}
+for all $z\in Y$ and $T\ge0$. For the zero potential,
+$P(0)=1$ and $\mu_0=L$.
+\end{standardtheorem}
+
+These are standard compact hyperbolic Gibbs facts. A reference is
+Paulin--Pollicott--Schapira~\cite[\S3.8, Proposition~3.16 and its
+following remark; Corollary~5.15; Theorems~6.1 and~7.2]{PPS}.
+The curvature-derivative hypothesis added to Theorem~6.1 in
+\cite{PPSerratum} holds automatically here. The two-sided formula
+follows from the forward Gibbs formula by invariance. In curvature
+$-1$ the unstable geometric potential is the constant $-1$, so its
+Liouville equilibrium state is also the zero-potential equilibrium
+state. This explains the normalization $\mu_0=L$.
+
+We will use two immediate pressure estimates. Since every invariant
+probability has entropy at most $1$, and $L$ is a competitor,
+\begin{equation}\label{eq:pressure-basic}
+ 1+\int_Y F\,dL\le P(F)\le1+\sup_Y F.
+\end{equation}
+Define
+\begin{equation}\label{eq:delta}
+ \delta_F=P(F)-\sup_Y F,
+ \qquad \beta_F=1+2\delta_F.
+\end{equation}
+Then
+\begin{equation}\label{eq:delta-bounds}
+ 1-\left(\sup_Y F-\int_YF\,dL\right)
+ \le\delta_F\le1,
+ \qquad h_{\mu_F}(G)\ge\delta_F.
+\end{equation}
+The last inequality follows by writing the equilibrium identity
+$h_{\mu_F}(G)=P(F)-\int F\,d\mu_F$.
+
+\section{A local projection estimate}\label{sec:projection}
+
+The analytic ingredient is valid on every closed smooth Riemannian
+surface; curvature plays no role in this section.
+
+\begin{proposition}[Half-derivative gain]\label{prop:projection}
+Let $M$ be a closed smooth Riemannian surface and let $a\in\R$.
+For every invariant signed or complex distribution $w\in H^a(SM)$,
+\begin{equation}\label{eq:projection}
+ \pi_*w\in H^{a+1/2}(M),\qquad
+ \norm{\pi_*w}_{H^{a+1/2}(M)}
+ \le C_{M,a}\norm{w}_{H^a(SM)}.
+\end{equation}
+\end{proposition}
+
+The usual microlocal formulation is that a local geodesic ray transform
+on a surface, or its adjoint, has order $-1/2$ and a locally graphical
+canonical relation; see \cite[Theorem~3.2]{MSU}. Appendix~\ref{app:projection-proof} gives a direct proof, including
+the Sobolev bookkeeping for negative orders.
+
+\section{The Gibbs perturbation and its nonconstant marginal}
+\label{sec:construction}
+
+\subsection{A potential detected by one closed geodesic}
+
+Fix a closed geodesic $\gamma$ on $M$. Choose a nonzero nonnegative
+smooth function $a$ supported in a disk disjoint from the image of
+$\gamma$, and normalize it so that $\max_Ma=1$. In particular,
+\begin{equation}\label{eq:chosen-a}
+ 0\le a\le1,\qquad a|_\gamma=0,\qquad
+ m:=\int_Ma\,dA\in(0,1),\qquad D:=1-m\in(0,1).
+\end{equation}
+The same $a$ will be used for every requested exponent and entropy
+bound. For $\varepsilon>0$, put
+\[
+ F_\varepsilon=\varepsilon a\circ\pi,
+ \qquad \mu_\varepsilon=\mu_{F_\varepsilon},
+ \qquad P_\varepsilon=P(F_\varepsilon),
+ \qquad \delta_\varepsilon=P_\varepsilon-\varepsilon.
+\]
+Comparison with $L$ gives
+\begin{equation}\label{eq:pressure-epsilon}
+ P_\varepsilon\ge1+\varepsilon m>1,
+ \qquad \delta_\varepsilon\ge1-\varepsilon D.
+\end{equation}
+
+\begin{lemma}[Non-Liouville for every nonzero parameter]
+\label{lem:nontrivial}
+For every $\varepsilon>0$, $\mu_\varepsilon\ne L$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\mu_\varepsilon=L$. Take $z$ on an oriented periodic orbit
+above $\gamma$. Then $F_\varepsilon(G_tz)=0$ for every $t$.
+Apply the Gibbs estimate to this same measure first for
+$F_\varepsilon$ and then for $0$, with one common small radius
+$\rho$. It gives
+\[
+ \mu_\varepsilon(B_T(z,\rho))\asymp_\varepsilon e^{-2TP_\varepsilon},
+ \qquad L(B_T(z,\rho))\asymp e^{-2T}.
+\]
+Equality of the measures forces $|2T(P_\varepsilon-1)|$ to remain
+bounded for all $T$. Hence $P_\varepsilon=1$, contradicting
+\eqref{eq:pressure-epsilon}. Only a single closed geodesic is needed.
+\end{proof}
+
+Since $L$ is the unique equilibrium state of $0$, it is the unique
+invariant probability of entropy $1$. Thus
+\begin{equation}\label{eq:entropy-strict}
+ h_{\mu_\varepsilon}(G)<1\qquad(\varepsilon>0).
+\end{equation}
+
+\subsection{The base observable already witnesses nonconstancy}
+
+The equilibrium identity and the competitor $L$ yield
+\[
+ h_{\mu_\varepsilon}(G)
+ +\varepsilon\int_Ya\circ\pi\,d\mu_\varepsilon
+ =P_\varepsilon\ge1+\varepsilon m.
+\]
+Together with \eqref{eq:entropy-strict}, this proves
+\begin{equation}\label{eq:witness}
+ \varepsilon\left(\int_Ya\circ\pi\,d\mu_\varepsilon-m\right)
+ \ge1-h_{\mu_\varepsilon}(G)>0.
+\end{equation}
+In particular, $\pi_*\mu_\varepsilon\ne dA$, even before absolute
+continuity has been established. Once
+$\pi_*\mu_\varepsilon=f_\varepsilon\,dA$, the same inequality reads
+\begin{equation}\label{eq:density-witness}
+ \varepsilon\int_M a(f_\varepsilon-1)\,dA
+ \ge1-h_{\mu_\varepsilon}(G)>0.
+\end{equation}
+Thus $f_\varepsilon$ is nonconstant. This argument uses neither an
+endpoint theorem nor a theorem about invariant measures with uniform
+base projection.
+
+\section{Uniform small-ball bounds for Gibbs measures}\label{sec:balls}
+
+We return to curvature $-1$. The Gibbs upper bound controls a
+two-sided dynamical ball. To obtain the correct exponent for an
+ordinary metric ball, one must also use its small width along the flow.
+
+\begin{lemma}[Small-ball exponent]\label{lem:balls}
+Let $F$ be a real H\"older potential with $\delta_F>0$.
+There are constants $C_F<\infty$ and $r_0>0$ such that
+\begin{equation}\label{eq:balls}
+ \mu_F(B_Y(z,r))\le C_F r^{\beta_F},\qquad
+ \beta_F=1+2\delta_F,
+ \qquad z\in Y,\quad 0<r<r_0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The normal Jacobi equation in curvature $-1$ is $j''-j=0$.
+Its solutions, together with the flow direction, imply
+\begin{equation}\label{eq:flow-derivative}
+ \norm{dG_t}\le C e^{|t|}\qquad(t\in\R).
+\end{equation}
+The corresponding global Lipschitz bound follows by applying this
+estimate to lengths of curves. Compactness makes all constants
+uniform.
+
+Choose flow boxes centered at $z$, with uniformly controlled
+coordinates and a uniform time interval $(-t_0,t_0)$. If $D_z(r)$
+is a transverse disk of radius $C_0r$, with $C_0$ sufficiently large,
+then
+\begin{equation}\label{eq:ball-slab}
+ B_Y(z,r)\subset
+ \{G_sw:w\in D_z(r),\ |s|<C_0r\}.
+\end{equation}
+For fixed small $c_0>0$, put
+\[
+ T=T(r)=\log(c_0/r).
+\]
+We claim that $t_0,c_0$ can be chosen so that
+\begin{equation}\label{eq:slab-bowen}
+ \{G_sw:w\in D_z(r),\ |s|<t_0\}
+ \subset B_T(z,\rho),
+\end{equation}
+where $\rho$ is a fixed admissible Gibbs radius. Indeed, for
+$|t|\le T$,
+\begin{align*}
+ d_Y(G_tG_sw,G_tz)
+ &\le d_Y(G_{t+s}w,G_tw)+d_Y(G_tw,G_tz)\\
+ &\le \norm{X}_\infty|s|+CC_0e^{|t|}r\\
+ &\le \norm{X}_\infty t_0+CC_0c_0.
+\end{align*}
+Choose $t_0,c_0$ so that the last expression is smaller than $\rho$.
+Then choose $r_0<\min\{c_0,t_0/C_0\}$ small enough that the
+transverse disks and both slabs remain inside their flow boxes.
+
+Invariance gives an exact product decomposition
+\[
+ d\mu_F(w,s)=d\nu_z(w)\,ds
+\]
+in each flow box; this is the positive-measure version of
+\eqref{eq:product}. It follows from \eqref{eq:ball-slab} and
+\eqref{eq:slab-bowen} that
+\begin{align}
+ \mu_F(B_Y(z,r))
+ &\le 2C_0r\,\nu_z(D_z(r))\nonumber\\
+ &=\frac{C_0r}{t_0}
+   \mu_F\{G_sw:w\in D_z(r),\ |s|<t_0\}\nonumber\\
+ &\le \frac{C_0r}{t_0}\mu_F(B_T(z,\rho)).
+ \label{eq:extra-r}
+\end{align}
+The upper bound in \eqref{eq:gibbs} gives
+\[
+ \mu_F(B_T(z,\rho))\le C_{F,\rho}e^{-2T\delta_F}.
+\]
+Substitution into \eqref{eq:extra-r} yields
+\[
+ \mu_F(B_Y(z,r))
+ \le C_Fr e^{-2\delta_F\log(c_0/r)}
+ \le C_F' r^{1+2\delta_F}.
+\]
+The constants are uniform in $z$; they are allowed to depend on $F$.
+\end{proof}
+
+\begin{remark}
+The factor $r$ in \eqref{eq:extra-r} is indispensable. A Bowen ball
+with fixed radius allows a fixed-size time displacement. An ordinary
+radius-$r$ ball allows only an $O(r)$ time displacement. Flow invariance
+converts the ratio of these widths into exactly the missing factor.
+The exponent $1+2\delta_F$ should not be inferred from the Gibbs
+exponential alone.
+\end{remark}
+
+\section{From finite energy to a Sobolev marginal}\label{sec:energy}
+
+For a positive finite measure $\mu$ on the three-dimensional compact
+manifold $Y$ and $0<\alpha<3$, let
+\[
+ I_\alpha(\mu)=
+ \iint d_Y(z,w)^{-\alpha}\,d\mu(z)\,d\mu(w).
+\]
+
+\begin{lemma}[Energy and Sobolev regularity]\label{lem:energy}
+Suppose $\mu(B_Y(z,r))\le Cr^\beta$ uniformly in $z$ for small $r$.
+Then, for every $0<\alpha<\min\{\beta,3\}$,
+\begin{equation}\label{eq:energy-sobolev}
+ I_\alpha(\mu)<\infty,
+ \qquad \mu\in H^{(\alpha-3)/2}(Y).
+\end{equation}
+If also $X\mu=0$ and $\alpha>2$, then
+\begin{equation}\label{eq:energy-projection}
+ \pi_*\mu=f\,dA,
+ \qquad f\in H^{(\alpha-2)/2}(M).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Layer-cake integration gives, uniformly in $z$,
+\begin{align*}
+ \int d_Y(z,w)^{-\alpha}\,d\mu(w)
+ &\le C_1+\alpha\int_0^{r_0}
+           r^{-\alpha-1}\mu(B_Y(z,r))\,dr\\
+ &\le C_1+C\alpha\int_0^{r_0}r^{\beta-\alpha-1}\,dr<\infty.
+\end{align*}
+Integrating once more proves the energy assertion.
+
+Here is the Fourier step, with its exponent made explicit. For a
+compactly supported positive measure $\sigma$ on $\R^3$,
+\begin{equation}\label{eq:riesz}
+ \iint|x-y|^{-\alpha}\,d\sigma(x)\,d\sigma(y)
+ =c_\alpha\int_{\R^3}|\widehat\sigma(\xi)|^2
+                         |\xi|^{\alpha-3}\,d\xi,
+ \qquad 0<\alpha<3,
+\end{equation}
+with $c_\alpha>0$. One can derive the formula from
+\[
+ |x-y|^{-\alpha}
+ =\frac1{\Gamma(\alpha/2)}
+    \int_0^\infty t^{\alpha/2-1}e^{-t|x-y|^2}\,dt.
+\]
+Fourier inversion of the Gaussian expresses its double integral as
+a positive multiple of
+$t^{-3/2}\int e^{-|\xi|^2/(4t)}|\widehat\sigma(\xi)|^2\,d\xi$.
+Tonelli's theorem and the substitution $u=|\xi|^2/(4t)$ give
+\eqref{eq:riesz}; the resulting gamma integral converges precisely
+when $0<\alpha<3$.
+
+Localize $\mu$ with nonnegative smooth cutoffs in a finite coordinate
+atlas. Finite energy is preserved, and coordinate distances are
+comparable on the smaller charts. Each localized Fourier transform is
+bounded near zero because the localized measure is finite. At high
+frequency, the weight in \eqref{eq:riesz} is the Sobolev weight
+\[
+ (1+|\xi|^2)^{(\alpha-3)/2}\asymp|\xi|^{\alpha-3}.
+\]
+This proves \eqref{eq:energy-sobolev}. Proposition~\ref{prop:projection}
+then gives
+\[
+ \pi_*\mu\in H^{(\alpha-3)/2+1/2}(M)
+             =H^{(\alpha-2)/2}(M).
+\]
+Since $\alpha>2$, this is an $L^2$ density. Positivity of the measure
+implies $f\ge0$; if $\mu$ is a probability, its integral is $1$.
+\end{proof}
+
+\begin{corollary}[A quantitative Gibbs criterion]\label{cor:criterion}
+If $\delta_F>1/2$, then $\pi_*\mu_F=f_F\,dA$ and
+\begin{equation}\label{eq:gibbs-regularity}
+ f_F\in H^t(M)\qquad\text{for every }t<\delta_F-\frac12.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For a prescribed $t<\delta_F-1/2$, choose
+\[
+ 2+2\max\{t,0\}<\alpha<1+2\delta_F\le3.
+\]
+Lemmas~\ref{lem:balls} and~\ref{lem:energy} give
+$f_F\in H^{(\alpha-2)/2}\subset H^t$.
+\end{proof}
+
+The relationship between finite energy and regularity of projections
+of geodesic-flow-invariant measures has a published antecedent in
+J\"arvenp\"a\"a--J\"arvenp\"a\"a--Leikas~\cite{JJL}, who
+obtain fractional derivative regularity below $(\alpha-2)/2$ from
+finite $\alpha$-energy on a surface. The energy argument here and
+Appendix~\ref{app:projection-proof} supply the isotropic $L^2$ Sobolev
+estimate used here. The construction is
+presented as an explicit combination of standard thermodynamic and
+projection ideas, without a claim of priority.
+
+\section{Proof of the subcritical construction}\label{sec:construction-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set $s_+=\max\{s,0\}$. Choose any
+\begin{equation}\label{eq:parameter-choice}
+ 0<\varepsilon<
+ \frac{\min\{\frac12-s_+,\eta\}}{D}.
+\end{equation}
+The numerator is positive because $s<1/2$. By
+\eqref{eq:pressure-epsilon},
+\begin{equation}\label{eq:delta-choice}
+ \delta_\varepsilon>\frac12+s_+,
+ \qquad \delta_\varepsilon>1-\eta.
+\end{equation}
+Corollary~\ref{cor:criterion} now gives directly
+\begin{equation}\label{eq:chain}
+ \pi_*\mu_\varepsilon=f_\varepsilon\,dA,\qquad
+ f_\varepsilon\in H^t(M)
+ \quad\text{for every }t<\delta_\varepsilon-\tfrac12.
+\end{equation}
+Since $\delta_\varepsilon-1/2>s_+$, choose $t>s_+$ to obtain
+$f_\varepsilon\in H^s$. In particular, when $s<0$ the construction
+still provides a positive-order Sobolev density. Positivity and total mass give
+$f_\varepsilon\ge0$ and $\int_Mf_\varepsilon\,dA=1$.
+Equation~\eqref{eq:density-witness} proves nonconstancy.
+
+The equilibrium state is invariant, ergodic, and of full support by
+Standard input~\ref{input:gibbs}. Lemma~\ref{lem:nontrivial} proves
+$\mu_\varepsilon\ne L$. Its entropy satisfies
+\[
+ 1-\eta<\delta_\varepsilon
+ \le h_{\mu_\varepsilon}(G)<1.
+\]
+
+It remains to verify reversal symmetry. The potential is pulled back
+from the base, so $F_\varepsilon\circ\iota=F_\varepsilon$.
+Reversal takes an invariant probability to an invariant probability,
+preserves its integral of $F_\varepsilon$, and preserves entropy:
+$\iota$ conjugates $G_1$ to $G_{-1}$, whose metric entropy is the same.
+Thus $\iota_*\mu_\varepsilon$ is another equilibrium state of
+$F_\varepsilon$. Uniqueness gives
+$\iota_*\mu_\varepsilon=\mu_\varepsilon$.
+
+Finally, every smaller positive $\varepsilon$ still satisfies
+\eqref{eq:parameter-choice}. Since $a$ is fixed and smooth,
+$\varepsilon a\circ\pi\to0$ in $C^\infty(Y)$.
+\end{proof}
+
+The proof gives a quantitative family statement. Whenever
+$\varepsilon D<1/2$,
+\begin{equation}\label{eq:family}
+ 1-\varepsilon D\le h_{\mu_\varepsilon}(G)<1,
+ \qquad
+ f_\varepsilon\in H^t(M)
+ \quad\text{for every }t<\frac12-\varepsilon D,
+\end{equation}
+and $f_\varepsilon$ is nonconstant. The Gibbs constants and Sobolev
+norms are not asserted to be uniform as $\varepsilon\downarrow0$.
+
+\section{The precise meaning of sharpness}\label{sec:endpoint}
+
+\paragraph{The endpoint conclusion.}
+The endpoint rigidity theorem proved in
+\href{../scalar-methods/16-half-derivative-rigidity.tex}{Note~16} states
+that, on every closed connected hyperbolic surface,
+\begin{equation}\tag{ER}\label{eq:ER}
+ \nu\in\mathcal P_G(Y),\qquad
+ \pi_*\nu=g\,dA,\qquad g\in H^{1/2}(M)
+ \quad\Longrightarrow\quad \nu=L.
+\end{equation}
+Consequently the construction is sharp:
+
+\begin{corollary}[Sharpness of the endpoint]\label{cor:sharpness}
+For each prescribed $s<1/2$ and $\eta>0$, the probabilities in
+Theorem~\ref{thm:main} have nonconstant marginals
+\[
+ f_\varepsilon\in H^s(M)\setminus H^{1/2}(M).
+\]
+They retain all the symmetry, support, ergodicity, and entropy
+properties stated there.
+\end{corollary}
+
+\begin{proof}
+If $f_\varepsilon$ belonged to $H^{1/2}$, \eqref{eq:ER} would give
+$\mu_\varepsilon=L$, contradicting Lemma~\ref{lem:nontrivial}.
+\end{proof}
+
+\paragraph{Why the estimate stops below one half.}
+The energy and projection steps give the orders
+$(\alpha-3)/2$ on $SM$ and $(\alpha-2)/2$ on $M$.
+The strict restriction $\alpha<1+2\delta_F\le3$ therefore gives
+only $t<\delta_F-1/2$. As $F\to0$, these guaranteed exponents
+approach $1/2$; the endpoint is decided by Note~16, not by this bound.
+
+\paragraph{Exact thresholds for a reversible Gibbs class.}
+The continuation in
+\href{run:../scalar-methods/18-classical-regularity-and-pressure.tex}{Note~18}
+replaces the one-sided small-ball bound by a two-sided collision law
+with exponent $1+2\kappa(F)$, where
+$\kappa(F)=2P(F)-P(2F)$. For reversible Gibbs currents with
+$1/2<\kappa(F)<1$ and positive Hopf amplitudes satisfying
+$a,a^{-1}\in C^\alpha$ with $1-\kappa(F)<\alpha$, it records the
+exact marginal threshold $s_{\rm crit}=\kappa(F)-1/2$:
+membership holds for $s<s_{\rm crit}$ and fails at $s=s_{\rm crit}$.
+The continuation verifies these hypotheses for each sufficiently small
+nonzero smooth base-potential perturbation, with constants allowed to
+deteriorate as the perturbation tends to zero. This strengthens the
+fixed-parameter conclusion without replacing the independent
+construction above. A separate subsequent argument in Note~18 proves
+that membership in every $H^{1/2-\epsilon}$ does force Liouville measure
+for an arbitrary invariant probability. It uses global weighted boundary
+currents, exact discrete-series Hardy quadrants, and a one-sided Fourier
+dimension argument, rather than the Gibbs collision calculation.
+
+\paragraph{Scope.}
+The examples are classical invariant measures on a fixed closed
+surface. The argument makes no assertion that they arise as
+semiclassical limits of exact Laplace eigenfunctions. All geometric
+constants may depend on the surface; there is no uniformity claim
+for degenerating families. Orientation is not used in the local
+estimates or the Gibbs construction, so the same proof also applies
+to closed nonorientable hyperbolic surfaces.
+
+\appendix
+\section{Proof of the local projection estimate}\label{app:projection-proof}
+
+\subsection{Extracting the transverse distribution}
+
+Choose a small geodesic-flow box
+\[
+ \Phi:\Sigma\times(-\tau_0,\tau_0)\longrightarrow SM,
+ \qquad \Phi(z,\tau)=G_\tau z,
+\]
+where $\Sigma$ is two-dimensional and transverse to $X$.
+Invariance of the distributional density says
+$\partial_\tau(\Phi^*w)=0$. Consequently
+\begin{equation}\label{eq:product}
+ \Phi^*w=\nu(z)\otimes d\tau
+\end{equation}
+for a distribution $\nu$ on $\Sigma$.
+Indeed, choose $\psi\in C_c^\infty(-\tau_0,\tau_0)$ with
+$\int\psi\,d\tau=1$ and define
+$\inner{\nu}{b}=\inner{\Phi^*w}{b(z)\psi(\tau)}$.
+Any compactly supported test function whose integral in $\tau$
+vanishes is a $\tau$-derivative of a compactly supported test function.
+This proves \eqref{eq:product}. Smooth reference-density factors are
+harmless; the factor for an invariant smooth density is independent
+of $\tau$.
+
+There is no trace loss in passing from $w$ to $\nu$. If $\chi$ is a
+transverse cutoff and $\psi\ne0$ is any smooth compactly supported
+time cutoff, then
+\begin{equation}\label{eq:tensor-norm}
+ \norm{\chi\nu\otimes\psi}_{H^a(\R^3)}^2
+ \asymp_{a,\psi}\norm{\chi\nu}_{H^a(\R^2)}^2.
+\end{equation}
+To verify this, factor the Fourier transform and use
+\begin{equation}\label{eq:tensor-weight}
+ \int_\R(1+|\zeta|^2+\sigma^2)^a
+       |\widehat\psi(\sigma)|^2\,d\sigma
+ \asymp_{a,\psi}(1+|\zeta|^2)^a.
+\end{equation}
+For the lower bound, integrate over a fixed bounded interval on which
+$\widehat\psi$ has positive $L^2$ mass. For the upper bound, use
+\[
+ (1+|\zeta|^2+\sigma^2)^a
+ \le (1+|\zeta|^2)^a(1+\sigma^2)^{|a|}
+\]
+and rapid decay of $\widehat\psi$. The argument works for all real
+$a$. Coordinate changes and smooth cutoffs are bounded on $H^a$,
+so \eqref{eq:tensor-norm} bounds the localized $H^a$ norm of $\nu$
+by that of $w$.
+
+\subsection{Writing short geodesics as graphs}
+
+Near any chosen vector, take base coordinates $(x_1,x_2)$ so that
+the geodesics under consideration move in the positive $x_1$
+direction. Take the transversal over $x_1=0$, and parametrize the
+initial unit vector by its initial position $y=x_2$ and slope
+$p=dx_2/dx_1$. Write $z=(y,p)$. A short geodesic is then a graph
+\[
+ (x_1,x_2)=(t,\varphi(t,z)),\qquad
+ \varphi(0,y,p)=y,\qquad \varphi_t(0,y,p)=p.
+\]
+Here $t=x_1$ is a coordinate, not geodesic arclength.
+Smooth dependence of the geodesic equation gives smooth $\varphi$.
+The initial conditions give
+\begin{equation}\label{eq:nondegeneracy}
+ D(t,z):=
+ \det\begin{pmatrix}\varphi_y&\varphi_p\\
+                         \varphi_{ty}&\varphi_{tp}\end{pmatrix},
+ \qquad D(0,z)=1.
+\end{equation}
+After shrinking the box, $|D(t,z)|\ge c>0$ and
+$|\nabla_z\varphi(t,z)|\ge c>0$ throughout it.
+
+For a cutoff $q$ supported in this box and a base test function $b$,
+\[
+ \inner{\pi_*(qw)}{b}
+ =\left\langle\nu(z),
+       \int q(G_\tau z)b(\pi G_\tau z)\,d\tau\right\rangle.
+\]
+Changing from arclength $\tau$ to $t=x_1$ inserts only a smooth
+positive Jacobian. After absorbing that Jacobian and smooth density
+factors, the localized pushforward has the form
+\begin{equation}\label{eq:backprojection}
+ Bv(t,x_2)=\int_{\R^2}
+       b_0(t,z)\,\delta(x_2-\varphi(t,z))v(z)\,dz,
+ \qquad b_0\in C_c^\infty,
+\end{equation}
+interpreted by duality for distributions. We now prove the needed
+mapping estimate for this explicit operator.
+
+\subsection{The oscillatory-integral estimate}
+
+\begin{lemma}\label{lem:graph}
+Suppose $b_0$ is supported in a sufficiently small region where
+\eqref{eq:nondegeneracy} is bounded away from zero. The operator
+\eqref{eq:backprojection} satisfies
+\begin{equation}\label{eq:graph-mapping}
+ B:H^a(\R^2)\longrightarrow H^{a+1/2}(\R^2)
+ \quad\text{boundedly for every }a\in\R.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+All estimates below are first proved for smooth $v$ and then extended
+by density. Use the Fourier convention
+$\widehat v(\xi)=\int e^{-ix\cdot\xi}v(x)\,dx$.
+
+\paragraph{A dyadic estimate in the normal frequency.}
+Fourier transform in $x_2$ in \eqref{eq:backprojection}:
+\[
+ \mathcal F_{x_2}(Bv)(t,\lambda)
+ =\int e^{-i\lambda\varphi(t,z)}b_0(t,z)v(z)\,dz.
+\]
+Let $B_N$ be the part with $|\lambda|\asymp N$, for dyadic $N\ge1$,
+using smooth annular cutoffs. Put $\lambda=N\rho$, where
+$1/2\le|\rho|\le2$. Plancherel gives
+\begin{equation}\label{eq:plancherel-N}
+ \norm{B_Nv}_2^2=\frac{N}{2\pi}\norm{S_Nv}_{L^2_{t,\rho}}^2,
+ \qquad
+ S_Nv(t,\rho)=\int e^{-iN\rho\varphi(t,z)}
+       b_0(t,z)\chi(\rho)v(z)\,dz.
+\end{equation}
+For $u=(t,\rho)$, the phase $\Phi(u,z)=-\rho\varphi(t,z)$ has
+mixed Hessian
+\[
+ \partial_u\partial_z\Phi
+ =\begin{pmatrix}-\rho\varphi_{tz}\\-\varphi_z\end{pmatrix},
+ \qquad
+ \left|\det(\partial_u\partial_z\Phi)\right|=|\rho D(t,z)|.
+\]
+Split the compact support into finitely many sufficiently small
+$(u,z)$ rectangles, treating the two signs of $\rho$ separately.
+On each rectangle the mixed Hessian stays close to one fixed
+invertible matrix. Therefore, for $u,u'$ in its output rectangle,
+\begin{equation}\label{eq:phase-gradient}
+ |\nabla_z\Phi(u,z)-\nabla_z\Phi(u',z)|\ge c|u-u'|.
+\end{equation}
+This localization is needed: a nonzero determinant alone would not
+give the displayed inequality on an arbitrary large region.
+
+The kernel of the localized $S_NS_N^*$ is an integral in $z$ with
+phase $N(\Phi(u,z)-\Phi(u',z))$. If $N|u-u'|\ge1$, integrate by
+parts using the normalized $z$-gradient of this phase. The derivatives
+of the phase difference are $O(|u-u'|)$, and
+\eqref{eq:phase-gradient} bounds its gradient below. For every
+integer $k\ge0$ this gives
+\[
+ |K_N(u,u')|\le C_k(1+N|u-u'|)^{-k}.
+\]
+The same estimate when $N|u-u'|<1$ follows by taking absolute values.
+Schur's test in the two-dimensional $u$ variable, with $k>2$, yields
+\[
+ \norm{S_NS_N^*}_{2\to2}\le C N^{-2},
+ \qquad \norm{S_N}_{2\to2}\le C N^{-1}.
+\]
+Finite summation over the localized rectangles preserves this bound.
+It follows from \eqref{eq:plancherel-N} that
+\begin{equation}\label{eq:dyadic-L2}
+ \norm{B_N}_{L^2\to L^2}\le C N^{-1/2}.
+\end{equation}
+One derivative in $x_2$ inserts a factor $\lambda=O(N)$; one
+derivative in $t$ differentiates either the amplitude or the phase
+and again costs at most $N$. Applying the same argument to the
+resulting amplitudes gives
+\begin{equation}\label{eq:dyadic-H1}
+ \norm{B_N}_{L^2\to H^1}\le C N^{1/2}.
+\end{equation}
+The term with bounded $|\lambda|$ has a smooth kernel and is bounded
+from $L^2$ to every $H^m$; it can be treated as a low-frequency term.
+
+\paragraph{Isotropic frequency blocks.}
+Let $Q_K$ and $P_M$ be smooth inhomogeneous Littlewood--Paley blocks
+in the output and input variables, respectively, with dyadic
+$K,M\in\{1,2,4,\ldots\}$. The block with index $1$ includes the
+frequencies near zero. If $N>C_0K$, then $Q_KB_N=0$, since the
+output's second frequency already has size $N$. For $K\ge2$,
+\eqref{eq:dyadic-H1} implies
+\[
+ \norm{Q_KB_N}_{2\to2}\le C K^{-1}N^{1/2}.
+\]
+Summing over dyadic $N\le C_0K$, and including the smooth
+low-frequency term, proves
+\begin{equation}\label{eq:output-block}
+ \norm{Q_KB}_{2\to2}\le C K^{-1/2}.
+\end{equation}
+For $K=1$ the same conclusion follows from
+\eqref{eq:dyadic-L2} and the frequency support restriction.
+
+We also need rapid decay when $K$ and $M$ are not comparable. The
+full Fourier kernel of $B$ is, up to fixed constants,
+\begin{equation}\label{eq:fourier-kernel}
+ \mathcal K(\xi,\zeta)
+ =\int e^{i(z\cdot\zeta-t\xi_1-\varphi(t,z)\xi_2)}
+          b_0(t,z)\,dt\,dz.
+\end{equation}
+Its $(t,z)$-gradient is
+\[
+ \bigl(-\xi_1-\xi_2\varphi_t,\ 
+       \zeta-\xi_2\varphi_z\bigr).
+\]
+On $|\xi|\asymp K$, $|\zeta|\asymp M$, this gradient has magnitude
+at least $c(K+M)$ whenever $M/K$ lies outside a fixed compact
+subinterval of $(0,\infty)$. To see this, if $M\gg K$ use the
+$z$-component. If $M\ll K$ and $|\xi_2|$ is a fixed fraction of
+$K$, use $|\varphi_z|\ge c$ and the same component. Otherwise use
+the $t$-component. The constants in these alternatives depend only
+on the compactly supported phase and amplitude.
+
+Repeated nonstationary integration by parts in \eqref{eq:fourier-kernel}
+therefore gives $O_j((K+M)^{-j})$ for every $j$. The square roots
+of the input and output frequency-support volumes cost at most
+$CMK$ in the Hilbert--Schmidt estimate. Combining this fact with
+\eqref{eq:output-block}, for every $R>0$ we obtain
+\begin{equation}\label{eq:almost-diagonal}
+ \norm{Q_KBP_M}_{2\to2}
+ \le C K^{-1/2}\mathbf1_{\{c_1K\le M\le C_1K\}}
+      +C_R(K+M)^{-R}.
+\end{equation}
+Enlarging constants covers the low-frequency blocks as well.
+
+Multiply this bound by $K^{a+1/2}M^{-a}$. The first term is a
+uniformly bounded matrix with finitely many nonzero entries in
+each row and column, because $K,M$ are dyadic and comparable.
+For $R>|a|+3$, the second matrix has uniformly bounded row and
+column sums. Schur's test on the dyadic indices and the
+Littlewood--Paley characterization now give
+\[
+ \sum_K K^{2a+1}\norm{Q_KBv}_2^2
+ \le C_a\sum_M M^{2a}\norm{P_Mv}_2^2.
+\]
+If desired, use a companion dyadic partition to write
+$v=\sum_M\widetilde P_MP_Mv$; it changes none of the estimates.
+This is \eqref{eq:graph-mapping}.
+\end{proof}
+
+\begin{proof}[Completion of Proposition~\ref{prop:projection}]
+Choose finitely many short flow boxes and a smooth subordinate
+partition $\sum_jq_j=1$ on $SM$. In each box,
+\eqref{eq:product}--\eqref{eq:tensor-norm} give a transverse
+$H^a$ distribution with norm controlled by the localized norm of
+$w$. The localized pushforward is an operator of the form
+\eqref{eq:backprojection}, up to smooth coordinate and density
+factors. Lemma~\ref{lem:graph} applies to each term. Summing
+$\pi_*w=\sum_j\pi_*(q_jw)$ proves \eqref{eq:projection}.
+Only short local geodesic segments are used; there is no global
+space-of-geodesics assumption and no restriction concerning
+conjugate points on long geodesics.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{PPS}
+F.~Paulin, M.~Pollicott, and B.~Schapira,
+\emph{Equilibrium states in negative curvature},
+Ast\'erisque \textbf{373}, Soci\'et\'e Math\'ematique de France,
+2015, viii+281 pp.
+\url{https://doi.org/10.24033/ast.975}.
+Author manuscript, 25 February 2014:
+\url{https://www.imo.universite-paris-saclay.fr/~frederic.paulin/preprints/countgibbs.pdf}.
+
+\bibitem{PPSerratum}
+F.~Paulin, M.~Pollicott, and B.~Schapira,
+\emph{Erratum to Equilibrium states in negative curvature},
+8 January 2019.
+\url{https://www.imo.universite-paris-saclay.fr/~frederic.paulin/preprints/erratumAst373.pdf}.
+
+\bibitem{MSU}
+F.~Monard, P.~Stefanov, and G.~Uhlmann,
+\emph{The geodesic ray transform on Riemannian surfaces with conjugate points},
+Comm. Math. Phys. \textbf{337} (2015), 1491--1513.
+\url{https://doi.org/10.1007/s00220-015-2328-6}.
+\url{https://arxiv.org/abs/1402.5559}.
+
+\bibitem{JJL}
+E.~J\"arvenp\"a\"a, M.~J\"arvenp\"a\"a, and M.~Leikas,
+\emph{(Non)regularity of projections of measures invariant under geodesic flow},
+Comm. Math. Phys. \textbf{254} (2005), 695--717.
+\url{https://doi.org/10.1007/s00220-004-1246-9}.
+
+\end{thebibliography}
+\end{document}
