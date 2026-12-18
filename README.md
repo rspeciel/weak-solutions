@@ -2,9 +2,9 @@
 
 Here are my AI-generated research notes, including claims of results which (if correct) extend quite a bit beyond the current literature. In sharing these publicly, my aim is threefold:
 
-- **democratize access to frontier model outputs:** I am fortunate to be at an institution which provides me with access to these models, but I strongly believe that this should not give me an edge in research.
-- **devalue claims of priority:** being the first to obtain a solution to a conjecture is no longer, in itself, a meaningful reflection of mathematical understanding.
-- **encourage collaboration:** we must shift our efforts towards the human dimension of our mathematical work. Let's pool our resources to prove theorems and then work collaboratively to understand them.
+- **democratize access to frontier model outputs,** as I am fortunate to be at an institution which provides me with access to these models but I strongly believe that this should not give me an edge in research.
+- **devalue claims of priority,** as being the first to obtain a solution to a conjecture is no longer, in itself, a meaningful reflection of mathematical understanding.
+- **encourage collaboration,** as we must shift our efforts towards the human dimension of our mathematical work. Let's pool our resources to prove theorems and then work collaboratively to understand them.
 
 Mathematics is changing, and so should the way we carry out research. Part of my vision of how things should change is that we ought to openly share partial progress, failed attempts, and new ideas or questions. So, *be the change you want to see in the world*, they say. Feel free to build on the work here in any way you find engaging, but if you solve a problem I care about, do tell me about it :)
 
