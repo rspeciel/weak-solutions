@@ -1,6 +1,6 @@
 # Inverse Problems
 
-[Open Notebook](../README.md) · [Research](research/) · [Naming and updates](../README.md#notebook-conventions)
+[Open Notebook](../README.md) · [Results index](../README.md#results-index) · [Research](research/) · [Naming and updates](../README.md#notebook-conventions)
 
 ## Start here
 
@@ -11,10 +11,11 @@ The main distinction is what one can measure. The full Dirichlet-to-Neumann map 
 | Given data | Question | Reading guide |
 |---|---|---|
 | Full Dirichlet-to-Neumann map | Is the interior metric determined up to a boundary-fixing diffeomorphism? | [Calderón problem](research/calderon-problem/README.md) |
+| Finitely many Dirichlet-to-Neumann pairings | For a fixed $m$-dimensional real subspace $E\subset C_c^\infty(\Omega)$, can $m$ fixed pairings recover conductivities in $1+E$ near $1$? | [Calderón Note 11, Theorem 2.1](research/calderon-problem/11-noncta-research-routes.tex) gives local Lipschitz recovery for an open dense set of smooth background metrics on a smooth bounded connected domain $\Omega\subset\mathbb R^n$, $n\ge3$. |
 | Interior Dirichlet eigenvalues | Can smooth connected planar domains be isospectral without being congruent? | [Dirichlet spectral rigidity](research/dirichlet-spectral-rigidity/README.md) |
-| Distances between boundary points | Must every filling that preserves the distances of the circle have at least the area of a hemisphere? | [Filling area conjecture](research/filling-area-conjecture/README.md) |
+| Distances between boundary points | If distances through an orientable filling dominate distances on the unit circle, must its area be at least $2\pi$? | [Filling area conjecture](research/filling-area-conjecture/README.md) · [Fourier bound](research/filling-area-conjecture/03-fourier-and-hilbert-calibrations.tex) after [normalization](research/filling-area-conjecture/01-normalization-variation-and-surgery.tex) |
 | Steklov eigenvalues | Which geometric quantities and domains can one hear? | [Steklov spectrum and DtN operators](research/steklov-spectrum-and-dtn-operators/README.md) |
-| Commutation with the boundary Laplacian | Which symmetry or classification conclusions follow? | [Commutation and symmetry](research/steklov-spectrum-and-dtn-operators/commutation-and-symmetry/README.md) |
+| Commutation with the boundary Laplacian | Which symmetry or classification conclusions follow? | [Commutation and symmetry](research/steklov-spectrum-and-dtn-operators/commutation-and-symmetry/README.md) · [Surface classification](research/steklov-spectrum-and-dtn-operators/commutation-and-symmetry/04-surface-classification.tex) |
 
 ### Questions connecting the projects
 

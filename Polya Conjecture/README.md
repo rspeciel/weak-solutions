@@ -1,6 +1,6 @@
 # Planar Dirichlet Pólya
 
-[Open Notebook](../README.md) · [Research](research/) · [Naming and updates](../README.md#notebook-conventions)
+[Open Notebook](../README.md) · [Results index](../README.md#results-index) · [Research](research/) · [Naming and updates](../README.md#notebook-conventions)
 
 ## Start here
 
@@ -11,6 +11,7 @@ The [active questions](research/frontier/active-questions.tex) ask whether a sin
 - **Upper bounds.** The [screen estimate](research/circular-holes/2026-12-16-dirichlet-screen-chain.tex) covers openings close to constant on long blocks. The [interface bound](research/counterexample-searches/2026-12-16-square-interface-bound.tex) still permits frequent changes on short scales.
 - **Counterexamples.** The [passage cuts](research/counterexample-searches/2026-12-16-resonant-grid-masks.tex) exclude clusters reaching the outer wall under the simply connected theorem. The joint loss from detached clusters is open. A large [interaction between holes](research/counterexample-searches/2026-12-16-resonant-rings.tex) can coexist with a substantial deficit.
 - **Unrestricted estimates.** The strongest coefficient recorded here is greater than $0.94816$ times the conjectured one. The [multiple-translation argument](research/all-domains/2026-12-15-multiple-translations.tex) gives both the computer-assisted bound and a limitation of the method. The [one-percent computation](research/almost-polya/README.md) remains open.
+- **One hole and many holes.** The [circular reduction](research/circular-holes/2026-10-14-circular-counterexample-reduction.tex) preserves the rank of any violation. The [square reduction](research/counterexample-searches/2026-12-16-degenerate-square-equivalence.tex) fixes the energy and allows the rank to change. With just one strictly interior hole, see the strict all-rank bounds for [eccentric annuli](research/eccentric-annuli/README.md) and [parallel square frames](research/counterexample-searches/2026-12-16-collective-masks.tex).
 
 ## Reading map
 

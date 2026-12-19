@@ -1,6 +1,6 @@
 # Spectral Control
 
-[Open Notebook](../README.md) · [Research](research/) · [Naming and updates](../README.md#notebook-conventions)
+[Open Notebook](../README.md) · [Results index](../README.md#results-index) · [Research](research/) · [Naming and updates](../README.md#notebook-conventions)
 
 ## Start here
 
@@ -10,7 +10,7 @@ The three questions are how to prescribe a low spectrum, how to optimize a spect
 
 ### Prescribing small eigenvalues
 
-[Prescribing small eigenvalues on closed hyperbolic surfaces](research/small-eigenvalues.tex) asks which lists of low eigenvalues can occur as the metric varies at fixed genus. The article studies prescription near zero with a uniform gap above the list, graph approximations in degenerating families, and the full lists in genera two and three.
+On [closed connected oriented hyperbolic surfaces](research/small-eigenvalues.tex) of genus $g\ge2$, how many positive eigenvalues can one prescribe? For $1\le k\le2g-3$, Theorem A gives the threshold $g\ge\binom{k}{2}$ for arbitrary prescription near zero with a uniform gap above the list. Theorem B gives the logarithmic correction to the graph approximation. By Theorem C, every nondecreasing list of $2g-3$ values in $(0,1/4]$ is realizable in genera two and three. In each higher genus some lists are impossible.
 
 ### Spectral optimization
 
@@ -48,7 +48,7 @@ and gives a bounded-curvature obstruction to smooth compactness.
 
 ### Polygonal domains
 
-The separate [article on the Dirichlet determinant](research/polygonal-determinants.tex) studies convex polygons at fixed area. It treats global extrema and explains how the local stability of regular polygons changes with area.
+For convex polygons of fixed positive area and any fixed number of sides, [Theorem 1](research/polygonal-determinants.tex) shows that the Dirichlet determinant is unbounded above. The infimum is positive and attained for triangles and zero for four or more sides. Theorem 2 explains how the local stability of regular polygons changes with area.
 
 ## Adding a note
 

@@ -1,6 +1,6 @@
 # Eigenalgebras
 
-[Open Notebook](../README.md) · [Research](research/) · [Naming and updates](../README.md#notebook-conventions)
+[Open Notebook](../README.md) · [Results index](../README.md#results-index) · [Research](research/) · [Naming and updates](../README.md#notebook-conventions)
 
 ## Start here
 
@@ -19,7 +19,10 @@ eigenbasis expansion of a product.
   argument away from the spherical topologies. Its full surface corollary
   uses Note 08. See also
   [Greilhuber and Speciel, Theorem 2.2](https://arxiv.org/html/2611.03619v1).
-- In Note 16, the bound may depend on the first factor.
+- In [Note 16](research/product-complexity/16-row-finite-product-bases.tex), the bound may depend on the first factor.
+  By Theorem 16.6 every orbit closure of the geodesic flow is a torus
+  carrying a linear flow. The Berger spheres in Theorem 16.7 show that this
+  product bound allows negative sectional curvature in some planes.
 - In Notes 12–13, each product has a finite expansion, with no uniformity
   in either factor. These notes include conjectures and counterexamples.
   Under this hypothesis, Theorem D of the [research draft](research/product-complexity/eigenfunction-algebras-and-surface-rigidity.tex) claims that a closed connected surface has this property exactly when its Gaussian curvature is constant and nonnegative.

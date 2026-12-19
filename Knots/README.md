@@ -1,6 +1,6 @@
 # Knots
 
-[Open Notebook](../README.md) · [Research](research/) · [Naming and updates](../README.md#notebook-conventions)
+[Open Notebook](../README.md) · [Results index](../README.md#results-index) · [Research](research/) · [Naming and updates](../README.md#notebook-conventions)
 
 ## Start here
 
@@ -55,9 +55,14 @@ branched cover.
 | Higher unknot eigenvalues | At each index the optimized value is the larger of the great-circle odd eigenvalue and the ordinary round eigenvalue, counting zero first. The higher-index benchmark at $0<\theta<\pi$ remains open. [Mixed-boundary proof](research/half-flux/branched-cover-spectral-geometry.tex) |
 | Connected sums | At every index, the invariant of a connected sum is at most the larger summand value. Equality holds for the stabilized invariant. The reverse inequality for the original invariant remains open. [Surgery and stabilization](research/half-flux/conformal-spectrum/conformal-spectra-connected-sums.tex) |
 
-The [half-flux guide](research/half-flux/README.md) also covers the gap for links,
-the inverse problem for a single spectrum and the extra information
-carried by eigenfunctions.
+### Can a single spectrum detect the unknot?
+
+For each $N\ge1$ there is a nonempty open set of lists that every knot type
+can realize as its [first $N$ odd eigenvalues](research/half-flux/scalar-spectrum/finite-spectral-prescription-for-knots.tex).
+A [full scalar spectrum](research/half-flux/scalar-spectrum/spectral-compactness.tex)
+allows only finitely many knot types. Whether an unknot and a nontrivial
+knot can share one remains open. The [half-flux guide](research/half-flux/README.md)
+also covers the gap for links and the extra information carried by eigenfunctions.
 
 ## Adding a note
 

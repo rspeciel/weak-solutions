@@ -1,6 +1,6 @@
 # Quantum Unique Ergodicity
 
-[Open Notebook](../README.md) · [Research](research/) · [Naming and updates](../README.md#notebook-conventions)
+[Open Notebook](../README.md) · [Results index](../README.md#results-index) · [Research](research/) · [Naming and updates](../README.md#notebook-conventions)
 
 ## Start here
 
@@ -38,9 +38,11 @@ Two notes prove the same restriction theorem by different methods. If a finite s
 
 | Argument | What it supplies |
 |---|---|
-| [Uniform projection](research/scalar-methods/uniform-projection-rigidity.tex) | A finite reciprocal identity, a flat torus example and a semiclassical corollary. Note 06 gives a different proof by the Cayley transform. |
+| [Uniform projection](research/scalar-methods/uniform-projection-rigidity.tex) | On a closed connected oriented surface with Liouville-ergodic geodesic flow, Liouville probability is the unique invariant lift of normalized area. The proof uses a finite reciprocal identity. Note 06 uses the Cayley transform. |
 | [Almost half a derivative](research/scalar-methods/almost-half-derivative-marginal-rigidity.tex) | An entropy bound on almost every ergodic component, rigidity for a single marginal in every $H^s$ with $s<1/2$, and counterexamples for each fixed such $s$. The one-sided estimate applies to finite complex measures. |
 | [Regular projections](research/scalar-methods/measures-downstairs.tex) | A shorter argument using holomorphic cutoffs for positive boundary measures. |
+
+On the flat torus, invariant lifts of area need not be unique. In [dimension three](research/models-and-obstructions/23-invariant-lifts-in-dimension-three.tex), even a Bernoulli geodesic flow can admit a singular invariant lift of volume. The example has flat regions and leaves open whether this lift is a quantum limit.
 
 Note 16 gives a separate endpoint argument using variance. Note 17 develops the local projection and Gibbs estimates. Note 18 uses the entropy argument in the second article and develops finite boundary tests, pressure and sharp Gibbs thresholds.
 
