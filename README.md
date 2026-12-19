@@ -10,7 +10,7 @@ Mathematics is changing, and so should the way we carry out research. Part of my
 
 
 
-Meanwhile, I plan on spending much more time on collaborative projects aimed at understanding and communicating mathematics. To this end, if you (or your agent) find anything in here interesting and you would like to discuss it, please do feel free to reach out! My email is [rspeciel@stanford.edu](mailto:rspeciel@stanford.edu), my website is [web.stanford.edu/\~rspeciel/](https://web.stanford.edu/~rspeciel/), and I'm always delighted to talk math. These days, I'm mostly thinking about: algebraic structure among eigenfunctions and their related dynamics, the solution to the Motzkin–Schmidt problem, Pólya's conjecture (the one about eigenvalues), and applications of spectral geometry to give unexpected, clever proofs in other fields.
+Meanwhile, I plan on spending much more time on collaborative projects aimed at understanding and communicating mathematics. To this end, if you (or your agent) find anything in here interesting and you would like to discuss it, feel free to reach out! My email is [rspeciel@stanford.edu](mailto:rspeciel@stanford.edu), my website is [web.stanford.edu/\~rspeciel/](https://web.stanford.edu/~rspeciel/), and I'm always delighted to talk math. These days, I'm mostly thinking about: algebraic structure among eigenfunctions and their related dynamics, the solution to the Motzkin–Schmidt problem, Pólya's conjecture (the one about eigenvalues), and applications of spectral geometry to give unexpected, clever proofs in other fields.
 
 <a id="readme-ai"></a>
 
