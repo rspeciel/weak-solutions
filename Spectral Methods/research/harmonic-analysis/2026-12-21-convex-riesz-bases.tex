@@ -1,0 +1,200 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diam}{diam}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\title[Convex sets with exponential Riesz bases]{Convex sets with exponential Riesz bases\\Geometry and perturbation of the frequencies}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+Let $K\subset\R^d$, $d\ge1$, be convex with positive Lebesgue
+measure. Write $e_\xi(x)=\exp(2\pi i\xi\cdot x)$. A Riesz basis
+means a countable set $\Lambda$ for which the synthesis operator
+$S:\ell^2(\Lambda)\to L^2(K)$, initially $Sc=\sum c_\xi e_\xi$
+on finite sequences, extends to an isomorphism onto $L^2(K)$.
+Equivalently the span is dense and
+$\alpha\norm c^2\le\norm{Sc}^2\le\beta\norm c^2$ with
+$0<\alpha\le\beta<\infty$.
+
+\section{The criterion and its verification status}
+The result of Antezana, Liehr, Ortega-Cerd\`a and Taylor \cite{A}
+is the equivalence
+\[
+ \begin{split}
+ &L^2(K)\text{ admits a Riesz basis of exponentials}\\
+ &\qquad\Longleftrightarrow\
+ \overline K\text{ is a centrally symmetric polytope}\\
+ &\hspace{116pt}\text{with centrally symmetric facets.}
+ \end{split}
+\]
+Each facet can have its own center. Faces of codimension at least
+two need no such symmetry. In particular a full-dimensional ball in
+$d\ge2$ fails the test, as does a regular octahedron in $\R^3$.
+A convex set of positive measure has interior. If unbounded, the
+convex hulls of a fixed interior ball with points at unbounded
+distance give unbounded volume, excluding even one exponential in
+$L^2$. Otherwise closure changes only a null set, as follows by
+contracting the closure about an interior point.
+
+The pinned Palomar record of 20 Dec.\ covers both implications of
+\texttt{MainResult}. The repository's \path{Paper/source.tex}
+contains the definitions and statement of Theorem 1.1. The full
+manuscript was unpublished at that revision. The record reports
+that Comparator accepted the proof with the three axioms
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+I inspected the source declarations and record without rerunning Lean.
+
+In the pinned tree \path{RieszBases/Necessity/Shape.lean} obtains
+closed radial cones and reduces to a symmetric polytope.
+\path{Necessity/StatementB.lean} imports the two-direction ridge
+argument for facets. For sufficiency, \path{Sufficiency/StatementA.lean}
+handles a parallelotope by affine transport of Fourier series on
+the cube. Otherwise the normalized construction combines a box
+subdivision with two finite allocation procedures. It realizes the
+resulting plans by coordinate cuts and invokes the folded synthesis
+criterion. These are dependencies in the formal proof, not a
+reconstruction of the quantitative synthesis estimates.
+In dimensions two and three the shapes are exactly zonotopes,
+where sufficiency was already known \cite{D}.
+
+\section{A separate route to necessity}
+Chen \cite[Sections 2--8]{C}, dated 18 Dec., gives a written
+necessity argument. The key analytic input, a
+stationary comparison following Ortega-Cerd\`a, provides a
+projection-valued measure $E$ with a nonzero atom at zero, a
+norm-continuous family of orthogonal projections $M_q$, and
+$\gamma<1$ such that for almost every $q$
+\[
+ P_q=\int\ind_{\operatorname{int} K}(q+\xi)\,dE(\xi),\qquad
+ \norm{P_q-M_q}\le\gamma .
+\]
+This explains how a single boundary point can obstruct a basis.
+
+\emph{The two orders of approach.}
+Take $K$ closed. If $\R_+(K-p)$ misses a vector $v$ in its closure,
+then $p+sv$ is outside for all $s>0$. But for any interior direction
+$w\in\operatorname{int}K-p$ and $a>0$, $v+aw$ belongs to the open
+cone of interior directions. Indeed approximate $v$ by a cone vector
+$v'$ closely enough to absorb $(v-v')/a$ in the interior displacement
+$w$. Compare the limits of the multiplier at $p+\xi+sv+tw$
+first as $t\downarrow0$, then $s\downarrow0$, with the limits
+for $t=as$, first $s\downarrow0$, then $a\downarrow0$.
+The first indicator limit is bounded above by the second. By convexity
+the parameter set is open convex in the positive quadrant. Short
+vertical intervals down to the horizontal axis at arbitrarily small
+$s$ imply that the origin is in its closure and open segments from
+there give every sufficiently small positive slope. The two limits
+exist by the interval property on lines and for slopes. At $\xi=0$
+the respective limits are zero and one.
+
+Fubini allows a generic $w$ and conull parameter slices, so bounded
+spectral convergence gives two strictly nested limiting projections
+both within $\gamma$ of $M_p$. This is impossible. If
+$\norm{P-M}<1$, then $M:\operatorname{ran}P\to\operatorname{ran}M$
+and its adjoint are bounded below by $\sqrt{1-\gamma^2}$ when the
+distance is at most $\gamma$. The map is an isomorphism and cannot
+be onto on the smaller space and injective on the larger. Klee's
+closed-cone criterion now gives polyhedrality.
+
+\emph{The facet step.}
+Across a flat boundary the ranges may be incomparable. Chen's
+alternating trace theorem gives vanishing of the signed volumes of
+face chains with prescribed successive normal directions, even
+separately in cosets of a joint eigenvalue group. After summation
+the one-direction identity gives equal areas of opposite facets,
+hence central symmetry by Minkowski uniqueness. Center the polytope
+at zero. For a facet $F$ with normal $n$ let $a_F(u)$ be the relative
+facet area with normal $u\perp n$, zero if missing. For $d\ge3$ the
+two-direction identity reads
+\[
+ 0=a_F(u)-a_F(-u)-a_{-F}(u)+a_{-F}(-u)
+   =2(a_F(u)-a_F(-u)).
+\]
+Minkowski uniqueness inside $F$ finishes. Establishing this trace
+identity is a separate analytic step in \cite{C}. The radial-cone
+argument by itself imposes no symmetry on a facet.
+
+\section{Two tests in dimension four}
+Let $C=\{x\in\R^4:|x_i|+|x_j|\le1\ (i<j)\}$. This is the Voronoi
+cell of $D_4=\{z\in\Z^4:\sum z_i\in2\Z\}$. The vectors
+$\pm e_i\pm e_j$ give the constraints. Conversely, writing
+$|z_i|=2m_i+b_i$ with $b_i\in\{0,1\}$ and pairing odd coordinates
+yields $x\cdot z\le 2\sum m_i+\frac12\sum b_i\le |z|^2/2$ on $C$.
+Thus $D_4^*$ gives an orthogonal basis. The facet $x_1+x_2=1$
+has coordinates $x_1=1/2+s,x_2=1/2-s$,
+$|x_3|,|x_4|\le1/2-|s|$. It is an octahedron, and so itself admits
+no exponential Riesz basis in its affine hull.
+
+Chen's second theorem treats
+$C_\alpha=C+\sum_{i=1}^4[-\alpha_i/2,\alpha_i/2]e_i$.
+For all $\alpha_i\ge0$ a basis exists by adding one segment at a
+time. Each needed projection is a rhombic dodecahedron plus segments
+and hence a zonotope. Positive lengths produce trapezoidal two-faces.
+For each $\alpha_i$ positive irrational, even if all equal $\sqrt2$,
+Chen claims no translational multiple tiling at any finite level.
+The proof takes iterated differences of a hypothetical tiling along
+five flags. Averaging the differences and using positivity forces the
+translation multiplicity at any point to be bounded by finitely many
+averages over $M^5$ distinct translates in a ball of radius $O(M)$.
+The tiling permits mass only $O(M^4)$ there. This extra non-tiling
+result is outside the scope of the Palomar equivalence.
+
+\section{A quantitative consequence of the Kadec argument}
+Existence leaves the choice and conditioning of the frequencies open.
+For a basis with known bounds one can transfer the argument of
+\href{run:2026-12-19-kadec.tex}{\texttt{2026-12-19-kadec.tex}} as follows. Translate the set into
+$\prod_j[-R_j,R_j]$, $R_j>0$, which changes the synthesis map only
+by unit phases and a translation. Perturb each $\xi$ by $u_\xi$ and
+put $s_j=2\pi R_j\sup_\xi|u_{\xi,j}|\le\pi/4$,
+$g(s)=1-\cos s+\sin s$.
+The perturbed exponentials are a Riesz basis if
+\[
+ D:=\sqrt{\beta}\left(\prod_j(1+g(s_j))-1\right)<\sqrt\alpha .
+\]
+Their lower and upper bounds may be taken as
+$(\sqrt\alpha-D)^2$ and $(\sqrt\beta+D)^2$.
+
+Indeed at a single step let $T$ be the current synthesis map,
+$A$ multiplication by $x_j/R_j$ and $v_\xi=2\pi R_j u_{\xi,j}$.
+Write $P_r$ and $J$ for diagonal multiplication on the coefficient
+space by $\ind_{|v_\xi|\ge r}$ and $\operatorname{sgn}v_\xi$.
+The change $T'-T$ equals on finite vectors
+\[
+ \int_0^{s_j}\big[-A\sin(rA)TP_r+i A\cos(rA)TJP_r\big]\,dr .
+\]
+On $[0,1]$ both $x\sin(rx)$ and $x\cos(rx)$ increase since
+$rx\tan(rx)<1$. Hence $\norm{T'-T}\le g(s_j)\norm T$.
+Telescoping the successive changes gives distance at most $D$
+from the original synthesis map. Its inverse has norm at most
+$1/\sqrt\alpha$, so the Neumann series proves surjectivity as well
+as the two norm bounds. On the unit interval centered at zero and
+integer frequencies one recovers perturbations strictly below $1/4$.
+This sufficient estimate makes no assertion of uniform conditioning
+over the classified polytopes.
+
+\begin{thebibliography}{9}
+\bibitem{A} J.~Antezana, L.~Liehr, J.~Ortega-Cerd\`a and M.~A.~Taylor,
+\href{https://github.com/lukasliehr/Riesz-Bases/tree/bd4d47902d69527d89671bcdfb6718f905d9e1e7}
+{Convex sets admitting a Riesz basis of exponentials}, Theorem 1.1,
+\href{https://data.palomar-registry.org/entries/PALOMAR-2026-12-20-000145-v1.json}
+{Palomar record of 20 Dec.\ 2026}.
+\bibitem{C} S.~Chen, \href{https://hexagonmath.org/2612.04016v1}
+{Exponential Riesz bases on convex bodies}, 18 Dec.\ 2026,
+especially Sections 2--3 and 7--9.
+\bibitem{D} A.~Debernardi and N.~Lev, \href{https://arxiv.org/abs/1907.04561}
+{Riesz bases of exponentials for convex polytopes with symmetric
+faces}, J.\ Eur.\ Math.\ Soc.\ 24 (2022), 3017--3029.
+\end{thebibliography}
+\end{document}

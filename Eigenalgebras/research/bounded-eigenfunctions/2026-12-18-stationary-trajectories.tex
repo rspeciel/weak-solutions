@@ -1,0 +1,628 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{1.8pt}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\I}{\mathcal I}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\author{}
+\date{Research notes \enspace$\cdot$\enspace 18 December 2026}
+\title{What a random sample of trajectories determines\\
+\large Conditional independence, near-parallel pairs and the depth-three obstruction}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate a possible local limit of sets of bounded strip
+occupancy. In the absence of parallel trajectories we give an argument
+that, after independent thinning, the missing trajectories are
+conditionally independent across a countable set of velocities.
+The distribution before thinning can be described by a family of
+offset laws recoverable from the sample. We also record a restriction
+on ratios of velocities and a proposed limiting argument at a pair of
+nearly equal velocities. In the last limit the first transverse moment
+survives. A simultaneous exclusion on the transverse traffic remains
+compatible with that moment. The existence problem at depth three is
+unresolved here.
+\end{abstract}
+\noindent\textbf{Status.}
+Working proofs for review. The recovery of a countable list alone is
+Ercan's Theorem~8.2 \cite{E}. Sections~\ref{sec:recover}--\ref{sec:factor}
+give the additional conditional-law argument. Section~\ref{sec:tag}
+is independent of it. In particular the double trajectory in that
+section is obtained under a changed probability law.
+
+\section{The stationary question}\label{sec:pre}
+A point $(x,y)$ denotes the line of position $y+tx$ at time $t$.
+Let $X$ be a random counting measure on $V\times\R$, with
+$V\subset\R$ compact. Suppose its law is invariant and ergodic for
+\[
+ g_{s,t}(x,y)=(x,y+s+tx),\qquad (s,t)\in\R^2,
+\]
+that distinct lines have different velocities, and that almost surely
+\[
+ Q(X)=\sup_{a,t\in\R}X\{(x,y):a<y+tx<a+1\}\le K.
+\]
+Rational $a,t$ suffice by openness. Assume $X$ is nonempty.
+Write $k$ for its a.s.\ constant actual maximum and
+$\nu(A)=\E X(A\times[0,1))$. In particular $\E X=\nu(\dd x)\dd y$.
+Each fixed velocity occurs at most once, so stationarity gives a
+diffuse $\nu$.
+
+For $X$ as above, writing $z_i=(x_i,y_i)$, we have
+\begin{equation}\label{eq:pair}
+ \E\sum_{i\ne j}\delta_{(z_i,z_j)}
+       =\nu(\dd x)\dd y\,\nu(\dd x')\dd y'.
+\end{equation}
+Indeed the two offsets can be prescribed independently when the
+velocities differ, so the left hand side factors with Lebesgue
+measure in both offsets. To identify the coefficient, average both
+offsets in $[-R,R]$. For each interval of velocities the normalized
+count has a limit by the spatial ergodic theorem. This limit is
+unchanged by any fixed shear, by boundedness of the velocities and
+of local counts, hence equals the intensity by plane ergodicity.
+Products converge in mean by boundedness, and the diagonal is
+$O(1/R)$. This proves \eqref{eq:pair}. In particular
+\begin{equation}\label{eq:variance}
+ \Var\!\left(\int f\dd X\right)=\int |f|^2\dd(\nu\otimes\mathrm{Leb})
+\end{equation}
+for bounded real $f$ supported in a bounded offset window.
+
+For three velocities the displacement
+\[
+ h_\ell=y_\ell-y_i-\frac{x_\ell-x_i}{x_j-x_i}(y_j-y_i)
+\]
+is invariant. Thus \eqref{eq:pair} admits no immediate iteration.
+The three translated lattices of \cite[\S4 of \texttt{bourgain-strips.tex}]{local}
+illustrate the issue with parallel families. Even for distinct
+velocities Kallenberg's affine lattice example \cite{K} rules out
+identification with a Poisson law from the pair law. That example
+does not have a deterministic finite depth bound.
+
+\section{Conditioning after thinning}\label{sec:recover}
+Retain each line independently with probability $0<p<1$. Denote the
+coins by $\chi$, the retained process by $Y$ and the deleted one by
+$D=X-Y$. Define
+\[
+ \eta_Y=\E[D\mid Y],\qquad M_X=\E[\eta_Y\mid X].
+\]
+A measure on $V\times\R$ has a \emph{velocity atom} at $v$ if its
+mass on $\{v\}\times\R$ is positive. These atoms are countable for
+any locally finite measure here. They can be enumerated measurably,
+for instance by considering the atoms in successively larger bounded
+windows. All conditional measures below are on standard Borel spaces.
+
+\begin{theorem}\label{thm:post}
+Almost surely the conditional law of $D$ given $Y$ is a product over
+the velocity atoms of $\eta_Y$. At $v$ the law puts one point with
+offset in $A$ with probability $\eta_Y(\{v\}\times A)$, and no point
+with the complementary probability to the total mass of this fibre.
+\end{theorem}
+
+\subsection{The velocities can be listed before the coins are tossed}
+The distinction between $M_X$ and $\eta_Y$ is important. Averaging
+random atomic measures need not preserve atomicity.
+
+\begin{lemma}\label{lem:det}
+Almost surely $M_X$ is carried by countably many velocities.
+\end{lemma}
+\begin{proof}
+The conditional mean maps may be taken equivariant. Here and below
+one can first use uniqueness for each fixed group element. For a map
+$F$ so obtained, $g^{-1}F(gZ)$ is a.e.\ constant in $g$ for a.e.\
+$Z$, by Fubini. The set of $Z$ with this property is invariant and
+taking that essential value gives an equivariant version there.
+This applies also to maps taking values in probability measures.
+
+Remove all velocity atoms from $M_X$. The remainder is an equivariant
+measure with uniformly bounded mass on bounded windows. By
+\cite[Lemma 8.3]{E} it has the form $b(\dd v)\dd y$, with $b$
+deterministic by ergodicity. For completeness, its second moment
+charges no equal-velocity pairs. Independent translation of the two
+offsets in that moment shows that every test $f(v)h(y)$ with
+$\int h=0$ integrates to zero in mean square. A countable family of
+tests gives the stated product.
+
+For all but countably many $v$, the action $g_{-tv,t}$ is ergodic.
+In fact the mean-zero invariant subspaces for two different such
+flows are orthogonal. Their commuting mean ergodic projections have
+product the projection onto joint invariants, which are constant.
+Use separability of $L^2$.
+
+Fix such a $v$. There are rational $w<1$ and $r>0$ such that with
+positive probability at least $k$ lines with $|x-v|\ge r$ are in
+$(-w/2,w/2)$ at time zero. Indeed $k$ is attained in a strictly open
+window, the law is stationary and a.s.\ no line has this fixed
+velocity. By the ergodic theorem, for each fixed $y$ and a.e.\ $X$,
+the set of times $t\in[0,T]$ with $k$ witnesses satisfying
+\begin{equation}\label{eq:meet}
+ |y_i+tx_i-y-tv|<w/2,\qquad |x_i-v|\ge r
+\end{equation}
+has length at least $cT$ for all sufficiently large integer $T$,
+for some rational $c>0$. Fubini gives this property for
+$b(\dd v)\dd y$-a.e.\ candidate, for a.e.\ $X$.
+
+We check the following stronger statement for each fixed $X$.
+Almost surely in the coins, \emph{every} candidate with this property
+would violate depth $k$ if added to $Y$. Restrict $y$ to a compact
+window and fix $w,r,c$. Choose $w<w'<1$ and $\epsilon>0$ so small
+that $w+4\epsilon<w'$ and $w'+4\epsilon<1$. Use a net with errors
+$\epsilon/T$ in velocity and $\epsilon$ in offset. Each candidate
+as in \eqref{eq:meet} gives a net point with witnesses for $w',r/2$
+on a time set of length at least $cT$. At that net point a fixed
+witness line can be used for a time set of length at most $2/r$.
+Selecting a witnessing tuple and removing the times using any of
+its members therefore produces at least $c'T$ disjoint tuples,
+with $c'>0$ depending on $k,r,c$. The probability that none survives
+is at most $(1-p^k)^{\lfloor c'T\rfloor}$. There are $O(T)$ net points.
+Summability and the spare width prove the assertion, after countable
+exhaustion. The time tests and eventual lower bounds define
+measurable sets.
+
+Almost surely $\eta_Y$ gives zero mass to all lines whose insertion
+would violate depth $k$, by conditioning on $Y$ and using rational
+witnesses. Consequently $M_X$ gives zero mass to the candidates just
+considered, a set determined by $X$. This forces $b=0$.
+\end{proof}
+
+\subsection{A single coin only affects its own velocity}
+\begin{lemma}\label{lem:flip}
+For a.e.\ $X$ and almost all its coin assignments, changing any finite
+set of coins leaves $\eta_Y$ unchanged off the velocities of those
+coins.
+\end{lemma}
+\begin{proof}
+Given $X$, almost surely all velocity mass of $\eta_Y$ lies on the
+countable set of Lemma~\ref{lem:det}, by conditional expectation.
+Consider the finite measure
+\[
+ \Prob(\dd X)\,M_X(\dd v\,\dd y)\ind_{\{0\le y<1\}}\,
+      \Prob(\dd\chi\mid X).
+\]
+It is invariant under $g_{-tv,t}$, with the tagged $(v,y)$ fixed
+and the coins transported with the lines. One way to see this is to
+start with the unrestricted, locally finite measure, disintegrate
+over $v$ using its intensity per unit offset, and use invariance
+under a countable dense subgroup of the plane. For a.e.\ $v$ the
+conditional locally finite measure is invariant under the full
+action by continuity on bounded-window tests. The subgroup fixing
+the tagged offset then preserves the restriction $0\le y<1$.
+The argument applies on any bounded interval of tagged offsets.
+
+Under this measure every bounded test $F$ of
+$\eta_Y(\{v\}\times\cdot)$ is invariant under the tagged time flow.
+Let $\mathcal G$ consist of $X,v,y$ and, if present, the coin of the
+line of velocity $v$. We claim $F=\E[F\mid\mathcal G]$. Subtract
+the conditional mean and approximate the result in $L^2$ by
+conditionally centered functions using $\mathcal G$ and only the
+other coins in a fixed bounded offset window. Such approximations
+exist by martingale convergence. Given $X,v,y$, the two collections
+of other coins in this window at times $0$ and $t$ are eventually
+disjoint as $t\to\infty$. There are only finitely many initial lines
+in the window, each with nonzero relative velocity. Independence
+and dominated convergence make the correlation of each bounded
+approximation with its translate tend to zero. The centered invariant
+variable thus has norm zero.
+
+Use a countable determining family of tests and exhaust the tagged
+offsets. For a.e.\ $X$, simultaneously at all its listed velocities,
+the profile depends on at most the coin at that velocity. Every finite
+flip preserves equivalence of the coin measures, and there are only
+countably many such flips. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:post}]
+Write $L(Y,\cdot)$ for the conditional law of $D$. For nonnegative
+measurable $f$, toggling a coin gives
+\begin{equation}\label{eq:insert}
+ \E\sum_{z\in D} f(Y,z,D-\delta_z)
+ =\frac{1-p}{p}\E\sum_{z\in Y}f(Y-\delta_z,z,D).
+\end{equation}
+Here $Y-\delta_z$ and $z$ on the right determine the full retained
+configuration. Hence the conditional law of the remaining deletions
+under the sum on the left, given $Y,z$, is $L(Y+\delta_z,\cdot)$.
+Its mean agrees with $\eta_Y$ away from the velocity of $z$ by
+Lemma~\ref{lem:flip}, and it has zero mass at that velocity by absence
+of parallels. The identities hold also under the successive point
+biases used here. Indeed, on bounded windows the right side of
+\eqref{eq:insert} charges no exceptional retained configurations.
+Exhaust those windows and iterate.
+
+Thus for any finite number of distinct velocities the conditional
+factorial measure of the deletions is the product of the corresponding
+mean measures, restricted to distinct velocities. Equivalently,
+integrate first at $z$ against $\eta_Y$, then at the next point
+against the same measure with the previously used velocity removed,
+and continue. Restriction to the countably many fibres, with
+inclusion--exclusion for absence, gives independence. Each fibre
+has mass at most one since the original process has no parallels.
+\end{proof}
+
+\section{A family of offset laws fixed by the configuration}\label{sec:factor}
+\begin{corollary}\label{cor:carrier}
+There is a random countable family $C=\{(v,\tau_v)\}$, with distinct
+velocities and nonzero subprobabilities on offsets, determined by
+$X$ and recoverable from $Y_p$ for every fixed $p>0$. Given $C$,
+$X$ is obtained by choosing independently at each $v$ one offset
+with law $\tau_v$ or no line with probability $1-\|\tau_v\|$.
+Every simultaneous choice of one offset in each support has depth
+at most $k$.
+\end{corollary}
+Here $\|\tau_v\|=\tau_v(\R)$. Recoverability has the usual a.s.\
+meaning for each fixed retention probability.
+
+\begin{proof}
+For velocity $v$ let $a_v^p$ be the fibre of $\eta_{Y_p}$ if it is
+unobserved. If $z\in Y_p$ has that velocity, use instead the fibre of
+$\eta_{Y_p-\delta_z}$. Include only nonzero fibres. This list is
+measurable from $Y_p$. The conditional law of the deletions and
+\eqref{eq:insert} imply that every velocity of $X$ is listed almost
+surely. By Lemma~\ref{lem:flip} the list is invariant under finite
+changes of coins. Indeed a retained velocity is first removed when
+computing its own entry. Conditional on $X$, the zero--one law shows
+that the entire list is a function of $X$. One may encode the list
+as a marked counting measure using offsets of positive fibre mass
+in bounded intervals and countable determining tests, or work in
+the enumeration supplied by $M_X$ together with $X$.
+
+Set
+\begin{equation}\label{eq:tau}
+ \tau_v^p=\frac{a_v^p}{1-p+p\|a_v^p\|}.
+\end{equation}
+Use nested thinnings at rates $p<q<1$, by independent uniform marks
+on the lines. Given $Y_p$, the law of the unobserved lines is the
+product in Theorem~\ref{thm:post}. Each present unobserved line
+is newly revealed at rate $\alpha=(q-p)/(1-p)$. Conditional on
+$Y_q$, the flags indicating which of its points were already seen
+give no further information on the missing lines. On velocities
+absent from $Y_q$ the elementary update is therefore
+\[
+ a_v^q=\frac{(1-\alpha)a_v^p}{1-\alpha\|a_v^p\|}.
+\]
+This identity holds for the entire measure on the still unobserved
+velocities, by the product law. Equation~\eqref{eq:tau} then gives
+$\tau_v^p=\tau_v^q$. Both lists are determined by $X$, and each
+velocity in their countable union is unobserved with conditional
+probability at least $1-q$. Hence the lists agree everywhere a.s.
+Call this common family $C$. A fixed reference rate suffices for
+comparison with any other rate.
+
+For an open rational strip, at most $k$ unobserved velocities can
+give it positive mass. Otherwise conditional independence would
+give a simultaneous violation with positive probability. Given
+$X$, any finite set in $C$ has positive probability of being wholly
+unobserved. Thus the same assertion holds for $C$ itself. Openness
+gives the claim for arbitrary choices in the supports. In particular
+only boundedly many supports meet any bounded offset interval.
+
+Finally take a countable sequence $p\downarrow0$. In a fixed bounded
+window the probability of seeing any retained point tends to zero.
+For each fibre meeting that window, an observed point might still
+be outside the window. Exclude the event that any of these relevant
+fibres is observed anywhere. Its probability is at most $p$ times
+the deterministic bound on the number of relevant fibres, by
+conditioning on $X$. All actual offsets belong to their respective
+supports almost surely. Indeed this holds for deleted points by
+disintegration against $\eta_Y$ and for observed points by
+\eqref{eq:insert} and the leave-one-out definition. On the complement
+of the excluded event the conditional law of $X$ on the window
+given $Y_p$ is the restriction of the product with
+\[
+ a_v^p=\frac{(1-p)\tau_v}{1-p\|\tau_v\|}.
+\]
+This product tends
+in total variation on the window to the product of the $\tau_v$,
+since there are boundedly many factors. Taking conditional
+expectations back onto $C$, which is measurable from each $Y_p$,
+proves the assertion on all bounded windows.
+\end{proof}
+
+\begin{remark}[Intensity]
+Taking the lower median of each normalized $\tau_v$ gives an
+equivariant representative in its support. Its velocity intensity
+dominates that of $X$. Indeed, transport the mass of each kernel
+to its representative. The expected outgoing and incoming masses
+per unit offset coincide by translation invariance, as one sees
+by summing transfers between integer unit intervals. Filling the
+missing mass at the representative then only increases intensity.
+If the starting intensity is maximal for domination within this
+class, all $\tau_v$ have mass one and the set of velocities is
+recovered exactly.
+
+Such a maximal intensity can be sought without compactifying the
+velocity set any further. Starting with a law on fixed $V$ of depth
+at most $K$, choose at step $n$ an ergodic law dominating the current
+intensity whose total intensity is within $2^{-n}$ of the supremum
+among such laws. The increasing intensities converge in total
+variation to a diffuse measure. Along a weakly convergent subsequence
+of laws, the local deterministic bound preserves the first and
+second factorial moments, so \eqref{eq:pair} persists, excluding
+parallels. Depth persists by openness of a violation. Equation
+\eqref{eq:variance} on growing windows implies the same intensity
+in almost every ergodic component. Any improvement of the limit
+would have been available at every step. This observation does
+not exclude a family in which all offset laws are point masses.
+\end{remark}
+
+\section{A separate restriction on the velocities}\label{sec:ratios}
+\begin{proposition}\label{prop:ratios}
+For any fixed $\alpha\in\R\setminus\{0,1\}$ there are almost surely
+no three distinct lines with
+$x_\ell=(1-\alpha)x_i+\alpha x_j$. One may exclude any prescribed
+countable list of ratios simultaneously.
+\end{proposition}
+\begin{proof}
+Suppose such a triple occurs with positive probability. Put
+$a=1-\alpha$, $b=\alpha$. Localize all three offsets to a fixed
+bounded window on a positive-probability event, and bound
+$|y_\ell-a y_i-b y_j|\le C$ there. This last condition is invariant.
+The two-offset identity with this invariant mark gives expected
+count $\gg T^2$ of qualifying ordered pairs with $|y_i|,|y_j|\le T$.
+The third line is unique if present and has $|y_\ell|\ll T$.
+Choose a realization attaining the lower bound.
+
+In the torsion-free group $\R\times\Z$, form
+\[
+ A=\{(a x_i,\lfloor a y_i\rfloor): |y_i|\le T\},\qquad
+ B=\{(b x_j,\lfloor b y_j\rfloor): |y_j|\le T\}.
+\]
+Their sizes are $O(T)$, and $\gg T^2$ pairs have sums in a set of
+size $O(T)$, since the second coordinate differs from
+$\lfloor y_\ell\rfloor$ by $O_C(1)$. The bipartite
+Balog--Szemer\'edi--Gowers theorem supplies $A'\subset A$ of size
+$\gg T$ and bounded doubling. By Freiman's theorem in a torsion-free
+group and Szemer\'edi's theorem it contains arithmetic progressions
+of any fixed length for $T$ sufficiently large. Indeed a proper
+progression of bounded rank and size $O(|A'|)$ contains $A'$.
+On a fibre of the longest side the relative density is bounded below
+and that side tends to infinity.
+
+The first coordinates are distinct, so this arithmetic progression
+lies on a nonvertical line. Undoing the rounding gives arbitrarily
+many original points with $y_i+t x_i$ in an interval of length
+at most $1/|a|$ for a suitable $t$. Finitely many open unit
+intervals cover it, contradicting bounded depth.
+\end{proof}
+
+\begin{remark}[Exact triple intersections]
+A separate conditional observation uses the dense exact collinearity
+result stated in \cite[Corollary 1.2]{Sa}. We have not independently
+checked that paper's proof. If $\gg n^2$ collinear triples in an
+$n$-point real plane set with bounded collinearity force
+$\gg n$ points on a cubic, then $X$ almost surely has no exact
+triple intersection. In fact an exact triple with positive probability
+would give $\gg T^2$ such triples in $|y|\le C T$ by the same
+pair argument, with the velocity ratio first restricted to a bounded
+range. The count is $O(T^2)$ by depth, so the lower bound holds
+with probability bounded below. The measures of the points
+$(x_i,y_i/T)$ in that box, divided by $T$, converge a.s.\ to
+$\nu(\dd x)\dd u$ on $|u|\le C$, by spatial averaging on intervals.
+No positive fraction can lie on varying cubics. Normalize polynomial
+coefficients to norm one and pass to a limit. A nonzero limiting
+polynomial has zero product measure for its zero set by diffuseness
+of $\nu$. Vertical lines have at most one point, and all other
+lines at most $K$. This observation concerns exact equalities only.
+\end{remark}
+
+\section{A near-parallel pair at depth three}\label{sec:tag}
+The next argument uses the consecutive-velocity selection in
+\cite[Proposition 1]{S} and the noncrossing estimate for pairs in
+\cite[\S7]{E}. The aim is to keep the intensity of \emph{other}
+velocities when biasing the law by a rare pair.
+
+\begin{proposition}[Proposed pair limit]\label{prop:tag}
+Assume $K=3$. For every $v\in\supp\nu$ there is a law consisting of
+two distinguished copies of $(v,0)$ and a remaining counting measure
+$Z$. The total depth is at most three and the law is invariant under
+$g_{-tv,t}$. Off $v$ one has
+\[
+ \E Z(\dd x\,\dd y)=\nu(\dd x)\dd y .
+\]
+The law need not be invariant under ordinary offset translations.
+No assertion of a second factorial moment identity for $Z$ is made.
+\end{proposition}
+
+\subsection{Selecting the pair}
+Fix a velocity interval $I$ around $v$ with $\nu(I)>0$. Take
+$0<e<1/16$ and $T\to\infty$. Select ordered pairs $i,j$ with
+$x_i,x_j\in I$ and
+\begin{equation}\label{eq:tag}
+ 0<g=x_j-x_i\le C_I/T,\qquad
+ |h_\ell|>T\quad\text{if }x_i<x_\ell<x_j .
+\end{equation}
+Their mean measure in the two offsets is $q_T\dd y_i\dd y_j$.
+In the velocity ordering of the lines of $I$ with $|y|\le3T$,
+at least twice the count in $|y|\le2T$ minus the count in
+$|y|\le3T$ minus one consecutive pairs have both offsets in the
+inner interval. The expectation of this lower bound is
+$2T\nu(I)-1$. An intermediate line with $|h_\ell|\le T$ would
+belong to the outer window by convex interpolation. At most
+$|I|T/C_I$ consecutive gaps are too large. Thus $q_T\gtrsim_I 1/T$
+for $C_I$ sufficiently large, by dividing by $16T^2$.
+
+Along a subsequence retain a subcollection of intensity
+$q\gtrsim_I 1/T$ with one of the following properties, allowing
+the implicit constant to depend on the subsequence.
+\begin{enumerate}
+\item $\epsilon/T\le g\le C_I/T$ for some fixed $\epsilon>0$.
+\item $0<g\le\epsilon_T/T$ with $\epsilon_T\downarrow0$.
+\end{enumerate}
+Indeed either the first range has a positive lower bound for $Tq$
+along a subsequence or one can take a diagonal sequence for the
+second range. Put $H=\eta T$ for small fixed $\eta$ in the first
+case, and $H=T/\sqrt{\epsilon_T}$ in the second.
+
+Take the law biased by the selected pairs with $|y_j-y_i|\le e$,
+viewed from $i$. Explicitly for a test $F$ on marked configurations
+centered at $i$, its expectation is
+\begin{equation}\label{eq:bias}
+ \frac{1}{2eq\,|W|}
+ \E\sum_{i,j\ {\rm selected}}\ind_{\{y_i\in W,\ |y_j-y_i|\le e\}}
+  F(g_{-y_i,0}X,i,j)
+\end{equation}
+for any bounded interval $W$ of positive length. Stationarity makes
+the choice immaterial.
+
+\subsection{Transferring a law of large numbers}
+For fixed bounded rectangles with $\nu$-null velocity boundaries,
+the empirical measures
+\[
+ H^{-1}\sum_\ell\delta_{(x_\ell,(y_\ell-y_i)/H)}
+\]
+under \eqref{eq:bias} converge locally in probability to
+$\nu(\dd x)\dd u$. Here in the first case we keep $\eta$ fixed
+during the limit. To check this, for any fixed error tolerance
+choose $W=[-aH,aH]$ with $a>0$ sufficiently small. By enlarging
+and shrinking the offset endpoints by $a$, failure for some center
+in $W$ implies an ordinary uncentered failure for one of two fixed
+rectangles. By \eqref{eq:variance} its probability is $O(1/H)$.
+The number of contributing pairs is $O(H)$ deterministically by
+depth. In the second case the resulting error in \eqref{eq:bias}
+is $O(1/(eqH))=o(1)$.
+
+In the first case that deterministic count is $o(T)$, which also
+suffices since $qH$ is bounded below. Here is the geometric argument.
+Choose $a\eta$ sufficiently small. In the velocity ordering of
+the endpoints of all contributing pairs, each pair is consecutive,
+by the second condition of \eqref{eq:tag}. Their velocity gaps
+have disjoint interiors. Each gap has length at least $\epsilon/T$,
+so a $1/T$ interval contains boundedly many left endpoints.
+Keeping a fixed fraction, we can take disjoint pairs.
+
+Were there $\gg T$ disjoint pairs, take their left representatives
+$(x_i,y_i/T)$. No two representatives can cross for $|t|\le c_I T$,
+where $c_I>0$ is small, since at crossing both partners would
+be at distance at most $e+c_I C_I<1/3$ and depth would be at least
+four. Consequently
+\[
+ |x_i-x_{i'}|\le c_I^{-1}|y_i/T-y_{i'}/T|.
+\]
+The measures of representatives divided by $T$ would have a nonzero
+weak limit supported on a Lipschitz graph $x=f(u)$. All projections
+$u+b x$ have bounded density by applying depth at time $bT$, and
+the $x$ projection has bounded density by the velocity gap count.
+At a point of positive $u$-density and differentiability the projection
+$x-f'(u_0)u$ maps a radius-$r$ piece of this graph into an interval
+of length $o(r)$, contradicting its bounded density. This is the
+Lipschitz graph argument of \cite[Lemma 1]{S}. It proves the
+required uniform $o(T)$ estimate.
+
+\subsection{Averaging along the tagged line}
+The tagged law changes in total variation by at most
+$O(\sup g\, H/e)$ under $g_{-t x_i,t}$ for $|t|\le H$, with the
+supremum over the chosen range. Indeed relative to the crossing the
+pair data are invariant, and the coordinate $y_j-y_i$ is flat on
+$[-e,e]$ before being shifted by $tg$. This follows by the same
+two-offset disintegration as \eqref{eq:pair}, keeping the configuration
+at the crossing. In case one take $\eta\downarrow0$ sufficiently
+slowly after the empirical limits, by a diagonal argument. In case
+two the error tends to zero already.
+
+For an offset interval $U$ and velocities $J$ separated from $I$,
+the time average of the count in $J\times U$ over $[-H,H]$ in
+the moving frame has the same limit in mean as
+\begin{equation}\label{eq:cross}
+ \frac{|U|}{2H}\sum_{x_\ell\in J}
+ \frac{\ind_{\{|y_\ell-y_i|\le H|x_\ell-x_i|\}}}{|x_\ell-x_i|}.
+\end{equation}
+Only bounded-width boundary regions in the original offsets were
+discarded in integrating a single trajectory. After division by
+$H$ their total mass tends to zero by the empirical convergence.
+For clarity, the convergence can be used uniformly in $x_i\in I$
+by a finite mesh of this compact range, upper and lower approximations
+of the two boundary graphs, and the positive distance of $J$ from
+$I$. The product measure gives the boundary graphs zero mass.
+The same approximation in \eqref{eq:cross} gives limit
+$|U|\nu(J)$, uniformly in $x_i$. The normalized masses of bounded
+rectangles are bounded deterministically, so convergence also holds
+in mean. Total variation and the local count bound transfer this
+expectation to time zero.
+
+Now let $I$ decrease to $v$ and $e\downarrow0$, taking the preceding
+limits diagonally on a countable determining class of continuous
+tests supported away from $v$. Tightness follows from depth, with
+both distinguished lines kept separately. The time invariance passes
+to the limit for each fixed time since $x_i\to v$ and the total
+variation errors vanish. Strict depth violations would persist under
+convergence. This proves Proposition~\ref{prop:tag}.
+
+\subsection{The obstruction}
+A remaining line of velocity $x\ne v$ crosses the tagged line at
+$s=-y/(x-v)$. The corresponding intervals
+\[
+ \left(s-\frac1{2|x-v|},\,s+\frac1{2|x-v|}\right)
+\]
+are pairwise disjoint. An overlap would put two more lines within
+$1/2$ of the distinguished double line. The expected crossing measure
+is $|x-v|\nu(\dd x)\dd s$, so disjointness gives only $\nu(V)\le1$.
+Dilation of offsets can make the intensity arbitrarily small.
+
+At depth two, a single transverse crossing during the long
+near-coincidence is forbidden. At depth three the exclusion is a
+condition on two transverse lines together. Conditioning on the rare
+pair does not preserve \eqref{eq:pair} by any argument above.
+Nor does Theorem~\ref{thm:post} give independence before conditioning
+on a sample. This is the unresolved step in trying to use either
+argument to prove the four-point statement.
+
+\begin{thebibliography}{9}
+\bibitem{S}
+R.~Speciel, \emph{A solution to the Motzkin--Schmidt strip problem},
+\href{https://hexagonmath.org/pdf/2612.01543v1}{Hexagon 2612.01543v1},
+especially \S\S2--4.
+\bibitem{E}
+E.~Ercan, \emph{The Motzkin--Schmidt strip problem: sharp inequalities,
+extremal geometry and higher occupancy},
+\href{https://hexagonmath.org/pdf/2612.02202v1}{Hexagon 2612.02202v1},
+\S\S7--8.
+\bibitem{BG}
+K.~Bhowmick and K.~K.~Gottwald, \emph{On the Motzkin--Schmidt strip
+problem}, \arx{2612.09811}, \S6.2.
+\bibitem{local}
+Open Notebook, Eigenalgebras,
+\path{research/bounded-eigenfunctions/}.
+See \href{run:bourgain-strips.tex}{\texttt{bourgain-strips.tex}},
+\S\S1--4, and
+\href{run:motzkin-schmidt.tex}{\texttt{motzkin-schmidt.tex}},
+\S\S2--4 and 6. The file links refer to the original notebook
+directory.
+\bibitem{K}
+O.~Kallenberg, \href{https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/abs/counterexample-to-r-davidsons-conjecture-on-line-processes/B6A83569974CC681D45D26526900089F}{\emph{A counterexample to
+R.~Davidson's conjecture on line processes}}, Math.\ Proc.\ Cambridge
+Philos.\ Soc.\ \textbf{82} (1977).
+\bibitem{Sa}
+Sarkar, \emph{Collinear triples, cubic curves and long lines},
+\arx{2612.21250}, Corollary 1.2. Only the stated implication
+is used in the conditional remark.
+\end{thebibliography}
+\end{document}
+

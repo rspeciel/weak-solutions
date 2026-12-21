@@ -1,0 +1,276 @@
+% Created: 2026-12-21
+% Edited: 2026-12-21
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\sinc}{sinc}
+\newtheorem{theorem}{Theorem}
+\title{A periodic obstruction to reaching $99\%$\\
+by a common transverse multiplier}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+In the transverse comparison for planar Dirichlet P\'olya
+\cite[Theorem 1]{M}, the price of a multiplier $m$ is its integral
+$J=\int_0^\infty m$. The resulting coefficient in
+$|\Omega|\lambda_k\ge C\,4\pi k$ is $C=\pi/(4J)$.
+Here is a computer-assisted upper bound for this particular coefficient.
+
+\begin{theorem}
+Let $m$ be even, nonnegative, bounded and integrable on $\R$.
+Suppose every finite union $S$ of bounded open intervals satisfies
+\begin{equation}\label{restriction}
+ \norm{\ind_S m(-i\partial_y)u}_2^2\ge
+ Q(u):=\norm{u}_2^2-\norm{u'}_2^2
+ \qquad(u\in H^1_0(S)),
+\end{equation}
+using zero extension and Fourier phase $e^{-iqy}$. Then
+\[
+ J>\frac{\pi}{4}+\frac{91}{10000},
+ \qquad
+ \frac{\pi}{4J}<\frac{\pi}{\pi+0.0364}<0.98855 .
+\]
+\end{theorem}
+
+This improves the periodic test in \cite[Theorem 2]{M} and the
+two-interval bound of \cite[\S3]{T}. The new test varies the period
+with the twist. One frequency stays just above the cutoff $1$ while
+the other significant frequencies sweep disjoint intervals. Convexity
+gives a separate price for each frequency. The theorem leaves open the
+possibility that the planar eigenvalue bound itself holds with $C=1$.
+
+\section{Periodic tests}
+
+Put $\sigma(q)=\sqrt{(1-q^2)_+}$ and $d=m-\sigma$.
+Dropping $\ind_S$ in \eqref{restriction} gives the resulting inequality
+on $H^1(\R)$ by density, so Plancherel gives $d\ge0$ almost everywhere.
+Real tests suffice in \eqref{restriction} since $m$ preserves reality.
+
+For $0<p<0.3$ choose
+\[
+ a=1-0.81p-0.2p^2,\qquad q_n=p+na,\qquad w=0.8.
+\]
+Use the cell $(-\pi/a,\pi/a)$ with normalized measure $a\,dy/(2\pi)$
+and let $P$ be multiplication by $\ind_{\{|y|<\pi w/a\}}$. On the
+cell let $f\in H^1$ satisfy $Pf=f$. Write $e_n(y)=e^{iq_n y}$,
+$f=\sum_{n\in\Z}F_ne_n$, and extend by quasiperiodicity to $\R$.
+We claim that, for almost every $p$, for every such $f$,
+\begin{equation}\label{twist}
+ \Big\Vert P\sum_n m(q_n) F_ne_n\Big\Vert^2\ge Q(f)
+\end{equation}
+with norms on the cell.
+
+In fact all $q_n$ have derivative bounded away from zero, including
+$q_1'=0.19-0.4p$. Thus we can fix any $p$ for which every $q_n$
+is a Lebesgue point of $m$, choosing the precise representative.
+Apply \eqref{restriction} to $\chi_L f$, where
+$\chi_L(y)=L^{-1/2}\chi(y/L)$, $\chi\in C_c^\infty(\R)$,
+$\norm{\chi}_2=1$. Take finitely many translates of the material
+interval covering the portion of the periodic material met by the
+cutoff, then enlarge the output restriction to the whole periodic
+material. Zero endpoint traces justify the input. For each $n$,
+\[
+ \norm{m(-i\partial_y)(\chi_L e_n)-m(q_n)\chi_L e_n}_{L^2(\R)}
+ \longrightarrow0
+\]
+by the approximate identity $L|\widehat\chi(L\,\cdot\,)|^2$ with
+unitary transform and boundedness of $m$. The coefficients $F_n$ are
+absolutely summable by the cell $H^1$ bound, so one can sum the errors
+by dominated convergence. The derivative of the cutoff costs $o(1)$
+in $L^2$. Periodic averaging against $|\chi_L|^2$ gives
+\eqref{twist}. This argument allows the profile to depend on $p$.
+
+\section{A linear inequality for the excess}
+
+Only $q_0,q_{-1}$ lie inside $(-1,1)$. We take real $F_n$ and write
+\[
+ X=\sigma(p)F_0,\quad Y=\sigma(p-a)F_{-1},\quad
+ B=Xe_0+Ye_{-1},\quad h_n=\langle PB,e_n\rangle,\quad
+ \Delta=Q(f)-\norm{PB}^2 .
+\]
+Here $h_n=XG_n+YG_{n+1}$ is real, with
+$G_n=w\sinc(\pi wn)$ and $\sinc x=\sin(x)/x$ continued at zero.
+Whenever $\Delta>0$, put
+\[
+ \alpha_n=F_nh_n+\sqrt{(F_nh_n)^2+w\Delta F_n^2}.
+\]
+Then \eqref{twist} forces
+\begin{equation}\label{price}
+ \sum_{n\in\Z}\alpha_n d(q_n)\ge\Delta.
+\end{equation}
+Indeed, for $F_n\ne0$, the unique positive $t$ such that
+$\norm{P(B+tF_ne_n)}^2=Q(f)$ is $\Delta/\alpha_n$ by the quadratic
+formula. If the sum in \eqref{price} were smaller than $\Delta$,
+the output in \eqref{twist} would be a convex combination of those
+boundary vectors, with weights $\alpha_n d(q_n)/\Delta$, and $PB$
+with the strictly positive remaining weight. Its norm would be
+strictly smaller than $\sqrt{Q(f)}$. Terms with $F_n=0$ disappear,
+and the countable combination converges by the common norm bound.
+
+\section{The test profile and integration}
+
+Set $t=ay/(2w)$. On the material take
+\[
+ f(y)=\cos t+i(p+0.04)\sin(2t)+0.08\cos(3t)-0.0125\cos(5t)
+\]
+and set $f=0$ elsewhere on the cell. The profile has zero traces and
+real Fourier coefficients. Let
+$M=\max(\alpha_0,\alpha_1/q_1')$.
+The integer calculation below verifies, on $0\le p\le0.3$,
+\begin{align}
+ &0<\Delta<0.05,\quad \alpha_0>0.4,\quad \alpha_{-1}<0.4,
+ \quad \norm{f'}^2-\sum_{|n|\le1} q_n^2 F_n^2<0.01,
+ \label{bounds}\\
+ &\int_0^{0.3}\frac{\Delta}{M}\,dp>0.0091. \label{cost}
+\end{align}
+
+Divide \eqref{price} by $M$ and integrate in $p$. Each term for
+$n=0,-1,1$ costs at most the integral of $d$ on the range of $|q_n|$
+because $\alpha_n/M\le |q_n'|$. Those ranges are
+\[
+ [0,0.3],\qquad [0.439,1],\qquad [1,1.039]
+\]
+up to endpoints. The remaining frequencies satisfy
+$|q_n|\ge0.58|n|$ and $|q_n'|\ge0.30|n|$ for $|n|\ge2$.
+Their ranges are disjoint from the first three.
+
+To handle overlap among these remaining ranges, Parseval and
+\eqref{bounds} give $|F_n|\le 0.1/|q_n|$ for $|n|\ge2$.
+Also $\norm{f}^2<1/2$ by orthogonality, so that
+$|X|+|Y|\le\sqrt{2}\norm{f}<1$. Since $|G_j|\le1-w$ for $j\ne0$
+by integration over the gap, $|h_n|\le0.2$ for $|n|\ge2$. Thus
+\[
+ \frac{\alpha_n}{M}
+ \le\frac{0.1}{0.58|n|}\,
+ \frac{0.2+\sqrt{0.04+0.8\cdot0.05}}{0.4}
+ <\frac{2}{9|n|}.
+\]
+After changing variables, the total density paid at any frequency by
+all these terms is at most
+\[
+ \frac{40}{27}\sum_{n=2}^\infty\frac{1}{n^2}
+ =\frac{40}{27}\left(\frac{\pi^2}{6}-1\right)<1 .
+\]
+Tonelli's theorem therefore gives
+$\int_0^\infty d\ge\int_0^{0.3}\Delta/M>0.0091$, proving the theorem.
+
+\section{Integer verification}
+
+Write $c_j$ for the four real amplitudes of the profile, removing
+$i$ from the sine coefficient. With $v_n=w(n+p/a)$, direct integration
+and orthogonality give
+\begin{align*}
+ F_n&=\frac{w}{2}\sum_j c_j\big[
+ \sinc\big(\pi(v_n-j/2)\big)+(-1)^{j-1}\sinc\big(\pi(v_n+j/2)\big)\big],\\
+ \norm{f}^2&=\frac w2\sum_j c_j^2,\qquad
+ \norm{f'}^2=\frac w2\left(\frac a{2w}\right)^2\sum_j j^2c_j^2 .
+\end{align*}
+The following Python 3 code uses only integer arithmetic. It encloses
+each quantity on $10^4$ equal subintervals with endpoints in units of
+$1/U$, $U=10^{16}$. The bounds on $\pi$ follow, for example, from
+Machin's formula and 14 terms of the alternating arctangent series
+at $1/5$ and $1/239$.
+
+For $\sinc$, the derivative bound $1/2$ follows by integrating
+$\cos(tx)$ over $0<t<1$. At the rounded midpoint the series through
+degree 64 has error at most $12^{66}/67!<1/U$. Rounding Horner's
+recurrence costs at most $\sum_{j\ge0}12^{2j}/((2j+1)!\,U)
+=\sinh(12)/(12U)<10000/U$. This explains the extra $10001$ units.
+The final sum is $3041319255329370649$, giving a lower bound
+$3s/(10NU)>0.00912$ in \eqref{cost}.
+
+{\footnotesize
+\begin{verbatim}
+from math import isqrt
+U = 10**16
+
+def lift(x):
+    return I(U*x) if type(x) == int else x
+
+class I:
+    def __init__(self,l,h=None):
+        self.l,self.h = l,l if h is None else h
+    def __neg__(x): return I(-x.h,-x.l)
+    def __add__(x,y):
+        y = lift(y)
+        return I(x.l+y.l,x.h+y.h)
+    __radd__ = __add__
+    def __sub__(x,y): return x+(-y)
+    def __rsub__(x,y): return -x+y
+    def __mul__(x,y):
+        y = lift(y)
+        z = (x.l*y.l,x.h*y.l,x.l*y.h,x.h*y.h)
+        return I(min(z)//U,-(-max(z)//U))
+    __rmul__ = __mul__
+    def __truediv__(x,y):
+        y = lift(y)
+        assert y.l > 0
+        return x*I(U*U//y.h,-(-U*U//y.l))
+    def root(x):
+        assert x.l >= 0
+        return I(isqrt(U*x.l),isqrt(U*x.h)+1)
+
+def sinc(x):
+    t = (x.l+x.h)//2
+    assert abs(t) <= 12*U
+    z = U
+    for j in range(32,0,-1):
+        z = U - t*t*z//(U*U*2*j*(2*j+1))
+    e = (x.h-t+1)//2 + 10001
+    return I(z-e,z+e)
+
+pi = I(31415926535897932,31415926535897933)
+w = I(8*U//10)
+G = w*sinc(pi*w)
+H = w*sinc(2*pi*w)
+N = 10000
+s = 0
+for k in range(N):
+    p = I(3*k*U//(10*N),3*(k+1)*U//(10*N))
+    a = 1-81*p/100-p*p/5
+    r = lift(19)/100-2*p/5
+    c = {1:lift(1),2:p+lift(1)/25,3:lift(2)/25,5:-lift(1)/80}
+    D = w/2*sum(j*j*y*y for j,y in c.items())*(a/(2*w))*(a/(2*w))
+    Q = w/2*sum(y*y for y in c.values())-D
+    def F(n):
+        v = w*(n+p/a)
+        return w/2*sum(y*(sinc(pi*(v-lift(j)/2)) +
+                           (-1)**(j-1)*sinc(pi*(v+lift(j)/2)))
+                       for j,y in c.items())
+    L,C,R = F(-1),F(0),F(1)
+    d = D-(p-a)*(p-a)*L*L-p*p*C*C-(p+a)*(p+a)*R*R
+    X = (1-p*p).root()*C
+    Y = (1-(p-a)*(p-a)).root()*L
+    hc,hl,hr = w*X+G*Y,G*X+w*Y,G*X+H*Y
+    delta = Q-X*hc-Y*hl
+    assert 0 < delta.l <= delta.h < U//20
+    def alpha(f,h):
+        return f*h+((f*h)*(f*h)+w*delta*f*f).root()
+    al,ac,ar = alpha(L,hl),alpha(C,hc),alpha(R,hr)
+    M = max(ac.h,(ar/r).h)
+    assert ac.l > 2*U//5 and al.h < 2*U//5 and d.h < U//100
+    s += delta.l*U//M
+assert 3*s*10000 > 91*10*N*U
+print(s)
+\end{verbatim}
+}
+
+\begin{thebibliography}{9}
+\bibitem{M} Open notebook, \emph{Multiple translations in a transverse
+Dirichlet estimate}, 15 December 2026, Theorems 1 and 2,
+\href{2026-12-15-multiple-translations.tex}{multiple translations}.
+\bibitem{T} \emph{Transverse multipliers for planar P\'olya
+and a two-interval obstruction}, 21 December 2026,
+\href{2026-12-21-transverse-multipliers.tex}{transverse multipliers}, \S3.
+\end{thebibliography}
+\end{document}

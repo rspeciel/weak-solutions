@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\title{Neumann eigenvalue counts by integer crossings}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+We prove the three formulas proposed in Baur
+\cite[\S6.3, Conjectures 6.3--6.5]{Baur}. The zeros of the Bessel
+and Laguerre expressions can turn around, but they always cross the
+relevant levels in the same direction. A commutator computes the
+crossing speed from the radial potential at the boundary.
+
+Let $N_{<}(E,H)$ count eigenvalues strictly below $E$, with multiplicity.
+Write $\{t\}=t-\lfloor t\rfloor$. We index the zeros in decreasing
+order starting at $k=0$, so $m=k+1$ in Baur's notation.
+
+\section{The disc}
+
+\begin{theorem}\label{disc}
+For $x>0$ all zeros of $\nu\mapsto J'_\nu(x)$ are real and simple.
+They form a sequence $\nu_0(x)>\nu_1(x)>\cdots$ with
+$\nu_k(x)>-k-1$. For the Neumann Laplacian on the disc of radius $R$,
+with $x=R\sqrt E$ and $E>0$,
+\begin{equation}\label{count}
+ N_{<}(E,-\Delta^N_{D_R})=
+ \sum_{k\ge0}\bigl(\ceil{\nu_k(x)}+k\bigr)
+ =\frac{x^2}{4}+\sum_{k\ge0}\{-\nu_k(x)\}>\frac{x^2}{4}.
+\end{equation}
+The first sum has finite support and the second converges.
+\end{theorem}
+
+We use the recurrence operator of \cite[\S3]{Speciel} with the extra
+site from \cite[\S5]{Robin}, reversing the sign to work directly with
+the order $\nu$. On $\ell^2(\N_0)$ set
+\[
+ De_k=ke_k,\qquad Ve_0=\sqrt2\,e_1,\qquad Ve_k=e_{k+1}\quad(k\ge1).
+\]
+Write $P_k$ for projection onto $e_k$. To include higher dimensions take
+$a\ge0$ and put
+\[
+ T_a(x)=aP_0-D+\tfrac x2(V+V^*).
+\]
+This is self-adjoint on the domain of $D$ with compact resolvent.
+For $x>0$ an eigenvector is determined by its zeroth coordinate,
+so the eigenvalues are simple. Their decreasing enumeration
+$\nu_k^{(a)}(x)$ is locally analytic and starts at $a,-1,-2,\ldots$
+when $x=0$.
+
+For every complex $\nu$ the Bessel recurrences give
+\begin{equation}\label{bessel}
+ (\nu-T_a(x))b_\nu
+ =\tfrac1{\sqrt2}(xJ'_\nu(x)-aJ_\nu(x))e_0,\qquad
+ b_\nu=(J_\nu(x)/\sqrt2,J_{\nu+1}(x),\ldots).
+\end{equation}
+The defining series gives $J_{\nu+k}(x)=(x/2)^{\nu+k}
+(1+O(k^{-1}))/\Gamma(\nu+k+1)$ as $k\to\infty$, locally uniformly in
+$\nu$. Hence $b_\nu$ is nonzero and entire in the graph norm.
+Every zero on the right is an eigenvalue. Conversely, pairing with
+an eigenvector at $\nu$ forces the right side to vanish. Differentiating
+in $\nu$ at a zero and pairing with $b_\nu$ gives $\|b_\nu\|^2$ on the
+left, proving simplicity as a zero.
+
+For a real unit eigenvector $v$ at $\nu=\nu_k^{(a)}(x)$, the first
+row gives $xv_1/\sqrt2=(\nu-a)v_0$. Since
+$[V^*,V]=2P_0-P_1$, taking the expectation of $[T_a,V]$ gives
+\begin{equation}\label{velocity}
+ \frac{d\nu}{dx}
+ =\langle Vv,v\rangle
+ =-a\sqrt2\,v_0v_1+\tfrac x2(2v_0^2-v_1^2)
+ =\frac{x^2+a^2-\nu^2}{x}\,v_0^2 .
+\end{equation}
+Indeed $V$ preserves the domain of $D$ and $[D,V]=V$.
+
+\begin{proof}[Proof of Theorem~\ref{disc}]
+Put $a=0$ and $\nu_k=\nu_k^{(0)}$. At an integer $\nu_k=n$ we have
+$J'_{|n|}(x)=0$, by $J_{-m}=(-1)^mJ_m$ for $m\in\N_0$.
+The radial Neumann Rayleigh quotient on the unit disc gives
+$x^2>n^2$, since the angular potential is $n^2/r^2$ and $x>0$.
+Thus every integer crossing is upward by \eqref{velocity}.
+In particular $\nu_k>-k-1$ at all positive $x$.
+
+For small $x>0$, $\nu_0>0$ by the leading two-by-two compression,
+while $\nu_k<-k$ for $k\ge1$ by \eqref{velocity}.
+Indeed $|\nu_k(t)+k|\le\sqrt2\,t$ by min--max, so
+$\nu_k(t)<-t$ throughout $0<t\le x$ if $k>(1+\sqrt2)x$.
+This also shows that for each fixed $x$ all sufficiently large $k$
+satisfy $-k-1<\nu_k(x)<-k$.
+
+Consequently the first sum in \eqref{count} starts at one, accounting
+for the constant, and increases by one just after each integer crossing.
+These crossings are precisely the positive Neumann frequencies, with
+one crossing per signed angular mode by \eqref{bessel}. The ceiling
+keeps the old value at a crossing, as required for $N_{<}$.
+
+Finally sum the middle expression of \eqref{velocity} over the
+orthonormal eigenbasis. Parseval gives
+\[
+ \sum_k\nu'_k(x)=x/2,\qquad
+ \sum_k|\nu'_k(x)|\le 3x/2,\qquad
+ \sum_k(\nu_k(x)+k)=x^2/4,
+\]
+where the last identity follows by integration. Now use
+$\ceil t=t+\{-t\}$ and the strict tail bounds above.
+\end{proof}
+
+\section{Balls and a centred flux}
+
+\begin{theorem}\label{balls}
+Let $d\ge2$, $a=(d-2)/2$ and $x=R\sqrt E>0$. For the ball of radius
+$R$ put $A_d(L)=\binom{L+d-1}{d-1}+\binom{L+d-2}{d-1}$ for
+$L\in\N_0$, with a binomial coefficient zero if the upper index is
+smaller than the lower one. Then
+\[
+ N_{<}(E,-\Delta^N_{B_R^d})=
+ \sum_{\nu_k^{(a)}(x)>a}
+ A_d\bigl(\ceil{\nu_k^{(a)}(x)-a}-1\bigr).
+\]
+\end{theorem}
+\begin{proof}
+At $\nu=\ell+a$, $\ell\in\N_0$, equation \eqref{bessel} is the
+Neumann condition for $r^{-a}J_{\ell+a}(xr)$ at $r=1$. The angular
+potential $\ell(\ell+d-2)/r^2$ gives $x^2>\ell(\ell+d-2)=\nu^2-a^2$,
+so \eqref{velocity} again gives upward crossings. The largest eigenvalue
+is strictly above $a$ for $x>0$ by the leading two-by-two compression.
+Thus the number of $k$ with $\nu_k^{(a)}(x)>\ell+a$ counts all radial
+levels strictly below $x^2$ on the unit ball, including zero for $\ell=0$.
+Summing first over $\ell$ gives the result, since $A_d(L)$ is the
+dimension of spherical harmonics of degrees $0$ through $L$ combined.
+\end{proof}
+
+The same argument gives the Neumann analogue of
+\cite[Theorem 6.1]{Baur}. For the Aharonov--Bohm operator
+$H_\phi=(-i\nabla+\phi\,e_\theta/r)^2$ on $D_R$, with the Friedrichs
+condition at the origin and Neumann condition at $R$, it gives
+\[
+ N_{<}(E,H_\phi)=
+ \sum_{k\ge0}\#\{n\in\Z:|n+\phi|<\nu_k(x)\}.
+\]
+Indeed the angular potential is $(n+\phi)^2/r^2$ and the regular
+solution has order $|n+\phi|$. At small $x$ the sum is one for integral
+flux and zero otherwise.
+
+\section{A constant magnetic field}
+
+Fix $B>0$ and take $H_B^N=(-i\nabla+\tfrac B2(-y_2,y_1))^2$ on $D_R$
+with Neumann boundary condition. In the mode $e^{i\ell\theta}$ the
+radial potential is $U_\ell(r)=(\ell/r+Br/2)^2$. Put $z=BR^2/2$.
+
+\begin{theorem}\label{landau}
+For $j\in\N_0$ and $z>0$ the polynomial
+\[
+ Q_j(\beta,z)=2z\partial_z L_j^{(\beta)}(z)+(\beta-z)L_j^{(\beta)}(z)
+\]
+has $j+1$ distinct real roots $\beta_0(z)>\cdots>\beta_j(z)$ in
+$\beta$, with $\beta_k(z)>-k-1$. At $E=(2j+1)B$,
+\begin{equation}\label{magcount}
+ N_{<}(E,H_B^N)=
+ \sum_{k=0}^j(\ceil{\beta_k(z)}+k)
+ =(j+1)z+\sum_{k=0}^j\{-\beta_k(z)\}.
+\end{equation}
+In particular the count lies in $[(j+1)z,(j+1)(z+1))$, attaining the
+lower endpoint precisely when all roots are integers.
+\end{theorem}
+
+\begin{proof}
+On the basis $e_0,\ldots,e_j$ use the same $D$ as before and put
+\[
+ We_0=\sqrt{2j}\,e_1,\qquad We_k=\sqrt{j-k}\,e_{k+1}\quad(1\le k<j),
+ \qquad We_j=0,
+\]
+with $W=0$ for $j=0$. We claim that
+\[
+ M=zI-D+\sqrt z(W+W^*)\qquad\text{satisfies}\qquad
+ \det(\beta I-M)=j!\,Q_j(\beta,z).
+\]
+Indeed let $p_n$ be the trailing principal determinant of size $n$ of
+$\beta I-M$ and put $b=\beta+j$. Up to size $j$ its recurrence is
+\[
+ p_{n+1}=(b-z-n)p_n-nz p_{n-1},\qquad p_0=1,\quad p_{-1}=0.
+\]
+Thus $p_n=n!L_n^{(b-n)}(z)$, as one sees by differentiating
+$(1+t)^b e^{-zt}=\sum_{n\ge0} L_n^{(b-n)}(z)t^n$.
+The last expansion gives $(\beta-z)p_j-2jz p_{j-1}=j!Q_j$ by
+$\partial_zL_j^{(\beta)}=-L_{j-1}^{(\beta+1)}$ for $j\ge1$.
+The case $j=0$ is immediate. Hence the roots are real and simple by
+the tridiagonal recurrence.
+
+For a real unit eigenvector $v$ at $\beta=\beta_k(z)$, taking the
+expectation of $[M,W]=-W+\sqrt z[W^*,W]$ gives
+\begin{equation}\label{magvelocity}
+ \frac{d\beta}{dz}
+ =1+\frac{\langle Wv,v\rangle}{\sqrt z}
+ =(2j+1)v_0^2-jv_1^2
+ =\left(2j+1-\frac{(\beta-z)^2}{2z}\right)v_0^2.
+\end{equation}
+Here we used $I+[W^*,W]=(2j+1)P_0-jP_1$ and the first row of
+$M$. For $j=0$ read $P_1=0$, $v_1=0$ and $\beta=z$.
+
+We show that the integer crossings correspond exactly to radial
+Neumann levels passing down through $E$ as $R$ increases.
+First, no root reaches $-j-1$. Indeed
+$(-1)^j L_j^{(-j-1)}(z)=\sum_{n=0}^j z^n/n!$ gives
+\[
+ (-1)^j Q_j(-j-1,z)=
+ \sum_{n=0}^j(n-j-1)\frac{z^n}{n!}-\frac{z^{j+1}}{j!}<0,
+\]
+and $\beta_k(0)=-k$. Correspondingly $\ell\ge j+1$ contributes
+nothing since $U_\ell\ge 2\ell B>E$.
+
+For every integer $\beta=-\ell\ge-j$, the function
+\[
+ u(r)=r^\beta e^{-Br^2/4}L_j^{(\beta)}(Br^2/2)
+\]
+solves $-(ru')'+r(U_\ell-E)u=0$ by the Laguerre equation. It decays
+at infinity and is regular at zero, since for $1\le\ell\le j$
+$L_j^{(-\ell)}(t)=(-t)^\ell(j-\ell)!\,L_{j-\ell}^{(\ell)}(t)/j!$.
+Thus $E$ is a radial Neumann eigenvalue exactly when $u'(R)=0$,
+equivalently $Q_j(\beta,z)=0$.
+
+At such a radius one must have $U_\ell(R)<E$. Otherwise, by the shape
+of $U_\ell=\ell^2/r^2+B\ell+B^2r^2/4$, it would be at least $E$ on
+one of $(0,R)$ and $(R,\infty)$. Integration against $u$ on that
+interval gives $\int (|u'|^2+(U_\ell-E)|u|^2)r\,dr=0$, impossible.
+Now the parenthesis in \eqref{magvelocity} is $(E-U_\ell(R))/B>0$.
+Every integer crossing is upward, proving $\beta_k>-k-1$.
+Meanwhile the simple radial eigenvalue $\lambda(R)$ satisfies there
+\[
+ \lambda'(R)=
+ \frac{R |u(R)|^2}{\int_0^R |u(r)|^2r\,dr}\,(U_\ell(R)-E)<0.
+\]
+Indeed rescaling to a fixed disc gives differentiable eigenbranches
+in each angular mode. Differentiating the radial Rayleigh quotient,
+the variations of $u$ cancel by the eigenvalue equation and only
+the endpoint terms remain.
+
+For small $z>0$ the first sum in \eqref{magcount} equals one. The
+largest eigenvalue is at least $z$ and \eqref{magvelocity} gives
+$\beta_k<-k$ near zero for $k\ge1$. The spectral count also starts
+at one. The constant trial function has quotient $B^2R^2/8$, while
+the second eigenvalue diverges by the form bound
+$H_B^N\ge\tfrac12(-\Delta^N_{D_R})-B^2R^2/4$.
+Both counts therefore start together and jump together just after
+each crossing, with one jump per angular mode. Finally
+$\operatorname{Tr}M=(j+1)z-\sum_{k=0}^j k$ gives the second equality.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Baur}
+M.~Baur, \emph{Exact eigenvalue counts for the disk},
+\href{https://arxiv.org/abs/2611.38739v1}{arXiv:2611.38739v1} (2026).
+\bibitem{Speciel}
+R.~Speciel, \emph{The Bessel, Basel, and blogging problems},
+manuscript dated 10 December 2026, \S3.
+\bibitem{Robin}
+\emph{Large ordered Robin--Neumann gaps on the unit disc},
+\href{run:2026-12-19-robin-neumann-disc.tex}{\texttt{2026-12-19-robin-neumann-disc.tex}},
+\S5, \emph{The recurrence operator and the ordering issue}.
+\end{thebibliography}
+\end{document}

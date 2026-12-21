@@ -1,0 +1,154 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diam}{diam}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\title{Relative plank covers and bounded strip occupancy}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+For a convex body $K\subset\R^d$ and a nonconstant linear functional
+$f$ let $w_K(f)=\max_K f-\min_K f$. A closed plank
+$P=\{\ell\le f\le u\}$ has relative width
+$p(P)=(u-\ell)/w_K(f)$. The affine plank theorem \cite{B,L}
+asserts that every finite cover of $K$ by such planks satisfies
+$\sum p(P_i)\ge1$. Parallel cuts show sharpness.
+Section 2 gives a different answer for a weighted cover, which
+matters for an attempted dual argument in the strip problem.
+
+\section{How the proof eliminates the partial sign choices}
+The account \cite[Propositions 2--5 and Lemma 6]{B} uses positive
+widths first. Set $\theta_i=(f_i-\ell_i)/(u_i-\ell_i)$ and give
+coordinate $i$ three possible affine functions
+\[
+ Y_{i,-}=-\theta_i,\quad Y_{i,0}=1,\quad Y_{i,+}=\theta_i-1 .
+\]
+They sum to zero and the sum of their maxima is $1/p_i$. For a word
+$\sigma\in\{-,0,+\}^n$ form the support function and mass
+\[
+ H_\sigma(x)=\max_{z\in K}\sum_i x_iY_{i,\sigma_i}(z),\qquad
+ W_\sigma=\int_{Q_\sigma}e^{-H_\sigma(x)}\,dx .
+\]
+The box has sides $[0,T]$ at signs and $[0,\infty)$ at zeros.
+Zero letters split off with unit integral. Thus $W_0=1$ for
+the all-zero word. For a complete word $\omega$ (all signs), a
+cover implies the affine image of $K$ misses the open positive
+orthant. Separation gives $q\ge0$, $\norm q_\infty=1$ with
+$H_\omega(q)\le0$. Subadditivity shows that translating the unit
+cube by successive nonnegative integer multiples of $q$ does not
+decrease its mass. Hence $W_\omega\to\infty$.
+
+Write $A_i,A_{ij}$ for integrals on the lower coordinate faces of
+codimension one and two, respectively. Weight the $i$th face by
+$\partial_i^+H_\sigma$ to get $B_i$. The analytic input is
+\cite[Proposition 3 and Section 7]{B}
+\[
+ \frac{(\sum_i A_i v_i)^2}{W_\sigma}
+ \ge\sum_i B_i v_i^2+\sum_{i\ne j}A_{ij}v_i v_j
+ \quad(v\in\R^n).
+\]
+It is the second-variation inequality from log concavity of the
+integral with variable lower limits. The one-sided corner derivatives
+need care for a nonsmooth support function. The paper proves this
+by convexity of the negative log integral and one-sided derivatives
+of face masses. At $x_i=0$ the maximizing set is independent of
+the $i$th letter. The derivative is the maximum of $Y_{i,\sigma_i}$
+on that set. Summed over the three letters it is nonnegative,
+and gives $1/p_i$ when all other letters are zero.
+
+Let $D_i g$ sum an array over the three choices of letter $i$ and
+$Lg=\sum_i A_i D_i g$. Insert $v_i=D_i g$ and sum over all words.
+Each off-diagonal contribution in an $i,j$ slice is $A_{ij}$
+times the square of the slice sum. The diagonal contributions
+group by lines as above, giving
+\[
+ \sum_\sigma\frac{(Lg)^2}{W_\sigma}
+ \ge\sum_i\frac{(D_i g)(0)^2}{p_i}.
+\]
+Since $A_i$ is positive and constant on its lines,
+$\langle g,Lg\rangle$ is the corresponding weighted sum of squared
+line sums. The operator is symmetric, with kernel exactly the arrays
+of zero line sums. For any such array $b$,
+$b(0)=(-1)^n\sum_\omega b(\omega)$ by successively replacing
+a zero letter. Thus the array equal to one at zero, $(-1)^{n+1}$
+at complete words and zero elsewhere is in the range. Choose it
+as $Lg$. Then $\sum_i(D_i g)(0)=1$, so Cauchy--Schwarz yields
+\[
+ 1+\sum_\omega W_\omega^{-1}\ge(\sum_i p_i)^{-1}.
+\]
+Send $T$ to infinity. Enlarge any zero widths and pass to the limit.
+
+The pinned Palomar record
+\cite{L} includes \texttt{Bang.affinePlank}. This note relies on that
+record and the manuscript without a local Lean replay.
+
+\section{A triangle obstruction to using the theorem fractionally}
+A fractional cover consists of nonnegative weights $c_i$ with
+$\sum c_i\ind_{P_i}\ge1$ on $K$. For a triangle write $t_1,t_2,t_3$
+for its barycentric coordinates. Each ranges over $[0,1]$ and
+$\sum t_i=1$. For $i=1,2,3$ and $j=1,\ldots,m$ use the planks
+\[
+ 0\le t_i\le\frac{2j}{3m},
+ \qquad c_{ij}=\frac{2}{3m}.
+\]
+An affine functional here has the same width as its linear part.
+The contribution from family $i$ at a point is at least
+$\frac23(1-3t_i/2)_+$. Summation gives at least one, but the cost is
+\[
+ \sum c_{ij}p_{ij}=\frac{2(m+1)}{3m}\ \longrightarrow\ \frac23 .
+\]
+Thus even positive integer multiple covers cannot generally be
+charged their multiplicity. Multiply all weights by $3m$ to see this.
+
+For a finite $N$-point set in the triangle suppose every plank of
+relative width $c/N$ contains at most $k$ points, with fixed $c>0$.
+Subdivision bounds the fraction in any plank of relative width
+$p$ by $k(p/c+1/N)$. Applying this to the cover and using
+$\sum c_{ij}=2$ gives
+\[
+ 1\le \frac{k}{c}\frac{2(m+1)}{3m}+\frac{2k}N .
+\]
+Thus fixed $k$ along an unbounded sequence requires $k\ge3c/2$.
+This bound uses directional relative widths. On transforming to
+absolute widths one must keep the corresponding directional widths
+of the triangle, so the numerical constant does not transfer
+unchanged to the unit-square strip question.
+
+\section{When the measure argument can work at cost one}
+Suppose a probability measure $\mu$ on $K$ satisfies
+$\mu(P)\le p(P)$ for all planks. In every direction the projection
+is uniform on its full support interval, by applying the inequality
+to both sides of each cut. Its mean is the projected midpoint, so
+$K$ is centrally symmetric about the mean. After centering, its
+support function satisfies $h_K(v)^2=3v^T\operatorname{Cov}(\mu)v$
+by the uniform variance formula. Thus $K$ is an ellipsoid. Map it
+affinely to the unit ball. The second moment of the norm is $d/3$,
+at most one, forcing $d\le3$. Conversely for $d\le3$ the projection
+of normalized area on $S^2\subset\R^3$ onto the first $d$ coordinates
+has exactly the desired projections by the spherical zone formula.
+Affine maps give all ellipsoids. This explains the failure of a
+universal single-measure proof and shows why the ordinary covering
+theorem alone cannot characterize bounded-depth point sets.
+
+\begin{thebibliography}{9}
+\bibitem{B} D.~Krachun and A.~Balitskiy (contributors),
+\href{https://hexagonmath.org/2612.01526v2}{Bang's conjecture is true},
+revision of 18 Dec.\ 2026, Theorem 1 and (6.3).
+\bibitem{L} \href{https://data.palomar-registry.org/entries/PALOMAR-2026-12-15-000028-v1.json}
+{Palomar 15 Dec.\ 2026}, \texttt{Bang.affinePlank},
+\href{https://github.com/a-balitskiy/Bang-s-conjecture-Lean-verification/tree/029ce591ed7544faefe802f34ddafd755947362b}
+{pinned source}.
+\end{thebibliography}
+\end{document}

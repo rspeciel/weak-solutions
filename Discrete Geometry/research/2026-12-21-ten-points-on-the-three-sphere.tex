@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{2em}
+\title{Ten points on the three-sphere and the Riesz transition}
+\author{}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\section{The two normalizations}
+
+For $N$ points of the unit $S^d\subset\R^{d+1}$ use chordal distance
+$r_{ij}=|x_i-x_j|$, and sum over unordered pairs. The harmonic
+energy is $H=\sum_{i<j}r_{ij}^{1-d}$. Cohn, G\'omez-Serrano, Kryvonos,
+Liehr and Taylor \cite[Section 1]{C} use
+\[
+ E_s=\frac1s\sum_{i<j}r_{ij}^{-s}\quad(s\ne0),\qquad
+ E_0=-\sum_{i<j}\log r_{ij}.
+\]
+Their public Lean statement \cite{L} uses instead
+$F_s=|s|E_s$ for $s\ne0$ and $F_0=E_0$. For $s<0$ this means
+minimizing the \emph{negative} power sum, allowing coincidences.
+For $s\ge0$ the Lean domain is restricted to distinct points, equivalent
+for minimization to assigning infinite energy at collisions.
+In particular $H=F_2=2E_2$ on $S^3$.
+
+Let $Z_{a,b}$ be two regular polygons on unit circles in orthogonal
+two-planes. Put $Q=Z_{5,5}$. The Petersen code $P$ consists of the
+normalized sums $v_i+v_j$ for $i<j$ among five unit regular simplex
+vertices in $\R^4$. The classification for ten points on $S^3$ is
+\[
+ \operatorname*{arg\,min}F_s=
+ \begin{cases}
+ \{Q\}&-2<s<2,\\
+ \{P,Q\}&s=2,\\
+ \{P\}&s>2
+ \end{cases}
+\]
+modulo orthogonal maps and permutations.
+The excluded endpoint is genuinely different. Indeed
+$\sum_{i<j}r_{ij}^2=N^2-|\sum_i x_i|^2$, so at $s=-2$ every centered
+configuration minimizes $F_s$.
+
+\paragraph{Check of the crossing.}
+Using $v_i\cdot v_j=-1/4$ for $i\ne j$, the inner products of $P$
+are $-2/3$ for 15 disjoint edge pairs and $1/6$ for 30 incident
+pairs. For $Q$ the two pentagonal chord lengths squared
+$a=(5-\sqrt5)/2$, $b=(5+\sqrt5)/2$ occur ten times each and
+the cross-circle squared distance 2 occurs 25 times. Thus
+\[
+ H(P)=15\frac3{10}+30\frac35=\frac{45}{2},\qquad
+ H(Q)=10\frac{a+b}{ab}+\frac{25}{2}=\frac{45}{2}.
+\]
+This establishes the tie and incongruence. Global minimality requires
+the additional arguments below. Quoting $45/2$ for the paper's
+$E_2$ would introduce a factor-of-two error.
+
+\section{Why the threshold is global}
+
+The harmonic proof in \cite[Sections 2, 3, 8 and Appendix J]{C}
+splits the configuration space by inequalities on the Gram data.
+The ten-point repository describes 82 cells, 80 treated by tailored
+three-point bounds and two by local arguments at the prospective
+minimizers. The global step uses positive semidefinite kernels built
+by fixing a point and projecting the others onto its orthogonal
+complement. Inner products of these projections before normalization
+are $t_{jk}-t_{ij}t_{ik}$, where $t_{jk}=x_j\cdot x_k$. Summing
+the resulting positive quadratic forms gives inequalities on triples
+usable with cell-specific scalar constraints. The remaining small
+regions require second-order control modulo rotations.
+
+\paragraph{Below two.}
+Write $p=s/2$, $z=(1+t)/2$ and $r^2=4(1-z)$. For $-1<p<1$ the
+difference of the $E_s$ potentials at $z$ and at zero equals
+\[
+ \frac{4^{-p}}{2 B(1+p,1-p)}
+ \int_0^1 a^p(1-a)^{-p}\frac{z}{1-az}\,da ,
+\]
+with $B$ the beta function. Indeed the coefficient of $z^k$ for
+$k\ge1$ on the right is
+$4^{-p}(1+p)\cdots(k-1+p)/(2k!)$ by the beta recurrence. These
+are the binomial coefficients of $4^{-p}((1-z)^{-p}-1)/(2p)$,
+with the logarithmic limit at $p=0$. Monotone convergence treats
+$z=1$ when $p<0$.
+The sign of the weight therefore works on both sides of zero.
+The hard input in \cite[Section 8 and Appendix K]{C} is the
+comparison for every kernel $z/(1-az)$, $0<a<1$. This uses
+interpolation at the three inner products of $Q$, the first six
+moment bounds and the harmonic bound near $a=1$.
+One cannot simply sum the power series coefficient by coefficient
+against $Q$. The paper proves that the moments
+$\sum_{i<j}(1+t_{ij})^k$ are minimized at $Q$ for $1\le k\le6$
+and at $P$ for $k\ge7$.
+
+\paragraph{Above two.}
+For $p>1$ the fourth derivative of
+$(1-t)(2-2t)^{-p}$ is positive. Cubic Hermite interpolation at
+$-2/3,1/6$ is a lower bound because the remainder contains the two
+squared node factors. Dividing by $1-t$ leaves a quadratic and a
+multiple of the harmonic potential. On summation one must still
+control the defects
+\[
+ \Big|\sum x_i\Big|^2,\qquad
+ \Big\|\sum x_ix_i^{\mathsf T}-\tfrac52 I_4\Big\|_F^2 .
+\]
+The authors bound the former using the harmonic estimate after
+conformal changes and the latter via a second interpolation and the
+moment inequalities. Cell bounds for moderate exponents and direct
+pair estimates for large exponents finish the comparison.
+The classification is specific to this family of potentials.
+Cohn's counterexample in \cite[Theorem 1.4]{K} gives a completely
+monotone function of squared distance for which neither code wins.
+This distinction also matters for the Gaussian-energy analogy in
+the 6 October Spectral Control assessment. No conformal Hessian
+bound for varying metrics follows from these fixed-sphere results.
+
+\section{Other harmonic cases and certificate scope}
+
+On $S^3$ the same paper gives the following additional minima of $H$.
+\begin{center}
+\begin{tabular}{ccl}
+$N$&minimum&configurations up to congruence\\ \hline
+6&$13/2$&$Z_{3,3}$ or a regular tetrahedron with an orthogonal antipodal pair\\
+7&$19/2$&$Z_{4,3}$\\
+9&$35/2$&$Z_{5,4}$
+\end{tabular}
+\end{center}
+On $S^2$ the Coulomb minimizer is unique up to congruence for
+$N=11,13,14,15,16$. Section 1.1 of \cite{C} defines the precise
+energy-minimizing parameters. The first two have two perpendicular
+reflection planes with orbit sizes $(1,2,2,2,4)$ and
+$(1,2,2,2,2,4)$, respectively. The remaining three are a bicapped
+hexagonal antiprism, three orbits under the rotational dihedral group
+of order six, and a tetrahedron together with a twelve-point orbit
+of its rotation group. The symmetries alone do not specify all
+coordinates.
+
+The paper reports Lean verification of all the cases.
+For the ten-point claim I inspected the public proof
+entry \texttt{PetersenRiesz.riesz\_minimizers} and the harmonic
+certificate assembly \texttt{N10Cert.harmonic10} in \cite{L}.
+The former quantifies over real $s>-2$ and includes attainment,
+incongruence and the full equality classification. The displayed
+axiom checks name \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The separate statement-only showcase omits
+the proof by design. I did not rebuild Lean or audit the individual
+cells or other repositories.
+
+\begin{thebibliography}{9}
+\bibitem{C} H. Cohn, J. G\'omez-Serrano, L. Kryvonos, L. Liehr
+and M. A. Taylor, \emph{Optimal point configurations on $S^2$
+and $S^3$}, \href{https://hexagonmath.org/2612.02345v1}{Hexagon
+2612.02345v1}, 15 December 2026.
+\bibitem{L} \href{https://github.com/lkryvono/Petersen-code-optimality-for-all-s/blob/923ea66c03b282f025c528b655e7315f2567ee1a/Showcase_WithProofs.lean}{Lean proof entry}
+and \href{https://github.com/lkryvono/Petersen-code-optimality-for-all-s/blob/923ea66c03b282f025c528b655e7315f2567ee1a/Certificates/Theorem/Harmonic10.lean}{harmonic certificate assembly},
+revision \texttt{923ea66c03b2}, accessed 21 December 2026.
+\bibitem{K} L. Kryvonos, L. Liehr and M. A. Taylor,
+\emph{Energy minimization for eight points on the sphere},
+\href{https://arxiv.org/html/2609.22077}{arXiv:2609.22077},
+Theorem~1.4 attributed there to H. Cohn.
+\end{thebibliography}
+\end{document}

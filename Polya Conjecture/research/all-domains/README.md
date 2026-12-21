@@ -10,7 +10,9 @@ The unrestricted bounds apply to every nonempty bounded open set, including disc
 
 ## Universal coefficients and endpoint estimates
 
-- [Multiple translations](2026-12-15-multiple-translations.tex) — The strongest unrestricted bound recorded here gives λₖ|Ω| > 0.94816·4πk. The run records independent checks of the conditional sweep and both theorems, including a certificate replay. The same comparison using a universal multiplier cannot reach 0.9983. [Data folder](2026-12-15-multiple-translations/)
+- [Transverse multipliers](2026-12-21-transverse-multipliers.tex) — Blanchi reports $0.9522395$ for open sets of finite positive area. The large matrix certificate has not been replayed here. Section 3 gives a separate two-interval obstruction.
+- [Periodic obstruction](2026-12-21-periodic-multiplier-obstruction.tex) — Varying the period with the twist forces $J>\pi/4+0.0091$ for one common nonnegative symbol satisfying the stated restriction inequality. The resulting coefficient is below $0.98855$. Section 3 contains the integer check.
+- [Multiple translations](2026-12-15-multiple-translations.tex) — The recorded bound gives λₖ|Ω| > 0.94816·4πk. The run records independent checks of the conditional sweep and both theorems, including a certificate replay. The original ceiling of 0.9983 is sharpened by the [periodic test](2026-12-21-periodic-multiplier-obstruction.tex). [Data folder](2026-12-15-multiple-translations/)
 - [Reachable Riccati data](2026-12-15-reachable-riccati-data.tex) — Genuine cut data approximate smooth finite-rank tests. The pointwise rate bound still requires the full transverse inequality. A complete hole can have positive phase excess.
 - [One-sided phase reserve](2026-12-15-one-sided-phase-reserve.tex) — Strict gain for a nested initial region with positive mixed form, preserved under the specified transverse inequality on the continuation.
 - [One-sided square roots](2026-12-15-one-sided-square-roots.tex) — Strict counting under the bounded-width and separation conditions. A fixed gap alone fails on sufficiently long intervals.

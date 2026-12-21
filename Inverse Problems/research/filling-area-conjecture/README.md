@@ -4,7 +4,7 @@
 
 ## Start here
 
-Suppose the boundary of a compact connected orientable Riemannian surface is parametrized by the unit circle. If distances through the surface are at least the corresponding circular distances, must the area be at least $2\pi$? The round hemisphere attains this value. The [project guide](00-project-guide.tex) leads to the disk proof and the constraints on a least-genus counterexample. For arbitrary topology, Note 03 gives the lower bound $14\zeta(3)/\pi$. The sharp bound remains open in these notes.
+Suppose the boundary of a compact connected orientable Riemannian surface is parametrized by the unit circle. If distances through the surface are at least the corresponding circular distances, must the area be at least $2\pi$? The round hemisphere attains this value. The [project guide](00-project-guide.tex) leads to the disk proof and the constraints on a least-genus counterexample. For arbitrary topology, Note 03 gives the lower bound $14\zeta(3)/\pi$. [Note 25](25-signed-coarea-filling-area.tex) treats Elliott’s stronger 96-pair bound $(2395288871/3855931392)\pi^2$ and the extra computation it needs. The sharp bound remains open.
 
 ## Reading map
 
@@ -15,6 +15,7 @@ Suppose the boundary of a compact connected orientable Riemannian surface is par
 | How does the Crofton approach fail for a fixed lift? | [11](11-relative-pu-occupation-and-monodromy.tex), [14](14-equivariant-crofton-selection-wave-trace-and-crosscap-pde.tex), [17](17-fractional-crofton-compactness-and-canonical-map.tex), [18](18-conformal-compactness-extremal-webs-and-wall-intersection.tex), [19](19-cross-route-synthesis-and-breakthrough-ledger.tex), [20](20-sharp-graph-crofton-attempt-and-fixed-lift-obstruction.tex) |
 | Which open approaches and computations have been tested? | [08](08-open-routes-obstructions-and-stress-tests.tex), [09](09-computational-models-audit.tex) |
 | What can heat traces, boundary markings or distance profiles detect? | [21](21-equivariant-heat-trace-filling-area-handoff.tex), [22](22-uniform-heat-trace-extremal-length.tex), [23](23-marked-fillings-finsler-variation.tex), [24](24-distance-profiles-lorentz-schur.tex) |
+| How much do finitely many antipodal distances force? | [25 · Signed coarea](25-signed-coarea-filling-area.tex) separates the 24-pair Lean theorem from the 96-pair computation and extends the boundary profiles by infima. |
 
 ### Which estimates survive?
 

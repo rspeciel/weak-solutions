@@ -4,7 +4,7 @@
 
 ## Start here
 
-Start with the [survey](survey.tex) for the ordinary Steklov spectrum. For questions about the full operator, see [commutation and symmetry](commutation-and-symmetry/README.md) and the [guide to Notes 01–20](commutation-and-symmetry/00-project-guide.tex).
+Start with the [survey](survey.tex) for the ordinary Steklov spectrum. For questions about the full operator, see [commutation and symmetry](commutation-and-symmetry/README.md) and the [guide to Notes 01–21](commutation-and-symmetry/00-project-guide.tex). [Note 21](commutation-and-symmetry/21-entire-steklov-modes-and-commutation.tex) uses one entire Steklov extension to exclude the logarithmic ovals.
 
 The [6 October 2026 assessment](2026-10-06-spectral-finiteness.md) compares analytic inversion
 and finite-dimensional counting with the unresolved relative-tail and

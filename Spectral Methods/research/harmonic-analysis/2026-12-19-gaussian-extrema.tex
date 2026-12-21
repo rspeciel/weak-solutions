@@ -1,0 +1,251 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\title{Two exits from a ball and optimal Gaussian approximation}
+\date{}
+\begin{document}
+\maketitle
+
+Consider the ordinary Lebesgue measure case $\nu=d/2-1$ of the Gaussian
+approximation theorem of Carneiro and Littmann \cite[Theorem 2]{CL}.
+The wave equation bounds the two optimal integrals. Brownian motion
+gives both extremizers and a lower bound for the energy of particles
+interacting through a Gaussian potential.
+
+Let $B=B_R(0)\subset\R^d$, $d\ge1$, with $R>0$. Write $K_D,K_N$ for
+its Dirichlet and Neumann heat kernels, with heat equation
+$\partial_t u=\Delta u$. Use $\widehat f(\xi)=\int e^{-ix\cdot\xi}f(x)\,dx$.
+
+\begin{theorem}
+Fix $t>0$ and let $G_t(\xi)=e^{-t|\xi|^2}$. Among real $L^1(\R^d)$
+functions $F$ with $\supp\widehat F\subset\overline B_{2R}$ one has
+\[
+ \max_{F\le G_t}\frac1{(2\pi)^d}\int_{\R^d}F=K_D(t,0,0),
+ \qquad
+ \min_{F\ge G_t}\frac1{(2\pi)^d}\int_{\R^d}F=K_N(t,0,0).
+\]
+Both extrema have unique optimizers up to equality almost everywhere.
+\end{theorem}
+
+\begin{proof}
+\emph{The bounds.}
+Average $F$ over rotations, including reflections, and use the continuous
+representative. Write $F(\xi)=f(|\xi|)$. Fourier inversion gives
+$f(s)=\int_{-2R}^{2R}\cos(s\tau)\,d\mu(\tau)$ for a finite signed
+measure, by projecting $(2\pi)^{-d}\widehat F(x)\,dx$ onto one axis.
+
+Let $L$ be the nonnegative Dirichlet or Neumann Laplacian on
+$B_{R+\epsilon}$, and let $u\in C^\infty_c(B_\epsilon)$ be nonnegative
+of integral one. As in \cite[\S1]{wave}, finite propagation gives
+\[
+ \langle f(\sqrt L)u,u\rangle
+   =(2\pi)^{-d}\int F(\xi)|\widehat u(\xi)|^2\,d\xi .
+\]
+Indeed, for $|\tau|\le2R$ the quadratic form of $\cos(\tau\sqrt L)$ is
+$2\|\cos((\tau/2)\sqrt L)u\|_2^2-\|u\|_2^2$. The wave at half the time
+has yet to reach the boundary, so the form agrees with its free version.
+For a minorant use Dirichlet conditions and bound the left side above
+by $\langle e^{-tL}u,u\rangle$. For a majorant use Neumann conditions
+and reverse the inequality. Let $\epsilon\downarrow0$, using dominated
+convergence and continuity of the heat kernels under dilation.
+
+\smallskip
+\noindent\emph{Two exits.}
+In dimension $k$ let $W$ be Brownian motion with generator $\Delta$
+starting at zero. Set
+\[
+ S=\inf\{s:|W_s|=R\},\qquad
+ T=\inf\{s>S:|W_s-W_S|=R\}.
+\]
+Thus we recenter the ball at the first exit point. Write $A_k$ for
+the Fourier transform of uniform probability on the radius $R$ sphere
+in $\R^k$. Conditional on the two durations $S,T-S$, the two exit
+displacements are independent and uniform on that sphere, by rotational
+invariance and the strong Markov property. Thus
+\begin{equation}\label{square}
+ \mathbb E\big[e^{-i\xi\cdot W_t}\ind_{\{T\le t\}}\big]
+ =A_k(\xi)^2\,\mathbb E\big[e^{-(t-T)|\xi|^2}\ind_{\{T\le t\}}\big].
+\end{equation}
+The square is the reason to take two exits.
+
+\smallskip
+\noindent\emph{Minorant.}
+In dimension $d$, discard paths that have made both exits. Then
+\[
+ L(\xi)=\mathbb E\big[e^{-i\xi\cdot W_t}\ind_{\{T>t\}}\big]\le G_t(\xi)
+\]
+by \eqref{square}. The surviving law is supported in $\overline B_{2R}$.
+It dominates the law surviving the first exit, with density
+$K_D(t,0,\cdot)$ in $B$. To check integrability, observe that
+$\int e^{-\delta|\xi|^2}L(\xi)\,d\xi\ge0$ by Fourier inversion of the
+Gaussian, and monotone convergence applied to $G_t-L$ as
+$\delta\downarrow0$ gives $\int(G_t-L)\le\int G_t$.
+The surviving law therefore has continuous density, at least
+$K_D(t,0,0)$ at the origin. This is the desired reverse inequality.
+
+\smallskip
+\noindent\emph{Majorant.}
+In dimension $d+2$, stop each path at its second exit and project
+onto the first $d$ coordinates, writing $Y$ for the projection of $W$.
+The projection of uniform probability on the sphere is uniform
+probability $U$ on $B$. Indeed parametrizing the last two coordinates
+by $\sqrt{R^2-|y|^2}(\cos\theta,\sin\theta)$ gives surface element
+$R\,dy\,d\theta$. Thus
+\begin{align}
+ M(\xi)&=\mathbb E\big[e^{-i\xi\cdot Y_{t\wedge T}}\big],\nonumber\\
+ M(\xi)-G_t(\xi)&=\widehat U(\xi)^2\,
+ \mathbb E\big[(1-e^{-(t-T)|\xi|^2})\ind_{\{T\le t\}}\big]\ge0
+ \label{major}
+\end{align}
+by \eqref{square}. The stopped law has the required support, and
+$\widehat U^2\in L^1$ by Plancherel.
+
+The law of $Y_{t\wedge S}$ is precisely $K_N(t,0,y)\,dy$.
+Indeed, for a smooth Neumann eigenfunction $f$ of eigenvalue $\lambda$,
+optional stopping of $e^{\lambda s}f(Y_s)$ at $t\wedge S$ gives
+\[
+ f(0)=\mathbb E\big[e^{\lambda(t\wedge S)}f(Y_{t\wedge S})\big]
+     =e^{\lambda t}\mathbb E f(Y_{t\wedge S}).
+\]
+For $\lambda>0$ the exit contribution vanishes even conditionally on
+$S$, since $Y_S$ is uniform and $f$ has mean zero. For $\lambda=0$
+the equality is immediate. This identifies the law by completeness,
+since its density is bounded by the free density plus $1/|B|$.
+
+Replacing $S$ by $T$ can only lower this density at the origin.
+Indeed, on $S\le t$, conditional on $S$, the uniform law of $Y_S$
+is convolved with a probability measure for the independent remaining
+displacement. The resulting density is at most $1/|B|$ everywhere.
+The law on $S>t$ is unchanged. Hence on $B$ the continuous density
+of $Y_{t\wedge T}$ is at most $K_N(t,0,\cdot)$, giving the reverse
+inequality for $M$ by Fourier inversion. We prove uniqueness at the end.
+\end{proof}
+
+\paragraph{The Gaussian core model.}
+The same construction gives the energy bound of Cohn and
+de Courcy-Ireland \cite[Theorem 1.4]{CC}. See also
+\cite[Theorem 1.8]{HMS} for a proof via spherical configurations.
+Let $\mathcal C\subset\R^d$ be locally finite of asymptotic density
+$\rho>0$ in centered balls, put $\mathcal C_r=\mathcal C\cap B_r$,
+and choose $R$ by $V=|B_R|=(2\pi)^d\rho$. Then
+\begin{equation}\label{energy}
+ \liminf_{r\to\infty}\frac1{\#\mathcal C_r}
+ \sum_{\substack{x,y\in\mathcal C_r\\x\ne y}}
+ e^{-t|x-y|^2}
+ \ \ge\ V K_N(t,0,0)-1 .
+\end{equation}
+
+Indeed restrict the minorant in dimension $d+2$ to $\R^d$.
+This gives a positive definite function, the Fourier transform of a
+positive measure. Its relation to the majorant is
+\[
+ h(\xi)=\mathbb E\big[e^{-i\xi\cdot Y_t}\ind_{\{T>t\}}\big]
+       =M(\xi)-\mathbb P(T\le t)\widehat U(\xi)^2 .
+\]
+Since $\int\widehat U^2=(2\pi)^d/V$ and $h(0)=1-\mathbb P(T\le t)$,
+\[
+                  \rho\int h-h(0)=V K_N(t,0,0)-1 .
+\]
+This proves \eqref{energy} by the linear programming bound
+\cite[Proposition 2.2]{CC}. To see it directly, integrate $h(x-y)$
+against the square of the signed measure
+$\sum_{x\in\mathcal C_r}\delta_x-\rho\ind_{B_r}\,dx$.
+The result is nonnegative. For fixed $z$, the proportion of
+$x\in\mathcal C_r$ with $x-z\in B_r$ tends to one by the density
+assumption, and likewise for uniform volume in $B_r$. Expanding,
+dividing by $\#\mathcal C_r$ and applying dominated convergence with
+$|h(z)|$ therefore gives the bound $\rho\int h$ including the diagonal.
+Subtract $h(0)$ and use $h\le G_t$.
+
+For comparison with the series in \cite{CC}, the nonconstant radial
+Neumann frequencies are $j/R$ for positive zeros $j$ of $J_{d/2}$.
+Only radial modes contribute at the center, and the constant contributes
+exactly $1/V$. With $\nu=d/2-1$, the other modes are proportional to
+$r^{-\nu}J_\nu(jr/R)$. Using
+$\int_0^1 sJ_\nu(js)^2\,ds=J_\nu(j)^2/2$
+(by differentiating the Bessel equation in $j$ and integrating by parts)
+and the series at zero gives
+\[
+ V K_N(t,0,0)-1=
+ \frac{d}{2^{d-1}\Gamma(1+d/2)^2}
+ \sum_{J_{d/2}(j)=0,\,j>0}
+ \frac{j^{d-2}e^{-tj^2/R^2}}{J_{d/2-1}(j)^2}.
+\]
+
+\paragraph{Relation to the interpolation formulas.}
+The reciprocal functions in \cite[\S\S2.1--2.3]{CL} have a probabilistic
+interpretation. For $p>0$, optional stopping at the first exit gives
+$\mathbb E e^{-pS}=1/A_k(i\sqrt p\,e_1)$ by the exponential martingale
+$e^{\sqrt p W_s^{(1)}-ps}$, bounded up to $S$. Squaring gives the
+Laplace transform of $T$. In particular the inverse transforms of
+$1/A_d(i\sqrt p\,e_1)^2$ and $1/(p A_{d+2}(i\sqrt p\,e_1)^2)$ are the
+second exit time law in dimension $d$ and the second exit time
+distribution function in dimension $d+2$, respectively. These are the
+two nonnegative time weights in \eqref{square} and \eqref{major}
+(integrate the latter by parts).
+
+\paragraph{Uniqueness.}
+Compare the radial uniqueness remark after Theorem 3 in \cite{CL}.
+Every optimizer must agree with the Gaussian on each sphere at a
+radial eigenfrequency for the corresponding boundary condition.
+Indeed, in the proof of the bounds, keep any one radial mode in the
+nonnegative spectral sum for the gap. As $\epsilon\downarrow0$ its
+coefficient tends to the squared central value of a normalized radial
+mode, which is positive. Thus the spherical average of the gap is
+zero there, forcing pointwise equality by continuity and the sign.
+This includes frequency zero for Neumann conditions.
+
+Let $H$ be the difference of two optimizers for the same problem.
+On each line $z\theta$ with $|\theta|=1$ the entire function
+$H(z\theta)$ is bounded by $C e^{2R|\operatorname{Im}z|}$ by Fourier
+inversion. It vanishes to order at least two at every contact point,
+since both gaps are one-signed. Divide by
+\[
+ A_d(ze_1)^2\quad\text{in the Dirichlet case},\qquad
+ z^2 A_{d+2}(ze_1)^2\quad\text{in the Neumann case}.
+\]
+The quotient is entire. Indeed $A_k(ze_1)$ is the boundary value
+of the regular radial Helmholtz solution of frequency $z$ with central
+value one, by averaging plane waves. Its zeros are the simple signed
+radial Dirichlet frequencies, by self-adjointness and ODE uniqueness.
+Differentiating the regular solution in radius gives the dimension
+shift for Neumann frequencies used above.
+
+For either denominator, on a sequence of circles of radii $r\to\infty$
+its modulus is bounded below by $c r^{1-d}e^{2R|\operatorname{Im}z|}$.
+In fact $A_k(ze_1)$ is proportional to
+$(Rz)^{1-k/2}J_{k/2-1}(Rz)$. Take $Rr=N\pi+(k-1)\pi/4$ and use
+the cosine asymptotic in the right half-plane and evenness
+(\href{https://dlmf.nist.gov/10.17}{DLMF (10.17.3), (10.17.5)--(10.17.6)}).
+For bounded imaginary part the real part of the phase on the right
+tends to $N\pi$ up to $o(1)$, and for large imaginary part the cosine
+grows exponentially. Cauchy's estimates now give a polynomial quotient.
+On the real axis the same lower bound $c r^{1-d}$ holds on fixed
+small intervals around these radii. A nonzero polynomial quotient
+would therefore violate $\int_0^\infty |H(r\theta)|r^{d-1}\,dr<\infty$.
+This integral is finite for almost every direction, proving uniqueness.
+
+\begin{thebibliography}{9}
+\bibitem{CC} H.~Cohn and M.~de Courcy-Ireland,
+\href{https://arxiv.org/abs/1603.09684}{\emph{The Gaussian core model in
+high dimensions}}, Theorem 1.4 and Proposition 2.2. Their radius is
+$R/\pi$ in the normalization of this note.
+\bibitem{CL} E.~Carneiro and F.~Littmann,
+\href{https://arxiv.org/abs/1508.02436}{\emph{Extremal functions in
+de Branges and Euclidean spaces II}}, Theorem 2, especially
+(1.16)--(1.17) and part (iv). Their Gaussian parameter is $t/\pi$ and
+the exponential type here is $2R$.
+\bibitem{HMS} D.~P.~Hardin, T.~J.~Michaels and E.~B.~Saff,
+\href{https://arxiv.org/abs/1804.05237}{\emph{Asymptotic linear programming
+lower bounds for the energy of minimizing Riesz and Gauss configurations}},
+Theorem 1.8.
+\bibitem{wave} \emph{Tur\'an, Logan and the sphere packing bound by
+finite propagation}, \href{run:2026-12-19-turan-ball.tex}{\texttt{2026-12-19-turan-ball.tex}}, \S1,
+equation (1).
+\end{thebibliography}
+\end{document}

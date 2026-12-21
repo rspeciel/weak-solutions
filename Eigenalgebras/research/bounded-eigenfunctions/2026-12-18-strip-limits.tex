@@ -1,0 +1,792 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{1.8pt}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\I}{\mathcal I}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\author{}
+\date{Research notes \enspace$\cdot$\enspace 18 December 2026}
+\title{From bounded strips to stationary trajectories\\
+\large A proposed reduction without uniform integrability}
+\begin{document}
+\maketitle
+\begin{abstract}
+We record an attempt to remove a small-distance uniform integrability
+assumption from the passage to a stationary line process. The main
+issue is a hierarchy of collapsing velocity scales. The proposed
+argument uses the spatial densities of the branches and a fourth
+power sum of their Fourier coefficients. At depth three a geometric
+separation estimate would reduce the finite question to a stationary
+process without parallel lines. At general depth the argument allows
+sparse parallel families. No contradiction to the existence of the
+remaining processes is obtained.
+\end{abstract}
+\noindent\textbf{Status.}
+This is a proof proposal, not an independently verified reduction.
+The finite separation argument and the Fourier inequality below can
+be read separately. The main points for checking the proposal are the
+choice of a finite measure on clusters, the intrinsic nature of its
+density data, and the passage through possibly densely ordered branches.
+All statements called reductions in this note are one-way implications.
+
+\section{Problem and proposed reduction}
+For $P\subset[0,1]^2$ of cardinality $N$ put
+\[
+ K_w(P)=\sup_{\theta\in S^1,\ b\in\R}
+   \#\{p\in P:|\theta\cdot p-b|\le w/2\},
+ \qquad B(N)=\min_{\#P=N}K_{1/N}(P).
+\]
+Width means full width. Write $\Phi_k(N)$ for the supremal minimum
+strip width for $k$ points of such a set. A bounded subsequence for
+$B$ is equivalent to the existence of fixed $K,c>0$ and arbitrarily
+large $N$ with $K_{c/N}(P)\le K$. Parallel subdivision proves the
+implication back to $B$. Thus $B(N)\to\infty$ is equivalent to
+$N\Phi_k(N)\to0$ for every fixed $k\ge3$
+\cite[\S6.2]{BG}. A bounded subsequence would still leave open
+boundedness for all $N$.
+
+A point $(x,y)$ denotes a line of position $y+tx$ at time $t$.
+A law is plane-stationary if it is invariant under
+$(x,y)\mapsto(x,y+s+tx)$, and has depth at most $K$ if at every
+time every open unit interval contains at most $K$ positions,
+with multiplicity. We ask for a law of positive mean count per
+unit offset with bounded velocities.
+
+\begin{proposition}[Target of the reduction]\label{prop:main}
+Suppose $K_{c/N}(P_N)\le K$ along an unbounded sequence.
+The proposed conclusions are as follows.
+\begin{enumerate}
+\item If $\min_{p\ne q}|p-q|/(c/N)\to\infty$, there is a
+plane-stationary law of positive intensity of depth at most $K$
+without parallel lines.
+\item Without separation one obtains a plane-ergodic law of positive
+intensity of depth at most $K$ with diffuse velocity intensity.
+Each family of equal velocity is uniformly separated in offset, and
+for a constant $C$ simultaneously at every line $i$,
+\begin{equation}\label{eq:res}
+ \sum_{j\ne i:\ x_j=x_i}\frac{1}{1+|y_j-y_i|}\le C .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+In particular at $K=3$, part 1 applies after passing to a subset
+of relative size tending to one by \cite[Corollary 7.6]{E}, or by
+the argument below. This would remove the extra hypothesis in the
+last question of \cite[\texttt{bourgain-strips.tex}, \S4]{local}.
+The stationary question itself remains. A diffuse velocity intensity
+by itself does not exclude random parallel pairs.
+
+The original fixed-scale limit in \cite[\texttt{bourgain-strips.tex},
+\S2]{local} uses uniform integrability of reciprocal distances.
+The estimates below keep collapsing scales instead. We use the
+ordered velocity ratios and rank argument of \cite[\S\S3--4]{S},
+and the branch calculation of \cite[\texttt{motzkin-schmidt.tex},
+\S4]{local}. The new part of this approach is the proposed replacement
+for the depth-two estimate which counts a unique close neighbour.
+
+\section{Two finite observations}
+Write $\delta=c/N$. Integration over directions through $p$ gives
+\begin{equation}\label{eq:budget}
+ \sup_{p\in P_N}\sum_{q\ne p}\min(1,\delta/|p-q|)\le C_K.
+\end{equation}
+Indeed at most $K-1$ other points project within $\delta/2$ of $p$
+at any angle. Each arc condition has angular measure comparable to
+its summand. In particular any ball of radius $A\delta$ contains
+$O_{K,A}(1)$ points.
+
+\begin{lemma}[Separation at depth three]\label{lem:sep}
+If $K=3$, for every fixed $A$ the number of points with a different
+point at distance at most $A\delta$ is $o(N)$.
+\end{lemma}
+\begin{proof}
+Otherwise choose $\gg N$ disjoint such pairs by the local count bound.
+In common orthonormal coordinates $(X,W)$ a positive proportion have
+$|\Delta W|<\delta/8$, by averaging the direction, with constants
+depending on $A$. Pick one representative from each. For
+$|t|\le 1/(8(1+A))$ the two projections $W+tX$ of each pair differ
+by at most $\delta/4$. Thus two representatives cannot have equal
+projection in this range. Otherwise four points lie in a strip of
+width at most $\delta/2$. In particular the representatives lie on
+a graph $X=f(W)$ with uniformly bounded Lipschitz constant.
+
+Divide their counting measure by $N$ and take a nonzero weak limit.
+Every orthogonal projection has bounded density by the strip bound
+and subdivision. The limiting support lies on a Lipschitz graph by
+the two-point inequality. At a differentiability point of that graph
+of positive density for the $W$ projection, the normal projection
+of a piece of radius $r$ has length $o(r)$ and mass $\gtrsim r$.
+This is impossible. This version of the graph argument is related
+to \cite[Lemma 1]{S} and \cite[\S7]{E}.
+\end{proof}
+A diagonal choice of $A\to\infty$ gives the claimed deletion.
+Changes from $N$ to $(1-o(1))N$ can be absorbed by decreasing $c$.
+
+\subsection{Minimizing a bound in a direction interval}
+For part 1 of Proposition~\ref{prop:main} retain the given sequence
+and put $m=K$. For part 2 take the least $m$ for which some such
+sequence with global cap $K$ has cap $m$ at some fixed width $c/N$
+in a fixed open interval of directions. Allow $c>0$ to vary and
+decrease it so both bounds hold at that width. Choose coordinates
+$(X,W)$ so the projections $W+aX$ for $a$ in a bounded open interval
+$U$ have the required bound on intervals of length $\delta$.
+The corresponding perpendicular width is
+$\delta/\sqrt{1+a^2}$. Choose a generic fixed coordinate system to
+make all $X$ coordinates distinct throughout the countable sequence.
+Fix nested nondegenerate compact intervals $J\subset\mathrm{int}(J')$
+and $J'\subset U$.
+
+For each fixed $A$, after discarding $o(N)$ points there are no pairs
+with
+\begin{equation}\label{eq:small}
+ |\Delta X|\le A\delta,\qquad
+ |\Delta W+a\Delta X|\le\delta/8\quad\text{for some }a\in J'.
+\end{equation}
+For part 1 this is immediate by separation. For part 2 such pairs
+have bounded degree by \eqref{eq:budget}. A positive proportion of
+endpoints would give $\gg N$ disjoint pairs and then, by a finite
+mesh, a common open subinterval of $U$ on which $\gg N$ of those
+pairs have projection gap at most $\delta/4$. Pass to a subsequence
+to fix the subinterval. Taking one representative from each such
+pair yields cap $\lfloor m/2\rfloor$ on intervals of length $\delta/4$
+there, since adjoining the partners enlarges their span by at most
+$\delta/2$. A fixed smaller perpendicular width works uniformly on
+the subinterval and the global cap persists. This contradicts
+minimality. Discard points diagonally to enforce \eqref{eq:small}
+as an exclusion with $A=A_N\to\infty$.
+
+\section{The ordered limit and its pair law}\label{sec:order}
+Choose $a$ uniformly in $J$ and $b$ independently uniformly in
+$[-M,M]$, large enough to contain all projections with a fixed
+margin. Set
+\[
+ Y_i=(W_i+aX_i-b)/\delta,\quad
+ d_{ij}=(X_j-X_i)/\delta,\quad
+ z_{ij}(\ell)=(X_\ell-X_i)/(X_j-X_i).
+\]
+Keep the order $\prec$ of the $X_i$ and all displayed marks in
+the extended real line. In bounded offset windows there are
+$O_m(1+R)$ indices for $|Y|\le R$. Thus a subsequential limit of
+the marked arrays exists. More explicitly, use nested integer windows,
+record finite lists with their offset order and all pair and triple
+marks, and pass diagonally in their joint laws. Boundary offsets
+have probability zero by averaging $b$. One can keep independent
+continuous labels for identifying indices in restrictions, then
+forget them. Ties of offsets are excluded below. Translation of $b$
+gives spatial stationarity and the limiting intensity is
+$\lambda_0=c/(2M)>0$.
+
+Call indices equivalent when $|d_{ij}|<\infty$, with each index
+equivalent to itself. These classes are order intervals by addition
+of differences. For distinct equivalent indices \eqref{eq:small}
+and the spare interval around $J$ imply
+\begin{equation}\label{eq:micro}
+ |Y_j-Y_i|\ge1/8,\qquad |d_{ij}|\le C_J|Y_j-Y_i|.
+\end{equation}
+Indeed if the second inequality failed with $C_J$ sufficiently large
+one could change $a$ within $J'$ to make the projection gap zero.
+Thus $|p_j-p_i|/\delta\lesssim_J |Y_j-Y_i|$ in the limiting
+comparison, and \eqref{eq:budget} on finite sublists implies
+\eqref{eq:res} within each class. Such a class has density zero
+in growing offset windows, by first cutting off a fixed finite
+part of the summable series. Under separation these classes are
+singletons.
+
+For $i\prec j$ in different classes let
+\[
+ B_{ij}=\{\ell: |z_{ij}(\ell)|<\infty\}.
+\]
+These \emph{clusters} are order intervals. In $B=B_{ij}$ the
+numbers $z_{ij}$ are velocities in an increasing affine chart, with
+$i,j$ at $0,1$. Their level sets are the \emph{children} of $B$.
+For intersecting clusters the ratio of their defining gaps has a
+limit in $[0,\infty]$, by using a shared index and the recorded ratios
+(or by the ratio of the two finite-coordinate differences in the
+larger chart). Comparable nonzero finite ratios give the same cluster.
+A strictly smaller cluster lies in one child of the larger one.
+These assertions follow by expressing each difference through
+the shared index. For example, if two defining gaps are comparable
+then each endpoint has bounded coordinate in the other chart, and
+if one is negligible the smaller endpoints coalesce in the larger
+chart. The hierarchy is countable. Every child containing two
+inequivalent indices contains their joining cluster.
+
+On every such cluster the depth bound $m$ holds at every shear in
+its chart. On a finite sublist change $a$ by $t/d_{ij}$ and $b$
+by $tX_i/d_{ij}$, producing the offsets $Y_\ell+t z_{ij}(\ell)$.
+The change in $a$ tends to zero and a strict violation persists.
+Rational times suffice.
+
+\begin{lemma}[Pair coordinates]\label{lem:pair}
+At an ordered pair defining a cluster let $\xi_{ij}$ record the
+entire internal chart with the offsets replaced by
+\[
+ h_\ell=Y_\ell-Y_i-z_{ij}(\ell)(Y_j-Y_i).
+\]
+Keep all internal orders, ratios and distance marks as well.
+For a finite measure $Q$ on these data,
+\begin{equation}\label{eq:Q}
+ \E\sum_{i\prec j}'\ind_{\{(Y_i,Y_j)\in A\}}G(\xi_{ij})
+     = |A|\int G\dd Q .
+\end{equation}
+The prime omits equivalent pairs. The identity holds for nonnegative
+measurable tests and bounded Borel $A\subset\R^2$.
+\end{lemma}
+\begin{proof}
+To translate the two anchor offsets by $s_1,s_2$, use
+\[
+ \Delta a=(s_2-s_1)/d_{ij},\qquad
+ \Delta b=X_i\Delta a-\delta s_1.
+\]
+For each finite pair this change preserves Lebesgue measure and all
+crossing data. On pairs with $|d_{ij}|>L$ it costs $O(1/L+\delta)$
+in parameter boundary width for fixed shifts. Although the translation
+depends on the pair, the lost and gained terms can each be counted
+in a common boundary layer of this size, with both anchors in a
+fixed enlarged offset window. Its local pair count is uniformly
+bounded. First use continuous cutoffs vanishing on $|d|\le L$ and
+equal to one on $|d|\ge 2L$. Test the internal chart on bounded
+$z,h$ windows. With bounded anchors these involve only bounded
+original offsets. Passing to the limit and then sending $L$ to
+infinity proves independent translation invariance on the primed
+part. Cylinder tests with cutoffs, exhaustion and the monotone
+class theorem give the full identity. The coefficient measure is
+finite by the unit-window pair bound.
+\end{proof}
+In particular there are no equal offsets at primed pairs, and
+\eqref{eq:micro} handles the other pairs.
+
+\section{Spatial densities and a stationary law on clusters}
+\subsection{The rank marks}
+For an order interval $A$ write
+\[
+ \lambda_A=\lim_{R\to\infty}(2R)^{-1}\#\{i\in A:|Y_i|\le R\}
+\]
+when it exists. Write $\lambda$ for the whole density. We explain
+why the limits are available simultaneously, including for random
+cuts. The idea is the rank estimate in \cite[Lemma 2]{S}.
+
+For a primed pair put
+$D_R=\#\{i\preceq \ell\prec j: |h_\ell|\le R\}$ in its crossing
+data. Then
+\begin{equation}\label{eq:rank}
+ Q(D_R\le sR)\le \lambda_0 s .
+\end{equation}
+Indeed place both anchors in $[0,R]$. Every intervening index
+whose offset is in $[0,R]$ is counted by $D_R$ since its interpolated
+offset is in the same interval. For each left anchor at most $sR$
+right anchors are possible under the indicated bound. Apply
+\eqref{eq:Q} and divide by $R^2$.
+
+Mark index $i$ by
+\[
+ p_i^R=(2R)^{-1}\#\{\ell\prec i:|Y_\ell|\le R\}.
+\]
+For anchors in $[-L,L]$ and $R>2L$,
+$D_{R/2}\le 2R(p_j^R-p_i^R)$. By \eqref{eq:rank} and
+\eqref{eq:Q} the expected number of primed pairs in this fixed window
+with mark gap less than $s$ is $O(L^2s)$. Pass to a joint weak limit
+of these bounded marks as $R\to\infty$, retaining the original law
+as marginal. The extension is stationary because translating the
+window by a fixed amount changes the marks by $O(1/R)$. Primed
+pairs are identified in the marginal, for example by retaining
+their indicator as an additional mark in this second limit.
+The limiting marks $p_i$ are ordered, are strictly different
+on primed pairs, and agree within a class by its zero density.
+
+The spatial empirical measure of these marks exists weakly by the
+ergodic theorem on continuous tests. It has no atoms. Its atoms,
+if present, can be enumerated in a translation-invariant manner
+by their masses and order. The lines carrying any one such value
+would lie in a single zero-density class and would form a stationary
+set, hence would be absent almost surely. More explicitly, the
+empirical limiting measure is the conditional expected unit-window
+mark count on the invariant sigma-field, also on sets chosen
+measurably from that field. Thus an atom would require a positive
+expected count of lines with that exact mark.
+
+It follows by squeezing between cuts that all order intervals
+simultaneously have densities. A boundary class has density zero.
+For a fixed window, the normalized number between the two anchors
+converges to $\lambda_{[i,j)}$. Applying the same gap estimate to
+these actual counts and using Fatou as $s\downarrow0$ gives
+$\lambda_{[i,j)}>0$ for every primed pair. Every cluster therefore
+has positive density. These consequences are statements about the
+original arrays and do not need the extra rank marks.
+
+For any interval its density is the supremum over inner closed
+segments with endpoints in the interval. Indeed a countable ordered
+set has cofinal and coinitial sequences, and the empirical limiting
+mark measure has no atoms and gives no mass to open gaps in the
+closure of the realized marks. In particular for a segment of $B$
+with endpoints in $B$, all its chart velocities are bounded.
+Replacing offsets by $h$ changes them by a bounded amount on
+that segment. Its density is therefore intrinsic to $\xi_{ij}$.
+Taking suprema does the same for the densities of $B$, its children
+and its velocity intervals.
+
+For precision, the velocity measure $m_B$ on the chart is obtained
+by taking the spatial limit on bounded continuous tests and then
+exhausting the chart. One may equally push forward the atomless
+limiting rank measure restricted to $B$ by the monotone extension
+of the velocity as a function of rank. All but a null set are
+between inner endpoints, so that this extension is finite there.
+The countably many discontinuities and interval endpoints have
+zero rank mass. A level of positive mass contains a nontrivial
+interval of ranks of positive measure, and hence realized indices
+of that level. Its mass equals the density of the corresponding
+child. This proves tightness, total mass $\lambda_B$ and exact
+identification of the atoms, even when there are missing cuts in
+the realized order.
+
+\subsection{A cluster carrying all its mass in one child}
+Call $B$ exceptional if some child $D$ has $\lambda_D=\lambda_B$.
+Then $B\setminus D$ is contained in at most two equivalence classes,
+one on either side. Indeed a segment between two inequivalent
+indices on either side would have positive density. All other
+clusters will be called ordinary.
+
+We claim that exceptional clusters are absent. A collection of
+pairwise disjoint exceptional clusters of density at least $1/n$
+has size at most $n\lambda$. If selected equivariantly, the union of
+their sets $B\setminus D$ is a stationary set of zero density,
+hence empty. In particular there are no minimal exceptional clusters,
+using all $n$. Every exceptional cluster must therefore contain
+a strictly smaller exceptional one, necessarily in $D$.
+
+Induct on $r\ge1$ that every exceptional cluster contains $r$ offsets
+in an open unit interval at time zero. It holds for $r=1$. If it
+holds for $r$, then $D$ contains such a tuple by the preceding
+paragraph. Consider the exceptional $B$ in which $D$ fails to
+contain $r+1$ offsets in such an interval. Among these, those in
+which $B$ itself contains $r+1$ are pairwise disjoint, since any
+smaller exceptional cluster is contained in $D$. Their selection
+is spatially equivariant. The zero-density argument excludes them.
+
+If any exceptional $B$ with this failure in $D$ occurs with positive
+probability, mark a pair with one endpoint in $B\setminus D$ and
+one in $D$, ordered as required. It generates $B$. The data of
+exceptionality and of $D$ having $r$ but not $r+1$ are intrinsic
+in this chart, since all velocities of $D$ agree. By
+\eqref{eq:Q}, on a set of positive crossing measure we may vary the
+two offsets freely. Place the outside endpoint in a witnessing
+interval for the $r$ points of $D$. The set of anchor offsets
+achieving this has positive area, detected in some bounded window.
+This would produce precisely one of the excluded clusters.
+The induction follows and $r=m+1$ is impossible.
+
+\subsection{Normalizing ordinary clusters}\label{sec:select}
+Put $\sigma_B=\lambda_B-\sup_D\lambda_D$ over children.
+For ordinary $B$ one has $\sigma_B>0$, including the case of a
+wholly diffuse $m_B$. For each $n$ there are at most $n\lambda$
+clusters with $\sigma_B\ge 2/n$. In a finite subfamily, if $d_B$
+is the number of maximal strict subclusters of $B$ in that subfamily,
+then
+\[
+ \lambda_B-\sum_{C\ {\rm maximal\ below}\ B}\lambda_C
+ \ge (2-d_B)/n.
+\]
+This follows for $d_B=0,1$ from the mass gap and for $d_B\ge2$ by
+finite additivity. Summing proves the bound.
+
+Choose canonically two distinct quantiles of $m_B/\lambda_B$ by
+taking the first suitable pair of rational probabilities in a fixed
+enumeration. Normalize these velocities to $0,1$ and denote the
+normalized velocities by $u_i$. This choice is unchanged by increasing
+affine chart changes. Choose two ordered separated bounded rational
+intervals $A_0,A_1$ with respective masses $\beta_0,\beta_1\ge 1/r$
+in this chart, using an enumeration. Subdivide the preceding finite
+families by these choices, fixing $n,r,A_0,A_1$. The choices are
+intrinsic by the inner-segment argument.
+
+For each such family $\mathcal F$, take the finite law obtained by
+summing once over its clusters and taking expectation, retaining the
+internal marks. We claim that the law of these normalized clusters
+is plane-stationary. To see this, in each cluster average over
+anchors $u_i\in A_0,u_j\in A_1$ with offsets in $[-R,R]^2$, giving
+each pair weight
+\[
+ \frac{1}{(2R)^2\beta_0\beta_1}.
+\]
+All these pairs generate that cluster. The total weight tends to
+one in each by the spatial densities, and is bounded by a constant
+depending only on $m,r$ for $R\ge1$. The expected weighted sum of
+a bounded test thus converges to the claimed finite law. In the pair
+coordinates \eqref{eq:Q}, the action changes the anchors by
+$s+tu_i,s+tu_j$, preserves the internal crossing data and changes
+the entire internal offset array by the required shear. Membership
+of the generated cluster in this family is intrinsic to that array
+at crossing. The two shifts are bounded in the fixed windows, giving
+boundary error $O_{s,t,\mathcal F}(1/R)$ after normalization.
+This proves invariance. It is important here to select by the mass
+gap, without requiring two positive-mass children.
+
+If there is a child of zero density in any such law with positive
+probability, restrict to the union of all these children. This is an
+equivariant nonempty process. Restrict further to a bounded velocity
+interval giving positive intensity. Each remaining parallel family
+lies in one equivalence class, since a primed pair in it would
+generate a subcluster of positive density. Thus \eqref{eq:micro}
+and \eqref{eq:res} apply, with no parallels at all under separation.
+On almost every ergodic component the velocity intensity is diffuse.
+Indeed a deterministic atom on the component would have positive
+spatial density there, contrary to the zero density of its family.
+Choose a nonempty component.
+
+It remains to exclude the alternative in which all children are
+positive. Under each finite law they are then countable and may
+be listed by decreasing mass, breaking ties in velocity order.
+Stationary counting of their disjoint union and monotone convergence
+give, simultaneously in the original arrays,
+\begin{equation}\label{eq:split}
+ \sum_{D\text{ child of }B}\lambda_D=\lambda_B .
+\end{equation}
+The finite laws exhaust all clusters. There are clusters whenever
+the original process is nonempty a.s.\ on a positive-density
+component, since a single equivalence class has zero density.
+
+\section{A fourth-power inequality}\label{sec:four}
+\begin{lemma}\label{lem:young}
+Let $\omega_i$ be distinct reals, $\sum_i p_i=1$ with $p_i>0$, and
+$\sum_i |b_i|<\infty$. For an absolute $c_0>0$,
+\begin{equation}\label{eq:four}
+ \lim_{T\to\infty}\frac1{2T}\int_{-T}^T
+ \left|\sum_i b_i e^{it\omega_i}\right|^4\dd t
+ \le \sum_i\frac{|b_i|^4}{p_i^2}\bigl(1-c_0(1-p_i)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The mean exists by absolute convergence. It is bounded by the
+sum over $z$ of $(\sum_{\omega_i+\omega_j=z}|b_i b_j|)^2$.
+We can suppose $\sum |b_i|^4/p_i^2=1$. Put
+\[
+ u_i=|b_i|^4/p_i^2,\qquad
+ M=\sum_i u_i^{1/3}p_i^{2/3}\le1,\qquad
+ q_i=|b_i|^{4/3}/M .
+\]
+View $q$ as a probability on the $\omega_i$, extended by zero.
+Cauchy--Schwarz on each sum, splitting
+$(q_iq_j)^{3/4}=(q_iq_j)^{1/2}(q_iq_j)^{1/4}$, bounds the mean by
+\[
+ M^3\,\E A(U+U'),\qquad
+ A(z)=\sum_x\sqrt{q(x)q(z-x)}
+\]
+for independent $U,U'$ with law $q$. Write $m_*=\max_i q_i$.
+
+We claim $1-\E A(U+U')\gtrsim 1-m_*$. If $m_*\ge 3/4$, on the
+event that just one draw is at the heaviest atom, reflection
+$x\mapsto U+U'-x$ moves it to an atom of mass at most $1/4$.
+The two square-root vectors then have a fixed positive distance
+and the event has probability $2m_*(1-m_*)$. Otherwise take the
+$1/10$ and $9/10$ quantiles $a<b$. The interval $[a,b]$ has mass
+at least $4/5$. The events $U+U'\le2a$ and $U+U'\ge2b$ each have
+probability at least $1/100$. Any two such reflections, one of each
+kind, compose to a translation moving $[a,b]$ off itself. This
+translation moves the square-root vector a fixed distance in
+$\ell^2$, by the mass on $[a,b]$. The triangle inequality and
+$\|\sqrt q-\sqrt{q(z-\cdot)}\|_2^2=2(1-A(z))$ give the claim.
+
+For $j$ maximizing $q_j$, the deficit from one is therefore at least
+a constant times $1-Mm_*$. Finally
+\[
+ 1-Mm_*=1-u_j^{1/3}p_j^{2/3}
+ \ge \tfrac13(1-u_j)+\tfrac23(1-p_j)
+ \ge \tfrac13\sum_i u_i(1-p_i).
+\]
+Rescaling proves \eqref{eq:four}.
+\end{proof}
+
+\section{Fourier coefficients along the hierarchy}
+Continue under the assumption that all children are positive and
+\eqref{eq:split} holds. The following argument is intended to
+exclude this alternative for any fixed depth.
+
+\subsection{A quantity continuous under nested restriction}
+For the whole array, a cluster or a child $A$, smooth the offset
+measure by $\varphi(y)=e^{-|y|}/2$. Let
+\[
+ a_A(\xi)=\frac{1}{1+\xi^2}\lim_{R\to\infty}
+      \frac1{2R}\sum_{\substack{i\in A\\ |Y_i|\le R}}e^{-i\xi Y_i}.
+\]
+These are the spatial Fourier averages of the smoothed counts, with
+a vanishing boundary error. We use, simultaneously for all real
+$\xi$,
+\begin{equation}\label{eq:bessel}
+ |a_A(\xi)|\le\lambda_A,\qquad
+ \sum_\xi |a_A(\xi)|^2\le C_m\lambda_A,\qquad
+ |a_A(\xi)-a_D(\xi)|\le\lambda_A-\lambda_D\quad(D\subset A).
+\end{equation}
+Here are details of the simultaneous assertion. The whole array
+has a stationary law. Use the finite stationary selections of
+\S\ref{sec:select} for clusters and the mass ordering for children.
+On a spatial ergodic component the smoothed count $f$ at zero
+is bounded by $C_m$ and has mean $\lambda_A$. Its spectral measure
+has total mass $\E |f|^2\le C_m\lambda_A$. For each fixed frequency
+the modulated average converges by the ergodic theorem on the product
+with a circle rotation, and the squared modulus is the spectral
+atom on the component. Indeed the mean ergodic projection is an
+eigenfunction of constant modulus. This handles the countably many
+atoms on that component. To treat every remaining frequency at once,
+average the integrand over an additional shift in $[0,L]$ with its
+modulation. Cauchy--Schwarz and the ergodic theorem on the
+correlations give the bound
+\[
+ \limsup_{R\to\infty}\left|\frac1{2R}\int_{-R}^R
+       e^{-i\xi t}f(t)\dd t\right|^2
+ \le \int \left|\frac1L\int_0^L e^{i(\omega-\xi)s}\dd s\right|^2
+                     \dd\sigma_f(\omega).
+\]
+In this display $f(t)$ is the smoothed count at offset $t$ and
+$\sigma_f$ its spectral measure with compatible sign convention.
+For integer $L$ the underlying correlations converge for a.e.\ pair
+of shifts simultaneously by Fubini, giving the inequality for all
+$\xi$ by bounded convergence. Let $L\to\infty$. This proves existence
+and the second bound in \eqref{eq:bessel}. The other bounds follow
+from counts. The point masses may be enumerated measurably from the
+component correlation measures.
+
+For $\lambda_A>0$ set
+\[
+ H_A=\lambda_A^{-2}\sum_{\xi\ne0}|a_A(\xi)|^4,\qquad
+ h_A=H_A/\lambda_A .
+\]
+Set both to zero at density zero. We have
+\begin{align}
+ 0\le H_A&\le C_m\lambda_A,\notag\\
+ |H_A-H_D|&\le C_m'(\lambda_A-\lambda_D),\qquad
+ |h_A-h_D|\le C_m''(1-\lambda_D/\lambda_A)
+                    \quad(D\subset A,\ \lambda_A>0).
+ \label{eq:lip}
+\end{align}
+For the middle inequality, first use the common denominator
+$\lambda_A^2$. The difference of fourth powers is bounded by
+$4|a_A-a_D|(|a_A|^3+|a_D|^3)$, and the cubic sums are
+$O_m(\lambda_A^2)$ by \eqref{eq:bessel}. The change of denominator
+costs $H_D(1-\lambda_D^2/\lambda_A^2)$. This proves the bounds.
+
+\subsection{The gain on one cluster}
+Write $p_D=\lambda_D/\lambda_B$ for a child and $u_D$ for its
+normalized velocity. The amplitudes add over children by
+\eqref{eq:split} and \eqref{eq:bessel}. For a fixed shear $t$
+the transformed amplitude of $B$ at $\xi$ is
+\[
+ \sum_D a_D(\xi)e^{-it\xi u_D}.
+\]
+To justify this even for unbounded chart velocities, first use
+finitely many children. The remaining density before and after
+shearing is the tail in \eqref{eq:split}, for a.e.\ array for that
+$t$ by the invariant finite law. Fubini suffices when averaging in
+$t$. Each individual child is merely translated.
+
+Under any one of the finite laws, enumerate nonzero frequencies
+with $\sum_D |a_D(\xi)|^2>0$ by decreasing value of that sum, breaking
+ties by the real order. The sum over frequencies is finite by
+\eqref{eq:bessel} and \eqref{eq:split}. This enumeration is shear
+invariant, which avoids choosing a fixed frequency before averaging.
+For each listed frequency use stationarity to average in $t$ and
+apply Lemma~\ref{lem:young} with $\omega_D=-\xi u_D$. The bounded
+individual terms permit dominated convergence. Sum by monotone
+convergence. After division by $\lambda_B^2$ this gives
+\begin{equation}\label{eq:gain}
+ \E\sum_{B\in\mathcal F}\left(\sum_{D\text{ child of }B} H_D-H_B\right)
+ \ \ge\ c_0\,\E\sum_{B\in\mathcal F}\sum_{D\text{ child of }B}
+                         (1-p_D)H_D .
+\end{equation}
+We may include any additional intrinsic condition on the cluster,
+for example $\lambda_B>s$. Finite selections can be exhausted
+without duplicating clusters by making their intrinsic parameter
+ranges disjoint.
+
+\subsection{An identity on each branch}
+For $i\in B$ denote its child by $D_B(i)$. We use the following
+identity from the branch argument of \cite[\texttt{motzkin-schmidt.tex},
+\S4, Summing down a branch]{local}. The disjoint intervals
+\begin{equation}\label{eq:jumps}
+ (\lambda_{D_B(i)},\lambda_B],\qquad B\ni i,
+\end{equation}
+cover $(0,\lambda]$ up to a null set. We recall the justification
+because a branch can be densely ordered.
+
+First, $\inf_{B\ni i}\lambda_B=0$ for every line almost surely.
+Fix $a>0$ and take a finite choice of at least two lines with
+infimum at least $a$, taking at most one from each equivalence
+class. For each take the smallest of its joining clusters with the
+other selected lines. The children toward the selected lines
+exclude the others and are pairwise disjoint by nesting.
+Each such child contains a joining cluster through its chosen line
+because it has positive density and the equivalence class has
+zero density. Thus each has density at least $a$. There are at most
+$\max(1,\lambda/a)$ such classes. Their union is a spatially
+stationary zero-density set, hence empty. Take rational $a>0$.
+A line with no joining cluster would put the whole array in a single
+zero-density class, also impossible on the nonempty event.
+
+For a cluster $C$ the sets $B\setminus D_B(C)$ over all strict
+ancestors partition the complement of $C$, where $D_B(C)$ denotes
+the child containing $C$. This follows by joining an index in $C$
+to one outside it. Hence
+\begin{equation}\label{eq:mass}
+ \lambda-\lambda_C
+   =\sum_{B\supsetneq C}(\lambda_B-\lambda_{D_B(C)}).
+\end{equation}
+For countable additivity here, first sum over $C$ in a bounded
+finite selection $\sigma_C\ge2/n$. Restrict the ancestors in the
+partition to $\sigma_B\ge2/j$. The expected unit-window counts of
+the finite sums are the expectations of the corresponding density
+sums by stationarity. Monotone convergence as $j\to\infty$ gives
+equality in expectation with the full complement. Each deficit is
+nonnegative, so equality holds simultaneously by exhaustion in $n$.
+Now \eqref{eq:mass} and the zero infimum give \eqref{eq:jumps}.
+
+\subsection{Summing the gain}
+For a line $i$ put $h_i(s)=h_{D_B(i)}$ when
+$\lambda_{D_B(i)}<s\le\lambda_B$, and $h_i(s)=h_{\I}$ for
+$s>\lambda$. Values on the remaining null set are immaterial.
+With $\I$ the whole array put
+\[
+ F(s)=\E\sum_{i:\,Y_i\in[0,1)}h_i(s).
+\]
+This function is nonnegative and bounded. For a.e.\ $s>0$,
+\begin{equation}\label{eq:F}
+ F(s)=\E H_{\I}+
+       \E\sum_{\lambda_B>s}\left(\sum_{D\text{ child of }B}H_D-H_B\right).
+\end{equation}
+Indeed on each branch telescope from the top down to the child
+at the cut $s$. On density values at least $s$, the values of $h$
+at all nested endpoints are Lipschitz as a function of density by
+\eqref{eq:lip}, with constant $O_m(1/s)$. Extend to the closure and
+interpolate linearly across complementary intervals. Absolute
+continuity and the full-measure covering in \eqref{eq:jumps}
+justify this telescope even without consecutive clusters. Include
+the final jump straddling $s$ in full. For absolute summability use
+\[
+ \sum_{B\ni i:\lambda_B>s}(1-\lambda_{D_B(i)}/\lambda_B)
+ \le 1+\log^+(\lambda/s).
+\]
+Applying spatial stationarity turns the unit-window counts at each
+child into its density, giving \eqref{eq:F}. The same bound and
+\eqref{eq:lip} justify exhaustion of finite selections in
+\eqref{eq:gain}. Boundedness of $F$ implies
+\begin{equation}\label{eq:finite}
+ \E\sum_B\sum_{D\text{ child of }B}(1-p_D)H_D<\infty.
+\end{equation}
+
+On the other hand the logarithmic mean of $F$ near zero vanishes.
+Indeed, again by stationary counting,
+\[
+ F(s)=\E[\ind_{\{\lambda<s\}}H_{\I}]
+       +\E\sum_{B,D}\ind_{\{\lambda_D<s\le\lambda_B\}}H_D
+ \quad\text{for a.e. }s .
+\]
+Average against $\dd s/(Ls)$ on $[e^{-L},1]$. The first term tends
+to zero. For $p_D\le1/2$ the $H_D$ are summable in expectation by
+\eqref{eq:finite}, and each jump occupies a vanishing fraction of
+the logarithmic interval. For $p_D>1/2$ the logarithmic length is
+at most $2(1-p_D)$, so the contribution is $O(1/L)$.
+Together with \eqref{eq:F} and \eqref{eq:gain} this proves
+$H_D=0$ for every child, since $p_D<1$.
+
+\section{The final step of the proposed reduction}
+In a finite stationary selection choose two children $D,E$ of
+positive mass by the mass ordering, with their respective velocities
+marked. Under the joint law of their two offset sets we have
+invariance under independent translations. Indeed, condition on
+the two velocities, which are unchanged by the action, and use
+invertibility of the two-offset matrix. In particular, given
+the individual spatial ergodic components the coupling is product.
+To see the latter directly, average a product of two bounded tests
+over independent translation parameters and apply the ergodic
+theorem to each factor.
+
+On the component for $D$, the count of lines in an open unit
+interval has no nonzero spectral atoms. For the smoothed count
+this is $H_D=0$ and the spectral interpretation of the amplitudes.
+For the interval count the corresponding Fourier averages are the
+unsmoothed averages multiplied by the Fourier transform of the
+interval indicator, with vanishing boundary error. The smoothing
+multiplier $(1+\xi^2)^{-1}$ never vanishes. This argument passes
+to the marginal ergodic components by the a.s.\ amplitude statement.
+
+Suppose $E$ has $r$ offsets in some open unit interval. On its
+spatial component the probability of such a count in $(0,1)$
+is positive, since rational translates detect the event.
+On the product component, the spatial average of the product
+of the $D$ count and the indicator of the $E$ event equals the
+product of their means. Indeed the spectral measure of the centered
+$D$ count has no atoms, so its convolution with the spectral
+measure of the indicator has no atom at zero. The constant part
+uses spatial ergodicity of $E$. Thus some interval contains at
+least $r+1$ lines of $B$.
+
+Starting with $r=1$, assume all clusters contain $r$ offsets in
+some open unit interval at their present offsets. Every positive
+child contains a joining cluster, so the argument applies to $E$.
+Exhaust the finite selections to conclude simultaneously for all
+clusters at $r+1$. This contradicts depth at $m+1$ and completes
+the proposed exclusion of the all-positive alternative. The process
+described in \S\ref{sec:select} would therefore exist.
+
+\paragraph{What is still missing.}
+The argument only passes from a finite obstruction to an infinite
+one. In particular a sparse family satisfying \eqref{eq:res} can
+still have several members. Even when there are no parallel lines,
+a pair at nearly equal velocities can meet a single transverse
+trajectory without violating depth three. The companion note
+\emph{What a random sample of trajectories determines} records
+the remaining obstruction. No step above iterates an alignment in
+one velocity chart while presuming control in a larger chart.
+
+\begin{thebibliography}{9}
+\bibitem{S}
+R.~Speciel, \emph{A solution to the Motzkin--Schmidt strip problem},
+\href{https://hexagonmath.org/pdf/2612.01543v1}{Hexagon 2612.01543v1},
+especially \S\S2--4.
+\bibitem{E}
+E.~Ercan, \emph{The Motzkin--Schmidt strip problem: sharp inequalities,
+extremal geometry and higher occupancy},
+\href{https://hexagonmath.org/pdf/2612.02202v1}{Hexagon 2612.02202v1},
+\S\S7--8.
+\bibitem{BG}
+K.~Bhowmick and K.~K.~Gottwald, \emph{On the Motzkin--Schmidt strip
+problem}, \arx{2612.09811}, \S6.2.
+\bibitem{local}
+Open Notebook, Eigenalgebras,
+\path{research/bounded-eigenfunctions/}.
+See \href{run:bourgain-strips.tex}{\texttt{bourgain-strips.tex}},
+\S\S1--4, and
+\href{run:motzkin-schmidt.tex}{\texttt{motzkin-schmidt.tex}},
+\S\S2--4 and 6. The file links refer to the original notebook
+directory.
+\end{thebibliography}
+\end{document}
+

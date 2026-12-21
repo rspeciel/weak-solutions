@@ -1,0 +1,211 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diam}{diam}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\title{Four-point strip energy and shrinking angular gaps}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+Let $P\subset[0,1]^2$ have $N$ points. A strip of width $\delta$
+has full width $\delta$. Write $w_k(P)$ for the smallest width
+containing $k$ points, and $\Phi_k(N)=\sup_P w_k(P)$.
+The first two sections reconstruct the finite estimates in
+Ercan \cite[\S7]{E}. The third applies them to the angular gaps
+in \cite{G}. The latter argument gives a rate and permits shrinking
+intervals. It uses no stationary limit.
+
+\section{Disjoint pairs in a narrow range of offsets}
+Call a family of trajectories $y_i+s x_i$ of depth three if at every
+real time $s$ each open unit interval contains at most three, counting
+indices. For orthonormal coordinates $(X,W)$, choosing
+$x=X/D$, $y=W/\delta$ with any $D>0$ does this if $w_4(P)\ge\delta$.
+Indeed the physical width is $\delta/\sqrt{1+(s\delta/D)^2}$ and the
+interval is open.
+
+\begin{lemma}\label{heavy}
+Fix $A>0$ and an integer $M\ge1$.
+In such a family suppose disjoint pairs satisfy $|y|\le AT$,
+$|\Delta y|<1/4$, $|\Delta x|\le C/T$, where $T\ge e^6$, $C\ge1$.
+Select in each pair a representative of least offset. Suppose every
+open velocity interval of length $1/T$ contains at most $M$
+representatives. The number of pairs is
+\[
+ O_{A,M}\big(T(\log\log T+\log C)/\log T\big).
+\]
+\end{lemma}
+\begin{proof}
+This is the two-member case of \cite[Theorem 7.4]{E}.
+Representative offsets are $3/4$-separated. Otherwise the four
+offsets fit in an open unit interval. For $|s|\le T/(4C)$ each
+pair still has span less than $1/2$, so no representatives can meet.
+Consequently $T|x_i-x_j|\le4C|y_i-y_j|$. Retain every $M$th
+representative in velocity order, starting at the first. Write
+$X_i=Tx_i$, $Y_i=y_i$ for the $b$ survivors, so that $|\Delta X|\ge1$.
+Their depth is unchanged by time rescaling.
+
+For fixed $i$ the intervals $|\Delta Y-a\Delta X|<1/2$ over $j\ne i$
+have multiplicity at most two. Each is centered at
+$u=\Delta Y/\Delta X$ and has half-length at most $2|u|/3$. Thus
+its integral of $da/|a|$ is at least $1/|\Delta Y|$ by convexity.
+The intervals with $|u|\le R$ lie in $1/(12C)\le|a|\le5R/3$.
+The rest contribute at most $2H_{b-1}/R$ to the sum of reciprocal
+offsets by separation in $X$, with $H_k$ harmonic numbers. Taking
+$R=H_{b-1}$ for $b\ge2$ gives
+$\sum_{i\ne j}|Y_i-Y_j|^{-1}\lesssim b(1+\log(1+CH_{b-1}))$.
+In offset order, differences of rank $j$ have sum at most $2ATj$.
+Cauchy--Schwarz bounds the same energy below by
+$\sum_{j=1}^{b-1}(b-j)^2/(ATj)$. Finally $b=O_A(T)$ by separation.
+For $b\ge\sqrt T$ comparison proves the claim and smaller $b$ is
+harmless.
+\end{proof}
+
+\section{What the energy bound deletes}
+Set $D=\diam P$, $T=D/\delta$ and assume $w_4(P)\ge\delta>0$.
+Choose one shortest unordered pair $e_*$. Then \cite[Theorem 7.1]{E}
+gives, as $T\to\infty$,
+\begin{equation}\label{energy}
+ \delta^2\sum_{p\ne q,\ \{p,q\}\ne e_*}|p-q|^{-2}
+ \lesssim T\,\frac{\log\log T}{\log T}.
+\end{equation}
+Here is a direct derivation. Two distinct edges have total length
+at least $\delta$, by taking a line through one endpoint of each,
+or through their common endpoint and any fourth point. Thus the
+remaining lengths are at least $\delta/2$. Rotate about a point of
+$P$. For $C\ge1$ retain edges of length at most $C\delta$ with
+$|\Delta W|<\delta/4$. They have degree at most two by depth, hence
+a matching contains at least a third. Use Lemma~\ref{heavy} with
+$A=1,M=3$, since $X$ in an open interval of length $\delta$ gives
+an open strip. Each eligible edge is retained in a proportion
+$\gtrsim 1/C$ of rotations. Thus the count up to $C\delta$ is
+$O(CT(\log\log T+\log C)/\log T)$. Sum over $C=2^j$, $j\ge0$,
+weighting by $4/C^2$ and omitting $e_*$.
+
+When $\delta=c/N$ with $c>0$ fixed, $T\asymp_c N$ by subdividing
+a projection into open intervals. Write $L_N=\log\log N/\log N$.
+Deleting both endpoints of all edges of length at most $C_N\delta$
+costs $O_c(1+C_N^2NL_N)$ points by \eqref{energy}. The preceding
+edge count gives the better $O_c(C_NNL_N)$ for $1\le C_N\le\log N$.
+Thus separation by any $C_N\delta$ with $1\le C_N=o(1/L_N)$
+costs $o(N)$. This quantifies the finite deletion in \cite{S}.
+It does not prove uniform integrability of $|p-q|^{-1}$ at zero.
+Indeed after removing $e_*$ a dyadic shell of radius $C\delta$
+with $C\ge1$ costs at most
+$O_c((\log\log N+\log C)/\log N)$ in the normalized reciprocal
+sum, which does not sum to a vanishing bound over all small scales.
+
+\section{A rate for the populated gaps}
+Following \cite[Section 3]{G}, assume every closed strip of width $\delta=c/N$ contains at most
+three points. Put $m=\sqrt N$. Suppose the balls of radius $A_0/m$
+about $P$ cover a fixed disk $B(o,R)$ in the square. Let $S$ be a
+maximal $1/m$-separated subset. It covers this disk at radius $D_0/m$,
+$D_0=A_0+1$. Put $B_0=4D_0$, $\gamma=c/(8B_0)$.
+Use ordered pairs $p,q\in S$ with $p\in B(o,R/16)$ and
+$0<|q-p|\le B_0/m$. Their number is $\asymp N$ by packing and
+covering, since a point at distance $2D_0/m$ from each central $p$
+requires a different center. Fix two disjoint concentric open annuli
+about $o$ of positive thickness with radii in $(R/3,3R/4)$.
+
+\begin{proposition}
+For any interval $J\subset(-\gamma,\gamma)$ of length $\ell>0$,
+all but $O(N\ell^{-4} L_N)$ of the pairs above have, in each annulus,
+at least $b\ell m$ points $z\in S$ satisfying
+\[
+ \operatorname{dir}(z-p)\in\operatorname{dir}(q-p)+J/m
+ \quad\text{in }\R/\pi\Z .
+\]
+Here $b>0$ and the implicit constant depend only on the fixed geometric
+data and $c$. Thus $\ell/L_N^{1/4}\to\infty$ suffices for a vanishing
+exceptional fraction, for any one chosen interval at each $N$.
+\end{proposition}
+\begin{proof}
+For one annulus place mass $m^{-2}$ uniformly on the disk of radius
+$h=\epsilon/m$ at each of its $S$-points, $\epsilon=a\ell<1/4$
+with fixed small $a$. The resulting $f$ satisfies
+$\norm f_2^2\lesssim\epsilon^{-2}$ by disjointness. Write
+$R_hf(n,t)=(2h)^{-1}\int_{|n\cdot(x-o)-t|<h} f(x)\,dx$.
+For $H=(D_0+2)/m$,
+\[
+ \int_{S^1\times\R}|R_hf-R_H f|^2\lesssim H\norm f_2^2.
+\]
+Indeed after Fourier transform in $t$ the difference of sinc factors
+is $O(\min(1,H|\xi|))$. Squaring and using polar coordinates costs
+$1/|\xi|$, leaving a multiplier bounded by $O(H)$. For $|t|\le R/8$
+a fixed length segment inside the annulus at fixed distance from
+its boundary requires $\gtrsim m$ covering centers. Their disks lie
+inside the $H$-strip, so $R_H f\ge b_0>0$ independently of $\ell$.
+
+Select for each pair the line through $p$ at the middle direction
+of its interval. Mesh its normal angle and signed offset with cells
+of side comparable to $\epsilon/m$. Within the selected cell an
+$h$-strip can meet only disks centered within $4\epsilon/m$ of the
+selected line, on taking the mesh constant small. Since $|z-p|\ge R/4$
+these centers qualify if $a$ is small enough. A deficient pair
+therefore gives $R_h f\le b\ell/(2\epsilon)< b_0/2$ throughout its cell
+for small fixed $b$. All such cells have total area
+$O(1/(m\epsilon^2))$, hence number $O(m\epsilon^{-4})$.
+
+Use tangential and normal coordinates $X,W$ relative to the center
+line of one cell. Both endpoints lie in $|W|\lesssim 1/m$ and
+$|\Delta W|\le B_0(\gamma+O(\epsilon))/m^2<\delta/4$ after reducing
+$a$, uniformly in $J$. Extract disjoint pairs at constant cost by
+bounded degree. Apply Lemma~\ref{heavy} to $x=X,y=W/\delta,T=m$.
+Offsets are $O(m)$, velocity differences at most $B_0/m$, and
+each velocity interval of length $1/m$ contains $O(1)$ endpoints
+by packing in a rectangle of dimensions $1/m$ by $O(1/m)$.
+This gives $O(m L_N)$ pairs per cell. Multiplication and a union
+bound over the two annuli prove the proposition.
+\end{proof}
+
+Any two qualifying distant directions for a given pair must be
+separated by more than $\delta/8$. Otherwise the line through $p$
+and one distant point misses $q$ by at most $\delta/8$ and the
+other distant point by at most $\sqrt2\,\delta/8$. The lower bound
+above is still only of the same order as the packing capacity
+$\ell m$. Coincidence on the $1/N$ scale is the unresolved step.
+
+\section{Status of the surrounding questions}
+Speciel's release \cite{R} claims $\Phi_3(N)=o(1/N)$ via projected
+velocity concentration. The three-point claim does not imply the
+four-point claim.
+Bhowmick and Gottwald \cite{BG} construct a sequence giving
+$\Phi_3(N)\ge10^{-13}N^{-194/103}$ on every prefix and give
+$\Phi_4(N)\le(5/3+o(1))/N$. Neither the estimates here nor the
+stationary proposal \cite{S} establishes $\Phi_4(N)=o(1/N)$.
+Even this last assertion alone would not show that the smallest
+maximal occupancy at width $1/N$ diverges. That requires every
+fixed occupancy. The absolute Gaussian beam sum in the public
+bounded-eigenfunctions notes also leaves signed cancellation open.
+
+The finite argument above is independent of the
+three-point manuscript and of the proposed stationary reduction.
+
+\begin{thebibliography}{9}
+\bibitem{E} E.~Ercan, \href{https://hexagonmath.org/2612.02202v1}{The
+Motzkin--Schmidt strip problem}, 15 Dec.\ 2026, Section 7,
+especially the slope capacity lemma and Theorem 7.4.
+\bibitem{R} R.~Speciel (contributor),
+\href{https://hexagonmath.org/2612.01543v1}{Motzkin--Schmidt release},
+13 Dec.\ 2026.
+\bibitem{BG} K.~Bhowmick and K.~K.~Gottwald,
+\href{https://arxiv.org/abs/2612.09811}{On the Motzkin--Schmidt strip
+problem}, December 2026, introduction.
+\bibitem{G} \href{run:2026-12-19-bourgain-angular-gaps.tex}{\texttt{2026-12-19-bourgain-angular-gaps.tex}},
+Section 3, populated gaps.
+\bibitem{S} Bounded eigenfunctions and strips,
+\path{2026-12-18-strip-limits.tex}, Sections 1--2, and
+\path{bourgain-strips.tex}, Section 2.
+\end{thebibliography}
+\end{document}

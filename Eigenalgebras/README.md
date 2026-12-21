@@ -69,6 +69,20 @@ open here for triaxial ellipsoids.
   has a proposed proof for three points. Even if verified, this would leave
   the cases of four or more points and the general occupancy question open.
 
+### Short pairs and stationary trajectories
+
+The strip drafts use two different approaches to the four-point problem. The first passes to a stationary process. The second stays with finite configurations.
+
+- [Strip limits](research/bounded-eigenfunctions/2026-12-18-strip-limits.tex) proposes a reduction using rank marks and a fourth-power inequality. Cluster selection and the summation over densely ordered branches need checking. Sparse parallel families remain possible at general depth.
+- [Stationary trajectories](research/bounded-eigenfunctions/2026-12-18-stationary-trajectories.tex) studies the conditional law after thinning, restrictions on velocity ratios and a tagged close pair. The joint estimate at depth three remains open.
+- [Angular gaps](research/bounded-eigenfunctions/2026-12-19-bourgain-angular-gaps.tex) derives finite restrictions on directions. Under a disk covering assumption, most short pairs see distant points in each of two annuli.
+- [Four-point energy](research/bounded-eigenfunctions/2026-12-21-four-point-energy.tex) refines that conclusion. Under the covering assumption and depth at most three at width $c/N$, fix an interval $J\subset(-\gamma,\gamma)$ of length $\ell>0$ as in §3. Except for a fraction $O(\ell^{-4}\log\log N/\log N)$ of the selected pairs, each annulus contains at least $b\ell\sqrt N$ points whose angular offset from the pair lies in $J/\sqrt N$. Coincidence of two directions at scale $1/N$ remains open.
+- [Modular curves](research/bounded-eigenfunctions/2026-12-18-modular-curves.tex) studies positive-density subsets of the modular parabola. The proposed extension to curves of slowly growing degree needs uniform specialization and independence of shifted covers. It gives no reduction for arbitrary point sets.
+
+### Bases and projections
+
+[Two degrees on the sphere](research/bounded-eigenfunctions/2026-12-21-two-degree-bases.tex) contrasts the cited single-degree bases on $S^d$ for $d\ge3$ with bases of $\mathcal H_N\oplus\mathcal H_{N+2}$ on $S^2$. Projection of a bounded vector can cost order $\sqrt N$ in the supremum norm. See also [exponential Riesz bases on convex sets](../Spectral%20Methods/research/harmonic-analysis/2026-12-21-convex-riesz-bases.tex).
+
 ## Adding a note
 
 Link the source under its topic above. For the numbered series, update the table or companion discussion in [Overview 00](research/foundations/00-overview.tex). Specify whether the bound is uniform, depends on one factor or concerns a single product.

@@ -1,0 +1,450 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{1.8pt}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\I}{\mathcal I}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\author{}
+\date{Research notes \enspace$\cdot$\enspace 18 December 2026}
+\title{Strips through positive-density subsets of modular curves}
+\begin{document}
+\maketitle
+\begin{abstract}
+A point of $\F_p^2$ is represented by its integer coordinates in
+$[0,p)^2$. We give an argument that a positive-density subset of
+the modular parabola has arbitrarily many points in a strip of any
+fixed positive width, as $p$ tends to infinity. We record a proposed
+extension to absolutely irreducible plane curves of slowly growing
+degree. Its extra inputs are uniform specialization of the monodromy
+of a linear projection and independence of shifted covers. This
+excludes a class of possible constructions for Bourgain's question
+if the indicated arguments hold. It gives no estimate for arbitrary
+sets of $p$ points.
+\end{abstract}
+
+\section{Statement and division of the argument}
+Fix $0<\eta\le1$, $c>0$ and an integer $K\ge1$. The following is
+the proposed result.
+\begin{proposition}\label{prop:curve}
+For some $\kappa=\kappa(\eta,c,K)>0$ and all sufficiently large
+primes $p$, let $C/\F_p$ be an absolutely irreducible affine plane
+curve of degree $d\le p^\kappa$. Every
+$D\subset C(\F_p)$ of size at least $\eta p$ has $K+1$ points
+in a Euclidean strip of full width $c$ in the integer representatives.
+\end{proposition}
+Equivalently it suffices to prove the conclusion along every sequence
+with $p\to\infty$ and $d=p^{o(1)}$. Indeed failure for all $\kappa$
+would allow the choice $\kappa=1/n$ and successively larger failing
+primes. After division by $p$, the conclusion at subpower degree
+is width $o(1/p)$ for any fixed number of points. The order of
+quantifiers permits $C$ and $D$ to vary with $p$. For any fixed
+number of such curves a pigeonhole argument suffices with a smaller
+$\eta$.
+
+\paragraph{Status and dependencies.}
+Sections~\ref{sec:setup}--\ref{sec:count} give a counting criterion.
+Section~\ref{sec:parabola} verifies the algebraic conditions directly
+for the parabola, using only quadratic extensions and the stated
+equidistribution input. The general argument in
+\S\S\ref{sec:generic}--\ref{sec:sign} is a research draft. In
+particular the polynomial control of specializations and the use of
+geometric monodromy in the residue count should be independently
+checked. No uniform estimate is needed for a number of equations
+growing with $p$.
+
+For a line the assertion is elementary. By pigeonholing the values
+of its defining linear form on an integer square of side
+$\lceil\sqrt p\rceil+1$, find a nonzero integer direction $u$ in
+its kernel modulo $p$, with $|u|=O(\sqrt p)$. The form $u^\perp$
+is then constant modulo $p$ on the line. Its integer values range
+over an interval of length $O(p^{3/2})$, giving $O(\sqrt p)$ real
+parallel lines. One contains $\gg_\eta\sqrt p$ points. Assume
+$d\ge2$ below.
+
+\section{From integer strips to a finite set of shifts}\label{sec:setup}
+Choose a fixed integer $L>4K/\eta$, and set
+$\gamma=\min(c/2,1/8)$. We will use a sufficiently large fixed
+number $M=M(L,\eta,c)$ of slopes. For each $j$ take coprime
+positive integers $a_j,q_j$ with $q_j=p^{o(1)}$ and
+\[
+ 0<a_j/q_j<\eta/20,\qquad R_j=\lfloor\gamma q_j\rfloor\ge 4L.
+\]
+All denominators will be sufficiently large in terms of $L,c$.
+The same rational slope has two uses. Write
+\[
+ \ell_j(x,y)=y-r_jx\quad\text{in }\F_p,\quad
+ r_j=a_j/q_j\bmod p,\qquad
+ b_j(x,y)=q_j y-a_j x\quad\text{in }\Z .
+\]
+Use allowed shifts $h$ in $0<|h|<R_j$, symmetric under sign, with
+at most $R_j/(100L^2)$ excluded. This still permits $\gg_L R_j^L$
+sets $S\subset\{0,\ldots,R_j-1\}$ of size $L$ with every nonzero
+difference allowed, by a greedy choice. Write $\mathcal S_j$ for
+these sets.
+
+For $P=(x,y)\in C(\F_p)$ let $N_{j,h}(P)$ count $Z=(X,Y)\in C(\F_p)$
+satisfying
+\begin{equation}\label{eq:slot}
+ \ell_j(Z)=\ell_j(P)+h/q_j\quad\text{in }\F_p,\qquad
+ X\equiv x-a_j^{-1}h\pmod {q_j},
+\end{equation}
+where the inverse in the congruence is taken modulo $q_j$.
+All $Z$ with $b_j(Z)=b_j(P)+h$ are counted. The converse holds if
+\begin{equation}\label{eq:int}
+ \eta/10\le y/p\le1-\eta/10 .
+\end{equation}
+In fact $(q_j y+h+a_j(X-x))/q_j$ is then an integer in $[0,p)$
+for large $p$, and by the first equality it represents $Y$.
+This restriction prevents wraparound in the actual Euclidean strip.
+
+We seek the following moment identities for $P$ uniform on
+$C(\F_p)$. Given any distinct allowed slots $(j,h)$ and choices
+$n_{j,h}=1$ or $2$, with $\sum n_{j,h}\le2L$, require
+\begin{equation}\label{eq:mom}
+ \E\prod_{j,h} (N_{j,h})_{n_{j,h}}
+   =\prod_{j,h} q_j^{-n_{j,h}}+O(p^{-1/2+o(1)}).
+\end{equation}
+Here $(u)_1=u$, $(u)_2=u(u-1)$. For $d=2$ we only require
+$n_{j,h}=1$ and use $N_{j,h}^2\le2N_{j,h}$ for the chosen projections.
+We also use $\#C(\F_p)=p+O(p^{1/2+o(1)})$ and asymptotic uniformity
+of $y/p$ on $[0,1]$.
+
+\section{The weighted counting argument}\label{sec:count}
+For each $j$, each integer $b$ and $S\in\mathcal S_j$, take every
+choice of one point of the curve on each level $b_j=b+s$, $s\in S$.
+Give the resulting $L$-tuple weight $1/R_j$, allowing repetitions
+of the same tuple in this list. Its points lie in a Euclidean strip
+of width at most $R_j/\sqrt{q_j^2+a_j^2}\le c$. Let $D_j(P)$ be
+the sum of the weights of the tuples containing $P$. By
+\eqref{eq:slot},
+\begin{equation}\label{eq:degree}
+ D_j(P)\le D_j'(P):=\frac{1}{R_j}
+ \sum_{S\in\mathcal S_j}\sum_{s\in S}
+       \prod_{t\in S\setminus\{s\}}N_{j,t-s}(P),
+\end{equation}
+with equality on \eqref{eq:int}. Indeed the choice of $s$ fixes
+$b=b_j(P)-s$ and the other levels are distinct.
+
+By \eqref{eq:mom}, since $R_j=p^{o(1)}$,
+\[
+ \mu_j:=\E D'_j=\frac{L\#\mathcal S_j}{R_j q_j^{L-1}}
+                 +O(p^{-1/2+o(1)})\asymp_{L,c}1 .
+\]
+For $j\ne j'$ expansion gives
+$\E[D'_jD'_{j'}]=\mu_j\mu_{j'}+o(1)$. For a single $j$, in the
+square of \eqref{eq:degree} group pairs of summands by the number
+$r$ of distinct shifts. There are $O_L(R_j^{r+2})$ such pairs,
+choosing the two marked levels and the shifts, then assigning the
+shifts to the two summands. Their product expectation is
+$O_L(q_j^{-r})+O(p^{-1/2+o(1)})$ by expanding each repeated factor
+$N^2=(N)_2+N$ or using the quadratic bound. Thus
+$\E (D'_j)^2=O_L(1)+o(1)$. All constants in the main terms here
+are independent of $M$.
+
+Put $W=M^{-1}\sum_j D'_j/\mu_j$ and
+$W_0=M^{-1}\sum_j D_j/\mu_j$. Then
+\[
+ \E W=1,\qquad \Var W=O_{L,c}(1/M)+o(1),\qquad 0\le W_0\le W .
+\]
+Writing $D_*$ for the part of $D$ satisfying \eqref{eq:int}, we have
+$\Prob(P\in D_*)\ge\eta/2$ for large $p$ by the distribution of $y$.
+Choose $M$ large, then $p$ large. Cauchy--Schwarz yields
+\[
+ \E[\ind_D W_0]\ge \E[\ind_{D_*}W]\ge \eta/4,\qquad \E W_0\le1.
+\]
+But the ratio of the first to the last expectation is a weighted
+mean of $|S_{\rm tuple}\cap D|/L$ over actual tuples, with the
+positive weights just described and factors $1/(M\mu_j)$. One such
+tuple contains at least $\eta L/4>K$ points of $D$.
+This proves the counting criterion. The use of several slopes
+is to control every subset $D$ by the same degree estimate.
+
+\section{The equidistribution input}\label{sec:equid}
+We use the full-cube estimate of Mak--Zaharescu
+\cite[Theorem 1, part (1)]{MZ}. In the range used here, if an
+absolutely irreducible affine curve in bounded ambient dimension
+has degree $p^{o(1)}$ and is contained in no affine hyperplane,
+the count imposing one residue class modulo $m_i$ on each integer
+coordinate is
+\[
+ \frac{p}{\prod_i m_i}+O(p^{1/2+o(1)}),
+ \qquad 1\le m_i=p^{o(1)},\quad p\nmid m_i .
+\]
+The same exponential sum estimate on the base curve gives the
+needed distribution in fixed intervals of the $y$ coordinate.
+Equivalently use the box version of the theorem there. We only
+need $o(p)$ error for the latter assertion.
+
+To see how the input is used, start over the function field of
+$C$ with one variable $X$ for each slot, or two distinct roots for
+a slot with $n_{j,h}=2$. Its $Y$ is eliminated using
+\eqref{eq:slot}. Suppose the geometric Galois group on the root
+sets is the product of the symmetric groups $S_d$ and that the
+linear projections have degree $d$ with leading coefficient a
+nonzero constant in the fibre variable. The group acts transitively
+on the choices, including ordered distinct pairs. Thus the open
+configuration curve over the unramified base has a single
+geometrically irreducible component dominating $C$. In the coordinates
+$(x,y,X_1,\ldots,X_s)$ this curve lies in no hyperplane. In a putative
+linear relation one can vary any singly chosen root by an automorphism
+fixing the other slots. For two chosen roots one can move either
+while fixing its companion when $d\ge3$. All coefficients of the
+$X_i$ vanish, leaving a relation on the nonlinear base curve.
+For $d=2$ we never choose two roots in one slot.
+
+The closure has degree at most $d^{1+s}$ by B\'ezout, using
+$s\le2L$. Since each equation is monic up to a constant, discarded
+fibres over singular points and discriminant zeros have at most
+$d^s$ choices each. For the projections below there are $d^{O_L(1)}$
+such base points, by the discriminant degree and B\'ezout. These
+exceptions and the excluded diagonals of distinct-root slots
+contribute only $p^{o(1)}$ spurious or missing tuples. On the
+unramified locus the distinct-root condition selects components
+of a finite \'etale cover and is both open and closed there.
+
+Partition according to the residue of $x$ modulo the least common
+multiple of the participating $q_j$. For each choice, the congruences
+in \eqref{eq:slot} prescribe one residue of each selected $X$,
+and $y$ has modulus one. The least common multiple is $p^{o(1)}$.
+Summing the estimates and dividing by $\#C(\F_p)$ gives
+\eqref{eq:mom}. This explains both the residue correction and the
+need to check the hyperplane condition also for repeated slots.
+
+\section{The modular parabola}\label{sec:parabola}
+For $C=\{(x,x^2)\}$ the algebra in \S\ref{sec:equid} is particularly
+short. At a slot $(j,h)$ the other abscissa satisfies
+\begin{equation}\label{eq:rad}
+ (X-r_j/2)^2=(x-r_j/2)^2+h/q_j .
+\end{equation}
+For $0<|h|<R_j$ the radicand has two simple zeros over
+$\overline{\F}_p$. For distinct shifts at the same slope the zeros
+are disjoint. Choose the denominators to be successively sufficiently
+large powers of two and take $a_j=1$. For each zero of an earlier
+radicand, at most one $h$ can make the new radicand vanish there.
+Exclude these $h$ and their negatives. The number excluded is
+$O(\sum_{i<j} R_i)$, so the required bound follows by choosing
+$q_j$ large compared with the previous sum. For fixed $M,L,c,\eta$
+these choices can be made with denominators bounded independently
+of $p$. The excluded sets may depend on $p$.
+
+Every nonempty product of the remaining radicands has a simple zero.
+Their square classes are independent in
+$\overline{\F}_p(x)^*/\overline{\F}_p(x)^{*2}$. Consequently the
+Galois group is the product of copies of $S_2$ and the residue
+calculation applies. The counting criterion proves the assertion
+for the parabola, including arbitrary subsets of size at least
+$\eta p$. This special case uses neither the generic projection
+argument nor effective specialization.
+
+\section{General curves and generic projections}\label{sec:generic}
+Here we give the proposed extension. Let $k=\overline{\F}_p$ and
+$f(X,Y)=0$ be an absolutely irreducible equation of degree $d\ge2$
+with highest homogeneous part $f_d$. Work along a sequence
+$d=p^{o(1)}$, so $p$ exceeds every fixed power of $d$ used below.
+Use the smooth projective model of the curve in function-field
+arguments.
+
+\begin{lemma}[Generic slope]\label{lem:generic}
+Apart from $d^{O(1)}$ slopes $r\in k$, $f_d(1,r)\ne0$ and
+$f(X,t+rX)$ has Galois group $S_d$ over $k(t)$.
+Its discriminant in $X$ has a simple finite zero in $t$.
+\end{lemma}
+\begin{proof}
+First let $r,t$ be independent variables. The group over $k(r,t)$
+is doubly transitive. Indeed the variety of a line and two ordered
+distinct intersection points on it is, on the open set of different
+abscissas, parametrized by the corresponding open subset of
+$C\times C$. The line is determined by the pair. The generic fibre
+is separable since $p>d$ and the projection has degree $d$ when
+$f_d(1,r)\ne0$.
+
+We detail why an ordinary tangent gives a simple zero geometrically.
+The coordinate $x$ is separating since its degree is at most $d<p$
+and the curve is nonlinear. Put $m=\dd y/\dd x$ in the function
+field. It is nonconstant, since otherwise $y-mx$ would have zero
+differential and degree at most $d<p$, so would be constant.
+The degree of $m$ is at most $d(d-1)$ by intersecting with a generic
+polar $f_X+r f_Y=0$. Thus it is separable. Over the generic slope
+$m=r$ the points of tangency are smooth affine points with $x$
+a local parameter, and $\dd m/\dd x\ne0$. The tangent line has
+contact exactly two since $p\ne2$. The tangent intercepts
+$b=y-rx$ have derivative $\dd b/\dd r=-x$ in the separable
+extension. Two equal intercepts would therefore have equal
+abscissas and equal ordinates. Likewise an intercept cannot coincide
+identically with $y_0-rx_0$ for a fixed singular point. There are
+no intersections at infinity for $f_d(1,r)\ne0$. Hence a generic
+tangent fibre has one ordinary double root and all other roots
+simple. The projection is simply ramified there, and $f_Y$ is
+nonzero at the double root, so the discriminant has order one.
+
+The group over $\overline{k(r)}(t)$ is a normal subgroup of the
+one over $k(r,t)$ and contains this transposition. The conjugates
+under the doubly transitive group include all transpositions. Hence
+the geometric group is $S_d$.
+
+It remains to control exceptional specializations uniformly in $d$.
+The discriminant $\Delta(r,t)$ has degree $O(d^2)$. Select an
+irreducible factor of multiplicity one giving a simple generic
+root in $t$. Its leading coefficient and its resultants in $t$
+with its derivative and the remaining factor are nonzero.
+They exclude only $d^{O(1)}$ slopes.
+
+To specialize double transitivity let $x_i$ be the $d$ roots in
+the generic splitting field. Form the resolvent
+\[
+ \mathcal R(r,t,Z,\beta)=\prod_{i\ne j}(Z-x_i-\beta x_j).
+\]
+The formal variable $\beta$ distinguishes all ordered pairs.
+Over $\overline{k(r)}(t,\beta)$ this polynomial in $Z$ is
+irreducible by the geometric group just established. Its coefficients
+are polynomials in $t,\beta$ with denominators powers of $f_d(1,r)$,
+by symmetry. The weighted degree of each symmetric expression in the
+roots is at most $d(d-1)$, so clearing a common denominator gives
+a polynomial in $r,t,Z,\beta$ of degree $d^{O(1)}$. Over
+$\overline{k(r)}$ it remains primitive as a polynomial in $Z$,
+since its leading coefficient there is a nonzero scalar.
+Use the effective Noether forms of \cite[Theorem 7]{Kal} on this
+polynomial in the three variables $t,Z,\beta$, with coefficients
+depending on $r$. One form nonzero generically has specialization
+a nonzero polynomial in $r$ of degree $d^{O(1)}$. Also exclude
+the zeros of a coefficient certifying preservation of total degree.
+Outside these exceptions the resolvent is absolutely irreducible.
+It forces double transitivity after specialization. The surviving
+simple discriminant zero gives a transposition, which proves the lemma.
+\end{proof}
+
+\section{Independence of the shifted projection covers}\label{sec:sign}
+Let $B_j$ be the set of finite discriminant zeros of the chosen
+projection at $r_j$ and $O_j\subset B_j$ the subset of odd orders.
+Then $|B_j|=O(d^2)$ and $O_j\ne\varnothing$. We can include
+extraneous discriminant zeros in $B_j$. All finite branch values
+are included. The projection has only poles above the line at
+infinity because $f_d(1,r_j)\ne0$.
+
+We take successively larger powers of two $q_j$ and odd numerators
+$0<a_j<q_j\eta/20$. There are $\gg_\eta q_j$ choices of numerator
+giving distinct slopes modulo $p$ for $q_j<p$. Thus
+Lemma~\ref{lem:generic} allows a suitable choice once $q_j$ exceeds
+a fixed polynomial in $d$ times a sufficiently large constant.
+For this slope the root cover in slot $h$ has equation
+\[
+ \ell_j(Z)=\ell_j(P)+h/q_j .
+\]
+Regarding $t=\ell_j(P)$ as parameter, its finite branch values
+are contained in $B_j-h/q_j$. Exclude all $h$ for which this set
+meets $B_j$ or the $\ell_j$-images of affine ramification points
+on the base curve of any earlier allowed cover. Here one can take
+all points of the normalization of the base lying above the earlier
+shifted discriminant sets, including points where the earlier
+Galois closure might ramify. Also exclude the negatives. Each
+earlier slot contributes at most $d|B_i|$ such base points.
+The number excluded is bounded by
+\[
+ d^{O(1)}\left(1+\sum_{i<j}q_i\right)
+\]
+up to an absolute factor. Choose each $q_j$ to exceed this bound
+by a fixed sufficiently large factor depending on $\gamma,L,\eta$,
+using the upper bounds before choosing the numerator. Since $M$
+is fixed, all these choices are still $p^{o(1)}$ and the required
+proportion of shifts survives.
+
+\paragraph{An individual cover.}
+Over $k(t)$ the shifted splitting field has group $S_d$.
+Its intersection with the Galois closure of the base projection
+$k(C)/k(t)$ can ramify only at infinity, since the finite branch
+sets are disjoint. The extension is tame as $p>d$ and its group
+order divides $d!$. A nontrivial tame cover of the projective
+line branched over at most one point is impossible by
+Riemann--Hurwitz. Thus the group after base change to $k(C)$ is
+still $S_d$.
+
+\paragraph{The signs.}
+The sign character of a slot is the square class of its
+discriminant. We show that these characters are independent on
+the base. Take a nonempty selection of slots and its last slope
+$j$, with selected shifts $H$ at that slope. The parity support of
+the product of discriminants at this slope is the symmetric difference
+of $O_j-h/q_j$, $h\in H$, on the affine $t$-line. It is nonempty.
+Indeed multiply by $q_j$ and restrict to any coset of the additive
+group $\F_p$ meeting $q_jO_j$. In cyclic coordinates this subset
+has a gap of length greater than $2R_j$, since
+$|O_j|R_j=p^{o(1)}$. Cut in the middle of the gap to unwrap
+the translates into one integer interval. The smallest point of
+the original subset minus the largest selected shift occurs exactly
+once among the translates. Hence it survives modulo two.
+
+That odd zero lies outside $B_j$ and outside the images of the
+earlier bad points by construction. On pulling back to the base
+it gives odd valuation at an unramified affine point, while all
+earlier discriminants have even valuation there. Consequently the
+whole selected product is nonsquare in $k(C)$. This verifies the
+independence of signs even for overlapping branch sets within a
+single slope.
+
+\paragraph{From signs to the product.}
+Apply Goursat's lemma inductively to the joint geometric group.
+If a subdirect product of the previous full product with one more
+$S_d$ is proper, the two sides have a common nontrivial quotient.
+Every nontrivial quotient of $S_d$ for $d\ge2$ has a quotient of
+order two, with the resulting map from $S_d$ the sign. This follows
+also for $d=4$ from its normal subgroups. An order-two character
+on a product of symmetric groups is a product of signs. A proper
+subdirect product would therefore contradict their independence.
+We obtain the full product group required in \S\ref{sec:equid}.
+This completes the proposed proof of Proposition~\ref{prop:curve}.
+
+\paragraph{Scope.}
+A general bounded-occupancy witness need not have a positive
+fraction on a modular curve of this degree. Interpolation through
+arbitrary points typically needs degree far larger than the range
+of the argument. The result cannot supply that missing structural
+hypothesis.
+
+\begin{thebibliography}{9}
+\bibitem{Kal} E.~Kaltofen, \emph{Effective Noether irreducibility
+forms and applications}, \href{https://kaltofen.math.ncsu.edu/bibliography/95/Ka95_jcss.pdf}{author's PDF},
+Theorem 7. Used for a polynomial degree bound on a detecting form
+for absolute irreducibility.
+\bibitem{MZ} K.-H.~Mak and A.~Zaharescu, \emph{Lehmer points and
+visible points on affine varieties over finite fields},
+\href{https://arxiv.org/pdf/1110.4691}{arXiv:1110.4691},
+Theorem 1. Used for congruences on the integer representatives.
+\bibitem{BG} K.~Bhowmick and K.~K.~Gottwald,
+\emph{On the Motzkin--Schmidt strip problem}, \arx{2612.09811},
+\S6.2, for the occupancy question. See also Open Notebook,
+Eigenalgebras, \path{research/bounded-eigenfunctions/},
+\href{run:bourgain-strips.tex}{\texttt{bourgain-strips.tex}}, \S1.
+\end{thebibliography}
+\end{document}
+

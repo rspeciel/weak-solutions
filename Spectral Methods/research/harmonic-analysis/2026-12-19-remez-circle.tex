@@ -1,0 +1,169 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ac}{\operatorname{arcosh}}
+\newcommand{\dm}{\,dm}
+\title{The sharp Remez inequality from the Poisson kernel}
+\date{}
+\begin{document}
+\maketitle
+
+The Dirichlet-to-Neumann operator $\Lambda$ of the unit disk has a useful
+way of measuring the degree of a polynomial. On the part of the circle
+where $|P|>1$, one has
+\[
+                 \Lambda\big(\ac\max(1,|P|)\big)\le \tfrac12\deg P.
+\]
+The extremal problem thus becomes a comparison for a mixed boundary
+problem on the disk. Rearranging the Poisson kernel gives the sharp
+inequality of Tikhonov and Yuditskii \cite[Theorem 1.2]{TY}, including
+the equality case, and a comparison of integrals.
+
+Write $\T=\mathbb R/2\pi\mathbb Z$, $dm=dt/(2\pi)$, and let $E^*$ be
+the arc centered at zero of the same length as $E$. Set
+$b(x)=\ac\max(1,x)$ for $x\ge0$.
+
+\begin{theorem}
+Let $\deg P\le n$, $n\ge1$, and suppose
+$|\{t\in\T:|P(e^{it})|>1\}|\le s$, where $0<s<2\pi$. Put
+\[
+ u(t)=b(|P(e^{it})|),\qquad
+ v_s(t)=n b\left(\frac{|\cos(t/2)|}{\cos(s/4)}\right).
+\]
+For every measurable $E\subset\T$,
+\begin{equation}\label{mass}
+             \int_E u\dm\le\int_{E^*}v_s\dm.
+\end{equation}
+In particular
+\[
+ \max_\T |P|\le T_n(\sec(s/4)),
+\]
+where $T_n(\cos t)=\cos(nt)$. Up to rotation and a unimodular factor,
+equality in the maximum holds exactly for
+\begin{equation}\label{extremal}
+ P_s(e^{it})=e^{int/2}T_n\left(\frac{\cos(t/2)}{\cos(s/4)}\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use the Poisson semigroup $S_y=e^{-y\Lambda}$, with convolution kernel
+\[
+ p_y(t)=\frac{\sinh y}{\cosh y-\cos t},\qquad y>0,
+\]
+relative to $m$. First we show that
+\begin{equation}\label{bound}
+ u\le S_yu+\tfrac n2 y+O(y^2)
+ \quad\text{locally uniformly in }\{u>0\},\qquad y\downarrow0.
+\end{equation}
+For $v_s$ we have equality up to the same order on $\{v_s>0\}$.
+
+Indeed, let $q$ be the trigonometric polynomial
+$2|P(e^{it})|^2-1$ continued holomorphically in $t$. Let
+$g(w)=\log|w+\sqrt{w^2-1}|$ off $[-1,1]$, taking the root asymptotic
+to $w$ at infinity, and set $g=0$ on the segment. This continuous
+function is subharmonic, being harmonic off its minimum set. Then
+\[
+ U(t,y)=\tfrac12 g(q(t+iy))
+\]
+is subharmonic, equals $u$ at $y=0$, and grows at most as
+$ny/2+O(1)$ as $y\to\infty$. Hence $U\le S_yu+ny/2$ by the maximum
+principle on the half-cylinder (add $\epsilon y$ on the right and
+let $\epsilon\downarrow0$). Over $\{u>0\}$ the function $U$ is smooth
+and even in $y$ near zero. This proves \eqref{bound}.
+
+For $v_s$ use instead
+\[
+ V(t,y)= n g\left(\frac{\cos((t+iy)/2)}{\cos(s/4)}\right).
+\]
+This is periodic since $g$ is even. For $y>0$ the argument avoids
+$[-1,1]$, so $V$ is harmonic, and $V-ny/2$ is bounded. Consequently
+$V=S_yv_s+ny/2$, as required.
+
+\smallskip
+\noindent\emph{Comparison.}
+Take $s<\sigma<2\pi$, put $v=v_\sigma$, and suppose
+\[
+ M=\max_E\left(\int_E u\dm-\int_{E^*}v\dm\right)>0.
+\]
+The maximum exists by taking the largest values of $u$ at each fixed
+measure and then maximizing over the measure. We may take a maximizing
+$E$ of length at most $s$, by discarding points where $u=0$.
+Then $v\ge c>0$ on $E^*$ and $u\ge c$ almost everywhere on $E$,
+since deleting any portion with $u<c$ would improve the difference.
+
+Let $u^*$ be the symmetric decreasing rearrangement of $u$. The circle
+rearrangement inequality for the decreasing kernel $p_y$ gives
+\[
+ \int_E S_yu\dm-\int_{E^*}S_yv\dm
+ \le\int_{\T}(u^*-v)\,S_y{\bf1}_{E^*}\dm
+ \le M\big(1-m(E^c)\tanh(y/2)\big).
+\]
+Indeed, $S_y{\bf1}_{E^*}$ is symmetric decreasing, so each of its
+superlevel sets is a centered arc on which the integral of $u^*-v$
+is at most $M$. Its maximum is at most $1-m(E^c)\min p_y$.
+By \eqref{bound} the left side is at least $M-O(y^2)$, since the two
+linear terms cancel. This contradicts $m(E^c)>0$ as $y\downarrow0$.
+Letting $\sigma\downarrow s$ gives \eqref{mass}. Shrinking $E$ to a
+maximum point gives $\max u\le v_s(0)$ and hence the stated bound.
+
+\smallskip
+\noindent\emph{Equality.}
+Rotate so that $u(0)=v_s(0)$. By \eqref{bound} and \eqref{mass},
+\[
+ 0\le S_y(v_s-u)(0)\le O(y^2).
+\]
+For $0\le a\le\pi$ put $D(a)=\int_{-a}^a(v_s-u)\dm\ge0$.
+Integration by parts gives
+\[
+ S_y(v_s-u)(0)=p_y(\pi)D(\pi)+\int_0^\pi(-p_y'(a))D(a)\,da .
+\]
+On every compact subinterval of $(0,\pi)$ the quotient
+$-p_y'(a)/y$ tends uniformly to $\sin a/(1-\cos a)^2>0$.
+Thus $D\equiv0$. Every centered arc maximizes the integral of $u$
+at its length, so translating that arc infinitesimally gives
+$u(a)=u(-a)$. Differentiating $D$ now gives $u=v_s$.
+On $|t|<s/2$ this implies $|P|=|P_s|$, hence the squared moduli agree
+everywhere by trigonometric polynomial uniqueness. By parity
+\eqref{extremal} is a polynomial of degree $n$ in $e^{it}$, and its
+$n$ distinct zeros are all on the unit circle. Therefore $P$ is a
+unimodular multiple of $P_s$. Conversely $P_s$ attains the bound.
+\end{proof}
+
+\paragraph{The rearrangement step.}
+For completeness, the special case of spherical rearrangement
+\cite{BT} used above follows by reflecting across diameters.
+For nonnegative continuous $f,h$ and a continuous symmetric decreasing
+kernel $p$, simultaneously sort the two values of each function at
+reflected points, placing the larger value in the semicircle containing
+$0$ in its interior. This increases $\int f(p*h)\dm$ weakly. Indeed,
+for two points in that semicircle their distance can only increase
+when one is reflected, so pairing the larger values together maximizes
+the sum over the four pairs.
+
+The closure of the pairs obtained by finitely many such operations
+is compact in the uniform norm. Sorting preserves a common modulus of
+continuity, since for points on opposite sides the two possible
+cross-reflected distances are no larger than the original distance.
+Maximize $\int(f+h)\cos t\dm$ in this closure. Every further sorting
+would strictly increase it if either function changed. Thus both
+functions are symmetric decreasing, as any two points at different
+distances from $0$ are interchanged by one of the reflections with
+the nearer point on the preferred side. Both distributions are
+preserved, proving the inequality. Approximation gives the case of
+an indicator, since rearrangement contracts $L^1$ by integration over
+superlevel sets.
+
+\begin{thebibliography}{9}
+\bibitem{BT} A.~Baernstein II and B.~A.~Taylor,
+\emph{Spherical rearrangements, subharmonic functions, and
+$*$-functions in $n$-space}, Duke Math. J. \textbf{43} (1976), 245--268.
+\bibitem{TY} S.~Tikhonov and P.~Yuditskii,
+\href{https://doi.org/10.1007/s00365-019-09473-2}{\emph{Sharp Remez inequality}},
+Constr. Approx. \textbf{52} (2020), 233--246.
+See \href{https://arxiv.org/abs/1809.09726}{arXiv:1809.09726},
+Theorem 1.2 and Sections 2--3.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\pa}{\partial}
+\newcommand{\La}{\Lambda}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{lemma}{Lemma}
+\title{Near-neutral shear instability and inviscid SQG}
+\author{}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Claim.}
+On the $2\pi$-periodic two-torus consider
+\[
+ \pa_t\theta+u\cdot\nabla\theta=0,\qquad
+ u=\nabla^\perp(-\Delta)^{-1/2}\theta .
+\]
+Silvestre \cite[Thm.~1.1]{S} gives a construction of smooth even
+mean-zero data with a unique maximum at zero, all positive-order
+derivatives zero there, and maximal smooth lifetime $0<T_*<\infty$
+with
+$\int_0^{T_*}\norm{\nabla\theta(t)}_\infty\dd t=\infty$.
+Here even means $\theta(-x)=\theta(x)$. Oddness of $u$ fixes the
+origin. Transport preserves the flat maximum while the flow is smooth.
+The scalar itself stays bounded.
+
+\section*{The separation of rates}
+In units of one strip the model velocity gradient at the origin is
+\[
+ B=\begin{pmatrix}0&1\\r&0\end{pmatrix},\qquad
+ e^{tB}e_1=(\cosh(t\sqrt r),\sqrt r\sinh(t\sqrt r)).
+\]
+A shear is perturbed by an unstable wave of amplitude
+$r=L^{-22}$ very near the edge of its instability interval, with
+growth rate comparable to $\mu=L^{-12}$. In time $\mu^{-1}$
+the wave grows by a bounded factor while
+$\sqrt r/\mu=L$ and $r/\mu=L^{-10}$.
+This explains the exponential stretching with small transverse
+displacement in \cite[\S1.2]{S}. With constant background gradient $p$,
+the feedback multiplier $i\xi^\perp\cdot p/|\xi|$ is imaginary.
+The two edges of a single strip must interact to obtain growth.
+
+Write $R$ for the tangential stretch experienced by a second strip.
+Area preservation compresses its transverse scale from $w$ to $w/R$
+in the affine model. Taking amplitude $a=Hw/R$ gives induced shear
+of order $H$. For $R=\exp(c\ell)$, $w=\exp(-\sqrt\ell)$ and
+$\log H=o(\sqrt\ell)$, one has
+$a/w^m=H\exp((m-1)\sqrt\ell-c\ell)\to0$ for each fixed $m$.
+Thus smooth initial layers can generate very large shears on the
+physical time scale $L^{12}/H$.
+
+\section*{Two obstructions and the closing argument}
+The initial wavelength required by a later unstable wave is
+$w/R^2$. A relative perturbation of size $r$ would already cost
+$HrR$ in first derivatives. The construction solves part of the
+evolution backwards to gain an exponential factor and estimates the
+passage across the edge of the instability band. Faster unstable modes
+make the remote ends and subsequent layers dangerous. This is why the
+initial strips are chosen simultaneously using some later-time
+conditions \cite[Prop.~2.2 and \S\S3--5,11]{S}.
+
+Suppose all data in the compact convex family admitted smooth flows
+to the chosen terminal time. The fixed point construction uses those
+flows to determine the exterior velocities for the strip problems.
+At its fixed point the transported partial sums $f_j$ are advected by
+one smooth flow. Their initial uniform $C^2$ bounds persist with a
+common finite constant, and $\nabla f_j(0)=0$. For the kernel $K$
+of the velocity gradient away from the pole, $|K(x)|\lesssim|x|^{-3}$.
+Consequently
+\[
+ \left|\int_{\epsilon<|x|<1} K(x)(f_j(x)-f_j(0))\dd x\right|
+ \lesssim\sup_j\norm{f_j}_{C^2}\int_0^1 r^{-3}r^2r\dd r
+\]
+uniformly in $j,\epsilon$. This contradicts the unbounded truncated
+matrices produced by the strip construction. The scaling calculation
+alone leaves the nonlinear strip estimates and fixed point hypotheses
+untouched.
+
+\paragraph{Evidence.}
+Silvestre proposed the layered approach \cite[\S1.3]{S}. The released
+\href{https://github.com/luissilvestre/sqg-lean/blob/main/Sqg/MainTheorem.lean}{\texttt{SQG.sqg\_blowup\_full}}
+includes the maximal-time and integral conclusions.
+The \href{https://github.com/luissilvestre/sqg-lean/blob/main/Sqg/ExternalResults.lean}{local existence and continuation results}
+are supplied as theorems. The repository reports standard axioms only.
+No replay or independent validation of the long estimates here.
+
+\begin{thebibliography}{1}
+\bibitem{S} L.~Silvestre, \href{https://hexagonmath.org/pdf/2612.02082v1}{\emph{Formation of singularities for the surface quasi-geostrophic equation}},
+\href{https://hexagonmath.org/2612.02082v1}{Hexagon 2612.02082v1}, 14 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\pa}{\partial}
+\newcommand{\La}{\Lambda}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{lemma}{Lemma}
+\title{Signed coarea for the filling area of a circle}
+\author{}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\section*{The current bound and its hypotheses}
+Let $M$ be a smooth compact connected Riemannian surface with one
+boundary component. Elliott \cite[Thm.~1]{E} assumes that the boundary
+has length $2\pi$ and, for $2n$ equally spaced points $p_i$ in
+arclength order, $d_M(p_i,p_{i+n})=\pi$ for $0\le i<n$. The
+reported lower bounds for either orientability are
+\[
+ \begin{array}{c|c|c}
+ n & \text{lower bound for }\operatorname{Area}(M) & \text{approximation}\\ \hline
+ 24 & (587145653/955302768)\pi^2 & 6.066030\\
+ 96 & (2395288871/3855931392)\pi^2 & 6.130958
+ \end{array}
+\]
+Thus the 96-pair estimate applies to every isometric filling of the
+unit circle. The target $2\pi$ remains above it. For length $L$
+multiply the bounds by $(L/(2\pi))^2$. I found no stronger general
+bound in the sources checked through 21 December 2026.
+The proof below separates the finite certificate from its geometric
+consequences and gives a direct reduction for the boundary domination
+condition in the public notebook.
+
+\section*{Coordinates and boundary action}
+Put $h=\pi/n$, $s_i=ih$ and
+$f_i=(d_M(\,\cdot\,,p_{i+n})-d_M(\,\cdot\,,p_i))/2$,
+with indices modulo $2n$. These are $1$-Lipschitz, $f_{i+n}=-f_i$,
+$|f_i|\le\pi/2$, $|f_{i+1}-f_i|\le h$.
+For each boundary point, its distances to the two opposite anchors
+are bounded above by the two shorter arcs, whose sum is $\pi$.
+The opposite-anchor hypothesis forces equality in both bounds. Thus
+the trace is $b_i(s)=\pi/2-d_{S^1}(s,s_i)$.
+
+\paragraph{A direct extension for a dominating boundary distance.}
+Suppose instead that we have a smooth parametrization $\iota$ of
+the whole boundary by $S^1=\R/2\pi\mathbb Z$ with
+$d_M(\iota(s),\iota(t))\ge d_{S^1}(s,t)$.
+The speed need not be one. Define
+\[
+ u_i(x)=\inf_{s\in S^1}\big(b_i(s)+d_M(x,\iota(s))\big),\qquad
+ f_i(x)=\tfrac12(u_i(x)-u_{i+n}(x)).
+\]
+Each infimum is $1$-Lipschitz with trace $b_i$, by domination
+and the circle Lipschitz inequality. Infimum extension contracts
+the uniform distance between two boundary functions. Hence
+$|u_i-u_{i+n}|\le\pi$ and $|u_i-u_{i+1}|\le h$.
+All four profile constraints and the exact triangular traces follow
+for $f_i$. This bypasses the thin collar in public Filling Area
+Note~01, Prop.~1.3, for this particular estimate. It does require
+domination on the entire boundary in the absence of arclength
+normalization.
+
+For $0\le i<j<n$ set $d=(j-i)h$. The two traces traverse the
+parallelogram
+\[
+ R_d=\{(a,b): |a-b|\le d,\quad |a+b|\le\pi-d\}
+\]
+once counterclockwise in the chosen boundary parameter. Indeed, their
+four linear pieces join the images of the four opposite anchors.
+For a finite interval partition $(I_a)$ of $[-\pi/2,\pi/2]$, use
+open bins and real weights $w_{ijab}$. Define the action
+\[
+ \mathcal A=\sum_{i<j}\sum_{a,b}
+   w_{ijab}|R_{(j-i)h}\cap(I_a\times I_b)|.
+\]
+These are physical coordinates. Elliott uses $f_i/h$, so his cell
+areas acquire a factor $h^2$.
+
+\section*{Why negative weights and nonorientability are compatible}
+At a profile with $f_i\in I_{a_i}$ form the skew matrix
+$W_{ij}=w_{ij a_i a_j}$ for $i<j$. The certificate must give,
+for \emph{every} allowed profile and $|v_i|\le1$ in $\R^2$,
+\[
+ \left|\sum_{i<j} W_{ij}\det(v_i,v_j)\right|\le U .
+ \tag{1}
+\]
+Rows and columns on grid lines can be zeroed. To see this, move the
+profile slightly toward a generic point strictly inside the constraint
+polytope, preserving all open labels, and test with the affected
+$v_i$ set to zero. Such an interior point exists since zero satisfies
+all the inequality constraints strictly in the first $n$ coordinates.
+
+Tang's sufficient test \cite[Prop.~3.1]{T} is
+$D+iW/2\succeq0$ for real diagonal $D$ of trace at most $U$.
+Identify $v_j$ with $z_j\in\C$. The quadratic form of $iW/2$
+on $z$ equals the negative of the signed sum, and conjugating $z$
+reverses it. Positivity implies $D_{ii}\ge0$, giving (1).
+
+Put $R_i'=\sum_jW_{ij}\det(v_i,v_j)$. The crucial observation of
+\cite[Lemma~2]{E} is
+\[
+                    \tfrac12\sum_i|R_i'|\le U . \tag{2}
+\]
+Split the indices by the sign of $R_i'$. The left side is the sum
+over nonnegative pairs minus the sum over negative pairs, since mixed
+pairs cancel. Reflect all negative-index vectors in one line. Repeat
+with their negatives instead and average the two signed sums. The
+mixed terms cancel, the negative block changes sign, and the positive
+block is unchanged. Both tuples are covered by (1). This controls
+absolute \emph{row sums}, without replacing the individual summands
+by their absolute values.
+
+Take $v_i=\nabla f_i$ in a local orthonormal frame. If
+$P_a(t)=\int_{-\pi/2}^t\mathbf1_{I_a}(s)\,ds$ and
+$w_{ji ba}=-w_{ijab}$, define
+\[
+ H_{ia}=\sum_{j\ne i,b}w_{ijab}P_b(f_j).
+\]
+On $\{f_i\in I_a\}$, $|df_i\wedge dH_{ia}|=|R_i'|$ almost
+everywhere. Lipschitz derivatives vanish almost everywhere on each
+specified level, including grid lines. For an interior value $t\in I_a$
+the trace of $f_i$ takes that value at two points $p_t,q_t$.
+Every point vertically between their two images under $(f_i,H_{ia})$
+has a preimage. Otherwise projection around the missed point would
+extend a circle map of odd degree modulo two over $M$, impossible
+since the whole boundary class vanishes in $H_1(M;\mathbb Z/2)$.
+The odd degree follows by counting crossings of the vertical ray.
+
+The area formula gives
+\[
+ \int_{\{f_i\in I_a\}} |df_i\wedge dH_{ia}|
+ \ge\int_{I_a}|H_{ia}(p_t)-H_{ia}(q_t)|\,dt
+ \ge-\int_{\pa M}H_{ia}\,dP_a(f_i).
+\]
+Integration by parts on the parametrized circle, then Green's formula
+on each parallelogram, gives $2\mathcal A$ after summing over $i,a$
+because each unordered pair contributes twice. Together with (2),
+\[
+                       U\operatorname{Area}(M)\ge\mathcal A .
+\]
+
+\section*{What the certificates establish}
+Tang reports $>6.06571278970403721852$ for orientable isometric
+fillings using 56 pairs and two coefficient systems. Elliott notes
+that the same bound would extend to either orientation type given
+Tang's finite certificate, whose appendix supplement Elliott could
+not obtain. Elliott supplies different tables. For 96 pairs, the
+reported $\mathcal A/\pi^2=2395288871/98304$ and
+$U=627593/16$ give the ratio above. Unit bins for the scaled
+coordinates give steps at most one and final label $95-a_0$.
+Parity splitting yields two 48-coordinate words, coupled through
+odd angular modes. Direct tests handle exceptional profiles.
+Integer Schur elimination rounds entries of $zz^*/p$ to a Hermitian
+matrix $T$ at a positive pivot $p$. For residual size $r$, the
+rounding error has absolute row sums at most $r$, so using
+$H-T-rI$ in place of $H-zz^*/p$ is conservative.
+
+The \href{https://github.com/robinarelliott/gromov-filling-area-lean/tree/7125c395d135aa86b8dd447774d25e5e0c7c681e/artifacts/lean-frozen16}{versioned verification notes}
+report an unconditional Lean 24-pair theorem. For 96 pairs Lean
+checks the action, endpoint words, rounded coupling and selected
+interior profiles. The remaining interior estimates are hypotheses
+of the formal theorem. Elliott's Python and C++ replay supplies
+the full budget, including 38,717,504 direct and 3,311,191 parity
+checks at the last layer. I did not replay these computations.
+
+\section*{A continuous sufficient condition}
+The public Note~03 ceiling $14\zeta(3)/\pi$ concerns constant
+Hilbert-space forms. Here the weights depend on the profile itself.
+A possible way to seek an asymptotically sharp sequence is the
+following continuous version of the finite problem.
+
+Let $K(s,t,a,b)$ be continuous for $0\le s\le t\le\pi$ and
+$|a|,|b|\le\pi/2$. Define
+\[
+ A_K=\int_{0<s<t<\pi}\int_{R_{t-s}}K(s,t,a,b)\,da\,db\,ds\,dt.
+\]
+Let $U_K$ be the supremum of the absolute value of
+\[
+ \int_{0<s<t<\pi} K(s,t,F(s),F(t))\det(v(s),v(t))\,ds\,dt
+\]
+over all $1$-Lipschitz $F$ valued in $[-\pi/2,\pi/2]$ with
+$F(\pi)=-F(0)$ and measurable unit-disk-valued $v$.
+Then $A_K\le U_K\operatorname{Area}(M)$ for every dominating filling.
+
+Indeed, in the finite problem take bin mesh at most $h$, choose
+$c_a\in I_a$ and set $w_{ijab}=h^2K(ih,jh,c_a,c_b)$.
+Linearly interpolate any permissible profile, using $-f_0$ at $\pi$,
+and extend its vectors as step functions on the $h$-intervals.
+The diagonal triangles contribute zero because each such vector
+is constant there. The discrepancy from the finite signed sum
+is at most $\pi^2\omega_K(2h)/2$, using a modulus in maximum norm.
+This proves the required uniform norm bound in the limit. The finite
+actions converge to $A_K$ by bounded convergence, since the moving
+parallelogram boundaries are null. This proves the assertion.
+
+A sequence with $U_K=1$ and $A_K\to2\pi$ would suffice. The missing
+step is a uniform norm estimate over all profiles for kernels with
+that action. Sampling smooth profiles or validating the hemisphere
+alone misses precisely the obstruction highlighted by the public
+argument audit for Notes~12, 16 and 20. No such sequence is obtained
+here.
+
+\begin{thebibliography}{2}
+\bibitem{T} Q.~Tang,
+\href{https://hexagonmath.org/2611.00218v2}{\emph{A lower bound for the filling area of the circle}},
+Hexagon 2611.00218v2, 10 November 2026, Thm.~1.1, Props.~3.1 and 5.1.
+\bibitem{E} R.~Elliott,
+\href{https://hexagonmath.org/pdf/2611.01488v1}{\emph{Signed coarea bounds for Gromov's filling area conjecture}},
+\href{https://hexagonmath.org/2611.01488v1}{Hexagon 2611.01488v1},
+30 November 2026, Thm.~1, \S\S1--5 and App.~A.
+\end{thebibliography}
+\end{document}

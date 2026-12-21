@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\pa}{\partial}
+\newcommand{\La}{\Lambda}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{lemma}{Lemma}
+\title{Noncritical solutions in the nonlinear Calder\'on problem}
+\author{}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\section*{Bordered surfaces}
+Fix a compact connected oriented smooth surface with nonempty smooth
+boundary. For $1<p<\infty$ the weak map sends a real boundary voltage
+$f$ to the current
+\[
+ \ip{\La_{g,p} f}{k}=\int_M |du|_g^{p-2}
+     \ip{du}{dK}_g\,dV_g,
+\]
+where $K$ extends $k$ and $u$ minimizes $\int |du|_g^p\,dV_g$ with
+trace $f$. C\^arstea, Kar and Mishra \cite[Thms.~1.1--1.2]{CKM}
+give uniqueness of a smooth metric up to boundary-fixing isometry
+from this full map for fixed $p\ne2$, allowing arbitrary genus and
+any number of boundary circles.
+
+\paragraph{Finding a common regular voltage.}
+A holomorphic immersion supplies two real phase variables $x,y$.
+It need not separate points. The authors construct a modulated Wolff
+wave with exponential growth in $x$ and a periodic profile in $y$.
+Cell solvability and two transport equations produce approximate
+solutions to arbitrary order. A correction on the surface preserves
+the normalized lower bound for the gradient \cite[\S\S6--9]{CKM}.
+Solving directly on the image would lose information when sheets overlap.
+
+Fix a positive boundary density $ds$ and write the current as
+$j_f ds$. Use the positive boundary orientation to form $\pa_s f$.
+For smooth $f$ with $j_f+i\pa_s f$ nowhere zero on the boundary,
+Theorem~1.7 gives
+\[
+ \max_f\sum_{\Gamma\subset\pa M}
+     \deg\left(\left.\frac{j_f+i\pa_s f}{|j_f+i\pa_s f|}\right|_\Gamma\right)
+     =-\chi(M).
+\]
+The sum is over components. Equality characterizes solutions with
+nowhere-zero differential on the closed surface. Thus the maximizing
+trace for one metric works for both. The winding assertion includes
+$p=2$. For $b$ circles the genus is $(2-b+\max\mathrm{wind})/2$.
+
+\section*{Pointwise recovery after the linear inverse step}
+Linearize at that voltage. In a chart put $G=(g_{ij})$, $v=du$ as
+a column, $s^2=v^TG^{-1}v>0$, $e=G^{-1/2}v/s$. Differentiating
+the flux gives the positive conductivity density
+\[
+ C=\sqrt{\det G}\,s^{p-2}G^{-1/2}
+    (I+(p-2)ee^T)G^{-1/2}.
+\]
+The linear inverse theorem \cite[Thm.~A.1]{CKM} identifies $C$
+up to the boundary gauge. In that gauge $u$ itself is recovered
+because $Cdu$ equals $p-1$ times the original flux and hence is
+divergence-free, with prescribed voltage $f$.
+In dimension two the metric determinants cancel, giving
+\[
+ \det C=(p-1)s^{2p-4},\qquad
+ G=\frac{(v^TCv)C^{-1}+(p-2)vv^T}{(p-1)s^2}.
+\]
+Indeed the middle factor has eigenvalues $1,p-1$ and inverse
+$I-\frac{p-2}{p-1}ee^T$. This verifies the algebra of
+\cite[Lemma~5.1]{CKM}. At $p=2$ the determinant loses $s$ and
+the Dirichlet energy is conformally invariant. Thm.~1.6 also
+gives a route using symmetric second energy responses at one
+noncritical background in every smooth direction.
+
+\section*{The weighted Euclidean result}
+Colbrook \cite[Thms.~1.1,1.2,6.1]{C} takes a smooth bounded
+connected domain in $\R^n$, $n\ge3$, a fixed known $1<p<\infty$,
+$p\ne2$, and smooth positive weights on the closure. The equation
+is $\operatorname{div}(\gamma|\nabla u|^{p-2}\nabla u)=0$.
+Full weak data on $W^{1-1/p,p}(\pa\Omega)$ determine $\gamma$.
+One smooth voltage with nonvanishing continuous gradient for the
+first solution suffices if both its flux and the entire quadratic
+reduced-energy form are given. The second solution can have interior
+critical points. The noncritical solution construction itself works
+near any compact subset of the smooth positive region for $n\ge2$,
+including $p=2$.
+
+Here the second variation must handle degenerate or singular weights
+at critical points. The paper uses the global form and Green kernels
+on accessible regular components, transfers common exterior data,
+then continues the associated linearized metrics locally using
+harmonic coordinates and Green function jets. The local gauge
+rigidity step is Lemma~6.2. For a compact class of smooth positive
+weights in the big $C^{1,\alpha}$ topology, $0<\alpha<1$, Cor.~6.3
+gives finitely many full DN germs in the big $C^{2,\alpha}$ topology.
+Each germ contains infinitely many measurements. Public Calder\'on
+Note~11, Thm.~2.1 asks instead for finitely many scalar pairings
+under a finite-dimensional prior.
+
+\paragraph{Verification.}
+For the surface problem, the
+\href{https://github.com/catalin-carstea/p-laplace-arbitrary-genus-lean}{Lean repository}
+lists nine proved statements including Thms.~1.1, 1.2, 1.6, 1.7 and A.1.
+For the weighted Euclidean problem,
+\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000052&version=1}{Palomar 2026-12-21-000052 v1}
+records the formalization. The
+\href{https://github.com/MColbrook/weighted-p-calderon-lean/blob/main/RESULTS.md}{comparison guide}
+distinguishes 26 main clauses from 17 named results.
+Neither development has been independently replayed here.
+
+\begin{thebibliography}{2}
+\bibitem{CKM} C.~I.~C\^arstea, M.~Kar and S.~Mishra,
+\href{https://arxiv.org/pdf/2612.26874v1}{\emph{The inverse boundary value problem for the $p$-Laplacian on bordered surfaces of arbitrary genus}},
+arXiv 2612.26874v1, 16 December 2026.
+\bibitem{C} M.~J.~Colbrook, \href{https://doi.org/10.5281/zenodo.24017133}{\emph{Global uniqueness for the weighted $p$-Calder\'on problem}},
+Zenodo 24017133 (2026), \href{https://github.com/MColbrook/weighted-p-calderon-lean}{formalization and author notes}.
+\end{thebibliography}
+\end{document}

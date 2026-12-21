@@ -18,7 +18,7 @@ The question is intrinsic QUE on a fixed closed hyperbolic surface. Every normal
 | Classical marginal regularity and sharpness | [16](research/scalar-methods/16-half-derivative-rigidity.tex), [17](research/models-and-obstructions/17-subcritical-sobolev-marginals.tex), [18](research/scalar-methods/18-classical-regularity-and-pressure.tex) |
 | Frequency gaps, multiplication graphs, and spectral amplification | [02](research/spectral-methods/02-spectral-spreading-and-loops.tex), [11](research/spectral-methods/11-spectral-multiplication-graph.tex), [19](research/spectral-methods/19-exact-spectral-amplification.tex) |
 | Representation theory, magnetic comparison, and positive-lift overlap | [03](research/representation-and-horocycles/03-representation-and-regularity.tex), [04](research/representation-and-horocycles/04-magnetic-ascension.tex), [10](research/representation-and-horocycles/10-horocycle-affinity.tex) |
-| Entropy and analytic observability | [12](research/entropy-and-observability/12-entropy-distribution.tex), [13](research/entropy-and-observability/13-analytic-observability.tex) |
+| Entropy and analytic observability | [12](research/entropy-and-observability/12-entropy-distribution.tex) and its [conditional refinement](research/entropy-and-observability/2026-12-21-entropy-distribution.tex), [13](research/entropy-and-observability/13-analytic-observability.tex) |
 | Boundary reconstruction, information, and positive operators | [20](research/representation-and-horocycles/20-forward-quantization-and-magnetic-reconstruction.tex), [21](research/entropy-and-observability/21-boundary-uncertainty-and-information.tex), [22](research/representation-and-horocycles/22-positive-boundary-operators.tex) |
 | Countermodels and exact-state construction obstructions | [05](research/models-and-obstructions/05-dynamical-obstructions.tex), [14](research/models-and-obstructions/14-exact-ward-models.tex), [23](research/models-and-obstructions/23-invariant-lifts-in-dimension-three.tex) |
 | Geometry encoded by eigenfunction triple products | [15](research/spectral-methods/15-triple-product-geometry.tex) |
@@ -45,6 +45,14 @@ Two notes prove the same restriction theorem by different methods. If a finite s
 On the flat torus, invariant lifts of area need not be unique. In [dimension three](research/models-and-obstructions/23-invariant-lifts-in-dimension-three.tex), even a Bernoulli geodesic flow can admit a singular invariant lift of volume. The example has flat regions and leaves open whether this lift is a quantum limit.
 
 Note 16 gives a separate endpoint argument using variance. Note 17 develops the local projection and Gibbs estimates. Note 18 uses the entropy argument in the second article and develops finite boundary tests, pressure and sharp Gibbs thresholds.
+
+### Quantum limits and billiards
+
+- [Positive curvature on the sphere](research/scalar-methods/2026-12-21-bernoulli-positive-curvature.tex) separates the proposed Bernoulli construction from a genus-zero argument. For real eigenfunctions, position equidistribution implies phase-space equidistribution on any smooth two-sphere.
+- [Entropy distribution](research/entropy-and-observability/2026-12-21-entropy-distribution.tex) revisits [Note 12](research/entropy-and-observability/12-entropy-distribution.tex) with the revised Cohen–Dyatlov exponent. On a closed connected oriented surface of curvature $-1$, the stated long-time estimates imply that at least $1/20$ of the ergodic decomposition of a quantum limit has time-one entropy strictly above $1/2$. For an ergodic limit the conditional lower bound rises from $14/27$ to $8/15$.
+- [Effective modular QUE](research/representation-and-horocycles/2026-12-21-modular-effective-que.tex) distinguishes compactly supported scalar tests for level-one Hecke–Maass forms from uniformity on the full representation. The latter retains analytic hypotheses.
+- [Periodic billiards and Weyl remainders](research/billiards/2026-12-21-ivrii-and-weyl.tex) isolates the proposed nonflatness of regular return germs. The implication for a fixed smooth Euclidean table gives no uniform onset for degenerating domains.
+- [Weak mixing and reflection groups](research/billiards/2026-12-21-billiard-mixing.tex) distinguishes the algebraic obstruction from the estimates near singular trajectories in the proposed polygon and polytope results.
 
 ## Adding a note
 

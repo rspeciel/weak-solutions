@@ -4,6 +4,10 @@
 
 Whole-conjecture strategies and their obstructions: deformation, product bootstrap, trace filters, Dirichlet frames, stocktake and route selection, and Notes 05–09, 11, 14, 15, 19, 22, 25, 26.
 
+## Perforations and stretching
+
+[Three uniformity statements](2026-12-21-perforated-domains.tex) compares Blanchi’s reported all-rank bounds for rectangles with small total projected hole width and disks with one eccentric hole with the stretching theorem for a fixed domain. Its threshold need not be uniform when the holes vary. See also [the annulus argument](../eccentric-annuli/README.md).
+
 ## Slits, angles and flux
 
 - [Steering the slit through Dirichlet resonances](2026-12-16-steered-regluing.tex) — One tree pays the regluing index throughout a fixed bounded energy interval for small clusters of holes. In the order-two annulus the maximum is five turns, or four under nondecreasing radius.

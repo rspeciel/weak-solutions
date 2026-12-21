@@ -17,6 +17,7 @@ The [guide](00-project-guide.tex) asks when the boundary Laplacian is a function
 | Potential calculus, exact radiality and linearization | [14](14-potential-functional-calculus-and-stability.tex), [15](15-exact-radiality-on-ball.tex), [16](16-infinitesimal-radiality.tex) |
 | Symmetry inheritance, connected symmetries and finite channels | [17](17-symmetry-inheritance-reductions.tex), [18](18-connected-symmetry-characters.tex), [19](19-finite-symmetry-channels.tex) |
 | Open directions | [20](20-research-directions.tex) |
+| Entire Steklov extensions | [21 · A single mode](21-entire-steklov-modes-and-commutation.tex) characterizes the disk among simply connected bounded analytic planar domains with commuting operators. |
 
 The [6 October 2026 assessment](2026-10-06-kernel-positivity.md) records a planar
 reciprocal-kernel positivity mechanism, its sign and subcriticality

@@ -4,7 +4,7 @@
 
 ## Start here
 
-The three questions are how to prescribe a low spectrum, how to optimize a spectral functional in a conformal class and how the determinant varies among polygons of fixed area. The [optimization guide](research/functional-optimizers.tex) introduces the numbered series.
+The projects cover low spectral prescription, conformal optimization, polygonal determinants, boundary conditions and spectral inequalities. The [optimization guide](research/functional-optimizers.tex) introduces the numbered series.
 
 ## Reading map
 
@@ -50,10 +50,22 @@ and gives a bounded-curvature obstruction to smooth compactness.
 
 For convex polygons of fixed positive area and any fixed number of sides, [Theorem 1](research/polygonal-determinants.tex) shows that the Dirichlet determinant is unbounded above. The infimum is positive and attained for triangles and zero for four or more sides. Theorem 2 explains how the local stability of regular polygons changes with area.
 
+### Neumann counts and ordered Robin gaps
+
+- [Integer crossings](research/neumann-and-robin/2026-12-19-neumann-counts.tex) treats three conjectured counting formulas of Baur. The strict count on the disk has an exact fractional-part remainder. There are separate formulas for balls and for the magnetic disk at Landau levels.
+- [Comparison and optimization](research/neumann-and-robin/2026-12-21-neumann-comparisons.tex) distinguishes a planar index shift for Lipschitz sets with several components from the strict Neumann Weyl bound for simply connected domains. It also discusses the third positive index.
+- [Unit disk](research/neumann-and-robin/2026-12-19-robin-neumann-disc.tex) gives a limsup of at least $4\sigma+16$ for the ordered gaps and an $O_\sigma(n^{3/11})$ upper bound. Unboundedness remains open on the disk.
+- [Varying convex domains](research/neumann-and-robin/2026-12-19-robin-neumann-planar.tex) proposes unbounded gaps for every positive Robin parameter on a residual set. The proof needs the finite-order Neumann beam construction in the last section. It gives no conclusion for a prescribed domain.
+
+### Buckling and magnetic spectra
+
+- [First clamped buckling load](research/2026-12-21-buckling.tex) separates the reported volume inequality in every dimension $n\ge2$ from the stronger first Dirichlet eigenvalue comparison through dimension 47. The equality case at $n\ge4$ allows the stated capacity exception.
+- [Circle bundles](research/2026-12-21-magnetic-gap-on-a-circle-bundle.tex) gives a common lower bound for all nonzero magnetic powers under the analytic bracket-generating hypothesis. The scalar mode limits the estimate along pinching families.
+
 ## Adding a note
 
 Link the source under the corresponding question above. For a new numbered optimization note, add its entry and dependencies to the [optimization guide](research/functional-optimizers.tex). Keep independent articles separate from that numbering.
 
 ## Building
 
-The guide, nine numbered notes and both articles have independent preambles and inline bibliographies. Compile from [research/](research/) using the [TeX instructions](../BUILD.md).
+The notes have independent preambles and inline bibliographies. Compile from the directory containing each source using the [TeX instructions](../BUILD.md).

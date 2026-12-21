@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\pa}{\partial}
+\newcommand{\La}{\Lambda}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{lemma}{Lemma}
+\title{Smooth one-patch recovery and smooth dependence of the gauge}
+\author{}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Scope.}
+Calder\'on Notes 02--06 and 08--13 describe earlier research
+programs. Their open-status statements are historical. The following
+implications use a specific later preprint theorem as an external
+input. The parameter argument below can be checked independently
+of the analytic proof of that theorem.
+
+\section*{The external input}
+OpenAI \cite[Thm.~1.1 and Cor.~1.2]{O} states the following for two
+smooth metrics on the \emph{same} compact connected smooth manifold
+$M^n$, $n\ge3$, with nonempty smooth boundary. For a nonempty proper
+relatively open $\Gamma\subset\pa M$ suppose
+\[
+ \int_M \ip{du_{1,f}}{du_{1,h}}_{g_1}\,dV_{g_1}
+ =
+ \int_M \ip{du_{2,f}}{du_{2,h}}_{g_2}\,dV_{g_2}
+ \qquad(f,h\in C^\infty_c(\Gamma)),
+\]
+where $u_{j,f}$ is harmonic with trace $f$ extended by zero.
+Then $g_2=\Phi^*g_1$ with $\Phi|_\Gamma=\Id$.
+For full data take $\Gamma=\pa M\setminus\{p\}$ and use continuity.
+The measured output includes the surface density. If instead the
+ordinary normal derivative operators are equal, their principal
+symbols $|\xi|_{g_j|_{\pa M}}$ give equality of induced metrics and
+therefore of boundary densities.
+
+In \cite[\S\S2--7]{O} equality gives common Green data on an exterior
+cap. Continuing kernels of two variables away from the diagonal
+produces transfer functionals on shrinking spheres in harmonic
+coordinates. Exact reproduction of constants and coordinates cancels
+the affine Taylor terms. The key analytic estimate is a uniform
+$L^2$ bound for transfer densities over centers and directions, using
+raising and lowering of spherical harmonics while retaining the
+second-order moving-sphere terms. Taylor remainders then supply a
+bound for harmonic discrepancies divided by $r^2$. Interpolation and
+spanning by harmonic Hessians improve an assumed $O(r)$ bound on
+normalized inverse metric discrepancies to $O(r^{3/2})$.
+Shrinking $r$ at fixed spatial dilation gives conformal equality.
+In shared harmonic coordinates the conformal Laplacian transformation
+for functions forces $(n-2)\nabla\omega=0$ for the log factor $\omega$.
+Matching on one side fixes the constant. Evaluations of exterior
+sources globalize the match.
+
+C\^arstea and Oksanen \cite[\S3]{CO} report Lean proofs for the
+Euclidean-extended unit ball and separately for the patch theorem
+(\texttt{OAI.AnisotropicCalderonPatch.main}). The latter needs
+additional geometric definitions. I have neither replayed their
+comparator nor independently checked the analytic transfer estimate.
+
+\section*{The path question of Note 13}
+\begin{lemma}
+If a smooth family $g_t$ through $g_0$ consists of boundary-fixing
+isometric copies of $g_0$, there is a unique smooth family $F_t$
+with $F_t|_{\pa M}=\Id$ and $g_t=F_t^*g_0$. In particular $F_0=\Id$.
+\end{lemma}
+\begin{proof}
+Every such $F_t$ sends the inward unit normal of $g_t$ at $b$ to
+that of $g_0$. Thus in a boundary normal collar necessarily
+\[
+ F_t\big(\exp_b^{g_t}(s\nu_t(b))\big)=
+       \exp_b^{g_0}(s\nu_0(b)).
+\]
+Around any fixed parameter, smooth dependence of the geodesic ODE
+and the inverse function theorem give joint smoothness there. Fix an
+interior point in this collar and a path inside $M^\circ$ to any other
+interior point. Along the path propagate the germ by
+\[
+ F_t(\exp_x^{g_t}v)=
+ \exp_{F_t(x)}^{g_0}\big((dF_t)_x v\big).
+\]
+For the fixed parameter a finite chain of sufficiently short interior
+normal balls suffices by compactness of the path. After reducing the
+parameter interval, the finitely many inverse exponential charts
+remain smooth near the chosen successive centers. Induction gives
+joint smoothness on a neighborhood of the endpoint. The same formulas
+force uniqueness, and the identity is available at zero.
+\end{proof}
+
+Consequently the external theorem settles both conjectures of
+\href{run:13-dtn-preserving-spectral-invariants.tex}{Note~13} under its hypotheses. The entire Dirichlet spectrum and zeta
+determinant are constant by pullback. For a general filling in
+Note~06 one must still distinguish a priori unknown manifold topology
+from the fixed $M$ above. The lemma gives no quantitative inverse
+bound and does not imply injectivity of the linearized data.
+
+\section*{The punctured nilmanifold of Note 12}
+The scalar metric theorem by itself excludes the primary target
+in \href{run:12-nilmanifold-counterexample-search.tex}{Note~12}. Here is the deduction, using the conversion in its
+\S4. Let $M$ be the quotient of the Heisenberg group by the integer
+lattice with a small coordinate ball removed, with
+$g=dx^2+dy^2+(dz-x\,dy)^2$. This is a smooth compact connected
+three-manifold with boundary. The orthonormal frame
+$X=\pa_x$, $Y=\pa_y+x\pa_z$, $Z=\pa_z$ has only $[X,Y]=Z$
+as a nonzero bracket up to sign. The Koszul formula gives
+$\nabla_XY=Z/2=-\nabla_YX$,
+$\nabla_XZ=\nabla_ZX=-Y/2$,
+$\nabla_YZ=\nabla_ZY=X/2$ and zero diagonal derivatives.
+The sectional curvatures in the $XY,XZ,YZ$ planes are
+$-3/4,1/4,1/4$, hence $R_g=-1/2$.
+
+Suppose a smooth real interior-supported $q$ gives a coercive
+Dirichlet operator $-\Delta_g+q$, $\Delta_g=\operatorname{div}_g\nabla_g$,
+with the same zero-energy DN map as $q=0$.
+Let $w$ solve $(-\Delta_g+q)w=0$ with trace one.
+Testing with the negative part and using coercivity, then Harnack,
+gives $w>0$. Equal data give $\pa_\nu w=0$. For $v$ harmonic
+in the metric $w^4g$ one has
+\[
+ (-\Delta_g+q)(wv)=-w^{-1}\operatorname{div}_g(w^2\nabla_g v)=0.
+\]
+Thus $wv$ has the same Dirichlet and normal traces as $v$,
+and $\La_{w^4g}=\La_{g,q}=\La_g$. By \cite{O} the two metrics
+are isometric. The scalar curvature transformation law now gives
+\[
+ -\tfrac12=w^{-5}(-8\Delta_g w-\tfrac12 w),\qquad
+ 16\Delta_gw=w^5-w.
+\]
+At any interior maximum above one or minimum below one the signs
+contradict each other. Thus $w=1$ and $q=0$. This leaves the
+linearized product-completeness question in that note untouched.
+
+\section*{Potentials and two withdrawals}
+Goel \cite[Thms.~1.1--1.4]{G} claims an extension for smooth Hermitian
+bundles of arbitrary rank, unitary connections and Hermitian potentials
+on compact connected smooth $n$-manifolds with boundary, $n\ge3$.
+For unrestricted unknown tuples, same-patch DN forms at two distinct
+real spectral parameters off both Dirichlet spectra determine
+$(M,g,E,A,Q)$ up to a diffeomorphism and unitary identification
+extending the given patch identifications. On a fixed metric one
+parameter suffices according to Thm.~1.2. The deduction for Note~12
+above is independent of this extension.
+
+Harmonic frames remove the zeroth-order term locally. In the proposed
+two-parameter argument one must \emph{first} identify the two local
+conformal maps and bundle gauges, by conformal rigidity and parallel
+transport from an open match. Only then does subtracting the two
+transformed shifted potentials cancel the common scalar correction
+and yield $(\lambda_2-\lambda_1)(e^{-2\omega}-1)=0$
+\cite[Prop.~7.3, Case~3]{G}. For one parameter and unrestricted metric
+and potential this step is unavailable.
+The \href{https://github.com/david44hello/paper_anisotropic-calderon-bundles}{Lean checks}
+concern selected local identities, excluding the analytic continuation
+and global theorem. Treat these conclusions as provisional.
+
+On 1 November 2026 Yiran Wang withdrew both Uhlmann--Wang
+preprints. The
+\href{https://arxiv.org/abs/2606.10247v2}{partial-data paper cited
+in Note~02} identifies cancellation invalidating (4.20).
+The \href{https://arxiv.org/abs/2606.26540v2}{near-Euclidean paper}
+identifies the same type of obstruction to (4.23). Neither can be
+used for its stated conclusion. Withdrawal does not refute the
+underlying uniqueness statements. See the original survey in
+\href{run:02-known-results.tex}{Note~02}.
+
+\begin{thebibliography}{3}
+\bibitem{O} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Smooth-Anisotropic-Uniqueness-in-the-Calderon-Problem-from-One-Boundary-Patch-September-24-2026/paper.pdf}{\emph{Smooth anisotropic uniqueness in the Calder\'on problem from one boundary patch}}, 24 September 2026.
+\bibitem{CO} C.~I.~C\^arstea and L.~Oksanen,
+\href{https://arxiv.org/pdf/2611.10537v2}{\emph{Formal proof of an anisotropic Calder\'on uniqueness theorem}}, arXiv 2611.10537v2, 7 December 2026.
+\bibitem{G} D.~Goel, \href{https://hexagonmath.org/2612.04546v1}{\emph{One boundary patch solves Calder\'on's (1980) inverse problem for smooth bundles, connections, and potentials}}, Hexagon 2612.04546v1, 20 December 2026, first posted 17 December.
+\end{thebibliography}
+\end{document}

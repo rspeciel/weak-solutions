@@ -25,6 +25,9 @@ approach, with their exact dependencies and remaining spectral gaps.
 | [09 · Research program](09-research-program.tex) | Proof and counterexample directions with stopping criteria. |
 | [10 · Green cycles](10-conformal-green-cycle-attack.tex) | Green-operator reduction, disk Hessians, and finite-band quadratic recovery. |
 | [11 · Schiffer folds](11-schiffer-counterexample-search.tex) | Schiffer folds, the one-tile seam obstruction, and mixed-boundary doubling. |
+| [12 · Multiplication slices](12-dirichlet-multiplication-slices.tex) | For a smooth source the spectrum and finitely many complete triple-product matrices suffice. The number depends on the source. See [07](07-enhanced-data-and-missing-information.tex). |
+| [13 · Triangles](13-three-dirichlet-eigenvalues-triangles.tex) | The proposed classification singles out ranks $(1,2,3)$. The positive case depends on a numerical certificate. |
+| [14 · Convex drums](14-convex-drums-heat-remainders.tex) | Reported residual uniqueness in Hausdorff topology and finite windows near regular polygons. The $4n$ count is for heat samples. See [08](08-globalization-finite-data-and-compactness.tex) on nested finite fibers. |
 
 For a comparison with boundary measurements, see [enhanced Steklov data and the Dirichlet spectrum](../steklov-spectrum-and-dtn-operators/boundary-data/enhanced-data-and-dirichlet-comparison.tex).
 
@@ -55,8 +58,8 @@ Add the source to the reading map. Include new numbered notes in the [project gu
 
 Notes 00–09 and 11 use [dirichlet_spectral_common.inc](dirichlet_spectral_common.inc)
 and [dirichlet_spectral_references.bib](dirichlet_spectral_references.bib).
-Note 10 has its own preamble and bibliography. Each numbered source is an
-independent compilation target; the guide does not assemble the other notes.
+Notes 10 and 12–14 have their own preambles and bibliographies.
+Compile each numbered source separately.
 
 Compile from this directory with output in temporary storage, following the
 [TeX instructions](../../../BUILD.md). Run BibTeX for roots
